@@ -1,17 +1,16 @@
 import assert from 'node:assert/strict';
 export const stableTargets=['react','solid','svelte','vue','lit','qwik','angular'];
-export const previewTargets=['solid-next'];
-const expectedTargets=[...stableTargets,...previewTargets];
+const expectedTargets=stableTargets;
 function exactIds(actual,expected,label){
  assert.ok(Array.isArray(actual)&&actual.length>0,`${label} must be a nonempty matrix`);
  assert.equal(new Set(actual).size,actual.length,`${label} contains duplicate targets`);
  assert.deepEqual([...actual].sort(),[...expected].sort(),`${label} must contain every expected target exactly once`);
 }
 export function validateCompatibilityMatrix(matrix,toolchain){
- exactIds(matrix?.stableTargets,stableTargets,'Stable matrix');exactIds(matrix?.previewTargets,previewTargets,'Preview matrix');
+ exactIds(matrix?.stableTargets,stableTargets,'Stable matrix');
  exactIds(matrix?.frameworks?.map(row=>row.id),expectedTargets,'Framework matrix');
  for(const row of matrix.frameworks){
-  assert.equal(row.supportChannel,stableTargets.includes(row.id)?'stable-target':'preview-target',`Incorrect target channel: ${row.id}`);
+  assert.equal(row.supportChannel,'stable-target',`Incorrect target channel: ${row.id}`);
   for(const [label,value]of [['runtime/compiler pins',row.pins],['public peers',row.intendedPublicPeerDependencies],['toolchain pins',toolchain.environments?.[row.toolchain]?.pins]])assert.ok(value&&Object.keys(value).length>0,`Missing ${label} for ${row.id}`);
  }
 }

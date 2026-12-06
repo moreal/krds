@@ -1,6 +1,6 @@
 import { pathToFileURL } from 'node:url';
 const parent = new URL('../../apps/fixture-solid/package.json', import.meta.url).href;
-const server = import.meta.resolve('solid-js/web', parent);
+const server = import.meta.resolve('@solidjs/web', parent);
 const entry = import.meta.resolve('@unofficial-krds/solid', parent);
 console.log({entry,server,document:typeof document});
 const { renderToString } = await import(server);

@@ -92,7 +92,7 @@ jobs:
         run: |
           node tools/yarn.mjs exec node tools/ci/selection.mjs
           node tools/yarn.mjs exec node tools/ci/partition.mjs
-      - name: Check independent release config and package channels
+      - name: Check independent release config and package versions
         timeout-minutes: 2
         run: |
           node tools/yarn.mjs exec node tools/ci/check-release-config.mjs
@@ -360,87 +360,10 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  native-preview:
-    needs: select-and-check
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    env:
-      CI_WORKER_ID: preview
-    steps:
-      - name: Initialize diagnostics before checkout
-        timeout-minutes: 2
-        run: |
-          started_ms=$(( $(date +%s) * 1000 ))
-          echo "CI_JOB_STARTED_MS=$started_ms" >> "$GITHUB_ENV"
-          echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/krds-playwright-1.64.1" >> "$GITHUB_ENV"
-          mkdir -p "$RUNNER_TEMP/native-ci-diagnostics"
-          printf '{"schemaVersion":1,"status":"failed","workerId":"%s","sourceSha":"%s","pairs":[],"cache":{"status":"incomplete","projects":[]},"error":"Job setup or execution did not complete"}\n' "${CI_WORKER_ID:-checks}" "$GITHUB_SHA" > "$RUNNER_TEMP/native-ci-diagnostics/job-diagnostic.json"
-      - uses: actions/checkout@v4
-        timeout-minutes: 3
-        with:
-          ref: ${{ needs.select-and-check.outputs.source_sha }}
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/download-artifact@v4
-        timeout-minutes: 2
-        with:
-          name: native-selection-${{ github.run_id }}-${{ github.run_attempt }}
-          path: test-results/ci
-      - uses: actions/setup-node@v4
-        timeout-minutes: 2
-        with:
-          node-version: '24.18.0'
-      - name: Check exact Node and vendored Yarn
-        timeout-minutes: 2
-        run: |
-          node tools/ci/check-toolchain.mjs
-      - uses: actions/cache@v4
-        timeout-minutes: 2
-        with:
-          path: .yarn/cache
-          key: yarn-${{ runner.os }}-node24.18.0-yarn4.14.1-${{ hashFiles('yarn.lock', '.yarnrc.yml') }}
-      - name: Immutable Yarn Berry installation
-        timeout-minutes: 10
-        run: |
-          node tools/yarn.mjs install --immutable
-      - name: Check workspace-local Corepack
-        timeout-minutes: 2
-        run: |
-          node tools/yarn.mjs exec node tools/ci/check-toolchain.mjs --installed
-      - name: Install the pinned Playwright browser builds
-        timeout-minutes: 12
-        run: |
-          node tools/yarn.mjs exec playwright install --with-deps chromium firefox webkit
-      - name: Run assigned targets within remaining job budget
-        timeout-minutes: 42
-        run: |
-          elapsed_ms=$(( $(date +%s) * 1000 - CI_JOB_STARTED_MS ))
-          # Leave three minutes for collection/upload; the worker reserves another minute.
-          budget_ms=$(( 45 * 60000 - elapsed_ms - 180000 ))
-          test "$budget_ms" -gt 60000
-          node tools/yarn.mjs exec node tools/ci/run-targets.mjs --manifest test-results/ci/manifest.json --worker "$CI_WORKER_ID" --budget-ms "$budget_ms"
-      - name: Collect diagnostic fallback
-        timeout-minutes: 1
-        if: always()
-        run: |
-          mkdir -p test-results/ci
-          cp "$RUNNER_TEMP/native-ci-diagnostics/job-diagnostic.json" test-results/ci/job-diagnostic.json
-          if [ ! -f test-results/ci/worker-result.json ]; then
-            cp "$RUNNER_TEMP/native-ci-diagnostics/job-diagnostic.json" test-results/ci/worker-result.json
-          fi
-      - uses: actions/upload-artifact@v4
-        if: always()
-        timeout-minutes: 2
-        with:
-          name: native-worker-preview-${{ github.run_id }}-${{ github.run_attempt }}
-          path: test-results/
-          if-no-files-found: error
-          retention-days: 14
-
   native-ci-result:
     name: Mandatory native CI result
     if: always()
-    needs: [select-and-check, native-stable, native-shared, native-docs, native-preview]
+    needs: [select-and-check, native-stable, native-shared, native-docs]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -473,7 +396,7 @@ jobs:
           pattern: native-worker-*-${{ github.run_id }}-${{ github.run_attempt }}
           path: worker-results
           merge-multiple: false
-      - name: Validate mandatory jobs and exact stable and preview evidence
+      - name: Validate mandatory jobs and exact worker evidence
         timeout-minutes: 2
         if: always()
         env:

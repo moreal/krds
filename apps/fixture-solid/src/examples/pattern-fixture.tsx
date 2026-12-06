@@ -1,4 +1,4 @@
-import { createSignal, onCleanup, onMount } from 'solid-js';
+import { createSignal, onCleanup, onSettled } from 'solid-js';
 import { KrdsProvider } from '@unofficial-krds/solid';
 import { createFixtureBridge } from '@unofficial-krds/test-contracts/driver';
 import { createLocalDriver, createPatternState,searchResources,resourceCategories,transition, patternScenarios, layoutSections, type PatternId, type PatternAction, type PatternFixtureCommand, type PatternEffect,type PatternState,type Category } from '@unofficial-krds/test-contracts/patterns';
@@ -21,12 +21,12 @@ export function PatternFixture(props:{patternId:string;caseId:string}) {
  function syncUrl(replace=false){const value=state();let href:string|undefined;if(value.patternId==='service-layout')href=patternHref(id,props.caseId,{section:value.currentId});if(value.patternId==='search-results'&&value.phase==='success')href=patternHref(id,props.caseId,{query:value.appliedQuery,category:value.category,page:value.page});if(href&&`${location.pathname}${location.search}`!==href)history[replace?'replaceState':'pushState'](null,'',href);}
  function action(action:PatternAction){restorePagination=action.type==='page'&&Boolean(document.activeElement?.closest('[data-krds-component="pagination"]'));const previous=state();const wasOpen=previous.patternId==='consent-confirmation'&&previous.modalOpen;if(action.type==='review'&&!wasOpen)savedScroll={x:window.scrollX,y:window.scrollY};const output=driver.dispatch(action);applyEffects(output.effects);restoreScroll(wasOpen);if(action.type==='navigate'&&previous.patternId==='service-layout'&&output.state.patternId==='service-layout'&&previous.currentId!==output.state.currentId)bridge.recordEvent('pattern:navigate',{id:output.state.currentId});syncUrl();}
  let urlUnsubscribe=driver.subscribe(next=>{if(next.patternId==='search-results'&&next.phase==='success')syncUrl();});
- onMount(()=>{
+ onSettled(()=>{
    syncUrl(true);
    const navigate=(event:MouseEvent)=>{if(id!=='service-layout'||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;const anchor=(event.target as Element).closest<HTMLAnchorElement>('a[href]');if(!anchor)return;const url=new URL(anchor.href,location.href);const section=url.searchParams.get('section');if(url.origin===location.origin&&url.pathname===location.pathname&&section&&Object.hasOwn(layoutSections,section)){event.preventDefault();action({type:'navigate',id:section as keyof typeof layoutSections});}};
    const pop=()=>{unsubscribe();urlUnsubscribe();driver.dispose();driver=initialize();setState(driver.getState());unsubscribe=driver.subscribe(next=>setState(next));urlUnsubscribe=driver.subscribe(next=>{if(next.patternId==='search-results'&&next.phase==='success')syncUrl();});if(id==='service-layout')applyEffects([{type:'focus',targetId:'example-main-heading'}]);};
    document.addEventListener('click',navigate);window.addEventListener('popstate',pop);
-   onCleanup(()=>{document.removeEventListener('click',navigate);window.removeEventListener('popstate',pop);});
+   return ()=>{document.removeEventListener('click',navigate);window.removeEventListener('popstate',pop);};
  });
  onCleanup(()=>{disposed=true;focusGeneration++;unsubscribe();consume();urlUnsubscribe();driver.dispose();bridge.dispose();});
  return <KrdsProvider locale="ko-KR"><PatternPresentation state={state()} onAction={action} caseId={props.caseId}/></KrdsProvider>;

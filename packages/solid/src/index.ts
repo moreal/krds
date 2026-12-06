@@ -1,4 +1,4 @@
-/** Native Solid 1 KRDS components. Styles are explicit, separate imports. */
+/** Native SolidJS KRDS components. Styles are explicit, separate imports. */
 export { KrdsProvider, useKrdsEnvironment } from './providers';
 export type { KrdsProviderProps, KrdsEnvironment, KrdsLocale } from './providers';
 export { Button } from './components/button';

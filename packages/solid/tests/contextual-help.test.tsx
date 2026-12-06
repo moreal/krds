@@ -1,8 +1,7 @@
 import { afterEach, expect, test } from 'vitest';
-import { render } from 'solid-js/web';
-import type { JSX } from 'solid-js';
+import { render, type JSX } from '@solidjs/web';
 import { userEvent } from 'vitest/browser';
-import { ContextualHelp } from '../src';
+import { ContextualHelp } from '../src/components/contextual-help';
 
 const cleanups: (() => void)[] = [];
 afterEach(() => { cleanups.splice(0).forEach(dispose => dispose()); });
@@ -23,7 +22,7 @@ test('ContextualHelp closes on Escape after focus has left it and returns focus 
 });
 
 test('ContextualHelp stays open when another control has already claimed Escape', async () => {
-  const host = mount(() => <><ContextualHelp title="신청 자격 도움말" content="설명" triggerLabel="신청 자격 도움말"/><button type="button" id="claims" on:keydown={event => { if (event.key === 'Escape') event.preventDefault(); }}>Escape를 쓰는 작업</button></>);
+  const host = mount(() => <><ContextualHelp title="신청 자격 도움말" content="설명" triggerLabel="신청 자격 도움말"/><button type="button" id="claims" ref={element => element.addEventListener('keydown', event => { if (event.key === 'Escape') event.preventDefault(); })}>Escape를 쓰는 작업</button></>);
   await userEvent.click(host.querySelector<HTMLButtonElement>('[data-krds-part="trigger"]')!);
   const claims = host.querySelector<HTMLButtonElement>('#claims')!;
   claims.focus();

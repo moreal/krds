@@ -6,11 +6,11 @@ import {pathToFileURL} from 'node:url';
 import {randomUUID} from 'node:crypto';
 import {assertNode, git, root} from './common.mjs';
 import {assertVerifySource} from './check-release-phase.mjs';
-import {stable, hash, outputRoots, validateInventory, inspectReleaseEvidence} from '../release-evidence/producers.mjs';
+import {stable, siheomFrameworks, hash, outputRoots, validateInventory, inspectReleaseEvidence} from '../release-evidence/producers.mjs';
 import {captureStep, nodeCommand} from '../release-evidence/receipts.mjs';
 import {verifyRelease} from '../verify-release.mjs';
 
-const kinds=['ci','preview','patterns','documentation','manualAccessibility','independentReview'];
+const kinds=['ci','patterns','documentation','manualAccessibility','independentReview'];
 export function releaseSteps({directory,ssrDirectory,extras={}}){
   const seed=`${directory}/source-candidate.json`,candidate=`${directory}/candidate-verification.json`,manifest='artifacts/manifest.json',steps=[],records=Object.fromEntries(kinds.map(kind=>[kind,[]]));
   const command=(id,args,extra={})=>steps.push({id,args,...extra});
@@ -27,32 +27,30 @@ export function releaseSteps({directory,ssrDirectory,extras={}}){
   for(const recipe of ['workspace','catalog','coverage','selection','affected','targets','cache'])record(`ci:${recipe}`);
   command('compatibility',['tools/yarn.mjs','verify:compatibility']);
   command('ssr-stable',['tools/yarn.mjs','test:ssr'],{environment:{KRDS_SSR_REPORT_DIR:`${ssrDirectory}-stable`}});
-  command('ssr-preview',['tools/run-ssr-tests.mjs','--framework','solid-next'],{environment:{KRDS_SSR_REPORT_DIR:`${ssrDirectory}-preview`}});
   command('licenses',['tools/yarn.mjs','verify:licenses']);
   command('pack',['tools/yarn.mjs','pack:all','--build']);
   command('tarballs',['tools/yarn.mjs','inspect:tarballs']);
   command('candidate',[],{action:'candidate'});
   for(const framework of stable)for(const tool of ['contracts','stories'])for(const mode of ['pilot','catalog'])record(`ci:${tool}:${framework}:${mode}`);
-  for(const framework of stable.filter(id=>id!=='lit'))record(`ci:siheom:${framework}`);
+  for(const framework of siheomFrameworks)record(`ci:siheom:${framework}`);
   for(const browser of ['firefox','webkit'])for(const tool of ['contract','stories'])for(const catalog of [false,true])command(`${tool}-${browser}-${catalog?'catalog':'pilot'}`,['tools/yarn.mjs',`test:${tool}`,'--all-stable',...(catalog?['--catalog']:[]),'--browser',browser]);
   for(const framework of stable)record('patterns','patterns',framework);
   for(const recipe of ['docs-tests','docs-browser'])record(recipe,'documentation');
-  for(const recipe of ['preview-types','preview-build','preview-contracts'])record(recipe,'preview');
   command('consumers',['tools/yarn.mjs','test:consumers']);
   command('final-output-check',[],{action:'final-output-check'});
   for(const kind of kinds)command(`assemble-${kind}`,['tools/release-evidence/assemble.mjs','--kind',kind,'--candidate',candidate,'--manifest',manifest,...records[kind].flatMap(path=>['--record',path]),...(extras[kind]?['--extras',extras[kind]]:[]),'--output',`${directory}/assembled-${kind}`],{kind});
   // Ordering alone is not a dependency: acceptance failures must not suppress other producers.
   const dependencies={
     'ci:targets':['ci:selection'],'ci:cache':['ci:selection'],
-    'ssr-stable':['browsers'],'ssr-preview':['browsers'],
+    'ssr-stable':['browsers'],
     tarballs:['pack'],candidate:['pack'],consumers:['pack'],
-    'final-output-check':['candidate','ci:targets','compatibility','ssr-stable','ssr-preview'],
+    'final-output-check':['candidate','ci:targets','compatibility','ssr-stable'],
   };
   for(const step of steps){
     step.dependsOn=dependencies[step.id]??[];
     if(['ci:install','toolchain','phase','candidate','final-output-check'].includes(step.id))step.stopOnFailure=true;
-    if(step.recipe?.startsWith('ci:contracts:')||step.recipe?.startsWith('ci:stories:')||step.recipe?.startsWith('ci:siheom:')||step.recipe==='patterns'||['docs-browser','preview-contracts'].includes(step.recipe))step.dependsOn=['candidate','browsers'];
-    else if(['docs-tests','preview-types','preview-build'].includes(step.recipe))step.dependsOn=['candidate'];
+    if(step.recipe?.startsWith('ci:contracts:')||step.recipe?.startsWith('ci:stories:')||step.recipe?.startsWith('ci:siheom:')||step.recipe==='patterns'||step.recipe==='docs-browser')step.dependsOn=['candidate','browsers'];
+    else if(step.recipe==='docs-tests')step.dependsOn=['candidate'];
     else if(/^(contract|stories)-(firefox|webkit)-/u.test(step.id))step.dependsOn=['browsers'];
     if(step.kind)step.dependsOn=['final-output-check'];
   }
@@ -85,7 +83,7 @@ export async function mergeIndexes(baseRoot,fragments,candidate,scopes,inspect=i
 export async function validateFinalOutputs(baseRoot,before,current,target){
   if(JSON.stringify(current.candidate)!==JSON.stringify(before.candidate))throw new Error('Final candidate source/lock/artifact bytes changed after capture');
   await validateInventory(baseRoot,target.producedArtifacts,await outputRoots(baseRoot),{outputs:true});
-  for(const id of ['M1-compatibility-types-build','M2-compatibility-types-build','M1-ssr-hydration-browser-timezones','M2-ssr-hydration-browser-timezones']){
+  for(const id of ['M1-compatibility-types-build','M1-ssr-hydration-browser-timezones']){
     const check=current.checks.find(row=>row.id===id);if(check?.status!=='passed')throw new Error(`${id}: ${JSON.stringify(check?.details??'missing actual output proof')}`);
   }
 }

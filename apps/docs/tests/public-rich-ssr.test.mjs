@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { renderToString, ssr } from 'solid-js/web';
+import { renderToString, ssr } from '@solidjs/web';
 import { TextList } from '@unofficial-krds/solid/text-list';
 import { Table } from '@unofficial-krds/solid/table';
 import { Link } from '@unofficial-krds/solid/link';
@@ -35,11 +35,12 @@ test('public Header search ID is optional and belongs to its own button',()=>{
 test('NativeDemoSource SSR shows a labelled excerpt with a full-file toggle and download, and full files unchanged', async () => {
   const { getViteConfig } = await import('astro/config');
   const { createServer } = await import('vite');
-  const config = await getViteConfig({ server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error' })({ mode: 'test', command: 'serve' });
+  // Not mode 'test': @solidjs/vite-plugin then resolves the browser build for DOM tests, and this is a server render.
+  const config = await getViteConfig({ server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error' })({ mode: 'development', command: 'serve' });
   const server = await createServer({ ...config, configFile: false, root: new URL('..', import.meta.url).pathname });
   try {
     const { NativeDemoSource } = await server.ssrLoadModule('/src/components/NativeDemoSource.tsx');
-    const web = await server.ssrLoadModule('solid-js/web');
+    const web = await server.ssrLoadModule('@solidjs/web');
     const base = { path: 'src/docs-preview/CatalogExamples.tsx', role: 'example', language: 'tsx', symbolOrBranch: 'TabsExample', sha256: 'a'.repeat(64), downloadUrl: '/krds/demo-sources/src/docs-preview/CatalogExamples.tsx.txt' };
     const excerpt = { startLine: 12, endLine: 40, sha256: 'b'.repeat(64), downloadUrl: '/krds/demo-sources/src/docs-preview/CatalogExamples.tsx.excerpt-1-2.txt', value: 'export function TabsExample() {}' };
     const ranged = web.renderToString(() => NativeDemoSource({ files: [{ ...base, excerpts: [excerpt] }] }));

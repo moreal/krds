@@ -18,7 +18,7 @@ if (process.versions.node !== node.version) {
   process.exit(result.status ?? 2);
 }
 
-const frameworks = ['react', 'solid', 'svelte', 'vue', 'lit', 'qwik', 'angular', 'solid-next'];
+const frameworks = ['react', 'solid', 'svelte', 'vue', 'lit', 'qwik', 'angular'];
 const [command, ...rest] = process.argv.slice(2);
 const usage = `Usage:
   drive.mjs doctor [--framework <id>]
@@ -84,7 +84,7 @@ if (command === 'cases') {
   const component = option('--component');
   const cases = manifests().filter((item) => !component || item.componentId === component);
   if (!cases.length) fail(component ? `No cases for component ${component}. Run without --component to list all.` : 'No cases found.');
-  if (component) for (const item of cases) console.log(`${item.componentId} ${item.caseId} [${item.source}: ${item.requiredFrameworks ? item.requiredFrameworks.join(', ') : 'all eight frameworks'}] ${item.expectedOutcome}`);
+  if (component) for (const item of cases) console.log(`${item.componentId} ${item.caseId} [${item.source}: ${item.requiredFrameworks ? item.requiredFrameworks.join(', ') : 'all seven frameworks'}] ${item.expectedOutcome}`);
   else for (const id of [...new Set(cases.map((item) => item.componentId))]) console.log(`${id}: ${cases.filter((item) => item.componentId === id).map((item) => item.caseId).join(', ')}`);
   process.exit(0);
 }

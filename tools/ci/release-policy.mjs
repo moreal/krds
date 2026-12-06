@@ -2,13 +2,7 @@ import {readJson} from './common.mjs';
 export const initialCandidate = readJson('tools/ci/initial-candidate.json');
 
 export function preparationArgs({dryRun}) {
-  return ['nx', 'release', `--preid=${initialCandidate.preview.preid}`, '--skip-publish', '--first-release', ...(dryRun ? ['--dry-run'] : [])];
-}
-
-export function previewChannel(version) {
-  if (version === initialCandidate.preview.sourceVersion) return 'next';
-  if (version === initialCandidate.preview.version) return initialCandidate.preview.preid;
-  throw new Error(`Unexpected initial preview version ${version}; expected the bootstrap or proposed ${initialCandidate.preview.version} prerelease`);
+  return ['nx', 'release', '--skip-publish', '--first-release', ...(dryRun ? ['--dry-run'] : [])];
 }
 
 export function assertApplySourceCommit(sourceSha, expectedSha) {

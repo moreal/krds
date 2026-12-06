@@ -1,19 +1,18 @@
 import { afterEach, expect, test } from 'vitest';
-import { cleanup, render } from '@solidjs/testing-library';
-import { createSignal, Show } from 'solid-js';
-import { given, runSiheom } from '@siheom/solid';
+import { cleanup, render } from '../render';
+import { createSignal, Errored, Show } from 'solid-js';
 import userEvent from '@testing-library/user-event';
 import * as Native from '@unofficial-krds/solid';
 
 afterEach(cleanup);
 const tick = async () => { await Promise.resolve(); await Promise.resolve(); };
-const modal = () => { expect(Native).toHaveProperty('Modal'); return (Native as any).Modal; };
+const modal = () => { expect(Native).toHaveProperty('Modal'); return Native.Modal; };
 const dialog = () => document.querySelector<HTMLElement>('[role="dialog"]')!;
 const key = (name: string, extras: KeyboardEventInit = {}) => document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true, ...extras }));
 
 test('modal has native dialog semantics, final close control and default contextual focus', async () => {
   const Modal = modal();
-  await runSiheom(given.render(() => <Modal defaultOpen title="확인" description="설명" actions={<button>확인 동작</button>}><input aria-label="입력" /></Modal>));
+  render(() => <Modal defaultOpen title="확인" description="설명" actions={<button>확인 동작</button>}><input aria-label="입력" /></Modal>);
   await tick();
   expect(dialog().getAttribute('aria-modal')).toBe('true');
   expect(document.getElementById(dialog().getAttribute('aria-labelledby')!)?.textContent).toBe('확인');
@@ -92,10 +91,9 @@ test('modal preserves previous inert and scroll states and defaults backdrop to 
 test('modal rejects controlled/default conflict and later initial focus target', async () => {
   const Modal = modal();
   expect(() => render(() => <Modal title="충돌" open defaultOpen />)).toThrow(TypeError);
-  // Initial focus validation occurs after portal mount, so error boundary catches it reactively.
+  // Initial focus validation occurs after portal mount, so an Errored boundary catches it reactively.
   let thrown: unknown;
-  const { ErrorBoundary } = await import('solid-js');
-  render(() => <ErrorBoundary fallback={error => { thrown = error; return <p>설정 오류</p>; }}><Modal title="잘못된 초점" defaultOpen initialFocusId="later"><button>첫 동작</button><button id="later">나중 동작</button></Modal></ErrorBoundary>);
+  render(() => <Errored fallback={error => { thrown = error(); return <p>설정 오류</p>; }}><Modal title="잘못된 초점" defaultOpen initialFocusId="later"><button>첫 동작</button><button id="later">나중 동작</button></Modal></Errored>);
   await tick(); expect(thrown).toBeInstanceOf(TypeError);
 });
 

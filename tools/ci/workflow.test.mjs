@@ -13,8 +13,8 @@ import {dirname, join} from 'node:path';
 // rather than importing an undeclared transitive parser or approximating YAML.
 const workflow = readYamlFile(join(root, '.github/workflows/ci.yml'));
 const stable = ['react', 'solid', 'svelte', 'vue', 'lit', 'qwik', 'angular'];
-const families = ['native-stable', 'native-shared', 'native-docs', 'native-preview'];
-const timeouts = {'select-and-check': 20, 'native-stable': 60, 'native-shared': 40, 'native-docs': 60, 'native-preview': 45, 'native-ci-result': 10};
+const families = ['native-stable', 'native-shared', 'native-docs'];
+const timeouts = {'select-and-check': 20, 'native-stable': 60, 'native-shared': 40, 'native-docs': 60, 'native-ci-result': 10};
 const steps = id => workflow.jobs[id].steps;
 const runs = id => steps(id).map(s => s.run ?? '').join('\n');
 const action = (id, name) => steps(id).find(s => s.uses === name);
@@ -133,19 +133,19 @@ test('preinstall toolchain check and final aggregation run in a source fixture w
   assertNode();
   const directory = await mkdtemp(join(tmpdir(), 'krds-ci-no-install-'));
   try {
-    for (const file of ['package.json', 'compatibility/toolchain.json', '.yarn/releases/yarn-4.14.1.cjs', 'tools/yarn.mjs', ...['common', 'check-toolchain', 'aggregate', 'partition', 'selection', 'capabilities'].map(name => `tools/ci/${name}.mjs`)]) {
+    for (const file of ['package.json', 'compatibility/toolchain.json', '.yarn/releases/yarn-4.14.1.cjs', 'tools/yarn.mjs', ...['common', 'check-toolchain', 'aggregate', 'partition', 'selection'].map(name => `tools/ci/${name}.mjs`)]) {
       await mkdir(join(directory, dirname(file)), {recursive: true});
       await copyFile(join(root, file), join(directory, file));
     }
     const sourceSha = git(['rev-parse', 'HEAD']);
     const projects = ['krds-react'];
-    const manifest = createManifest({projects, stableProjects: projects, previewProjects: [], targets: {test: projects, build: projects}, scope: {mode: 'full', reason: 'controlled CLI fixture'}, omittedProjects: [], unsupported: []}, {'krds-react': {data: {tags: ['layer:adapter', 'framework:react'], targets: {test: {}, build: {}}}}}, sourceSha);
+    const manifest = createManifest({projects, targets: {test: projects, build: projects}, scope: {mode: 'full', reason: 'controlled CLI fixture'}, unsupported: []}, {'krds-react': {data: {tags: ['layer:adapter', 'framework:react'], targets: {test: {}, build: {}}}}}, sourceSha);
     await mkdir(join(directory, 'test-results/ci'), {recursive: true});
     await writeFile(join(directory, 'test-results/ci/manifest.json'), JSON.stringify(manifest));
     await writeFile(join(directory, 'test-results/ci/needs.json'), JSON.stringify(Object.fromEntries(requiredJobs.map(id => [id, {result: 'success'}]))));
     for (const worker of manifest.workers) {
       await mkdir(join(directory, 'worker-results', worker.id), {recursive: true});
-      await writeFile(join(directory, 'worker-results', worker.id, 'worker-result.json'), JSON.stringify({schemaVersion: 1, sourceSha, selectionDigest: manifest.selectionDigest, workerId: worker.id, status: worker.pairs.length ? 'passed' : 'not-selected', pairs: worker.pairs.map(pair => ({...pair, status: 'passed'})), cache: {status: worker.cacheProjects.length ? 'passed' : 'not-selected', projects: worker.cacheProjects.map(project => ({project, status: 'passed'}))}, omittedProjects: [], unsupported: []}));
+      await writeFile(join(directory, 'worker-results', worker.id, 'worker-result.json'), JSON.stringify({schemaVersion: 1, sourceSha, selectionDigest: manifest.selectionDigest, workerId: worker.id, status: worker.pairs.length ? 'passed' : 'not-selected', pairs: worker.pairs.map(pair => ({...pair, status: 'passed'})), cache: {status: worker.cacheProjects.length ? 'passed' : 'not-selected', projects: worker.cacheProjects.map(project => ({project, status: 'passed'}))}, unsupported: []}));
     }
     const environment = {...process.env, GIT_DIR: join(root, '.git'), GIT_WORK_TREE: directory};
     for (const args of [['tools/ci/check-toolchain.mjs'], ['tools/ci/aggregate.mjs', '--manifest', 'test-results/ci/manifest.json', '--results', 'worker-results', '--needs', 'test-results/ci/needs.json']]) {

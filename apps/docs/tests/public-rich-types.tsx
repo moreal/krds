@@ -1,5 +1,5 @@
 import { Header } from '@unofficial-krds/solid/header';
-import type { JSX } from 'solid-js';
+import type { JSX } from '@solidjs/web';
 import { TextList } from '@unofficial-krds/solid/text-list';
 import { Table } from '@unofficial-krds/solid/table';
 import { Link } from '@unofficial-krds/solid/link';

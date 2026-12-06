@@ -9,7 +9,7 @@ import {snapshot} from '../compatibility/evidence.mjs';
 import {captureArtifactInventory,assertArtifactMatch} from '../compatibility/artifact-evidence.mjs';
 const root=resolve(import.meta.dirname,'../..');
 const framework=process.argv[2];
-assert.ok(['react','solid','svelte','vue','lit','solid-next'].includes(framework), 'Select a native SSR fixture');
+assert.ok(['react','solid','svelte','vue','lit'].includes(framework), 'Select a native SSR fixture');
 const browsers=(process.env.KRDS_BROWSERS??'chromium,firefox,webkit').split(',');
 const timezones=(process.env.KRDS_TIMEZONES??'UTC,Asia/Seoul,America/Los_Angeles').split(',');
 const sourceSha256=process.env.KRDS_SSR_SOURCE_SHA256??(await snapshot([framework])).sha256;
@@ -17,17 +17,16 @@ const workspace=join(root,'apps',`fixture-${framework}`), require=createRequire(
 const {build}=await import(pathToFileURL(require.resolve('vite')));
 const plugins=[];
 if(framework==='react')plugins.push((await import(pathToFileURL(require.resolve('@vitejs/plugin-react')))).default());
-if(framework==='solid-next'){const module=await import(pathToFileURL(require.resolve('@solidjs/vite-plugin')));plugins.push((module.default.default??module.default)({ssr:true}));}
-if(framework==='solid')plugins.push((await import(pathToFileURL(require.resolve('vite-plugin-solid')))).default({ssr:true}));
+if(framework==='solid'){const module=await import(pathToFileURL(require.resolve('@solidjs/vite-plugin')));plugins.push((module.default.default??module.default)({ssr:true}));}
 if(framework==='vue')plugins.push((await import(pathToFileURL(require.resolve('@vitejs/plugin-vue')))).default());
 if(framework==='svelte')plugins.push((await import(pathToFileURL(require.resolve('@sveltejs/vite-plugin-svelte')))).svelte({configFile:false}));
 const directory=resolve(process.env.KRDS_SSR_OUTPUT??join(root,'test-results/t13/ssr',framework));await mkdir(directory,{recursive:true});
-const entries=join(import.meta.dirname,framework,...(framework==='solid-next'?['native']:[]));
+const entries=join(import.meta.dirname,framework);
 // Test entries are owned centrally, while dependency resolution is owned by the
 // fixture workspace declaring the runtime/compiler. No renderer source alias.
 const resolveFixture={name:'krds-ssr-test-dependencies',enforce:'pre',async resolveId(source,importer,options){if(importer?.startsWith(entries)&&!source.startsWith('.')&&!source.startsWith('/')&&!source.startsWith('\0'))return this.resolve(source,join(workspace,'src','__t13_entry.ts'),{...options,skipSelf:true});}};
 for(const target of ['client','server']){
- const extension=['react','solid','solid-next'].includes(framework)?'tsx':'ts';
+ const extension=['react','solid'].includes(framework)?'tsx':'ts';
  await build({root:workspace,configFile:false,define:{'process.env.NODE_ENV':JSON.stringify('production')},plugins:[resolveFixture,...plugins],ssr:{noExternal:true},build:{outDir:join(directory,target),emptyOutDir:true,ssr:target==='server',minify:false,lib:{entry:join(entries,`${target}.${extension}`),formats:['es'],fileName:()=>`${target}.js`},rollupOptions:{external:id=>id.startsWith('node:')}}});
 }
 assert.equal(typeof document,'undefined');assert.equal(typeof window,'undefined');

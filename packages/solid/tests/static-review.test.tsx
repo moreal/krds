@@ -1,6 +1,7 @@
 import { afterEach, expect, test } from 'vitest';
-import { createSignal, type JSX } from 'solid-js';
-import { render } from 'solid-js/web';
+import { createSignal, flush } from 'solid-js';
+import { render, type JSX } from '@solidjs/web';
+import { withThrownErrorsHandled } from './thrown-errors';
 import * as K from '../src';
 
 const cleanups: (() => void)[] = [];
@@ -50,7 +51,7 @@ test('Spinner rejects non-finite and out-of-range determinate values', () => {
     const host = document.createElement('div');
     document.body.append(host);
     cleanups.push(() => host.remove());
-    expect(() => render(() => <K.Spinner pending={true} value={value} label="처리 중" completionMessage="완료"/>, host)).toThrow(TypeError);
+    expect(() => withThrownErrorsHandled(() => render(() => <K.Spinner pending={true} value={value} label="처리 중" completionMessage="완료"/>, host))).toThrow(TypeError);
   }
 });
 
@@ -68,6 +69,7 @@ for (const component of ['text-input', 'textarea'] as const) {
     field.setSelectionRange(4, 4);
     setValue('external committed revision');
     setId('ime-renamed');
+    flush();
     expect(field.id).toBe('ime-renamed');
     expect(field.value).toBe('입력 중');
     expect(field.selectionStart).toBe(4);
@@ -82,7 +84,7 @@ function invalid(view: () => JSX.Element) {
   document.body.append(host);
   cleanups.push(() => host.remove());
   let dispose: (() => void) | undefined;
-  expect(() => { dispose = render(view, host); }).toThrow(TypeError);
+  expect(() => withThrownErrorsHandled(() => { dispose = render(view, host); })).toThrow(TypeError);
   if (dispose) cleanups.push(dispose);
 }
 

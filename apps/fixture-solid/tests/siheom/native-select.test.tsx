@@ -1,7 +1,9 @@
 import { beforeEach, expect, test } from 'vitest';
-import { createSignal, type Component, type JSX } from 'solid-js';
-import { fireEvent, render } from '@solidjs/testing-library';
-import { assertions, given, query, runSiheom } from '@siheom/solid';
+import { page } from 'vitest/browser';
+import { createSignal, flush, type Component } from 'solid-js';
+import type { JSX } from '@solidjs/web';
+import { fireEvent } from '@testing-library/dom';
+import { render } from '../render';
 import * as Krds from '@unofficial-krds/solid';
 import { FixtureApp } from '../../src/fixture-app';
 
@@ -17,8 +19,9 @@ const settleReset = () => new Promise<void>(resolve => queueMicrotask(resolve));
 beforeEach(() => expect(NativeSelect, 'public native Solid NativeSelect').toBeTypeOf('function'));
 
 test.each(['controlled', 'form-reset'])('canonical native-select/%s exposes the real select', async caseId => {
-  await runSiheom(given.render(() => <FixtureApp componentId="native-select" caseId={caseId} />), assertions.textContent(query.status('Fixture health'), 'ready'));
-  await runSiheom(assertions.visible(query.combobox('지역')));
+  render(() => <FixtureApp componentId="native-select" caseId={caseId} />);
+  await expect.element(page.getByRole('status', { name: 'Fixture health' })).toHaveTextContent('ready');
+  await expect.element(page.getByRole('combobox', { name: '지역' })).toBeVisible();
 });
 
 test('first enabled option initializes native FormData without a callback or submission', () => {
@@ -53,10 +56,10 @@ test('controlled requests restore a declined value even when its prop never chan
   expect(new FormData(select.form!).get('region')).toBe('seoul');
   change(select, 'busan');
   expect(changes).toEqual([{ value: 'busan' }, { value: 'busan' }]);
-  setValue('busan');
+  setValue('busan'); flush();
   expect(select.value).toBe('busan');
-  setDisabled(true);
-  setValue('blocked');
+  setDisabled(true); flush();
+  setValue('blocked'); flush();
   expect(select.value).toBe('blocked');
   expect(select.disabled).toBe(true);
   expect(new FormData(select.form!).has('region')).toBe(false);
@@ -99,7 +102,7 @@ test('reset restores captured uncontrolled default and honors cancellation witho
   const view = render(() => <form onReset={e => { if (canceled) e.preventDefault(); }}><NativeSelect label="지역" name="region" options={options} defaultValue={defaultValue()} onValueChange={d => changes.push(d)} /></form>);
   const select = view.getByRole('combobox') as HTMLSelectElement;
   expect(select.value).toBe('busan');
-  setDefaultValue('seoul');
+  setDefaultValue('seoul'); flush();
   change(select, 'seoul');
   select.form!.reset();
   await settleReset();
@@ -117,7 +120,7 @@ test('controlled reset reapplies the current prop and external form association 
   const [value, setValue] = createSignal('seoul');
   const view = render(() => <><form id="external-form" /><NativeSelect form="external-form" label="지역" name="region" options={options} value={value()} onValueChange={d => changes.push(d)} /></>);
   const select = view.getByRole('combobox') as HTMLSelectElement;
-  setValue('busan');
+  setValue('busan'); flush();
   select.form!.reset();
   await settleReset();
   expect(select.value).toBe('busan');
@@ -185,6 +188,6 @@ test('preserves a valid native label while an inactive ancestor hides the field'
   const [inactive, setInactive] = createSignal(true);
   const view = render(() => <div hidden={inactive()}><NativeSelect options={options} label="지역" /></div>);
   expect(view.getByRole('combobox', { hidden: true })).toBeInTheDocument();
-  setInactive(false);
+  setInactive(false); flush();
   expect(view.getByRole('combobox', { name: '지역' })).toHaveAccessibleName('지역');
 });

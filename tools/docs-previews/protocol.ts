@@ -1,5 +1,5 @@
 /** Browser-only protocol. Transport origin/source must also be checked by the receiver. */
-export type FrameworkId = 'react' | 'solid' | 'svelte' | 'vue' | 'angular' | 'lit' | 'qwik' | 'solid-next';
+export type FrameworkId = 'react' | 'solid' | 'svelte' | 'vue' | 'angular' | 'lit' | 'qwik';
 export type PreviewIdentity = {
     version: 1;
     framework: FrameworkId;
@@ -25,7 +25,7 @@ export type PreviewInit = PreviewIdentity & {
         reducedMotion: boolean;
     };
 };
-const frameworks = ['react', 'solid', 'svelte', 'vue', 'angular', 'lit', 'qwik', 'solid-next'];
+const frameworks = ['react', 'solid', 'svelte', 'vue', 'angular', 'lit', 'qwik'];
 const identifier = /^[a-z][a-z0-9-]*$/;
 function identity(v: Record<string, unknown>): boolean { return v.version === 1 && frameworks.includes(v.framework as string) && typeof v.componentId === 'string' && identifier.test(v.componentId) && v.componentId !== 'splash-screen' && typeof v.exampleId === 'string' && identifier.test(v.exampleId) && typeof v.token === 'string' && /^[A-Za-z0-9_-]{16,128}$/.test(v.token); }
 export function parsePreviewMessage(value: unknown): PreviewMessage | null {

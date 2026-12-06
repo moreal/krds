@@ -132,47 +132,47 @@
       "status": "compiler-checked",
       "command": "node tools/yarn.mjs workspace @unofficial-krds/fixture-solid typecheck",
       "evidencePaths": [
-        "apps/docs/compiler-checkpoints/final-versions/solid/proof.json",
-        "apps/docs/compiler-checkpoints/final-versions/solid/result.json",
-        "apps/docs/compiler-checkpoints/final-versions/solid/stdout.log",
-        "apps/docs/compiler-checkpoints/final-versions/solid/stderr.log",
-        "apps/docs/compiler-checkpoints/final-versions/solid/package-build-result.json",
-        "apps/docs/compiler-checkpoints/final-versions/solid/package-build-stdout.log",
-        "apps/docs/compiler-checkpoints/final-versions/solid/package-build-stderr.log"
+        "apps/docs/compiler-checkpoints/solidjs/solid/proof.json",
+        "apps/docs/compiler-checkpoints/solidjs/solid/result.json",
+        "apps/docs/compiler-checkpoints/solidjs/solid/stdout.log",
+        "apps/docs/compiler-checkpoints/solidjs/solid/stderr.log",
+        "apps/docs/compiler-checkpoints/solidjs/solid/package-build-result.json",
+        "apps/docs/compiler-checkpoints/solidjs/solid/package-build-stdout.log",
+        "apps/docs/compiler-checkpoints/solidjs/solid/package-build-stderr.log"
       ],
       "proofInputs": [
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/proof.json",
-          "bytes": 50981,
-          "sha256": "6925fd251afe8a8a688e1a480a310aa40ec40e6c8bc58cce023f81a3b09bf1d4"
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/proof.json",
+          "bytes": 51328,
+          "sha256": "f61c7383b6228e367ebb67f1eec8d51b77e4d9789c25a917958bd3cd275dbe46"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/result.json",
-          "bytes": 423,
-          "sha256": "216f80fead653cbce427fcbb4566032bd001e2cc1c2d2250a0742ee1c8d9aa50"
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/result.json",
+          "bytes": 407,
+          "sha256": "6ec139a14715c34fabe10ab0eb1a5e9fbe8157a87bf148885f20d8f443d678f0"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/stdout.log",
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/stdout.log",
           "bytes": 0,
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/stderr.log",
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/stderr.log",
           "bytes": 0,
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/package-build-result.json",
-          "bytes": 416,
-          "sha256": "09299de67b3e7578ddb104a6cbb3cadd5adf2c101f822d07c48ea1b33a166757"
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/package-build-result.json",
+          "bytes": 400,
+          "sha256": "89b8edc5a0e21b9a26c58888113365e6971563b047086db67a4cf106dabd9be4"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/package-build-stdout.log",
-          "bytes": 8635,
-          "sha256": "72de18f4d844a41dfe7f14ef20dff7aff156c84386886e655ec7f0b7fec16db6"
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/package-build-stdout.log",
+          "bytes": 8634,
+          "sha256": "b0591f9f22507fcc4b3ac702313d842f0e084b9bb16aa3ed7e8b1874f662e2fa"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/package-build-stderr.log",
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/package-build-stderr.log",
           "bytes": 332,
           "sha256": "d5be3733d7cee4a7a6b8ff5485a6099619141ae66c0b5c9d79591f4cd2d7f23b"
         }
@@ -181,13 +181,13 @@
       "checkpointOnly": true,
       "currentCandidate": false,
       "notes": [
-        "Nx 버전 적용 완료 후 새로 만든 컴파일러 체크포인트입니다. 공개 @unofficial-krds/solid 버전은 0.1.0입니다. 소스와 보존된 명령·로그 바이트는 해시로 고정됩니다. 컴파일 성공만으로는 네이티브 동작, SSR/하이드레이션/resume, 수동 검사, 최종 릴리스 인수가 인정되지 않습니다."
+        "SolidJS 2 이식 뒤 새로 만든 컴파일러 체크포인트입니다. 공개 @unofficial-krds/solid 버전은 0.1.0입니다. 소스와 보존된 명령·로그 바이트는 해시로 고정됩니다. 컴파일 성공만으로는 네이티브 동작, SSR/하이드레이션, 수동 검사, 최종 릴리스 인수가 인정되지 않습니다."
       ]
     },
     {
       "framework": "solid",
       "sourcePath": "apps/fixture-solid/src/catalog-examples.tsx",
-      "sourceSha256": "92672a7d08d81ba64f999450da0ec3355091fabfdf211bfc44175157632b739f",
+      "sourceSha256": "23a2160a4cdaa4c057a71d71ff88f49a19c5903f392671d53ba223f58c24afc9",
       "componentIds": [
         "masthead",
         "identifier",
@@ -241,47 +241,47 @@
       "status": "compiler-checked",
       "command": "node tools/yarn.mjs workspace @unofficial-krds/fixture-solid typecheck",
       "evidencePaths": [
-        "apps/docs/compiler-checkpoints/final-versions/solid/proof.json",
-        "apps/docs/compiler-checkpoints/final-versions/solid/result.json",
-        "apps/docs/compiler-checkpoints/final-versions/solid/stdout.log",
-        "apps/docs/compiler-checkpoints/final-versions/solid/stderr.log",
-        "apps/docs/compiler-checkpoints/final-versions/solid/package-build-result.json",
-        "apps/docs/compiler-checkpoints/final-versions/solid/package-build-stdout.log",
-        "apps/docs/compiler-checkpoints/final-versions/solid/package-build-stderr.log"
+        "apps/docs/compiler-checkpoints/solidjs/solid/proof.json",
+        "apps/docs/compiler-checkpoints/solidjs/solid/result.json",
+        "apps/docs/compiler-checkpoints/solidjs/solid/stdout.log",
+        "apps/docs/compiler-checkpoints/solidjs/solid/stderr.log",
+        "apps/docs/compiler-checkpoints/solidjs/solid/package-build-result.json",
+        "apps/docs/compiler-checkpoints/solidjs/solid/package-build-stdout.log",
+        "apps/docs/compiler-checkpoints/solidjs/solid/package-build-stderr.log"
       ],
       "proofInputs": [
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/proof.json",
-          "bytes": 50981,
-          "sha256": "6925fd251afe8a8a688e1a480a310aa40ec40e6c8bc58cce023f81a3b09bf1d4"
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/proof.json",
+          "bytes": 51328,
+          "sha256": "f61c7383b6228e367ebb67f1eec8d51b77e4d9789c25a917958bd3cd275dbe46"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/result.json",
-          "bytes": 423,
-          "sha256": "216f80fead653cbce427fcbb4566032bd001e2cc1c2d2250a0742ee1c8d9aa50"
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/result.json",
+          "bytes": 407,
+          "sha256": "6ec139a14715c34fabe10ab0eb1a5e9fbe8157a87bf148885f20d8f443d678f0"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/stdout.log",
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/stdout.log",
           "bytes": 0,
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/stderr.log",
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/stderr.log",
           "bytes": 0,
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/package-build-result.json",
-          "bytes": 416,
-          "sha256": "09299de67b3e7578ddb104a6cbb3cadd5adf2c101f822d07c48ea1b33a166757"
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/package-build-result.json",
+          "bytes": 400,
+          "sha256": "89b8edc5a0e21b9a26c58888113365e6971563b047086db67a4cf106dabd9be4"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/package-build-stdout.log",
-          "bytes": 8635,
-          "sha256": "72de18f4d844a41dfe7f14ef20dff7aff156c84386886e655ec7f0b7fec16db6"
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/package-build-stdout.log",
+          "bytes": 8634,
+          "sha256": "b0591f9f22507fcc4b3ac702313d842f0e084b9bb16aa3ed7e8b1874f662e2fa"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/package-build-stderr.log",
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/package-build-stderr.log",
           "bytes": 332,
           "sha256": "d5be3733d7cee4a7a6b8ff5485a6099619141ae66c0b5c9d79591f4cd2d7f23b"
         }
@@ -290,7 +290,7 @@
       "checkpointOnly": true,
       "currentCandidate": false,
       "notes": [
-        "Nx 버전 적용 완료 후 새로 만든 컴파일러 체크포인트입니다. 공개 @unofficial-krds/solid 버전은 0.1.0입니다. 소스와 보존된 명령·로그 바이트는 해시로 고정됩니다. 컴파일 성공만으로는 네이티브 동작, SSR/하이드레이션/resume, 수동 검사, 최종 릴리스 인수가 인정되지 않습니다."
+        "SolidJS 2 이식 뒤 새로 만든 컴파일러 체크포인트입니다. 공개 @unofficial-krds/solid 버전은 0.1.0입니다. 소스와 보존된 명령·로그 바이트는 해시로 고정됩니다. 컴파일 성공만으로는 네이티브 동작, SSR/하이드레이션, 수동 검사, 최종 릴리스 인수가 인정되지 않습니다."
       ]
     },
     {

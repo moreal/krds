@@ -10,25 +10,25 @@ const sha = 'a'.repeat(40);
 const frameworks = ['react', 'solid', 'svelte', 'vue', 'lit', 'qwik', 'angular'];
 function fixture() {
   const nodes = {};
-  for (const framework of [...frameworks, 'solid-next']) for (const prefix of ['krds', 'fixture', ...(framework === 'solid-next' ? [] : ['storybook'])]) {
+  for (const framework of frameworks) for (const prefix of ['krds', 'fixture', 'storybook']) {
     const name = `${prefix}-${framework}`;
     nodes[name] = {data: {tags: [prefix === 'krds' ? 'layer:adapter' : 'layer:app', `framework:${framework}`], targets: {test: {}, build: {}}}};
   }
   for (const name of ['contracts', 'tokens', 'styles', 'assets', 'fonts', 'test-contracts']) nodes[`krds-${name}`] = {data: {tags: [`layer:${name === 'test-contracts' ? 'test' : 'shared'}`], targets: {test: {}, build: {}}}};
   nodes['krds-docs'] = {data: {tags: ['layer:app'], targets: {test: {}, build: {}}}};
   const projects = Object.keys(nodes).sort();
-  return {nodes, selection: {projects, stableProjects: projects.filter(p => !p.endsWith('solid-next')), previewProjects: projects.filter(p => p.endsWith('solid-next')), targets: {test: projects, build: projects}, scope: {mode: 'full', reason: 'test full scope'}, omittedProjects: [], unsupported: []}};
+  return {nodes, selection: {projects, targets: {test: [...projects], build: [...projects]}, scope: {mode: 'full', reason: 'test full scope'}, unsupported: []}};
 }
 function manifest() { const {nodes, selection} = fixture(); assert.equal(typeof partition.createManifest, 'function'); return partition.createManifest(selection, nodes, sha); }
-function results(m) { return m.workers.map(w => ({schemaVersion: 1, sourceSha: sha, selectionDigest: m.selectionDigest, workerId: w.id, status: w.pairs.length ? 'passed' : 'not-selected', pairs: w.pairs.map(p => ({...p, status: 'passed'})), cache: {status: w.cacheProjects.length ? 'passed' : 'not-selected', projects: w.cacheProjects.map(project => ({project, status: 'passed'}))}, omittedProjects: m.omittedProjects, unsupported: m.unsupported})); }
-const needs = () => Object.fromEntries(['select-and-check', 'native-stable', 'native-shared', 'native-docs', 'native-preview'].map(id => [id, {result: 'success'}]));
+function results(m) { return m.workers.map(w => ({schemaVersion: 1, sourceSha: sha, selectionDigest: m.selectionDigest, workerId: w.id, status: w.pairs.length ? 'passed' : 'not-selected', pairs: w.pairs.map(p => ({...p, status: 'passed'})), cache: {status: w.cacheProjects.length ? 'passed' : 'not-selected', projects: w.cacheProjects.map(project => ({project, status: 'passed'}))}, unsupported: m.unsupported})); }
+const needs = () => Object.fromEntries(['select-and-check', 'native-stable', 'native-shared', 'native-docs'].map(id => [id, {result: 'success'}]));
 
-test('graph tags assign every selected pair exactly once across seven stable lanes, shared, docs and preview', () => {
+test('graph tags assign every selected pair exactly once across seven framework lanes, shared and docs', () => {
   const m = manifest();
-  assert.deepEqual(m.workers.map(w => w.id), ['stable-react', 'stable-solid', 'stable-svelte', 'stable-vue', 'stable-lit', 'stable-qwik', 'stable-angular', 'shared', 'docs', 'preview']);
-  assert.equal(m.expectedPairs.length, 60);
-  assert.deepEqual(m.workers.find(w => w.id === 'preview').cacheProjects, ['fixture-solid-next', 'krds-solid-next']);
-  assert.deepEqual(m.workers.find(w => w.id === 'docs').pairs, [{channel: 'stable', project: 'krds-docs', target: 'test'}, {channel: 'stable', project: 'krds-docs', target: 'build'}]);
+  assert.deepEqual(m.workers.map(w => w.id), ['stable-react', 'stable-solid', 'stable-svelte', 'stable-vue', 'stable-lit', 'stable-qwik', 'stable-angular', 'shared', 'docs']);
+  assert.equal(m.expectedPairs.length, 56);
+  assert.deepEqual(m.workers.find(w => w.id === 'stable-solid').cacheProjects, ['fixture-solid', 'krds-solid', 'storybook-solid']);
+  assert.deepEqual(m.workers.find(w => w.id === 'docs').pairs, [{project: 'krds-docs', target: 'test'}, {project: 'krds-docs', target: 'build'}]);
   assert.equal(partition.validateManifest(m, sha), m);
   const {nodes, selection} = fixture();
   assert.deepEqual(partition.createManifest({...selection, projects: [...selection.projects].reverse()}, nodes, sha), m);
@@ -44,8 +44,8 @@ test('unknown names, framework tags, duplicate ownership and inconsistent graph 
     ({nodes}) => { delete nodes['krds-react'].data.targets.test; },
     ({selection}) => { selection.targets.test.push('krds-react'); },
     ({selection}) => { selection.targets.test.pop(); },
-    ({selection}) => { selection.stableProjects.push('krds-solid-next'); },
-    ({nodes, selection}) => { nodes.mystery = {data: {tags: ['layer:shared'], targets: {test: {}}}}; selection.projects.push('mystery'); selection.stableProjects.push('mystery'); selection.targets.test.push('mystery'); },
+    ({nodes, selection}) => { nodes['krds-future'] = {data: {tags: ['layer:adapter', 'framework:future'], targets: {test: {}}}}; selection.projects.push('krds-future'); selection.targets.test.push('krds-future'); },
+    ({nodes, selection}) => { nodes.mystery = {data: {tags: ['layer:shared'], targets: {test: {}}}}; selection.projects.push('mystery'); selection.targets.test.push('mystery'); },
   ]) { const f = fixture(); mutate(f); assert.throws(() => partition.createManifest(f.selection, f.nodes, sha)); }
 });
 
@@ -62,33 +62,19 @@ test('workers reject source SHA, digest, malformed records, duplicate pair, work
   ]) { const x = structuredClone(m); mutate(x); assert.throws(() => partition.validateManifest(x, sha)); }
 });
 
-test('supported quarantine metadata and required alternatives survive partition, invented omissions fail', () => {
-  const f = fixture();
-  const ci = {status: 'quarantined-unsupported-preview', project: 'storybook-solid-next', reason: 'upstream preview unavailable', requiredAlternativeTargets: {'krds-solid-next': ['build', 'typecheck'], 'fixture-solid-next': ['build', 'typecheck', 'contract']}};
-  f.selection.unsupported = [{framework: 'solid-next', storybook: {status: 'pending-preview-validation', ci}}];
-  f.selection.omittedProjects = [{project: ci.project, capability: 'storybook', status: ci.status, reason: ci.reason}];
-  f.nodes[ci.project] = {data: {tags: ['layer:app', 'framework:solid-next'], targets: {}, metadata: {capabilityStatus: ci.status}}};
-  for (const [project, targets] of Object.entries(ci.requiredAlternativeTargets)) for (const target of targets) { f.nodes[project].data.targets[target] = {}; (f.selection.targets[target] ??= []).push(...(f.selection.targets[target]?.includes(project) ? [] : [project])); }
-  const m = partition.createManifest(f.selection, f.nodes, sha);
-  assert.deepEqual(m.omittedProjects, f.selection.omittedProjects);
-  assert.deepEqual(m.unsupported, f.selection.unsupported);
-  f.selection.omittedProjects[0].reason = 'unreviewed omission';
-  assert.throws(() => partition.createManifest(f.selection, f.nodes, sha));
-});
-
 test('explicit empty lanes succeed only with not-selected evidence and no cache invocation', async () => {
   const f = fixture(); const names = ['krds-react'];
-  f.selection = {...f.selection, projects: names, stableProjects: names, previewProjects: [], targets: {test: names, build: names}};
+  f.selection = {...f.selection, projects: names, targets: {test: names, build: names}};
   const m = partition.createManifest(f.selection, f.nodes, sha);
   const all = results(m);
   assert.equal(aggregation.aggregateResults(m, all, needs(), sha).status, 'passed');
   const temp = mkdtempSync(join(tmpdir(), 'krds-worker-'));
   try {
-    const out = await worker.runWorker(m, 'preview', {sourceSha: sha, resultPath: join(temp, 'worker-result.json'), budgetMs: 1000, runner: () => { throw new Error('empty worker ran a command'); }});
+    const out = await worker.runWorker(m, 'stable-vue', {sourceSha: sha, resultPath: join(temp, 'worker-result.json'), budgetMs: 1000, runner: () => { throw new Error('empty worker ran a command'); }});
     assert.equal(out.status, 'not-selected');
     assert.equal(JSON.parse(readFileSync(join(temp, 'worker-result.json'))).status, 'not-selected');
   } finally { rmSync(temp, {recursive: true, force: true}); }
-  all.find(r => r.workerId === 'preview').status = 'passed';
+  all.find(r => r.workerId === 'stable-vue').status = 'passed';
   assert.equal(aggregation.aggregateResults(m, all, needs(), sha).status, 'failed');
 });
 
@@ -98,19 +84,19 @@ test('aggregation rejects missing/duplicate/unexpected artifacts and incomplete/
     all => all.pop(), all => all.push(all[0]), all => all.push({...all[0], workerId: 'intruder'}),
     all => { all[0].pairs.pop(); }, all => { all[0].pairs.push(all[0].pairs[0]); }, all => { all[0].pairs[0].status = 'failed'; },
     all => { all[0].cache.projects.pop(); }, all => { all[0].cache.projects.push(all[0].cache.projects[0]); }, all => { all[0].cache.status = 'failed'; },
-    all => { all[0].sourceSha = 'b'.repeat(40); }, all => { all[0].selectionDigest = 'wrong'; }, all => { all[0].omittedProjects = [{project: 'made-up'}]; },
+    all => { all[0].sourceSha = 'b'.repeat(40); }, all => { all[0].selectionDigest = 'wrong'; }, all => { all[0].unsupported = [{framework: 'made-up'}]; },
     all => { all[0].status = 'not-selected'; }, all => { all[0].cache.projects[0].status = 'failed'; },
   ]) { const all = results(m); mutate(all); assert.equal(aggregation.aggregateResults(m, all, needs(), sha).status, 'failed'); }
 });
 
-test('aggregation requires exact successful job conclusions and keeps mandatory preview failure independent', () => {
+test('aggregation requires exact successful job conclusions and every worker pair to pass', () => {
   const m = manifest();
-  for (const status of ['failure', 'cancelled', 'skipped', 'timed_out', undefined]) { const n = needs(); n['native-preview'].result = status; assert.equal(aggregation.aggregateResults(m, results(m), n, sha).status, 'failed'); }
+  for (const status of ['failure', 'cancelled', 'skipped', 'timed_out', undefined]) { const n = needs(); n['native-docs'].result = status; assert.equal(aggregation.aggregateResults(m, results(m), n, sha).status, 'failed'); }
   const missing = needs(); delete missing['select-and-check']; assert.equal(aggregation.aggregateResults(m, results(m), missing, sha).status, 'failed');
   const extra = needs(); extra.unexpected = {result: 'success'}; assert.equal(aggregation.aggregateResults(m, results(m), extra, sha).status, 'failed');
-  const all = results(m); all.find(r => r.workerId === 'preview').pairs[0].status = 'timed-out';
+  const all = results(m); all.find(r => r.workerId === 'stable-solid').pairs[0].status = 'timed-out';
   const out = aggregation.aggregateResults(m, all, needs(), sha);
-  assert.equal(out.status, 'failed'); assert.equal(out.stable.status, 'passed'); assert.equal(out.preview.status, 'failed');
+  assert.equal(out.status, 'failed'); assert.match(out.errors.join('\n'), /stable-solid/);
 });
 
 test('worker streams bounded Nx groups, isolates complete Lit test, continues failures and records incremental ledgers', async () => {
@@ -165,7 +151,7 @@ test('manifest structural ownership and coverage checks still reject evidence wi
     x => { x.workers[0].pairs.push(x.workers.at(-1).pairs.pop()); },
     x => { x.workers[0].cacheProjects.push('krds-vue'); },
     x => { x.expectedPairs[0].project = 'unrecognized'; },
-    x => { x.expectedPairs[0].channel = 'preview'; },
+    x => { x.expectedPairs[0].channel = 'stable'; },
     x => { x.expectedPairs.push(x.expectedPairs[0]); },
   ]) {
     const x = structuredClone(m); mutate(x);

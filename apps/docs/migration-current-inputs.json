@@ -26,10 +26,6 @@
       "reason": "Native docs preview workspace scripts: adds the dedicated docs-preview:local build (and, where present, scoped ordinary-output cleanup) without changing dependencies, versions or the ordinary build:local output."
     },
     {
-      "sourcePath": "apps/fixture-solid-next/package.json",
-      "reason": "Native docs preview workspace scripts: adds the dedicated docs-preview:local build (and, where present, scoped ordinary-output cleanup) without changing dependencies, versions or the ordinary build:local output."
-    },
-    {
       "sourcePath": "apps/fixture-solid/package.json",
       "reason": "Native docs preview workspace scripts: adds the dedicated docs-preview:local build (and, where present, scoped ordinary-output cleanup) without changing dependencies, versions or the ordinary build:local output."
     },
@@ -67,11 +63,11 @@
     },
     {
       "sourcePath": "specs/components/tutorial-panel.md",
-      "reason": "Independent specification wording added alongside the attributed KRDS reference: overview versus single-task view rule, expanded anatomy part/state names (tab, start, task-toggle, step, selected) and the back-to-overview label. Existing KRDS-derived content and attribution unchanged. Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Independent specification wording added alongside the attributed KRDS reference: overview versus single-task view rule, expanded anatomy part/state names (tab, start, task-toggle, step, selected) and the back-to-overview label. Existing KRDS-derived content and attribution unchanged. Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/bottom-sheet.md",
-      "reason": "Independent specification wording added alongside the attributed KRDS reference: handle naming and anatomy order (focusable “시트 닫기” type=button handle, close/drag reasons). Existing KRDS-derived content and attribution unchanged. Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Independent specification wording added alongside the attributed KRDS reference: handle naming and anatomy order (focusable “시트 닫기” type=button handle, close/drag reasons). Existing KRDS-derived content and attribution unchanged. Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "compliance/provenance.json",
@@ -83,27 +79,27 @@
     },
     {
       "sourcePath": "specs/components/README.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/accessible-media.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/accordion.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/back-button.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/badge.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/breadcrumb.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/button.md",
@@ -115,23 +111,23 @@
     },
     {
       "sourcePath": "specs/components/carousel.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/checkbox.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/coach-mark.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/contextual-help.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/critical-alert.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/date-input.md",
@@ -139,59 +135,59 @@
     },
     {
       "sourcePath": "specs/components/disclosure.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/fab.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/favicon.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/file-upload.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/footer.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/header.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/help-panel.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/identifier.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/image.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/in-page-navigation.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/language-switcher.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/link.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/main-menu.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/masthead.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/modal.md",
@@ -203,59 +199,59 @@
     },
     {
       "sourcePath": "specs/components/pagination.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/quantity-toggle.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/radio-group.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/range-slider.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/resize.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/side-navigation.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/skip-link.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/snackbar.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/spinner.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/step-indicator.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/structured-list.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/switch.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/tab-bar.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/table.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/tabs.md",
@@ -263,35 +259,67 @@
     },
     {
       "sourcePath": "specs/components/tag.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/text-input.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/text-list.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/textarea.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/toast.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/tooltip.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/tts.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
     },
     {
       "sourcePath": "specs/components/visually-hidden.md",
-      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
+      "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed."
+    },
+    {
+      "sourcePath": "apps/fixture-solid/src/catalog-examples.tsx",
+      "reason": "SolidJS 2 port (2026-12-06): the 48 catalog examples moved to solid-js 2.0.4 and @solidjs/web APIs; the SolidJS compiler checkpoint in apps/docs/compiler-checkpoints/solidjs/solid binds these new bytes."
+    },
+    {
+      "sourcePath": "apps/fixture-solid/src/main.tsx",
+      "reason": "SolidJS 2 port (2026-12-06): the fixture entry renders and hydrates with @solidjs/web; fixture behavior and catalog coverage are unchanged."
+    },
+    {
+      "sourcePath": "docs/compatibility/solid.md",
+      "reason": "SolidJS 2 (2026-12-06): rewritten as the user guide for the single SolidJS package: peers solid-js and @solidjs/web, usage, SSR and hydration notes."
+    },
+    {
+      "sourcePath": "packages/solid/package.json",
+      "reason": "SolidJS 2 port (2026-12-06): peers move to solid-js ^2.0.4 and @solidjs/web ^2.0.4 with the matching compiler toolchain; version, name and export map are unchanged."
+    },
+    {
+      "sourcePath": "apps/fixture-lit/src/full-catalog.ts",
+      "reason": "Single SolidJS adapter (2026-12-06): the story recipe no longer carries the removed previewFrameworks field; mounting and catalog cases are unchanged."
+    },
+    {
+      "sourcePath": "catalog/components.json",
+      "reason": "Single SolidJS adapter (2026-12-06): the removed second Solid adapter drops out of each component's implementation-owner map; component identities, sources and hashes are unchanged."
+    },
+    {
+      "sourcePath": "compliance/license-policy.json",
+      "reason": "Single SolidJS adapter (2026-12-06): license hashes follow the current lock graph: SolidJS 2.0.4 runtime, renderer, signals, compiler, Vite plugin and seroval records added; the older Solid runtime, release-candidate and removed test-tool records dropped."
+    },
+    {
+      "sourcePath": "packages/contracts/src/types.ts",
+      "reason": "Single SolidJS adapter (2026-12-06): FrameworkId no longer includes the removed second Solid adapter id, so the separate stable-framework alias and preview flag are gone; component contracts are unchanged."
     }
   ]
 }

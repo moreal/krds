@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import solid from 'vite-plugin-solid';
+import solid from '@solidjs/vite-plugin';
 import manifest from './package.json' with { type: 'json' };
 import { existsSync } from 'node:fs';
 const componentIds = Object.keys(manifest.exports).filter(key => key !== '.' && key !== './provider').map(key => key.slice(2));

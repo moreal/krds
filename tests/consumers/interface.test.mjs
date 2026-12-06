@@ -6,24 +6,23 @@ import { sourceSnapshot, scopePackageIds, artifactSetHash } from './scopes.mjs';
 import { captureStep, validateStep, evidenceRef, validateRef } from './evidence.mjs';
 import { node } from './lib.mjs';
 
-test('stable complete source inventory survives isolated preview changes and detects added stable files', async()=>{
+test('stable complete source inventory detects added stable files', async()=>{
  const baseRoot=await mkdtemp('/private/tmp/krds-scope-unit-');
  try{
   for(const id of scopePackageIds('all')){await mkdir(join(baseRoot,'packages',id,'src'),{recursive:true});await writeFile(join(baseRoot,'packages',id,'package.json'),JSON.stringify({name:`@unofficial-krds/${id}`,version:'0.0.0'}));await writeFile(join(baseRoot,'packages',id,'src/index.ts'),id);}
   for(const name of ['package.json','.yarnrc.yml','tsconfig.base.json','LICENSE.md','ATTRIBUTION.md','compliance/license-policy.json','compliance/provenance.schema.json','tools/distribution-provenance.mjs','upstream/krds/raw/kit/tokens/transformed_tokens.json','upstream/krds/raw/kit/tokens/figma_token.json','yarn.lock','compatibility/toolchain.json','compatibility/frameworks.json','compliance/provenance.json','compliance/project-identity.json','tools/yarn.mjs','tools/check-node.mjs','tools/build.mjs','tools/generate-notices.mjs','tools/verify-licenses.mjs','.yarn/releases/yarn-4.14.1.cjs']){await mkdir(join(baseRoot,name,'..'),{recursive:true});await writeFile(join(baseRoot,name),name.endsWith('.json')?(name.endsWith('provenance.json')?'[]':'{}'):'fixture source');}
-  const stable=await sourceSnapshot({baseRoot,scope:'stable'}),preview=await sourceSnapshot({baseRoot,scope:'preview'});
-  await writeFile(join(baseRoot,'packages/solid-next/src/extra.ts'),'preview edit');
+  const stable=await sourceSnapshot({baseRoot,scope:'stable'});
   assert.deepEqual(await sourceSnapshot({baseRoot,scope:'stable'}),stable);
-  assert.notDeepEqual(await sourceSnapshot({baseRoot,scope:'preview'}),preview);
-  await rm(join(baseRoot,'packages/solid-next'),{recursive:true});assert.deepEqual(await sourceSnapshot({baseRoot,scope:'stable'}),stable);
   await writeFile(join(baseRoot,'packages/react/src/added.ts'),'new stable source');assert.notDeepEqual(await sourceSnapshot({baseRoot,scope:'stable'}),stable);
  }finally{await rm(baseRoot,{recursive:true,force:true});}
 });
 
-test('stable artifact binding does not include unavailable or changed preview candidates',()=>{
+test('the candidate set has one scope of seven native packages and no preview scope',()=>{
+ assert.deepEqual(scopePackageIds('stable'),scopePackageIds('all'));assert.equal(scopePackageIds('all').length,12);
+ assert.throws(()=>scopePackageIds('preview'),/Unknown scope/);
  const packages=scopePackageIds('all').map(id=>({name:`@unofficial-krds/${id}`,version:'0.0.0',sha256:'a'.repeat(64),normalizedContentSha256:'b'.repeat(64),packedManifest:{name:`@unofficial-krds/${id}`,version:'0.0.0'},files:[]}));
- const stable=artifactSetHash({packages},'stable');const changed=structuredClone(packages);changed.find(p=>p.name.endsWith('/solid-next')).sha256='c'.repeat(64);
- assert.equal(artifactSetHash({packages:changed},'stable'),stable);assert.equal(artifactSetHash({packages:changed.filter(p=>!p.name.endsWith('/solid-next'))},'stable'),stable);assert.notEqual(artifactSetHash({packages:changed},'all'),artifactSetHash({packages},'all'));
+ const changed=structuredClone(packages);changed.find(p=>p.name.endsWith('/solid')).sha256='c'.repeat(64);
+ assert.notEqual(artifactSetHash({packages:changed},'stable'),artifactSetHash({packages},'stable'));
 });
 
 test('actual captured command receipt rejects changed logs, command identity, and nonzero execution',async()=>{

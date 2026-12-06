@@ -1,8 +1,7 @@
 import { afterEach, expect, test } from 'vitest';
-import { render } from 'solid-js/web';
-import type { JSX } from 'solid-js';
+import { render, type JSX } from '@solidjs/web';
 import { page, userEvent } from 'vitest/browser';
-import { TutorialPanel } from '../src';
+import { TutorialPanel } from '../src/components/tutorial-panel';
 
 const cleanups: (() => unknown)[] = [];
 afterEach(async () => { for (const dispose of cleanups.splice(0)) await dispose(); });

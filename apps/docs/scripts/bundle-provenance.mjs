@@ -1,6 +1,7 @@
 import {readFileSync,existsSync} from 'node:fs';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {dirname,resolve,relative} from 'node:path';
+import {createRequire} from 'node:module';
 
 // Audit real client chunks without emitting another deployed asset. Astro also
 // injects its own island runtime inline, so preserve its original notice too.
@@ -25,7 +26,8 @@ export function bundleProvenance() {
     dependencies.get(key).modules.push(relative(directory,path));
    }
   }
-  if(!dependencies.has('astro@7.4.4'))dependencies.set('astro@7.4.4',{name:'astro',version:'7.4.4',modules:['runtime/client/astro-island (inline runtime)']});
+  const astro=JSON.parse(readFileSync(createRequire(import.meta.url).resolve('astro/package.json'),'utf8')),island=`astro@${astro.version}`;
+  if(!dependencies.has(island))dependencies.set(island,{name:'astro',version:astro.version,modules:['runtime/client/astro-island (inline runtime)']});
   const records=[...dependencies.values()].sort((a,b)=>a.name.localeCompare(b.name,'en')).map(record=>({...record,modules:[...new Set(record.modules)].sort()}));
   const directory=resolve(import.meta.dirname,'../.astro');await mkdir(directory,{recursive:true});await writeFile(resolve(directory,'client-dependencies.json'),JSON.stringify(records,null,2)+'\n');
  }};

@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 import { afterEach, expect, test } from 'vitest';
-import { createSignal, type JSX } from 'solid-js';
-import { render } from 'solid-js/web';
+import { createSignal } from 'solid-js';
+import { render, type JSX } from '@solidjs/web';
 import { MainMenu } from '../src/components/main-menu';
 import { Modal } from '../src/components/modal';
 import { page, userEvent } from 'vitest/browser';

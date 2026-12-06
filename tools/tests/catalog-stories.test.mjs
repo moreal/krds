@@ -16,7 +16,7 @@ test('catalog story selection is explicit344 distinct frozen states and never ch
  assert.throws(()=>selectCatalogStories({cases:[]},options),/Zero required/);
  assert.throws(()=>selectCatalogStories({cases:[selected[0],selected[0]]},options),/Duplicate/);
  assert.throws(()=>selectCatalogStories({cases:[{...selected[0],id:'foreign--story'}]},options),/Frozen catalog ID/);
- for(const args of [['--catalog','--probe','--framework','vue'],['--case','information','--framework','vue'],['--catalog','--framework','solid-next']])assert.throws(()=>selectOptions(args,'story'));
+ for(const args of [['--catalog','--probe','--framework','vue'],['--case','information','--framework','vue'],['--catalog','--framework','preact']])assert.throws(()=>selectOptions(args,'story'));
 });
 test('required native story index must contain every exact story ID as a real story, not docs or aliases',()=>{
  const selected=selectCatalogStories(manifest,{component:'toast',caseId:'information'}),story=selected[0];

@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { render } from 'solid-js/web';
-import { createSignal, type JSX } from 'solid-js';
+import { render, type JSX } from '@solidjs/web';
+import { createSignal, flush } from 'solid-js';
 import * as K from '../src';
 const cleanups: (() => void)[] = [];
 afterEach(() => { cleanups.splice(0).forEach(cleanup => cleanup()); });
@@ -65,7 +65,7 @@ test('TutorialPanel overview lists every task without back; the task view replac
     mount(() => <K.TutorialPanel tasks={multiTasks} activeTaskId={task()} activeStepId={step()} defaultRunning={false} defaultOpen={true} defaultActivePanel="tutorial" startActionId="tutorial-start" onTaskChange={detail => { changes.push(detail); setStep(null); setTask(detail.id); }} onStepChange={detail => setStep(detail.id)}/>);
     expect(listedTasks(), 'overview lists all tasks').toEqual(['예제 신청하기', '신청 내역 확인']);
     expect(tutorialPart('back'), 'no back on the overview').toEqual([]);
-    setTask('apply'); setStep('two');
+    setTask('apply'); setStep('two'); flush();
     expect(listedTasks(), 'task view lists only the active task').toEqual(['예제 신청하기']);
     expect(tutorialPart('back').map(node => node.textContent?.trim()), 'one back control labelled 작업 목록 in the task view').toEqual(['작업 목록']);
     await userEvent.click(tutorialPart('back')[0]!);

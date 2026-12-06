@@ -35,8 +35,8 @@ test('release emits every accepted CI selector once, without a second broad Chro
   const steps=api.releaseSteps(options), recipes=steps.filter(s=>s.recipe?.startsWith('ci:')).map(s=>s.recipe);
   const expected=['install','workspace','catalog','coverage','selection','affected','targets','cache'].map(id=>`ci:${id}`);
   for(const id of ['solid','react','svelte','vue','lit','qwik','angular']) for(const tool of ['contracts','stories']) for(const mode of ['pilot','catalog']) expected.push(`ci:${tool}:${id}:${mode}`);
-  for(const id of ['solid','react','svelte','vue','qwik','angular']) expected.push(`ci:siheom:${id}`);
-  assert.equal(recipes.length,42); assert.deepEqual([...recipes].sort(),expected.sort());
+  for(const id of ['react','svelte','vue','qwik','angular']) expected.push(`ci:siheom:${id}`);
+  assert.equal(recipes.length,41); assert.deepEqual([...recipes].sort(),expected.sort());
   for(const recipe of recipes){const step=steps.find(s=>s.recipe===recipe);assert.ok(step.args.includes('--execute'));assert.equal(step.args[0],'tools/release-evidence/record.mjs');}
   const additional=steps.filter(s=>s.args[0]==='tools/yarn.mjs' && ['test:contract','test:stories'].includes(s.args[1]));
   assert.equal(additional.length,8);
@@ -46,9 +46,9 @@ test('release emits every accepted CI selector once, without a second broad Chro
 test('source-before, all broad writers, final candidate and native captures stay ordered', () => {
   assert.equal(typeof api.releaseSteps,'function');
   const steps=api.releaseSteps(options), at=id=>steps.findIndex(s=>s.id===id);
-  for(const [before,after] of [['ci:install','phase'],['phase','ci:workspace'],['ci:selection','ci:targets'],['ci:targets','ci:cache'],['compatibility','ssr-stable'],['ssr-stable','ssr-preview'],['ssr-preview','pack'],['pack','candidate'],['candidate','ci:contracts:solid:pilot'],['preview-build','final-output-check'],['consumers','final-output-check'],['final-output-check','assemble-ci']]) assert.ok(at(before)>=0&&at(before)<at(after),`${before} before ${after}`);
+  for(const [before,after] of [['ci:install','phase'],['phase','ci:workspace'],['ci:selection','ci:targets'],['ci:targets','ci:cache'],['compatibility','ssr-stable'],['ssr-stable','pack'],['pack','candidate'],['candidate','ci:contracts:solid:pilot'],['docs-browser','final-output-check'],['consumers','final-output-check'],['final-output-check','assemble-ci']]) assert.ok(at(before)>=0&&at(before)<at(after),`${before} before ${after}`);
   assert.deepEqual(steps.find(s=>s.id==='pack').args,['tools/yarn.mjs','pack:all','--build']);
-  assert.deepEqual(steps.find(s=>s.id==='ssr-preview').args,['tools/run-ssr-tests.mjs','--framework','solid-next']);
+  assert.ok(!steps.some(s=>s.id.startsWith('ssr-')&&s.id!=='ssr-stable'));
   assert.equal(steps.find(s=>s.id==='ssr-stable').environment.KRDS_SSR_REPORT_DIR,options.ssrDirectory+'-stable');
   const qwik=steps.find(s=>s.id==='patterns-qwik');
   assert.equal(qwik.args[qwik.args.indexOf('--artifact')+1],options.ssrDirectory+'-stable/qwik/production-inputs');
@@ -59,7 +59,7 @@ test('all machine and human kinds use existing assembly, forwarding only supplie
   const extras={patterns:'test-results/real-pattern-review.json',documentation:'test-results/real-doc-review.json',manualAccessibility:'test-results/real-sessions.json',independentReview:'test-results/real-release-review.json'};
   const steps=api.releaseSteps({...options,extras});
   assert.equal(steps.filter(s=>s.recipe==='patterns').length,7);
-  for(const kind of ['patterns','documentation','preview','ci','manualAccessibility','independentReview']){
+  for(const kind of ['patterns','documentation','ci','manualAccessibility','independentReview']){
     const step=steps.find(s=>s.id===`assemble-${kind}`);assert.ok(!step.stopOnFailure);assert.deepEqual(step.dependsOn,['final-output-check']);assert.equal(step.args[0],'tools/release-evidence/assemble.mjs');
     assert.equal(step.args.includes('--extras'),Boolean(extras[kind]));if(extras[kind])assert.equal(step.args[step.args.indexOf('--extras')+1],extras[kind]);
   }
@@ -83,22 +83,22 @@ test('coverage failure preserves its result and continues independent build SSR 
   const attempted=[];
   const result=await api.runSteps(api.releaseSteps(options),step=>{attempted.push(step.id);return {exitCode:step.id==='ci:coverage'?7:0,signal:null};});
   assert.equal(result.exitCode,7);assert.equal(result.results.find(row=>row.id==='ci:coverage').exitCode,7);
-  for(const id of ['ci:selection','ci:targets','ci:cache','compatibility','ssr-stable','ssr-preview','pack','ci:contracts:solid:pilot','patterns-qwik','docs-browser','preview-contracts','consumers'])assert.ok(attempted.includes(id),id);
+  for(const id of ['ci:selection','ci:targets','ci:cache','compatibility','ssr-stable','pack','ci:contracts:solid:pilot','patterns-qwik','docs-browser','consumers'])assert.ok(attempted.includes(id),id);
 });
 
-test('framework and docs failures leave other frameworks docs preview and consumers independently runnable', async () => {
+test('framework and docs failures leave other frameworks docs and consumers independently runnable', async () => {
   const attempted=[];
   const failed=new Map([['ci:contracts:solid:pilot',5],['docs-tests',8]]);
   const result=await api.runSteps(api.releaseSteps(options),step=>{attempted.push(step.id);return {exitCode:failed.get(step.id)??0,signal:null};});
   assert.equal(result.exitCode,5);assert.equal(result.results.find(row=>row.id==='docs-tests').exitCode,8);
-  for(const id of ['ci:contracts:solid:catalog','ci:contracts:react:pilot','stories-webkit-catalog','patterns-angular','docs-browser','preview-contracts','consumers','final-output-check','assemble-ci','assemble-documentation'])assert.ok(attempted.includes(id),id);
+  for(const id of ['ci:contracts:solid:catalog','ci:contracts:react:pilot','stories-webkit-catalog','patterns-angular','docs-browser','consumers','final-output-check','assemble-ci','assemble-documentation'])assert.ok(attempted.includes(id),id);
 });
 
 test('missing actual prerequisites block their dependents while independent producer branches continue', async () => {
   for(const [failure,blocked,unaffected] of [
     ['ci:selection',['ci:targets','ci:cache','final-output-check','assemble-ci'],['compatibility','ssr-stable','pack','docs-tests']],
-    ['pack',['tarballs','candidate','ci:contracts:solid:pilot','patterns-solid','consumers','final-output-check','assemble-ci'],['contract-firefox-pilot','ssr-preview']],
-    ['browsers',['ssr-stable','ci:contracts:react:catalog','docs-browser','preview-contracts'],['compatibility','pack','docs-tests','preview-types']],
+    ['pack',['tarballs','candidate','ci:contracts:solid:pilot','patterns-solid','consumers','final-output-check','assemble-ci'],['contract-firefox-pilot','ssr-stable']],
+    ['browsers',['ssr-stable','ci:contracts:react:catalog','docs-browser'],['compatibility','pack','docs-tests']],
   ]){
     const attempted=[];
     const result=await api.runSteps(api.releaseSteps(options),step=>{attempted.push(step.id);return {exitCode:step.id===failure?4:0,signal:null};});
@@ -113,7 +113,7 @@ test('installation and source guards stop the run and failed final-output guards
     const attempted=[];
     const result=await api.runSteps(api.releaseSteps(options),step=>{attempted.push(step.id);return {exitCode:step.id===failure?6:0,signal:null};});
     assert.equal(result.exitCode,6);assert.equal(attempted.at(-1),failure);
-    assert.ok(!attempted.includes('assemble-ci'));assert.ok(!attempted.includes('assemble-preview'));
+    assert.ok(!attempted.includes('assemble-ci'));assert.ok(!attempted.includes('assemble-documentation'));
   }
 });
 
@@ -126,10 +126,10 @@ test('final output check rejects changed bytes, changed candidate and incomplete
     const {inventory}=await import('../release-evidence/producers.mjs');
     const target={producedArtifacts:await inventory(root,['packages/react/dist'],{outputs:true})};
     const before={candidate:{sourceCommit:'a'.repeat(40),lockfileSha256:'b'.repeat(64),artifactManifestSha256:'c'.repeat(64)}};
-    const current={...before,checks:['M1-compatibility-types-build','M2-compatibility-types-build','M1-ssr-hydration-browser-timezones','M2-ssr-hydration-browser-timezones'].map(id=>({id,status:'passed'}))};
+    const current={...before,checks:['M1-compatibility-types-build','M1-ssr-hydration-browser-timezones'].map(id=>({id,status:'passed'}))};
     await api.validateFinalOutputs(root,before,current,target);
     await assert.rejects(()=>api.validateFinalOutputs(root,before,{...current,candidate:{...before.candidate,artifactManifestSha256:'d'.repeat(64)}},target),/candidate.*changed/i);
-    await assert.rejects(()=>api.validateFinalOutputs(root,before,{...current,checks:current.checks.slice(0,3)},target),/M2-ssr/);
+    await assert.rejects(()=>api.validateFinalOutputs(root,before,{...current,checks:current.checks.slice(0,1)},target),/M1-ssr/);
     await writeFile(join(root,'packages/react/dist/index.js'),'changed');
     await assert.rejects(()=>api.validateFinalOutputs(root,before,current,target),/stale|incomplete/);
   }finally{await rm(root,{recursive:true,force:true});}
@@ -140,10 +140,10 @@ test('index merge includes only supplied successful fragments that pass current 
   const root=await mkdtemp(join(tmpdir(),'krds-ci-index-'));
   try{
     await mkdir(join(root,'evidence'));
-    const passed={schemaVersion:3,reports:{preview:{path:'evidence/preview.json',bytes:1,sha256:'a'.repeat(64)}}};
+    const passed={schemaVersion:3,reports:{patterns:{path:'evidence/patterns.json',bytes:1,sha256:'a'.repeat(64)}}};
     const blocked={schemaVersion:3,reports:{ci:{path:'evidence/ci.json',bytes:1,sha256:'b'.repeat(64)}}};
-    await writeFile(join(root,'evidence/preview.index.json'),JSON.stringify(passed));await writeFile(join(root,'evidence/ci.index.json'),JSON.stringify(blocked));
-    const result=await api.mergeIndexes(root,[{kind:'preview',path:'evidence/preview.index.json'},{kind:'ci',path:'evidence/ci.index.json'}],{}, {},async(_root,kind)=>({status:kind==='preview'?'passed':'blocked',details:['authentic hosted run missing']}));
+    await writeFile(join(root,'evidence/patterns.index.json'),JSON.stringify(passed));await writeFile(join(root,'evidence/ci.index.json'),JSON.stringify(blocked));
+    const result=await api.mergeIndexes(root,[{kind:'patterns',path:'evidence/patterns.index.json'},{kind:'ci',path:'evidence/ci.index.json'}],{}, {},async(_root,kind)=>({status:kind==='patterns'?'passed':'blocked',details:['authentic hosted run missing']}));
     assert.deepEqual(result.index,{schemaVersion:3,reports:passed.reports});assert.equal(result.blocked.length,1);
     assert.deepEqual((await api.mergeIndexes(root,[],{},{})).index,{schemaVersion:3,reports:{}});
     await writeFile(join(root,'evidence/ci.index.json'),JSON.stringify({schemaVersion:3,reports:{ci:blocked.reports.ci,manualAccessibility:blocked.reports.ci}}));

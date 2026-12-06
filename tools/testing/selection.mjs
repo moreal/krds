@@ -1,5 +1,5 @@
 export const stableFrameworks = ['react','solid','svelte','vue','lit','qwik','angular'];
-export const siheomFrameworks = ['react','solid','svelte','vue','angular','qwik'];
+export const siheomFrameworks = ['react','svelte','vue','angular','qwik'];
 export function selectOptions(args, kind) {
   const options = {frameworks:[], probe:false, browser:'chromium', component:undefined};
   for (let index=0; index<args.length; index++) {
@@ -22,8 +22,7 @@ export function selectOptions(args, kind) {
   options.frameworks=[...new Set(options.frameworks)];
   if (!options.frameworks.length) throw new Error('Select --framework or --all-stable/--supported explicitly');
   for (const framework of options.frameworks) {
-    if (![...stableFrameworks,'solid-next'].includes(framework)) throw new Error(`Unknown framework: ${framework}`);
-    if (kind==='story' && framework==='solid-next') throw new Error('Solid2 Storybook is unsupported pending native integration');
+    if (!stableFrameworks.includes(framework)) throw new Error(`Unknown framework: ${framework}`);
     if (kind==='siheom' && !siheomFrameworks.includes(framework)) throw new Error(`siheom ${framework} unsupported: no upstream native adapter; use native contract Playwright`);
   }
   if (!['chromium','firefox','webkit'].includes(options.browser)) throw new Error(`Unknown browser: ${options.browser}`);

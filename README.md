@@ -1,6 +1,6 @@
 # Unofficial KRDS
 
-대한민국 정부 디자인 시스템(KRDS)의 웹 컴포넌트 54개를 React, Vue, Svelte, Angular, Lit, Qwik, Solid 컴포넌트로 구현한 비공식 프로젝트입니다. 프레임워크마다 패키지가 따로 있고, Solid 2는 미리보기 패키지로 제공합니다.
+대한민국 정부 디자인 시스템(KRDS)의 웹 컴포넌트 54개를 React, Vue, Svelte, Angular, Lit, Qwik, SolidJS 컴포넌트로 구현한 비공식 프로젝트입니다. 프레임워크마다 패키지가 따로 있습니다.
 
 npm에는 아직 게시하지 않았습니다. 공식 KRDS가 아닙니다.
 
@@ -18,8 +18,7 @@ npm에는 아직 게시하지 않았습니다. 공식 KRDS가 아닙니다.
 | Angular 22 | [`@unofficial-krds/angular`](packages/angular/README.md) |
 | Lit 3 | [`@unofficial-krds/lit`](packages/lit/README.md) |
 | Qwik 1 | [`@unofficial-krds/qwik`](packages/qwik/README.md) |
-| Solid 1 | [`@unofficial-krds/solid`](packages/solid/README.md) |
-| Solid 2 미리보기 | [`@unofficial-krds/solid-next`](packages/solid-next/README.md) |
+| SolidJS 2 | [`@unofficial-krds/solid`](packages/solid/README.md) |
 
 모든 프레임워크 패키지는 [`@unofficial-krds/styles`](packages/styles/README.md)의 CSS와 [`@unofficial-krds/tokens`](packages/tokens/README.md)의 디자인 토큰을 함께 씁니다. 글꼴은 [`@unofficial-krds/fonts`](packages/fonts/README.md)에서 따로 고릅니다.
 

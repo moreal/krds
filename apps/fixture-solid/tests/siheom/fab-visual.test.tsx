@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from 'vitest';
-import { render } from 'solid-js/web';
+import { render } from '@solidjs/web';
 import { FAB } from '@unofficial-krds/solid';
 
 const cleanups: (() => void)[] = [];

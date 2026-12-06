@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { dirname, resolve, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { frameworks as allowedFrameworks, intentionalAbsentReferences, loadAcceptance, readContained, sha256, validateArtifact, validateDefinitions, validateRegistry } from './contract.mjs';
+import { catalogIds, frameworks as allowedFrameworks, intentionalAbsentReferences, loadAcceptance, readContained, sha256, validateArtifact, validateDefinitions, validateRegistry } from './contract.mjs';
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
 // Assembly is a docs build operation; use its directly declared parser dependencies.
 const requireDocs = createRequire(new URL('../../apps/docs/package.json', import.meta.url));
@@ -127,16 +127,16 @@ export function validateFrameworkReferences(manifest, outputDir, { framework = m
  const playable = new Set(definitions.demos.filter(d => d.framework === framework && d.status === 'playable').map(d => d.componentId));
  return validateReferences(manifest, outputDir, intentionalAbsentReferences(acceptance, framework), playable);
 }
-const labels = { react:'React', solid:'Solid 1', svelte:'Svelte', vue:'Vue', angular:'Angular', lit:'Lit', qwik:'Qwik', 'solid-next':'Solid 2' };
-export function loadDefinitions({ root = process.cwd() } = {}) {
- const base=json(resolve(root,'apps/docs/demo-definitions.json'));
- for(const framework of allowedFrameworks) {
+const labels = { react:'React', solid:'SolidJS', svelte:'Svelte', vue:'Vue', angular:'Angular', lit:'Lit', qwik:'Qwik' };
+/** Each native fixture owns its framework's definitions; every framework must provide one. */
+export function loadDefinitions({ root = process.cwd(), frameworks = allowedFrameworks } = {}) {
+ const base={schemaVersion:1,demos:[]};
+ for(const framework of frameworks) {
   const path=resolve(root,`apps/fixture-${framework}/src/docs-preview/definitions.json`);
-  if(existsSync(path)) {
-   const fragment=json(path);
-   if(fragment.schemaVersion!==1 || !Array.isArray(fragment.demos) || fragment.demos.some(d=>d.framework!==framework)) throw new Error(`${path}: invalid framework fragment`);
-   base.demos.push(...fragment.demos);
-  }
+  if(!existsSync(path)) throw new Error(`${framework}: missing native definitions ${path}`);
+  const fragment=json(path);
+  if(fragment.schemaVersion!==1 || !Array.isArray(fragment.demos) || fragment.demos.some(d=>d.framework!==framework)) throw new Error(`${path}: invalid framework fragment`);
+  base.demos.push(...fragment.demos);
  }
  return base;
 }
@@ -145,30 +145,25 @@ export function assemble({root=process.cwd(),frameworks=allowedFrameworks,comple
  root=resolve(root);
  if(!Array.isArray(frameworks)||!frameworks.length||new Set(frameworks).size!==frameworks.length||frameworks.some(f=>!allowedFrameworks.includes(f)))throw new Error('Invalid framework selection');
  if(complete && (frameworks.length!==allowedFrameworks.length))throw new Error('Complete assembly requires every framework');
- const loaded=loadDefinitions({root});
- const definitions=complete?loaded:{schemaVersion:1,demos:loaded.demos.filter(d=>frameworks.includes(d.framework))};
- validateDefinitions(definitions,json(resolve(root,'catalog/full-catalog-contracts.json')),{complete});
+ const definitions=loadDefinitions({root,frameworks});
+ validateDefinitions(definitions,catalogIds,{complete});
  const acceptance=loadAcceptance(root);
  const selected=new Set(frameworks), copies=new Map(), sources=new Map(), registry=[];
  for(const framework of [...frameworks].sort()) {
   const rows=definitions.demos.filter(d=>d.framework===framework);
-  const playable=rows.filter(d=>d.status==='playable');
-  let manifest, artifactSha256, tolerated=new Map();
-  if(playable.length) {
-   const outputDir=resolve(root,`apps/fixture-${framework}/dist/docs-preview`);
-   const manifestBytes=readContained(outputDir,'artifact-manifest.json');
-   manifest=JSON.parse(manifestBytes.toString());
-   if(manifest.framework!==framework)throw new Error(`${framework}: wrong artifact framework`);
-   validateArtifact(manifest,definitions,{root,outputDir});
-   tolerated=validateFrameworkReferences(manifest,outputDir,{framework,definitions,acceptance});
-   artifactSha256=sha256(manifestBytes);
-   for(const file of manifest.files)copies.set(`previews/${framework}/${file.path}`,readContained(outputDir,file.path));
-   copies.set(`previews/${framework}/artifact-manifest.json`,manifestBytes);
-  } else if(!rows.length) throw new Error(`${framework}: missing native definitions/artifact`);
-  const packageMetadata=manifest?.identity ?? json(resolve(root,`packages/${framework}/package.json`));
+  if(!rows.length) throw new Error(`${framework}: missing native definitions/artifact`);
+  const outputDir=resolve(root,`apps/fixture-${framework}/dist/docs-preview`);
+  const manifestBytes=readContained(outputDir,'artifact-manifest.json');
+  const manifest=JSON.parse(manifestBytes.toString());
+  if(manifest.framework!==framework)throw new Error(`${framework}: wrong artifact framework`);
+  validateArtifact(manifest,definitions,{root,outputDir});
+  validateFrameworkReferences(manifest,outputDir,{framework,definitions,acceptance});
+  const artifactSha256=sha256(manifestBytes);
+  for(const file of manifest.files)copies.set(`previews/${framework}/${file.path}`,readContained(outputDir,file.path));
+  copies.set(`previews/${framework}/artifact-manifest.json`,manifestBytes);
+  const packageMetadata=manifest.identity;
   for(const d of rows) {
-   const base={framework,componentId:d.componentId,exampleId:d.exampleId,label:labels[framework],channel:framework==='solid-next'?'preview':'stable',package:packageMetadata.package??packageMetadata.name,packageVersion:packageMetadata.version,status:d.status};
-   if(d.status==='unavailable'){registry.push({...base,reason:d.reason});continue;}
+   const base={framework,componentId:d.componentId,exampleId:d.exampleId,label:labels[framework],package:packageMetadata.package,packageVersion:packageMetadata.version,status:d.status};
    // Derived from the acceptance inventory for every framework row of the component; detection (above) only validates.
    const derivedAbsent=intentionalAbsentReferences(acceptance,framework);
    const bindings=manifest.bindings.filter(b=>b.componentId===d.componentId&&b.exampleId===d.exampleId);

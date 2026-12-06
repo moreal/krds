@@ -9,13 +9,12 @@ import { assemble, validateFrameworkReferences } from './assemble.mjs';
 function fixture(componentId='button',{ranged=true}={}) {
  const root=mkdtempSync(join(tmpdir(),'preview-assemble-'));
  const put=(path,bytes)=>{mkdirSync(join(root,path,'..'),{recursive:true});writeFileSync(join(root,path),bytes)};
- put('catalog/full-catalog-contracts.json',JSON.stringify({items:[{id:componentId}]}));
  const bytes=Buffer.from('한\nexport const Example = 1;\n');
  put('example.ts',bytes); put('host.ts','mount(Example)');
  const range={start:0,end:3,startLine:1,endLine:1,sha256:sha256(bytes.subarray(0,3))};
  const definition={framework:'react',componentId,exampleId:'default',status:'playable',acceptanceId:componentId+'-default',classification:'interactive',sources:[{path:'example.ts',role:'example',language:'typescript',symbolOrBranch:'Example',...(ranged?{ranges:[range]}:{})}]};
  const definitions={schemaVersion:1,demos:[definition]};
- put('apps/docs/demo-definitions.json',JSON.stringify(definitions));
+ put('apps/fixture-react/src/docs-preview/definitions.json',JSON.stringify(definitions));
  put('apps/fixture-react/dist/docs-preview/index.html','<script type="module" src="/krds/previews/react/assets/main.js"></script>');
  put('apps/fixture-react/dist/docs-preview/assets/main.js','export const mounted = true;');
  const outputDir=join(root,'apps/fixture-react/dist/docs-preview');
@@ -166,7 +165,7 @@ test('unranged sources stay full-file only, with no excerpt',()=>{
 test('CI stage validation shares the assembler policy: acceptance-derived absent HTML reference tolerated, others rejected',()=>{
  // Regression: the CI validator once called validateReferences without the acceptance
  // tolerance, so the qwik SSR image failure specimen passed locally and failed in CI.
- const read=root=>({manifest:JSON.parse(readFileSync(join(root,'apps/fixture-react/dist/docs-preview/artifact-manifest.json'),'utf8')),outputDir:join(root,'apps/fixture-react/dist/docs-preview'),definitions:JSON.parse(readFileSync(join(root,'apps/docs/demo-definitions.json'),'utf8')),acceptance:JSON.parse(readFileSync(join(root,'apps/docs/demo-acceptance.json'),'utf8'))});
+ const read=root=>({manifest:JSON.parse(readFileSync(join(root,'apps/fixture-react/dist/docs-preview/artifact-manifest.json'),'utf8')),outputDir:join(root,'apps/fixture-react/dist/docs-preview'),definitions:JSON.parse(readFileSync(join(root,'apps/fixture-react/src/docs-preview/definitions.json'),'utf8')),acceptance:JSON.parse(readFileSync(join(root,'apps/docs/demo-acceptance.json'),'utf8'))});
  const ok=read(absentFixture('image','image/default/index.html',`<img src="${missing}">`).root);
  assert.deepEqual([...validateFrameworkReferences(ok.manifest,ok.outputDir,{framework:'react',definitions:ok.definitions,acceptance:ok.acceptance}).get('image')],[missing]);
  const other=read(absentFixture('image','image/default/index.html','<img src="/krds/previews/react/local-assets/other-missing.svg">').root);

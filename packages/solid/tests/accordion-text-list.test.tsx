@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from 'vitest';
-import { render } from 'solid-js/web';
-import type { JSX } from 'solid-js';
-import { Accordion, TextList } from '../src';
+import { render, type JSX } from '@solidjs/web';
+import { Accordion } from '../src/components/accordion';
+import { TextList } from '../src/components/text-list';
 const cleanups: (() => void)[] = [];
 afterEach(() => { cleanups.splice(0).forEach(cleanup => cleanup()); });
 function mount(view: () => JSX.Element) { const host = document.createElement('div'); document.body.append(host); const dispose = render(view, host); cleanups.push(() => { dispose(); host.remove(); }); return host; }

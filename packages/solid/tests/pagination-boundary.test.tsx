@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from 'vitest';
-import { render } from 'solid-js/web';
-import { Pagination } from '../src';
+import { render } from '@solidjs/web';
+import { Pagination } from '../src/components/pagination';
 const cleanups: (() => void)[] = [];
 afterEach(() => { cleanups.splice(0).forEach(cleanup => cleanup()); });
 function mount(page: number) { const host = document.createElement('div'); document.body.append(host); const dispose = render(() => <Pagination variant="direct-page" defaultPage={page} pageCount={3} hrefForPage={n => `#page-${n}`}/>, host); cleanups.push(() => { dispose(); host.remove(); }); return host; }

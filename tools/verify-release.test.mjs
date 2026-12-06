@@ -7,17 +7,17 @@ import {createHash} from 'node:crypto';
 const module = await import('./verify-release.mjs').catch(()=>({}));
 const {milestones,validateBinding,validateSnapshot}=module;
 const candidate={sourceCommit:'a'.repeat(40),sourceFingerprint:'b'.repeat(64),repositorySourceSha256:'e'.repeat(64),lockfileSha256:'c'.repeat(64),artifactManifestSha256:'d'.repeat(64)};
-test('M1 evidence survives blocked M2 and M3 remains nonzero',()=>{
+test('M1 evidence survives blocked M3 and M3 remains nonzero',()=>{
  assert.equal(typeof milestones,'function','release milestone reducer must exist');
- const result=milestones([{id:'stable',milestone:'M1',status:'passed'},{id:'preview',milestone:'M2',status:'blocked'},{id:'rights',milestone:'M3',status:'passed'}]);
- assert.deepEqual(result,{M1:'passed',M2:'blocked',M3:'blocked',exitCode:1});
+ const result=milestones([{id:'stable',milestone:'M1',status:'passed'},{id:'rights',milestone:'M3',status:'blocked'}]);
+ assert.deepEqual(result,{M1:'passed',M3:'blocked',exitCode:1});
 });
 test('every required milestone must pass; failure takes precedence over blocked',()=>{
  assert.equal(typeof milestones,'function');
- for(const m1 of ['passed','failed','blocked'])for(const m2 of ['passed','failed','blocked']){
-  const result=milestones([{milestone:'M1',status:m1},{milestone:'M2',status:m2},{milestone:'M3',status:'passed'}]);
-  assert.equal(result.M1,m1);assert.equal(result.M2,m2);
-  assert.equal(result.exitCode,m1==='passed'&&m2==='passed'?0:1);
+ for(const m1 of ['passed','failed','blocked'])for(const m3 of ['passed','failed','blocked']){
+  const result=milestones([{milestone:'M1',status:m1},{milestone:'M3',status:m3}]);
+  assert.equal(result.M1,m1);
+  assert.equal(result.exitCode,m1==='passed'&&m3==='passed'?0:1);
  }
  assert.equal(milestones([]).M3,'blocked');
  assert.equal(milestones([{milestone:'M1',status:'blocked'},{milestone:'M1',status:'failed'}]).M1,'failed');
@@ -124,26 +124,24 @@ test('F2 legacy consumer flag strings and unrelated nonempty logs stay blocked',
   assert.equal(result.status,'blocked');assert.match(result.details.join(' '),/producer|step|resolution|evidence/u);
  }finally{rmSync(root,{recursive:true,force:true});}
 });
-test('F4 stable evidence selection has no dependency on preview rows or package identities',()=>{
+test('F4 evidence selection covers every public package and rejects unknown scopes',()=>{
  const select=module.selectScope;assert.equal(typeof select,'function');
  const packages=['assets','contracts','fonts','styles','tokens','solid','react','svelte','vue','lit','qwik','angular'].map(id=>({name:`@unofficial-krds/${id}`,version:'1.0.0'}));
- assert.equal(select(packages,'stable').length,12);assert.equal(select(packages,'preview').length,5);
- const withPreview=[...packages,{name:'@unofficial-krds/solid-next',version:'1.0.0-next.0'}];
- assert.deepEqual(select(withPreview,'stable'),select(packages,'stable'));
- assert.equal(select(withPreview,'preview').length,6);assert.equal(select(withPreview,'all').length,13);
+ assert.equal(select(packages,'stable').length,12);assert.equal(select(packages,'all').length,12);
+ assert.throws(()=>select(packages,'unknown'),/Unknown evidence scope/u);
 });
-test('F3/F4 stable matrix inventory survives preview-only edits but rejects new stable/shared files',()=>{
+test('F3/F4 framework matrix inventory survives other-framework edits but rejects new own/shared files',()=>{
  const root=mkdtempSync(join(tmpdir(),'krds-release-scoped-inventory-'));try{
-  for(const id of ['react','solid-next','contracts']){mkdirSync(join(root,`packages/${id}/src`),{recursive:true});writeFileSync(join(root,`packages/${id}/src/index.ts`),id);}
-  const old=module.inventorySnapshot(root),stableOld=module.scopedSnapshot(old,['react']),previewOld=module.scopedSnapshot(old,['solid-next']);
-  writeFileSync(join(root,'packages/solid-next/src/index.ts'),'changed RC');
+  for(const id of ['react','vue','contracts']){mkdirSync(join(root,`packages/${id}/src`),{recursive:true});writeFileSync(join(root,`packages/${id}/src/index.ts`),id);}
+  const old=module.inventorySnapshot(root),reactOld=module.scopedSnapshot(old,['react']),vueOld=module.scopedSnapshot(old,['vue']);
+  writeFileSync(join(root,'packages/vue/src/index.ts'),'changed vue');
   const current=module.inventorySnapshot(root);
-  assert.deepEqual(validateSnapshot(root,stableOld,module.scopedSnapshot(current,['react'])),[]);
-  assert.ok(validateSnapshot(root,previewOld,module.scopedSnapshot(current,['solid-next'])).length);
-  writeFileSync(join(root,'packages/react/src/new.ts'),'untested stable');
-  assert.ok(validateSnapshot(root,stableOld,module.scopedSnapshot(module.inventorySnapshot(root),['react'])).some(error=>error.includes('inventory')));
+  assert.deepEqual(validateSnapshot(root,reactOld,module.scopedSnapshot(current,['react'])),[]);
+  assert.ok(validateSnapshot(root,vueOld,module.scopedSnapshot(current,['vue'])).length);
+  writeFileSync(join(root,'packages/react/src/new.ts'),'untested react');
+  assert.ok(validateSnapshot(root,reactOld,module.scopedSnapshot(module.inventorySnapshot(root),['react'])).some(error=>error.includes('inventory')));
   writeFileSync(join(root,'packages/contracts/src/new.ts'),'untested shared');
-  assert.ok(validateSnapshot(root,previewOld,module.scopedSnapshot(module.inventorySnapshot(root),['solid-next'])).some(error=>error.includes('inventory')));
+  assert.ok(validateSnapshot(root,vueOld,module.scopedSnapshot(module.inventorySnapshot(root),['vue'])).some(error=>error.includes('inventory')));
  }finally{rmSync(root,{recursive:true,force:true});}
 });
 test('F6 each contradictory browser execution field independently blocks acceptance',()=>{

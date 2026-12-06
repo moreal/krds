@@ -761,7 +761,7 @@ const run = async () => {
     writeFileSync(resolve(evidence, 'results.json'), JSON.stringify({ artifact, manifestSha256: createHash('sha256').update(manifest).digest('hex'), results }, null, 2) + '\n');
   }
   const passed = results.filter(r => r.status === 'passed').length;
-  console.log(`${passed}/${results.length} native Solid acceptance scenarios passed.`);
+  console.log(`${passed}/${results.length} native SolidJS acceptance scenarios passed.`);
   if (passed !== 54 || results.length !== 54) process.exitCode = 1;
 };
 await run();

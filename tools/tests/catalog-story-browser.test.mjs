@@ -16,7 +16,7 @@ test('catalog browser audit keeps real PNG/request/raw axe evidence and rejects 
    const markup='<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>Local observer inspection</title></head><body><main id="storybook-root"><h1>상태 예제</h1><div data-krds-component="checkbox" data-krds-part="root">'+input+'</div>'+(mode==='axe-bad'?'<button></button>':'')+'</main>'+(mode==='forbidden'?'<script>fetch("/api/state").catch(()=>{})</script>':'')+'</body></html>';
    await writeFile(join(source,'index.html'),markup);await writeFile(join(source,'iframe.html'),markup);
    const server=await serveProduction(source);
-   let result;try{result=await verifyCatalogStory(browser,server,story,evidence,{framework:mode==='foreign'?'solid-next':'vue'});}finally{await server.close();}
+   let result;try{result=await verifyCatalogStory(browser,server,story,evidence,{framework:mode==='foreign'?'preact':'vue'});}finally{await server.close();}
    assert.equal(result.coverageAwarded,false);
    assert.equal(result.status,mode==='correct'?'passed':'failed',JSON.stringify(result));
    assert.ok((await stat(join(evidence,result.screenshot))).size>0);

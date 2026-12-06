@@ -2,8 +2,6 @@ import { readFile, readdir, access } from 'node:fs/promises';
 import { resolve, relative, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { quarantinedStorybooks } from './ci/capabilities.mjs';
-
 const json = async (path) => JSON.parse(await readFile(path, 'utf8'));
 const exists = async (path) => { try { await access(path); return true; } catch { return false; } };
 export async function workspaces(root) {
@@ -27,7 +25,7 @@ async function sourceFiles(path) {
   }
   return files;
 }
-const runtimeOwners = { react: 'react', 'react-dom': 'react', 'solid-js': ['solid', 'solid-next'], '@solidjs/web': 'solid-next', svelte: 'svelte', vue: 'vue', lit: 'lit', '@builder.io/qwik': 'qwik', '@angular/core': 'angular' };
+const runtimeOwners = { react: 'react', 'react-dom': 'react', 'solid-js': 'solid', '@solidjs/web': 'solid', svelte: 'svelte', vue: 'vue', lit: 'lit', '@builder.io/qwik': 'qwik', '@angular/core': 'angular' };
 const packageId = (specifier) => specifier.startsWith('@') ? specifier.split('/').slice(0, 2).join('/') : specifier.split('/')[0];
 export async function inspectWorkspace(root) {
   const errors = [];
@@ -43,9 +41,7 @@ export async function inspectWorkspace(root) {
   // Root overrides defeat generation isolation, even if today's value happens to match.
   if (Object.keys(pkg.resolutions ?? {}).length) fail('root resolutions are prohibited; declare exact workspace tools instead');
   if (pkg.devDependencies?.nx !== toolchain.orchestration.nx || pkg.devDependencies?.['@nx/js'] !== toolchain.orchestration['@nx/js']) fail('Nx versions differ from selected interface');
-  const quarantines = quarantinedStorybooks(testing);
   const entries = await workspaces(root);
-  for (const quarantine of quarantines) if (!entries.some(entry => entry.project.name === quarantine.project)) fail(`Missing quarantined workspace ${quarantine.project}`);
   const byName = new Map(entries.map((entry) => [entry.pkg.name, entry]));
   const byProject = new Map(entries.map((entry) => [entry.project.name, entry]));
   if (byName.size !== entries.length || byProject.size !== entries.length) fail('duplicate package/project names');
@@ -69,17 +65,8 @@ export async function inspectWorkspace(root) {
     for (const filename of ['yarn.lock', ...toolchain.packageManager.prohibitedFiles]) if (await exists(`${root}/${dir}/${filename}`)) fail(`${dir}: prohibited nested lock/config: ${filename}`);
     const frameworkId = project.tags.find((tag) => tag.startsWith('framework:'))?.slice(10);
     if ((dir.startsWith('apps/') || dir === 'packages/test-contracts') && manifest.private !== true) fail(`${dir} must be private`);
-    const quarantine = quarantines.find(row => row.project === project.name);
-    if (quarantine) {
-      if (project.metadata?.capabilityStatus !== quarantine.status) fail(`${dir}: missing explicit quarantine inventory`);
-      if (Object.keys(project.targets ?? {}).length || Object.keys(manifest.scripts ?? {}).length) fail(`${dir}: quarantined workspace must have no executable targets or scripts`);
-      if (await exists(`${root}/${dir}/dist/index.html`)) fail(`${dir}: quarantined workspace retains an obsolete production entry`);
-      for (const [alternative, targets] of Object.entries(quarantine.requiredAlternativeTargets)) for (const target of targets) if (!byProject.get(alternative)?.project.targets?.[target]) fail(`${dir}: quarantine native alternative ${alternative} missing ${target}`);
-    } else {
-      if (project.metadata?.capabilityStatus === 'quarantined-unsupported-preview') fail(`${dir}: quarantine requires explicit compatibility metadata`);
-      for (const target of ['build', 'typecheck', 'test', 'lint']) if (!project.targets[target]) fail(`${dir} missing ${target} target`);
-      if (!manifest.scripts?.['build:local']) fail(`${dir} missing build:local`);
-    }
+    for (const target of ['build', 'typecheck', 'test', 'lint']) if (!project.targets[target]) fail(`${dir} missing ${target} target`);
+    if (!manifest.scripts?.['build:local']) fail(`${dir} missing build:local`);
     if (!await exists(`${root}/${dir}/tsconfig.json`)) fail(`${dir} missing tsconfig.json`);
     if (dir.startsWith('packages/') && dir !== 'packages/test-contracts') {
       for (const field of ['version', 'type', 'exports', 'files', 'license']) if (!manifest[field]) fail(`${dir} missing ${field}`);
@@ -101,9 +88,8 @@ export async function inspectWorkspace(root) {
       for (const [name, version] of Object.entries(testProfile?.directDevDependencies ?? {})) if (manifest.devDependencies?.[name] !== version) fail(`${dir}: direct behavioral test dependency ${name} must be ${version}`);
     }
     if (dir.startsWith('apps/storybook-')) {
-      const storyProfile = testing.storybook.find((profile) => profile.framework === (frameworkId === 'solid-next' ? 'solid' : frameworkId));
+      const storyProfile = testing.storybook.find((profile) => profile.framework === frameworkId);
       if (!storyProfile || manifest.devDependencies?.[storyProfile.integration] !== storyProfile.version || manifest.devDependencies?.storybook !== storyProfile.storybook) fail(`${dir}: Storybook pins must match selected native integration`);
-      if (frameworkId === 'solid-next' && manifest.devDependencies?.['vite-plugin-solid'] !== 'npm:@solidjs/vite-plugin@3.0.0-next.53') fail(`${dir}: preview Storybook peer must alias the exact official Solid 2 plugin`);
     }
     if (framework) {
       const selected = { ...toolchain.environments[framework.toolchain].pins, ...framework.pins };
@@ -144,7 +130,7 @@ export async function inspectWorkspace(root) {
         }
         if (dependency && dependency !== entry && !permits(entry, dependency)) fail(`${relative(root, file)}: import boundary -> ${dependency.dir}`);
         if (dependency && dependency !== entry && !declared[dependency.pkg.name]) fail(`${relative(root, file)}: undeclared internal import ${dependency.pkg.name}`);
-        if (framework && runtimeOwners[id] && ![runtimeOwners[id]].flat().includes(frameworkId)) fail(`${relative(root, file)}: foreign runtime ${id}`);
+        if (framework && runtimeOwners[id] && runtimeOwners[id] !== frameworkId) fail(`${relative(root, file)}: foreign runtime ${id}`);
         if (!specifier.startsWith('.') && !specifier.startsWith('node:') && !specifier.startsWith('$') && !specifier.startsWith('virtual:') && !declared[id] && id !== manifest.name) fail(`${relative(root, file)}: undeclared direct import ${id}`);
       }
     }

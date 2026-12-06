@@ -10,27 +10,19 @@ const {deriveNewSemverVersion} = require('nx/src/command-line/release/utils/semv
 test('the installed Nx algorithm derives the proposed initial versions without zero-major shifting', () => {
   const version = readJson('nx.json').release.version;
   assert.equal(version.adjustSemverBumpsForZeroMajorVersion, false);
-  assert.equal(deriveNewSemverVersion('0.0.0', 'minor', 'preview', version), '0.1.0');
-  assert.equal(deriveNewSemverVersion('0.0.0-next.0', 'preminor', 'preview', version), '0.1.0-preview.0');
+  assert.equal(deriveNewSemverVersion('0.0.0', 'minor', undefined, version), '0.1.0');
 });
 
-test('version preparation supplies the explicit independent preview preid and never publishes', () => {
+test('version preparation never publishes', () => {
   assert.equal(typeof policy.preparationArgs, 'function');
   for (const dryRun of [true, false]) {
     const args = policy.preparationArgs({dryRun});
-    assert.ok(args.includes('--preid=preview'));
+    assert.ok(!args.some(arg => arg.startsWith('--preid')));
     assert.ok(args.includes('--skip-publish'));
     assert.ok(args.includes('--first-release'));
     assert.equal(args.includes('--dry-run'), dryRun);
     assert.ok(!args.includes('--yes') && !args.includes('publish'));
   }
-});
-
-test('preview accepts only the bootstrap or proposed prerelease and rejects stable coercion', () => {
-  assert.equal(typeof policy.previewChannel, 'function');
-  assert.equal(policy.previewChannel('0.0.0-next.0'), 'next');
-  assert.equal(policy.previewChannel('0.1.0-preview.0'), 'preview');
-  for (const version of ['0.1.0', '0.1.0-next.0', '0.1.0-rc.19']) assert.throws(() => policy.previewChannel(version), /preview/i);
 });
 
 test('applying an initial candidate requires a real source commit and the requested checkout', () => {
@@ -40,12 +32,12 @@ test('applying an initial candidate requires a real source commit and the reques
   assert.doesNotThrow(() => policy.assertApplySourceCommit('a'.repeat(40), 'a'.repeat(40)));
 });
 
-test('real independent Nx plan files cover all 12 stable minor bumps and one preview preminor', () => {
+test('the real independent Nx plan file covers all 12 stable minor bumps', () => {
   const directory = `${root}/.nx/version-plans`;
   const files = readdirSync(directory);
   assert.ok(!files.includes('.gitkeep'), 'Nx reads every plan-directory file; the empty keep file must be removed');
   const plans = files.filter(file => file.endsWith('.md')).map(file => readFileSync(`${directory}/${file}`, 'utf8'));
-  assert.equal(plans.length, 2);
+  assert.equal(plans.length, 1);
   const bumpMaps = plans.map(plan => {
     const frontmatter = plan.match(/^---\n([\s\S]+?)\n---\n\n\S/);
     assert.ok(frontmatter, 'Plan must have genuine bump intent and a changelog message');
@@ -53,5 +45,4 @@ test('real independent Nx plan files cover all 12 stable minor bumps and one pre
   });
   const groups = readJson('nx.json').release.groups;
   assert.ok(bumpMaps.some(map => Object.keys(map).length === 12 && groups.stable.projects.every(project => map[project] === 'minor')));
-  assert.ok(bumpMaps.some(map => Object.keys(map).length === 1 && map['krds-solid-next'] === 'preminor'));
 });

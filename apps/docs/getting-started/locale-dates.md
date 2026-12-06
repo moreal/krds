@@ -4,8 +4,7 @@
 
 | 프레임워크 | 로케일과 글 방향 | 컴포넌트가 쓸 문서 |
 | --- | --- | --- |
-| React, Solid 1 | `KrdsProvider`의 `locale`, `direction` | `KrdsProvider`의 `ownerDocument` |
-| Solid 2 | `KrdsProvider`의 `locale`, `direction` | `KrdsProvider`의 `getDocument` 함수 |
+| React, SolidJS | `KrdsProvider`의 `locale`, `direction` | `KrdsProvider`의 `ownerDocument` |
 | Vue | `KrdsProvider`의 `locale`, `direction` | `KrdsProvider`의 `document` 함수 |
 | Svelte | `KrdsProvider`의 `locale`, `direction` | `KrdsProvider`의 `document` |
 | Qwik | `KrdsProvider`의 `locale`, `direction` | 컴포넌트가 들어 있는 문서 |

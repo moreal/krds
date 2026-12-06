@@ -1,8 +1,8 @@
 import { afterEach, expect, test } from 'vitest';
-import { createSignal } from 'solid-js';
-import { render } from 'solid-js/web';
+import { createSignal, flush } from 'solid-js';
+import { render } from '@solidjs/web';
 import '@unofficial-krds/styles/all.css';
-import { Spinner } from '../src';
+import { Spinner } from '../src/components/spinner';
 const cleanup: (() => void)[] = [];
 afterEach(() => { for (const callback of cleanup.splice(0)) callback(); });
 function mount(view: () => ReturnType<typeof Spinner>) { const host = document.createElement('div'); document.body.append(host); const dispose = render(view, host); cleanup.push(() => { dispose(); host.remove(); }); return host; }
@@ -15,5 +15,6 @@ test('a determinate Spinner is a ring the size of the indeterminate one, filled 
   expect(indeterminate.width).toBeGreaterThan(0);
   expect(ring(host)).toEqual({ value: 30, width: indeterminate.width, height: indeterminate.width, fill: expect.stringMatching(/^conic-gradient\(rgb\([\d, ]+\) 30%, /u) });
   setValue(75);
+  flush();
   expect(ring(host).fill).toMatch(/^conic-gradient\(rgb\([\d, ]+\) 75%, /u);
 });

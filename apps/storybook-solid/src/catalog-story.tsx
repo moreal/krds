@@ -1,4 +1,4 @@
-import { createStore, reconcile } from 'solid-js/store';
+import { createStore, reconcile } from 'solid-js';
 import { CatalogView, catalogSeed } from './catalog-view';
 /** Every story owns plain local state. No fixture bridge, network or auth driver. */
 export function CatalogStory(props: {

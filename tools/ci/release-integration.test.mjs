@@ -28,7 +28,7 @@ test('release explicitly covers pilot and catalog selections in every required b
     for (const catalog of [false, true]) {
       for (const browser of ['chromium', 'firefox', 'webkit']) {
         const selected=commands.filter(args=>args[0]==='tools/yarn.mjs'&&args[1]===`test:${kind}`).map(args=>selectOptions(args.slice(2),kind==='stories'?'story':kind)).filter(options=>Boolean(options.catalog)===catalog&&options.browser===browser);
-        const frameworks=selected.flatMap(options=>options.frameworks).filter(id=>id!=='solid-next');
+        const frameworks=selected.flatMap(options=>options.frameworks);
         assert.equal(frameworks.length,7,`${kind}/${catalog}/${browser}`);
         assert.equal(new Set(frameworks).size,7);
       }

@@ -799,34 +799,6 @@
     "distributedIn": []
   },
   {
-    "id": "package-@ark-ui/solid@5.40.0",
-    "name": "@ark-ui/solid@5.40.0",
-    "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/@ark-ui/solid/5.40.0",
-    "versionOrCommit": "5.40.0",
-    "upstreamPath": "package.json (registry published manifest)",
-    "sha256": "d2aa8050626016e07fc06bb7c17449145544224e7d2ceb36364d0b9b6c0c7e68",
-    "retrievedAt": "2026-10-29T23:27:29.320Z",
-    "copyrightNotice": "Copyright (c) 2024 Chakra UI",
-    "licenseIdOrRef": "MIT",
-    "licenseTextPath": "LICENSES/packages/_ark-ui_solid_5.40.0/LICENSE",
-    "rightsStatus": "verified",
-    "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/@ark-ui/solid/5.40.0",
-      "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.40.0.tgz"
-    ],
-    "metadataNotes": [
-      "Metadata/license supply-chain record only; not evidence that this external dependency is copied into a public package.",
-      "SHA-256 identifies the exact preserved registry manifest; tarball integrity/hash and full document hashes are in provenance-package-sources.json."
-    ],
-    "localPaths": [
-      "upstream/krds/raw/npm/@ark-ui__solid.json"
-    ],
-    "modified": false,
-    "changeSummary": "Original retained without changes.",
-    "distributedIn": []
-  },
-  {
     "id": "package-@ark-ui/svelte@5.25.0",
     "name": "@ark-ui/svelte@5.25.0",
     "sourceKind": "package",
@@ -1197,35 +1169,6 @@
     "distributedIn": []
   },
   {
-    "id": "package-@siheom/solid@0.3.2",
-    "name": "@siheom/solid@0.3.2",
-    "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/@siheom/solid/0.3.2",
-    "versionOrCommit": "0.3.2",
-    "upstreamPath": "package.json (registry published manifest)",
-    "sha256": "25192129b07d4c9cb465a0e1e835c3012c28d4d3f2cc007e142fce84719c8b64",
-    "retrievedAt": "2026-10-29T23:27:33.614Z",
-    "copyrightNotice": "Copyright (c) 2025 Taehee Kim",
-    "licenseIdOrRef": "MIT",
-    "licenseTextPath": "LICENSES/packages/_siheom_solid_0.3.2/repository-LICENSE",
-    "rightsStatus": "verified",
-    "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/@siheom/solid/0.3.2",
-      "https://registry.npmjs.org/@siheom/solid/-/solid-0.3.2.tgz",
-      "https://raw.githubusercontent.com/twinstae/siheom-ts/fdd31b0441f575fc8464af0cb8d85979d63a1f9b/LICENSE"
-    ],
-    "metadataNotes": [
-      "Metadata/license supply-chain record only; not evidence that this external dependency is copied into a public package.",
-      "SHA-256 identifies the exact preserved registry manifest; tarball integrity/hash and full document hashes are in provenance-package-sources.json."
-    ],
-    "localPaths": [
-      "upstream/krds/raw/npm/@siheom__solid.json"
-    ],
-    "modified": false,
-    "changeSummary": "Original retained without changes.",
-    "distributedIn": []
-  },
-  {
     "id": "package-@siheom/svelte@0.3.2",
     "name": "@siheom/svelte@0.3.2",
     "sourceKind": "package",
@@ -1278,91 +1221,6 @@
     ],
     "localPaths": [
       "upstream/krds/raw/npm/@siheom__vue.json"
-    ],
-    "modified": false,
-    "changeSummary": "Original retained without changes.",
-    "distributedIn": []
-  },
-  {
-    "id": "package-@solidjs/testing-library@0.8.10",
-    "name": "@solidjs/testing-library@0.8.10",
-    "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/@solidjs/testing-library/0.8.10",
-    "versionOrCommit": "0.8.10",
-    "upstreamPath": "package.json (registry published manifest)",
-    "sha256": "27630e4c9f8747070d17d41c768b9389d1a13570cd7dd06dd1f2e3e500ec6483",
-    "retrievedAt": "2026-10-29T23:27:36.385Z",
-    "copyrightNotice": "Copyright (c) 2020-2021 Ryan Carniato",
-    "licenseIdOrRef": "MIT",
-    "licenseTextPath": "LICENSES/packages/_solidjs_testing-library_0.8.10/LICENSE",
-    "rightsStatus": "verified",
-    "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/@solidjs/testing-library/0.8.10",
-      "https://registry.npmjs.org/@solidjs/testing-library/-/testing-library-0.8.10.tgz"
-    ],
-    "metadataNotes": [
-      "Metadata/license supply-chain record only; not evidence that this external dependency is copied into a public package.",
-      "SHA-256 identifies the exact preserved registry manifest; tarball integrity/hash and full document hashes are in provenance-package-sources.json."
-    ],
-    "localPaths": [
-      "upstream/krds/raw/npm/@solidjs__testing-library.json"
-    ],
-    "modified": false,
-    "changeSummary": "Original retained without changes.",
-    "distributedIn": []
-  },
-  {
-    "id": "package-@solidjs/vite-plugin@3.0.0-next.53",
-    "name": "@solidjs/vite-plugin@3.0.0-next.53",
-    "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/@solidjs/vite-plugin/3.0.0-next.53",
-    "versionOrCommit": "3.0.0-next.53",
-    "upstreamPath": "package.json (registry published manifest)",
-    "sha256": "e7f7cf57028a1712ddec82d1db923db4911ec8468b7363fd148ac0e2be514009",
-    "retrievedAt": "2026-10-29T23:27:23.610Z",
-    "copyrightNotice": "Copyright (c) 2020-2026 Alexandre Mouton-Brady and Solid contributors",
-    "licenseIdOrRef": "MIT",
-    "licenseTextPath": "LICENSES/packages/_solidjs_vite-plugin_3.0.0-next.53/LICENSE",
-    "rightsStatus": "verified",
-    "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/@solidjs/vite-plugin/3.0.0-next.53",
-      "https://registry.npmjs.org/@solidjs/vite-plugin/-/vite-plugin-3.0.0-next.53.tgz"
-    ],
-    "metadataNotes": [
-      "Metadata/license supply-chain record only; not evidence that this external dependency is copied into a public package.",
-      "SHA-256 identifies the exact preserved registry manifest; tarball integrity/hash and full document hashes are in provenance-package-sources.json."
-    ],
-    "localPaths": [
-      "upstream/krds/raw/npm/@solidjs__vite-plugin.json"
-    ],
-    "modified": false,
-    "changeSummary": "Original retained without changes.",
-    "distributedIn": []
-  },
-  {
-    "id": "package-@solidjs/web@2.0.0-rc.0",
-    "name": "@solidjs/web@2.0.0-rc.0",
-    "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/@solidjs/web/2.0.0-rc.0",
-    "versionOrCommit": "2.0.0-rc.0",
-    "upstreamPath": "package.json (registry published manifest)",
-    "sha256": "f88747afcf95c23dfc5262a8f581856e3f0a1d101ecbba2c9867cc3443235385",
-    "retrievedAt": "2026-10-29T23:27:22.913Z",
-    "copyrightNotice": "Copyright (c) 2016-2025 Ryan Carniato",
-    "licenseIdOrRef": "MIT",
-    "licenseTextPath": "LICENSES/packages/_solidjs_web_2.0.0-rc.0/LICENSE",
-    "rightsStatus": "verified",
-    "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/@solidjs/web/2.0.0-rc.0",
-      "https://registry.npmjs.org/@solidjs/web/-/web-2.0.0-rc.0.tgz"
-    ],
-    "metadataNotes": [
-      "Metadata/license supply-chain record only; not evidence that this external dependency is copied into a public package.",
-      "SHA-256 identifies the exact preserved registry manifest; tarball integrity/hash and full document hashes are in provenance-package-sources.json.",
-      "Frozen T00 candidate/rejected package metadata; this version is not selected in the actual yarn.lock dependency graph."
-    ],
-    "localPaths": [
-      "upstream/krds/raw/npm/@solidjs__web.json"
     ],
     "modified": false,
     "changeSummary": "Original retained without changes.",
@@ -2391,36 +2249,6 @@
     "distributedIn": []
   },
   {
-    "id": "package-vite-plugin-solid@2.11.14",
-    "name": "vite-plugin-solid@2.11.14",
-    "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/vite-plugin-solid/2.11.14",
-    "versionOrCommit": "2.11.14",
-    "upstreamPath": "package.json (registry published manifest)",
-    "sha256": "14dbe973aec117e852f1b19bd9fb0a297f79f91f44e353c42396a0bdf91d0f1a",
-    "retrievedAt": "2026-10-29T23:27:23.376Z",
-    "copyrightNotice": null,
-    "licenseIdOrRef": null,
-    "licenseTextPath": null,
-    "rightsStatus": "unresolved",
-    "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/vite-plugin-solid/2.11.14",
-      "https://registry.npmjs.org/vite-plugin-solid/-/vite-plugin-solid-2.11.14.tgz"
-    ],
-    "metadataNotes": [
-      "Metadata/license supply-chain record only; not evidence that this external dependency is copied into a public package.",
-      "SHA-256 identifies the exact preserved registry manifest; tarball integrity/hash and full document hashes are in provenance-package-sources.json.",
-      "Exact tarball contains no license document and an exact repository license has not been confirmed; rights unresolved for copying/bundling. External dependency remains separate.",
-      "Official exact version tag vite-plugin-solid@2.11.14 resolves to ce707ed620d5d4839472f9defb3c52c6ce57840e; root LICENSE and LICENSE.md return 404. No license election or invented holder is made."
-    ],
-    "localPaths": [
-      "upstream/krds/raw/npm/vite-plugin-solid.json"
-    ],
-    "modified": false,
-    "changeSummary": "Original retained without changes.",
-    "distributedIn": []
-  },
-  {
     "id": "package-vite@8.3.5",
     "name": "vite@8.3.5",
     "sourceKind": "package",
@@ -2786,62 +2614,6 @@
     "distributedIn": []
   },
   {
-    "id": "package-@babel/core@7.28.5",
-    "name": "@babel/core@7.28.5",
-    "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/@babel/core/7.28.5",
-    "versionOrCommit": "7.28.5",
-    "upstreamPath": "package.json (registry published manifest)",
-    "sha256": "88f99f45c40ac3b1766fa892829fad9c0ad0fb591f3287c275c40b3a467354ff",
-    "retrievedAt": "2026-10-29T23:30:51.066576+00:00",
-    "copyrightNotice": "Copyright (c) 2014-present Sebastian McKenzie and other contributors",
-    "licenseIdOrRef": "MIT",
-    "licenseTextPath": "LICENSES/packages/_babel_core_7.28.5/LICENSE",
-    "rightsStatus": "verified",
-    "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/@babel/core/7.28.5",
-      "https://registry.npmjs.org/@babel/core/-/core-7.28.5.tgz"
-    ],
-    "metadataNotes": [
-      "Metadata/license supply-chain record only; not evidence that this external dependency is copied into a public package.",
-      "SHA-256 identifies the exact preserved registry manifest; tarball integrity/hash and full document hashes are in provenance-package-sources.json."
-    ],
-    "localPaths": [
-      "upstream/krds/raw/selected/@babel__core-7.28.5.json"
-    ],
-    "modified": false,
-    "changeSummary": "Original retained without changes.",
-    "distributedIn": []
-  },
-  {
-    "id": "package-@babel/preset-typescript@7.28.5",
-    "name": "@babel/preset-typescript@7.28.5",
-    "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/@babel/preset-typescript/7.28.5",
-    "versionOrCommit": "7.28.5",
-    "upstreamPath": "package.json (registry published manifest)",
-    "sha256": "422af8ed195064b6cc1b90fb9ef1d3e143ddfd374cb6edf6c8694130e81e781e",
-    "retrievedAt": "2026-10-29T23:30:51.120089+00:00",
-    "copyrightNotice": "Copyright (c) 2014-present Sebastian McKenzie and other contributors",
-    "licenseIdOrRef": "MIT",
-    "licenseTextPath": "LICENSES/packages/_babel_preset-typescript_7.28.5/LICENSE",
-    "rightsStatus": "verified",
-    "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/@babel/preset-typescript/7.28.5",
-      "https://registry.npmjs.org/@babel/preset-typescript/-/preset-typescript-7.28.5.tgz"
-    ],
-    "metadataNotes": [
-      "Metadata/license supply-chain record only; not evidence that this external dependency is copied into a public package.",
-      "SHA-256 identifies the exact preserved registry manifest; tarball integrity/hash and full document hashes are in provenance-package-sources.json."
-    ],
-    "localPaths": [
-      "upstream/krds/raw/selected/@babel__preset-typescript-7.28.5.json"
-    ],
-    "modified": false,
-    "changeSummary": "Original retained without changes.",
-    "distributedIn": []
-  },
-  {
     "id": "package-@internationalized/date@3.12.4",
     "name": "@internationalized/date@3.12.4",
     "sourceKind": "package",
@@ -2892,120 +2664,6 @@
     ],
     "localPaths": [
       "upstream/krds/raw/selected/@noma.to__qwik-testing-library-latest.json"
-    ],
-    "modified": false,
-    "changeSummary": "Original retained without changes.",
-    "distributedIn": []
-  },
-  {
-    "id": "package-@solidjs/babel-plugin@2.0.0-rc.19",
-    "name": "@solidjs/babel-plugin@2.0.0-rc.19",
-    "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/@solidjs/babel-plugin/2.0.0-rc.19",
-    "versionOrCommit": "2.0.0-rc.19",
-    "upstreamPath": "package.json (registry published manifest)",
-    "sha256": "0ae2ccb3379a91deba459e8648bf1f14418a23b72ae58fe4330e20a2c296dffb",
-    "retrievedAt": "2026-10-29T23:30:51.056458+00:00",
-    "copyrightNotice": "Copyright (c) 2016-2025 Ryan Carniato",
-    "licenseIdOrRef": "MIT",
-    "licenseTextPath": "LICENSES/packages/_solidjs_babel-plugin_2.0.0-rc.19/LICENSE",
-    "rightsStatus": "verified",
-    "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/@solidjs/babel-plugin/2.0.0-rc.19",
-      "https://registry.npmjs.org/@solidjs/babel-plugin/-/babel-plugin-2.0.0-rc.19.tgz"
-    ],
-    "metadataNotes": [
-      "Metadata/license supply-chain record only; not evidence that this external dependency is copied into a public package.",
-      "SHA-256 identifies the exact preserved registry manifest; tarball integrity/hash and full document hashes are in provenance-package-sources.json."
-    ],
-    "localPaths": [
-      "upstream/krds/raw/selected/@solidjs__babel-plugin-2.0.0-rc.19.json"
-    ],
-    "modified": false,
-    "changeSummary": "Original retained without changes.",
-    "distributedIn": []
-  },
-  {
-    "id": "package-@solidjs/compiler@2.0.0-rc.19",
-    "name": "@solidjs/compiler@2.0.0-rc.19",
-    "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/@solidjs/compiler/2.0.0-rc.19",
-    "versionOrCommit": "2.0.0-rc.19",
-    "upstreamPath": "package.json (registry published manifest)",
-    "sha256": "6feee2bde710eea151aee37be27b780a630ad3fc32b818a4ced0f23855f5f081",
-    "retrievedAt": "2026-10-29T23:30:51.049943+00:00",
-    "copyrightNotice": "Copyright (c) 2016-2025 Ryan Carniato",
-    "licenseIdOrRef": "MIT",
-    "licenseTextPath": "LICENSES/packages/_solidjs_compiler_2.0.0-rc.19/repository-LICENSE",
-    "rightsStatus": "verified",
-    "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/@solidjs/compiler/2.0.0-rc.19",
-      "https://registry.npmjs.org/@solidjs/compiler/-/compiler-2.0.0-rc.19.tgz",
-      "https://raw.githubusercontent.com/solidjs/solid/d2323b077c7dda32ebced7843c2ce2b788a91e8d/LICENSE"
-    ],
-    "metadataNotes": [
-      "Metadata/license supply-chain record only; not evidence that this external dependency is copied into a public package.",
-      "SHA-256 identifies the exact preserved registry manifest; tarball integrity/hash and full document hashes are in provenance-package-sources.json."
-    ],
-    "localPaths": [
-      "upstream/krds/raw/selected/@solidjs__compiler-2.0.0-rc.19.json"
-    ],
-    "modified": false,
-    "changeSummary": "Original retained without changes.",
-    "distributedIn": []
-  },
-  {
-    "id": "package-@solidjs/router@1.0.0",
-    "name": "@solidjs/router@1.0.0",
-    "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/@solidjs/router/1.0.0",
-    "versionOrCommit": "1.0.0",
-    "upstreamPath": "package.json (registry published manifest)",
-    "sha256": "f975a3edbffe7c4d2e8bc085194cc974b1fe7d11971f244bad3b5245b23a82c2",
-    "retrievedAt": "2026-10-29T23:35:19.155625+00:00",
-    "copyrightNotice": "Copyright (c) 2020-2022 Ryan Carniato",
-    "licenseIdOrRef": "MIT",
-    "licenseTextPath": "LICENSES/packages/_solidjs_router_1.0.0/LICENSE",
-    "rightsStatus": "verified",
-    "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/@solidjs/router/1.0.0",
-      "https://registry.npmjs.org/@solidjs/router/-/router-1.0.0.tgz"
-    ],
-    "metadataNotes": [
-      "Metadata/license supply-chain record only; not evidence that this external dependency is copied into a public package.",
-      "SHA-256 identifies the exact preserved registry manifest; tarball integrity/hash and full document hashes are in provenance-package-sources.json."
-    ],
-    "localPaths": [
-      "upstream/krds/raw/selected/@solidjs__router-1.0.0.json"
-    ],
-    "modified": false,
-    "changeSummary": "Original retained without changes.",
-    "distributedIn": []
-  },
-  {
-    "id": "package-@solidjs/web@2.0.0-rc.19",
-    "name": "@solidjs/web@2.0.0-rc.19",
-    "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/@solidjs/web/2.0.0-rc.19",
-    "versionOrCommit": "2.0.0-rc.19",
-    "upstreamPath": "package.json (registry published manifest)",
-    "sha256": "6ae5c25c00eb90ed281ccebc08c1790aae3ea52fedc091c3c0864be28c969931",
-    "retrievedAt": "2026-10-29T23:28:14.001Z",
-    "copyrightNotice": "Copyright (c) 2016-2025 Ryan Carniato",
-    "licenseIdOrRef": "MIT",
-    "licenseTextPath": "LICENSES/packages/_solidjs_web_2.0.0-rc.19/repository-LICENSE",
-    "rightsStatus": "verified",
-    "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/@solidjs/web/2.0.0-rc.19",
-      "https://registry.npmjs.org/@solidjs/web/-/web-2.0.0-rc.19.tgz",
-      "https://raw.githubusercontent.com/solidjs/solid/d2323b077c7dda32ebced7843c2ce2b788a91e8d/LICENSE"
-    ],
-    "metadataNotes": [
-      "Metadata/license supply-chain record only; not evidence that this external dependency is copied into a public package.",
-      "SHA-256 identifies the exact preserved registry manifest; tarball integrity/hash and full document hashes are in provenance-package-sources.json."
-    ],
-    "localPaths": [
-      "upstream/krds/raw/selected/@solidjs__web-2.0.0-rc.19.json"
     ],
     "modified": false,
     "changeSummary": "Original retained without changes.",
@@ -3318,35 +2976,6 @@
     ],
     "localPaths": [
       "upstream/krds/raw/selected/semver-latest.json"
-    ],
-    "modified": false,
-    "changeSummary": "Original retained without changes.",
-    "distributedIn": []
-  },
-  {
-    "id": "package-solid-js@2.0.0-rc.19",
-    "name": "solid-js@2.0.0-rc.19",
-    "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/solid-js/2.0.0-rc.19",
-    "versionOrCommit": "2.0.0-rc.19",
-    "upstreamPath": "package.json (registry published manifest)",
-    "sha256": "6c2346cbbbb2ef2340c7a5532893ac2c28dd5bbce157e86fa45b96825ede1a91",
-    "retrievedAt": "2026-10-29T23:28:13.750Z",
-    "copyrightNotice": "Copyright (c) 2016-2025 Ryan Carniato",
-    "licenseIdOrRef": "MIT",
-    "licenseTextPath": "LICENSES/packages/solid-js_2.0.0-rc.19/repository-LICENSE",
-    "rightsStatus": "verified",
-    "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/solid-js/2.0.0-rc.19",
-      "https://registry.npmjs.org/solid-js/-/solid-js-2.0.0-rc.19.tgz",
-      "https://raw.githubusercontent.com/solidjs/solid/d2323b077c7dda32ebced7843c2ce2b788a91e8d/LICENSE"
-    ],
-    "metadataNotes": [
-      "Metadata/license supply-chain record only; not evidence that this external dependency is copied into a public package.",
-      "SHA-256 identifies the exact preserved registry manifest; tarball integrity/hash and full document hashes are in provenance-package-sources.json."
-    ],
-    "localPaths": [
-      "upstream/krds/raw/selected/solid-js-2.0.0-rc.19.json"
     ],
     "modified": false,
     "changeSummary": "Original retained without changes.",
@@ -13568,226 +13197,166 @@
     "distributedIn": []
   },
   {
-    "id": "dependency-@solid-primitives/keyed@1.5.3",
-    "name": "@solid-primitives/keyed@1.5.3",
+    "id": "dependency-@solidjs/compiler-darwin-arm64@2.0.3",
+    "name": "@solidjs/compiler-darwin-arm64@2.0.3",
     "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/@solid-primitives/keyed/1.5.3",
-    "versionOrCommit": "1.5.3",
+    "upstreamUrl": "https://registry.npmjs.org/@solidjs/compiler-darwin-arm64/2.0.3",
+    "versionOrCommit": "2.0.3",
     "upstreamPath": "package/package.json",
-    "sha256": "270ac4d81b9e0b64cc9bd9ed4dc7eb6b0ed0a5a697200ff458fb4edfb374facb",
-    "retrievedAt": "2026-10-30T00:10:08.665961+00:00",
-    "copyrightNotice": "Copyright (c) 2021 Solid Primitives Working Group",
-    "licenseIdOrRef": "MIT",
-    "licenseTextPath": "LICENSES/dependencies/_solid-primitives_keyed_1.5.3/LICENSE",
-    "rightsStatus": "verified",
+    "sha256": "4782dc506b8232fe62afd56d50aa9d44faae38d993dc4f807da9e453245c0f69",
+    "retrievedAt": "2026-12-05T17:38:49.955533+00:00",
+    "copyrightNotice": null,
+    "licenseIdOrRef": null,
+    "licenseTextPath": null,
+    "rightsStatus": "unresolved",
     "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/@solid-primitives/keyed/1.5.3"
+      "https://registry.npmjs.org/@solidjs/compiler-darwin-arm64/2.0.3"
     ],
     "metadataNotes": [
       "Lock-resolved external dependency only; no copied or bundled code declared.",
-      "Original manifest and optional root license/notice text extracted without modification from Yarn integrity-protected cache; exact cache file/hash is in provenance-dependencies.json."
+      "Original manifest and optional root license/notice text extracted without modification from Yarn integrity-protected cache; exact cache file/hash is in provenance-dependencies.json.",
+      "No material-specific copyright line in available original terms; no holder/year inferred.",
+      "Full exact applicable terms unavailable in root cache documents; unresolved for copying/bundling, excluded from distribution."
     ],
     "localPaths": [
-      "compliance/provenance-dependency-manifests/_solid-primitives_keyed_1.5.3.json"
+      "compliance/provenance-dependency-manifests/_solidjs_compiler-darwin-arm64_2.0.3.json"
     ],
     "modified": false,
     "changeSummary": "Original retained without changes.",
     "distributedIn": []
   },
   {
-    "id": "dependency-@solidjs/babel-plugin@2.0.0-rc.20",
-    "name": "@solidjs/babel-plugin@2.0.0-rc.20",
+    "id": "dependency-@solidjs/compiler-wasm32-wasi@2.0.3",
+    "name": "@solidjs/compiler-wasm32-wasi@2.0.3",
     "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/@solidjs/babel-plugin/2.0.0-rc.20",
-    "versionOrCommit": "2.0.0-rc.20",
+    "upstreamUrl": "https://registry.npmjs.org/@solidjs/compiler-wasm32-wasi/2.0.3",
+    "versionOrCommit": "2.0.3",
     "upstreamPath": "package/package.json",
-    "sha256": "1a82d904e10f8402ea497286d11ca8b60bf025e28174bfea1222c09715d22bfc",
-    "retrievedAt": "2026-10-30T00:10:08.665961+00:00",
+    "sha256": "7246311741c93738d0941dbe5673c48171f2e1bf2d2947d3db58d67644225f25",
+    "retrievedAt": "2026-12-05T17:38:49.955533+00:00",
+    "copyrightNotice": null,
+    "licenseIdOrRef": null,
+    "licenseTextPath": null,
+    "rightsStatus": "unresolved",
+    "rightsEvidenceUrls": [
+      "https://registry.npmjs.org/@solidjs/compiler-wasm32-wasi/2.0.3"
+    ],
+    "metadataNotes": [
+      "Lock-resolved external dependency only; no copied or bundled code declared.",
+      "Original manifest and optional root license/notice text extracted without modification from Yarn integrity-protected cache; exact cache file/hash is in provenance-dependencies.json.",
+      "No material-specific copyright line in available original terms; no holder/year inferred.",
+      "Full exact applicable terms unavailable in root cache documents; unresolved for copying/bundling, excluded from distribution."
+    ],
+    "localPaths": [
+      "compliance/provenance-dependency-manifests/_solidjs_compiler-wasm32-wasi_2.0.3.json"
+    ],
+    "modified": false,
+    "changeSummary": "Original retained without changes.",
+    "distributedIn": []
+  },
+  {
+    "id": "dependency-@solidjs/compiler@2.0.3",
+    "name": "@solidjs/compiler@2.0.3",
+    "sourceKind": "package",
+    "upstreamUrl": "https://registry.npmjs.org/@solidjs/compiler/2.0.3",
+    "versionOrCommit": "2.0.3",
+    "upstreamPath": "package/package.json",
+    "sha256": "801af0e3923f368ea20709c16a5a5af4974c81e347b1eca5222a8dfd04083423",
+    "retrievedAt": "2026-12-05T17:38:49.955533+00:00",
     "copyrightNotice": "Copyright (c) 2016-2025 Ryan Carniato",
     "licenseIdOrRef": "MIT",
-    "licenseTextPath": "LICENSES/dependencies/_solidjs_babel-plugin_2.0.0-rc.20/LICENSE",
+    "licenseTextPath": "LICENSES/dependencies/_solidjs_compiler_2.0.3/LICENSE",
     "rightsStatus": "verified",
     "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/@solidjs/babel-plugin/2.0.0-rc.20"
+      "https://registry.npmjs.org/@solidjs/compiler/2.0.3"
     ],
     "metadataNotes": [
       "Lock-resolved external dependency only; no copied or bundled code declared.",
       "Original manifest and optional root license/notice text extracted without modification from Yarn integrity-protected cache; exact cache file/hash is in provenance-dependencies.json."
     ],
     "localPaths": [
-      "compliance/provenance-dependency-manifests/_solidjs_babel-plugin_2.0.0-rc.20.json"
+      "compliance/provenance-dependency-manifests/_solidjs_compiler_2.0.3.json"
     ],
     "modified": false,
     "changeSummary": "Original retained without changes.",
     "distributedIn": []
   },
   {
-    "id": "dependency-@solidjs/compiler-darwin-arm64@2.0.0-rc.19",
-    "name": "@solidjs/compiler-darwin-arm64@2.0.0-rc.19",
+    "id": "dependency-@solidjs/signals@2.0.4",
+    "name": "@solidjs/signals@2.0.4",
     "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/@solidjs/compiler-darwin-arm64/2.0.0-rc.19",
-    "versionOrCommit": "2.0.0-rc.19",
+    "upstreamUrl": "https://registry.npmjs.org/@solidjs/signals/2.0.4",
+    "versionOrCommit": "2.0.4",
     "upstreamPath": "package/package.json",
-    "sha256": "f2f3bfacde2d764bae10546ba8eeb4e364ecc164d47a213d6a2a99cd50f946ac",
-    "retrievedAt": "2026-10-30T00:10:08.665961+00:00",
-    "copyrightNotice": null,
-    "licenseIdOrRef": null,
-    "licenseTextPath": null,
-    "rightsStatus": "unresolved",
-    "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/@solidjs/compiler-darwin-arm64/2.0.0-rc.19"
-    ],
-    "metadataNotes": [
-      "Lock-resolved external dependency only; no copied or bundled code declared.",
-      "Original manifest and optional root license/notice text extracted without modification from Yarn integrity-protected cache; exact cache file/hash is in provenance-dependencies.json.",
-      "No material-specific copyright line in available original terms; no holder/year inferred.",
-      "Full exact applicable terms unavailable in root cache documents; unresolved for copying/bundling, excluded from distribution."
-    ],
-    "localPaths": [
-      "compliance/provenance-dependency-manifests/_solidjs_compiler-darwin-arm64_2.0.0-rc.19.json"
-    ],
-    "modified": false,
-    "changeSummary": "Original retained without changes.",
-    "distributedIn": []
-  },
-  {
-    "id": "dependency-@solidjs/compiler-darwin-arm64@2.0.0-rc.20",
-    "name": "@solidjs/compiler-darwin-arm64@2.0.0-rc.20",
-    "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/@solidjs/compiler-darwin-arm64/2.0.0-rc.20",
-    "versionOrCommit": "2.0.0-rc.20",
-    "upstreamPath": "package/package.json",
-    "sha256": "297a74bc8bb64692462bdb6069ec5d9cfe19a1dd7c8a4c91e10a0aaa09487dc8",
-    "retrievedAt": "2026-10-30T00:10:08.665961+00:00",
-    "copyrightNotice": null,
-    "licenseIdOrRef": null,
-    "licenseTextPath": null,
-    "rightsStatus": "unresolved",
-    "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/@solidjs/compiler-darwin-arm64/2.0.0-rc.20"
-    ],
-    "metadataNotes": [
-      "Lock-resolved external dependency only; no copied or bundled code declared.",
-      "Original manifest and optional root license/notice text extracted without modification from Yarn integrity-protected cache; exact cache file/hash is in provenance-dependencies.json.",
-      "No material-specific copyright line in available original terms; no holder/year inferred.",
-      "Full exact applicable terms unavailable in root cache documents; unresolved for copying/bundling, excluded from distribution."
-    ],
-    "localPaths": [
-      "compliance/provenance-dependency-manifests/_solidjs_compiler-darwin-arm64_2.0.0-rc.20.json"
-    ],
-    "modified": false,
-    "changeSummary": "Original retained without changes.",
-    "distributedIn": []
-  },
-  {
-    "id": "dependency-@solidjs/compiler@2.0.0-rc.20",
-    "name": "@solidjs/compiler@2.0.0-rc.20",
-    "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/@solidjs/compiler/2.0.0-rc.20",
-    "versionOrCommit": "2.0.0-rc.20",
-    "upstreamPath": "package/package.json",
-    "sha256": "d9f4fcfca947ad9f85190cec8f2bbe9b23bdce9833a655228579d36462cebd05",
-    "retrievedAt": "2026-10-30T00:10:08.665961+00:00",
-    "copyrightNotice": null,
-    "licenseIdOrRef": null,
-    "licenseTextPath": null,
-    "rightsStatus": "unresolved",
-    "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/@solidjs/compiler/2.0.0-rc.20"
-    ],
-    "metadataNotes": [
-      "Lock-resolved external dependency only; no copied or bundled code declared.",
-      "Original manifest and optional root license/notice text extracted without modification from Yarn integrity-protected cache; exact cache file/hash is in provenance-dependencies.json.",
-      "No material-specific copyright line in available original terms; no holder/year inferred.",
-      "Full exact applicable terms unavailable in root cache documents; unresolved for copying/bundling, excluded from distribution."
-    ],
-    "localPaths": [
-      "compliance/provenance-dependency-manifests/_solidjs_compiler_2.0.0-rc.20.json"
-    ],
-    "modified": false,
-    "changeSummary": "Original retained without changes.",
-    "distributedIn": []
-  },
-  {
-    "id": "dependency-@solidjs/compiler-wasm32-wasi@2.0.0-rc.19",
-    "name": "@solidjs/compiler-wasm32-wasi@2.0.0-rc.19",
-    "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/@solidjs/compiler-wasm32-wasi/2.0.0-rc.19",
-    "versionOrCommit": "2.0.0-rc.19",
-    "upstreamPath": "package/package.json",
-    "sha256": "43e2f9b60cd0880dadc58c0088d2d7f6cdb2aa721c4fe5bac31944d757922790",
-    "retrievedAt": "2026-10-30T00:10:08.665961+00:00",
-    "copyrightNotice": null,
-    "licenseIdOrRef": null,
-    "licenseTextPath": null,
-    "rightsStatus": "unresolved",
-    "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/@solidjs/compiler-wasm32-wasi/2.0.0-rc.19"
-    ],
-    "metadataNotes": [
-      "Lock-resolved external dependency only; no copied or bundled code declared.",
-      "Original manifest and optional root license/notice text extracted without modification from Yarn integrity-protected cache; exact cache file/hash is in provenance-dependencies.json.",
-      "No material-specific copyright line in available original terms; no holder/year inferred.",
-      "Full exact applicable terms unavailable in root cache documents; unresolved for copying/bundling, excluded from distribution."
-    ],
-    "localPaths": [
-      "compliance/provenance-dependency-manifests/_solidjs_compiler-wasm32-wasi_2.0.0-rc.19.json"
-    ],
-    "modified": false,
-    "changeSummary": "Original retained without changes.",
-    "distributedIn": []
-  },
-  {
-    "id": "dependency-@solidjs/compiler-wasm32-wasi@2.0.0-rc.20",
-    "name": "@solidjs/compiler-wasm32-wasi@2.0.0-rc.20",
-    "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/@solidjs/compiler-wasm32-wasi/2.0.0-rc.20",
-    "versionOrCommit": "2.0.0-rc.20",
-    "upstreamPath": "package/package.json",
-    "sha256": "62ec7ce031e9dbc5799f65f2e1771d0d4cae80f63ea1636ba10c65794b39253d",
-    "retrievedAt": "2026-10-30T00:10:08.665961+00:00",
-    "copyrightNotice": null,
-    "licenseIdOrRef": null,
-    "licenseTextPath": null,
-    "rightsStatus": "unresolved",
-    "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/@solidjs/compiler-wasm32-wasi/2.0.0-rc.20"
-    ],
-    "metadataNotes": [
-      "Lock-resolved external dependency only; no copied or bundled code declared.",
-      "Original manifest and optional root license/notice text extracted without modification from Yarn integrity-protected cache; exact cache file/hash is in provenance-dependencies.json.",
-      "No material-specific copyright line in available original terms; no holder/year inferred.",
-      "Full exact applicable terms unavailable in root cache documents; unresolved for copying/bundling, excluded from distribution."
-    ],
-    "localPaths": [
-      "compliance/provenance-dependency-manifests/_solidjs_compiler-wasm32-wasi_2.0.0-rc.20.json"
-    ],
-    "modified": false,
-    "changeSummary": "Original retained without changes.",
-    "distributedIn": []
-  },
-  {
-    "id": "dependency-@solidjs/signals@2.0.0-rc.20",
-    "name": "@solidjs/signals@2.0.0-rc.20",
-    "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/@solidjs/signals/2.0.0-rc.20",
-    "versionOrCommit": "2.0.0-rc.20",
-    "upstreamPath": "package/package.json",
-    "sha256": "c99f89b9e1806fbe985bb7a8bec53679474c994340deb7347e32effc0187fcd4",
-    "retrievedAt": "2026-10-30T00:10:08.665961+00:00",
+    "sha256": "d0042fa8254b392d4625633f589fda3dd003609e04f6c18de597f857d9037c71",
+    "retrievedAt": "2026-12-05T17:38:49.955533+00:00",
     "copyrightNotice": "Copyright (c) 2023-2025 Ryan Carniato",
     "licenseIdOrRef": "MIT",
-    "licenseTextPath": "LICENSES/dependencies/_solidjs_signals_2.0.0-rc.20/LICENSE",
+    "licenseTextPath": "LICENSES/dependencies/_solidjs_signals_2.0.4/LICENSE",
     "rightsStatus": "verified",
     "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/@solidjs/signals/2.0.0-rc.20"
+      "https://registry.npmjs.org/@solidjs/signals/2.0.4"
     ],
     "metadataNotes": [
       "Lock-resolved external dependency only; no copied or bundled code declared.",
       "Original manifest and optional root license/notice text extracted without modification from Yarn integrity-protected cache; exact cache file/hash is in provenance-dependencies.json."
     ],
     "localPaths": [
-      "compliance/provenance-dependency-manifests/_solidjs_signals_2.0.0-rc.20.json"
+      "compliance/provenance-dependency-manifests/_solidjs_signals_2.0.4.json"
+    ],
+    "modified": false,
+    "changeSummary": "Original retained without changes.",
+    "distributedIn": []
+  },
+  {
+    "id": "dependency-@solidjs/vite-plugin@3.0.1",
+    "name": "@solidjs/vite-plugin@3.0.1",
+    "sourceKind": "package",
+    "upstreamUrl": "https://registry.npmjs.org/@solidjs/vite-plugin/3.0.1",
+    "versionOrCommit": "3.0.1",
+    "upstreamPath": "package/package.json",
+    "sha256": "ee45f7bc06c12090cdfaa59da1b5be34bbae776b33be18a99e59d78f98765804",
+    "retrievedAt": "2026-12-05T17:38:49.955533+00:00",
+    "copyrightNotice": "Copyright (c) 2020-2026 Alexandre Mouton-Brady and Solid contributors",
+    "licenseIdOrRef": "MIT",
+    "licenseTextPath": "LICENSES/dependencies/_solidjs_vite-plugin_3.0.1/LICENSE",
+    "rightsStatus": "verified",
+    "rightsEvidenceUrls": [
+      "https://registry.npmjs.org/@solidjs/vite-plugin/3.0.1"
+    ],
+    "metadataNotes": [
+      "Lock-resolved external dependency only; no copied or bundled code declared.",
+      "Original manifest and optional root license/notice text extracted without modification from Yarn integrity-protected cache; exact cache file/hash is in provenance-dependencies.json."
+    ],
+    "localPaths": [
+      "compliance/provenance-dependency-manifests/_solidjs_vite-plugin_3.0.1.json"
+    ],
+    "modified": false,
+    "changeSummary": "Original retained without changes.",
+    "distributedIn": []
+  },
+  {
+    "id": "dependency-@solidjs/web@2.0.4",
+    "name": "@solidjs/web@2.0.4",
+    "sourceKind": "package",
+    "upstreamUrl": "https://registry.npmjs.org/@solidjs/web/2.0.4",
+    "versionOrCommit": "2.0.4",
+    "upstreamPath": "package/package.json",
+    "sha256": "dbd73a5d935214d0e110e0e2fe7bb81d0eb8bdbbcd672bdf152c5077088e42fe",
+    "retrievedAt": "2026-12-05T17:38:49.955533+00:00",
+    "copyrightNotice": "Copyright (c) 2016-2025 Ryan Carniato",
+    "licenseIdOrRef": "MIT",
+    "licenseTextPath": "LICENSES/dependencies/_solidjs_web_2.0.4/LICENSE",
+    "rightsStatus": "verified",
+    "rightsEvidenceUrls": [
+      "https://registry.npmjs.org/@solidjs/web/2.0.4"
+    ],
+    "metadataNotes": [
+      "Lock-resolved external dependency only; no copied or bundled code declared.",
+      "Original manifest and optional root license/notice text extracted without modification from Yarn integrity-protected cache; exact cache file/hash is in provenance-dependencies.json."
+    ],
+    "localPaths": [
+      "compliance/provenance-dependency-manifests/_solidjs_web_2.0.4.json"
     ],
     "modified": false,
     "changeSummary": "Original retained without changes.",
@@ -18647,33 +18216,6 @@
     ],
     "localPaths": [
       "compliance/provenance-dependency-manifests/_zag-js_slider_1.47.0.json"
-    ],
-    "modified": false,
-    "changeSummary": "Original retained without changes.",
-    "distributedIn": []
-  },
-  {
-    "id": "dependency-@zag-js/solid@1.47.0",
-    "name": "@zag-js/solid@1.47.0",
-    "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/@zag-js/solid/1.47.0",
-    "versionOrCommit": "1.47.0",
-    "upstreamPath": "package/package.json",
-    "sha256": "90b23153b4b176fce2dd60a31d4ddbc1cb95e291921a75e60fd9fc701fdba32c",
-    "retrievedAt": "2026-10-30T00:10:08.665961+00:00",
-    "copyrightNotice": "Copyright (c) 2021 Chakra UI",
-    "licenseIdOrRef": "MIT",
-    "licenseTextPath": "LICENSES/dependencies/_zag-js_solid_1.47.0/LICENSE",
-    "rightsStatus": "verified",
-    "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/@zag-js/solid/1.47.0"
-    ],
-    "metadataNotes": [
-      "Lock-resolved external dependency only; no copied or bundled code declared.",
-      "Original manifest and optional root license/notice text extracted without modification from Yarn integrity-protected cache; exact cache file/hash is in provenance-dependencies.json."
-    ],
-    "localPaths": [
-      "compliance/provenance-dependency-manifests/_zag-js_solid_1.47.0.json"
     ],
     "modified": false,
     "changeSummary": "Original retained without changes.",
@@ -38593,6 +38135,33 @@
     "distributedIn": []
   },
   {
+    "id": "dependency-seroval-plugins@1.8.1",
+    "name": "seroval-plugins@1.8.1",
+    "sourceKind": "package",
+    "upstreamUrl": "https://registry.npmjs.org/seroval-plugins/1.8.1",
+    "versionOrCommit": "1.8.1",
+    "upstreamPath": "package/package.json",
+    "sha256": "a5c920f4d51e1ae3bbf439bc6d6f3b84ae94a4fcaa1b1ef918337dea948a9d49",
+    "retrievedAt": "2026-12-05T17:38:49.955533+00:00",
+    "copyrightNotice": "MIT License Copyright (c) 2025 Alexis Munsayac <alexis.munsayac@gmail.com>",
+    "licenseIdOrRef": "MIT",
+    "licenseTextPath": "LICENSES/dependencies/seroval-plugins_1.8.1/LICENSE",
+    "rightsStatus": "verified",
+    "rightsEvidenceUrls": [
+      "https://registry.npmjs.org/seroval-plugins/1.8.1"
+    ],
+    "metadataNotes": [
+      "Lock-resolved external dependency only; no copied or bundled code declared.",
+      "Original manifest and optional root license/notice text extracted without modification from Yarn integrity-protected cache; exact cache file/hash is in provenance-dependencies.json."
+    ],
+    "localPaths": [
+      "compliance/provenance-dependency-manifests/seroval-plugins_1.8.1.json"
+    ],
+    "modified": false,
+    "changeSummary": "Original retained without changes.",
+    "distributedIn": []
+  },
+  {
     "id": "dependency-seroval@1.6.12",
     "name": "seroval@1.6.12",
     "sourceKind": "package",
@@ -38614,33 +38183,6 @@
     ],
     "localPaths": [
       "compliance/provenance-dependency-manifests/seroval_1.6.12.json"
-    ],
-    "modified": false,
-    "changeSummary": "Original retained without changes.",
-    "distributedIn": []
-  },
-  {
-    "id": "dependency-seroval@1.7.0",
-    "name": "seroval@1.7.0",
-    "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/seroval/1.7.0",
-    "versionOrCommit": "1.7.0",
-    "upstreamPath": "package/package.json",
-    "sha256": "7e0f87e881ad7a181f821d95a25cb76a7e8910cdbc3ed2cbf3d0dcbcf7dc35d5",
-    "retrievedAt": "2026-10-30T00:10:08.665961+00:00",
-    "copyrightNotice": "MIT License Copyright (c) 2025 Alexis Munsayac <alexis.munsayac@gmail.com>",
-    "licenseIdOrRef": "MIT",
-    "licenseTextPath": "LICENSES/dependencies/seroval_1.7.0/LICENSE",
-    "rightsStatus": "verified",
-    "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/seroval/1.7.0"
-    ],
-    "metadataNotes": [
-      "Lock-resolved external dependency only; no copied or bundled code declared.",
-      "Original manifest and optional root license/notice text extracted without modification from Yarn integrity-protected cache; exact cache file/hash is in provenance-dependencies.json."
-    ],
-    "localPaths": [
-      "compliance/provenance-dependency-manifests/seroval_1.7.0.json"
     ],
     "modified": false,
     "changeSummary": "Original retained without changes.",
@@ -38674,27 +38216,27 @@
     "distributedIn": []
   },
   {
-    "id": "dependency-seroval-plugins@1.7.0",
-    "name": "seroval-plugins@1.7.0",
+    "id": "dependency-seroval@1.8.5",
+    "name": "seroval@1.8.5",
     "sourceKind": "package",
-    "upstreamUrl": "https://registry.npmjs.org/seroval-plugins/1.7.0",
-    "versionOrCommit": "1.7.0",
+    "upstreamUrl": "https://registry.npmjs.org/seroval/1.8.5",
+    "versionOrCommit": "1.8.5",
     "upstreamPath": "package/package.json",
-    "sha256": "eb16038b583445dfd67690dcffb90567353bcd4b090ccd1636ded46ae7cef960",
-    "retrievedAt": "2026-10-30T00:10:08.665961+00:00",
+    "sha256": "df2e11ed4e39e4e1ebf6d81e391f8adce94547cc4fb30e3811aa0abc43e099b8",
+    "retrievedAt": "2026-12-05T17:38:49.955533+00:00",
     "copyrightNotice": "MIT License Copyright (c) 2025 Alexis Munsayac <alexis.munsayac@gmail.com>",
     "licenseIdOrRef": "MIT",
-    "licenseTextPath": "LICENSES/dependencies/seroval-plugins_1.7.0/LICENSE",
+    "licenseTextPath": "LICENSES/dependencies/seroval_1.8.5/LICENSE",
     "rightsStatus": "verified",
     "rightsEvidenceUrls": [
-      "https://registry.npmjs.org/seroval-plugins/1.7.0"
+      "https://registry.npmjs.org/seroval/1.8.5"
     ],
     "metadataNotes": [
       "Lock-resolved external dependency only; no copied or bundled code declared.",
       "Original manifest and optional root license/notice text extracted without modification from Yarn integrity-protected cache; exact cache file/hash is in provenance-dependencies.json."
     ],
     "localPaths": [
-      "compliance/provenance-dependency-manifests/seroval-plugins_1.7.0.json"
+      "compliance/provenance-dependency-manifests/seroval_1.8.5.json"
     ],
     "modified": false,
     "changeSummary": "Original retained without changes.",
@@ -39238,6 +38780,33 @@
     ],
     "localPaths": [
       "compliance/provenance-dependency-manifests/smol-toml_1.9.0.json"
+    ],
+    "modified": false,
+    "changeSummary": "Original retained without changes.",
+    "distributedIn": []
+  },
+  {
+    "id": "dependency-solid-js@2.0.4",
+    "name": "solid-js@2.0.4",
+    "sourceKind": "package",
+    "upstreamUrl": "https://registry.npmjs.org/solid-js/2.0.4",
+    "versionOrCommit": "2.0.4",
+    "upstreamPath": "package/package.json",
+    "sha256": "07322c41573bcb1284dabcd063e1e8a5852f3fa4cd6be37ba0ae33431dc48043",
+    "retrievedAt": "2026-12-05T17:38:49.955533+00:00",
+    "copyrightNotice": "Copyright (c) 2016-2025 Ryan Carniato",
+    "licenseIdOrRef": "MIT",
+    "licenseTextPath": "LICENSES/dependencies/solid-js_2.0.4/LICENSE",
+    "rightsStatus": "verified",
+    "rightsEvidenceUrls": [
+      "https://registry.npmjs.org/solid-js/2.0.4"
+    ],
+    "metadataNotes": [
+      "Lock-resolved external dependency only; no copied or bundled code declared.",
+      "Original manifest and optional root license/notice text extracted without modification from Yarn integrity-protected cache; exact cache file/hash is in provenance-dependencies.json."
+    ],
+    "localPaths": [
+      "compliance/provenance-dependency-manifests/solid-js_2.0.4.json"
     ],
     "modified": false,
     "changeSummary": "Original retained without changes.",

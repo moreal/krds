@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from 'vitest';
 import { page } from 'vitest/browser';
-import { render } from 'solid-js/web';
-import { AccessibleMedia } from '../src';
+import { render } from '@solidjs/web';
+import { AccessibleMedia } from '../src/components/accessible-media';
 const cleanup: (() => void)[] = [];
 afterEach(() => { for (const c of cleanup.splice(0)) c(); });
 test('AccessibleMedia computed accessible description is the transcript text', async () => {

@@ -1,14 +1,14 @@
 import { afterEach, expect, test } from 'vitest';
-import { createSignal, ErrorBoundary, type JSX } from 'solid-js';
-import { render } from 'solid-js/web';
+import { createSignal, Errored } from 'solid-js';
+import { render, type JSX } from '@solidjs/web';
 import * as K from '../src';
 const cleanups: (() => void)[] = [];
 afterEach(() => { cleanups.splice(0).reverse().forEach(dispose => dispose()); window.scrollTo(0, 0); });
-function mount(view: () => JSX.Element) { const host = document.createElement('div'); document.body.append(host); let failure:unknown; const dispose = render(() => <ErrorBoundary fallback={error => { failure=error; return null; }}>{view()}</ErrorBoundary>, host); if(failure){dispose();host.remove();throw failure;} cleanups.push(() => { dispose(); host.remove(); }); return host; }
+function mount(view: () => JSX.Element) { const host = document.createElement('div'); document.body.append(host); let failure:unknown; const dispose = render(() => <Errored fallback={error => { failure=error(); return null; }}>{view()}</Errored>, host); if(failure){dispose();host.remove();throw failure;} cleanups.push(() => { dispose(); host.remove(); }); return host; }
 const flush = async () => { await Promise.resolve(); await Promise.resolve(); };
 
 test('A Help falls back to the initiating icon ancestor before an unrelated opener ancestor', async () => {
-  const host = mount(() => <><div id="opener-ancestor" tabIndex={-1}><K.HelpPanel topics={[{ id: 'one', title: 'Topic', content: 'Content', relatedLinks: [] }]} defaultOpen={false}/></div><div id="icon-ancestor" tabIndex={-1}/></>);
+  const host = mount(() => <><div id="opener-ancestor" tabindex={-1}><K.HelpPanel topics={[{ id: 'one', title: 'Topic', content: 'Content', relatedLinks: [] }]} defaultOpen={false}/></div><div id="icon-ancestor" tabindex={-1}/></>);
   const opener = host.querySelector<HTMLElement>('[data-krds-part="opener"]')!, icon = host.querySelector<HTMLElement>('[data-krds-part="topic-trigger"]')!;
   host.querySelector('#icon-ancestor')!.append(icon); icon.click(); opener.remove(); icon.remove();
   document.querySelector<HTMLButtonElement>('[data-krds-component="help-panel"][data-krds-part="close"]')!.click(); await flush();

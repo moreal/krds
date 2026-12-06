@@ -1,77 +1,85 @@
 {
   "schemaVersion": 1,
-  "lockfileSha256": "9098fc857d4aeb4a56cfa026c5bf2ea6a9304118f167d5666f16348e8580e4af",
+  "lockfileSha256": "0b192e4d048d611df1e70863373f07384d810a4ac5e8acadcf56aeb089d4f3dd",
   "retrievedAt": "2026-10-30T00:10:08.665961+00:00",
   "method": "All npm resolutions in yarn.lock matched to unmodified original package manifests in the integrity-protected Yarn cache. Cache is excluded from public packages. Metadata does not establish copying/bundling.",
-  "lockResolutionCount": 1957,
+  "lockResolutionCount": 1978,
   "missingManifests": [
     [
       "@astrojs/compiler-binding-android-arm64",
-      "0.5.2"
+      "0.5.3"
     ],
     [
       "@astrojs/compiler-binding-darwin-x64",
-      "0.5.2"
+      "0.5.3"
     ],
     [
       "@astrojs/compiler-binding-linux-arm64-gnu",
-      "0.5.2"
+      "0.5.3"
     ],
     [
       "@astrojs/compiler-binding-linux-arm64-musl",
-      "0.5.2"
+      "0.5.3"
     ],
     [
       "@astrojs/compiler-binding-linux-x64-gnu",
-      "0.5.2"
+      "0.5.3"
     ],
     [
       "@astrojs/compiler-binding-linux-x64-musl",
-      "0.5.2"
+      "0.5.3"
     ],
     [
       "@astrojs/compiler-binding-wasm32-wasi",
-      "0.5.2"
+      "0.5.3"
     ],
     [
       "@astrojs/compiler-binding-win32-arm64-msvc",
-      "0.5.2"
+      "0.5.3"
     ],
     [
       "@astrojs/compiler-binding-win32-x64-msvc",
-      "0.5.2"
+      "0.5.3"
+    ],
+    [
+      "@bruits/satteri-android-arm64",
+      "0.11.7"
     ],
     [
       "@bruits/satteri-darwin-x64",
-      "0.10.5"
+      "0.11.7"
+    ],
+    [
+      "@bruits/satteri-freebsd-x64",
+      "0.11.7"
     ],
     [
       "@bruits/satteri-linux-arm64-gnu",
-      "0.10.5"
+      "0.11.7"
     ],
     [
       "@bruits/satteri-linux-arm64-musl",
-      "0.10.5"
+      "0.11.7"
     ],
     [
       "@bruits/satteri-linux-x64-gnu",
-      "0.10.5"
+      "0.11.7"
     ],
     [
       "@bruits/satteri-linux-x64-musl",
-      "0.10.5"
+      "0.11.7"
     ],
     [
       "@bruits/satteri-wasm32-wasi",
-      "0.10.5"
+      "0.11.7"
     ],
     [
       "@bruits/satteri-win32-arm64-msvc",
-      "0.10.5"
+      "0.11.7"
     ],
     [
       "@bruits/satteri-win32-x64-msvc",
-      "0.10.5"
+      "0.11.7"
     ],
     [
       "@esbuild/aix-ppc64",
@@ -874,12 +882,20 @@
       "1.2.16"
     ],
     [
+      "@rolldown/binding-android-arm-eabi",
+      "1.3.4"
+    ],
+    [
       "@rolldown/binding-android-arm64",
       "1.2.15"
     ],
     [
       "@rolldown/binding-android-arm64",
       "1.2.16"
+    ],
+    [
+      "@rolldown/binding-android-arm64",
+      "1.3.4"
     ],
     [
       "@rolldown/binding-darwin-x64",
@@ -890,12 +906,20 @@
       "1.2.16"
     ],
     [
+      "@rolldown/binding-darwin-x64",
+      "1.3.4"
+    ],
+    [
       "@rolldown/binding-freebsd-x64",
       "1.2.15"
     ],
     [
       "@rolldown/binding-freebsd-x64",
       "1.2.16"
+    ],
+    [
+      "@rolldown/binding-freebsd-x64",
+      "1.3.4"
     ],
     [
       "@rolldown/binding-linux-arm-gnueabihf",
@@ -906,12 +930,20 @@
       "1.2.16"
     ],
     [
+      "@rolldown/binding-linux-arm-gnueabihf",
+      "1.3.4"
+    ],
+    [
       "@rolldown/binding-linux-arm64-gnu",
       "1.2.15"
     ],
     [
       "@rolldown/binding-linux-arm64-gnu",
       "1.2.16"
+    ],
+    [
+      "@rolldown/binding-linux-arm64-gnu",
+      "1.3.4"
     ],
     [
       "@rolldown/binding-linux-arm64-musl",
@@ -922,12 +954,20 @@
       "1.2.16"
     ],
     [
+      "@rolldown/binding-linux-arm64-musl",
+      "1.3.4"
+    ],
+    [
       "@rolldown/binding-linux-ppc64-gnu",
       "1.2.15"
     ],
     [
       "@rolldown/binding-linux-ppc64-gnu",
       "1.2.16"
+    ],
+    [
+      "@rolldown/binding-linux-ppc64-gnu",
+      "1.3.4"
     ],
     [
       "@rolldown/binding-linux-s390x-gnu",
@@ -938,12 +978,20 @@
       "1.2.16"
     ],
     [
+      "@rolldown/binding-linux-s390x-gnu",
+      "1.3.4"
+    ],
+    [
       "@rolldown/binding-linux-x64-gnu",
       "1.2.15"
     ],
     [
       "@rolldown/binding-linux-x64-gnu",
       "1.2.16"
+    ],
+    [
+      "@rolldown/binding-linux-x64-gnu",
+      "1.3.4"
     ],
     [
       "@rolldown/binding-linux-x64-musl",
@@ -954,12 +1002,24 @@
       "1.2.16"
     ],
     [
+      "@rolldown/binding-linux-x64-musl",
+      "1.3.4"
+    ],
+    [
       "@rolldown/binding-openharmony-arm64",
       "1.2.15"
     ],
     [
       "@rolldown/binding-openharmony-arm64",
       "1.2.16"
+    ],
+    [
+      "@rolldown/binding-openharmony-arm64",
+      "1.3.4"
+    ],
+    [
+      "@rolldown/binding-wasm32-wasi",
+      "1.3.4"
     ],
     [
       "@rolldown/binding-win32-arm64-msvc",
@@ -970,12 +1030,20 @@
       "1.2.16"
     ],
     [
+      "@rolldown/binding-win32-arm64-msvc",
+      "1.3.4"
+    ],
+    [
       "@rolldown/binding-win32-x64-msvc",
       "1.2.15"
     ],
     [
       "@rolldown/binding-win32-x64-msvc",
       "1.2.16"
+    ],
+    [
+      "@rolldown/binding-win32-x64-msvc",
+      "1.3.4"
     ],
     [
       "@rollup/rollup-android-arm-eabi",
@@ -1075,19 +1143,19 @@
     ],
     [
       "@solidjs/compiler-darwin-x64",
-      "2.0.0-rc.19"
+      "2.0.3"
     ],
     [
       "@solidjs/compiler-linux-arm64-gnu",
-      "2.0.0-rc.19"
+      "2.0.3"
     ],
     [
       "@solidjs/compiler-linux-x64-gnu",
-      "2.0.0-rc.19"
+      "2.0.3"
     ],
     [
       "@solidjs/compiler-win32-x64-msvc",
-      "2.0.0-rc.19"
+      "2.0.3"
     ],
     [
       "@yuku-core/binding-android-arm64",
@@ -1172,6 +1240,10 @@
     [
       "lightningcss-win32-x64-msvc",
       "1.33.0"
+    ],
+    [
+      "napi-windows-process-start-time",
+      "0.1.0"
     ],
     [
       "sass-embedded-android-arm64",
@@ -1605,21 +1677,6 @@
       "cacheFile": "@ark-ui-react-npm-5.40.0-3126ae5c31-2e1ec8a286.zip",
       "cacheSha256": "2a80c52dc3d5c7f5eb0b2569d0d332bee92df1a025e3d2d19eb3ae1ad0d7e430"
     },
-    "@ark-ui/solid@5.40.0": {
-      "name": "@ark-ui/solid",
-      "version": "5.40.0",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_ark-ui_solid_5.40.0.json",
-      "manifestSha256": "79dc7be976dfaf5f1607ee982e997da5f7e6d5439049c895cff333a8852fdfb4",
-      "licenseDocuments": [
-        {
-          "localPath": "LICENSES/dependencies/_ark-ui_solid_5.40.0/LICENSE",
-          "sha256": "7df81e062165ecf31b80d0115d46ecd46da7426b2a3622caaac3b91339d48e99"
-        }
-      ],
-      "cacheFile": "@ark-ui-solid-npm-5.40.0-6d81a43d83-6978df27ef.zip",
-      "cacheSha256": "f38f0be415e20082d37d68cce418056b23df9deb0af23f18a3255d9667e0c038"
-    },
     "@ark-ui/svelte@5.25.0": {
       "name": "@ark-ui/svelte",
       "version": "5.25.0",
@@ -1675,60 +1732,60 @@
       "cacheFile": "@astrojs-check-npm-0.9.12-3cf337a376-0b67bf9a90.zip",
       "cacheSha256": "6be17420baf2e3fc95fe2f6c56f05ade7be2c54c7bb939c5461ca5cdbb614972"
     },
-    "@astrojs/compiler-binding-darwin-arm64@0.5.2": {
+    "@astrojs/compiler-binding-darwin-arm64@0.5.3": {
       "name": "@astrojs/compiler-binding-darwin-arm64",
-      "version": "0.5.2",
+      "version": "0.5.3",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_astrojs_compiler-binding-darwin-arm64_0.5.2.json",
-      "manifestSha256": "70578dd408a5490d86026e14db915a868cb4fc9e00b22ccf9e47a5523eb8062f",
+      "manifestPath": "compliance/provenance-dependency-manifests/_astrojs_compiler-binding-darwin-arm64_0.5.3.json",
+      "manifestSha256": "8295fcffa0a121a3f02a482ddae216fd3cd6f9a64b7f651a8a4ab87a064b274a",
       "licenseDocuments": [],
-      "cacheFile": "@astrojs-compiler-binding-darwin-arm64-npm-0.5.2-1ccdc087f3-10c0.zip",
-      "cacheSha256": "0df672b80f240a10905bc2ec8390f87e784eef9b306c223d3e1bfa205fdf820c"
+      "cacheFile": "@astrojs-compiler-binding-darwin-arm64-npm-0.5.3-dca72e1319-10c0.zip",
+      "cacheSha256": "ce5428569bc15bcd5ee629f00c4ad4991d75a2378f366b8580ae9f372c4e607d"
     },
-    "@astrojs/compiler-binding@0.5.2": {
+    "@astrojs/compiler-binding@0.5.3": {
       "name": "@astrojs/compiler-binding",
-      "version": "0.5.2",
+      "version": "0.5.3",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_astrojs_compiler-binding_0.5.2.json",
-      "manifestSha256": "031ed8e3976b82024424eb3480646ea3777f20c49c2fd369109f71639ade37ba",
+      "manifestPath": "compliance/provenance-dependency-manifests/_astrojs_compiler-binding_0.5.3.json",
+      "manifestSha256": "da4e53c2141ddfff0f6a684921d0d3aab91fb27e62b20dc4d79ed3e74a00e0c3",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/_astrojs_compiler-binding_0.5.2/LICENSE",
+          "localPath": "LICENSES/dependencies/_astrojs_compiler-binding_0.5.3/LICENSE",
           "sha256": "ee92354a87bc4a402e022fa15e10a6c713136aba84c46095dccc2b8091132806"
         }
       ],
-      "cacheFile": "@astrojs-compiler-binding-npm-0.5.2-ab965c73a6-3484645248.zip",
-      "cacheSha256": "a10ddffbe0daf39b2901173d52f78e419f615057b288670e8d4495ec8ffae041"
+      "cacheFile": "@astrojs-compiler-binding-npm-0.5.3-1d5a6b9493-2c987cbb8b.zip",
+      "cacheSha256": "618c19f9684d9dd5cad9c628c2034bd226b28275d6cdfb1383921131d372b6fd"
     },
-    "@astrojs/compiler-rs@0.5.2": {
+    "@astrojs/compiler-rs@0.5.3": {
       "name": "@astrojs/compiler-rs",
-      "version": "0.5.2",
+      "version": "0.5.3",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_astrojs_compiler-rs_0.5.2.json",
-      "manifestSha256": "643d984ba48752cd6414f2d5687f61aeddc4a19d4c1c506675ed0455f56f61a7",
+      "manifestPath": "compliance/provenance-dependency-manifests/_astrojs_compiler-rs_0.5.3.json",
+      "manifestSha256": "4b9917b8c700abc4b185363aecd9d034ab51a74dd7f401cf8d8e1c7330377c6d",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/_astrojs_compiler-rs_0.5.2/LICENSE",
+          "localPath": "LICENSES/dependencies/_astrojs_compiler-rs_0.5.3/LICENSE",
           "sha256": "ee92354a87bc4a402e022fa15e10a6c713136aba84c46095dccc2b8091132806"
         }
       ],
-      "cacheFile": "@astrojs-compiler-rs-npm-0.5.2-55be03d68c-d58e608c67.zip",
-      "cacheSha256": "073877b0af4a96b4f37b9afbb17111145110ec208f42842af4ed5c0affcbbf1c"
+      "cacheFile": "@astrojs-compiler-rs-npm-0.5.3-894dd9690f-7d84a0bf67.zip",
+      "cacheSha256": "ef8e98dbcc5cb438b4d52d47909d4694241507e201ba249eb03dc37ba9d81063"
     },
-    "@astrojs/internal-helpers@0.13.0": {
+    "@astrojs/internal-helpers@0.13.3": {
       "name": "@astrojs/internal-helpers",
-      "version": "0.13.0",
+      "version": "0.13.3",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_astrojs_internal-helpers_0.13.0.json",
-      "manifestSha256": "3117e8b286f3efd05ccb5498f4cc0e382cb04454a5b71edebb16fcc8908852f8",
+      "manifestPath": "compliance/provenance-dependency-manifests/_astrojs_internal-helpers_0.13.3.json",
+      "manifestSha256": "21ad9718bea98136916262ca28b83fa43c76958afed2f17be5547af9d91608e1",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/_astrojs_internal-helpers_0.13.0/LICENSE",
+          "localPath": "LICENSES/dependencies/_astrojs_internal-helpers_0.13.3/LICENSE",
           "sha256": "4aa72be797aad0e5e21827eaae6a1df9e122d7a401f07d2c308a6b9a5f0e1278"
         }
       ],
-      "cacheFile": "@astrojs-internal-helpers-npm-0.13.0-b35fb3c01f-c0c930ef9b.zip",
-      "cacheSha256": "45c4b3ea44a72e0901efd248ed25d724dff4163f6d86c2fc563b4ebca38983af"
+      "cacheFile": "@astrojs-internal-helpers-npm-0.13.3-61ef58f8ee-bacd3f7455.zip",
+      "cacheSha256": "7689d62b9a2acbca8dfd241c997461724aa0db27eb194ca50555e1694737536a"
     },
     "@astrojs/language-server@2.17.3": {
       "name": "@astrojs/language-server",
@@ -1745,20 +1802,20 @@
       "cacheFile": "@astrojs-language-server-npm-2.17.3-313ca69e0a-cf4b8cf712.zip",
       "cacheSha256": "daef12b1529d204113d1a338bccb188d7400c5ec2f2a2f79233e1dc41f5da02a"
     },
-    "@astrojs/markdown-satteri@0.4.6": {
+    "@astrojs/markdown-satteri@0.4.10": {
       "name": "@astrojs/markdown-satteri",
-      "version": "0.4.6",
+      "version": "0.4.10",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_astrojs_markdown-satteri_0.4.6.json",
-      "manifestSha256": "0bc2011ad6943c6c4d9822f3e81479bfc8e9c274f204c1a442bd494f4c8e7862",
+      "manifestPath": "compliance/provenance-dependency-manifests/_astrojs_markdown-satteri_0.4.10.json",
+      "manifestSha256": "678a0e5d439fb7bf36514986111ddb4eab20133028c137f8c1964caf4c60bf22",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/_astrojs_markdown-satteri_0.4.6/LICENSE",
+          "localPath": "LICENSES/dependencies/_astrojs_markdown-satteri_0.4.10/LICENSE",
           "sha256": "4aa72be797aad0e5e21827eaae6a1df9e122d7a401f07d2c308a6b9a5f0e1278"
         }
       ],
-      "cacheFile": "@astrojs-markdown-satteri-npm-0.4.6-583201f478-71b852d8d0.zip",
-      "cacheSha256": "76ffe33a04e2c07d26050e9c1ce2d8d13624dd93cc4aa40c0d954995b4a7c32f"
+      "cacheFile": "@astrojs-markdown-satteri-npm-0.4.10-a05b3c19d7-0f4ec491d4.zip",
+      "cacheSha256": "37f74f17fb7200a48681ef4a637bb5476aee9503db02229e62ca48c34bc28549"
     },
     "@astrojs/prism@4.1.2": {
       "name": "@astrojs/prism",
@@ -1775,20 +1832,50 @@
       "cacheFile": "@astrojs-prism-npm-4.1.2-6818c64950-33e9711569.zip",
       "cacheSha256": "d7454acf65d9d7a2bf0c768b16839742c2a6eab48b73656d57284f931c0fbb7a"
     },
-    "@astrojs/solid-js@7.1.2": {
-      "name": "@astrojs/solid-js",
-      "version": "7.1.2",
+    "@astrojs/runtime@0.1.3": {
+      "name": "@astrojs/runtime",
+      "version": "0.1.3",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_astrojs_solid-js_7.1.2.json",
-      "manifestSha256": "f63cbe898dd0b04f2c68f7f46a3b28391dcfbcfd6f0cca2ec47bdf9413e33155",
+      "manifestPath": "compliance/provenance-dependency-manifests/_astrojs_runtime_0.1.3.json",
+      "manifestSha256": "6144758aa7403774a8bdf185c22d313128796c4ac3b5e09af25575e5a55eca31",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/_astrojs_solid-js_7.1.2/LICENSE",
+          "localPath": "LICENSES/dependencies/_astrojs_runtime_0.1.3/LICENSE",
           "sha256": "4aa72be797aad0e5e21827eaae6a1df9e122d7a401f07d2c308a6b9a5f0e1278"
         }
       ],
-      "cacheFile": "@astrojs-solid-js-npm-7.1.2-ffd4eaafbb-33231578f4.zip",
-      "cacheSha256": "4c8e9a494bff3967a15ecb800059daacea8ddf8c834855b466c013bb82c42cc8"
+      "cacheFile": "@astrojs-runtime-npm-0.1.3-d631771678-6102b1766c.zip",
+      "cacheSha256": "7768d964d15a96e0eea1842403d3c156f8aef94e3f1b7cc0f666a36507fe0cc6"
+    },
+    "@astrojs/solid-js-renderer@0.2.0": {
+      "name": "@astrojs/solid-js-renderer",
+      "version": "0.2.0",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_astrojs_solid-js-renderer_0.2.0.json",
+      "manifestSha256": "282fd8c746150b55f5370e919248db877c02f71b08beee6ddce6c3a02fb68bf0",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/_astrojs_solid-js-renderer_0.2.0/LICENSE",
+          "sha256": "4aa72be797aad0e5e21827eaae6a1df9e122d7a401f07d2c308a6b9a5f0e1278"
+        }
+      ],
+      "cacheFile": "@astrojs-solid-js-renderer-npm-0.2.0-6c0dd52f27-7a86f124f8.zip",
+      "cacheSha256": "014f8d99b4d967dd47f485fc7c42e126cd563e9134eb9be66f4d5d0eea96ac2c"
+    },
+    "@astrojs/solid-js@8.0.0": {
+      "name": "@astrojs/solid-js",
+      "version": "8.0.0",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_astrojs_solid-js_8.0.0.json",
+      "manifestSha256": "728c46f8c4859ff7633a9180712efdb23b99b5ee290274e9fa58c7ab445a3be1",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/_astrojs_solid-js_8.0.0/LICENSE",
+          "sha256": "4aa72be797aad0e5e21827eaae6a1df9e122d7a401f07d2c308a6b9a5f0e1278"
+        }
+      ],
+      "cacheFile": "@astrojs-solid-js-npm-8.0.0-daaa3e5dd6-d0bf787b87.zip",
+      "cacheSha256": "2fe54f2452c07241a7337c7a5988c1e34d771732477c8024d39f8ee63e1a6d0a"
     },
     "@astrojs/telemetry@3.4.2": {
       "name": "@astrojs/telemetry",
@@ -1804,6 +1891,21 @@
       ],
       "cacheFile": "@astrojs-telemetry-npm-3.4.2-e937b83c0c-9749675090.zip",
       "cacheSha256": "5058a7b66d475f938b6c36f9bdb050c3bf8909a97c38a910b6a6cc78ad2d6c4c"
+    },
+    "@astrojs/vite-plugin-astro@0.1.4": {
+      "name": "@astrojs/vite-plugin-astro",
+      "version": "0.1.4",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_astrojs_vite-plugin-astro_0.1.4.json",
+      "manifestSha256": "f06cd64f4ed4c60ef5b0fe28f812b6c394e368a6aa2d1688a8699c7cc0d73a07",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/_astrojs_vite-plugin-astro_0.1.4/LICENSE",
+          "sha256": "4aa72be797aad0e5e21827eaae6a1df9e122d7a401f07d2c308a6b9a5f0e1278"
+        }
+      ],
+      "cacheFile": "@astrojs-vite-plugin-astro-npm-0.1.4-6585ed5ff3-1f7a373589.zip",
+      "cacheSha256": "ed0c64d4ce2e1610ee609da5d9244156b9b21ea703d84dbe2b62f5a5058337d5"
     },
     "@astrojs/yaml2ts@0.2.4": {
       "name": "@astrojs/yaml2ts",
@@ -1894,21 +1996,6 @@
       ],
       "cacheFile": "@babel-compat-data-npm-8.0.5-55800b49ee-53931a4e15.zip",
       "cacheSha256": "09bb432e37bb29ad19ceaa9d1ccdf5f907dc927163607d20ff64ca4bbd75feb8"
-    },
-    "@babel/core@7.28.5": {
-      "name": "@babel/core",
-      "version": "7.28.5",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_babel_core_7.28.5.json",
-      "manifestSha256": "dfd8a01dbde1ee7e3aa756ac3b05ca48c3f15061beca61fcbe055cc012044331",
-      "licenseDocuments": [
-        {
-          "localPath": "LICENSES/dependencies/_babel_core_7.28.5/LICENSE",
-          "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
-        }
-      ],
-      "cacheFile": "@babel-core-npm-7.28.5-cd68c2d8db-535f822380.zip",
-      "cacheSha256": "220a6d459e276ee93ebbd8149ca2df118635fe8f3685ebdcffaf093e726b0e4f"
     },
     "@babel/core@7.29.7": {
       "name": "@babel/core",
@@ -2209,21 +2296,6 @@
       ],
       "cacheFile": "@babel-helper-member-expression-to-functions-npm-8.0.5-af96dcdb17-389e3827d8.zip",
       "cacheSha256": "de07bf7be54b5080db472999f9d9a3364d848745a39a37bde2f0c15088d986ed"
-    },
-    "@babel/helper-module-imports@7.18.6": {
-      "name": "@babel/helper-module-imports",
-      "version": "7.18.6",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_babel_helper-module-imports_7.18.6.json",
-      "manifestSha256": "7de6960fa01aebae6c23566b1b7714e08a986e2b6c4005e60a9d07b799a83df7",
-      "licenseDocuments": [
-        {
-          "localPath": "LICENSES/dependencies/_babel_helper-module-imports_7.18.6/LICENSE",
-          "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
-        }
-      ],
-      "cacheFile": "@babel-helper-module-imports-npm-7.18.6-1031faa864-a92e28fc4b.zip",
-      "cacheSha256": "f5654e2be766f78463ddef0216434ca04cb9f02b7cae6e95a733cf708fc4209b"
     },
     "@babel/helper-module-imports@7.29.7": {
       "name": "@babel/helper-module-imports",
@@ -4580,21 +4652,6 @@
       "cacheFile": "@babel-preset-modules-npm-0.2.0-f3cecec9b1-03f8533661.zip",
       "cacheSha256": "d016b5f5aae3dc7fcfeadaf0d82b945bbefda87ceb0c5ccdd6df2a6a71848460"
     },
-    "@babel/preset-typescript@7.28.5": {
-      "name": "@babel/preset-typescript",
-      "version": "7.28.5",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_babel_preset-typescript_7.28.5.json",
-      "manifestSha256": "27511a09119ac2f0a45e93c027b18e0f3349740a4032492b5a34a80390789a3f",
-      "licenseDocuments": [
-        {
-          "localPath": "LICENSES/dependencies/_babel_preset-typescript_7.28.5/LICENSE",
-          "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
-        }
-      ],
-      "cacheFile": "@babel-preset-typescript-npm-7.28.5-074fc4ab34-b3d5554885.zip",
-      "cacheSha256": "d4927c05912aba1df13631c025befcfbd6dc50974fe7f6f142a1c4f9fe7c0bfd"
-    },
     "@babel/preset-typescript@7.29.7": {
       "name": "@babel/preset-typescript",
       "version": "7.29.7",
@@ -4745,15 +4802,15 @@
       "cacheFile": "@blazediff-core-npm-1.9.1-1b7063cb50-fd45cdd054.zip",
       "cacheSha256": "426eff602d5ca735817be5723c3c5d6beb6075d1813e672993f33594f3f9959f"
     },
-    "@bruits/satteri-darwin-arm64@0.10.5": {
+    "@bruits/satteri-darwin-arm64@0.11.7": {
       "name": "@bruits/satteri-darwin-arm64",
-      "version": "0.10.5",
+      "version": "0.11.7",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_bruits_satteri-darwin-arm64_0.10.5.json",
-      "manifestSha256": "35b12801961ae355a897efd4bf7c8bdfe9f0d2ac9894eb39a0284e1da05bca2d",
+      "manifestPath": "compliance/provenance-dependency-manifests/_bruits_satteri-darwin-arm64_0.11.7.json",
+      "manifestSha256": "1e302e5ae25ad31a42cd35317aef48067e2dfae7b544afc57068b1420db5b90a",
       "licenseDocuments": [],
-      "cacheFile": "@bruits-satteri-darwin-arm64-npm-0.10.5-71a3873d5c-10c0.zip",
-      "cacheSha256": "76a71cc1be97ba791877b418eda9eb749d94b8e3ae0cb7496be689dbf4b34057"
+      "cacheFile": "@bruits-satteri-darwin-arm64-npm-0.11.7-0c7ec128b1-10c0.zip",
+      "cacheSha256": "c3ebb6a49ce7721dbcd55f929f095e9414e930ce7a7699f2e0993f0eb4492c08"
     },
     "@bufbuild/protobuf@2.16.0": {
       "name": "@bufbuild/protobuf",
@@ -4825,20 +4882,20 @@
       "cacheFile": "@clack-core-npm-1.4.3-6944765a35-16cda43097.zip",
       "cacheSha256": "978c77810269e5658d26129fe9d142c96a18069efd5a811db548346c357534be"
     },
-    "@clack/core@1.5.1": {
+    "@clack/core@1.6.0": {
       "name": "@clack/core",
-      "version": "1.5.1",
+      "version": "1.6.0",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_clack_core_1.5.1.json",
-      "manifestSha256": "8b41a04e391119e80ff735330969e4ffd13b9e840218d0d0833cebd6cdbdefa3",
+      "manifestPath": "compliance/provenance-dependency-manifests/_clack_core_1.6.0.json",
+      "manifestSha256": "171221c565a47dded28f793fc9c5f69e3a778df51df68679aff61c5c5a3ff16c",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/_clack_core_1.5.1/LICENSE",
+          "localPath": "LICENSES/dependencies/_clack_core_1.6.0/LICENSE",
           "sha256": "3e873d2aba8b76bcbe151ba558506ca6bfa8437db9323fa87086c5a7fcf10f42"
         }
       ],
-      "cacheFile": "@clack-core-npm-1.5.1-61731c8494-6dca93ff5a.zip",
-      "cacheSha256": "0e3466c11d61119d5446c62abf98627515844e9b55d92a3fe789c3341663d104"
+      "cacheFile": "@clack-core-npm-1.6.0-764d1756fd-57fdd41fa4.zip",
+      "cacheSha256": "b2dd3a20a0f26e289452ba7620a9e41bc22aa2353ad907b95dd71809a53a72f0"
     },
     "@clack/prompts@1.7.0": {
       "name": "@clack/prompts",
@@ -4855,20 +4912,20 @@
       "cacheFile": "@clack-prompts-npm-1.7.0-f5f86ecf31-a11e4f8d4a.zip",
       "cacheSha256": "12d1cd32d6fd54aafd33f9c98ef381cca83943f7cc67600339ea3f7957ad4aa4"
     },
-    "@clack/prompts@1.8.1": {
+    "@clack/prompts@1.9.0": {
       "name": "@clack/prompts",
-      "version": "1.8.1",
+      "version": "1.9.0",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_clack_prompts_1.8.1.json",
-      "manifestSha256": "66ba5b8f6a2808384e2807d46b909aa27d8bc17d6e0fb354e72e3680a6a8b3be",
+      "manifestPath": "compliance/provenance-dependency-manifests/_clack_prompts_1.9.0.json",
+      "manifestSha256": "8252546ffb0064a99aa8ad669414842c70418e0741a390d450638356f1cec710",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/_clack_prompts_1.8.1/LICENSE",
+          "localPath": "LICENSES/dependencies/_clack_prompts_1.9.0/LICENSE",
           "sha256": "3e873d2aba8b76bcbe151ba558506ca6bfa8437db9323fa87086c5a7fcf10f42"
         }
       ],
-      "cacheFile": "@clack-prompts-npm-1.8.1-61615704cc-ed38748acd.zip",
-      "cacheSha256": "41cad9f73b9a723c47dcf3fb13f37d7ecba3d747e98f75903b387ad6a1c278ee"
+      "cacheFile": "@clack-prompts-npm-1.9.0-e88d4a8579-3dd75b8a20.zip",
+      "cacheSha256": "5378fa0406062617325ec55daa8740de8e7f00e2e0b916d759f2e0deeead0419"
     },
     "@discoveryjs/json-ext@1.1.0": {
       "name": "@discoveryjs/json-ext",
@@ -6370,6 +6427,16 @@
       "cacheFile": "@napi-rs-wasm-runtime-npm-1.2.6-93ccd6b955-8fd47200ba.zip",
       "cacheSha256": "883869647147b4be6ebf7034e8176070b67d421d5e286d1b098575b050724229"
     },
+    "@napi-rs/wasm-runtime@1.2.7": {
+      "name": "@napi-rs/wasm-runtime",
+      "version": "1.2.7",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_napi-rs_wasm-runtime_1.2.7.json",
+      "manifestSha256": "0e2cd6d90e9b6930d1f03b902a16562b9868eab00e3482088cb1de9b57196d41",
+      "licenseDocuments": [],
+      "cacheFile": "@napi-rs-wasm-runtime-npm-1.2.7-00dd8248be-aab492b488.zip",
+      "cacheSha256": "a92295bda06b2b2fcbb4605c4a3641eb1122e81c17f9b205685e699610095ec1"
+    },
     "@ngtools/webpack@22.2.5": {
       "name": "@ngtools/webpack",
       "version": "22.2.5",
@@ -6579,6 +6646,21 @@
       ],
       "cacheFile": "@oxc-project-types-npm-0.156.0-ac2d291e49-7f101d33e9.zip",
       "cacheSha256": "6628b5b8ee00f1ba58ccf3a7b5f5777be49cd967a16e673023d27b783cd26add"
+    },
+    "@oxc-project/types@0.160.0": {
+      "name": "@oxc-project/types",
+      "version": "0.160.0",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_oxc-project_types_0.160.0.json",
+      "manifestSha256": "60093bf2f64ad465d61a33c907361305f631acd5795cf931426d6394af21fb64",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/_oxc-project_types_0.160.0/LICENSE",
+          "sha256": "95ced5ecf1133fbf41d409b5555c86c344f83f3b019926057ddbc07cfdcc27b3"
+        }
+      ],
+      "cacheFile": "@oxc-project-types-npm-0.160.0-2088d3bca8-dd8d6d2f18.zip",
+      "cacheSha256": "5cc9af2af9b778f990c32b943a0fc90085718257b7d2934725ef2ca950989f94"
     },
     "@oxc-resolver/binding-darwin-arm64@11.21.2": {
       "name": "@oxc-resolver/binding-darwin-arm64",
@@ -6859,6 +6941,16 @@
       "cacheFile": "@rolldown-binding-darwin-arm64-npm-1.2.16-f83e0c0f2c-10c0.zip",
       "cacheSha256": "968bd4ab81f847ad310d80dfb43c2bebbde98d9e1cda5e558601453c8a8385c3"
     },
+    "@rolldown/binding-darwin-arm64@1.3.4": {
+      "name": "@rolldown/binding-darwin-arm64",
+      "version": "1.3.4",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_rolldown_binding-darwin-arm64_1.3.4.json",
+      "manifestSha256": "d9dd9a14a55e12dde6661ccd85e572db7e51dd86d314da6a4175fa3bdb08eb7e",
+      "licenseDocuments": [],
+      "cacheFile": "@rolldown-binding-darwin-arm64-npm-1.3.4-37f83c4eb7-10c0.zip",
+      "cacheSha256": "b7ab1273d15233c76cab25a379f687bfcd953189b5a5df100b233bc5bacff9c5"
+    },
     "@rolldown/pluginutils@1.0.1": {
       "name": "@rolldown/pluginutils",
       "version": "1.0.1",
@@ -6929,6 +7021,21 @@
       "cacheFile": "@shikijs-core-npm-4.5.0-9795537535-67319596a0.zip",
       "cacheSha256": "f146d1f50ee2f5f7ec6b8278f97998bc62b3a55db5e5277ca22a9af5ad06c789"
     },
+    "@shikijs/core@4.6.0": {
+      "name": "@shikijs/core",
+      "version": "4.6.0",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_shikijs_core_4.6.0.json",
+      "manifestSha256": "7c278b21e30e4f5b7a0819273dae02cdfd0d1f694f80d43f70e358ad20458e4f",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/_shikijs_core_4.6.0/LICENSE",
+          "sha256": "7a9d8d01038aeacf9e5bcdabbddf2a7815200dce9fc1118468cc553e00ae3eee"
+        }
+      ],
+      "cacheFile": "@shikijs-core-npm-4.6.0-bcdebaf9a3-05ad087be9.zip",
+      "cacheSha256": "bda74b9cc759adf0f6d5131f5a0e90a91f8491e0ce9305d6e2794c932d2af8be"
+    },
     "@shikijs/engine-javascript@4.5.0": {
       "name": "@shikijs/engine-javascript",
       "version": "4.5.0",
@@ -6943,6 +7050,21 @@
       ],
       "cacheFile": "@shikijs-engine-javascript-npm-4.5.0-4527eaa814-a0ab777861.zip",
       "cacheSha256": "779d1f3d7169a79d076a00e3f3bcd1c9f9449334e8ec768c28a64b710d45cf3b"
+    },
+    "@shikijs/engine-javascript@4.6.0": {
+      "name": "@shikijs/engine-javascript",
+      "version": "4.6.0",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_shikijs_engine-javascript_4.6.0.json",
+      "manifestSha256": "79cf25938531d43303530e84f8453f668e01428498614e0fa626471e0a9d9780",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/_shikijs_engine-javascript_4.6.0/LICENSE",
+          "sha256": "7a9d8d01038aeacf9e5bcdabbddf2a7815200dce9fc1118468cc553e00ae3eee"
+        }
+      ],
+      "cacheFile": "@shikijs-engine-javascript-npm-4.6.0-78787da21a-87cb9baea2.zip",
+      "cacheSha256": "0f7f9acc92164f22b4432d9d8372a1169875273a87edfe95157a0ce807db78b3"
     },
     "@shikijs/engine-oniguruma@4.5.0": {
       "name": "@shikijs/engine-oniguruma",
@@ -6959,6 +7081,21 @@
       "cacheFile": "@shikijs-engine-oniguruma-npm-4.5.0-35d5b43d64-d1b8f010b9.zip",
       "cacheSha256": "a5372f5d98a377d59e84fd4cd2e5d9c840294ecf1b3ae2f2a7568c40b9c475c7"
     },
+    "@shikijs/engine-oniguruma@4.6.0": {
+      "name": "@shikijs/engine-oniguruma",
+      "version": "4.6.0",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_shikijs_engine-oniguruma_4.6.0.json",
+      "manifestSha256": "bdff88a984205d8bd4fdcb0fbf7060e81259639557fcb3cb6046e19eed3df6e3",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/_shikijs_engine-oniguruma_4.6.0/LICENSE",
+          "sha256": "7a9d8d01038aeacf9e5bcdabbddf2a7815200dce9fc1118468cc553e00ae3eee"
+        }
+      ],
+      "cacheFile": "@shikijs-engine-oniguruma-npm-4.6.0-25e1d0c147-b9b007809b.zip",
+      "cacheSha256": "d837d619b384b95fbdda27695d998f04a04b72d047c3ef65909a0e4ebdc5cae6"
+    },
     "@shikijs/langs@4.5.0": {
       "name": "@shikijs/langs",
       "version": "4.5.0",
@@ -6973,6 +7110,21 @@
       ],
       "cacheFile": "@shikijs-langs-npm-4.5.0-48b801df60-ea7282d2b4.zip",
       "cacheSha256": "7dc3cda2deb07e9f4f5efa5e9a17f1eac00fb4fef9cdaf88fb0a4250a20723f4"
+    },
+    "@shikijs/langs@4.6.0": {
+      "name": "@shikijs/langs",
+      "version": "4.6.0",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_shikijs_langs_4.6.0.json",
+      "manifestSha256": "9883c90efb0c6ad4fcbd312bd29a6f09b785ffaaa8be7c6dac001889db39d632",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/_shikijs_langs_4.6.0/LICENSE",
+          "sha256": "7a9d8d01038aeacf9e5bcdabbddf2a7815200dce9fc1118468cc553e00ae3eee"
+        }
+      ],
+      "cacheFile": "@shikijs-langs-npm-4.6.0-1dd33689e8-e4d4fa74d0.zip",
+      "cacheSha256": "2b6b6355949de4ce557b0f849a81bd558ac3a037c5ce263099a758924c358431"
     },
     "@shikijs/primitive@4.5.0": {
       "name": "@shikijs/primitive",
@@ -6989,6 +7141,21 @@
       "cacheFile": "@shikijs-primitive-npm-4.5.0-5f7475537d-69db5b348c.zip",
       "cacheSha256": "649251ebf09dccd8cb83dad4f8cf3c88ecaf408513d25ba8581b8db312961181"
     },
+    "@shikijs/primitive@4.6.0": {
+      "name": "@shikijs/primitive",
+      "version": "4.6.0",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_shikijs_primitive_4.6.0.json",
+      "manifestSha256": "86a321fc5203f25ad893400e62cff0dc5aed60ad8223d5ba8358220bb0c3fe83",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/_shikijs_primitive_4.6.0/LICENSE",
+          "sha256": "7a9d8d01038aeacf9e5bcdabbddf2a7815200dce9fc1118468cc553e00ae3eee"
+        }
+      ],
+      "cacheFile": "@shikijs-primitive-npm-4.6.0-9336934c92-58a1d6d4fa.zip",
+      "cacheSha256": "cb863269f34727f8a480b6c815bbb9b7822d4472de8902ff98dc24e066ff2784"
+    },
     "@shikijs/themes@4.5.0": {
       "name": "@shikijs/themes",
       "version": "4.5.0",
@@ -7004,6 +7171,21 @@
       "cacheFile": "@shikijs-themes-npm-4.5.0-4e490bf5c7-c60b6e26f4.zip",
       "cacheSha256": "817c6169eb746b778b95abce428186d647bbbcbb1cbf3324ddbbef731cf9a827"
     },
+    "@shikijs/themes@4.6.0": {
+      "name": "@shikijs/themes",
+      "version": "4.6.0",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_shikijs_themes_4.6.0.json",
+      "manifestSha256": "f3978e8788b88bd933a66964a63ece54bba3c12cb83951d0fab61af19fb7e2aa",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/_shikijs_themes_4.6.0/LICENSE",
+          "sha256": "7a9d8d01038aeacf9e5bcdabbddf2a7815200dce9fc1118468cc553e00ae3eee"
+        }
+      ],
+      "cacheFile": "@shikijs-themes-npm-4.6.0-98e1f09391-045a0e5edd.zip",
+      "cacheSha256": "4357e5ffa4a6df143e79bbc4e6a5aa0a7e2dedd44dba9f01dd4cdad17ed86682"
+    },
     "@shikijs/types@4.5.0": {
       "name": "@shikijs/types",
       "version": "4.5.0",
@@ -7018,6 +7200,21 @@
       ],
       "cacheFile": "@shikijs-types-npm-4.5.0-eebb99058a-139acc1740.zip",
       "cacheSha256": "abb57d72c0619230fae2115a31cfbdd1e95cad947137a569650902c11f659cc2"
+    },
+    "@shikijs/types@4.6.0": {
+      "name": "@shikijs/types",
+      "version": "4.6.0",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_shikijs_types_4.6.0.json",
+      "manifestSha256": "eb40459eab10bedfd10997bd9a4a547e5c66ffe1b2733500d0548f72d178cdf8",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/_shikijs_types_4.6.0/LICENSE",
+          "sha256": "7a9d8d01038aeacf9e5bcdabbddf2a7815200dce9fc1118468cc553e00ae3eee"
+        }
+      ],
+      "cacheFile": "@shikijs-types-npm-4.6.0-f2e8e145d4-617e791af9.zip",
+      "cacheSha256": "b0cccdab79bdb0f4e3f02e8fd8bf2476b7f3dcf07e44cba56d1074893c5812e6"
     },
     "@shikijs/vscode-textmate@10.1.0": {
       "name": "@shikijs/vscode-textmate",
@@ -7074,16 +7271,6 @@
       "cacheFile": "@siheom-react-npm-0.4.1-8017f0a9db-368a5d498b.zip",
       "cacheSha256": "81e68653ff3cd1b9671fde068f382462779518b0eec2478da7594f5ca1d373ab"
     },
-    "@siheom/solid@0.3.2": {
-      "name": "@siheom/solid",
-      "version": "0.3.2",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_siheom_solid_0.3.2.json",
-      "manifestSha256": "167a9d11a5438a6f7cadb28794fd289ed215db22278865db2b176f2e70d01f43",
-      "licenseDocuments": [],
-      "cacheFile": "@siheom-solid-npm-0.3.2-f6bbeb5668-519690b8e9.zip",
-      "cacheSha256": "6a2a60d6942f46ac5a61220114c32f49094651f8c7dadfa56d9d6033e8d745aa"
-    },
     "@siheom/svelte@0.3.2": {
       "name": "@siheom/svelte",
       "version": "0.3.2",
@@ -7104,164 +7291,85 @@
       "cacheFile": "@siheom-vue-npm-0.3.2-f3b5831c58-a34321d9f5.zip",
       "cacheSha256": "15d0d506052b75272f05f4376e9770cafe2b806072f13219407fdce5e52448fd"
     },
-    "@solid-primitives/keyed@1.5.3": {
-      "name": "@solid-primitives/keyed",
-      "version": "1.5.3",
+    "@solidjs/compiler-darwin-arm64@2.0.3": {
+      "name": "@solidjs/compiler-darwin-arm64",
+      "version": "2.0.3",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_solid-primitives_keyed_1.5.3.json",
-      "manifestSha256": "270ac4d81b9e0b64cc9bd9ed4dc7eb6b0ed0a5a697200ff458fb4edfb374facb",
-      "licenseDocuments": [
-        {
-          "localPath": "LICENSES/dependencies/_solid-primitives_keyed_1.5.3/LICENSE",
-          "sha256": "c6d67da3ac65d0575d116165e1df5f391859e8d6a86e65cb8b1f890719ed47f9"
-        }
-      ],
-      "cacheFile": "@solid-primitives-keyed-npm-1.5.3-513fd43e4d-30be9b406b.zip",
-      "cacheSha256": "9896c044a297fbcae1b49ba109002c0109ccc5c13f4d163cc46cb0999450eb2d"
+      "manifestPath": "compliance/provenance-dependency-manifests/_solidjs_compiler-darwin-arm64_2.0.3.json",
+      "manifestSha256": "4782dc506b8232fe62afd56d50aa9d44faae38d993dc4f807da9e453245c0f69",
+      "licenseDocuments": [],
+      "cacheFile": "@solidjs-compiler-darwin-arm64-npm-2.0.3-009f4de526-10c0.zip",
+      "cacheSha256": "e1d9d4ee9901f6078aa55144fdecb41e3843c05db733258ce9221a2f21d73c48"
     },
-    "@solidjs/babel-plugin@2.0.0-rc.19": {
-      "name": "@solidjs/babel-plugin",
-      "version": "2.0.0-rc.19",
+    "@solidjs/compiler-wasm32-wasi@2.0.3": {
+      "name": "@solidjs/compiler-wasm32-wasi",
+      "version": "2.0.3",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_solidjs_babel-plugin_2.0.0-rc.19.json",
-      "manifestSha256": "310a7e1fa7e39a59902d2364269d67783ac73a83e8c06a78d1d8812fad159650",
+      "manifestPath": "compliance/provenance-dependency-manifests/_solidjs_compiler-wasm32-wasi_2.0.3.json",
+      "manifestSha256": "7246311741c93738d0941dbe5673c48171f2e1bf2d2947d3db58d67644225f25",
+      "licenseDocuments": [],
+      "cacheFile": "@solidjs-compiler-wasm32-wasi-npm-2.0.3-6e619b18b3-7ce6b86bd3.zip",
+      "cacheSha256": "6d7af38cdb1c03f4dd020c1be56473fdefe1bb589a7794ffedf905a369f5b01e"
+    },
+    "@solidjs/compiler@2.0.3": {
+      "name": "@solidjs/compiler",
+      "version": "2.0.3",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_solidjs_compiler_2.0.3.json",
+      "manifestSha256": "801af0e3923f368ea20709c16a5a5af4974c81e347b1eca5222a8dfd04083423",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/_solidjs_babel-plugin_2.0.0-rc.19/LICENSE",
+          "localPath": "LICENSES/dependencies/_solidjs_compiler_2.0.3/LICENSE",
           "sha256": "59a76ed2f4a3ebe8d20a58869ef9c09420f796aa179420c8fb916f5557defc9b"
         }
       ],
-      "cacheFile": "@solidjs-babel-plugin-npm-2.0.0-rc.19-770ac1dda6-1914e8dc37.zip",
-      "cacheSha256": "6ddc4f1a0771405c3d5df4b9b6240ecccdf4305b6f5223a0d85281adb7334ca3"
+      "cacheFile": "@solidjs-compiler-npm-2.0.3-c5a963d123-405414edf4.zip",
+      "cacheSha256": "45ab44f0ec9524e696e866f0911533827e302771b36357b055094fa87542b6c3"
     },
-    "@solidjs/compiler-darwin-arm64@2.0.0-rc.19": {
-      "name": "@solidjs/compiler-darwin-arm64",
-      "version": "2.0.0-rc.19",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_solidjs_compiler-darwin-arm64_2.0.0-rc.19.json",
-      "manifestSha256": "f2f3bfacde2d764bae10546ba8eeb4e364ecc164d47a213d6a2a99cd50f946ac",
-      "licenseDocuments": [],
-      "cacheFile": "@solidjs-compiler-darwin-arm64-npm-2.0.0-rc.19-633d93c8a8-10c0.zip",
-      "cacheSha256": "c3fb1f3874793cfb599560719456f0a40c1540db2d8d4be18fd73bb59b32a9e5"
-    },
-    "@solidjs/compiler-wasm32-wasi@2.0.0-rc.19": {
-      "name": "@solidjs/compiler-wasm32-wasi",
-      "version": "2.0.0-rc.19",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_solidjs_compiler-wasm32-wasi_2.0.0-rc.19.json",
-      "manifestSha256": "43e2f9b60cd0880dadc58c0088d2d7f6cdb2aa721c4fe5bac31944d757922790",
-      "licenseDocuments": [],
-      "cacheFile": "@solidjs-compiler-wasm32-wasi-npm-2.0.0-rc.19-c987792cc3-b57b19bf48.zip",
-      "cacheSha256": "6b3b2391ac33e89fffdeaf7b455c476496a6c78ee0761b3e89d88d9fa5ae6844"
-    },
-    "@solidjs/compiler@2.0.0-rc.19": {
-      "name": "@solidjs/compiler",
-      "version": "2.0.0-rc.19",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_solidjs_compiler_2.0.0-rc.19.json",
-      "manifestSha256": "b364b120927e3bc379bdb01b4f26e1c5b1cb8a7cb72cd795f33ef8e995968241",
-      "licenseDocuments": [],
-      "cacheFile": "@solidjs-compiler-npm-2.0.0-rc.19-2422fe06e0-934d7e53b7.zip",
-      "cacheSha256": "7f60199ea641643bbe0f5ea8fb90e7f24529ad0b5116667681dd122764812662"
-    },
-    "@solidjs/router@1.0.0": {
-      "name": "@solidjs/router",
-      "version": "1.0.0",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_solidjs_router_1.0.0.json",
-      "manifestSha256": "663660317b5c36be3eb86b10319e47486ec1d62bd10cdcb55af0f49ff72244de",
-      "licenseDocuments": [
-        {
-          "localPath": "LICENSES/dependencies/_solidjs_router_1.0.0/LICENSE",
-          "sha256": "5f679427d1c408cdb5b7d02474f161d14d6a04bfa015b3a04a637f8662679811"
-        }
-      ],
-      "cacheFile": "@solidjs-router-npm-1.0.0-0ad3523f6d-1c3013e516.zip",
-      "cacheSha256": "a522590b4d7668a08b832ff56f899c4c81c510403252b24841ecb5ab71d68840"
-    },
-    "@solidjs/signals@2.0.0-rc.19": {
+    "@solidjs/signals@2.0.4": {
       "name": "@solidjs/signals",
-      "version": "2.0.0-rc.19",
+      "version": "2.0.4",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_solidjs_signals_2.0.0-rc.19.json",
-      "manifestSha256": "57da0a0e34ec38ea1a3696bdec249e171a91b7c3d2df211a9eeecb40611202cb",
+      "manifestPath": "compliance/provenance-dependency-manifests/_solidjs_signals_2.0.4.json",
+      "manifestSha256": "d0042fa8254b392d4625633f589fda3dd003609e04f6c18de597f857d9037c71",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/_solidjs_signals_2.0.0-rc.19/LICENSE",
+          "localPath": "LICENSES/dependencies/_solidjs_signals_2.0.4/LICENSE",
           "sha256": "b81b37ef444c01ca730f2ee2bea2472a3e22278499b30e47a1b8d75d4e8e586e"
         }
       ],
-      "cacheFile": "@solidjs-signals-npm-2.0.0-rc.19-56887421d0-b6caa60b2e.zip",
-      "cacheSha256": "d94c30161885416a1317bc0cc8bbb4146ef22b4e193bdbd4558f6eb678a7ab22",
-      "publishedMetadata": {
-        "registryUrl": "https://registry.npmjs.org/@solidjs/signals/2.0.0-rc.19",
-        "localPath": "compliance/provenance-dependency-registry/_solidjs_signals_2.0.0-rc.19.json",
-        "sha256": "be4782f511f06d1948512cd3a1bad03556d8e37626e9456133bdd445231fb11a",
-        "retrievedAt": "2026-10-30T03:49:39.616470+00:00",
-        "tarballUrl": "https://registry.npmjs.org/@solidjs/signals/-/signals-2.0.0-rc.19.tgz",
-        "integrity": "sha512-Epg4lyelYZnwG152q1U7lXAXp/2/jaQdaRbzh60rcOelSwmCMf/WN6FQuUEUwbn1p/QNyoJzdGSKPajkVe3zOg==",
-        "tarballSha256": "d7ddd350d04ab8a92e304fdea43596df844d2bbe233c7e1da4fa22ffff8d76be",
-        "gitHead": "d2323b077c7dda32ebced7843c2ce2b788a91e8d",
-        "scope": "Exact selected external dependency evidence; no copied/bundled public material or behavioral acceptance is asserted."
-      }
+      "cacheFile": "@solidjs-signals-npm-2.0.4-a2a6f60af7-610d0d6770.zip",
+      "cacheSha256": "5c3fd92aae8bf120057375cfddf28648f6514feae80b1f9b117e0ff0eec0c7c1"
     },
-    "@solidjs/testing-library@0.8.10": {
-      "name": "@solidjs/testing-library",
-      "version": "0.8.10",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_solidjs_testing-library_0.8.10.json",
-      "manifestSha256": "add249d50fc31ec7a5a33bf5412be0854f18dbfc55510799f9406c098b3ab6b1",
-      "licenseDocuments": [
-        {
-          "localPath": "LICENSES/dependencies/_solidjs_testing-library_0.8.10/LICENSE",
-          "sha256": "035389ed56027b7dccc1a8eabb0e4fed4d053a7cf2b7b1f5eefcc28a2846d16a"
-        }
-      ],
-      "cacheFile": "@solidjs-testing-library-npm-0.8.10-92acc76704-d0e55cdb82.zip",
-      "cacheSha256": "c20518b3399a99c4aa3a92acdb3bfb4c2c2d7302b2207b91d62a44ccb3a0e2b0"
-    },
-    "@solidjs/vite-plugin@3.0.0-next.53": {
+    "@solidjs/vite-plugin@3.0.1": {
       "name": "@solidjs/vite-plugin",
-      "version": "3.0.0-next.53",
+      "version": "3.0.1",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_solidjs_vite-plugin_3.0.0-next.53.json",
-      "manifestSha256": "f13dc916467606e18c4db319cafe033e00a70e8b189104e505ffe71465eb0ef5",
+      "manifestPath": "compliance/provenance-dependency-manifests/_solidjs_vite-plugin_3.0.1.json",
+      "manifestSha256": "ee45f7bc06c12090cdfaa59da1b5be34bbae776b33be18a99e59d78f98765804",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/_solidjs_vite-plugin_3.0.0-next.53/LICENSE",
+          "localPath": "LICENSES/dependencies/_solidjs_vite-plugin_3.0.1/LICENSE",
           "sha256": "63f4f6dc593af38c9bf595bc4f1de2d0fdb8f3d7789bf6b5bb793e088d46d0a9"
         }
       ],
-      "cacheFile": "@solidjs-vite-plugin-npm-3.0.0-next.53-a73d84dbc9-edb44ad517.zip",
-      "cacheSha256": "46763f6f9eaa7635a6c45894d25f697d2095ffdb8965923fc6780ac25c6dbf36"
+      "cacheFile": "@solidjs-vite-plugin-npm-3.0.1-4838b0e868-568711f14b.zip",
+      "cacheSha256": "a732ece3c4f1a166b4c4a0a3c7014299a31b72008697ebdb2aea8d9553a5d671"
     },
-    "@solidjs/web@2.0.0-rc.19": {
+    "@solidjs/web@2.0.4": {
       "name": "@solidjs/web",
-      "version": "2.0.0-rc.19",
+      "version": "2.0.4",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_solidjs_web_2.0.0-rc.19.json",
-      "manifestSha256": "30c6b9bd8615f6ff0430493462d2eb08f34ebf830e7d9303d33d2729c270d894",
+      "manifestPath": "compliance/provenance-dependency-manifests/_solidjs_web_2.0.4.json",
+      "manifestSha256": "dbd73a5d935214d0e110e0e2fe7bb81d0eb8bdbbcd672bdf152c5077088e42fe",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/_solidjs_web_2.0.0-rc.19/LICENSE",
+          "localPath": "LICENSES/dependencies/_solidjs_web_2.0.4/LICENSE",
           "sha256": "59a76ed2f4a3ebe8d20a58869ef9c09420f796aa179420c8fb916f5557defc9b"
         }
       ],
-      "cacheFile": "@solidjs-web-npm-2.0.0-rc.19-ecc715fe72-2548c72626.zip",
-      "cacheSha256": "84fda7ed2ece8502d67ffeede3820bc28b45acd90718df1eaec1814c3ffb67e8",
-      "licenseEvidence": {
-        "kind": "upstream-repository-license",
-        "reason": "The published npm tarball declares \"license\": \"MIT\" but ships no LICENSE file; the original repository LICENSE at the exact release tag is recorded instead. No text was written or altered.",
-        "sourceUrl": "https://raw.githubusercontent.com/solidjs/solid/d2323b077c7dda32ebced7843c2ce2b788a91e8d/LICENSE",
-        "repository": "https://github.com/solidjs/solid",
-        "tag": "@solidjs/web@2.0.0-rc.19",
-        "commit": "d2323b077c7dda32ebced7843c2ce2b788a91e8d",
-        "packagePath": "packages/web",
-        "packagePathLicense": "absent at d2323b077c7dda32ebced7843c2ce2b788a91e8d (packages/web/LICENSE returned 404); repository-root LICENSE governs the monorepo package",
-        "retrievedAt": "2026-11-03",
-        "sha256": "59a76ed2f4a3ebe8d20a58869ef9c09420f796aa179420c8fb916f5557defc9b",
-        "bytes": 1075
-      }
+      "cacheFile": "@solidjs-web-npm-2.0.4-a70a3495be-41bb2a84b4.zip",
+      "cacheSha256": "6f650b253aa0896fc162abedac52ed2034848b4b12ccc4d125fc65fafa4f7924"
     },
     "@standard-schema/spec@1.1.0": {
       "name": "@standard-schema/spec",
@@ -10123,21 +10231,6 @@
       "cacheFile": "@zag-js-slider-npm-1.47.0-17ba9502dc-284a782d54.zip",
       "cacheSha256": "8d69217405334db2dfee9347bbcc85c89764de0f59a2fc9459a344798fb6f5db"
     },
-    "@zag-js/solid@1.47.0": {
-      "name": "@zag-js/solid",
-      "version": "1.47.0",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_zag-js_solid_1.47.0.json",
-      "manifestSha256": "90b23153b4b176fce2dd60a31d4ddbc1cb95e291921a75e60fd9fc701fdba32c",
-      "licenseDocuments": [
-        {
-          "localPath": "LICENSES/dependencies/_zag-js_solid_1.47.0/LICENSE",
-          "sha256": "2e9d3d03c7f5bd727f8e53dda3795edc0873e6479d0cb32225b9390c1db72433"
-        }
-      ],
-      "cacheFile": "@zag-js-solid-npm-1.47.0-d44674ae0e-018f5dabc4.zip",
-      "cacheSha256": "41807eb2b205f36fc444eaf8d099bf108576135ace2fa09a1d6b52946e399ade"
-    },
     "@zag-js/splitter@1.47.0": {
       "name": "@zag-js/splitter",
       "version": "1.47.0",
@@ -11018,20 +11111,20 @@
       "cacheFile": "astring-npm-1.9.0-88a8c49daf-e7519544d9.zip",
       "cacheSha256": "4c7df3727ce83fccc660bd37190d53c8d0c86b4d7d904ee0c943aee8a5b7417d"
     },
-    "astro@7.4.4": {
+    "astro@7.4.14": {
       "name": "astro",
-      "version": "7.4.4",
+      "version": "7.4.14",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/astro_7.4.4.json",
-      "manifestSha256": "a50db63b149370846e924caa44c0e28fb88fc4ef58f52624fb22463af6d1c5f0",
+      "manifestPath": "compliance/provenance-dependency-manifests/astro_7.4.14.json",
+      "manifestSha256": "6aabf9f07fe29b62bd3dd0f562773b8130adfbfdf88953d35f73f10b52584ae9",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/astro_7.4.4/LICENSE",
+          "localPath": "LICENSES/dependencies/astro_7.4.14/LICENSE",
           "sha256": "4aa72be797aad0e5e21827eaae6a1df9e122d7a401f07d2c308a6b9a5f0e1278"
         }
       ],
-      "cacheFile": "astro-npm-7.4.4-cbd27dff6d-199a1537e5.zip",
-      "cacheSha256": "6a3fc9dc17c79f3f4189798e9c6279fc6d2565e4cad5a742e029559abc995ab0"
+      "cacheFile": "astro-npm-7.4.14-7d96c58a23-ec591d50c0.zip",
+      "cacheSha256": "b7a0eb745815fb739bfb3e7b51a44b92debdc73fb326b71c5e41bedbe4c0127b"
     },
     "async-function@1.0.0": {
       "name": "async-function",
@@ -11157,21 +11250,6 @@
       "cacheFile": "babel-plugin-const-enum-npm-1.2.0-d9bb391710-53fef40899.zip",
       "cacheSha256": "2994da8416a357580c1734e07ad075ad65d695e3a599aaa39c5278323cc53f70"
     },
-    "babel-plugin-jsx-dom-expressions@0.40.11": {
-      "name": "babel-plugin-jsx-dom-expressions",
-      "version": "0.40.11",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/babel-plugin-jsx-dom-expressions_0.40.11.json",
-      "manifestSha256": "12dd79acfa0a83ee144393c81b7c54ebbd24eef1004adfeec09591f1b47e95d7",
-      "licenseDocuments": [
-        {
-          "localPath": "LICENSES/dependencies/babel-plugin-jsx-dom-expressions_0.40.11/LICENSE",
-          "sha256": "f309720128d29476b91891a60c0e9270c96a41ce0f241cd05fcf11d771300a4a"
-        }
-      ],
-      "cacheFile": "babel-plugin-jsx-dom-expressions-npm-0.40.11-435b52aaba-148d999f3d.zip",
-      "cacheSha256": "ed8a9d0b419b49548f155227b1c9e88d495c347d90fd966b504e9ed0ae94e2e6"
-    },
     "babel-plugin-macros@3.1.0": {
       "name": "babel-plugin-macros",
       "version": "3.1.0",
@@ -11276,21 +11354,6 @@
       ],
       "cacheFile": "babel-plugin-transform-typescript-metadata-npm-0.3.2-b5d57fbfc4-3a44874122.zip",
       "cacheSha256": "8f83232effe110928de1c0fa1c8db312b7aff72bd041feda1b8e9eac606d181e"
-    },
-    "babel-preset-solid@1.9.16": {
-      "name": "babel-preset-solid",
-      "version": "1.9.16",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/babel-preset-solid_1.9.16.json",
-      "manifestSha256": "819b774979c3c1dc3f1494f7946c1d9c32cc5b23a5afee4d7c37d92a972edcac",
-      "licenseDocuments": [
-        {
-          "localPath": "LICENSES/dependencies/babel-preset-solid_1.9.16/LICENSE",
-          "sha256": "59a76ed2f4a3ebe8d20a58869ef9c09420f796aa179420c8fb916f5557defc9b"
-        }
-      ],
-      "cacheFile": "babel-preset-solid-npm-1.9.16-6434210eaf-6c49d69c97.zip",
-      "cacheSha256": "47db5460e1cb97ccd83e726602d58529698fb01e700999027ce4a4ef95ba22d7"
     },
     "babel-walk@3.0.0-canary-5": {
       "name": "babel-walk",
@@ -12007,6 +12070,21 @@
       "cacheFile": "ci-info-npm-4.4.0-5bfb2ce295-4415620154.zip",
       "cacheSha256": "1ff19bc230d8480cd5f79a38d6a28466f76204911938a1f4f915ea6ced7e9539"
     },
+    "ci-info@4.5.0": {
+      "name": "ci-info",
+      "version": "4.5.0",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/ci-info_4.5.0.json",
+      "manifestSha256": "b726085354faf980aa269051be0c15b34fd1c16a2a9ff692a8447d43943b5d14",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/ci-info_4.5.0/LICENSE",
+          "sha256": "f58943cb354fb2707fea2f7b26b04e6014ddb56835cdfd414c9d2c6c59165b64"
+        }
+      ],
+      "cacheFile": "ci-info-npm-4.5.0-8cba637dad-8ad193f49f.zip",
+      "cacheSha256": "37a8e0bae3325fb6dab8bf321d63e3441de5974567bc3f32f19726d30679b88d"
+    },
     "cjs-module-lexer@1.4.3": {
       "name": "cjs-module-lexer",
       "version": "1.4.3",
@@ -12654,6 +12732,21 @@
       ],
       "cacheFile": "cookie-npm-2.0.1-2aea16e44e-dcf3bd6ec9.zip",
       "cacheSha256": "7f90a5c890a198fc6f346889b6ca44de07335aa921681b7f909e1b99c1fae199"
+    },
+    "cookie@2.0.2": {
+      "name": "cookie",
+      "version": "2.0.2",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/cookie_2.0.2.json",
+      "manifestSha256": "280f29b57dfe798b5a8f8343129c43ccd99f49a98c4bb299de02ee223e1bdcb7",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/cookie_2.0.2/LICENSE",
+          "sha256": "c02110eedc16c7114f1a9bdc026c65626ce1d9c7e27fd51a8e0feee8a48a6858"
+        }
+      ],
+      "cacheFile": "cookie-npm-2.0.2-3629520051-66d33eaa23.zip",
+      "cacheSha256": "a1f601e699ce5b1937f7e19b6c46de7a1a7f17450243f97a456783ffd0fa1e72"
     },
     "copy-anything@3.0.5": {
       "name": "copy-anything",
@@ -13370,20 +13463,20 @@
       "cacheFile": "devalue-npm-5.9.4-8c3b145eb7-d621083acc.zip",
       "cacheSha256": "85c69dec618240ec7a0cb4d56c617682c778a319d8fc816e879fc94802dde8b3"
     },
-    "devalue@6.0.3": {
+    "devalue@6.0.4": {
       "name": "devalue",
-      "version": "6.0.3",
+      "version": "6.0.4",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/devalue_6.0.3.json",
-      "manifestSha256": "a94518caa85153a91e2c7de574830e0c093bd310acc925c83cb710da967599e8",
+      "manifestPath": "compliance/provenance-dependency-manifests/devalue_6.0.4.json",
+      "manifestSha256": "1186cde27ea2f494b3dbe9a00a55ae38e2c1d631936d985ab6be52a88719049b",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/devalue_6.0.3/LICENSE",
+          "localPath": "LICENSES/dependencies/devalue_6.0.4/LICENSE",
           "sha256": "e399db7e952e45cae84f1b53d72ba8dbad2daaa7ab8cd1f0ab72fea5ab73b225"
         }
       ],
-      "cacheFile": "devalue-npm-6.0.3-3429308464-c553d95469.zip",
-      "cacheSha256": "b74455d04575a9828eed4a499bdf6fd1729c0e66ebfee307e37932f3924e026c"
+      "cacheFile": "devalue-npm-6.0.4-ce054a50f0-40ce573b30.zip",
+      "cacheSha256": "ba86b4670667c8c7a9e38f01b2491cb93b156e398b0fed85b98734f38fb1f860"
     },
     "devlop@1.1.0": {
       "name": "devlop",
@@ -14183,20 +14276,20 @@
       "cacheFile": "es-module-lexer-npm-2.3.2-f8ab1e4515-5e7389424c.zip",
       "cacheSha256": "5a03eb875b9199e4715f4c5846a76597e64ccd5064414eb679de0b2375fc6f89"
     },
-    "es-module-lexer@3.0.4": {
+    "es-module-lexer@3.0.5": {
       "name": "es-module-lexer",
-      "version": "3.0.4",
+      "version": "3.0.5",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/es-module-lexer_3.0.4.json",
-      "manifestSha256": "b32a3ebd96a8343fa7286e6b846e130a1e0ea69642119b2d94dd999ae87a9763",
+      "manifestPath": "compliance/provenance-dependency-manifests/es-module-lexer_3.0.5.json",
+      "manifestSha256": "92e7699661fb81e9804f605647670a472d8bcb6867aad70583011e5dd1fea5c2",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/es-module-lexer_3.0.4/LICENSE",
+          "localPath": "LICENSES/dependencies/es-module-lexer_3.0.5/LICENSE",
           "sha256": "8a4b6c44eebfb026d23719a348145a661a555568dbfdc11618ff2d0dd9306b00"
         }
       ],
-      "cacheFile": "es-module-lexer-npm-3.0.4-b8d99727a4-6e89027c3c.zip",
-      "cacheSha256": "2831c5456470cff0435f5f0677f7d37c3f7e5214f64face64d02dc88e136fb8c"
+      "cacheFile": "es-module-lexer-npm-3.0.5-2e8b219dac-846a0fbe10.zip",
+      "cacheSha256": "d72f6bcc2838722e8fa6af23cb5359f854d1534f635989e79cff2e30f855dd13"
     },
     "es-object-atoms@1.1.2": {
       "name": "es-object-atoms",
@@ -14542,21 +14635,6 @@
       ],
       "cacheFile": "etag-npm-1.8.1-54a3b989d9-12be11ef62.zip",
       "cacheSha256": "bd41eae2830bfa116947edfc03849a1096ff4f1657c8acd3dbfe37a4e63b9693"
-    },
-    "eventemitter3@5.0.4": {
-      "name": "eventemitter3",
-      "version": "5.0.4",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/eventemitter3_5.0.4.json",
-      "manifestSha256": "0dd9bc32a77be8238fad41d58aa5b24ccdfee79d8bcf4cbee85f16e3d15c1658",
-      "licenseDocuments": [
-        {
-          "localPath": "LICENSES/dependencies/eventemitter3_5.0.4/LICENSE",
-          "sha256": "3aecc12b1cb28832b5f65ab64291de96568c3f236a74d646281b4491f7bcadbf"
-        }
-      ],
-      "cacheFile": "eventemitter3-npm-5.0.4-012eae30d7-575b8cac8d.zip",
-      "cacheSha256": "9cf1b5d1aa89335d61560f0214e19dd5bf7ce50d85f4ae68473bbf774891bb30"
     },
     "events@3.3.0": {
       "name": "events",
@@ -15468,6 +15546,21 @@
       "cacheFile": "hast-util-to-html-npm-9.0.6-56300487e5-db4b75240a.zip",
       "cacheSha256": "c94b5de1df2b1e79b3b273fafada01b276110d503502dd5e0ed1c51fb85c0c85"
     },
+    "hast-util-to-html@9.0.7": {
+      "name": "hast-util-to-html",
+      "version": "9.0.7",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/hast-util-to-html_9.0.7.json",
+      "manifestSha256": "b1943a5c696efd29e81eb4407a2d75b5c79dda29b4f9487d9c7f8f462180c533",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/hast-util-to-html_9.0.7/license",
+          "sha256": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb"
+        }
+      ],
+      "cacheFile": "hast-util-to-html-npm-9.0.7-eed976c9a3-98ce3c5eb6.zip",
+      "cacheSha256": "d24d9b3611f8b0600212e0d85e7060a6b18e0eae692a7b79acec151b68104bdf"
+    },
     "hast-util-to-jsx-runtime@2.3.6": {
       "name": "hast-util-to-jsx-runtime",
       "version": "2.3.6",
@@ -15527,21 +15620,6 @@
       ],
       "cacheFile": "hosted-git-info-npm-10.1.1-69c34d47e4-cabc45fe4b.zip",
       "cacheSha256": "1df05f18e73e99c026c8490bd2e6151cfe17fea9aa0b66df60ae2c5dc66c5ae7"
-    },
-    "html-entities@2.3.3": {
-      "name": "html-entities",
-      "version": "2.3.3",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/html-entities_2.3.3.json",
-      "manifestSha256": "f80d9ceb3eaadf57aa66e508d5f7053f3cd09bcbbb4053a2a76b7b9d5e151caa",
-      "licenseDocuments": [
-        {
-          "localPath": "LICENSES/dependencies/html-entities_2.3.3/LICENSE",
-          "sha256": "10b2831912dc4dc91b25429511e6c74f901eebf64b625328f8fd08dd9c3cf8fe"
-        }
-      ],
-      "cacheFile": "html-entities-npm-2.3.3-e0aac656af-a76cbdbb27.zip",
-      "cacheSha256": "81c4cc8ce0ed69f562dfd25e052339106d7de4744cd988b9398f02d9972e6c4a"
     },
     "html-entities@2.6.0": {
       "name": "html-entities",
@@ -18838,20 +18916,20 @@
       "cacheFile": "negotiator-npm-1.1.0-9ec30faacd-656fa57de0.zip",
       "cacheSha256": "57e4025bf8b1747496d736fa2ddb29e20c5d7c4ce742a6fe9da64cb14cceb30f"
     },
-    "neotraverse@1.0.1": {
+    "neotraverse@1.0.2": {
       "name": "neotraverse",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/neotraverse_1.0.1.json",
-      "manifestSha256": "f7beca3b4c70fb4742d669f6bbcdf5e514e337c3fe092362d485a9ff9315c9f8",
+      "manifestPath": "compliance/provenance-dependency-manifests/neotraverse_1.0.2.json",
+      "manifestSha256": "67d926244d371505056e2f371cfe70c144b71f3d90b67c6ba98502179744ff3f",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/neotraverse_1.0.1/LICENSE",
+          "localPath": "LICENSES/dependencies/neotraverse_1.0.2/LICENSE",
           "sha256": "017e1e9a337389396cc413add3f105bc1ab902a17e772a99446c6b844c68ca54"
         }
       ],
-      "cacheFile": "neotraverse-npm-1.0.1-3abeeba9b0-98e5d2d197.zip",
-      "cacheSha256": "f9746970e0b6c70e6dd30aa6dfc22874fed70e37d797b93dd9664c7ae59220e3"
+      "cacheFile": "neotraverse-npm-1.0.2-b061b9f796-602b9db855.zip",
+      "cacheSha256": "561f280e47fc850ecb3b056677fde8e206c132cb160e090afa8d9cc832b3d857"
     },
     "ng-packagr@22.2.5": {
       "name": "ng-packagr",
@@ -19538,20 +19616,20 @@
       "cacheFile": "p-locate-npm-5.0.0-92cc7c7a3e-2290d627ab.zip",
       "cacheSha256": "2409cb0d0d7e00587f19972d1d4b70b2f814f00bddb99d8c04e911d400c67399"
     },
-    "p-queue@9.3.5": {
+    "p-queue@10.0.0": {
       "name": "p-queue",
-      "version": "9.3.5",
+      "version": "10.0.0",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/p-queue_9.3.5.json",
-      "manifestSha256": "438a0b7e56c5a761720891d3e9f37a63c030b2083ccd70df7916f953b7a6cc01",
+      "manifestPath": "compliance/provenance-dependency-manifests/p-queue_10.0.0.json",
+      "manifestSha256": "56afa5077b5f6d49ee9e4b22e811041de523bc981adf3171003bce0522f203a5",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/p-queue_9.3.5/license",
+          "localPath": "LICENSES/dependencies/p-queue_10.0.0/license",
           "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
         }
       ],
-      "cacheFile": "p-queue-npm-9.3.5-9b68a7f3d4-44652095ed.zip",
-      "cacheSha256": "a9f1c794e5b38c7f81e44c16c3af332f0e1d3d0906c3c3c0373492f58531bf04"
+      "cacheFile": "p-queue-npm-10.0.0-17e4b60a7a-a46466547f.zip",
+      "cacheSha256": "3a00a66810667ecf4d5d4e7c1b610930579b2d7b4e0f7305277f8622f4cf8099"
     },
     "p-retry@8.0.1": {
       "name": "p-retry",
@@ -19567,21 +19645,6 @@
       ],
       "cacheFile": "p-retry-npm-8.0.1-a6a003f7d4-3ce078a179.zip",
       "cacheSha256": "6f519d5e7d64b6effe480b26d17e2a6c2e9df014126737d87e27158137bf5abe"
-    },
-    "p-timeout@7.0.2": {
-      "name": "p-timeout",
-      "version": "7.0.2",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/p-timeout_7.0.2.json",
-      "manifestSha256": "48141b0deac3d03d25c05f36c96ad3469919aafd16e72256ab5bfb82562dfff4",
-      "licenseDocuments": [
-        {
-          "localPath": "LICENSES/dependencies/p-timeout_7.0.2/license",
-          "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
-        }
-      ],
-      "cacheFile": "p-timeout-npm-7.0.2-38cad75fd2-26595bbda2.zip",
-      "cacheSha256": "d40632cf5d01c257e8a7c4260f75a1d278e153a76eb9038e5861d2fea907d6a5"
     },
     "package-manager-detector@1.9.0": {
       "name": "package-manager-detector",
@@ -20255,6 +20318,21 @@
       ],
       "cacheFile": "postcss-npm-8.5.32-ab11640221-5fa6cad84e.zip",
       "cacheSha256": "192c436d614c47d3d6580a090607185961c8d49fb3ec0954bb86bff512f27973"
+    },
+    "postcss@8.5.34": {
+      "name": "postcss",
+      "version": "8.5.34",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/postcss_8.5.34.json",
+      "manifestSha256": "1550e140aa3cdb1eec3cffb8fdf986138a93dc5a31180d0ee965e6831bd7b65e",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/postcss_8.5.34/LICENSE",
+          "sha256": "5be1f3465bba68a626777f984878814aaf35e7ef8e9fd314d469bcf887050fb8"
+        }
+      ],
+      "cacheFile": "postcss-npm-8.5.34-eb7570c2f6-8345019777.zip",
+      "cacheSha256": "009b9dd213f3d4ef81c17bc05fe4824dae9ff673b49dd38d6146f7375331ed5e"
     },
     "powershell-utils@0.2.1": {
       "name": "powershell-utils",
@@ -21461,6 +21539,21 @@
       "cacheFile": "rolldown-npm-1.2.16-76bde7e79a-ba57365e9a.zip",
       "cacheSha256": "1c749dfa236bc5fe3633159ce6e8207fc514d557b9feddd1a56849fcffd37afa"
     },
+    "rolldown@1.3.4": {
+      "name": "rolldown",
+      "version": "1.3.4",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/rolldown_1.3.4.json",
+      "manifestSha256": "c3f2b663f625b7a9c4da30884677f187ca0a6f61ea5f271e5a2c7cc60881b299",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/rolldown_1.3.4/LICENSE",
+          "sha256": "23ecfff35a5a2e80d92142f75228912c3b1abc4b5a8337a821ff4397e2f9f734"
+        }
+      ],
+      "cacheFile": "rolldown-npm-1.3.4-3f383d7eea-5f225fbdec.zip",
+      "cacheSha256": "aa6af82cdccf72a3f44be2a04c15ad278e95fc56e5b0715cab8a98f881f4cb03"
+    },
     "rollup@4.66.0": {
       "name": "rollup",
       "version": "4.66.0",
@@ -21716,20 +21809,20 @@
       "cacheFile": "sass-npm-1.107.0-d8bf36058c-5e2a8da603.zip",
       "cacheSha256": "3b6bd04bc26a73a1ce1eaf223e465989f7c6e7f4b249854d834f2b7225041744"
     },
-    "satteri@0.10.5": {
+    "satteri@0.11.7": {
       "name": "satteri",
-      "version": "0.10.5",
+      "version": "0.11.7",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/satteri_0.10.5.json",
-      "manifestSha256": "274331eca37eb3adecf83b889711d757c31a2491917b59942cbd2f53b40fbe98",
+      "manifestPath": "compliance/provenance-dependency-manifests/satteri_0.11.7.json",
+      "manifestSha256": "8346d1fbe990e0d849bd7d7975bae392cce9566801349e9099c5488bfc5460e0",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/satteri_0.10.5/LICENSE",
+          "localPath": "LICENSES/dependencies/satteri_0.11.7/LICENSE",
           "sha256": "902c04ca47795eb6e9b2a2f178a9d9e62f5330988a8d6e1818ee33aeb0f426c1"
         }
       ],
-      "cacheFile": "satteri-npm-0.10.5-473d520934-e1a9f6f978.zip",
-      "cacheSha256": "bb6473be188bd7ee105a89d8518ab4c44e5a6848bd701cf45c41089ce0589e2a"
+      "cacheFile": "satteri-npm-0.11.7-0437c52145-eea9370fde.zip",
+      "cacheSha256": "ebfb8b5e100a4847f01bfc9f83aec41ab301fcaa70ab79d08a52b82b59408dd6"
     },
     "sax@1.6.1": {
       "name": "sax",
@@ -21881,65 +21974,35 @@
       "cacheFile": "serialize-javascript-npm-7.1.4-860525be90-aece56a71a.zip",
       "cacheSha256": "1620759e8c60e32810f90c5fa742cb209358ec310dd6c5173d9c0be5b4d1807d"
     },
-    "seroval-plugins@1.6.12": {
+    "seroval-plugins@1.8.1": {
       "name": "seroval-plugins",
-      "version": "1.6.12",
+      "version": "1.8.1",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/seroval-plugins_1.6.12.json",
-      "manifestSha256": "294ce9b4bac93716819a5960d43d4f32f152df93a6bb5a86d788aa3d632972fb",
+      "manifestPath": "compliance/provenance-dependency-manifests/seroval-plugins_1.8.1.json",
+      "manifestSha256": "a5c920f4d51e1ae3bbf439bc6d6f3b84ae94a4fcaa1b1ef918337dea948a9d49",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/seroval-plugins_1.6.12/LICENSE",
+          "localPath": "LICENSES/dependencies/seroval-plugins_1.8.1/LICENSE",
           "sha256": "2bd8a2c61751fc47dcd214f864b6fcdbcb518995fbf497c81a06c3bfe8d1d9d4"
         }
       ],
-      "cacheFile": "seroval-plugins-npm-1.6.12-31aeee6f15-f51ab03507.zip",
-      "cacheSha256": "dc4430a1ead32b9a11a492fadc8a81b589f8172aa4f08f68610c61b2bccc043c"
+      "cacheFile": "seroval-plugins-npm-1.8.1-ac02d3aec0-4f94b7a48e.zip",
+      "cacheSha256": "9a6bf13edaea545b81976e676f6a6f810fcf4cbe05f4bd3755a47668cf9785d3"
     },
-    "seroval-plugins@1.7.0": {
-      "name": "seroval-plugins",
-      "version": "1.7.0",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/seroval-plugins_1.7.0.json",
-      "manifestSha256": "eb16038b583445dfd67690dcffb90567353bcd4b090ccd1636ded46ae7cef960",
-      "licenseDocuments": [
-        {
-          "localPath": "LICENSES/dependencies/seroval-plugins_1.7.0/LICENSE",
-          "sha256": "2bd8a2c61751fc47dcd214f864b6fcdbcb518995fbf497c81a06c3bfe8d1d9d4"
-        }
-      ],
-      "cacheFile": "seroval-plugins-npm-1.7.0-51267bc80e-4c34071dda.zip",
-      "cacheSha256": "c876c827573f806e32aab8229c8ba39523964af98a8f037dbd388def12eb2803"
-    },
-    "seroval@1.6.12": {
+    "seroval@1.8.5": {
       "name": "seroval",
-      "version": "1.6.12",
+      "version": "1.8.5",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/seroval_1.6.12.json",
-      "manifestSha256": "c1a9ab2a61a32f2e03a237111fff46576d70b4b32da1de58bc4b49e73c3057ab",
+      "manifestPath": "compliance/provenance-dependency-manifests/seroval_1.8.5.json",
+      "manifestSha256": "df2e11ed4e39e4e1ebf6d81e391f8adce94547cc4fb30e3811aa0abc43e099b8",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/seroval_1.6.12/LICENSE",
+          "localPath": "LICENSES/dependencies/seroval_1.8.5/LICENSE",
           "sha256": "2bd8a2c61751fc47dcd214f864b6fcdbcb518995fbf497c81a06c3bfe8d1d9d4"
         }
       ],
-      "cacheFile": "seroval-npm-1.6.12-8095a516f3-f13160fe35.zip",
-      "cacheSha256": "26a88acf51a607bbcc5187defe4f1a1e081f8a887141952c4065f6854f73aefa"
-    },
-    "seroval@1.7.0": {
-      "name": "seroval",
-      "version": "1.7.0",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/seroval_1.7.0.json",
-      "manifestSha256": "7e0f87e881ad7a181f821d95a25cb76a7e8910cdbc3ed2cbf3d0dcbcf7dc35d5",
-      "licenseDocuments": [
-        {
-          "localPath": "LICENSES/dependencies/seroval_1.7.0/LICENSE",
-          "sha256": "2bd8a2c61751fc47dcd214f864b6fcdbcb518995fbf497c81a06c3bfe8d1d9d4"
-        }
-      ],
-      "cacheFile": "seroval-npm-1.7.0-9487ecada4-13d560b08a.zip",
-      "cacheSha256": "32c24cf984d89ff712f5cb4654234e2dac70c9dd33106eabf72e1f4a7a654e89"
+      "cacheFile": "seroval-npm-1.8.5-8fd47e9016-223c8bfe59.zip",
+      "cacheSha256": "adb9fe1b84dacf3676d4953aea39e9c242d7695bcaebcc61ba68e80bae6ea049"
     },
     "serve-index@1.9.2": {
       "name": "serve-index",
@@ -22091,6 +22154,21 @@
       "cacheFile": "shiki-npm-4.5.0-8bc04843be-eab0f3ca35.zip",
       "cacheSha256": "4becc8e91d6f37cd31de39a225c9fe983c49295473110d3fe5d8d2c143158c96"
     },
+    "shiki@4.6.0": {
+      "name": "shiki",
+      "version": "4.6.0",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/shiki_4.6.0.json",
+      "manifestSha256": "4e4f23fb43d3327630e37d925964b9eedaa781417ee586985a65fa5b09f9092e",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/shiki_4.6.0/LICENSE",
+          "sha256": "7a9d8d01038aeacf9e5bcdabbddf2a7815200dce9fc1118468cc553e00ae3eee"
+        }
+      ],
+      "cacheFile": "shiki-npm-4.6.0-543854879b-955818f2cc.zip",
+      "cacheSha256": "8869913aa703380b582e04c60724692adf42d1864474cfeb0f1d583cfb9ee3d6"
+    },
     "side-channel-list@1.0.1": {
       "name": "side-channel-list",
       "version": "1.0.1",
@@ -22221,6 +22299,21 @@
       "cacheFile": "sisteransi-npm-1.0.5-af60cc0cfa-230ac975cc.zip",
       "cacheSha256": "7bc3dcd7594808683abbbbd814fca48cd6099cdc5a99a72d70a6618b81ecb960"
     },
+    "sisteransi@2.0.1": {
+      "name": "sisteransi",
+      "version": "2.0.1",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/sisteransi_2.0.1.json",
+      "manifestSha256": "6e147bb87845fe8f79437e20216112c662960a2d47181383397231be5fd9d11d",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/sisteransi_2.0.1/license",
+          "sha256": "ade66f698fd417addc4d948a85ef33e8abb302daff6453feda18b191d250e54d"
+        }
+      ],
+      "cacheFile": "sisteransi-npm-2.0.1-0f621821d6-84109d9584.zip",
+      "cacheSha256": "33462096e0e9bdb14e1b984301e32a33cbba8a4157d3fa1f8a03326daa321546"
+    },
     "slice-ansi@9.0.1": {
       "name": "slice-ansi",
       "version": "9.0.1",
@@ -22266,63 +22359,20 @@
       "cacheFile": "smol-toml-npm-1.9.1-de611a7e60-8acccf7bbc.zip",
       "cacheSha256": "7bf6665919073209e828c74c8d5a9715ab7159c3b62d7073e82cd2a6d6aae51a"
     },
-    "solid-js@1.9.18": {
+    "solid-js@2.0.4": {
       "name": "solid-js",
-      "version": "1.9.18",
+      "version": "2.0.4",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/solid-js_1.9.18.json",
-      "manifestSha256": "7798642e68f560709b2e439a46c05768917bbd2a700fd8fc9d940055992fc72d",
+      "manifestPath": "compliance/provenance-dependency-manifests/solid-js_2.0.4.json",
+      "manifestSha256": "07322c41573bcb1284dabcd063e1e8a5852f3fa4cd6be37ba0ae33431dc48043",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/solid-js_1.9.18/LICENSE",
+          "localPath": "LICENSES/dependencies/solid-js_2.0.4/LICENSE",
           "sha256": "59a76ed2f4a3ebe8d20a58869ef9c09420f796aa179420c8fb916f5557defc9b"
         }
       ],
-      "cacheFile": "solid-js-npm-1.9.18-e3c9e33d57-f7693829bd.zip",
-      "cacheSha256": "dc97dbd508aa62cb2176cf9f374e91c3b5f7f1e475178d5f45811e159b0bdc8f"
-    },
-    "solid-js@2.0.0-rc.19": {
-      "name": "solid-js",
-      "version": "2.0.0-rc.19",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/solid-js_2.0.0-rc.19.json",
-      "manifestSha256": "eeb3497093f0fe327134a5edf2fa11b7ec03fce55555a80ca312a457c93ef396",
-      "licenseDocuments": [
-        {
-          "localPath": "LICENSES/dependencies/solid-js_2.0.0-rc.19/LICENSE",
-          "sha256": "59a76ed2f4a3ebe8d20a58869ef9c09420f796aa179420c8fb916f5557defc9b"
-        }
-      ],
-      "cacheFile": "solid-js-npm-2.0.0-rc.19-8d8ef68370-bde435f627.zip",
-      "cacheSha256": "a8a6467e44323f6235d64cab394aaf1cc50c42017fedece5e4d828cd6ac43347",
-      "licenseEvidence": {
-        "kind": "upstream-repository-license",
-        "reason": "The published npm tarball declares \"license\": \"MIT\" but ships no LICENSE file; the original repository LICENSE at the exact release tag is recorded instead. No text was written or altered.",
-        "sourceUrl": "https://raw.githubusercontent.com/solidjs/solid/d2323b077c7dda32ebced7843c2ce2b788a91e8d/LICENSE",
-        "repository": "https://github.com/solidjs/solid",
-        "tag": "solid-js@2.0.0-rc.19",
-        "commit": "d2323b077c7dda32ebced7843c2ce2b788a91e8d",
-        "packagePath": "packages/solid",
-        "packagePathLicense": "absent at d2323b077c7dda32ebced7843c2ce2b788a91e8d (packages/solid/LICENSE returned 404); repository-root LICENSE governs the monorepo package",
-        "retrievedAt": "2026-11-03",
-        "sha256": "59a76ed2f4a3ebe8d20a58869ef9c09420f796aa179420c8fb916f5557defc9b",
-        "bytes": 1075
-      }
-    },
-    "solid-refresh@0.6.3": {
-      "name": "solid-refresh",
-      "version": "0.6.3",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/solid-refresh_0.6.3.json",
-      "manifestSha256": "806574e127d576c4287b0ae5dc9670fc6e6409fb4bc8c9d3e34e6966873c4d43",
-      "licenseDocuments": [
-        {
-          "localPath": "LICENSES/dependencies/solid-refresh_0.6.3/LICENSE",
-          "sha256": "035389ed56027b7dccc1a8eabb0e4fed4d053a7cf2b7b1f5eefcc28a2846d16a"
-        }
-      ],
-      "cacheFile": "solid-refresh-npm-0.6.3-52ce4eab8e-04f474704f.zip",
-      "cacheSha256": "31d6e67ad0bfbcbac715d54046b97ca09ca24e0a29179362823016c86f3f6584"
+      "cacheFile": "solid-js-npm-2.0.4-a4803e1605-9ea2d90893.zip",
+      "cacheSha256": "e25ba5c839e7380a0b702f0f96935dbebb3c14acbf1b8ff064ecde5e99a252b9"
     },
     "source-map-js@1.2.2": {
       "name": "source-map-js",
@@ -22338,6 +22388,21 @@
       ],
       "cacheFile": "source-map-js-npm-1.2.2-d40ce9a415-d5d6dec622.zip",
       "cacheSha256": "99ade8c334c4c43d11c3a4cc8364221f7e836e7572d22562f885031a45586ba6"
+    },
+    "source-map-js@1.3.0": {
+      "name": "source-map-js",
+      "version": "1.3.0",
+      "licenseMetadata": "BSD-3-Clause",
+      "manifestPath": "compliance/provenance-dependency-manifests/source-map-js_1.3.0.json",
+      "manifestSha256": "6335387d0fc7ee9c6ff33e1e10e9fff8d9add3b6f48fc4fdbe9d20ea3d368c87",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/source-map-js_1.3.0/LICENSE",
+          "sha256": "6cb0631f71c7749763fd3dd1d5bee52dd1070ec17f2edc1710079ad070bd2fbd"
+        }
+      ],
+      "cacheFile": "source-map-js-npm-1.3.0-4d9ef193cc-c74634dba9.zip",
+      "cacheSha256": "840f11e18677a9530d562b9f580266ab96e8f439057aa1e0eeda6851aab1f4d5"
     },
     "source-map-loader@5.0.0": {
       "name": "source-map-loader",
@@ -23119,6 +23184,21 @@
       "cacheFile": "tinyexec-npm-1.3.1-9e3ecae92e-c590369cb3.zip",
       "cacheSha256": "22ed6363457485cb4eebca6a41de12e5c442998b9ac0141c34fb184091d45caf"
     },
+    "tinyexec@1.5.0": {
+      "name": "tinyexec",
+      "version": "1.5.0",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/tinyexec_1.5.0.json",
+      "manifestSha256": "2aaf2d066ad456341d3040fb37e8d15a5f8aaa3fd777f161fb31bede64f3c919",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/tinyexec_1.5.0/LICENSE",
+          "sha256": "f95f668fe64081ddb4153b322e34fdd719b991285ed08177d5ad7133b7988d92"
+        }
+      ],
+      "cacheFile": "tinyexec-npm-1.5.0-d5051ca9ec-4a2f81e392.zip",
+      "cacheSha256": "97d952fada58e40f141c1ff7904c1db9df1f93c52b20332563c4cd3f6404ca62"
+    },
     "tinyglobby@0.2.17": {
       "name": "tinyglobby",
       "version": "0.2.17",
@@ -23134,20 +23214,20 @@
       "cacheFile": "tinyglobby-npm-0.2.17-f2c3ddb917-7f7bb0f197.zip",
       "cacheSha256": "efa0e629096b4dae88b347f898ed6f0742d3134a45ea4236882691ca38fc7a0b"
     },
-    "tinyps@0.5.1": {
+    "tinyps@0.5.2": {
       "name": "tinyps",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/tinyps_0.5.1.json",
-      "manifestSha256": "53405f5753cf2fa5bd48fbd5756c3ee9be4e1e7803e9b2debe89f74e73c76f6f",
+      "manifestPath": "compliance/provenance-dependency-manifests/tinyps_0.5.2.json",
+      "manifestSha256": "7b26887a9c5eb08181a5ea17533e8866f90071087c5617931a4d5a1bd14571ea",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/tinyps_0.5.1/LICENSE",
+          "localPath": "LICENSES/dependencies/tinyps_0.5.2/LICENSE",
           "sha256": "caad6c05def3af4820475739885a961781d8bd86a13f5079f93fe3494d4ab40d"
         }
       ],
-      "cacheFile": "tinyps-npm-0.5.1-7b4d0f6162-5ff1f8c77b.zip",
-      "cacheSha256": "f10f275fe4ecac6e791b6b832dbe2c2d82e6b73ab0df3fb85223199d17bece48"
+      "cacheFile": "tinyps-npm-0.5.2-3885aa9db7-ff93a6117c.zip",
+      "cacheSha256": "b5963f057338f8e3851d46e210001512bdf5c1aa2d64a28616ddb270fc0e87d6"
     },
     "tinyrainbow@2.0.0": {
       "name": "tinyrainbow",
@@ -24088,26 +24168,6 @@
       "cacheFile": "vite-imagetools-npm-9.0.3-13d51291cd-33a59c4238.zip",
       "cacheSha256": "57f03ee6a9d17f18ab7fbf0c4ba6b912c9948d8c997f8cc9b7eb2040094a3fd6"
     },
-    "vite-plugin-solid@2.11.14": {
-      "name": "vite-plugin-solid",
-      "version": "2.11.14",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/vite-plugin-solid_2.11.14.json",
-      "manifestSha256": "9efda57620605fc2a54c58ace400b90e3de84110b3a1d83397501c7bb2a7300e",
-      "licenseDocuments": [],
-      "cacheFile": "vite-plugin-solid-npm-2.11.14-d9daf8d59c-9fe4c9b43b.zip",
-      "cacheSha256": "3bb060c042b55d9b99c6aa35df6ad891ee5f1aab1e2ce83c49f39ce367d1b3b7"
-    },
-    "vite-plugin-solid@2.11.15": {
-      "name": "vite-plugin-solid",
-      "version": "2.11.15",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/vite-plugin-solid_2.11.15.json",
-      "manifestSha256": "ab4c7bedabf42cb688edd2da72c01abfc58b7c940a0a94219546ff8a0b7d1e57",
-      "licenseDocuments": [],
-      "cacheFile": "vite-plugin-solid-npm-2.11.15-73a5a2329a-3e735ee8ff.zip",
-      "cacheSha256": "5411c58b714b7f448e8f5a6d9209cdb2f14e00989c153b016624fe1f48c2dda6"
-    },
     "vite@7.3.1": {
       "name": "vite",
       "version": "7.3.1",
@@ -24153,6 +24213,21 @@
       "cacheFile": "vite-npm-8.3.5-06687c61e8-3399160092.zip",
       "cacheSha256": "5f36a2b4b5fda1d3d80e3eb830cb6706ce15caabf38e06810892714fd117cfbf"
     },
+    "vite@8.4.1": {
+      "name": "vite",
+      "version": "8.4.1",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/vite_8.4.1.json",
+      "manifestSha256": "190318be630b2c4117f2b913fd2ce3fb9f7a010663d1358bb5004da6b5196c17",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/vite_8.4.1/LICENSE.md",
+          "sha256": "08e33b877348f46a921426e3defcc97d010e720a20e21ebf008ce5d655d1e7aa"
+        }
+      ],
+      "cacheFile": "vite-npm-8.4.1-4edaf8327e-f145f5b14f.zip",
+      "cacheSha256": "127389d5b5e3c9b9d5f8ee2914e17b0928d4d300b8838b88f93a294e7b6ab6a4"
+    },
     "vitefu@1.1.3": {
       "name": "vitefu",
       "version": "1.1.3",
@@ -24167,6 +24242,21 @@
       ],
       "cacheFile": "vitefu-npm-1.1.3-3d2b2881b0-6cfcd52a17.zip",
       "cacheSha256": "5234a6cfb99cf28bcd35b2eb91908bb5f124d9a105df1c2dc4786d29276f0e98"
+    },
+    "vitefu@1.1.4": {
+      "name": "vitefu",
+      "version": "1.1.4",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/vitefu_1.1.4.json",
+      "manifestSha256": "8d3697ba8dad8a392d7dd7ddac79310747f599fe9dd676ba8894b6987d25ba4b",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/vitefu_1.1.4/LICENSE",
+          "sha256": "ed0b4f44d335645e243ff856c66b5ca7b353ed58d10307e6d4dbfb35658a7814"
+        }
+      ],
+      "cacheFile": "vitefu-npm-1.1.4-de887784f1-98d6eaf604.zip",
+      "cacheSha256": "616866405b11289c5f66d2f0545569eede4eb4aab72f22e97c179dc5f5243979"
     },
     "vitest@4.1.10": {
       "name": "vitest",
@@ -25440,119 +25530,133 @@
   },
   "unfetchedResolutionNotes": [
     {
-      "resolution": "@astrojs/compiler-binding-android-arm64@npm:0.5.2",
+      "resolution": "@astrojs/compiler-binding-android-arm64@npm:0.5.3",
       "conditions": "os=android & cpu=arm64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@astrojs/compiler-binding-darwin-x64@npm:0.5.2",
+      "resolution": "@astrojs/compiler-binding-darwin-x64@npm:0.5.3",
       "conditions": "os=darwin & cpu=x64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@astrojs/compiler-binding-linux-arm64-gnu@npm:0.5.2",
+      "resolution": "@astrojs/compiler-binding-linux-arm64-gnu@npm:0.5.3",
       "conditions": "os=linux & cpu=arm64 & libc=glibc",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@astrojs/compiler-binding-linux-arm64-musl@npm:0.5.2",
+      "resolution": "@astrojs/compiler-binding-linux-arm64-musl@npm:0.5.3",
       "conditions": "os=linux & cpu=arm64 & libc=musl",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@astrojs/compiler-binding-linux-x64-gnu@npm:0.5.2",
+      "resolution": "@astrojs/compiler-binding-linux-x64-gnu@npm:0.5.3",
       "conditions": "os=linux & cpu=x64 & libc=glibc",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@astrojs/compiler-binding-linux-x64-musl@npm:0.5.2",
+      "resolution": "@astrojs/compiler-binding-linux-x64-musl@npm:0.5.3",
       "conditions": "os=linux & cpu=x64 & libc=musl",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@astrojs/compiler-binding-wasm32-wasi@npm:0.5.2",
+      "resolution": "@astrojs/compiler-binding-wasm32-wasi@npm:0.5.3",
       "conditions": "cpu=wasm32",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@astrojs/compiler-binding-win32-arm64-msvc@npm:0.5.2",
+      "resolution": "@astrojs/compiler-binding-win32-arm64-msvc@npm:0.5.3",
       "conditions": "os=win32 & cpu=arm64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@astrojs/compiler-binding-win32-x64-msvc@npm:0.5.2",
+      "resolution": "@astrojs/compiler-binding-win32-x64-msvc@npm:0.5.3",
       "conditions": "os=win32 & cpu=x64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@bruits/satteri-darwin-x64@npm:0.10.5",
+      "resolution": "@bruits/satteri-android-arm64@npm:0.11.7",
+      "conditions": "os=android & cpu=arm64",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
+      "resolution": "@bruits/satteri-darwin-x64@npm:0.11.7",
       "conditions": "os=darwin & cpu=x64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@bruits/satteri-linux-arm64-gnu@npm:0.10.5",
+      "resolution": "@bruits/satteri-freebsd-x64@npm:0.11.7",
+      "conditions": "os=freebsd & cpu=x64",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
+      "resolution": "@bruits/satteri-linux-arm64-gnu@npm:0.11.7",
       "conditions": "os=linux & cpu=arm64 & libc=glibc",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@bruits/satteri-linux-arm64-musl@npm:0.10.5",
+      "resolution": "@bruits/satteri-linux-arm64-musl@npm:0.11.7",
       "conditions": "os=linux & cpu=arm64 & libc=musl",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@bruits/satteri-linux-x64-gnu@npm:0.10.5",
+      "resolution": "@bruits/satteri-linux-x64-gnu@npm:0.11.7",
       "conditions": "os=linux & cpu=x64 & libc=glibc",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@bruits/satteri-linux-x64-musl@npm:0.10.5",
+      "resolution": "@bruits/satteri-linux-x64-musl@npm:0.11.7",
       "conditions": "os=linux & cpu=x64 & libc=musl",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@bruits/satteri-wasm32-wasi@npm:0.10.5",
+      "resolution": "@bruits/satteri-wasm32-wasi@npm:0.11.7",
       "conditions": "cpu=wasm32",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@bruits/satteri-win32-arm64-msvc@npm:0.10.5",
+      "resolution": "@bruits/satteri-win32-arm64-msvc@npm:0.11.7",
       "conditions": "os=win32 & cpu=arm64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@bruits/satteri-win32-x64-msvc@npm:0.10.5",
+      "resolution": "@bruits/satteri-win32-x64-msvc@npm:0.11.7",
       "conditions": "os=win32 & cpu=x64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
@@ -26959,6 +27063,13 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
+      "resolution": "@rolldown/binding-android-arm-eabi@npm:1.3.4",
+      "conditions": "os=android & cpu=arm",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
       "resolution": "@rolldown/binding-android-arm64@npm:1.2.15",
       "conditions": "os=android & cpu=arm64",
       "rightsStatus": "unresolved",
@@ -26967,6 +27078,13 @@
     },
     {
       "resolution": "@rolldown/binding-android-arm64@npm:1.2.16",
+      "conditions": "os=android & cpu=arm64",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
+      "resolution": "@rolldown/binding-android-arm64@npm:1.3.4",
       "conditions": "os=android & cpu=arm64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
@@ -26987,6 +27105,13 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
+      "resolution": "@rolldown/binding-darwin-x64@npm:1.3.4",
+      "conditions": "os=darwin & cpu=x64",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
       "resolution": "@rolldown/binding-freebsd-x64@npm:1.2.15",
       "conditions": "os=freebsd & cpu=x64",
       "rightsStatus": "unresolved",
@@ -26995,6 +27120,13 @@
     },
     {
       "resolution": "@rolldown/binding-freebsd-x64@npm:1.2.16",
+      "conditions": "os=freebsd & cpu=x64",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
+      "resolution": "@rolldown/binding-freebsd-x64@npm:1.3.4",
       "conditions": "os=freebsd & cpu=x64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
@@ -27015,6 +27147,13 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
+      "resolution": "@rolldown/binding-linux-arm-gnueabihf@npm:1.3.4",
+      "conditions": "os=linux & cpu=arm",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
       "resolution": "@rolldown/binding-linux-arm64-gnu@npm:1.2.15",
       "conditions": "os=linux & cpu=arm64 & libc=glibc",
       "rightsStatus": "unresolved",
@@ -27023,6 +27162,13 @@
     },
     {
       "resolution": "@rolldown/binding-linux-arm64-gnu@npm:1.2.16",
+      "conditions": "os=linux & cpu=arm64 & libc=glibc",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
+      "resolution": "@rolldown/binding-linux-arm64-gnu@npm:1.3.4",
       "conditions": "os=linux & cpu=arm64 & libc=glibc",
       "rightsStatus": "unresolved",
       "distributedIn": [],
@@ -27043,6 +27189,13 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
+      "resolution": "@rolldown/binding-linux-arm64-musl@npm:1.3.4",
+      "conditions": "os=linux & cpu=arm64 & libc=musl",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
       "resolution": "@rolldown/binding-linux-ppc64-gnu@npm:1.2.15",
       "conditions": "os=linux & cpu=ppc64 & libc=glibc",
       "rightsStatus": "unresolved",
@@ -27051,6 +27204,13 @@
     },
     {
       "resolution": "@rolldown/binding-linux-ppc64-gnu@npm:1.2.16",
+      "conditions": "os=linux & cpu=ppc64 & libc=glibc",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
+      "resolution": "@rolldown/binding-linux-ppc64-gnu@npm:1.3.4",
       "conditions": "os=linux & cpu=ppc64 & libc=glibc",
       "rightsStatus": "unresolved",
       "distributedIn": [],
@@ -27071,6 +27231,13 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
+      "resolution": "@rolldown/binding-linux-s390x-gnu@npm:1.3.4",
+      "conditions": "os=linux & cpu=s390x & libc=glibc",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
       "resolution": "@rolldown/binding-linux-x64-gnu@npm:1.2.15",
       "conditions": "os=linux & cpu=x64 & libc=glibc",
       "rightsStatus": "unresolved",
@@ -27079,6 +27246,13 @@
     },
     {
       "resolution": "@rolldown/binding-linux-x64-gnu@npm:1.2.16",
+      "conditions": "os=linux & cpu=x64 & libc=glibc",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
+      "resolution": "@rolldown/binding-linux-x64-gnu@npm:1.3.4",
       "conditions": "os=linux & cpu=x64 & libc=glibc",
       "rightsStatus": "unresolved",
       "distributedIn": [],
@@ -27099,6 +27273,13 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
+      "resolution": "@rolldown/binding-linux-x64-musl@npm:1.3.4",
+      "conditions": "os=linux & cpu=x64 & libc=musl",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
       "resolution": "@rolldown/binding-openharmony-arm64@npm:1.2.15",
       "conditions": "os=openharmony & cpu=arm64",
       "rightsStatus": "unresolved",
@@ -27108,6 +27289,20 @@
     {
       "resolution": "@rolldown/binding-openharmony-arm64@npm:1.2.16",
       "conditions": "os=openharmony & cpu=arm64",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
+      "resolution": "@rolldown/binding-openharmony-arm64@npm:1.3.4",
+      "conditions": "os=openharmony & cpu=arm64",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
+      "resolution": "@rolldown/binding-wasm32-wasi@npm:1.3.4",
+      "conditions": "cpu=wasm32",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -27127,6 +27322,13 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
+      "resolution": "@rolldown/binding-win32-arm64-msvc@npm:1.3.4",
+      "conditions": "os=win32 & cpu=arm64",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
       "resolution": "@rolldown/binding-win32-x64-msvc@npm:1.2.15",
       "conditions": "os=win32 & cpu=x64",
       "rightsStatus": "unresolved",
@@ -27135,6 +27337,13 @@
     },
     {
       "resolution": "@rolldown/binding-win32-x64-msvc@npm:1.2.16",
+      "conditions": "os=win32 & cpu=x64",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
+      "resolution": "@rolldown/binding-win32-x64-msvc@npm:1.3.4",
       "conditions": "os=win32 & cpu=x64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
@@ -27309,28 +27518,28 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@solidjs/compiler-darwin-x64@npm:2.0.0-rc.19",
+      "resolution": "@solidjs/compiler-darwin-x64@npm:2.0.3",
       "conditions": "os=darwin & cpu=x64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@solidjs/compiler-linux-arm64-gnu@npm:2.0.0-rc.19",
+      "resolution": "@solidjs/compiler-linux-arm64-gnu@npm:2.0.3",
       "conditions": "os=linux & cpu=arm64 & libc=glibc",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@solidjs/compiler-linux-x64-gnu@npm:2.0.0-rc.19",
+      "resolution": "@solidjs/compiler-linux-x64-gnu@npm:2.0.3",
       "conditions": "os=linux & cpu=x64 & libc=glibc",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@solidjs/compiler-win32-x64-msvc@npm:2.0.0-rc.19",
+      "resolution": "@solidjs/compiler-win32-x64-msvc@npm:2.0.3",
       "conditions": "os=win32 & cpu=x64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
@@ -27479,6 +27688,13 @@
     {
       "resolution": "lightningcss-win32-x64-msvc@npm:1.33.0",
       "conditions": "os=win32 & cpu=x64",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
+      "resolution": "napi-windows-process-start-time@npm:0.1.0",
+      "conditions": "os=win32 & (cpu=x64 | cpu=arm64)",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -27695,8 +27911,8 @@
     }
   ],
   "lastRefresh": {
-    "observedAt": "2026-11-08T08:32:17.429Z",
-    "lockfileSha256": "9098fc857d4aeb4a56cfa026c5bf2ea6a9304118f167d5666f16348e8580e4af",
-    "method": "Lockfile bytes rebound; the exact npm resolution set, original manifests and license bytes are unchanged and re-verified against the inventory."
+    "observedAt": "2026-12-05T18:13:11.502481+00:00",
+    "lockfileSha256": "0b192e4d048d611df1e70863373f07384d810a4ac5e8acadcf56aeb089d4f3dd",
+    "method": "Current npm graph rebound to original local Yarn cache manifests and license bytes; original retrieval records retained."
   }
 }

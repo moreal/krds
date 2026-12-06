@@ -1,13 +1,16 @@
 import { expect,test } from 'vitest';
-import { fireEvent,render } from '@solidjs/testing-library';
-import { given,assertions,query,runSiheom } from '@siheom/solid';
+import { page } from 'vitest/browser';
+import { fireEvent } from '@testing-library/dom';
+import { flush } from 'solid-js';
+import { render } from '../render';
 import { getPresentation,presentationCases } from '@unofficial-krds/test-contracts/patterns';
 import { KrdsProvider } from '@unofficial-krds/solid';
 import { PatternPresentation } from '../../src/examples/presentation';
 import { PatternFixture } from '../../src/examples/pattern-fixture';
 
-test('supported Solid siheom renders native form composition separately from stories',async()=>{
- await runSiheom(given.render(()=><PatternFixture patternId="form-errors" caseId="error-summary-focus"/>),assertions.visible(query.button('예제 저장')));
+test('SolidJS renders native form composition separately from stories',async()=>{
+ render(()=><PatternFixture patternId="form-errors" caseId="error-summary-focus"/>);
+ await expect.element(page.getByRole('button',{name:'예제 저장'})).toBeVisible();
 });
 test.each(presentationCases)('plain presentation $id mounts with no driver bridge or request',item=>{
  const state=getPresentation(item.patternId,item.variant).state;
@@ -21,12 +24,12 @@ test.each(presentationCases)('plain presentation $id mounts with no driver bridg
 test('native reset can be canceled; accepted reset invalidates pending submission',async()=>{
  const view=render(()=><PatternFixture patternId="form-errors" caseId="reset-cancels-pending"/>);
  const form=view.container.querySelector('form')!;
- fireEvent.submit(form);
+ fireEvent.submit(form);flush();
  expect(form).toHaveAttribute('aria-busy','true');
  const cancel=(event:Event)=>event.preventDefault();form.addEventListener('reset',cancel);
- form.reset();await new Promise<void>(resolve=>queueMicrotask(resolve));
+ form.reset();await new Promise<void>(resolve=>queueMicrotask(resolve));flush();
  expect(form).toHaveAttribute('aria-busy','true');
- form.removeEventListener('reset',cancel);form.reset();await new Promise<void>(resolve=>queueMicrotask(resolve));
+ form.removeEventListener('reset',cancel);form.reset();await new Promise<void>(resolve=>queueMicrotask(resolve));flush();
  expect(form).toHaveAttribute('aria-busy','false');
  expect(new FormData(form).get('title')).toBe('');
  await window.__KRDS_FIXTURE__!.setState({__patternCommand:{sequence:1,command:'settle',ok:true}});
@@ -34,7 +37,7 @@ test('native reset can be canceled; accepted reset invalidates pending submissio
 });
 test('unmount removes an open real Modal portal and fixture bridge',()=>{
  const view=render(()=><PatternFixture patternId="consent-confirmation" caseId="modal-focus-return"/>);
- fireEvent.click(view.getByRole('button',{name:'확인하기'}));
+ fireEvent.click(view.getByRole('button',{name:'확인하기'}));flush();
  expect(document.querySelector('[role="dialog"]')).not.toBeNull();
  view.unmount();
  expect(document.querySelector('[role="dialog"]')).toBeNull();

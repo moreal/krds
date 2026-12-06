@@ -27,7 +27,10 @@ async function fixture() {
     'apps/docs/declaration-checkpoint.json': {schemaVersion:1,kind:'historical-declaration-checkpoint',currentCandidate:false,records:[{sourcePath:'packages/fixture/dist/index.d.ts',checkpointPath:'apps/docs/public/sources/packages/fixture/dist/index.d.ts.txt',bytes:Buffer.byteLength(declaration),sha256:sha256(declaration)}]},
     'compatibility/frameworks.json': { frameworks: [{ id: 'fixture', renderer: 'test fixture', supportChannel: 'stable', pins: {} }] },
     'catalog/components.json': { krdsBaselineId: 'synthetic-test-only', components: [{ id: 'example', exportName: 'Example', nameEn: 'Example', nameKo: '예제', kind: 'component', webApplicable: true, variants: [], canonicalUrl: 'https://example.invalid/reference', source: { localPath: 'upstream/example.html', sha256: sha256(official), retrievedAt: '2026-10-30' }, specPath: 'specs/components/example.md' }] },
-    'catalog/coverage.json': { stableFrameworks: ['fixture'], previewFrameworks: [], coverage: [{ framework: 'fixture', componentId: 'example', status: 'planned' }] },
+    'catalog/component-summaries.json': { summaries: { example: 'Synthetic example summary.' } },
+    'catalog/component-guides/example.json': { usage: ['Synthetic usage.'], props: [{ name: 'label', description: 'Synthetic label.' }], keyboard: [], accessibility: ['Synthetic accessibility note.'], notes: [] },
+    'packages/styles/src/parts.json': { components: {} },
+    'catalog/coverage.json': { stableFrameworks: ['fixture'], coverage: [{ framework: 'fixture', componentId: 'example', status: 'planned' }] },
     'catalog/full-catalog-stories.json': { cases: [] },
     'catalog/story-cases.json': { cases: [] },
     'packages/fixture/package.json': { name: '@unofficial-krds/fixture', version: '0.0.0', exports: {} },
@@ -42,7 +45,8 @@ async function fixture() {
     'upstream/example.html': official,
     'specs/components/example.md': '# Example\n\n## 의미 API {#plain-semantic-api}\n\nSynthetic regression data.\n',
     'apps/fixture-fixture/src/consumer.ts': source,
-    'docs/execution/evidence/T14/reports/task-T14-report.md': '# Synthetic report location\n'
+    'docs/execution/evidence/T14/reports/task-T14-report.md': '# Synthetic report location\n',
+    'docs/compatibility/framework-usage.md': '## Synthetic usage {#native-content-and-event-transport}\n'
   })) await write(directory, path, bytes);
   await mkdir(resolve(directory, 'docs/getting-started'), { recursive: true });
   await mkdir(resolve(directory, 'docs/legal'), { recursive: true });

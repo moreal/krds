@@ -34,6 +34,6 @@
 
 - **Angular**: 패키지는 Angular Package Format입니다. 실제 Angular 앱에서 컴파일과 SSR을 확인합니다.
 - **Lit**: Shadow DOM 밖의 ID로는 안쪽 컨트롤에 레이블을 붙일 수 없습니다. 하이드레이션도 따로 확인합니다.
-- **Solid**: Solid 1과 Solid 2는 렌더러와 컴파일러가 다릅니다. 한 앱에서 섞어 쓰지 않습니다.
+- **SolidJS**: 패키지에 서버용과 브라우저용 빌드가 따로 있습니다. 서버에서는 `@solidjs/web`의 `renderToString`으로 그리고 브라우저에서 `hydrate`합니다. 앱 빌드는 `@solidjs/vite-plugin`처럼 `solid-js` 2를 지원하는 컴파일러를 SSR 모드로 씁니다. 열린 Modal이나 Bottom sheet처럼 포털로 그리는 내용은 서버 HTML에 없고 하이드레이션 뒤에 나타납니다.
 - **Svelte**: 패키지는 Svelte 소스를 담고 있습니다. 앱이 쓰는 Svelte 컴파일러로 컴파일합니다.
 - **Qwik**: 프로덕션 SSR은 resume을 위해 상태와 이벤트 참조를 직렬화합니다. 빌드한 서버 앱에서 첫 click, input, key 이벤트가 동작하는지 테스트합니다. Storybook이나 정적 HTML로는 resume을 확인할 수 없습니다.

@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from 'vitest';
-import { render } from 'solid-js/web';
-import { FAB } from '../src';
+import { render } from '@solidjs/web';
+import { FAB } from '../src/components/fab';
 
 const cleanups: (() => void)[] = [];
 afterEach(() => cleanups.splice(0).forEach(dispose => dispose()));

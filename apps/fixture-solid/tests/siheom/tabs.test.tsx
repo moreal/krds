@@ -1,7 +1,6 @@
 import { afterEach, expect, test } from 'vitest';
-import { cleanup, render } from '@solidjs/testing-library';
-import { createSignal } from 'solid-js';
-import { given, runSiheom } from '@siheom/solid';
+import { createSignal, flush } from 'solid-js';
+import { cleanup, render } from '../render';
 import userEvent from '@testing-library/user-event';
 import * as Native from '@unofficial-krds/solid';
 
@@ -13,7 +12,7 @@ const key = (name: string) => document.activeElement!.dispatchEvent(new Keyboard
 
 test('tabs preserve sequential access and manual selection while arrows skip disabled tabs', async () => {
   const Tabs = tabs(); const events: unknown[] = []; const user = userEvent.setup();
-  await runSiheom(given.render(() => <Tabs label="정보" items={items()} onValueChange={(d: unknown) => events.push(d)} />));
+  render(() => <Tabs label="정보" items={items()} onValueChange={(d: unknown) => events.push(d)} />);
   expect(all().map(tab => tab.tabIndex)).toEqual([0, -1, 0]);
   all()[0]!.focus(); key('ArrowRight'); expect(document.activeElement).toBe(all()[2]); expect(all()[0]!.getAttribute('aria-selected')).toBe('true'); expect(events).toEqual([]);
   await user.keyboard('{Enter}'); expect(all()[2]!.getAttribute('aria-selected')).toBe('true'); expect(events).toEqual([{ value: 'second' }]);
@@ -27,8 +26,8 @@ test('tabs retain hidden panel state, stable relationships and emit no programma
   render(() => { const [value, setValue] = createSignal('first'); select = setValue; return <Tabs id="stable" label="정보" items={items()} value={value()} onValueChange={(d: unknown) => events.push(d)} />; });
   const entry = document.querySelector<HTMLInputElement>('input')!; entry.value = '보존';
   const ids = all().map(tab => tab.id); const focused = document.activeElement;
-  select('second'); expect(document.activeElement).toBe(focused); expect(events).toEqual([]); expect(entry.closest('[role="tabpanel"]')!.hasAttribute('hidden')).toBe(true);
-  select('first'); expect(entry.value).toBe('보존'); expect(all().map(tab => tab.id)).toEqual(ids);
+  select('second'); flush(); expect(document.activeElement).toBe(focused); expect(events).toEqual([]); expect(entry.closest('[role="tabpanel"]')!.hasAttribute('hidden')).toBe(true);
+  select('first'); flush(); expect(entry.value).toBe('보존'); expect(all().map(tab => tab.id)).toEqual(ids);
   for (const tab of all()) expect(document.getElementById(tab.getAttribute('aria-controls')!)!.getAttribute('aria-labelledby')).toBe(tab.id);
   expect(entry.closest('[role="tabpanel"]')!.getAttribute('tabindex')).toBeNull();
 });
@@ -60,8 +59,8 @@ test('tabs reject duplicate values and invalid selected values as configuration 
 test('tabs dynamic items preserve valid selection and defaultValue is read once', () => {
   const Tabs = tabs(); let change!: () => void; let defaultChange!: (value: string) => void;
   render(() => { const [options, setOptions] = createSignal(items()); const [initial, setInitial] = createSignal('second'); change = () => setOptions([items()[0]!, items()[2]!, { value: 'third', label: '셋째', content: '셋째 내용' }]); defaultChange = setInitial; return <Tabs label="동적" items={options()} defaultValue={initial()} />; });
-  defaultChange('first'); expect(all().find(tab => tab.getAttribute('aria-selected') === 'true')?.textContent).toBe('두 번째');
-  const selectedId = all()[2]!.id; change(); expect(all().find(tab => tab.getAttribute('aria-selected') === 'true')?.id).toBe(selectedId); expect(all()).toHaveLength(3);
+  defaultChange('first'); flush(); expect(all().find(tab => tab.getAttribute('aria-selected') === 'true')?.textContent).toBe('두 번째');
+  const selectedId = all()[2]!.id; change(); flush(); expect(all().find(tab => tab.getAttribute('aria-selected') === 'true')?.id).toBe(selectedId); expect(all()).toHaveLength(3);
 });
 
 test('automatic click between already focused tabs never duplicates a rejected request', async () => {

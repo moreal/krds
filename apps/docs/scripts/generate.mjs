@@ -108,7 +108,7 @@ const semanticProperties = name => {
   return [...properties.entries()];
 };
 // Reader-facing names. The ids stay the package and URL identifiers.
-const frameworkLabel = { react: 'React', solid: 'Solid 1', svelte: 'Svelte', vue: 'Vue', lit: 'Lit', qwik: 'Qwik', angular: 'Angular', 'solid-next': 'Solid 2' };
+const frameworkLabel = { react: 'React', solid: 'SolidJS', svelte: 'Svelte', vue: 'Vue', lit: 'Lit', qwik: 'Qwik', angular: 'Angular' };
 const partVocabulary = (await trackedJson('packages/styles/src/parts.json')).components;
 const manifests = new Map();
 for (const framework of frameworks) manifests.set(framework.id, await trackedJson(`packages/${framework.id}/package.json`));
@@ -161,7 +161,7 @@ for (const name of ['README.md', 'native-handoff.md', 'sources.md']) {
   await write(resolve(site, 'patterns', name === 'README.md' ? 'index.md' : name), name === 'sources.md' ? content + '\n\n> 보존된 공식 원본 HTML은 이 사이트로 배포하지 않습니다. 위 공식 링크가 1차 출처입니다.\n' : content);
 }
 await mkdir(resolve(site, 'components'), { recursive: true });
-let index = '# 컴포넌트 목록 {#component-catalog}\n\nKRDS 웹 컴포넌트 54개입니다. 검색(Ctrl/Cmd+K)으로 영문 이름, 한국어 이름, API, 키보드 안내를 찾을 수 있습니다. 스플래시 화면(Splash screen)은 플랫폼 전용이라 제외합니다.\n\n프레임워크별 지원 상태는 각 컴포넌트 페이지에 있습니다. Solid 2는 별도 미리보기입니다.\n\n| 컴포넌트 | 한국어 이름 |\n| --- | --- |\n';
+let index = '# 컴포넌트 목록 {#component-catalog}\n\nKRDS 웹 컴포넌트 54개입니다. 검색(Ctrl/Cmd+K)으로 영문 이름, 한국어 이름, API, 키보드 안내를 찾을 수 있습니다. 스플래시 화면(Splash screen)은 플랫폼 전용이라 제외합니다.\n\n컴포넌트 페이지마다 React, SolidJS, Svelte, Vue, Angular, Lit, Qwik 예제를 직접 실행하고 코드를 볼 수 있습니다.\n\n| 컴포넌트 | 한국어 이름 |\n| --- | --- |\n';
 const exampleRegistryPath = 'apps/docs/example-evidence.json';
 const exampleRegistry = existsSync(resolve(root, exampleRegistryPath)) ? await trackedJson(exampleRegistryPath) : { examples: [] };
 const exampleEvidence = [];
@@ -186,8 +186,8 @@ for (const framework of coverage.stableFrameworks) {
   const mapped = new Set(exampleEvidence.filter(example => example.framework === framework).flatMap(example => example.componentIds));
   if (mapped.size !== web.length || web.some(component => !mapped.has(component.id))) throw new Error(`Incomplete ${framework} public compiler checkpoint mapping`);
 }
-// Example code lives in each component page's code tab; the old per-framework listings are gone.
-await rm(resolve(site, 'compatibility/examples.md'), { force: true });
+// The compatibility section is regenerated whole, so a removed page never survives as a stale copy.
+await rm(resolve(site, 'compatibility'), { recursive: true, force: true });
 for (const directory of ['components', 'examples', 'public/sources']) await rm(resolve(site, directory), { recursive: true, force: true });
 for (const component of web) {
   const officialSource = await trackedRead(component.source.localPath);
@@ -242,22 +242,20 @@ for (const framework of frameworks) {
   const manifest = manifests.get(framework.id);
   // Readers need the runtime they install, not this repository's compilers and build plugins.
   const tested = Object.keys(manifest.peerDependencies ?? {}).filter(name => name in framework.pins).map(name => `\`${name}@${framework.pins[name]}\``).join('<br>');
-  matrix += `| ${frameworkLabel[framework.id]}${framework.supportChannel.includes('preview') ? ' · **미리보기**' : ''} | \`${manifest.name}@${manifest.version}\` | ${prettyPeers(manifest)} | ${tested || '—'} |\n`;
+  matrix += `| ${frameworkLabel[framework.id]} | \`${manifest.name}@${manifest.version}\` | ${prettyPeers(manifest)} | ${tested || '—'} |\n`;
 }
-const previewExports = Object.keys(manifests.get('solid-next').exports).flatMap(key => catalog.components.find(component => `./${component.id}` === key) ?? []).map(component => `\`${component.exportName}\``);
 // The usage sections are prose with import examples, so they live in markdown rather than in this script.
-matrix += `\nSolid 2는 미리보기 단계입니다. \`@unofficial-krds/solid-next\`는 ${previewExports.join(', ')}만 제공합니다.\n\n${await trackedRead('docs/compatibility/framework-usage.md')}`;
+matrix += `\n${await trackedRead('docs/compatibility/framework-usage.md')}`;
 await write(resolve(site, 'compatibility/index.md'), matrix);
 await write(resolve(root, 'docs/compatibility/README.md'), matrix);
 // These stay published downloads although no page lists them.
 for (const framework of frameworks) {
-  const compatibilityPath = `docs/compatibility/${framework.id === 'solid-next' ? 'solid-2' : framework.id}.md`;
+  const compatibilityPath = `docs/compatibility/${framework.id}.md`;
   const registered = exampleEvidence.filter(example => example.framework === framework.id);
   link(`packages/${framework.id}/package.json`); if (existsSync(resolve(root, compatibilityPath))) link(compatibilityPath);
   for (const example of registered) link(example.sourcePath);
   for (const name of ['CatalogExample.tsx','catalog-examples.tsx','examples.tsx','DocsConsumer.svelte','CatalogExamples.vue','ConsumerExample.vue','full-catalog.ts','fixture-app.ts','main.tsx']) { const path = `apps/fixture-${framework.id}/src/${name}`; if (existsSync(resolve(root, path))) link(path); }
 }
-await write(resolve(site, 'compatibility/solid-migration.md'), '# Solid 1 → Solid 2 {#solid-1-→-solid-2}\n\nSolid 2 지원은 미리보기 단계입니다. `@unofficial-krds/solid-next`는 Solid `2.0.0-rc.19`에 맞춘 별도 패키지이고, 아직 일부 컴포넌트만 제공합니다. Solid 1용 `@unofficial-krds/solid`와 한 앱에서 섞어 쓸 수 없습니다.\n\n옮길 때는 이 순서를 권합니다.\n\n1. 의존성을 Solid 2의 `solid-js`와 `@solidjs/web`으로 바꾸고, 컴포넌트 패키지를 `@unofficial-krds/solid-next`로 교체합니다.\n2. `solid-js/web`을 import하던 코드는 `@solidjs/web`으로 바꿉니다.\n3. 속성 이름, 제어 값, 콜백이 받는 값, CSS 토큰은 그대로 씁니다.\n4. 콘텐츠 전달, ref, 생명주기 코드는 Solid 2 문법에 맞게 고칩니다. Solid 1용 JSX 예제가 그대로 동작하지는 않습니다.\n\nSolid 2용 Storybook 통합은 아직 없습니다.\n\n[프레임워크 호환성](./)\n');
 // Release manifests and tarballs are mutable ignored producer outputs. Only this
 // reviewed historical checkpoint is an input to protected documentation source.
 const artifactCheckpointPath = 'apps/docs/artifact-checkpoint.json';
@@ -272,5 +270,5 @@ for (const path of sourceLinks) {
   await write(resolve(site, 'public/sources', `${path}.txt`), source);
   distributedSources.push({ sourcePath: path, outputPath: `sources/${path}.txt`, bytes: Buffer.byteLength(source), sha256: hash(source) });
 }
-await write(resolve(site, 'public/docs-metadata.json'), JSON.stringify({ schemaVersion: 1, runKind: 'local-documentation-checkpoint', globalCandidate: false, baseline: catalog.krdsBaselineId, webEntryCount: web.length, stableFrameworks: coverage.stableFrameworks, previewFrameworks: coverage.previewFrameworks, examples: exampleEvidence, artifactEvidence, distributedSources, referenceOnlySources: [...referenceOnlySources].map(([sourcePath, url]) => ({ sourcePath, url })), sourceInputs: [...sourceInputs.values()] }, null, 2) + '\n');
+await write(resolve(site, 'public/docs-metadata.json'), JSON.stringify({ schemaVersion: 1, runKind: 'local-documentation-checkpoint', globalCandidate: false, baseline: catalog.krdsBaselineId, webEntryCount: web.length, stableFrameworks: coverage.stableFrameworks, examples: exampleEvidence, artifactEvidence, distributedSources, referenceOnlySources: [...referenceOnlySources].map(([sourcePath, url]) => ({ sourcePath, url })), sourceInputs: [...sourceInputs.values()] }, null, 2) + '\n');
 console.log(`Generated ${web.length} component pages, ${frameworks.length} native profiles, ${exampleEvidence.length} registered compiler examples.`);

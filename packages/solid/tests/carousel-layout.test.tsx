@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from 'vitest';
 import { page } from 'vitest/browser';
-import { render } from 'solid-js/web';
-import * as K from '../src';
+import { render } from '@solidjs/web';
+import * as K from '../src/components/carousel';
 const cleanups: (() => void)[] = [];
 afterEach(async () => { cleanups.splice(0).forEach(dispose => dispose()); await page.viewport(1280, 800); });
 const items = [{ id: 'a', label: '신청', content: '첫째' }, { id: 'b', label: '서류', content: '둘째' }, { id: 'c', label: '문의', content: '셋째' }, { id: 'd', label: '결과', content: '넷째' }];

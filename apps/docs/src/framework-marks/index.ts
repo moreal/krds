@@ -7,6 +7,6 @@ import solid from './solid.svg?raw';
 import svelte from './svelte.svg?raw';
 import vue from './vuedotjs.svg?raw';
 const path = (svg: string) => svg.match(/ d="([^"]+)"/)?.[1] ?? '';
-const marks: Record<string, string> = { angular: path(angular), lit: path(lit), qwik: path(qwik), react: path(react), solid: path(solid), 'solid-next': path(solid), svelte: path(svelte), vue: path(vue) };
+const marks: Record<string, string> = { angular: path(angular), lit: path(lit), qwik: path(qwik), react: path(react), solid: path(solid), svelte: path(svelte), vue: path(vue) };
 /** Path data on a 24×24 grid for a framework id, or undefined when the framework has no mark. */
 export const frameworkMark = (framework: string): string | undefined => marks[framework];

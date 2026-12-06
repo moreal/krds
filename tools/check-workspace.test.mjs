@@ -30,7 +30,7 @@ test('workspace configuration and source boundaries', async (t) => {
     }, /must be private/],
     ['runtime resolution', async (dir) => {
       const path = `${dir}/package.json`;
-      const pkg = JSON.parse(await readFile(path)); pkg.resolutions = { 'solid-js': '1.9.18' };
+      const pkg = JSON.parse(await readFile(path)); pkg.resolutions = { 'solid-js': '2.0.4' };
       await writeFile(path, JSON.stringify(pkg));
     }, /resolutions/],
     ['removed boundary tags', async (dir) => {
@@ -135,15 +135,3 @@ test('Astro authored imports are checked and only root generated cache is ignore
   });
 });
 
-
-test('quarantined unsupported preview cannot regain executable scripts, targets, or a stale production entry', async t => {
-  const root = resolve(import.meta.dirname, '..');
-  for (const [name, mutate] of [
-    ['script', async dir => { const path = `${dir}/apps/storybook-solid-next/package.json`; const pkg = JSON.parse(await readFile(path)); pkg.scripts = {typecheck: 'tsc --noEmit'}; await writeFile(path, JSON.stringify(pkg)); }],
-    ['target', async dir => { const path = `${dir}/apps/storybook-solid-next/project.json`; const project = JSON.parse(await readFile(path)); project.targets.build = {}; await writeFile(path, JSON.stringify(project)); }],
-    ['production entry', async dir => { await mkdir(`${dir}/apps/storybook-solid-next/dist`, {recursive: true}); await writeFile(`${dir}/apps/storybook-solid-next/dist/index.html`, '<html>obsolete probe</html>'); }],
-  ]) await t.test(name, async () => withWorkspaceCopy(root, async dir => {
-    await mutate(dir);
-    assert.match((await inspectWorkspace(dir)).join('\n'), /quarantin/i);
-  }));
-});

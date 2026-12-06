@@ -1,6 +1,6 @@
 import type { FrameworkId } from './types.js';
 
-export const frameworkIds: readonly FrameworkId[] = ['solid', 'react', 'svelte', 'vue', 'lit', 'qwik', 'angular', 'solid-next'];
+export const frameworkIds: readonly FrameworkId[] = ['solid', 'react', 'svelte', 'vue', 'lit', 'qwik', 'angular'];
 export type ComponentKind = 'component' | 'composition' | 'asset' | 'integration' | 'not-applicable';
 export interface CatalogSource {
   localPath: string;
@@ -123,7 +123,7 @@ export function validateCoverage(input: unknown, catalog: unknown): string[] {
   if (!object(input) || !object(catalog) || !list(input.coverage) || !list(catalog.components)) return ['coverage and catalog must contain arrays'];
   if (input.schemaVersion !== 1) errors.push('coverage schemaVersion must be 1');
   if (input.krdsBaselineId !== catalog.krdsBaselineId) errors.push('coverage baseline differs from catalog');
-  if (!sameMembers(input.stableFrameworks, frameworkIds.filter(f => f !== 'solid-next')) || !sameMembers(input.previewFrameworks, ['solid-next'])) errors.push('coverage must separate seven stable frameworks and Solid 2 preview');
+  if (!sameMembers(input.stableFrameworks, frameworkIds)) errors.push('coverage must track exactly the seven native frameworks');
   const entries = catalog.components.filter(object);
   if (!sameMembers(input.excludedCanonicalIds, entries.filter(c => c.webApplicable === false).map(c => c.canonicalId))) errors.push('coverage exclusions differ from frozen non-web scope');
   const components = new Map(entries.filter(c => c.webApplicable === true).map(c => [c.id, c]));

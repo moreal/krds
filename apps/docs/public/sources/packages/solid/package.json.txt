@@ -10,18 +10,18 @@
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit"
   },
   "devDependencies": {
-    "@babel/core": "7.28.5",
+    "@solidjs/compiler": "2.0.3",
+    "@solidjs/vite-plugin": "3.0.1",
+    "@solidjs/web": "2.0.4",
     "@types/node": "24.13.3",
     "@vitest/browser-playwright": "4.1.10",
-    "babel-preset-solid": "1.9.16",
     "playwright": "1.64.1",
-    "solid-js": "1.9.18",
+    "solid-js": "2.0.4",
     "typescript": "6.0.2",
     "vite": "8.3.5",
-    "vite-plugin-solid": "2.11.14",
     "vitest": "4.1.10"
   },
-  "description": "Native Solid 1 KRDS components, compositions, assets and host integrations",
+  "description": "Native SolidJS KRDS components, compositions, assets and host integrations",
   "license": "SEE LICENSE IN LICENSE.md",
   "files": [
     "dist",
@@ -375,10 +375,10 @@
     }
   },
   "peerDependencies": {
-    "solid-js": "^1.9.18"
+    "@solidjs/web": "^2.0.4",
+    "solid-js": "^2.0.4"
   },
   "dependencies": {
-    "@ark-ui/solid": "5.40.0",
     "@unofficial-krds/contracts": "workspace:^",
     "@unofficial-krds/styles": "workspace:^",
     "@unofficial-krds/tokens": "workspace:^"

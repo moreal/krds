@@ -1,10 +1,12 @@
-import { For, Show, createMemo, createEffect } from 'solid-js';
+import { For, Show, createMemo } from 'solid-js';
 import type { BreadcrumbContract } from '@unofficial-krds/contracts';
-import { owned, keyedItems } from '../../internal/catalog';
+import { owned, keyedItems, validateConfiguration } from '../../internal/catalog';
 import { narrowViewport } from '../../internal/panel';
 export type BreadcrumbProps=BreadcrumbContract;
 export function Breadcrumb(props:BreadcrumbProps){
- createEffect(()=>{if(props.omitCurrent===false&&!props.currentItem)throw new TypeError('Breadcrumb currentItem is required when omitCurrent is false');});
+ const validate=()=>{if(props.omitCurrent===false&&!props.currentItem)throw new TypeError('Breadcrumb currentItem is required when omitCurrent is false');};
+ // Configuration errors throw from render() with their own type; the effect re-checks later changes.
+ validateConfiguration(validate);
  const items=keyedItems(()=>props.items);const narrow=narrowViewport();
  const limit=()=>Math.max(2,Math.min(props.maxVisible??4,narrow()?2:Infinity));
  const omitted=createMemo(()=>items().length+1>limit()?items().slice(0,-(limit()-1)):[]);

@@ -1,8 +1,8 @@
 import { beforeEach, expect, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
-import { createSignal, type Component, type JSX } from 'solid-js';
-import { render } from '@solidjs/testing-library';
-import { assertions, given, query, runSiheom } from '@siheom/solid';
+import { createSignal, flush, type Component } from 'solid-js';
+import type { JSX } from '@solidjs/web';
+import { render } from '../render';
 import * as Krds from '@unofficial-krds/solid';
 import { FixtureApp } from '../../src/fixture-app';
 
@@ -11,9 +11,10 @@ const Button = Reflect.get(Krds, 'Button') as Component<TestButtonProps>;
 beforeEach(() => expect(Button, 'public native Solid Button').toBeTypeOf('function'));
 
 test('canonical disabled button uses native disabled semantics', async () => {
-  await runSiheom(given.render(() => <FixtureApp componentId="button" caseId="disabled" />), assertions.textContent(query.status('Fixture health'), 'ready'));
+  render(() => <FixtureApp componentId="button" caseId="disabled" />);
+  await expect.element(page.getByRole('status', { name: 'Fixture health' })).toHaveTextContent('ready');
   expect(window.__KRDS_FIXTURE__?.framework).toBe('solid');
-  await runSiheom(assertions.disabled(query.button('저장')));
+  await expect.element(page.getByRole('button', { name: '저장' })).toBeDisabled();
 });
 
 test('default button never submits and pointer, Enter, Space activate exactly once', async () => {
@@ -67,12 +68,14 @@ test('reactive disabled suppresses actions and form data while icon names stay a
   expect(actions).toBe(1);
   expect(new FormData(button.form!, button).get('action')).toBe('close');
   setDisabled(true);
+  flush();
   button.click();
   expect(actions).toBe(1);
   expect(button.disabled).toBe(true);
   expect(new FormData(button.form!, button).has('action')).toBe(false);
   expect(button.dataset.krdsState).toBe('disabled');
   setDisabled(false);
+  flush();
   expect(button.disabled).toBe(false);
   expect(button.dataset.krdsState).toBe('');
 });

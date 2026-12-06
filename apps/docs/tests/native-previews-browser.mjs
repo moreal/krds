@@ -6,7 +6,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { chromium, webkit } from '@playwright/test';
 import { loadDefinitions } from '../../../tools/docs-previews/assemble.mjs';
-import { parseArgs, coverage, planRows, verdict, VISUAL, pilots, pair } from './native-previews/plan.mjs';
+import { parseArgs, coverage, planRows, verdict, VISUAL, pair } from './native-previews/plan.mjs';
 import { serve } from './native-previews/server.mjs';
 import { runRow, sha256 } from './native-previews/row.mjs';
 import { shellProof } from './native-previews/shell.mjs';
@@ -65,10 +65,9 @@ try {
       console.log(`${row.status === 'passed' ? 'ok  ' : 'FAIL'} ${pair(entry)} (${reasons.join(',')}) ${row.status === 'passed' ? '' : row.error}`);
     }
   }));
-  // Visual audit captures: every framework at least once (Chromium: all selected; WebKit: Solid 2 pilots + React set).
+  // Visual audit captures: the audit set in every selected framework.
   if (!options.slice) for (const framework of selected) {
-    const ids = framework === 'solid-next' ? VISUAL.filter(id => pilots.includes(id)) : VISUAL;
-    for (const id of ids) {
+    for (const id of VISUAL) {
       const entry = registry.find(r => r.framework === framework && r.componentId === id && r.exampleId === 'default' && r.status === 'playable');
       if (!entry) continue;
       const v = await captureVisual({ browser, browserName, origin: server.origin, entry, evidence, site, acceptance });
@@ -78,7 +77,7 @@ try {
   }
   // Extra audit captures: TutorialPanel overview/task view in one framework, and the docs page at 200 % text / 1280 px.
   if (!options.slice) {
-    const first = selected.find(f => f !== 'solid-next' && registry.some(r => r.framework === f && r.componentId === 'tutorial-panel' && r.status === 'playable'));
+    const first = selected.find(f => registry.some(r => r.framework === f && r.componentId === 'tutorial-panel' && r.status === 'playable'));
     // TutorialPanel overview/task view (React, Solid) and Vue Resize expanded, in addition to the audit set.
     for (const [fw, id] of [['react', 'tutorial-panel'], ['solid', 'tutorial-panel'], ['vue', 'resize']].filter(([f]) => selected.includes(f))) {
       const e = registry.find(r => r.framework === fw && r.componentId === id && r.exampleId === 'default' && r.status === 'playable'); if (!e) continue;
@@ -94,7 +93,7 @@ results.sort((a, b) => pair(a).localeCompare(pair(b)));
 const problems = [...verdict(planned, results), ...shell.filter(s => s.status !== 'passed').map(s => `shell ${s.framework}: ${s.error}`), ...visual.filter(v => v.status !== 'passed').map(v => `visual ${pair(v)}: ${v.error}`)];
 if (!options.slice && !shell.length) problems.push('no shell proof ran');
 const passed = results.filter(r => r.status === 'passed').length;
-const summary = { planned: planned.length, passed, failed: results.length - passed, playable: results.filter(r => r.entryStatus === 'playable').length, unavailable: results.filter(r => r.entryStatus === 'unavailable').length, interactive: results.filter(r => r.classification === 'interactive' && r.status === 'passed').length, static: results.filter(r => r.classification === 'static' && r.status === 'passed').length, shellPassed: shell.filter(s => s.status === 'passed').length, shell: shell.length, visualPassed: visual.filter(v => v.status === 'passed').length, visual: visual.length };
+const summary = { planned: planned.length, passed, failed: results.length - passed, playable: results.filter(r => r.entryStatus === 'playable').length, interactive: results.filter(r => r.classification === 'interactive' && r.status === 'passed').length, static: results.filter(r => r.classification === 'static' && r.status === 'passed').length, shellPassed: shell.filter(s => s.status === 'passed').length, shell: shell.length, visualPassed: visual.filter(v => v.status === 'passed').length, visual: visual.length };
 await finish(problems.length ? 'failed' : 'passed', { summary, problems, shell, visual, text200, results });
-console.log(`\n${browserName}${label}: ${passed}/${planned.length} rows passed (${summary.interactive} interactive, ${summary.static} static, ${summary.unavailable} unavailable); shell ${summary.shellPassed}/${summary.shell}; visual ${summary.visualPassed}/${summary.visual}. Results: ${resultPath}`);
+console.log(`\n${browserName}${label}: ${passed}/${planned.length} rows passed (${summary.interactive} interactive, ${summary.static} static); shell ${summary.shellPassed}/${summary.shell}; visual ${summary.visualPassed}/${summary.visual}. Results: ${resultPath}`);
 if (problems.length) { console.error(`\n${problems.length} problem(s):\n  ${problems.join('\n  ')}`); process.exit(1); }

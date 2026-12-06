@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from 'vitest';
-import { createSignal } from 'solid-js';
-import { render } from 'solid-js/web';
+import { createSignal, flush } from 'solid-js';
+import { render } from '@solidjs/web';
 import { CatalogView } from '../../src/catalog-view';
 const cleanups: (() => void)[] = [];
 afterEach(() => cleanups.splice(0).forEach(dispose => dispose()));
@@ -16,7 +16,7 @@ test('Standalone controlled Coach host rejects Stop until actual host acceptance
   stop.focus(); stop.click(); await Promise.resolve();
   expect(state().open).toBe(true); expect(stop.isConnected).toBe(true); expect(document.activeElement).toBe(stop);
   expect(events).toEqual([{ name: 'openChange', detail: { open: false } }]);
-  patch({ __host: { acceptStop: true } }); stop.click(); await Promise.resolve(); await Promise.resolve();
+  patch({ __host: { acceptStop: true } }); flush(); stop.click(); await Promise.resolve(); await Promise.resolve();
   expect(state().open).toBe(false); expect(document.querySelector('[data-krds-component="coach-mark"][data-krds-part="root"]')).toBeNull();
   expect(events).toEqual([{ name: 'openChange', detail: { open: false } }, { name: 'openChange', detail: { open: false } }]);
 });

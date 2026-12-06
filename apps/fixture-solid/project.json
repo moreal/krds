@@ -64,33 +64,6 @@
         "{workspaceRoot}/playwright.config.ts",
         "{workspaceRoot}/tools/run-contract-tests.mjs",
         "{workspaceRoot}/tools/run-story-tests.mjs",
-        "{workspaceRoot}/tools/run-siheom-tests.mjs",
-        "{workspaceRoot}/catalog/story-coverage.json",
-        "{workspaceRoot}/packages/test-contracts/**/*",
-        "{workspaceRoot}/packages/contracts/src/specs/**/*",
-        "{workspaceRoot}/tools/testing/**/*"
-      ]
-    },
-    "siheom": {
-      "executor": "nx:run-commands",
-      "options": {
-        "command": "node tools/yarn.mjs test:siheom --framework solid"
-      },
-      "cache": false,
-      "dependsOn": [
-        "build",
-        "^build"
-      ],
-      "inputs": [
-        "default",
-        "^default",
-        "{workspaceRoot}/catalog/fixture-cases.json",
-        "{workspaceRoot}/catalog/story-cases.json",
-        "{workspaceRoot}/compatibility/testing.json",
-        "{workspaceRoot}/playwright.config.ts",
-        "{workspaceRoot}/tools/run-contract-tests.mjs",
-        "{workspaceRoot}/tools/run-story-tests.mjs",
-        "{workspaceRoot}/tools/run-siheom-tests.mjs",
         "{workspaceRoot}/catalog/story-coverage.json",
         "{workspaceRoot}/packages/test-contracts/**/*",
         "{workspaceRoot}/packages/contracts/src/specs/**/*",

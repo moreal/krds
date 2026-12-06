@@ -1,2 +1,2 @@
-import { render } from 'solid-js/web';
-render(() => <p>Open the native Solid component stories.</p>, document.getElementById('app')!);
+import { render } from '@solidjs/web';
+render(() => <p>Open the native SolidJS component stories.</p>, document.getElementById('app')!);

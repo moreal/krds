@@ -3,14 +3,13 @@ import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {assertNode, git, readJson, writeJson} from './common.mjs';
 import {loadGraph, targets} from './selection.mjs';
-import {quarantinedStorybooks} from './capabilities.mjs';
 
 export const stableFrameworks = ['react', 'solid', 'svelte', 'vue', 'lit', 'qwik', 'angular'];
-export const workerIds = [...stableFrameworks.map(f => `stable-${f}`), 'shared', 'docs', 'preview'];
+export const workerIds = [...stableFrameworks.map(f => `stable-${f}`), 'shared', 'docs'];
 const shared = new Map(['contracts', 'tokens', 'styles', 'assets', 'fonts'].map(p => [`krds-${p}`, 'shared']));
 shared.set('krds-test-contracts', 'test');
 shared.set('krds-workspace', 'tooling');
-export const pairKey = p => `${p.channel}/${p.project}/${p.target}`;
+export const pairKey = p => `${p.project}/${p.target}`;
 export function canonical(value) {
   if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
   if (value && typeof value === 'object') return `{${Object.keys(value).sort().map(k => `${JSON.stringify(k)}:${canonical(value[k])}`).join(',')}}`;
@@ -27,10 +26,10 @@ function owner(project, data) {
   if (shared.has(project)) { id = 'shared'; layer = shared.get(project); }
   else if (project === 'krds-docs') { id = 'docs'; layer = 'app'; }
   else {
-    const match = /^(krds|fixture|storybook)-(react|solid|svelte|vue|lit|qwik|angular|solid-next)$/.exec(project);
-    assert.ok(match && project !== 'storybook-solid-next', `Unknown project ownership: ${project}`);
+    const match = /^(krds|fixture|storybook)-(react|solid|svelte|vue|lit|qwik|angular)$/.exec(project);
+    assert.ok(match, `Unknown project ownership: ${project}`);
     framework = match[2]; layer = match[1] === 'krds' ? 'adapter' : 'app';
-    id = framework === 'solid-next' ? 'preview' : `stable-${framework}`;
+    id = `stable-${framework}`;
   }
   if (data) {
     const tags = unique(data.tags, `${project} tags`);
@@ -39,49 +38,27 @@ function owner(project, data) {
   }
   return id;
 }
-function validateOmissions(m, nodes) {
-  assert.ok(Array.isArray(m.unsupported), 'unsupported metadata must be an array');
-  unique(m.omittedProjects.map(p => p.project), 'omitted projects');
-  const quarantines = quarantinedStorybooks({requiredStorybookFrameworks: stableFrameworks, unsupportedOrSeparate: m.unsupported});
-  for (const omission of m.omittedProjects) {
-    const q = quarantines.find(q => q.project === omission.project);
-    assert.ok(q, `Unsupported omission ${omission.project}`);
-    equal(omission, {project: q.project, capability: 'storybook', status: q.status, reason: q.reason}, 'Omission metadata mismatch');
-    assert.ok(!m.expectedPairs.some(p => p.project === q.project), 'Omitted project has selected pairs');
-    if (nodes) {
-      const data = nodes[q.project]?.data;
-      assert.ok(data && data.metadata?.capabilityStatus === q.status && !Object.keys(data.targets ?? {}).length, 'Quarantined graph project mismatch');
-      equal(data.tags.filter(t => t.startsWith('framework:')), [`framework:${q.framework}`], 'Quarantined framework mismatch');
-      equal(data.tags.filter(t => t.startsWith('layer:')), ['layer:app'], 'Quarantined layer mismatch');
-    }
-    for (const [project, required] of Object.entries(q.requiredAlternativeTargets)) for (const target of required) assert.ok(m.expectedPairs.some(p => p.project === project && p.target === target), `Missing quarantine alternative ${project}:${target}`);
-  }
-}
 function digest(m) { const {selectionDigest, ...payload} = m; return createHash('sha256').update(canonical(payload)).digest('hex'); }
 export function createManifest(selection, nodes, sourceSha) {
   unique(selection.projects, 'selected projects');
   assert.ok(selection.projects.length, 'Zero selected projects');
-  unique(selection.stableProjects, 'stable projects'); unique(selection.previewProjects, 'preview projects');
-  equal([...selection.stableProjects, ...selection.previewProjects].sort(), [...selection.projects].sort(), 'Channel coverage mismatch');
   for (const target of Object.keys(selection.targets)) assert.ok(targets.includes(target), `Unknown target ${target}`);
   const expectedPairs = [];
   for (const target of targets) unique(selection.targets[target] ?? [], `${target} projects`);
   for (const project of [...selection.projects].sort()) {
     const data = nodes[project]?.data; assert.ok(data, `Missing graph project ${project}`);
-    const id = owner(project, data); const channel = id === 'preview' ? 'preview' : 'stable';
-    assert.ok(selection[`${channel}Projects`].includes(project), `${project}: channel mismatch`);
+    owner(project, data);
     for (const target of targets) {
       const selected = (selection.targets[target] ?? []).includes(project);
       assert.equal(selected, Object.hasOwn(data.targets ?? {}, target), `${project}:${target} graph selection mismatch`);
-      if (selected) expectedPairs.push({channel, project, target});
+      if (selected) expectedPairs.push({project, target});
     }
   }
   for (const selected of Object.values(selection.targets).flat()) assert.ok(selection.projects.includes(selected), `Unselected target project ${selected}`);
-  const m = {schemaVersion: 1, sourceSha, scope: structuredClone(selection.scope), omittedProjects: structuredClone(selection.omittedProjects ?? []), unsupported: structuredClone(selection.unsupported ?? []), expectedPairs, workers: workerIds.map(id => {
+  const m = {schemaVersion: 1, sourceSha, scope: structuredClone(selection.scope), unsupported: structuredClone(selection.unsupported ?? []), expectedPairs, workers: workerIds.map(id => {
     const pairs = expectedPairs.filter(p => owner(p.project) === id);
     return {id, pairs, cacheProjects: pairs.filter(p => p.target === 'build').map(p => p.project).sort()};
   })};
-  validateOmissions(m, nodes);
   m.selectionDigest = digest(m);
   return validateManifest(m, sourceSha);
 }
@@ -93,9 +70,9 @@ export function validateManifest(m, sourceSha) {
   assert.ok(Array.isArray(m.expectedPairs) && m.expectedPairs.length, 'Zero manifest pairs');
   const keys = [];
   for (const p of m.expectedPairs) {
-    equal(Object.keys(p).sort(), ['channel', 'project', 'target'], 'Malformed manifest pair');
+    equal(Object.keys(p).sort(), ['project', 'target'], 'Malformed manifest pair');
     assert.ok(targets.includes(p.target), `Unknown target ${p.target}`);
-    assert.equal(p.channel, owner(p.project) === 'preview' ? 'preview' : 'stable', 'Pair channel mismatch');
+    owner(p.project);
     keys.push(pairKey(p));
   }
   unique(keys, 'manifest pairs');
@@ -106,7 +83,7 @@ export function validateManifest(m, sourceSha) {
     equal(w.pairs, m.expectedPairs.filter(p => owner(p.project) === w.id), `${w.id}: pair coverage mismatch`);
     equal(w.cacheProjects, w.pairs.filter(p => p.target === 'build').map(p => p.project).sort(), `${w.id}: cache coverage mismatch`);
   }
-  assert.ok(Array.isArray(m.omittedProjects), 'Malformed omissions'); validateOmissions(m);
+  assert.ok(Array.isArray(m.unsupported), 'unsupported metadata must be an array');
   assert.equal(m.selectionDigest, digest(m), 'Selection digest mismatch');
   return m;
 }

@@ -64,13 +64,13 @@ before(()=>{
  write('catalog/coverage.json',baseline);
 });
 after(()=>rmSync(root,{recursive:true,force:true}));
-test('accepts all 378 complete synthetic stable evidence pairs, preview remains separate',()=>{const result=mutateCoverage(()=>{});assert.deepEqual(result.errors,[]);assert.equal(result.acceptedPairs,378);});
+test('accepts all 378 complete synthetic stable evidence pairs',()=>{const result=mutateCoverage(()=>{});assert.deepEqual(result.errors,[]);assert.equal(result.acceptedPairs,378);});
 test('fails closed for repository tracking without promotion',()=>{const result=mutateCoverage(value=>{for(const row of value.coverage)row.status='planned';});assert.ok(result.errors.length>0);assert.equal(result.acceptedPairs,0);});
 test('rejects absent stable framework pair',()=>assert.ok(mutateCoverage(value=>value.coverage.splice(value.coverage.findIndex(row=>row.framework==='qwik'),1)).errors.some(error=>/every web component/.test(error))));
 test('rejects wrapper or wrong framework',()=>assert.ok(mutateCoverage(value=>value.coverage[0].framework='react-wrapper').errors.length));
 test('rejects component N/A exemption unsupported by frozen platform scope',()=>assert.ok(mutateCoverage(value=>value.coverage[0].status='not-applicable').errors.length));
 test('rejects unsupported verified claim without native proof',()=>assert.ok(mutateCoverage(value=>delete value.coverage[0].verification).errors.some(error=>/verification metadata/.test(error))));
-test('rejects candidate/preview metadata masquerading as stable',()=>assert.ok(mutateCoverage(value=>value.coverage[0].verification.candidate=true).errors.some(error=>/candidate\/preview/.test(error))));
+test('rejects candidate metadata masquerading as stable',()=>assert.ok(mutateCoverage(value=>value.coverage[0].verification.candidate=true).errors.some(error=>/candidate\/unsupported/.test(error))));
 test('rejects mismatched framework health even under a passing aggregate',()=>{
  const path='evidence/solid/raw.json',raw=read(path),changed=structuredClone(raw);const attachment=changed.suites[0].specs.find(spec=>spec.title==='solid masthead/outcome-01').tests[0].results[0].attachments[0];attachment.body=Buffer.from(JSON.stringify({healthy:true,framework:'react',fixture:{componentId:'masthead',caseId:'outcome-01'}})).toString('base64');write(path,changed);
  try{assert.ok(mutateCoverage(()=>{}).errors.some(error=>/raw native health/.test(error)));}finally{write(path,raw);}

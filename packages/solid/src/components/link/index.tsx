@@ -1,4 +1,5 @@
-import { Show, type JSX } from 'solid-js';
+import { Show } from 'solid-js';
+import type { JSX } from '@solidjs/web';
 import type { LinkContract } from '@unofficial-krds/contracts';
 import { owned, safeRel } from '../../internal/catalog';
 export type LinkProps = Omit<LinkContract, 'label'> & { label: JSX.Element; title?: string };

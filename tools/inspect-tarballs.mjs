@@ -27,7 +27,7 @@ export function unpack(bytes) {
 const targets=value=>typeof value==='string'?[value]:value&&typeof value==='object'?Object.values(value).flatMap(targets):[];
 const forbidden=/@(?:siheom|storybook|vitest|playwright)\/|(?:^|["'\/])(?:vitest|playwright|storybook)(?:["'\/]|$)/u;
 export async function inspect(manifest, { debug = false, scope = 'all', baseRoot = root } = {}) {
- if(!['all','stable','preview'].includes(scope))throw new Error(`Unknown artifact scope ${scope}`);
+ if(!['all','stable'].includes(scope))throw new Error(`Unknown artifact scope ${scope}`);
  if((manifest.debugOnly || /debug/u.test(manifest.status??'')) && !debug)throw new Error("Debug inventories cannot satisfy final artifact gates");
  const selected=selectCandidates(manifest,scope);
  const publicPackages=await scopedPackages({scope,baseRoot});const sourceNames=new Map(publicPackages.map(({pkg})=>[pkg.name,pkg.version]));const names=new Map(selected.map(candidate=>[candidate.name,candidate.version]));
@@ -59,7 +59,7 @@ export async function inspect(manifest, { debug = false, scope = 'all', baseRoot
    if(name==='package.json')continue;
    if(!debug){const source=await readFile(join(baseRoot,candidate.workspace,name)); if(!source.equals(data))throw new Error(`${pkg.name}: stale packed bytes ${name}`);}
    if(/\.(?:[cm]?js|d\.ts|css|json|map)$/u.test(name) && data.includes(Buffer.from(root)))throw new Error(`${pkg.name}: repository absolute path in ${name}`);
-   if(/\.d\.(?:ts|mts|cts)$/u.test(name)){if(forbidden.test(data.toString()))throw new Error(`${pkg.name}: test tool public types ${name}`);const own=pkg.name.slice('@unofficial-krds/'.length);for(const match of data.toString().matchAll(/(?:from\s*|import\s*\()(['"])([^'"]+)\1/gu)){const specifier=match[2],parts=specifier.split('/'),dependency=specifier.startsWith('@')?parts.slice(0,2).join('/'):parts[0],framework=runtimeFramework(dependency);if(framework&&framework!==own&&!(own==='solid-next'&&dependency==='solid-js'))throw new Error(`${pkg.name}: foreign framework public type ${dependency} in ${name}`);}}
+   if(/\.d\.(?:ts|mts|cts)$/u.test(name)){if(forbidden.test(data.toString()))throw new Error(`${pkg.name}: test tool public types ${name}`);const own=pkg.name.slice('@unofficial-krds/'.length);for(const match of data.toString().matchAll(/(?:from\s*|import\s*\()(['"])([^'"]+)\1/gu)){const specifier=match[2],parts=specifier.split('/'),dependency=specifier.startsWith('@')?parts.slice(0,2).join('/'):parts[0],framework=runtimeFramework(dependency);if(framework&&framework!==own)throw new Error(`${pkg.name}: foreign framework public type ${dependency} in ${name}`);}}
    if(name.endsWith('.map')) {const map=JSON.parse(data); if(map.sources?.some(s=>s.startsWith('/')||s.startsWith('file:')))throw new Error(`${pkg.name}: absolute sourcemap source ${name}`);}
   }
   for(const target of [...targets(pkg.exports),pkg.main,pkg.module,pkg.types].filter(Boolean)) {

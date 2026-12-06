@@ -1,5 +1,5 @@
-import { For, Show, createEffect, createMemo, createSignal, createUniqueId, on, splitProps } from 'solid-js';
-import type { JSX } from 'solid-js';
+import { For, Show, createEffect, createMemo, createSignal, createUniqueId, flush, omit, untrack } from 'solid-js';
+import type { JSX } from '@solidjs/web';
 import { addDays, addMonths, calendarMonthGrid, parseIsoDate, weekday } from '@unofficial-krds/contracts';
 import type { DateRangeValue, ValueChangeDetails } from '@unofficial-krds/contracts';
 import { useKrdsEnvironment } from '../../providers';
@@ -26,14 +26,20 @@ export type CalendarProps = CalendarBaseProps & (DateModeProps extends infer P ?
 /** A native Solid date selector. Selection remains tentative until Confirm. */
 export function Calendar(props: CalendarProps): JSX.Element {
   const environment = useKrdsEnvironment();
-  const [, native] = splitProps(props, ['mode','value','defaultValue','onValueChange','onConfirm','onCancel','label','min','max','disabled','required','locale','translations','referenceDate','today','id','class','style','dir','aria-label','aria-labelledby','ref']);
-  if (!props.label && !props['aria-label'] && !props['aria-labelledby']) throw new TypeError('Calendar requires an accessible label.');
-  const range = props.mode === 'range';
-  const controlled = props.value !== undefined;
-  if (props.mode !== undefined && props.mode !== 'single' && props.mode !== 'range') throw new TypeError('Invalid date mode.');
-  if (controlled && props.defaultValue !== undefined) throw new TypeError('value and defaultValue are mutually exclusive.');
-  const config = createMemo(() => dateConfig(props));
-  const initial = copyValue(validateValue(props.value !== undefined ? props.value : props.defaultValue ?? emptyValue(range), range, config().min, config().max));
+  const native = omit(props, 'mode','value','defaultValue','onValueChange','onConfirm','onCancel','label','min','max','disabled','required','locale','translations','referenceDate','today','id','class','style','dir','aria-label','aria-labelledby','ref');
+  // The date mode, the controlled mode, the explicit id and the initial value are fixed at creation, by contract.
+  const { range, controlled, explicitId } = untrack(() => {
+    if (!props.label && !props['aria-label'] && !props['aria-labelledby']) throw new TypeError('Calendar requires an accessible label.');
+    const range = props.mode === 'range';
+    const controlled = props.value !== undefined;
+    if (props.mode !== undefined && props.mode !== 'single' && props.mode !== 'range') throw new TypeError('Invalid date mode.');
+    if (controlled && props.defaultValue !== undefined) throw new TypeError('value and defaultValue are mutually exclusive.');
+    return { range, controlled, explicitId: props.id };
+  });
+  // Configuration errors throw from render() with their own type; a memo read would wrap them.
+  const validConfig = () => dateConfig(props);
+  const config = createMemo(validConfig);
+  const initial = untrack(() => { const bounds = validConfig(); return copyValue(validateValue(props.value !== undefined ? props.value : props.defaultValue ?? emptyValue(range), range, bounds.min, bounds.max)); });
   const [internal, setInternal] = createSignal<DateValue>(initial);
   const committed = createMemo(() => {
     if ((props.mode === 'range') !== range || (props.value !== undefined) !== controlled) throw new TypeError('Date mode and control mode are immutable.');
@@ -44,9 +50,10 @@ export function Calendar(props: CalendarProps): JSX.Element {
     const target = endpoints(value)[0] ?? config().referenceDate;
     return `${(target < config().min ? config().min : target > config().max ? config().max : target).slice(0,7)}-01`;
   };
-  const [month, setMonth] = createSignal(initialMonth(initial));
-  createEffect(on(committed, value => { setDraft(copyValue(value)); setMonth(initialMonth(value)); }, { defer: true }));
-  const translations = createMemo(() => {
+  const [month, setMonth] = createSignal(untrack(() => initialMonth(initial)));
+  // Only a committed change resets the draft; the month is derived once from the current bounds.
+  createEffect(committed, value => { setDraft(copyValue(value)); setMonth(untrack(() => initialMonth(value))); }, { defer: true });
+  const validTranslations = () => {
     const locale = props.locale ?? environment.locale();
     if (!(locale in dictionaries)) throw new TypeError('Unsupported locale.');
     const result = nonemptyDictionary(dictionaries[locale], props.translations);
@@ -54,7 +61,9 @@ export function Calendar(props: CalendarProps): JSX.Element {
       if (!Array.isArray(result[key]) || result[key].length !== length || result[key].some(value => typeof value !== 'string' || !value.trim())) throw new TypeError(`Invalid ${key} translation list.`);
     }
     return result;
-  });
+  };
+  untrack(validTranslations);
+  const translations = createMemo(validTranslations);
   const heading = createMemo(() => {
     const date = parseIsoDate(month())!;
     return interpolate(translations().monthLabel, { ...date, monthName: translations().months[date.month-1] });
@@ -83,9 +92,13 @@ export function Calendar(props: CalendarProps): JSX.Element {
     return [interpolate(t.dateLabel, { ...parts, weekday:t.weekdays[weekday(date)], monthName:t.months[parts.month-1] }), date === props.today && t.today, selected(date) && t.selected, !selectable(date) && t.unavailable, date.slice(0,7) !== month().slice(0,7) && t.adjacentMonth, range && date === start && t.startLabel, range && date === end && t.endLabel].filter(Boolean).join(', ');
   };
   let root!: HTMLDivElement;
-  const id = props.id ?? createUniqueId();
+  // `false` is Solid 2's attribute-removal value; like `undefined` it selects a generated id.
+  const id = explicitId === undefined || explicitId === false ? createUniqueId() : explicitId;
+  const labelledby = () => props['aria-labelledby'] === undefined || props['aria-labelledby'] === false ? (props.label ? `${id}-label` : undefined) : props['aria-labelledby'];
   function focusDate(date: string) {
     setMonth(`${date.slice(0,7)}-01`);
+    // Render the target month before the focus request runs.
+    flush();
     queueMicrotask(() => root?.querySelector<HTMLButtonElement>(`[data-date="${date}"]`)?.focus());
   }
   function activate(date: string) {
@@ -130,18 +143,20 @@ export function Calendar(props: CalendarProps): JSX.Element {
     if (!canConfirm()) return;
     const value = copyValue(draft());
     if (!sameValue(value,committed())) {
-      if (!controlled) setInternal(copyValue(value));
+      // Settle the accepted local value before the host hears about it, as Solid 1 did synchronously.
+      if (!controlled) { setInternal(copyValue(value)); flush(); }
       notifyValue(props,value);
     }
     (props.onConfirm as ((detail:ValueChangeDetails<DateValue>)=>void)|undefined)?.({ value:copyValue(value) });
-    if (controlled) { setDraft(copyValue(committed())); setMonth(initialMonth(committed())); }
+    // Apply the host's answer first: a declined request restores the committed selection.
+    if (controlled) { flush(); setDraft(copyValue(committed())); setMonth(initialMonth(committed())); }
   }
   const attr = (part:string, state='') => ({ 'data-krds-component':'calendar', 'data-krds-part':part, 'data-krds-state':state });
-  return <div {...native} ref={element => { root=element; if (typeof props.ref==='function') props.ref(element); }} id={id} class={props.class} style={props.style} dir={props.dir ?? environment.direction()} role="group" aria-label={props['aria-label']} aria-labelledby={props['aria-labelledby'] ?? (props.label ? `${id}-label` : undefined)} {...attr('root')}>
+  return <div {...native} ref={[element => { root=element; }, props.ref]} id={id} class={props.class} style={props.style} dir={props.dir ?? environment.direction()} role="group" aria-label={props['aria-label']} aria-labelledby={labelledby()} {...attr('root')}>
     <Show when={props.label}><div id={`${id}-label`}>{props.label}</div></Show>
     <div {...attr('header')}><button type="button" {...attr('previous',props.disabled || !navigationMonth(-1) ? 'disabled' : '')} aria-label={translations().previousMonth} disabled={props.disabled || !navigationMonth(-1)} onClick={() => { const target=navigationMonth(-1); if (!props.disabled && target) setMonth(target); }}>‹</button><h2 id={`${id}-heading`} aria-live="polite" aria-atomic="true" {...attr('heading')}>{heading()}</h2><button type="button" {...attr('next',props.disabled || !navigationMonth(1) ? 'disabled' : '')} aria-label={translations().nextMonth} disabled={props.disabled || !navigationMonth(1)} onClick={() => { const target=navigationMonth(1); if (!props.disabled && target) setMonth(target); }}>›</button></div>
-    <div data-krds-component="calendar" data-krds-internal="table-scroll" role="region" aria-labelledby={`${id}-heading`} tabIndex={0}>
-    <table aria-labelledby={`${id}-heading`} {...attr('table')}><thead><tr><For each={translations().weekdays}>{(name,index) => <th scope="col" aria-label={name} {...attr('weekday')}>{translations().weekdayShort[index()]}</th>}</For></tr></thead><tbody><For each={[0,1,2,3,4,5]}>{row => <tr><For each={grid().slice(row*7,row*7+7)}>{date => <td {...attr('cell')}><Show when={date}>{date => <button type="button" data-date={date()} {...attr('day',states(date()))} aria-label={dateName(date())} aria-current={date() === props.today ? 'date' : undefined} aria-pressed={selected(date())} disabled={!selectable(date())} onKeyDown={event => keydown(event,date())} onClick={() => activate(date())}>{interpolate(translations().visibleDayLabel,{...parseIsoDate(date())!})}</button>}</Show></td>}</For></tr>}</For></tbody></table>
+    <div data-krds-component="calendar" data-krds-internal="table-scroll" role="region" aria-labelledby={`${id}-heading`} tabindex={0}>
+    <table aria-labelledby={`${id}-heading`} {...attr('table')}><thead><tr><For each={translations().weekdays}>{(name,index) => <th scope="col" aria-label={name} {...attr('weekday')}>{translations().weekdayShort[index()]}</th>}</For></tr></thead><tbody><For each={[0,1,2,3,4,5]}>{row => <tr><For each={grid().slice(row*7,row*7+7)}>{date => <td {...attr('cell')}><Show when={date}>{date => <button type="button" data-date={date()} {...attr('day',states(date()))} aria-label={dateName(date())} aria-current={date() === props.today ? 'date' : undefined} aria-pressed={selected(date()) ? 'true' : 'false'} disabled={!selectable(date())} onKeyDown={event => keydown(event,date())} onClick={() => activate(date())}>{interpolate(translations().visibleDayLabel,{...parseIsoDate(date())!})}</button>}</Show></td>}</For></tr>}</For></tbody></table>
     </div>
     <div {...attr('footer')}><Show when={props.today}><button type="button" {...attr('today',!selectable(props.today!) ? 'disabled' : '')} disabled={!selectable(props.today!)} onClick={() => { if (props.today && selectable(props.today)) focusDate(props.today); }}>{translations().today}</button></Show><Show when={!props.required}><button type="button" {...attr('clear',props.disabled ? 'disabled' : '')} disabled={props.disabled} onClick={() => { if (!props.disabled) setDraft(emptyValue(range)); }}>{translations().clear}</button></Show><button type="button" {...attr('cancel',props.disabled ? 'disabled' : '')} disabled={props.disabled} onClick={() => { if (!props.disabled) { setDraft(copyValue(committed())); setMonth(initialMonth(committed())); props.onCancel?.(); } }}>{translations().cancel}</button><button type="button" {...attr('confirm',!canConfirm() ? 'disabled' : '')} disabled={!canConfirm()} onClick={confirm}>{translations().confirm}</button></div>
   </div>;

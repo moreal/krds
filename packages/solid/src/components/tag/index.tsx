@@ -1,4 +1,4 @@
-import { For, Show, createSignal, createEffect, createUniqueId, onMount, onCleanup } from 'solid-js';
+import { For, Show, createSignal, createEffect, createUniqueId, onSettled, untrack } from 'solid-js';
 import type { TagContract } from '@unofficial-krds/contracts';
 import { owned, keyedItems, focusTarget, ignoredKey } from '../../internal/catalog';
 
@@ -6,15 +6,15 @@ export type TagProps = TagContract;
 export function Tag(props: TagProps) {
   const items = keyedItems(() => props.items);
   const uid = createUniqueId();
-  const [active, setActive] = createSignal(props.items.find(item => !item.disabled)?.id);
-  let list!: HTMLUListElement; onMount(()=>{const entry=(event:KeyboardEvent)=>{if(event.key==='Tab'&&!list.contains(event.target as Node))setActive(props.items.find(item=>!item.disabled)?.id);};document.addEventListener('keydown',entry,true);onCleanup(()=>document.removeEventListener('keydown',entry,true));});
+  // One-time seed: the effect below keeps the roving stop on an eligible item afterwards.
+  const [active, setActive] = createSignal(untrack(() => props.items.find(item => !item.disabled)?.id));
+  let list!: HTMLUListElement; onSettled(()=>{const entry=(event:KeyboardEvent)=>{if(event.key==='Tab'&&!list.contains(event.target as Node))setActive(props.items.find(item=>!item.disabled)?.id);};document.addEventListener('keydown',entry,true);return ()=>document.removeEventListener('keydown',entry,true);});
   let pending: { id: string; order: string[] } | undefined;
   let armed: HTMLButtonElement | undefined;
   const control = (id: string) => document.getElementById(`${uid}-${id}`);
-  createEffect(() => {
-    const eligible = props.items.filter(item => !item.disabled).map(item => item.id);
-    if (!eligible.includes(active() ?? '')) setActive(eligible[0]);
-    if (pending && !props.items.some(item => item.id === pending!.id)) {
+  createEffect(() => ({ eligible: props.items.filter(item => !item.disabled).map(item => item.id), ids: props.items.map(item => item.id), active: active() }), ({ eligible, ids, active }) => {
+    if (!eligible.includes(active ?? '')) setActive(eligible[0]);
+    if (pending && !ids.includes(pending.id)) {
       const { id, order } = pending;
       pending = undefined;
       const index = order.indexOf(id);
@@ -49,7 +49,7 @@ export function Tag(props: TagProps) {
     if (!ignored && target === event.currentTarget) target.click();
   };
   return <div role={props.mode&&props.mode!=='static'?'group':undefined} aria-label={props.mode&&props.mode!=='static'?'옵션 태그':undefined} {...owned('tag')} data-krds-mode={props.mode ?? 'static'}>
-    <ul ref={list} tabIndex={-1} {...owned('tag', 'list')} onKeyDown={event => {
+    <ul ref={list} tabindex={-1} {...owned('tag', 'list')} onKeyDown={event => {
       if (ignoredKey(event) || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
       const controls = [...list.querySelectorAll<HTMLElement>('button:not(:disabled),a[href]')];
       if (!controls.length) return;
@@ -59,9 +59,9 @@ export function Tag(props: TagProps) {
       controls[next]!.focus();
     }}><For each={items()}>{item => <li {...owned('tag', 'item', props.selectedIds?.includes(item.id) ? 'selected' : '')}>
       <Show when={props.mode === 'link'} fallback={<Show when={['toggle', 'add-filter'].includes(props.mode ?? '')} fallback={<>
-        <span {...owned('tag', 'label')}>{item.label}</span><Show when={props.mode === 'removable'}><button id={`${uid}-${item.id}`} type="button" {...owned('tag', 'remove')} disabled={item.disabled} tabIndex={!item.disabled && active() === item.id ? 0 : -1} onFocus={() => setActive(item.id)} onBlur={() => { armed = undefined; }} aria-label={`${item.label} 옵션 삭제`} onKeyDown={keydown} onKeyUp={keyup} onClick={() => activate(item.id)}>×</button></Show>
-      </>}><button id={`${uid}-${item.id}`} type="button" {...owned('tag', 'label')} disabled={item.disabled} tabIndex={!item.disabled && active() === item.id ? 0 : -1} onFocus={() => setActive(item.id)} onBlur={() => { armed = undefined; }} aria-pressed={props.mode === 'toggle' ? props.selectedIds?.includes(item.id) ?? false : undefined} aria-label={props.mode === 'add-filter' ? `${item.label} 필터 옵션 추가` : undefined} onKeyDown={keydown} onKeyUp={keyup} onClick={() => activate(item.id)}>{item.label}</button></Show>}>
-        <a id={`${uid}-${item.id}`} href={item.disabled ? undefined : item.href} aria-disabled={item.disabled || undefined} tabIndex={!item.disabled && active() === item.id ? 0 : -1} onFocus={() => setActive(item.id)}>{item.label}</a>
+        <span {...owned('tag', 'label')}>{item.label}</span><Show when={props.mode === 'removable'}><button id={`${uid}-${item.id}`} type="button" {...owned('tag', 'remove')} disabled={item.disabled} tabindex={!item.disabled && active() === item.id ? 0 : -1} onFocus={() => setActive(item.id)} onBlur={() => { armed = undefined; }} aria-label={`${item.label} 옵션 삭제`} onKeyDown={keydown} onKeyUp={keyup} onClick={() => activate(item.id)}>×</button></Show>
+      </>}><button id={`${uid}-${item.id}`} type="button" {...owned('tag', 'label')} disabled={item.disabled} tabindex={!item.disabled && active() === item.id ? 0 : -1} onFocus={() => setActive(item.id)} onBlur={() => { armed = undefined; }} aria-pressed={props.mode === 'toggle' ? (props.selectedIds?.includes(item.id) ? 'true' : 'false') : undefined} aria-label={props.mode === 'add-filter' ? `${item.label} 필터 옵션 추가` : undefined} onKeyDown={keydown} onKeyUp={keyup} onClick={() => activate(item.id)}>{item.label}</button></Show>}>
+        <a id={`${uid}-${item.id}`} href={item.disabled ? undefined : item.href} aria-disabled={item.disabled ? 'true' : undefined} tabindex={!item.disabled && active() === item.id ? 0 : -1} onFocus={() => setActive(item.id)}>{item.label}</a>
       </Show>
     </li>}</For></ul>
     <Show when={props.onClear && props.items.length && ['toggle', 'removable', 'add-filter'].includes(props.mode ?? 'static')}><button type="button" {...owned('tag', 'clear')} onClick={() => props.onClear?.()}>전체 삭제</button></Show>

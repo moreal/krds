@@ -18,10 +18,9 @@ export interface DemoDefinition {
     framework: FrameworkId;
     componentId: string;
     exampleId: string;
-    status: 'playable' | 'unavailable';
+    status: 'playable';
     acceptanceId?: string;
     classification?: 'interactive' | 'static';
-    reason?: string;
     sources?: SourceDefinition[];
     minHeight?: number;
     layout?: 'inline' | 'overlay';
@@ -71,7 +70,6 @@ export interface DemoIdentity {
     componentId: string;
     exampleId: string;
     label: string;
-    channel: 'stable' | 'preview';
     package: string;
     packageVersion: string;
 }
@@ -105,22 +103,14 @@ export interface PlayableDemo extends DemoIdentity {
     /** Exact intentionally-404 references derived from demo-acceptance.json. */
     absentReferences?: string[];
 }
-export interface UnavailableDemo extends DemoIdentity {
-    status: 'unavailable';
-    reason: string;
-    entryUrl?: never;
-}
-export type DemoRegistryEntry = PlayableDemo | UnavailableDemo;
-export function validateDefinitions(definitions: Definitions, catalog: {
-    items: {
-        id: string;
-    }[];
-} | string[], options?: {
+export type DemoRegistryEntry = PlayableDemo;
+/** Web-applicable component ids from catalog/components.json. */
+export const catalogIds: string[];
+export function validateDefinitions(definitions: Definitions, catalog?: string[], options?: {
     complete?: boolean;
 }): {
     complete: boolean;
     defaultCount: number;
-    unavailableCount: number;
 };
 export function validateArtifact(manifest: ArtifactManifest, definitions: Definitions, options?: {
     root?: string;

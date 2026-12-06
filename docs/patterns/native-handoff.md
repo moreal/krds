@@ -1,6 +1,6 @@
 # 네이티브 구성 인계 {#native-composition-handoff}
 
-이 글은 패턴 예시의 공통 상태 모델을 각 프레임워크의 예제 앱에 연결하는 방법을 설명합니다. 대상 렌더러는 Solid 1, React, Svelte, Vue, Lit, Qwik, Angular 7개입니다. Solid 2는 별도의 미리보기이며 Solid 1을 대신하지 않습니다.
+이 글은 패턴 예시의 공통 상태 모델을 각 프레임워크의 예제 앱에 연결하는 방법을 설명합니다. 대상 렌더러는 SolidJS, React, Svelte, Vue, Lit, Qwik, Angular 7개입니다.
 
 ## import와 호스트 경계 {#import-and-host-boundary}
 
@@ -90,7 +90,7 @@ URL은 호스트가 다룹니다. 공통 모듈은 브라우저 location을 읽�
 
 | 렌더러 | 구성 방법과 수명 주기 | 함께 확인할 것 |
 | --- | --- | --- |
-| Solid 1 | JSX 컴포넌트/children, 네이티브 폼 이벤트, 모델 스냅샷용 signal/store, ref, `onCleanup`. 콜백 하나는 동작 하나만 전달합니다. | 실제 폼 리셋과 초점, 포털 해제. Solid 2 컴파일러/런타임은 import하지 않습니다. |
+| SolidJS | JSX 컴포넌트/children, 네이티브 폼 이벤트, 모델 스냅샷용 signal/store, ref. 마운트 뒤 작업은 `onSettled`에, 정리는 `onCleanup`에 둡니다. 콜백 하나는 동작 하나만 전달합니다. | 실제 폼 리셋과 초점, 포털 해제. 상태를 쓴 직후 DOM을 읽으려면 `flush()`를 먼저 호출합니다. |
 | React | 컴포넌트/children, state/reducer 또는 외부 스토어 구독, 네이티브 폼 이벤트, 정리가 있는 ref와 effect. 라우트마다 드라이버를 하나 만들고, 개발 모드 재마운트를 포함해 마운트될 때마다 폐기합니다. | 실제 input 초점, FormData와 리셋. effect가 다시 실행되어도 요청이 중복되지 않아야 합니다. |
 | Vue | SFC 템플릿/슬롯, ref와 computed. 제어 값과 `valueChange` 콜백, 또는 모델 바인딩 중 하나만 씁니다. 둘을 함께 처리하면 같은 동작이 두 번 dispatch됩니다. 렌더링 뒤 초점에는 `nextTick`을, 정리에는 언마운트 훅을 씁니다. | 필드와 오류 메시지의 연결. 동작 하나에 요청은 정확히 한 번입니다. |
 | Svelte | `.svelte` 컴포넌트/snippet, `$state`와 파생 스냅샷, `onValueChange` 콜백. 초점에는 `tick`을, 정리에는 effect/onDestroy를 씁니다. | 실제 폼과 리셋. Svelte 패키지 export를 통해 컴파일되는지 확인합니다. |

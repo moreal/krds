@@ -25,13 +25,13 @@ export function targetCommands(worker) {
 export async function runWorker(manifest, workerId, {sourceSha, resultPath = resolve(root, 'test-results/ci/worker-result.json'), budgetMs, runner = runCommand} = {}) {
   // Initialize before validation or any child process so malformed input still leaves evidence.
   const started = Date.now();
-  const result = {schemaVersion: 1, sourceSha, selectionDigest: manifest?.selectionDigest, workerId, status: 'running', startedAt: new Date().toISOString(), pairs: [], cache: {status: 'incomplete', projects: []}, omittedProjects: manifest?.omittedProjects ?? [], unsupported: manifest?.unsupported ?? []};
+  const result = {schemaVersion: 1, sourceSha, selectionDigest: manifest?.selectionDigest, workerId, status: 'running', startedAt: new Date().toISOString(), pairs: [], cache: {status: 'incomplete', projects: []}, unsupported: manifest?.unsupported ?? []};
   const persist = () => writeJson(resultPath, result);
   persist();
   try {
     validateManifest(manifest, sourceSha);
     const worker = manifest.workers.find(w => w.id === workerId); assert.ok(worker, `Unknown worker ${workerId}`);
-    budgetMs ??= (workerId === 'shared' ? 32 : workerId === 'preview' ? 37 : 52) * minute;
+    budgetMs ??= (workerId === 'shared' ? 32 : 52) * minute;
     assert.ok(Number.isFinite(budgetMs) && budgetMs > 0, 'Worker budget must be positive');
     const remaining = () => budgetMs - (Date.now() - started) - 60_000;
     result.budgetMs = budgetMs;

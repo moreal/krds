@@ -64,10 +64,10 @@ test('all registered docs snapshots preserve their exact bytes and rights and ar
   const metadataBytes = await readFile(join(root, docs.metadataPath));
   assert.equal(createHash('sha256').update(metadataBytes).digest('hex'), docs.metadataSha256);
   const metadata = JSON.parse(metadataBytes);
-  assert.equal(docs.records.length, 547); assert.equal(metadata.distributedSources.length, 547);
+  assert.equal(docs.records.length, 537); assert.equal(metadata.distributedSources.length, 537);
   assert.ok(!metadata.sourceInputs.some(input => /^(?:packages\/[^/]+|apps\/storybook-[^/]+)\/dist\//.test(input.path)), 'public docs must not require optional live dist inputs');
   const declarations = await json('apps/docs/declaration-checkpoint.json');
-  assert.equal(declarations.records.length, 385);
+  assert.equal(declarations.records.length, 378);
   assert.equal(declarations.currentCandidate, false);
   const snapshots = new Map(metadata.distributedSources.map(record => [`apps/docs/public/${record.outputPath}`, record]));
   const git = spawnSync('git', ['-c', 'core.fsmonitor=false', 'ls-files', '--cached', '--others', '--exclude-standard', '-z', '--', docs.publicRoot], {cwd: root, encoding: 'utf8'});

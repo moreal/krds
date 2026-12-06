@@ -1,8 +1,8 @@
 import { ModalDismissCause } from '../../internal/modal-dismiss-cause';
 import { ModalOwnedHeading } from '../../internal/modal-owned-heading';
 import { registerModalLayer, activeModalContent } from '../../internal/modal-layer';
-import { createMemo, createSignal, createUniqueId, onCleanup, onMount, Show, splitProps, untrack, useContext, type JSX } from 'solid-js';
-import { Portal } from 'solid-js/web';
+import { createEffect, createMemo, createSignal, createUniqueId, flush, omit, onSettled, Show, untrack, useContext } from 'solid-js';
+import { Portal, type JSX } from '@solidjs/web';
 import type { OpenChangeDetails } from '@unofficial-krds/contracts';
 import { useKrdsEnvironment } from '../../providers';
 export interface ModalProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, 'title' | 'children' | 'onChange'> {
@@ -55,39 +55,58 @@ function restoreFocus(doc: Document, opener: HTMLElement | undefined, ancestors:
 }
 /** A Solid-owned portal and actual-open lifecycle; rejected controlled requests retain isolation. */
 export function Modal(props: ModalProps) {
-    // Only the Modal composed by the surface that owns this exact title id yields its visible heading.
-    const ownedHeading = props.titleId != null && useContext(ModalOwnedHeading) === props.titleId;
-    const [local, rest] = splitProps(props, ['title', 'titleId', 'description', 'descriptionId', 'children', 'actions', 'open', 'defaultOpen', 'onOpenChange', 'closeOnOutsideClick', 'showCloseButton', 'initialFocusId', 'returnFocusId', 'closeLabel', 'locale', 'id', 'ref']);
-    const environment = useKrdsEnvironment(); const dismissTransport=useContext(ModalDismissCause);const reportDismissCause=props.titleId!=null&&dismissTransport?.titleId===props.titleId?dismissTransport.report:undefined;
-    const generated = `krds-modal-${createUniqueId()}`;
-    const contentId = () => local.id ?? generated;
-    const controlled = local.open !== undefined;
-    if (controlled && local.defaultOpen !== undefined)
-        throw new TypeError('Modal cannot combine open and defaultOpen');
-    const [internal, setInternal] = createSignal(local.defaultOpen ?? false);
-    const isOpen = createMemo(() => {
-        if ((local.open !== undefined) !== controlled)
-            throw new TypeError('Modal cannot change controlled mode');
-        if (local.title == null || typeof local.title === 'boolean' || (typeof local.title === 'string' && !local.title.trim()))
-            throw new TypeError('Modal requires a visible title');
-        if (local.closeLabel !== undefined && !local.closeLabel.trim())
-            throw new TypeError('Modal closeLabel cannot be blank');
-        if (local.locale !== undefined && !['ko-KR', 'en-US'].includes(local.locale))
-            throw new TypeError('Invalid Modal locale');
-        return controlled ? local.open! : internal();
+    const rest = omit(props, 'title', 'titleId', 'description', 'descriptionId', 'children', 'actions', 'open', 'defaultOpen', 'onOpenChange', 'closeOnOutsideClick', 'showCloseButton', 'initialFocusId', 'returnFocusId', 'closeLabel', 'locale', 'id', 'ref');
+    const environment = useKrdsEnvironment();
+    const ownedTitle = useContext(ModalOwnedHeading);
+    const dismissTransport = useContext(ModalDismissCause);
+    // One-time snapshots, as in the contract: the composing surface fixes its title id at creation,
+    // the controlled mode cannot change, and defaultOpen is a seed.
+    const { ownedHeading, reportDismissCause, controlled, initial } = untrack(() => {
+        const titleId = props.titleId;
+        const controlled = props.open !== undefined;
+        if (controlled && props.defaultOpen !== undefined)
+            throw new TypeError('Modal cannot combine open and defaultOpen');
+        return {
+            // Only the Modal composed by the surface that owns this exact title id yields its visible heading.
+            ownedHeading: titleId != null && ownedTitle === titleId,
+            reportDismissCause: titleId != null && dismissTransport?.titleId === titleId ? dismissTransport.report : undefined,
+            controlled,
+            initial: props.defaultOpen ?? false,
+        };
     });
+    const generated = `krds-modal-${createUniqueId()}`;
+    // `false` is Solid 2's attribute-removal value; like `undefined` it selects the generated id.
+    const contentId = () => props.id === undefined || props.id === false ? generated : props.id;
+    const [internal, setInternal] = createSignal(initial);
+    const validOpen = () => {
+        if ((props.open !== undefined) !== controlled)
+            throw new TypeError('Modal cannot change controlled mode');
+        if (props.title == null || typeof props.title === 'boolean' || (typeof props.title === 'string' && !props.title.trim()))
+            throw new TypeError('Modal requires a visible title');
+        if (props.closeLabel !== undefined && !props.closeLabel.trim())
+            throw new TypeError('Modal closeLabel cannot be blank');
+        if (props.locale !== undefined && !['ko-KR', 'en-US'].includes(props.locale))
+            throw new TypeError('Invalid Modal locale');
+        return controlled ? props.open! : internal();
+    };
+    // Configuration errors throw from render() with their own type; a memo read would wrap them.
+    const initiallyOpen = untrack(validOpen);
+    const isOpen = createMemo(validOpen);
     const requestClose = (reason: 'close' | 'escape' | 'outside' = 'close') => {
         if (!isOpen())
             return;
         reportDismissCause?.(reason);
-        if (!controlled)
+        if (!controlled) {
             setInternal(false);
-        local.onOpenChange?.({ open: false });
+            // The modal closes (and restores focus) before the host hears about it, as Solid 1 applied writes synchronously.
+            flush();
+        }
+        props.onOpenChange?.({ open: false });
     };
     // WebKit does not focus a native button on every pointer activation. Capture the
     // actual opening gesture before the host changes its controlled open prop.
     let openingGesture: HTMLElement | undefined;
-    onMount(() => {
+    onSettled(() => {
         const doc = environment.getDocument();
         if (!doc)
             return;
@@ -101,14 +120,14 @@ export function Modal(props: ModalProps) {
                 openingGesture = undefined; }, 0);
         };
         doc.addEventListener('click', capture, true);
-        onCleanup(() => doc.removeEventListener('click', capture, true));
+        return () => doc.removeEventListener('click', capture, true);
     });
-    const initiallyOpen = isOpen();
     let firstOpening = true;
     function OpenModal() {
-        const doc = environment.getDocument();
-        if (!doc)
+        const ownerDocument = environment.getDocument();
+        if (!ownerDocument)
             return null;
+        const doc: Document = ownerDocument;
         const active = doc.activeElement;
         // Initial mount is not an opening action, even when an unrelated control was focused.
         const withoutOpeningAction = firstOpening && initiallyOpen;
@@ -132,12 +151,12 @@ export function Modal(props: ModalProps) {
         const pointerUp = (event: PointerEvent) => {
             const dismiss = pointerStart === event.pointerId && event.target === backdrop && event.button === 0 && event.isPrimary;
             clearPointer();
-            if (dismiss && local.closeOnOutsideClick && controller?.top())
+            if (dismiss && props.closeOnOutsideClick && controller?.top())
                 requestClose('outside');
         };
         const entryFocus = () => {
             const first = focusables(content)[0];
-            const requested = local.initialFocusId ? doc.getElementById(local.initialFocusId) : content;
+            const requested = props.initialFocusId ? doc.getElementById(props.initialFocusId) : content;
             if (requested !== content && requested !== first)
                 throw new TypeError('Modal initialFocusId must identify the dialog or its first interactive element');
             (requested as HTMLElement).focus({ preventScroll: true });
@@ -170,46 +189,66 @@ export function Modal(props: ModalProps) {
         };
         const focusin = (event: FocusEvent) => { if (controller?.top() && !content.contains(event.target as Node))
             content.focus({ preventScroll: true }); };
-        onMount(() => {
-            controller = registerModalLayer(doc, { root, content });
-            doc.addEventListener('keydown', keydown);
-            doc.addEventListener('focusin', focusin);
-            // Observe the complete gesture, including ends outside the backdrop or a stopped bubble.
-            doc.addEventListener('pointerdown', pointerDown, true);
-            doc.addEventListener('pointerup', pointerUp, true);
-            doc.addEventListener('pointercancel', clearPointer, true);
-            doc.addEventListener('lostpointercapture', clearPointer, true);
-            doc.defaultView?.addEventListener('blur', clearPointer);
-            // Portal content is attached before onMount, and configuration errors remain catchable by Solid ErrorBoundary.
-            if (local.showCloseButton === false && !focusables(content).some(element => element.matches('button,[role="button"]')))
-                throw new TypeError('Modal without its icon close button requires an enabled explicit close action');
-            entryFocus();
-        });
-        onCleanup(() => {
-            doc.removeEventListener('keydown', keydown);
-            doc.removeEventListener('focusin', focusin);
-            doc.removeEventListener('pointerdown', pointerDown, true);
-            doc.removeEventListener('pointerup', pointerUp, true);
-            doc.removeEventListener('pointercancel', clearPointer, true);
-            doc.removeEventListener('lostpointercapture', clearPointer, true);
-            doc.defaultView?.removeEventListener('blur', clearPointer);
-            clearPointer();
-            const wasTop = controller?.top();
-            controller?.release();
-            if (wasTop)
-                restoreFocus(doc, opener, ancestors, untrack(() => local.returnFocusId));
-        });
-        return <Portal mount={doc.body}><div ref={root} data-krds-component="modal" data-krds-part="root" data-krds-state="open" dir={rest.dir ?? environment.direction()} lang={(local.locale ?? environment.locale()).slice(0, 2)} style={{ position: 'fixed', inset: '0', 'z-index': '1000' }}>
-      <div ref={backdrop} data-krds-component="modal" data-krds-part="backdrop" data-krds-state="open"/>
-      <div {...rest} ref={element => { content = element; if (typeof local.ref === 'function')
-            local.ref(element); }} id={contentId()} role="dialog" aria-modal="true" aria-labelledby={local.titleId ?? `${contentId()}-title`} aria-describedby={local.description != null ? local.descriptionId ?? `${contentId()}-description` : undefined} tabIndex={-1} data-krds-component="modal" data-krds-part="content" data-krds-state="open">
-        <Show when={!ownedHeading}><h2 id={local.titleId ?? `${contentId()}-title`} data-krds-component="modal" data-krds-part="title" data-krds-state="">{local.title}</h2></Show>
-        <Show when={!ownedHeading && local.description != null}><div id={local.descriptionId ?? `${contentId()}-description`} data-krds-component="modal" data-krds-part="description" data-krds-state="">{local.description}</div></Show>
-        <div data-krds-component="modal" data-krds-part="body" data-krds-state="">{local.children}</div>
-        <Show when={local.actions != null}><div data-krds-component="modal" data-krds-part="actions" data-krds-state="">{local.actions}</div></Show>
-        <Show when={local.showCloseButton !== false}><button type="button" aria-label={local.closeLabel ?? ((local.locale ?? environment.locale()) === 'en-US' ? 'Close' : '닫기')} onClick={() => requestClose('close')} data-krds-component="modal" data-krds-part="close" data-krds-state=""><span aria-hidden="true">×</span></button></Show>
-      </div>
-    </div></Portal>;
+        // The lifecycle belongs to the portal content: while hydrating, a Portal renders its children
+        // only after the server markup is adopted, so the surface settles when its own nodes exist.
+        function Surface() {
+            // Effects apply in creation order once the surface is attached. Created before the content they wrap,
+            // these apply before any nested component's effects start listening, so entry focus is not an outside
+            // focus for them (as with onMount in Solid 1); onSettled would run after them.
+            // Layer and listeners first, so their teardown is owned even when the checks below throw.
+            createEffect(() => true, () => {
+                controller = registerModalLayer(doc, { root, content });
+                doc.addEventListener('keydown', keydown);
+                doc.addEventListener('focusin', focusin);
+                // Observe the complete gesture, including ends outside the backdrop or a stopped bubble.
+                doc.addEventListener('pointerdown', pointerDown, true);
+                doc.addEventListener('pointerup', pointerUp, true);
+                doc.addEventListener('pointercancel', clearPointer, true);
+                doc.addEventListener('lostpointercapture', clearPointer, true);
+                doc.defaultView?.addEventListener('blur', clearPointer);
+                return () => {
+                    doc.removeEventListener('keydown', keydown);
+                    doc.removeEventListener('focusin', focusin);
+                    doc.removeEventListener('pointerdown', pointerDown, true);
+                    doc.removeEventListener('pointerup', pointerUp, true);
+                    doc.removeEventListener('pointercancel', clearPointer, true);
+                    doc.removeEventListener('lostpointercapture', clearPointer, true);
+                    doc.defaultView?.removeEventListener('blur', clearPointer);
+                    clearPointer();
+                    const wasTop = controller?.top();
+                    controller?.release();
+                    if (!wasTop)
+                        return;
+                    const returnId = untrack(() => props.returnFocusId);
+                    restoreFocus(doc, opener, ancestors, returnId);
+                    // Writes made together land in one flush, so the opener can be removed by the same update
+                    // that closes this modal, after this cleanup. Once that flush is done, a lost focus is restored again.
+                    const restored = doc.activeElement;
+                    queueMicrotask(() => {
+                        if (restored && !restored.isConnected && (!doc.activeElement || doc.activeElement === doc.body))
+                            restoreFocus(doc, opener, ancestors, returnId);
+                    });
+                };
+            });
+            // Configuration errors remain catchable by an Errored boundary.
+            // Entry focus is a one-time action when the surface opens, so its configuration is a deliberate snapshot.
+            createEffect(() => true, () => untrack(() => {
+                if (props.showCloseButton === false && !focusables(content).some(element => element.matches('button,[role="button"]')))
+                    throw new TypeError('Modal without its icon close button requires an enabled explicit close action');
+                entryFocus();
+            }));
+            return <div ref={root} data-krds-component="modal" data-krds-part="root" data-krds-state="open" dir={props.dir || environment.direction()} lang={(props.locale ?? environment.locale()).slice(0, 2)} style={{ position: 'fixed', inset: '0', 'z-index': '1000' }}>
+          <div ref={backdrop} data-krds-component="modal" data-krds-part="backdrop" data-krds-state="open"/>
+          <div {...rest} ref={[(element: HTMLDivElement) => { content = element; }, props.ref]} id={contentId()} role="dialog" aria-modal="true" aria-labelledby={props.titleId ?? `${contentId()}-title`} aria-describedby={props.description != null ? props.descriptionId ?? `${contentId()}-description` : undefined} tabindex={-1} data-krds-component="modal" data-krds-part="content" data-krds-state="open">
+            <Show when={!ownedHeading}><h2 id={props.titleId ?? `${contentId()}-title`} data-krds-component="modal" data-krds-part="title" data-krds-state="">{props.title}</h2></Show>
+            <Show when={!ownedHeading && props.description != null}><div id={props.descriptionId ?? `${contentId()}-description`} data-krds-component="modal" data-krds-part="description" data-krds-state="">{props.description}</div></Show>
+            <div data-krds-component="modal" data-krds-part="body" data-krds-state="">{props.children}</div>
+            <Show when={props.actions != null}><div data-krds-component="modal" data-krds-part="actions" data-krds-state="">{props.actions}</div></Show>
+            <Show when={props.showCloseButton !== false}><button type="button" aria-label={props.closeLabel ?? ((props.locale ?? environment.locale()) === 'en-US' ? 'Close' : '닫기')} onClick={() => requestClose('close')} data-krds-component="modal" data-krds-part="close" data-krds-state=""><span aria-hidden="true">×</span></button></Show>
+          </div>
+        </div>;
+        }
+        return <Portal mount={doc.body}><Surface /></Portal>;
     }
     return <Show when={isOpen()}><OpenModal /></Show>;
 }

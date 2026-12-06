@@ -6,7 +6,7 @@ await import('./patterns.test.mjs');
 const api=await import('./producers.mjs').catch(()=>({}));
 const root=resolve(import.meta.dirname,'../..');
 const json=path=>JSON.parse(readFileSync(join(root,path),'utf8'));
-test('F1 parses actual React, Solid and Vue fifteen native binding results without promoting historical evidence',()=>{
+test('F1 parses actual React, SolidJS and Vue fifteen native binding results without promoting historical evidence',()=>{
  assert.equal(typeof api.parsePatterns,'function');
  for(const [framework,path]of [['react','.superpowers/sdd/PLAN/t11-react-logs/native-final/results.json'],['solid','.superpowers/sdd/PLAN/t11-solid-logs/browser-results.json'],['vue','.superpowers/sdd/PLAN/t11-vue-logs/31-browser-selected-cache/results.json']]){
   const result=api.parsePatterns(json(path),framework);assert.equal(result.requiredCases,15);

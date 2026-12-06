@@ -1,4 +1,4 @@
-import {renderToString} from 'solid-js/web';
+import {renderToString} from '@solidjs/web';
 import {KrdsProvider} from '@unofficial-krds/solid';
 import {getPresentation,type PatternId} from '@unofficial-krds/test-contracts/patterns';
 import {PatternPresentation} from './presentation';

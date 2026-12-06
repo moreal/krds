@@ -4,7 +4,8 @@ import asset2 from '../../public/local-assets/specimen-landscape.svg?url';
 import asset3 from '../../public/local-assets/specimen-icon-light.svg?url';
 import asset4 from '../../public/local-assets/specimen-icon-dark.svg?url';
 import asset5 from '../../public/local-assets/specimen-audio.wav?url';
-import { createEffect, createSignal, type JSX } from 'solid-js';
+import { createEffect, createSignal } from 'solid-js';
+import type { JSX } from '@solidjs/web';
 import * as K from '@unofficial-krds/solid';
 
 export function localRoute(path: string) { return `${location.pathname}${location.search}#local-${path}`; }
@@ -72,14 +73,14 @@ export function CriticalAlertExample() { return <K.CriticalAlert {...CriticalAle
 export function DisclosureExample() { return <K.Disclosure {...DisclosureProps}>신청서를 작성하는 방법입니다.</K.Disclosure>; }
 export function ContextualHelpExample() { return <K.ContextualHelp {...ContextualHelpProps} />; }
 export function FooterExample() { return <K.Footer {...FooterProps} />; }
-export function HeaderExample() { return <><K.SkipLink links={[{ id: 'main', label: '본문 바로가기', targetId: 'main-content' }]} /><K.Header {...HeaderProps} /><main id="main-content" tabIndex={-1} style={{ 'min-height': '400px' }}><h1>예제 신청 서비스</h1><p>지역별 신청 정보를 확인하세요.</p></main></>; }
+export function HeaderExample() { return <><K.SkipLink links={[{ id: 'main', label: '본문 바로가기', targetId: 'main-content' }]} /><K.Header {...HeaderProps} /><main id="main-content" tabindex={-1} style={{ 'min-height': '400px' }}><h1>예제 신청 서비스</h1><p>지역별 신청 정보를 확인하세요.</p></main></>; }
 export function IdentifierExample() { return <footer aria-label="예제 기관 정보"><p>로컬 예제 서비스 문의 안내</p><K.Identifier {...IdentifierProps} /></footer>; }
 export function ImageExample() { return <><K.Image {...ImageProps} /><K.Image {...ImageFailureProps} /></>; }
 export function LinkExample() { return <K.Link {...LinkProps} />; }
 export function MainMenuExample() { return <K.MainMenu {...MainMenuProps} />; }
-export function MastheadExample() { return <><K.SkipLink links={[{ id: 'main', label: '본문 바로가기', targetId: 'main-content' }]} /><p role="note">공식 정부서비스를 가정한 배너 UI 예시입니다. 실제 공식 정부서비스가 아닙니다.</p><K.Masthead {...MastheadProps} /><section id="main-content" tabIndex={-1}><h2>독립 로컬 예제</h2></section></>; }
+export function MastheadExample() { return <><K.SkipLink links={[{ id: 'main', label: '본문 바로가기', targetId: 'main-content' }]} /><p role="note">공식 정부서비스를 가정한 배너 UI 예시입니다. 실제 공식 정부서비스가 아닙니다.</p><K.Masthead {...MastheadProps} /><section id="main-content" tabindex={-1}><h2>독립 로컬 예제</h2></section></>; }
 export function SideNavigationExample() { return <K.SideNavigation {...SideNavigationProps} />; }
-export function SkipLinkExample() { return <><K.SkipLink {...SkipLinkProps} /><p>본문 앞의 예제 안내</p><section id="main-content" tabIndex={-1}><h2>신청 본문</h2><K.Button variant="tertiary" size="small" type="button">신청서 작성</K.Button></section></>; }
+export function SkipLinkExample() { return <><K.SkipLink {...SkipLinkProps} /><p>본문 앞의 예제 안내</p><section id="main-content" tabindex={-1}><h2>신청 본문</h2><K.Button variant="tertiary" size="small" type="button">신청서 작성</K.Button></section></>; }
 export function StepIndicatorExample() { return <K.StepIndicator {...StepIndicatorProps} />; }
 export function StructuredListExample() { return <K.StructuredList {...StructuredListProps} />; }
 export function TabBarExample() { return <K.TabBar {...TabBarProps} />; }
@@ -90,7 +91,7 @@ export function VisuallyHiddenExample() { return <><K.Button variant="tertiary" 
 export function FaviconExample() { return <><K.Favicon {...FaviconProps} /><p>이 예제 문서의 탭 아이콘을 로컬 이미지로 설정했습니다.</p><img src={asset3} width="48" height="48" alt="로컬 예제 탭 아이콘 미리보기" /></>; }
 export function InPageNavigationExample() {
   const [activeId, setActiveId] = createSignal('overview');
-  return <div class="preview-outline"><K.InPageNavigation {...InPageNavigationProps} activeId={activeId()} onActiveChange={({ id }) => setActiveId(id)} /><article><section id="overview" style={{ 'min-height': '500px' }} tabIndex={-1}><h2>신청 개요</h2><p>예제 신청 서비스의 개요입니다.</p></section><section id="requirements" style={{ 'min-height': '500px' }} tabIndex={-1}><h2>신청 조건</h2><p>거주 지역과 제출 서류를 확인하세요.</p></section></article></div>;
+  return <div class="preview-outline"><K.InPageNavigation {...InPageNavigationProps} activeId={activeId()} onActiveChange={({ id }) => setActiveId(id)} /><article><section id="overview" style={{ 'min-height': '500px' }} tabindex={-1}><h2>신청 개요</h2><p>예제 신청 서비스의 개요입니다.</p></section><section id="requirements" style={{ 'min-height': '500px' }} tabindex={-1}><h2>신청 조건</h2><p>거주 지역과 제출 서류를 확인하세요.</p></section></article></div>;
 }
 export function PaginationExample() { const [page, setPage] = createSignal(1); return <K.Pagination page={page()} pageCount={12} variant="number-links" hrefForPage={next => localRoute(`results?page=${next}`)} onPageChange={({ page }) => setPage(page)} />; }
 export function CarouselExample() { const [requests, setRequests] = createSignal(0); return <><K.Carousel {...CarouselProps} onPlayingChange={() => setRequests(n => n + 1)} /><p role="status">자동 재생 요청 {requests()}회</p></>; }
@@ -115,7 +116,7 @@ export function TutorialPanelExample() {
   const [step, setStep] = createSignal<string | null>(null);
   const [task, setTask] = createSignal<string | null>('apply');
   const focusTarget = (id: string | null) => document.getElementById(id === 'one' ? 'applicant-name' : id === 'two' ? 'save-application' : '')?.focus();
-  createEffect(() => { for (const [id, key] of [['applicant-name', 'one'], ['save-application', 'two']] as const) { const el = document.getElementById(id); if (step() === key) el?.setAttribute('data-active-target', 'true'); else el?.removeAttribute('data-active-target'); } });
+  createEffect(step, current => { for (const [id, key] of [['applicant-name', 'one'], ['save-application', 'two']] as const) { const el = document.getElementById(id); if (current === key) el?.setAttribute('data-active-target', 'true'); else el?.removeAttribute('data-active-target'); } });
   return <div class="preview-outline preview-outline-panel"><div><K.TextInput id="applicant-name" name="applicant" label="신청인 이름" /><div id="applicant-name-after" /><K.Button id="save-application" type="button">신청 저장</K.Button><div id="save-application-after" /><p role="status">현재 대상: {step() === 'one' ? '신청인 이름' : step() === 'two' ? '신청 저장' : '없음'}</p><K.TutorialPanel {...TutorialPanelProps} defaultOpen={true} running={running()} activeTaskId={task()} activeStepId={step()} onTaskChange={({ id }) => { setTask(id); if (id === null) { setStep(null); setRunning(false); } }} onStart={({ taskId, stepId }) => { setTask(taskId); setRunning(true); setStep(stepId); focusTarget(stepId); }} onStepChange={({ id }) => { setStep(id); focusTarget(id); }} onStop={() => { setRunning(false); setStep(null); }} /><K.Button id="tutorial-fallback" type="button" variant="secondary">도움말로 돌아가기</K.Button></div></div>;
 }
 export function CoachMarkExample() {

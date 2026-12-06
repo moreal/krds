@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { render } from '@solidjs/testing-library';
+import { render } from '../render';
 import { TextList } from '@unofficial-krds/solid/text-list';
 import { Table } from '@unofficial-krds/solid/table';
 import { Link } from '@unofficial-krds/solid/link';

@@ -30,15 +30,30 @@ test('Astro pipeline retains directory indexes and .html pages with public Solid
     assert.deepEqual(ids, page.headingIds, page.path);
   }
   assert.match(html, /\/krds\//);
-  assert.doesNotMatch(html, /_astro\/[^" ]*solid-next/);
+});
+
+test('a single-page section renders no section navigation and no empty previous/next nav', async () => {
+  // The SolidJS compiler writes static template text as numeric character references.
+  const built = async path => (await readFile(resolve(site, 'dist', path), 'utf8')).replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)));
+  for (const path of ['legal/index.html', 'compatibility/index.html']) {
+    const html = await built(path);
+    assert.match(html, /data-docs-section-nav="absent"/, path);
+    for (const pattern of [/class="docs-sidebar"/, /docs-section-trigger/, /docs-section-dialog/, /이전과 다음 문서/]) assert.doesNotMatch(html, pattern, `${path}: ${pattern}`);
+  }
+  const grouped = await built('components/badge.html');
+  assert.match(grouped, /data-docs-section-nav="present"/);
+  for (const pattern of [/class="docs-sidebar"/, /id="docs-section-trigger"/, /이전과 다음 문서/]) assert.match(grouped, pattern);
+  const home = await built('index.html');
+  assert.match(home, /class="docs-sidebar"/, 'home lists the sections');
+  for (const id of ['getting-started', 'components', 'patterns']) assert.match(home, new RegExp(`href="/krds/${id === 'getting-started' ? 'getting-started/installation' : `${id}/index`}\\.html"`), id);
 });
 
 test('migration downloads and historical identities follow the explicit current-input allowlist', async () => {
   const baseline = await json(resolve(site, 'tests/fixtures/vitepress-baseline.json'));
   const allowlist = await json(resolve(site, 'migration-current-inputs.json'));
   const metadata = await json(resolve(site, 'public/docs-metadata.json'));
-  assert.equal(baseline.downloads.length, 547);
-  assert.equal(baseline.declarations.length, 385);
+  assert.equal(baseline.downloads.length, 537);
+  assert.equal(baseline.declarations.length, 378);
   assert.equal(baseline.checkpoints.length, 62);
   const current = new Map(metadata.distributedSources.map(record => [record.outputPath, record]));
   assert.deepEqual([...current.keys()].sort(), baseline.downloads.map(record => record.outputPath));

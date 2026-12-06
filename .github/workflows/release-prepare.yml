@@ -45,7 +45,7 @@ env:
   KRDS_RELEASE_SOURCE_SHA: ${{ github.sha }}
   KRDS_RELEASE_CANDIDATE_MANIFEST: artifacts/manifest.json
   KRDS_RELEASE_EVIDENCE_DIRECTORY: test-results/ci
-  KRDS_RELEASE_CHANNELS: stable,solid2-preview
+  KRDS_RELEASE_CHANNELS: stable
   KRDS_RELEASE_PHASE: ${{ inputs.phase }}
 
 jobs:

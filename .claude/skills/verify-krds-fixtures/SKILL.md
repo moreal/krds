@@ -1,6 +1,6 @@
 ---
 name: verify-krds-fixtures
-description: Drive a KRDS component in the built native fixture apps (apps/fixture-react, solid, svelte, vue, lit, qwik, angular, solid-next) with headless Chromium, the way a user would, and keep ARIA snapshots and screenshots as proof. Use after changing any component in packages/<framework>, packages/styles or packages/tokens, before saying a UI change works, and when a component misbehaves in one framework.
+description: Drive a KRDS component in the built native fixture apps (apps/fixture-react, solid, svelte, vue, lit, qwik, angular) with headless Chromium, the way a user would, and keep ARIA snapshots and screenshots as proof. Use after changing any component in packages/<framework>, packages/styles or packages/tokens, before saying a UI change works, and when a component misbehaves in one framework.
 ---
 
 # Verify KRDS components in the native fixtures
@@ -42,7 +42,7 @@ The catalog runner serves the build the same way but does not build it. Run `nod
 node .claude/skills/verify-krds-fixtures/drive.mjs doctor --framework react
 ```
 
-Read-only. It reports the Node version in use, whether Playwright's Chromium is installed and where, and whether the fixture has a build. Exit 0 means the fixture is worth driving. Omit `--framework` to check all eight. Run it first whenever a run fails before step `00`.
+Read-only. It reports the Node version in use, whether Playwright's Chromium is installed and where, and whether the fixture has a build. Exit 0 means the fixture is worth driving. Omit `--framework` to check all seven. Run it first whenever a run fails before step `00`.
 
 ## Drive
 
@@ -87,9 +87,8 @@ To cover every framework, repeat the same command with each framework the case l
 | Framework | What it can drive |
 | --- | --- |
 | `react`, `solid`, `svelte`, `vue`, `lit`, `qwik`, `angular` | Every case: the 315 catalog cases and the pilot cases. |
-| `solid-next` | Only the pilot cases for `button`, `native-select`, `modal`, `tabs`, `date-input` and `calendar`. It implements no other component. `drive.mjs` exits 2 if you ask for one. |
 
-The four recipes in the feature map ran unchanged on all eight frameworks at commit `7a3ef4a`, apart from accordion on `solid-next`, which does not exist. Lit renders into shadow DOM. Role and name lookups and `--expect-focus` see through it, so the same commands work.
+The four recipes in the feature map ran unchanged on all seven frameworks at commit `7a3ef4a`. Lit renders into shadow DOM. Role and name lookups and `--expect-focus` see through it, so the same commands work.
 
 When a name is not found in one framework, read that framework's `00-open.aria.yml` and decide from `specs/components/<id>.md` which one is wrong.
 
@@ -110,7 +109,7 @@ A proof meets these standards:
 - It shows the action and the result. Cite the snapshot before and after, not only the last one.
 - It checks side effects. For a callback, cite `events` in `run.json`. For focus, use `--expect-focus`. For form values, use a catalog scenario that reads `FormData`.
 - It looks at the screenshot for anything visual. An ARIA snapshot cannot see a wrong color, overlap or clipped text. Check 1920x1080 and one narrow viewport.
-- It names the frameworks it ran. A change to `packages/styles` or `packages/tokens` reaches all eight. A change to `packages/react` reaches one.
+- It names the frameworks it ran. A change to `packages/styles` or `packages/tokens` reaches all seven. A change to `packages/react` reaches one.
 
 The catalog runner writes `test-results/t05/contract-<id>/report.json` and prints that path. With `--automated` it reports 13 scenarios per framework as needing manual review and lists the two that need a visible window. Say so in your report. They are not passes.
 

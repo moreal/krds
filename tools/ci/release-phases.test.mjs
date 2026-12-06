@@ -74,7 +74,7 @@ test('ordinary CI requires version plans for PRs while retaining all validation 
   assert.equal(plans.if, "${{ github.event_name == 'pull_request' }}");
   assert.equal(plans.run.trim(), 'node tools/yarn.mjs exec node tools/ci/check-plans.mjs');
   assert.ok(common.some(step => step.run?.includes('tools/ci/check-release-config.mjs')));
-  for (const name of ['native-stable', 'native-shared', 'native-docs', 'native-preview']) {
+  for (const name of ['native-stable', 'native-shared', 'native-docs']) {
     assert.equal(ci.jobs[name].needs, 'select-and-check');
     assert.ok(ci.jobs[name].steps.some(step => step.run?.includes('tools/ci/run-targets.mjs')));
     assert.equal(ci.jobs[name].if, undefined, 'Native validation remains required on every event');

@@ -10,10 +10,7 @@
     "qwik",
     "angular"
   ],
-  "previewTargets": [
-    "solid-next"
-  ],
-  "supportDeclarationPolicy": "All entries remain implementation candidates until exact source-bound minimum/current types, production, SSR/resume, browser/catalog and manual review gates pass. Selected frozen minimum/current runtime bounds coincide; do not infer later releases or future Solid RC support.",
+  "supportDeclarationPolicy": "All entries remain implementation candidates until exact source-bound minimum/current types, production, SSR/resume, browser/catalog and manual review gates pass. Selected frozen minimum/current runtime bounds coincide; do not infer later releases.",
   "frameworks": [
     {
       "id": "react",
@@ -77,22 +74,19 @@
       "catalogScope": "54 web-applicable manifest items",
       "toolchain": "native-vite8",
       "pins": {
-        "solid-js": "1.9.18",
-        "vite-plugin-solid": "2.11.14",
-        "babel-preset-solid": "1.9.16",
-        "@babel/core": "7.28.5"
+        "solid-js": "2.0.4",
+        "@solidjs/web": "2.0.4",
+        "@solidjs/vite-plugin": "3.0.1",
+        "@solidjs/compiler": "2.0.3"
       },
       "intendedPublicPeerDependencies": {
-        "solid-js": "^1.9.18"
+        "solid-js": "^2.0.4",
+        "@solidjs/web": "^2.0.4"
       },
-      "renderer": "Solid 1 native JSX",
-      "buildContract": "vite-plugin-solid 2.11.14 + Babel preset 1.9.16; separate hydratable browser and native server outputs with public node conditions",
-      "ark": {
-        "package": "@ark-ui/solid",
-        "version": "5.40.0",
-        "status": "published-peer-overbroad; restrict our public support to tested Solid 1"
-      },
-      "nativeConnectorStatus": "native-ark-implementation-candidate",
+      "renderer": "SolidJS native runtime and @solidjs/web renderer",
+      "buildContract": "@solidjs/vite-plugin 3.0.1 with its native @solidjs/compiler 2.0.3 (no Babel); separate hydratable browser and native server outputs with public node conditions",
+      "ark": null,
+      "nativeConnectorStatus": "native-implementation-candidate",
       "productionConsumer": {
         "fixtureToolchain": "native-vite8",
         "requiredChecks": [
@@ -104,16 +98,21 @@
         ],
         "status": "source-freeze-and-final-isolated-verification-pending"
       },
-      "notes": [],
+      "notes": [
+        "SolidJS runtime solid-js and @solidjs/web 2.0.4. @ark-ui/solid is not used: its solid-js >=1.6.0 range is not evidence of solid-js 2 API compatibility.",
+        "No upstream siheom adapter supports solid-js 2: @siheom/solid 0.3.2 peers solid-js ^1.9.0. Behavioral tests run in Vitest browser mode with the @solidjs/web render and Testing Library DOM queries."
+      ],
       "verification": {
         "runtimeBounds": {
           "minimum": {
-            "solid-js": "1.9.18"
+            "solid-js": "2.0.4",
+            "@solidjs/web": "2.0.4"
           },
           "currentFrozen": {
-            "solid-js": "1.9.18"
+            "solid-js": "2.0.4",
+            "@solidjs/web": "2.0.4"
           },
-          "basis": "T00 frozen published registry selection; no subsequent latest-tag support inferred"
+          "basis": "Registry latest dist-tags read 2026-12-06 (solid-js, @solidjs/web 2.0.4; @solidjs/vite-plugin 3.0.1; @solidjs/compiler 2.0.3); no later release inferred"
         },
         "ssrScope": "six native pilots; full catalog server checks are additional renderer-owned evidence",
         "finalSourceAccepted": false,
@@ -396,63 +395,6 @@
         "humanAccessibilityAccepted": false,
         "publicationAuthorized": false
       }
-    },
-    {
-      "id": "solid-next",
-      "supportChannel": "preview-target",
-      "supportStatus": "exact-rc-six-pilot-preview-verification-in-progress",
-      "catalogScope": "pilot-first; publish explicit preview coverage separately",
-      "toolchain": "solid2-preview",
-      "pins": {
-        "solid-js": "2.0.0-rc.19",
-        "@solidjs/web": "2.0.0-rc.19",
-        "@solidjs/compiler": "2.0.0-rc.19",
-        "@solidjs/babel-plugin": "2.0.0-rc.19",
-        "@solidjs/vite-plugin": "3.0.0-next.53",
-        "@babel/core": "7.28.5",
-        "@babel/preset-typescript": "7.28.5"
-      },
-      "intendedPublicPeerDependencies": {
-        "solid-js": "2.0.0-rc.19",
-        "@solidjs/web": "2.0.0-rc.19"
-      },
-      "renderer": "Solid 2 native runtime and @solidjs/web renderer",
-      "buildContract": "Dedicated @solidjs/vite-plugin 3.0.0-next.53 / compiler+babel-plugin rc.19 set; Vite 8; browser/server condition tests",
-      "ark": null,
-      "nativeConnectorStatus": "native-implementation-candidate",
-      "productionConsumer": {
-        "fixtureToolchain": "solid2-preview",
-        "requiredChecks": [
-          "independent-tarball-install",
-          "types",
-          "production-build",
-          "browser-interaction",
-          "ssr-or-explicit-ssr-policy"
-        ],
-        "status": "source-freeze-and-final-isolated-verification-pending"
-      },
-      "notes": [
-        "Exact RC peers only; no implied future RC compatibility.",
-        "Ark Solid numeric >=1.6.0 is not evidence of Solid 2 API compatibility.",
-        "No official siheom Solid 2 peer support. Dedicated RC19 native server/hydration tests are separate from stable Solid 1 and formal seven-target Storybook gates."
-      ],
-      "verification": {
-        "runtimeBounds": {
-          "minimum": {
-            "solid-js": "2.0.0-rc.19",
-            "@solidjs/web": "2.0.0-rc.19"
-          },
-          "currentFrozen": {
-            "solid-js": "2.0.0-rc.19",
-            "@solidjs/web": "2.0.0-rc.19"
-          },
-          "basis": "T00 frozen published registry selection; no subsequent latest-tag support inferred"
-        },
-        "ssrScope": "six native pilots; full catalog server checks are additional renderer-owned evidence",
-        "finalSourceAccepted": false,
-        "humanAccessibilityAccepted": false,
-        "publicationAuthorized": false
-      }
     }
   ],
   "sharedBehavior": {
@@ -467,8 +409,7 @@
     "nativeConnectors": [
       "lit",
       "qwik",
-      "angular",
-      "solid-next"
+      "angular"
     ],
     "status": "native lifecycle implementations and pilot server/hydration verification in progress; final frozen full-catalog evidence pending",
     "rule": "Original KRDS JavaScript is reference evidence only; never run it alongside Ark/Zag controlling the same DOM."
@@ -476,7 +417,6 @@
   "verificationInterfaces": {
     "compatibility": "node tests/compatibility/verify.mjs",
     "ssr": "node tools/run-ssr-tests.mjs --all-stable",
-    "previewSsr": "node tools/run-ssr-tests.mjs --framework solid-next",
     "manualGates": "docs/reviews/manual-gates.json",
     "outsideConsumers": "T14 artifacts/consumers; exact candidate hash required",
     "browsers": [

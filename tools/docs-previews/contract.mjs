@@ -2,8 +2,7 @@ import { readFileSync, lstatSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-export const frameworks = ['react', 'solid', 'svelte', 'vue', 'angular', 'lit', 'qwik', 'solid-next'];
-export const pilots = ['button', 'tabs', 'native-select', 'modal', 'date-input', 'calendar'];
+export const frameworks = ['react', 'solid', 'svelte', 'vue', 'angular', 'lit', 'qwik'];
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const fail = (p, m) => { throw new Error(`${p}: ${m}`); };
 export function keys(value, allowed, path) {
@@ -48,30 +47,22 @@ export function validateRanges(bytes, ranges, path) {
             fail(path, 'forged range hash/line span');
     }
 }
-export function validateDefinitions(definitions, catalog, { complete = false } = {}) {
+export function validateDefinitions(definitions, catalog = catalogIds, { complete = false } = {}) {
     keys(definitions, ['schemaVersion', 'demos'], 'definitions');
     if (definitions.schemaVersion !== 1 || !Array.isArray(definitions.demos))
         fail('definitions', 'invalid schema');
-    const ids = new Set(Array.isArray(catalog) ? catalog : catalog.items.map(x => x.id));
-    for (const p of pilots)
-        ids.add(p);
+    const ids = new Set(catalog);
     ids.delete('splash-screen');
     const seen = new Set();
     for (const d of definitions.demos) {
         const pair = `${d.framework}/${d.componentId}/${d.exampleId}`;
-        keys(d, ['framework', 'componentId', 'exampleId', 'status', 'acceptanceId', 'classification', 'reason', 'sources', 'minHeight', 'layout'], pair);
+        keys(d, ['framework', 'componentId', 'exampleId', 'status', 'acceptanceId', 'classification', 'sources', 'minHeight', 'layout'], pair);
         if (!frameworks.includes(d.framework) || !ids.has(d.componentId) || (typeof d.exampleId !== 'string' || !/^([a-z][a-z0-9-]*)$/.test(d.exampleId)))
             fail(pair, 'invalid identity');
         if (seen.has(pair))
             fail(pair, 'duplicate');
         seen.add(pair);
-        if (d.status === 'unavailable') {
-            if (d.framework !== 'solid-next' || pilots.includes(d.componentId) || typeof d.reason !== 'string' || !d.reason)
-                fail(pair, 'invalid unavailable');
-        }
-        else if (d.status === 'playable') {
-            if (d.framework === 'solid-next' && !pilots.includes(d.componentId))
-                fail(pair, 'not exported');
+        if (d.status === 'playable') {
             if (d.acceptanceId !== d.componentId + '-default' || !['interactive', 'static'].includes(d.classification))
                 fail(pair, 'missing acceptance');
             if (!Array.isArray(d.sources) || !d.sources.length)
@@ -99,9 +90,10 @@ export function validateDefinitions(definitions, catalog, { complete = false } =
         if (ids.size !== 54)
             fail('catalog', 'expected 54');
     }
-    return { complete, defaultCount: definitions.demos.filter(x => x.exampleId === 'default' && x.status === 'playable').length, unavailableCount: definitions.demos.filter(x => x.status === 'unavailable').length };
+    return { complete, defaultCount: definitions.demos.filter(x => x.exampleId === 'default' && x.status === 'playable').length };
 }
-const catalogIds = [...new Set([...JSON.parse(readFileSync(new URL('../../catalog/full-catalog-contracts.json', import.meta.url))).items.map(x => x.id), ...pilots])];
+/** The web-applicable catalog: every framework promises one playable default per id. */
+export const catalogIds = JSON.parse(readFileSync(new URL('../../catalog/components.json', import.meta.url))).components.filter(x => x.webApplicable).map(x => x.id);
 const text = value => typeof value === 'string' && value.length > 0;
 const digest = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 const identifier = value => typeof value === 'string' && /^[a-z][a-z0-9-]*$/.test(value);
@@ -279,20 +271,14 @@ export function validateRegistry(entries, definitions, { acceptance = loadAccept
     const seen = new Set();
     for (const d of entries) {
         const pair = pairOf(d);
-        const base = ['status', 'framework', 'componentId', 'exampleId', 'label', 'channel', 'package', 'packageVersion'];
-        keys(d, [...base, ...(d.status === 'playable' ? ['entryUrl', 'artifactSha256', 'minHeight', 'layout', 'sources', 'acceptanceId', 'classification', ...(d.absentReferences === undefined ? [] : ['absentReferences'])] : ['reason'])], pair);
-        if (!frameworks.includes(d.framework) || !catalogIds.includes(d.componentId) || !identifier(d.exampleId) || !text(d.label) || !text(d.package) || !text(d.packageVersion) || d.channel !== (d.framework === 'solid-next' ? 'preview' : 'stable') || seen.has(pair))
+        keys(d, ['status', 'framework', 'componentId', 'exampleId', 'label', 'package', 'packageVersion', 'entryUrl', 'artifactSha256', 'minHeight', 'layout', 'sources', 'acceptanceId', 'classification', ...(d.absentReferences === undefined ? [] : ['absentReferences'])], pair);
+        if (!frameworks.includes(d.framework) || !catalogIds.includes(d.componentId) || !identifier(d.exampleId) || !text(d.label) || !text(d.package) || !text(d.packageVersion) || seen.has(pair))
             fail(pair, 'invalid registry identity');
         seen.add(pair);
         const definition = permitted?.get(pair);
         if (permitted && (!definition || definition.status !== d.status))
             fail(pair, 'not a promised definition');
-        if (d.status === 'unavailable') {
-            if (d.framework !== 'solid-next' || pilots.includes(d.componentId) || d.exampleId !== 'default' || !text(d.reason))
-                fail(pair, 'invalid unavailable');
-            continue;
-        }
-        if (d.status !== 'playable' || (d.framework === 'solid-next' && !pilots.includes(d.componentId)) || !digest(d.artifactSha256) || !Number.isFinite(d.minHeight) || d.minHeight < 240 || d.minHeight > 1200 || !['inline', 'overlay'].includes(d.layout) || (d.layout === 'overlay' && d.minHeight < 640) || !Array.isArray(d.sources) || !d.sources.length || d.acceptanceId !== `${d.componentId}-default` || !['interactive', 'static'].includes(d.classification))
+        if (d.status !== 'playable' || !digest(d.artifactSha256) || !Number.isFinite(d.minHeight) || d.minHeight < 240 || d.minHeight > 1200 || !['inline', 'overlay'].includes(d.layout) || (d.layout === 'overlay' && d.minHeight < 640) || !Array.isArray(d.sources) || !d.sources.length || d.acceptanceId !== `${d.componentId}-default` || !['interactive', 'static'].includes(d.classification))
             fail(pair, 'invalid playable registry');
         entryDocument(d.entryUrl, d);
         if (d.absentReferences !== undefined) {
@@ -340,7 +326,6 @@ export function validateRegistry(entries, definitions, { acceptance = loadAccept
     return entries;
 }
 if (process.argv[1] && import.meta.url === new URL(process.argv[1], 'file://').href) {
-    const definitions = JSON.parse(readFileSync('apps/docs/demo-definitions.json'));
-    const catalog = JSON.parse(readFileSync('catalog/full-catalog-contracts.json'));
-    console.log(JSON.stringify(validateDefinitions(definitions, catalog, { complete: process.argv.includes('--complete') })));
+    const demos = frameworks.flatMap(framework => JSON.parse(readFileSync(`apps/fixture-${framework}/src/docs-preview/definitions.json`)).demos);
+    console.log(JSON.stringify(validateDefinitions({ schemaVersion: 1, demos }, catalogIds, { complete: process.argv.includes('--complete') })));
 }

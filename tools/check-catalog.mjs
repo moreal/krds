@@ -29,10 +29,8 @@ try {
     console.error(`Catalog verification failed (${errors.length}):\n${errors.map(error => `- ${error}`).join('\n')}`);
     process.exitCode = 1;
   } else {
-    const stable = coverage.coverage.filter(item => coverage.stableFrameworks.includes(item.framework));
-    const preview = coverage.coverage.filter(item => coverage.previewFrameworks.includes(item.framework));
     console.log(`Catalog verified: ${catalog.components.length} frozen records, ${catalog.components.filter(item => item.webApplicable).length} web-applicable; 55 source hashes checked.`);
-    console.log(`Coverage tracking: ${stable.length} stable + ${preview.length} preview entries; ${coverage.coverage.filter(item => item.status === 'verified').length} verified. This is integrity validation, not a release coverage gate.`);
+    console.log(`Coverage tracking: ${coverage.coverage.length} component/framework entries; ${coverage.coverage.filter(item => item.status === 'verified').length} verified. This is integrity validation, not a release coverage gate.`);
   }
 } catch (error) {
   console.error(`Catalog verification failed: ${error instanceof Error ? error.message : String(error)}`);

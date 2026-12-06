@@ -163,7 +163,7 @@ export function inspectCoverage(root) {
   if (errors.length) return {errors, stablePairs:0, acceptedPairs:0};
   const web = catalog.components.filter(item => item.webApplicable);
   if (catalog.components.length !== 55 || web.length !== 54 || !equalMembers(catalog.components.filter(item => !item.webApplicable).map(item => item.id), ['splash-screen'])) fail('Only source-backed SplashScreen platform N/A is allowed; require 55 frozen / 54 web items');
-  if (!equalMembers(coverage.stableFrameworks,stable) || !equalMembers(coverage.previewFrameworks,['solid-next'])) fail('Require exactly seven stable native frameworks and isolated Solid 2 preview');
+  if (!equalMembers(coverage.stableFrameworks,stable)) fail('Require exactly the seven native frameworks');
   const fullIds = obligations.items?.map(item => item.id) ?? [];
   const pilots = ['button','native-select','modal','tabs','date-input','calendar'];
   if (!equalMembers(fullIds,web.map(item => item.id).filter(id => !pilots.includes(id)))) fail('Full contract obligations must cover all 48 additions exactly once');
@@ -177,7 +177,7 @@ export function inspectCoverage(root) {
     if (!stable.includes(row.framework) || storyPairs.has(key) || !storyCases.some(story => story.id === row.id && story.componentId === row.componentId)) fail(`Unknown/duplicate native story tracking ${key}`);
     storyPairs.add(key);
   }
-  if (storyTracking.length !== storyCases.length*stable.length) fail('Every stable native story must be tracked; no preview/probe replacement');
+  if (storyTracking.length !== storyCases.length*stable.length) fail('Every native story must be tracked; no probe replacement');
   const ids = new Set();
   for (const entry of storyCases) {
     if (!web.some(item => item.id === entry.componentId) || !nonempty(entry.id) || ids.has(entry.id) || /probe|bootstrap/i.test(entry.id)) fail(`Invalid/duplicate canonical story ${entry.id}`);
@@ -216,7 +216,7 @@ export function inspectCoverage(root) {
       if (!decision || decision.status !== 'approved' || decision.independent !== true || decision.critical !== 0 || decision.important !== 0 || decision.componentId !== component.id || decision.framework !== framework || !nonempty(decision.reviewer)) fail(`${at}: no independent zero-open-finding scoped review acceptance`);
       const review = file(proof.reviewPath,`${at} review`);
       if (review && !/\b(?:approved|accepted|pass)\b/i.test(review.toString())) fail(`${at}: independent review does not record acceptance`);
-      if (proof.candidate !== false || proof.preview === true || proof.coverageAwarded === false) fail(`${at}: candidate/preview/unsupported verification cannot count as stable acceptance`);
+      if (proof.candidate !== false || proof.coverageAwarded === false) fail(`${at}: candidate/unsupported verification cannot count as stable acceptance`);
       if (!safePath(proof.docsPath) || !/^(?:apps\/docs\/|docs\/)/.test(proof.docsPath)) fail(`${at}: component documentation required`); else file(proof.docsPath,`${at} docs`);
       for (const [field,prefix] of [['nativeSourcePaths',`packages/${framework}/src/`],['storySourcePaths',`apps/storybook-${framework}/src/`]]) {
         const paths = proof[field];
@@ -300,5 +300,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   if (result.errors.length) {
     console.error(`Coverage gate failed: ${result.acceptedPairs}/${result.stablePairs} stable pairs accepted; ${result.errors.length} gaps.\n${result.errors.slice(0,40).map(error=>'- '+error).join('\n')}${result.errors.length>40?'\n- Additional gaps omitted; inspect tracking and evidence for all 378 pairs.':''}`);
     process.exitCode = 1;
-  } else console.log(`Coverage verified: ${result.acceptedPairs} actual native component/framework pairs; Solid 2 preview separate.`);
+  } else console.log(`Coverage verified: ${result.acceptedPairs} actual native component/framework pairs.`);
 }

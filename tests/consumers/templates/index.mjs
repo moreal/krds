@@ -12,13 +12,13 @@ export function template(id){
   files['src/ssr.tsx']="import {renderToString} from 'react-dom/server'; import {App} from './App'; export const html=()=>renderToString(<App/>);";
   files['tsconfig.json']=JSON.stringify({...tsconfig,compilerOptions:{...tsconfig.compilerOptions,jsx:'react-jsx'}},null,2);
  }
- if(id==='solid'||id==='solid-next') {
-  const next=id==='solid-next', runtime=next?'@solidjs/web':'solid-js/web';
-  files['vite.config.ts']=genericConfig(`import solid from '${next?'@solidjs/vite-plugin':'vite-plugin-solid'}';`,next?'solid()':'solid({ssr:true})');
+ if(id==='solid') {
+  const runtime='@solidjs/web';
+  files['vite.config.ts']=genericConfig("import solid from '@solidjs/vite-plugin';",'solid({ssr:true})');
   files['src/App.tsx']=`import {createSignal} from 'solid-js'; import {Button} from '@unofficial-krds/${id}/button'; export function App(){const [count,set]=createSignal(0); return <><Button onClick={()=>set(count()+1)}>Activate</Button><output>{count()}</output></>;}`;
   files['src/main.tsx']=css+`import {render} from '${runtime}'; import {App} from './App'; render(()=> <App/>,document.getElementById('app')!);`;
   files['src/ssr.tsx']=`import {renderToString} from '${runtime}'; import {App} from './App'; export const html=()=>renderToString(()=> <App/>);`;
-  files['tsconfig.json']=JSON.stringify({...tsconfig,compilerOptions:{...tsconfig.compilerOptions,jsxImportSource:next?'@solidjs/web':'solid-js'}},null,2);
+  files['tsconfig.json']=JSON.stringify({...tsconfig,compilerOptions:{...tsconfig.compilerOptions,jsxImportSource:'@solidjs/web'}},null,2);
  }
  if(id==='vue') {
   files['vite.config.ts']=genericConfig("import vue from '@vitejs/plugin-vue';",'vue()');

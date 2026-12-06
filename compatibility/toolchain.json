@@ -117,50 +117,29 @@
       "status": "manifest-reviewed; APF/AOT/forms/SSR build pending",
       "reason": "Angular compiler/build/ng-packagr require TypeScript >=6.0 <6.1; latest TypeScript 7.0.2 is excluded."
     },
-    "solid2-preview": {
-      "pins": {
-        "typescript": "6.0.2",
-        "vite": "8.3.5",
-        "vitest": "4.1.10",
-        "@vitest/browser-playwright": "4.1.10",
-        "playwright": "1.64.1",
-        "@types/node": "24.13.3",
-        "solid-js": "2.0.0-rc.19",
-        "@solidjs/web": "2.0.0-rc.19",
-        "@solidjs/compiler": "2.0.0-rc.19",
-        "@solidjs/babel-plugin": "2.0.0-rc.19",
-        "@solidjs/vite-plugin": "3.0.0-next.53",
-        "@babel/core": "7.28.5",
-        "@babel/preset-typescript": "7.28.5"
-      },
-      "consumers": [
-        "solid-next"
-      ],
-      "status": "published RC set selected; native compiler/build/SSR pending",
-      "reason": "Dedicated runtime/renderer/compiler path; stable Solid and Ark/siheom peers are not widened."
-    },
     "astro-docs": {
       "pins": {
-        "astro": "7.4.4",
-        "@astrojs/solid-js": "7.1.2",
+        "astro": "7.4.14",
+        "@astrojs/solid-js": "8.0.0",
         "@astrojs/check": "0.9.12",
         "marked": "18.1.2",
-        "solid-js": "1.9.18",
+        "solid-js": "2.0.4",
+        "@solidjs/web": "2.0.4",
         "typescript": "6.0.2",
-        "vite": "8.3.5"
+        "vite": "8.4.1"
       },
       "consumers": [
         "docs"
       ],
-      "status": "exact registry manifests frozen; selected versions installed; Astro Solid SSR build and TS6 diagnostics verified in Task1",
-      "reason": "Official Solid 1 integration and checker published peers support selected Node/Solid1/Vite8/TS6; Solid2 isolation unchanged."
+      "status": "exact registry manifests frozen; selected versions installed; Astro SolidJS SSR build and TS6 diagnostics verified",
+      "reason": "@astrojs/solid-js 8.0.0 is the official integration for solid-js 2 (peers solid-js ^2 and @solidjs/web ^2) and depends on vite ^8.4.0; astro 7.4.14 is the release that requires the same vite ^8.4.0 and @astrojs/internal-helpers ^0.13.3, so the docs workspace resolves one Vite and one helper copy."
     }
   },
   "isolationRules": [
     "Declare runtime, compiler and dev tooling in the workspace that uses them.",
     "Do not force framework runtimes or Vite/TypeScript/Storybook through root resolutions.",
-    "Qwik production consumer and tests resolve Vite 7.3.1; Vite 8 workspaces resolve 8.3.5.",
-    "Solid 1 and Solid 2 runtime/compiler/renderer workspaces remain separate.",
+    "Qwik production consumer and tests resolve Vite 7.3.1; Vite 8 workspaces resolve 8.3.5, except the Astro docs workspace, which resolves 8.4.1 for @astrojs/solid-js 8.0.0.",
+    "SolidJS workspaces declare solid-js 2, @solidjs/web and @solidjs/vite-plugin directly; no older Solid runtime or compiler is added beside them.",
     "Angular uses its official CLI build and ng-packagr. Its internal dependencies are not replaced by common Babel/Vite tooling."
   ],
   "rejectedLatest": {
@@ -756,106 +735,6 @@
         "tarball": "https://registry.npmjs.org/@ark-ui/react/-/react-5.40.0.tgz",
         "integrity": "sha512-ldJ2IoIyhtpUNDgYuRel3RNyEOW9Tl2xRqGwQjz0BwLF1oVejnTBVNBamlbjWPe6++YavDZL3+aG1NrM8MoTEA==",
         "shasum": "08945e5054b26cf83a054125a2fa94f0e9b03aca"
-      }
-    },
-    "@ark-ui/solid@5.40.0": {
-      "name": "@ark-ui/solid",
-      "version": "5.40.0",
-      "peerDependencies": {
-        "solid-js": ">=1.6.0"
-      },
-      "dependencies": {
-        "@zag-js/toc": "1.47.0",
-        "@zag-js/core": "1.47.0",
-        "@zag-js/menu": "1.47.0",
-        "@zag-js/tabs": "1.47.0",
-        "@zag-js/tour": "1.47.0",
-        "@zag-js/solid": "1.47.0",
-        "@zag-js/steps": "1.47.0",
-        "@zag-js/timer": "1.47.0",
-        "@zag-js/toast": "1.47.0",
-        "@zag-js/types": "1.47.0",
-        "@zag-js/utils": "1.47.0",
-        "@zag-js/avatar": "1.47.0",
-        "@zag-js/dialog": "1.47.0",
-        "@zag-js/drawer": "1.47.0",
-        "@zag-js/select": "1.47.0",
-        "@zag-js/slider": "1.47.0",
-        "@zag-js/switch": "1.47.0",
-        "@zag-js/toggle": "1.47.0",
-        "@zag-js/anatomy": "1.47.0",
-        "@zag-js/hotkeys": "1.47.0",
-        "@zag-js/listbox": "1.47.0",
-        "@zag-js/marquee": "1.47.0",
-        "@zag-js/popover": "1.47.0",
-        "@zag-js/qr-code": "1.47.0",
-        "@zag-js/tooltip": "1.47.0",
-        "@zag-js/carousel": "1.47.0",
-        "@zag-js/checkbox": "1.47.0",
-        "@zag-js/combobox": "1.47.0",
-        "@zag-js/editable": "1.47.0",
-        "@zag-js/presence": "1.47.0",
-        "@zag-js/progress": "1.47.0",
-        "@zag-js/splitter": "1.47.0",
-        "@zag-js/accordion": "1.47.0",
-        "@zag-js/clipboard": "1.47.0",
-        "@zag-js/dom-query": "1.47.0",
-        "@zag-js/pin-input": "1.47.0",
-        "@zag-js/tree-view": "1.47.0",
-        "@zag-js/async-list": "1.47.0",
-        "@zag-js/collection": "1.47.0",
-        "@zag-js/date-input": "1.47.0",
-        "@zag-js/date-utils": "1.47.0",
-        "@zag-js/file-utils": "1.47.0",
-        "@zag-js/focus-trap": "1.47.0",
-        "@zag-js/hover-card": "1.47.0",
-        "@zag-js/i18n-utils": "1.47.0",
-        "@zag-js/pagination": "1.47.0",
-        "@zag-js/tags-input": "1.47.0",
-        "@zag-js/auto-resize": "1.47.0",
-        "@zag-js/collapsible": "1.47.0",
-        "@zag-js/color-utils": "1.47.0",
-        "@zag-js/date-picker": "1.47.0",
-        "@zag-js/file-upload": "1.47.0",
-        "@zag-js/radio-group": "1.47.0",
-        "@zag-js/scroll-area": "1.47.0",
-        "@zag-js/angle-slider": "1.47.0",
-        "@zag-js/color-picker": "1.47.0",
-        "@zag-js/number-input": "1.47.0",
-        "@zag-js/rating-group": "1.47.0",
-        "@zag-js/toggle-group": "1.47.0",
-        "@zag-js/focus-visible": "1.47.0",
-        "@zag-js/image-cropper": "1.47.0",
-        "@zag-js/signature-pad": "1.47.0",
-        "@zag-js/cascade-select": "1.47.0",
-        "@zag-js/floating-panel": "1.47.0",
-        "@zag-js/highlight-word": "1.47.0",
-        "@zag-js/password-input": "1.47.0",
-        "@internationalized/date": "3.12.4",
-        "@zag-js/json-tree-utils": "1.47.0",
-        "@zag-js/navigation-menu": "1.47.0"
-      },
-      "exports": {
-        ".": "./src/index.tsx",
-        "./*": "./src/components/*/index.tsx",
-        "./locale": "./src/providers/locale/index.tsx",
-        "./anatomy": "./src/components/anatomy.ts",
-        "./factory": "./src/components/factory.tsx",
-        "./hotkeys": "./src/providers/hotkeys/index.tsx",
-        "./environment": "./src/providers/environment/index.tsx",
-        "./interaction": "./src/providers/interaction/index.tsx"
-      },
-      "license": "MIT",
-      "gitHead": "9a3f857e79d5e891afb928781c2c8a0559f49181",
-      "localManifest": "upstream/krds/raw/npm/@ark-ui__solid.json",
-      "sha256": "d2aa8050626016e07fc06bb7c17449145544224e7d2ceb36364d0b9b6c0c7e68",
-      "registryUrl": "https://registry.npmjs.org/@ark-ui/solid/5.40.0",
-      "selectionQuery": "https://registry.npmjs.org/@ark-ui/solid/latest",
-      "retrievedAt": "2026-10-29T23:27:29.320Z",
-      "dist": {
-        "tarball": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.40.0.tgz",
-        "integrity": "sha512-uXAmFdFiPRiHXaLWGPaChJuNAO6gBTrfCILILjkkWuyaoaOmM1/zuufjW2qq48B2DDbx1CMYyW5OF6pcuZEioA==",
-        "shasum": "476e3f3ca1dab556cb3667af0003abf42d4ac17e"
       }
     },
     "@ark-ui/svelte@5.25.0": {
@@ -1865,46 +1744,6 @@
         "shasum": "c216b90dc0ad3a30b231aca819f2da2ce48b0be7"
       }
     },
-    "@siheom/solid@0.3.2": {
-      "name": "@siheom/solid",
-      "version": "0.3.2",
-      "peerDependencies": {
-        "vitest": "^4.1.10",
-        "solid-js": "^1.9.0",
-        "@testing-library/dom": "^10.0.0",
-        "@solidjs/testing-library": "^0.8.0",
-        "@testing-library/jest-dom": "^6.0.0 || ^7.0.0",
-        "@testing-library/user-event": "^14.0.0"
-      },
-      "dependencies": {
-        "@siheom/core": "0.4.1"
-      },
-      "exports": {
-        ".": {
-          "import": {
-            "types": "./dist/esm/index.d.ts",
-            "default": "./dist/esm/index.mjs"
-          },
-          "require": {
-            "types": "./dist/cjs/index.d.cts",
-            "default": "./dist/cjs/index.cjs"
-          }
-        },
-        "./package.json": "./package.json"
-      },
-      "license": "MIT",
-      "gitHead": "fdd31b0441f575fc8464af0cb8d85979d63a1f9b",
-      "localManifest": "upstream/krds/raw/npm/@siheom__solid.json",
-      "sha256": "25192129b07d4c9cb465a0e1e835c3012c28d4d3f2cc007e142fce84719c8b64",
-      "registryUrl": "https://registry.npmjs.org/@siheom/solid/0.3.2",
-      "selectionQuery": "https://registry.npmjs.org/@siheom/solid/latest",
-      "retrievedAt": "2026-10-29T23:27:33.614Z",
-      "dist": {
-        "tarball": "https://registry.npmjs.org/@siheom/solid/-/solid-0.3.2.tgz",
-        "integrity": "sha512-hVelueVDf0fivchP/SuLm48Yr4ElakuGskfFzGs5qEtIubzyo5aQBb3PS/Z3FVdpeSYOuEhNc0R+6uo+mvulPQ==",
-        "shasum": "06950b445d12f76e254316d896ef0168bb484f93"
-      }
-    },
     "@siheom/svelte@0.3.2": {
       "name": "@siheom/svelte",
       "version": "0.3.2",
@@ -1983,453 +1822,6 @@
         "tarball": "https://registry.npmjs.org/@siheom/vue/-/vue-0.3.2.tgz",
         "integrity": "sha512-M3rsC33XA48usgGptkqpQ7/5cZ2W0KSbIMGpSpaqVNEaGH2QAGTlmWXdXGAbw+pcdAy72JROfmtrZmKZ+62Zug==",
         "shasum": "b333a22da6df3772edefa7e22b08193bf27611b6"
-      }
-    },
-    "@solidjs/testing-library@0.8.10": {
-      "name": "@solidjs/testing-library",
-      "version": "0.8.10",
-      "engines": {
-        "node": ">= 14"
-      },
-      "peerDependencies": {
-        "solid-js": ">=1.0.0",
-        "@solidjs/router": ">=0.9.0"
-      },
-      "peerDependenciesMeta": {
-        "@solidjs/router": {
-          "optional": true
-        }
-      },
-      "dependencies": {
-        "@testing-library/dom": "^10.4.0"
-      },
-      "exports": {
-        "import": "./dist/index.js",
-        "require": "./dist/index.cjs"
-      },
-      "license": "MIT",
-      "gitHead": "b52ffe3a356bb70ad3c63ccde327ab2545aa16e9",
-      "localManifest": "upstream/krds/raw/npm/@solidjs__testing-library.json",
-      "sha256": "27630e4c9f8747070d17d41c768b9389d1a13570cd7dd06dd1f2e3e500ec6483",
-      "registryUrl": "https://registry.npmjs.org/@solidjs/testing-library/0.8.10",
-      "selectionQuery": "https://registry.npmjs.org/@solidjs/testing-library/latest",
-      "retrievedAt": "2026-10-29T23:27:36.385Z",
-      "dist": {
-        "tarball": "https://registry.npmjs.org/@solidjs/testing-library/-/testing-library-0.8.10.tgz",
-        "integrity": "sha512-qdeuIerwyq7oQTIrrKvV0aL9aFeuwTd86VYD3afdq5HYEwoox1OBTJy4y8A3TFZr8oAR0nujYgCzY/8wgHGfeQ==",
-        "shasum": "26cb611ef18cf6557e6857c26f73a9c211756d60"
-      }
-    },
-    "@solidjs/vite-plugin@3.0.0-next.53": {
-      "name": "@solidjs/vite-plugin",
-      "version": "3.0.0-next.53",
-      "engines": {
-        "node": ">=22.12.0"
-      },
-      "peerDependencies": {
-        "vite": "^8.0.0 || ^9.0.0",
-        "solid-js": "^2.0.0-rc.19",
-        "@solidjs/web": "^2.0.0-rc.19",
-        "@solidjs/start-devtools": "^1.0.0-next.2",
-        "@testing-library/jest-dom": "^5.16.6 || ^5.17.0 || ^6.0.0 || ^7.0.0"
-      },
-      "peerDependenciesMeta": {
-        "@solidjs/start-devtools": {
-          "optional": true
-        },
-        "@testing-library/jest-dom": {
-          "optional": true
-        }
-      },
-      "dependencies": {
-        "vitefu": "^1.0.4",
-        "@babel/core": "^7.23.3",
-        "merge-anything": "^5.1.7",
-        "@solidjs/compiler": "^2.0.0-rc.19",
-        "@types/babel__core": "^7.20.4",
-        "@ampproject/remapping": "^2.3.0",
-        "@solidjs/babel-plugin": "^2.0.0-rc.19"
-      },
-      "exports": {
-        ".": {
-          "node": "./dist/cjs/index.cjs",
-          "types": "./dist/types/src/index.d.ts",
-          "import": "./dist/esm/index.mjs",
-          "default": "./dist/cjs/index.cjs",
-          "require": "./dist/cjs/index.cjs"
-        },
-        "./boundary-modules": {
-          "types": "./boundary-modules.d.ts"
-        },
-        "./virtual-solid-manifest": {
-          "types": "./virtual-solid-manifest.d.ts"
-        }
-      },
-      "license": "MIT",
-      "localManifest": "upstream/krds/raw/npm/@solidjs__vite-plugin.json",
-      "sha256": "e7f7cf57028a1712ddec82d1db923db4911ec8468b7363fd148ac0e2be514009",
-      "registryUrl": "https://registry.npmjs.org/@solidjs/vite-plugin/3.0.0-next.53",
-      "selectionQuery": "https://registry.npmjs.org/@solidjs/vite-plugin/latest",
-      "retrievedAt": "2026-10-29T23:27:23.610Z",
-      "dist": {
-        "tarball": "https://registry.npmjs.org/@solidjs/vite-plugin/-/vite-plugin-3.0.0-next.53.tgz",
-        "integrity": "sha512-XgPz1Fo0QwbrpeNTTURQQX7D/dLTsLxNYRmVvc2AcSzIakm67BBMPb7AAvF6z2JtMwoVcDgRZzZVJ0m6pV15iA==",
-        "shasum": "afbd0b4dd1422f7587d5176bfcdc98a63905ba32"
-      }
-    },
-    "@solidjs/web@2.0.0-rc.0": {
-      "name": "@solidjs/web",
-      "version": "2.0.0-rc.0",
-      "peerDependencies": {
-        "solid-js": "^2.0.0-rc.0"
-      },
-      "dependencies": {
-        "seroval": "~1.5.4",
-        "seroval-plugins": "~1.5.4"
-      },
-      "exports": {
-        ".": {
-          "deno": {
-            "import": {
-              "types": "./types/index.d.ts",
-              "default": "./dist/server.js"
-            },
-            "require": {
-              "types": "./types-cjs/index.d.cts",
-              "default": "./dist/server.cjs"
-            }
-          },
-          "node": {
-            "import": {
-              "types": "./types/index.d.ts",
-              "default": "./dist/server.js"
-            },
-            "require": {
-              "types": "./types-cjs/index.d.cts",
-              "default": "./dist/server.cjs"
-            }
-          },
-          "import": {
-            "types": "./types/index.d.ts",
-            "default": "./dist/web.js"
-          },
-          "worker": {
-            "import": {
-              "types": "./types/index.d.ts",
-              "default": "./dist/server.js"
-            },
-            "require": {
-              "types": "./types-cjs/index.d.cts",
-              "default": "./dist/server.cjs"
-            }
-          },
-          "browser": {
-            "import": {
-              "types": "./types/index.d.ts",
-              "default": "./dist/web.js"
-            },
-            "require": {
-              "types": "./types-cjs/index.d.cts",
-              "default": "./dist/web.cjs"
-            },
-            "development": {
-              "import": {
-                "types": "./types/index.d.ts",
-                "default": "./dist/dev.js"
-              },
-              "require": {
-                "types": "./types-cjs/index.d.cts",
-                "default": "./dist/dev.cjs"
-              }
-            }
-          },
-          "require": {
-            "types": "./types-cjs/index.d.cts",
-            "default": "./dist/web.cjs"
-          },
-          "development": {
-            "import": {
-              "types": "./types/index.d.ts",
-              "default": "./dist/dev.js"
-            },
-            "require": {
-              "types": "./types-cjs/index.d.cts",
-              "default": "./dist/dev.cjs"
-            }
-          }
-        },
-        "./frames": {
-          "deno": {
-            "import": {
-              "types": "./types/frames/server.d.ts",
-              "default": "./frames/dist/server.js"
-            },
-            "require": {
-              "types": "./types-cjs/frames/server.d.cts",
-              "default": "./frames/dist/server.cjs"
-            }
-          },
-          "node": {
-            "import": {
-              "types": "./types/frames/server.d.ts",
-              "default": "./frames/dist/server.js"
-            },
-            "require": {
-              "types": "./types-cjs/frames/server.d.cts",
-              "default": "./frames/dist/server.cjs"
-            }
-          },
-          "import": {
-            "types": "./types/frames/client.d.ts",
-            "default": "./frames/dist/client.js"
-          },
-          "worker": {
-            "import": {
-              "types": "./types/frames/server.d.ts",
-              "default": "./frames/dist/server.js"
-            },
-            "require": {
-              "types": "./types-cjs/frames/server.d.cts",
-              "default": "./frames/dist/server.cjs"
-            }
-          },
-          "browser": {
-            "import": {
-              "types": "./types/frames/client.d.ts",
-              "default": "./frames/dist/client.js"
-            },
-            "require": {
-              "types": "./types-cjs/frames/client.d.cts",
-              "default": "./frames/dist/client.cjs"
-            },
-            "development": {
-              "import": {
-                "types": "./types/frames/client.d.ts",
-                "default": "./frames/dist/client.dev.js"
-              },
-              "require": {
-                "types": "./types-cjs/frames/client.d.cts",
-                "default": "./frames/dist/client.dev.cjs"
-              }
-            }
-          },
-          "require": {
-            "types": "./types-cjs/frames/client.d.cts",
-            "default": "./frames/dist/client.cjs"
-          },
-          "development": {
-            "import": {
-              "types": "./types/frames/client.d.ts",
-              "default": "./frames/dist/client.dev.js"
-            },
-            "require": {
-              "types": "./types-cjs/frames/client.d.cts",
-              "default": "./frames/dist/client.dev.cjs"
-            }
-          }
-        },
-        "./storage": {
-          "import": {
-            "types": "./storage/types/index.d.ts",
-            "default": "./storage/dist/storage.js"
-          },
-          "require": {
-            "types": "./storage/types-cjs/index.d.cts",
-            "default": "./storage/dist/storage.cjs"
-          }
-        },
-        "./types/*": "./types/*",
-        "./jsx-runtime": {
-          "import": {
-            "types": "./types/jsx.d.ts",
-            "default": "./dist/web.js"
-          },
-          "require": {
-            "types": "./types-cjs/jsx.d.cts",
-            "default": "./dist/web.cjs"
-          }
-        },
-        "./frames/client": {
-          "import": {
-            "types": "./types/frames/client.d.ts",
-            "default": "./frames/dist/client.js"
-          },
-          "require": {
-            "types": "./types-cjs/frames/client.d.cts",
-            "default": "./frames/dist/client.cjs"
-          }
-        },
-        "./frames/server": {
-          "import": {
-            "types": "./types/frames/server.d.ts",
-            "default": "./frames/dist/server.js"
-          },
-          "require": {
-            "types": "./types-cjs/frames/server.d.cts",
-            "default": "./frames/dist/server.cjs"
-          }
-        },
-        "./serialization": {
-          "import": {
-            "types": "./serialization/types/index.d.ts",
-            "default": "./serialization/dist/serialization.js"
-          },
-          "require": {
-            "types": "./serialization/types-cjs/index.d.cts",
-            "default": "./serialization/dist/serialization.cjs"
-          }
-        },
-        "./jsx-dev-runtime": {
-          "import": {
-            "types": "./types/jsx.d.ts",
-            "default": "./dist/dev.js"
-          },
-          "require": {
-            "types": "./types-cjs/jsx.d.cts",
-            "default": "./dist/dev.cjs"
-          }
-        },
-        "./server-functions": {
-          "deno": {
-            "import": {
-              "types": "./types/server-functions/server.d.ts",
-              "default": "./server-functions/dist/server.js"
-            },
-            "require": {
-              "types": "./types-cjs/server-functions/server.d.cts",
-              "default": "./server-functions/dist/server.cjs"
-            },
-            "development": {
-              "import": {
-                "types": "./types/server-functions/server.d.ts",
-                "default": "./server-functions/dist/server.dev.js"
-              },
-              "require": {
-                "types": "./types-cjs/server-functions/server.d.cts",
-                "default": "./server-functions/dist/server.dev.cjs"
-              }
-            }
-          },
-          "node": {
-            "import": {
-              "types": "./types/server-functions/server.d.ts",
-              "default": "./server-functions/dist/server.js"
-            },
-            "require": {
-              "types": "./types-cjs/server-functions/server.d.cts",
-              "default": "./server-functions/dist/server.cjs"
-            },
-            "development": {
-              "import": {
-                "types": "./types/server-functions/server.d.ts",
-                "default": "./server-functions/dist/server.dev.js"
-              },
-              "require": {
-                "types": "./types-cjs/server-functions/server.d.cts",
-                "default": "./server-functions/dist/server.dev.cjs"
-              }
-            }
-          },
-          "import": {
-            "types": "./types/server-functions/client.d.ts",
-            "default": "./server-functions/dist/client.js"
-          },
-          "worker": {
-            "import": {
-              "types": "./types/server-functions/server.d.ts",
-              "default": "./server-functions/dist/server.js"
-            },
-            "require": {
-              "types": "./types-cjs/server-functions/server.d.cts",
-              "default": "./server-functions/dist/server.cjs"
-            },
-            "development": {
-              "import": {
-                "types": "./types/server-functions/server.d.ts",
-                "default": "./server-functions/dist/server.dev.js"
-              },
-              "require": {
-                "types": "./types-cjs/server-functions/server.d.cts",
-                "default": "./server-functions/dist/server.dev.cjs"
-              }
-            }
-          },
-          "browser": {
-            "import": {
-              "types": "./types/server-functions/client.d.ts",
-              "default": "./server-functions/dist/client.js"
-            },
-            "require": {
-              "types": "./types-cjs/server-functions/client.d.cts",
-              "default": "./server-functions/dist/client.cjs"
-            }
-          },
-          "require": {
-            "types": "./types-cjs/server-functions/client.d.cts",
-            "default": "./server-functions/dist/client.cjs"
-          }
-        },
-        "./serialization/decode": {
-          "import": {
-            "types": "./serialization/types/serializer-decode.d.ts",
-            "default": "./serialization/dist/decode.js"
-          },
-          "require": {
-            "types": "./serialization/types-cjs/serializer-decode.d.cts",
-            "default": "./serialization/dist/decode.cjs"
-          }
-        },
-        "./server-functions/client": {
-          "import": {
-            "types": "./types/server-functions/client.d.ts",
-            "default": "./server-functions/dist/client.js"
-          },
-          "require": {
-            "types": "./types-cjs/server-functions/client.d.cts",
-            "default": "./server-functions/dist/client.cjs"
-          }
-        },
-        "./server-functions/server": {
-          "import": {
-            "types": "./types/server-functions/server.d.ts",
-            "default": "./server-functions/dist/server.js"
-          },
-          "require": {
-            "types": "./types-cjs/server-functions/server.d.cts",
-            "default": "./server-functions/dist/server.cjs"
-          },
-          "development": {
-            "import": {
-              "types": "./types/server-functions/server.d.ts",
-              "default": "./server-functions/dist/server.dev.js"
-            },
-            "require": {
-              "types": "./types-cjs/server-functions/server.d.cts",
-              "default": "./server-functions/dist/server.dev.cjs"
-            }
-          }
-        },
-        "./server-functions/rich-args": {
-          "import": {
-            "types": "./types/server-functions/rich-args.d.ts",
-            "default": "./server-functions/dist/rich-args.js"
-          },
-          "require": {
-            "types": "./types-cjs/server-functions/rich-args.d.cts",
-            "default": "./server-functions/dist/rich-args.cjs"
-          }
-        }
-      },
-      "license": "MIT",
-      "localManifest": "upstream/krds/raw/npm/@solidjs__web.json",
-      "sha256": "f88747afcf95c23dfc5262a8f581856e3f0a1d101ecbba2c9867cc3443235385",
-      "registryUrl": "https://registry.npmjs.org/@solidjs/web/2.0.0-rc.0",
-      "selectionQuery": "https://registry.npmjs.org/@solidjs/web/latest",
-      "retrievedAt": "2026-10-29T23:27:22.913Z",
-      "dist": {
-        "tarball": "https://registry.npmjs.org/@solidjs/web/-/web-2.0.0-rc.0.tgz",
-        "integrity": "sha512-pYSaA9+dH8H1h/d/ZF/P2kR6omfzFGNcdzKhWTcg9fJghXhn8+5UrXUr2iYxDdYNOXZzxxFQhYHSJ7P4HKDqgw==",
-        "shasum": "1576917f2b555fd6d90113960b9a49a80c2c3e6b"
       }
     },
     "@storybook/angular@10.6.5": {
@@ -3431,33 +2823,6 @@
         "tarball": "https://registry.npmjs.org/@zag-js/vanilla/-/vanilla-1.47.0.tgz",
         "integrity": "sha512-J5dk4cROHBQwpTD+8T6MJ3RZ0RkIl6rSYUHP7IwnB627sXZD2ehDQXgb/qXrBgcBDxYDRredFF2lu1SdWORWjw==",
         "shasum": "947ed38b94db4e459c967deb297e41619f583242"
-      }
-    },
-    "babel-preset-solid@1.9.16": {
-      "name": "babel-preset-solid",
-      "version": "1.9.16",
-      "peerDependencies": {
-        "solid-js": "^1.9.16",
-        "@babel/core": "^7.0.0"
-      },
-      "peerDependenciesMeta": {
-        "solid-js": {
-          "optional": true
-        }
-      },
-      "dependencies": {
-        "babel-plugin-jsx-dom-expressions": "^0.40.11"
-      },
-      "license": "MIT",
-      "localManifest": "upstream/krds/raw/npm/babel-preset-solid.json",
-      "sha256": "a6584fe236d747f03f0d2fc5a20e519fddee68dd0db7706ed53b41279ec6af8b",
-      "registryUrl": "https://registry.npmjs.org/babel-preset-solid/1.9.16",
-      "selectionQuery": "https://registry.npmjs.org/babel-preset-solid/latest",
-      "retrievedAt": "2026-10-29T23:27:23.135Z",
-      "dist": {
-        "tarball": "https://registry.npmjs.org/babel-preset-solid/-/babel-preset-solid-1.9.16.tgz",
-        "integrity": "sha512-+0h40Qk2oBfkQ4OGDBHIDtvq/XQiOnCfzjNHmMxriAr8MmdsaIbyJgqYglDs4d70sF8O08sSpx61TKdpUt3oRw==",
-        "shasum": "56aad476cf9583655c3e3594374020f193423448"
       }
     },
     "corepack@0.36.0": {
@@ -4917,46 +4282,6 @@
         "shasum": "9ec773d7954a8c182c17cc5bbd575aa28bc51582"
       }
     },
-    "vite-plugin-solid@2.11.14": {
-      "name": "vite-plugin-solid",
-      "version": "2.11.14",
-      "peerDependencies": {
-        "vite": "^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0 || ^9.0.0",
-        "solid-js": "^1.7.2",
-        "@testing-library/jest-dom": "^5.16.6 || ^5.17.0 || ^6.0.0 || ^7.0.0"
-      },
-      "peerDependenciesMeta": {
-        "@testing-library/jest-dom": {
-          "optional": true
-        }
-      },
-      "dependencies": {
-        "vitefu": "^1.0.4",
-        "@babel/core": "^7.23.3",
-        "solid-refresh": "^0.6.3",
-        "merge-anything": "^5.1.7",
-        "@types/babel__core": "^7.20.4",
-        "babel-preset-solid": "^1.8.4"
-      },
-      "exports": {
-        "node": "./dist/cjs/index.cjs",
-        "types": "./dist/types/src/index.d.ts",
-        "import": "./dist/esm/index.mjs",
-        "default": "./dist/cjs/index.cjs",
-        "require": "./dist/cjs/index.cjs"
-      },
-      "license": "MIT",
-      "localManifest": "upstream/krds/raw/npm/vite-plugin-solid.json",
-      "sha256": "14dbe973aec117e852f1b19bd9fb0a297f79f91f44e353c42396a0bdf91d0f1a",
-      "registryUrl": "https://registry.npmjs.org/vite-plugin-solid/2.11.14",
-      "selectionQuery": "https://registry.npmjs.org/vite-plugin-solid/latest",
-      "retrievedAt": "2026-10-29T23:27:23.376Z",
-      "dist": {
-        "tarball": "https://registry.npmjs.org/vite-plugin-solid/-/vite-plugin-solid-2.11.14.tgz",
-        "integrity": "sha512-7ZVBt8rpoyqmlwin2kRIUveaHoF6/kulY7gsnD+qFh4nS29V4OPAnw+ojoAspXIjObiL9o1xh9a/nTuYHm02Rw==",
-        "shasum": "acf7e61c3b052de7c178ad5a3109750cb5063691"
-      }
-    },
     "vite@8.3.5": {
       "name": "vite",
       "version": "8.3.5",
@@ -5761,69 +5086,6 @@
         "shasum": "1c519591a95e4d59e0cf2bf8919c06b1158485b3"
       }
     },
-    "@babel/core@7.28.5": {
-      "name": "@babel/core",
-      "version": "7.28.5",
-      "engines": {
-        "node": ">=6.9.0"
-      },
-      "dependencies": {
-        "debug": "^4.1.0",
-        "json5": "^2.2.3",
-        "semver": "^6.3.1",
-        "gensync": "^1.0.0-beta.2",
-        "@babel/types": "^7.28.5",
-        "@babel/parser": "^7.28.5",
-        "@babel/helpers": "^7.28.4",
-        "@babel/template": "^7.27.2",
-        "@babel/traverse": "^7.28.5",
-        "@babel/generator": "^7.28.5",
-        "@babel/code-frame": "^7.27.1",
-        "convert-source-map": "^2.0.0",
-        "@jridgewell/remapping": "^2.3.5",
-        "@babel/helper-module-transforms": "^7.28.3",
-        "@babel/helper-compilation-targets": "^7.27.2"
-      },
-      "license": "MIT",
-      "localManifest": "upstream/krds/raw/selected/@babel__core-7.28.5.json",
-      "sha256": "88f99f45c40ac3b1766fa892829fad9c0ad0fb591f3287c275c40b3a467354ff",
-      "registryUrl": "https://registry.npmjs.org/@babel/core/7.28.5",
-      "selectionQuery": "https://registry.npmjs.org/@babel/core/7.28.5",
-      "retrievedAt": "2026-10-29T23:30:51.066576+00:00",
-      "dist": {
-        "tarball": "https://registry.npmjs.org/@babel/core/-/core-7.28.5.tgz",
-        "integrity": "sha512-e7jT4DxYvIDLk1ZHmU/m/mB19rex9sv0c2ftBtjSBv+kVM/902eh0fINUzD7UwLLNR+jU585GxUJ8/EBfAM5fw==",
-        "shasum": "4c81b35e51e1b734f510c99b07dfbc7bbbb48f7e"
-      }
-    },
-    "@babel/preset-typescript@7.28.5": {
-      "name": "@babel/preset-typescript",
-      "version": "7.28.5",
-      "engines": {
-        "node": ">=6.9.0"
-      },
-      "peerDependencies": {
-        "@babel/core": "^7.0.0-0"
-      },
-      "dependencies": {
-        "@babel/plugin-syntax-jsx": "^7.27.1",
-        "@babel/helper-plugin-utils": "^7.27.1",
-        "@babel/helper-validator-option": "^7.27.1",
-        "@babel/plugin-transform-typescript": "^7.28.5",
-        "@babel/plugin-transform-modules-commonjs": "^7.27.1"
-      },
-      "license": "MIT",
-      "localManifest": "upstream/krds/raw/selected/@babel__preset-typescript-7.28.5.json",
-      "sha256": "422af8ed195064b6cc1b90fb9ef1d3e143ddfd374cb6edf6c8694130e81e781e",
-      "registryUrl": "https://registry.npmjs.org/@babel/preset-typescript/7.28.5",
-      "selectionQuery": "https://registry.npmjs.org/@babel/preset-typescript/7.28.5",
-      "retrievedAt": "2026-10-29T23:30:51.120089+00:00",
-      "dist": {
-        "tarball": "https://registry.npmjs.org/@babel/preset-typescript/-/preset-typescript-7.28.5.tgz",
-        "integrity": "sha512-+bQy5WOI2V6LJZpPVxY+yp66XdZ2yifu0Mc1aP5CQKgjn4QM5IN2i5fAZ4xKop47pr8rpVhiAeu+nDQa12C8+g==",
-        "shasum": "540359efa3028236958466342967522fd8f2a60c"
-      }
-    },
     "@internationalized/date@3.12.4": {
       "name": "@internationalized/date",
       "version": "3.12.4",
@@ -5901,418 +5163,6 @@
         "tarball": "https://registry.npmjs.org/@noma.to/qwik-testing-library/-/qwik-testing-library-1.7.1.tgz",
         "integrity": "sha512-cdZidd4ZQhWO6JurzkASanXH+P0X8oFEufNt9ZhOLOnX0J1WZ1Xfl1onoOETOTZgMEHETKfRcxEWDSbaBaA5iw==",
         "shasum": "1376d9664fb2c0074d0f7dd9bdf8b404c5e98e7f"
-      }
-    },
-    "@solidjs/babel-plugin@2.0.0-rc.19": {
-      "name": "@solidjs/babel-plugin",
-      "version": "2.0.0-rc.19",
-      "peerDependencies": {
-        "@tsrx/core": "0.1.63",
-        "@babel/core": "^7.20.12 || ^8.0.0"
-      },
-      "peerDependenciesMeta": {
-        "@tsrx/core": {
-          "optional": true
-        }
-      },
-      "dependencies": {
-        "parse5": "^7.1.2",
-        "@babel/types": "^7.20.7",
-        "html-entities": "2.3.3",
-        "@babel/plugin-syntax-jsx": "^7.18.6",
-        "@babel/helper-module-imports": "7.18.6"
-      },
-      "license": "MIT",
-      "gitHead": "d2323b077c7dda32ebced7843c2ce2b788a91e8d",
-      "localManifest": "upstream/krds/raw/selected/@solidjs__babel-plugin-2.0.0-rc.19.json",
-      "sha256": "0ae2ccb3379a91deba459e8648bf1f14418a23b72ae58fe4330e20a2c296dffb",
-      "registryUrl": "https://registry.npmjs.org/@solidjs/babel-plugin/2.0.0-rc.19",
-      "selectionQuery": "https://registry.npmjs.org/@solidjs/babel-plugin/2.0.0-rc.19",
-      "retrievedAt": "2026-10-29T23:30:51.056458+00:00",
-      "dist": {
-        "tarball": "https://registry.npmjs.org/@solidjs/babel-plugin/-/babel-plugin-2.0.0-rc.19.tgz",
-        "integrity": "sha512-DZTDg989Znh553C/emDjAJXNEe73G+8jYbLyq9kZSB5HV3bTb9yq2PY/qwfM+NiJIA8qRCVMkrW+XsAE+yO6kQ==",
-        "shasum": "fd9f2e987565136dd2c9f19659ce1c5ce6871383"
-      }
-    },
-    "@solidjs/compiler@2.0.0-rc.19": {
-      "name": "@solidjs/compiler",
-      "version": "2.0.0-rc.19",
-      "exports": {
-        ".": {
-          "types": "./types.d.ts",
-          "default": "./index.js",
-          "require": "./index.js"
-        }
-      },
-      "license": "MIT",
-      "gitHead": "d2323b077c7dda32ebced7843c2ce2b788a91e8d",
-      "localManifest": "upstream/krds/raw/selected/@solidjs__compiler-2.0.0-rc.19.json",
-      "sha256": "6feee2bde710eea151aee37be27b780a630ad3fc32b818a4ced0f23855f5f081",
-      "registryUrl": "https://registry.npmjs.org/@solidjs/compiler/2.0.0-rc.19",
-      "selectionQuery": "https://registry.npmjs.org/@solidjs/compiler/2.0.0-rc.19",
-      "retrievedAt": "2026-10-29T23:30:51.049943+00:00",
-      "dist": {
-        "tarball": "https://registry.npmjs.org/@solidjs/compiler/-/compiler-2.0.0-rc.19.tgz",
-        "integrity": "sha512-1ySojyE1/RXePyoWqm4nXxYWSdrJ4SoxAY8VF2Ac787zGkrme1PKq5fyE1tq/dJxdAAw6Tc2jgAJn0hyq3h9DA==",
-        "shasum": "2f54be1ecd81d39fcc648a694ae02b9013118d19"
-      }
-    },
-    "@solidjs/router@1.0.0": {
-      "name": "@solidjs/router",
-      "version": "1.0.0",
-      "peerDependencies": {
-        "solid-js": "^1.8.6"
-      },
-      "exports": {
-        ".": {
-          "solid": "./dist/index.jsx",
-          "default": "./dist/index.js"
-        }
-      },
-      "license": "MIT",
-      "localManifest": "upstream/krds/raw/selected/@solidjs__router-1.0.0.json",
-      "sha256": "f975a3edbffe7c4d2e8bc085194cc974b1fe7d11971f244bad3b5245b23a82c2",
-      "registryUrl": "https://registry.npmjs.org/@solidjs/router/1.0.0",
-      "selectionQuery": "https://registry.npmjs.org/@solidjs/router/1.0.0",
-      "retrievedAt": "2026-10-29T23:35:19.155625+00:00",
-      "dist": {
-        "tarball": "https://registry.npmjs.org/@solidjs/router/-/router-1.0.0.tgz",
-        "integrity": "sha512-cCSk1hvgCowiMa9bzzYWHiLu1U4E22+DfJe6/rOwAyECKrxc3jrd5QnoW3sDDJtW+e077cz/M67bPl3DqOBw1Q==",
-        "shasum": "9e4e5d6dbdeb725e8e4a9b5a3c7158c39fff096f"
-      }
-    },
-    "@solidjs/web@2.0.0-rc.19": {
-      "name": "@solidjs/web",
-      "version": "2.0.0-rc.19",
-      "engines": {
-        "node": ">=22.12.0"
-      },
-      "peerDependencies": {
-        "solid-js": "^2.0.0-rc.19"
-      },
-      "dependencies": {
-        "seroval": "1.7.0",
-        "seroval-plugins": "1.7.0"
-      },
-      "exports": {
-        ".": {
-          "deno": {
-            "types": "./types/index.d.ts",
-            "default": "./dist/server.js",
-            "observe": {
-              "types": "./types/index.d.ts",
-              "default": "./dist/server.observe.js"
-            },
-            "development": {
-              "types": "./types/index.d.ts",
-              "default": "./dist/server.dev.js"
-            }
-          },
-          "node": {
-            "types": "./types/index.d.ts",
-            "default": "./dist/server.js",
-            "observe": {
-              "types": "./types/index.d.ts",
-              "default": "./dist/server.observe.js"
-            },
-            "development": {
-              "types": "./types/index.d.ts",
-              "default": "./dist/server.dev.js"
-            }
-          },
-          "types": "./types/index.d.ts",
-          "worker": {
-            "types": "./types/index.d.ts",
-            "default": "./dist/server.js",
-            "observe": {
-              "types": "./types/index.d.ts",
-              "default": "./dist/server.observe.js"
-            },
-            "development": {
-              "types": "./types/index.d.ts",
-              "default": "./dist/server.dev.js"
-            }
-          },
-          "browser": {
-            "types": "./types/index.d.ts",
-            "default": "./dist/web.js",
-            "observe": {
-              "types": "./types/index.d.ts",
-              "default": "./dist/web.observe.js"
-            },
-            "development": {
-              "types": "./types/index.d.ts",
-              "default": "./dist/web.dev.js"
-            }
-          },
-          "default": "./dist/web.js",
-          "observe": {
-            "types": "./types/index.d.ts",
-            "default": "./dist/web.observe.js"
-          },
-          "development": {
-            "types": "./types/index.d.ts",
-            "default": "./dist/web.dev.js"
-          }
-        },
-        "./frames": {
-          "deno": {
-            "types": "./types/frames/server.d.ts",
-            "default": "./frames/dist/server.js",
-            "observe": {
-              "types": "./types/frames/server.d.ts",
-              "default": "./frames/dist/server.observe.js"
-            },
-            "development": {
-              "types": "./types/frames/server.d.ts",
-              "default": "./frames/dist/server.dev.js"
-            }
-          },
-          "node": {
-            "types": "./types/frames/server.d.ts",
-            "default": "./frames/dist/server.js",
-            "observe": {
-              "types": "./types/frames/server.d.ts",
-              "default": "./frames/dist/server.observe.js"
-            },
-            "development": {
-              "types": "./types/frames/server.d.ts",
-              "default": "./frames/dist/server.dev.js"
-            }
-          },
-          "types": "./types/frames/client.d.ts",
-          "worker": {
-            "types": "./types/frames/server.d.ts",
-            "default": "./frames/dist/server.js",
-            "observe": {
-              "types": "./types/frames/server.d.ts",
-              "default": "./frames/dist/server.observe.js"
-            },
-            "development": {
-              "types": "./types/frames/server.d.ts",
-              "default": "./frames/dist/server.dev.js"
-            }
-          },
-          "browser": {
-            "types": "./types/frames/client.d.ts",
-            "default": "./frames/dist/client.js",
-            "observe": {
-              "types": "./types/frames/client.d.ts",
-              "default": "./frames/dist/client.observe.js"
-            },
-            "development": {
-              "types": "./types/frames/client.d.ts",
-              "default": "./frames/dist/client.dev.js"
-            }
-          },
-          "default": "./frames/dist/client.js",
-          "observe": {
-            "types": "./types/frames/client.d.ts",
-            "default": "./frames/dist/client.observe.js"
-          },
-          "development": {
-            "types": "./types/frames/client.d.ts",
-            "default": "./frames/dist/client.dev.js"
-          }
-        },
-        "./storage": {
-          "types": "./storage/types/index.d.ts",
-          "default": "./storage/dist/storage.js"
-        },
-        "./types/*": "./types/*",
-        "./frames/wire": {
-          "types": "./types/frames/wire-tier.d.ts",
-          "default": "./frames/dist/wire.js"
-        },
-        "./jsx-runtime": {
-          "types": "./types/jsx.d.ts",
-          "default": "./dist/web.js"
-        },
-        "./frames/trace": {
-          "types": "./types/frames/trace-tier.d.ts",
-          "default": "./frames/dist/trace.js"
-        },
-        "./frames/assets": {
-          "types": "./types/frames/assets-tier.d.ts",
-          "default": "./frames/dist/assets.js"
-        },
-        "./frames/client": {
-          "types": "./types/frames/client.d.ts",
-          "default": "./frames/dist/client.js",
-          "observe": {
-            "types": "./types/frames/client.d.ts",
-            "default": "./frames/dist/client.observe.js"
-          },
-          "development": {
-            "types": "./types/frames/client.d.ts",
-            "default": "./frames/dist/client.dev.js"
-          }
-        },
-        "./frames/server": {
-          "types": "./types/frames/server.d.ts",
-          "default": "./frames/dist/server.js",
-          "observe": {
-            "types": "./types/frames/server.d.ts",
-            "default": "./frames/dist/server.observe.js"
-          },
-          "development": {
-            "types": "./types/frames/server.d.ts",
-            "default": "./frames/dist/server.dev.js"
-          }
-        },
-        "./serialization": {
-          "types": "./serialization/types/index.d.ts",
-          "default": "./serialization/dist/serialization.js"
-        },
-        "./frames/regions": {
-          "types": "./types/frames/regions-tier.d.ts",
-          "default": "./frames/dist/regions.js"
-        },
-        "./jsx-dev-runtime": {
-          "types": "./types/jsx.d.ts",
-          "default": "./dist/web.dev.js"
-        },
-        "./server-functions": {
-          "deno": {
-            "types": "./types/server-functions/server.d.ts",
-            "default": "./server-functions/dist/server.js",
-            "observe": {
-              "types": "./types/server-functions/server.d.ts",
-              "default": "./server-functions/dist/server.observe.js"
-            },
-            "development": {
-              "types": "./types/server-functions/server.d.ts",
-              "default": "./server-functions/dist/server.dev.js"
-            }
-          },
-          "node": {
-            "types": "./types/server-functions/server.d.ts",
-            "default": "./server-functions/dist/server.js",
-            "observe": {
-              "types": "./types/server-functions/server.d.ts",
-              "default": "./server-functions/dist/server.observe.js"
-            },
-            "development": {
-              "types": "./types/server-functions/server.d.ts",
-              "default": "./server-functions/dist/server.dev.js"
-            }
-          },
-          "types": "./types/server-functions/client.d.ts",
-          "worker": {
-            "types": "./types/server-functions/server.d.ts",
-            "default": "./server-functions/dist/server.js",
-            "observe": {
-              "types": "./types/server-functions/server.d.ts",
-              "default": "./server-functions/dist/server.observe.js"
-            },
-            "development": {
-              "types": "./types/server-functions/server.d.ts",
-              "default": "./server-functions/dist/server.dev.js"
-            }
-          },
-          "browser": {
-            "types": "./types/server-functions/client.d.ts",
-            "default": "./server-functions/dist/client.js",
-            "observe": {
-              "types": "./types/server-functions/client.d.ts",
-              "default": "./server-functions/dist/client.observe.js"
-            },
-            "development": {
-              "types": "./types/server-functions/client.d.ts",
-              "default": "./server-functions/dist/client.dev.js"
-            }
-          },
-          "default": "./server-functions/dist/client.js",
-          "observe": {
-            "types": "./types/server-functions/client.d.ts",
-            "default": "./server-functions/dist/client.observe.js"
-          },
-          "development": {
-            "types": "./types/server-functions/client.d.ts",
-            "default": "./server-functions/dist/client.dev.js"
-          }
-        },
-        "./performance-tracks": {
-          "deno": {
-            "types": "./performance-tracks/types/index.d.ts",
-            "default": "./performance-tracks/dist/performance-tracks.js"
-          },
-          "node": {
-            "types": "./performance-tracks/types/index.d.ts",
-            "default": "./performance-tracks/dist/performance-tracks.js"
-          },
-          "types": "./performance-tracks/types/index.d.ts",
-          "worker": {
-            "types": "./performance-tracks/types/index.d.ts",
-            "default": "./performance-tracks/dist/performance-tracks.js"
-          },
-          "browser": {
-            "types": "./performance-tracks/types/index.d.ts",
-            "default": "./performance-tracks/dist/performance-tracks.js",
-            "observe": {
-              "types": "./performance-tracks/types/index.d.ts",
-              "default": "./performance-tracks/dist/performance-tracks.observe.js"
-            },
-            "development": {
-              "types": "./performance-tracks/types/index.d.ts",
-              "default": "./performance-tracks/dist/performance-tracks.dev.js"
-            }
-          },
-          "default": "./performance-tracks/dist/performance-tracks.js",
-          "observe": {
-            "types": "./performance-tracks/types/index.d.ts",
-            "default": "./performance-tracks/dist/performance-tracks.observe.js"
-          },
-          "development": {
-            "types": "./performance-tracks/types/index.d.ts",
-            "default": "./performance-tracks/dist/performance-tracks.dev.js"
-          }
-        },
-        "./serialization/decode": {
-          "types": "./serialization/types/serializer-decode.d.ts",
-          "default": "./serialization/dist/decode.js"
-        },
-        "./server-functions/client": {
-          "types": "./types/server-functions/client.d.ts",
-          "default": "./server-functions/dist/client.js",
-          "observe": {
-            "types": "./types/server-functions/client.d.ts",
-            "default": "./server-functions/dist/client.observe.js"
-          },
-          "development": {
-            "types": "./types/server-functions/client.d.ts",
-            "default": "./server-functions/dist/client.dev.js"
-          }
-        },
-        "./server-functions/server": {
-          "types": "./types/server-functions/server.d.ts",
-          "default": "./server-functions/dist/server.js",
-          "observe": {
-            "types": "./types/server-functions/server.d.ts",
-            "default": "./server-functions/dist/server.observe.js"
-          },
-          "development": {
-            "types": "./types/server-functions/server.d.ts",
-            "default": "./server-functions/dist/server.dev.js"
-          }
-        },
-        "./server-functions/rich-args": {
-          "types": "./types/server-functions/rich-args.d.ts",
-          "default": "./server-functions/dist/rich-args.js"
-        }
-      },
-      "license": "MIT",
-      "gitHead": "d2323b077c7dda32ebced7843c2ce2b788a91e8d",
-      "localManifest": "upstream/krds/raw/selected/@solidjs__web-2.0.0-rc.19.json",
-      "sha256": "6ae5c25c00eb90ed281ccebc08c1790aae3ea52fedc091c3c0864be28c969931",
-      "registryUrl": "https://registry.npmjs.org/@solidjs/web/2.0.0-rc.19",
-      "selectionQuery": "https://registry.npmjs.org/@solidjs/web/2.0.0-rc.19",
-      "retrievedAt": "2026-10-29T23:28:14.001Z",
-      "dist": {
-        "tarball": "https://registry.npmjs.org/@solidjs/web/-/web-2.0.0-rc.19.tgz",
-        "integrity": "sha512-FTHxQ8aE+vSHWc1exWw2Y+Brb727I4hCiWi+Y0DURbaqCou8xjCTzn8uiPi7mwC1tqpKSWfkn1Iq1ya/Bl9vYQ==",
-        "shasum": "3ec6df83e5313601ba2b2f14e4ff1bcb2d62f250"
       }
     },
     "@testing-library/jest-dom@7.0.1": {
@@ -6828,114 +5678,6 @@
         "shasum": "39b646037dd50c14fb451e7e4cac58ed8b863f69"
       }
     },
-    "solid-js@2.0.0-rc.19": {
-      "name": "solid-js",
-      "version": "2.0.0-rc.19",
-      "engines": {
-        "node": ">=22.12.0"
-      },
-      "dependencies": {
-        "csstype": "^3.1.0",
-        "seroval": "1.7.0",
-        "seroval-plugins": "1.7.0",
-        "@solidjs/signals": "^2.0.0-rc.19"
-      },
-      "exports": {
-        ".": {
-          "deno": {
-            "types": "./types/index.d.ts",
-            "default": "./dist/server.js",
-            "observe": {
-              "types": "./types/index.d.ts",
-              "default": "./dist/server.observe.js"
-            },
-            "development": {
-              "types": "./types/index.d.ts",
-              "default": "./dist/server.dev.js"
-            }
-          },
-          "node": {
-            "types": "./types/index.d.ts",
-            "default": "./dist/server.js",
-            "observe": {
-              "types": "./types/index.d.ts",
-              "default": "./dist/server.observe.js"
-            },
-            "development": {
-              "types": "./types/index.d.ts",
-              "default": "./dist/server.dev.js"
-            }
-          },
-          "types": "./types/index.d.ts",
-          "worker": {
-            "types": "./types/index.d.ts",
-            "default": "./dist/server.js",
-            "observe": {
-              "types": "./types/index.d.ts",
-              "default": "./dist/server.observe.js"
-            },
-            "development": {
-              "types": "./types/index.d.ts",
-              "default": "./dist/server.dev.js"
-            }
-          },
-          "browser": {
-            "types": "./types/index.d.ts",
-            "default": "./dist/solid.js",
-            "observe": {
-              "types": "./types/index.d.ts",
-              "default": "./dist/solid.observe.js"
-            },
-            "development": {
-              "types": "./types/index.d.ts",
-              "default": "./dist/solid.dev.js"
-            }
-          },
-          "default": "./dist/solid.js",
-          "observe": {
-            "types": "./types/index.d.ts",
-            "default": "./dist/solid.observe.js"
-          },
-          "development": {
-            "types": "./types/index.d.ts",
-            "default": "./dist/solid.dev.js"
-          }
-        },
-        "./refresh": {
-          "types": "./types/refresh/index.d.ts",
-          "default": "./dist/refresh.js",
-          "development": {
-            "types": "./types/refresh/index.d.ts",
-            "default": "./dist/refresh.dev.js"
-          }
-        },
-        "./internal": {
-          "types": "./types/internal.d.ts",
-          "default": "./dist/internal.js"
-        },
-        "./attribution": {
-          "types": "./types/attribution.d.ts",
-          "default": "./dist/attribution.js"
-        },
-        "./package.json": "./package.json",
-        "./internal/container-trace": {
-          "types": "./types/client/container-trace.d.ts",
-          "default": "./dist/container-trace.js"
-        }
-      },
-      "license": "MIT",
-      "gitHead": "d2323b077c7dda32ebced7843c2ce2b788a91e8d",
-      "localManifest": "upstream/krds/raw/selected/solid-js-2.0.0-rc.19.json",
-      "sha256": "6c2346cbbbb2ef2340c7a5532893ac2c28dd5bbce157e86fa45b96825ede1a91",
-      "registryUrl": "https://registry.npmjs.org/solid-js/2.0.0-rc.19",
-      "selectionQuery": "https://registry.npmjs.org/solid-js/2.0.0-rc.19",
-      "retrievedAt": "2026-10-29T23:28:13.750Z",
-      "dist": {
-        "tarball": "https://registry.npmjs.org/solid-js/-/solid-js-2.0.0-rc.19.tgz",
-        "integrity": "sha512-tlA+rZT1n3XkuxW0sMIoRf/QpOa0H9N9ZDrZLQFueUkZp+hElG+EXWBojBYYi4lVBKV8l03RTNgv+lfVCYkp9w==",
-        "shasum": "14f954426f718643a08990c95f303c626ab1abf4"
-      }
-    },
     "svelte-check@4.7.7": {
       "name": "svelte-check",
       "version": "4.7.7",
@@ -7387,9 +6129,632 @@
       "status": "retrieved-registry-manifest",
       "selectionReason": "T04 common styles build tool; direct development dependency of @krds-native/styles, exact published version already present in the Yarn transitive resolution set."
     },
-    "astro@7.4.4": {
+    "@astrojs/check@0.9.12": {
+      "name": "@astrojs/check",
+      "version": "0.9.12",
+      "peerDependencies": {
+        "typescript": "^5.0.0 || ^6.0.0"
+      },
+      "dependencies": {
+        "kleur": "^4.1.5",
+        "yargs": "^18.2.0",
+        "chokidar": "^5.0.0",
+        "@astrojs/language-server": "^2.17.3"
+      },
+      "exports": {
+        ".": {
+          "default": "./dist/index.js",
+          "require": "./dist/index.js"
+        }
+      },
+      "license": "MIT",
+      "dist": {
+        "shasum": "f0f4106cd5f0888c478427dc63cc4a8be68f4398",
+        "tarball": "https://registry.npmjs.org/@astrojs/check/-/check-0.9.12.tgz",
+        "fileCount": 10,
+        "integrity": "sha512-hazpqxIfZWj2VhyPyR0pOEQ/IhFDM/2nIApL96zMXABdD8NrUKYDmhxTy7h+drTDl9MQG/Sd1ET/4amadVJUUA==",
+        "signatures": [
+          {
+            "sig": "MEUCIQD9Ib88wMNOnUHwu9Gzi5+fef+IC9tqEnkFvKKUGmdzWgIgL2QHgtpPjXZS7X1a405Izc6Qfo86OJgZsg8/Ff1VuqY=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          },
+          {
+            "sig": "MEUCIFPJDe8LX9+CDBJsqTUzVhw3JMgfHIYtiuzQCcqDIFAHAiEA9mhwK05FoTIKJXQDBDQTgy8GRW5tAcCpGxwd8BQSPjg=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "attestations": {
+          "url": "https://registry.npmjs.org/-/npm/v1/attestations/@astrojs%2fcheck@0.9.12",
+          "provenance": {
+            "predicateType": "https://slsa.dev/provenance/v1"
+          }
+        },
+        "unpackedSize": 15663
+      },
+      "localManifest": "compatibility/evidence/astrojs-check-0.9.12.json",
+      "sha256": "c3c1d82052a21360cfc7da6f68eac14912ea56c3941de9e319a0e9df65f2fad5",
+      "registryUrl": "https://registry.npmjs.org/@astrojs/check/0.9.12",
+      "selectionQuery": "https://registry.npmjs.org/@astrojs/check/latest",
+      "retrievedAt": "2026-11-01T00:17:25.580385+00:00",
+      "selectionReason": "Task1 approved Astro documentation pipeline; kept unchanged by the SolidJS docs migration (Node 24.18.0, TS 6.0.2)."
+    },
+    "marked@18.1.2": {
+      "name": "marked",
+      "version": "18.1.2",
+      "engines": {
+        "node": ">= 20"
+      },
+      "exports": {
+        ".": {
+          "types": "./lib/marked.d.ts",
+          "default": "./lib/marked.esm.js"
+        },
+        "./bin/marked": "./bin/marked.js",
+        "./package.json": "./package.json"
+      },
+      "license": "MIT",
+      "dist": {
+        "shasum": "358c831ed0c4278f97e517af6769e2f213b048ac",
+        "tarball": "https://registry.npmjs.org/marked/-/marked-18.1.2.tgz",
+        "fileCount": 12,
+        "integrity": "sha512-DfOnvLAQ6WYeWxWO1u4RyFOeqyHup6dks5PPqnoFiooU7ipRvidO/2j8plhAHIiZg574E9ZlzSjUiPMLAzFkgg==",
+        "signatures": [
+          {
+            "sig": "MEUCIQCYHOpEEqtoMfpyOGQQAsNyyZ9PDsAEpYB6S0zmfCqsJgIgQX+3cbomu5KG0alS0nmQHiJqXZz6ccznuhd/gF63orw=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          },
+          {
+            "sig": "MEUCIQC4GWvnL23jOZEc/SOkx38UZAFZEDe4fQnHBVoQKh5b/gIgMUtKI1NdBBtC2EttTu+U7XqXkdio/bo9ZV8NNPWVOTs=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "attestations": {
+          "url": "https://registry.npmjs.org/-/npm/v1/attestations/marked@18.1.2",
+          "provenance": {
+            "predicateType": "https://slsa.dev/provenance/v1"
+          }
+        },
+        "unpackedSize": 533908
+      },
+      "localManifest": "compatibility/evidence/marked-18.1.2.json",
+      "sha256": "06b252305362092ad2a6402dd8d3c4a80f022fc70ea12ce275c83a54b3746230",
+      "registryUrl": "https://registry.npmjs.org/marked/18.1.2",
+      "selectionQuery": "https://registry.npmjs.org/marked/latest",
+      "retrievedAt": "2026-11-01T00:17:25.580471+00:00",
+      "selectionReason": "Task1 approved Astro documentation pipeline; kept unchanged by the SolidJS docs migration (Node 24.18.0, TS 6.0.2)."
+    },
+    "solid-js@2.0.4": {
+      "name": "solid-js",
+      "version": "2.0.4",
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "dependencies": {
+        "seroval": "^1.8.0",
+        "seroval-plugins": "^1.8.0",
+        "@solidjs/signals": "^2.0.4"
+      },
+      "exports": {
+        ".": {
+          "deno": {
+            "types": "./types/index.d.ts",
+            "default": "./dist/server.js",
+            "observe": {
+              "types": "./types/index.d.ts",
+              "default": "./dist/server.observe.js"
+            },
+            "development": {
+              "types": "./types/index.d.ts",
+              "default": "./dist/server.dev.js"
+            }
+          },
+          "node": {
+            "types": "./types/index.d.ts",
+            "default": "./dist/server.js",
+            "observe": {
+              "types": "./types/index.d.ts",
+              "default": "./dist/server.observe.js"
+            },
+            "development": {
+              "types": "./types/index.d.ts",
+              "default": "./dist/server.dev.js"
+            }
+          },
+          "types": "./types/index.d.ts",
+          "worker": {
+            "types": "./types/index.d.ts",
+            "default": "./dist/server.js",
+            "observe": {
+              "types": "./types/index.d.ts",
+              "default": "./dist/server.observe.js"
+            },
+            "development": {
+              "types": "./types/index.d.ts",
+              "default": "./dist/server.dev.js"
+            }
+          },
+          "browser": {
+            "types": "./types/index.d.ts",
+            "default": "./dist/solid.js",
+            "observe": {
+              "types": "./types/index.d.ts",
+              "default": "./dist/solid.observe.js"
+            },
+            "development": {
+              "types": "./types/index.d.ts",
+              "default": "./dist/solid.dev.js"
+            }
+          },
+          "default": "./dist/solid.js",
+          "observe": {
+            "types": "./types/index.d.ts",
+            "default": "./dist/solid.observe.js"
+          },
+          "development": {
+            "types": "./types/index.d.ts",
+            "default": "./dist/solid.dev.js"
+          }
+        },
+        "./refresh": {
+          "types": "./types/refresh/index.d.ts",
+          "default": "./dist/refresh.js",
+          "development": {
+            "types": "./types/refresh/index.d.ts",
+            "default": "./dist/refresh.dev.js"
+          }
+        },
+        "./internal": {
+          "types": "./types/internal.d.ts",
+          "default": "./dist/internal.js"
+        },
+        "./attribution": {
+          "types": "./types/attribution.d.ts",
+          "default": "./dist/attribution.js"
+        },
+        "./package.json": "./package.json",
+        "./internal/container-trace": {
+          "types": "./types/client/container-trace.d.ts",
+          "default": "./dist/container-trace.js"
+        }
+      },
+      "license": "MIT",
+      "localManifest": "upstream/krds/raw/npm/solid-js@2.0.4.json",
+      "sha256": "507ab3336d6855ace8b57dca83543003201ef7dd09d87ffb6f5f05271b243de4",
+      "registryUrl": "https://registry.npmjs.org/solid-js/2.0.4",
+      "selectionQuery": "https://registry.npmjs.org/solid-js/latest",
+      "retrievedAt": "2026-12-05T16:35:53.046Z",
+      "dist": {
+        "tarball": "https://registry.npmjs.org/solid-js/-/solid-js-2.0.4.tgz",
+        "integrity": "sha512-RaBVDtzYGgQEAcMa9QgyT8UdzOayFgXJ1w1/f8vz7aoeF5tQDZwrHLfM1PDTIuprb8RdMWFGZwwyKCXtXEUX0w==",
+        "shasum": "6577a7ac8e10025bde151e69670276ca2dc36a95"
+      }
+    },
+    "@solidjs/web@2.0.4": {
+      "name": "@solidjs/web",
+      "version": "2.0.4",
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "peerDependencies": {
+        "solid-js": "^2.0.4"
+      },
+      "dependencies": {
+        "csstype": "^3.1.0",
+        "seroval": "^1.8.0",
+        "seroval-plugins": "^1.8.0"
+      },
+      "exports": {
+        ".": {
+          "deno": {
+            "types": "./types/index.d.ts",
+            "default": "./dist/server.js",
+            "observe": {
+              "types": "./types/index.d.ts",
+              "default": "./dist/server.observe.js"
+            },
+            "development": {
+              "types": "./types/index.d.ts",
+              "default": "./dist/server.dev.js"
+            }
+          },
+          "node": {
+            "types": "./types/index.d.ts",
+            "default": "./dist/server.js",
+            "observe": {
+              "types": "./types/index.d.ts",
+              "default": "./dist/server.observe.js"
+            },
+            "development": {
+              "types": "./types/index.d.ts",
+              "default": "./dist/server.dev.js"
+            }
+          },
+          "types": "./types/index.d.ts",
+          "worker": {
+            "types": "./types/index.d.ts",
+            "default": "./dist/server.js",
+            "observe": {
+              "types": "./types/index.d.ts",
+              "default": "./dist/server.observe.js"
+            },
+            "development": {
+              "types": "./types/index.d.ts",
+              "default": "./dist/server.dev.js"
+            }
+          },
+          "browser": {
+            "types": "./types/index.d.ts",
+            "default": "./dist/web.js",
+            "observe": {
+              "types": "./types/index.d.ts",
+              "default": "./dist/web.observe.js"
+            },
+            "development": {
+              "types": "./types/index.d.ts",
+              "default": "./dist/web.dev.js"
+            }
+          },
+          "default": "./dist/web.js",
+          "observe": {
+            "types": "./types/index.d.ts",
+            "default": "./dist/web.observe.js"
+          },
+          "development": {
+            "types": "./types/index.d.ts",
+            "default": "./dist/web.dev.js"
+          }
+        },
+        "./frames": {
+          "deno": {
+            "types": "./types/frames/server.d.ts",
+            "default": "./frames/dist/server.js",
+            "observe": {
+              "types": "./types/frames/server.d.ts",
+              "default": "./frames/dist/server.observe.js"
+            },
+            "development": {
+              "types": "./types/frames/server.d.ts",
+              "default": "./frames/dist/server.dev.js"
+            }
+          },
+          "node": {
+            "types": "./types/frames/server.d.ts",
+            "default": "./frames/dist/server.js",
+            "observe": {
+              "types": "./types/frames/server.d.ts",
+              "default": "./frames/dist/server.observe.js"
+            },
+            "development": {
+              "types": "./types/frames/server.d.ts",
+              "default": "./frames/dist/server.dev.js"
+            }
+          },
+          "types": "./types/frames/client.d.ts",
+          "worker": {
+            "types": "./types/frames/server.d.ts",
+            "default": "./frames/dist/server.js",
+            "observe": {
+              "types": "./types/frames/server.d.ts",
+              "default": "./frames/dist/server.observe.js"
+            },
+            "development": {
+              "types": "./types/frames/server.d.ts",
+              "default": "./frames/dist/server.dev.js"
+            }
+          },
+          "browser": {
+            "types": "./types/frames/client.d.ts",
+            "default": "./frames/dist/client.js",
+            "observe": {
+              "types": "./types/frames/client.d.ts",
+              "default": "./frames/dist/client.observe.js"
+            },
+            "development": {
+              "types": "./types/frames/client.d.ts",
+              "default": "./frames/dist/client.dev.js"
+            }
+          },
+          "default": "./frames/dist/client.js",
+          "observe": {
+            "types": "./types/frames/client.d.ts",
+            "default": "./frames/dist/client.observe.js"
+          },
+          "development": {
+            "types": "./types/frames/client.d.ts",
+            "default": "./frames/dist/client.dev.js"
+          }
+        },
+        "./storage": {
+          "types": "./storage/types/index.d.ts",
+          "default": "./storage/dist/storage.js"
+        },
+        "./types/*": "./types/*",
+        "./frames/wire": {
+          "types": "./types/frames/wire-tier.d.ts",
+          "default": "./frames/dist/wire.js"
+        },
+        "./jsx-runtime": {
+          "types": "./types/jsx.d.ts",
+          "default": "./dist/web.js"
+        },
+        "./frames/trace": {
+          "types": "./types/frames/trace-tier.d.ts",
+          "default": "./frames/dist/trace.js"
+        },
+        "./frames/assets": {
+          "types": "./types/frames/assets-tier.d.ts",
+          "default": "./frames/dist/assets.js"
+        },
+        "./frames/client": {
+          "types": "./types/frames/client.d.ts",
+          "default": "./frames/dist/client.js",
+          "observe": {
+            "types": "./types/frames/client.d.ts",
+            "default": "./frames/dist/client.observe.js"
+          },
+          "development": {
+            "types": "./types/frames/client.d.ts",
+            "default": "./frames/dist/client.dev.js"
+          }
+        },
+        "./frames/server": {
+          "types": "./types/frames/server.d.ts",
+          "default": "./frames/dist/server.js",
+          "observe": {
+            "types": "./types/frames/server.d.ts",
+            "default": "./frames/dist/server.observe.js"
+          },
+          "development": {
+            "types": "./types/frames/server.d.ts",
+            "default": "./frames/dist/server.dev.js"
+          }
+        },
+        "./serialization": {
+          "types": "./serialization/types/index.d.ts",
+          "default": "./serialization/dist/serialization.js"
+        },
+        "./frames/regions": {
+          "types": "./types/frames/regions-tier.d.ts",
+          "default": "./frames/dist/regions.js"
+        },
+        "./jsx-dev-runtime": {
+          "types": "./types/jsx.d.ts",
+          "default": "./dist/web.dev.js"
+        },
+        "./server-functions": {
+          "deno": {
+            "types": "./types/server-functions/server.d.ts",
+            "default": "./server-functions/dist/server.js",
+            "observe": {
+              "types": "./types/server-functions/server.d.ts",
+              "default": "./server-functions/dist/server.observe.js"
+            },
+            "development": {
+              "types": "./types/server-functions/server.d.ts",
+              "default": "./server-functions/dist/server.dev.js"
+            }
+          },
+          "node": {
+            "types": "./types/server-functions/server.d.ts",
+            "default": "./server-functions/dist/server.js",
+            "observe": {
+              "types": "./types/server-functions/server.d.ts",
+              "default": "./server-functions/dist/server.observe.js"
+            },
+            "development": {
+              "types": "./types/server-functions/server.d.ts",
+              "default": "./server-functions/dist/server.dev.js"
+            }
+          },
+          "types": "./types/server-functions/client.d.ts",
+          "worker": {
+            "types": "./types/server-functions/server.d.ts",
+            "default": "./server-functions/dist/server.js",
+            "observe": {
+              "types": "./types/server-functions/server.d.ts",
+              "default": "./server-functions/dist/server.observe.js"
+            },
+            "development": {
+              "types": "./types/server-functions/server.d.ts",
+              "default": "./server-functions/dist/server.dev.js"
+            }
+          },
+          "browser": {
+            "types": "./types/server-functions/client.d.ts",
+            "default": "./server-functions/dist/client.js",
+            "observe": {
+              "types": "./types/server-functions/client.d.ts",
+              "default": "./server-functions/dist/client.observe.js"
+            },
+            "development": {
+              "types": "./types/server-functions/client.d.ts",
+              "default": "./server-functions/dist/client.dev.js"
+            }
+          },
+          "default": "./server-functions/dist/client.js",
+          "observe": {
+            "types": "./types/server-functions/client.d.ts",
+            "default": "./server-functions/dist/client.observe.js"
+          },
+          "development": {
+            "types": "./types/server-functions/client.d.ts",
+            "default": "./server-functions/dist/client.dev.js"
+          }
+        },
+        "./performance-tracks": {
+          "deno": {
+            "types": "./performance-tracks/types/index.d.ts",
+            "default": "./performance-tracks/dist/performance-tracks.js"
+          },
+          "node": {
+            "types": "./performance-tracks/types/index.d.ts",
+            "default": "./performance-tracks/dist/performance-tracks.js"
+          },
+          "types": "./performance-tracks/types/index.d.ts",
+          "worker": {
+            "types": "./performance-tracks/types/index.d.ts",
+            "default": "./performance-tracks/dist/performance-tracks.js"
+          },
+          "browser": {
+            "types": "./performance-tracks/types/index.d.ts",
+            "default": "./performance-tracks/dist/performance-tracks.js",
+            "observe": {
+              "types": "./performance-tracks/types/index.d.ts",
+              "default": "./performance-tracks/dist/performance-tracks.observe.js"
+            },
+            "development": {
+              "types": "./performance-tracks/types/index.d.ts",
+              "default": "./performance-tracks/dist/performance-tracks.dev.js"
+            }
+          },
+          "default": "./performance-tracks/dist/performance-tracks.js",
+          "observe": {
+            "types": "./performance-tracks/types/index.d.ts",
+            "default": "./performance-tracks/dist/performance-tracks.observe.js"
+          },
+          "development": {
+            "types": "./performance-tracks/types/index.d.ts",
+            "default": "./performance-tracks/dist/performance-tracks.dev.js"
+          }
+        },
+        "./serialization/decode": {
+          "types": "./serialization/types/serializer-decode.d.ts",
+          "default": "./serialization/dist/decode.js"
+        },
+        "./server-functions/client": {
+          "types": "./types/server-functions/client.d.ts",
+          "default": "./server-functions/dist/client.js",
+          "observe": {
+            "types": "./types/server-functions/client.d.ts",
+            "default": "./server-functions/dist/client.observe.js"
+          },
+          "development": {
+            "types": "./types/server-functions/client.d.ts",
+            "default": "./server-functions/dist/client.dev.js"
+          }
+        },
+        "./server-functions/server": {
+          "types": "./types/server-functions/server.d.ts",
+          "default": "./server-functions/dist/server.js",
+          "observe": {
+            "types": "./types/server-functions/server.d.ts",
+            "default": "./server-functions/dist/server.observe.js"
+          },
+          "development": {
+            "types": "./types/server-functions/server.d.ts",
+            "default": "./server-functions/dist/server.dev.js"
+          }
+        },
+        "./server-functions/rich-args": {
+          "types": "./types/server-functions/rich-args.d.ts",
+          "default": "./server-functions/dist/rich-args.js"
+        }
+      },
+      "license": "MIT",
+      "localManifest": "upstream/krds/raw/npm/@solidjs__web@2.0.4.json",
+      "sha256": "3cd639b41ee56abd24e1cf18f1dc315021965dd08c4584a8f9f7f248a4a46de5",
+      "registryUrl": "https://registry.npmjs.org/@solidjs/web/2.0.4",
+      "selectionQuery": "https://registry.npmjs.org/@solidjs/web/latest",
+      "retrievedAt": "2026-12-05T16:35:53.046Z",
+      "dist": {
+        "tarball": "https://registry.npmjs.org/@solidjs/web/-/web-2.0.4.tgz",
+        "integrity": "sha512-E7bEnI/+z5Lj8fthibMbud8zXbdn5fc0/QJpC4kruxmVIwj/FyrkgiMVqfBmILjaYtKXD3QNEZCKyTV3agbH5A==",
+        "shasum": "84e128daba8b4f9a9fc3626b2c8dff73cc26a1ca"
+      }
+    },
+    "@solidjs/vite-plugin@3.0.1": {
+      "name": "@solidjs/vite-plugin",
+      "version": "3.0.1",
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "peerDependencies": {
+        "vite": "^8.0.0 || ^9.0.0",
+        "solid-js": "^2.0.0",
+        "@babel/core": "^7.23.3 || ^8.0.0",
+        "@solidjs/web": "^2.0.0",
+        "@solidjs/babel-plugin": "^2.0.0",
+        "@solidjs/start-devtools": "^1.0.0-next.2",
+        "@testing-library/jest-dom": "^5.16.6 || ^5.17.0 || ^6.0.0 || ^7.0.0"
+      },
+      "peerDependenciesMeta": {
+        "@babel/core": {
+          "optional": true
+        },
+        "@solidjs/babel-plugin": {
+          "optional": true
+        },
+        "@solidjs/start-devtools": {
+          "optional": true
+        },
+        "@testing-library/jest-dom": {
+          "optional": true
+        }
+      },
+      "dependencies": {
+        "vitefu": "^1.0.4",
+        "magic-string": "^0.30.21",
+        "merge-anything": "^5.1.7",
+        "@solidjs/compiler": "^2.0.0",
+        "@ampproject/remapping": "^2.3.0"
+      },
+      "exports": {
+        ".": {
+          "types": "./dist/types/src/index.d.ts",
+          "default": "./dist/esm/index.mjs"
+        },
+        "./virtual-modules": {
+          "types": "./virtual-modules.d.ts"
+        },
+        "./boundary-modules": {
+          "types": "./boundary-modules.d.ts"
+        }
+      },
+      "license": "MIT",
+      "localManifest": "upstream/krds/raw/npm/@solidjs__vite-plugin@3.0.1.json",
+      "sha256": "f8f8b139f94144f13645f38a47a6bb52c30d9dd7b8abc07b712f7c2eaeb79556",
+      "registryUrl": "https://registry.npmjs.org/@solidjs/vite-plugin/3.0.1",
+      "selectionQuery": "https://registry.npmjs.org/@solidjs/vite-plugin/latest",
+      "retrievedAt": "2026-12-05T16:35:53.046Z",
+      "dist": {
+        "tarball": "https://registry.npmjs.org/@solidjs/vite-plugin/-/vite-plugin-3.0.1.tgz",
+        "integrity": "sha512-dyRU4LJXhzEEgtF32AtUdjqaUuMVYTVLQvhYlT6HcYBvf10yIVmKgW9cg42b5YDxkl6BgAJ9o0OjUnAy3qKb9A==",
+        "shasum": "766d91e649ff82bdd328b8796dea0f715f58b670"
+      }
+    },
+    "@solidjs/compiler@2.0.3": {
+      "name": "@solidjs/compiler",
+      "version": "2.0.3",
+      "optionalDependencies": {
+        "@solidjs/compiler-darwin-x64": "2.0.3",
+        "@solidjs/compiler-wasm32-wasi": "2.0.3",
+        "@solidjs/compiler-darwin-arm64": "2.0.3",
+        "@solidjs/compiler-linux-x64-gnu": "2.0.3",
+        "@solidjs/compiler-win32-x64-msvc": "2.0.3",
+        "@solidjs/compiler-linux-arm64-gnu": "2.0.3"
+      },
+      "exports": {
+        ".": {
+          "types": "./types.d.ts",
+          "default": "./index.js",
+          "require": "./index.js"
+        }
+      },
+      "license": "MIT",
+      "localManifest": "upstream/krds/raw/npm/@solidjs__compiler@2.0.3.json",
+      "sha256": "aa32cc040bf5399466d5800160036e74ab39d62bf91750dd2ed0b6fc501fd2d8",
+      "registryUrl": "https://registry.npmjs.org/@solidjs/compiler/2.0.3",
+      "selectionQuery": "https://registry.npmjs.org/@solidjs/compiler/latest",
+      "retrievedAt": "2026-12-05T16:35:53.046Z",
+      "dist": {
+        "tarball": "https://registry.npmjs.org/@solidjs/compiler/-/compiler-2.0.3.tgz",
+        "integrity": "sha512-05CTYXgogEf1Ww7AXFRKbIhmev5RrEyEumBjqyubTD0015l26f6DySW8/pbkEcWIaSRzTtbE4usuMIOOugig/Q==",
+        "shasum": "1b5fbb5700983713d9c59c9d65c538fae0983d08"
+      }
+    },
+    "astro@7.4.14": {
       "name": "astro",
-      "version": "7.4.4",
+      "version": "7.4.14",
       "engines": {
         "npm": ">=9.6.5",
         "node": ">=22.23.4",
@@ -7404,58 +6769,58 @@
         }
       },
       "dependencies": {
-        "zod": "^4.6.6",
-        "clsx": "^2.1.1",
+        "mri": "^1.2.0",
+        "zod": "^4.6.7",
         "diff": "^9.0.0",
         "dset": "^3.1.4",
         "obug": "^3.0.0",
         "svgo": "^4.1.0",
-        "vite": "^8.3.5",
-        "shiki": "^4.5.0",
-        "cookie": "^2.0.1",
+        "vite": "^8.4.0",
+        "shiki": "^4.6.0",
+        "cookie": "^2.0.2",
         "mrmime": "^2.0.1",
-        "tinyps": "^0.5.0",
+        "tinyps": "^0.5.2",
         "verkit": "^0.5.0",
-        "vitefu": "^1.1.3",
-        "ci-info": "^4.4.0",
-        "devalue": "^6.0.2",
+        "vitefu": "^1.1.4",
+        "ci-info": "^4.5.0",
+        "devalue": "^6.0.4",
         "flattie": "^1.1.1",
         "fontace": "~0.4.1",
         "p-limit": "^7.3.3",
-        "p-queue": "^9.3.5",
+        "p-queue": "^10.0.0",
         "unifont": "^1.0.3",
         "magicast": "^0.5.5",
-        "rolldown": "^1.2.14",
+        "rolldown": "~1.3.4",
         "tinyclip": "^1.0.3",
-        "tinyexec": "^1.3.1",
+        "tinyexec": "^1.4.0",
         "piccolore": "^0.1.3",
         "picomatch": "^4.0.7",
         "smol-toml": "^1.9.1",
         "ultrahtml": "^1.7.0",
-        "unstorage": "^1.17.5",
+        "unstorage": "^1.17.6",
         "aria-query": "^5.3.2",
         "tinyglobby": "^0.2.17",
         "am-i-vibing": "^0.5.0",
-        "neotraverse": "^1.0.1",
+        "neotraverse": "^1.0.2",
         "xxhash-wasm": "^1.1.0",
         "get-tsconfig": "5.0.0-beta.6",
         "html-escaper": "3.0.3",
         "jsonc-parser": "^3.3.1",
-        "magic-string": "^1.4.3",
-        "yargs-parser": "^22.0.0",
-        "@clack/prompts": "^1.8.1",
+        "magic-string": "^1.4.5",
+        "@clack/prompts": "^1.9.0",
         "axobject-query": "^4.1.0",
         "github-slugger": "^2.0.0",
-        "es-module-lexer": "^3.0.3",
+        "es-module-lexer": "^3.0.5",
+        "@astrojs/runtime": "^0.1.3",
         "@oslojs/encoding": "^1.1.0",
-        "@astrojs/telemetry": "3.4.2",
+        "@astrojs/telemetry": "^3.4.2",
         "@capsizecss/unpack": "^4.0.1",
-        "@astrojs/compiler-rs": "^0.5.1",
-        "common-ancestor-path": "^2.0.0",
+        "@astrojs/compiler-rs": "^0.5.3",
         "http-cache-semantics": "^4.3.0",
         "package-manager-detector": "^1.9.0",
-        "@astrojs/internal-helpers": "0.13.0",
-        "@astrojs/markdown-satteri": "0.4.6"
+        "@astrojs/internal-helpers": "^0.13.3",
+        "@astrojs/markdown-satteri": "^0.4.10",
+        "@astrojs/vite-plugin-astro": "^0.1.4"
       },
       "exports": {
         ".": "./dist/index.js",
@@ -7525,187 +6890,197 @@
         "./assets/utils/inferRemoteSize.js": "./dist/assets/utils/remoteProbe.js"
       },
       "license": "MIT",
+      "localManifest": "upstream/krds/raw/npm/astro@7.4.14.json",
+      "sha256": "d825bfe19979e9435038f06859c4e56889de37e55a6a8b475b79e0bafdfb50a0",
+      "registryUrl": "https://registry.npmjs.org/astro/7.4.14",
+      "selectionQuery": "https://registry.npmjs.org/astro/latest",
+      "retrievedAt": "2026-12-05T17:38:52.269018Z",
       "dist": {
-        "shasum": "ea5d07926aac4e5eddb998869a924a42a3604de7",
-        "tarball": "https://registry.npmjs.org/astro/-/astro-7.4.4.tgz",
-        "fileCount": 1407,
-        "integrity": "sha512-e+BzhGCaIY/H1tV/BQPTbOPZVZ8wuu6+bbpc+3oSMH2UgoB1l9peSGASk6nswtYra9PO9OoMREhldKtQkZ5TVw==",
+        "shasum": "19a7db888ff44daa5b8d1071e10d9bfb046d3117",
+        "tarball": "https://registry.npmjs.org/astro/-/astro-7.4.14.tgz",
+        "fileCount": 1319,
+        "integrity": "sha512-sMmTJj1MqMUTp0XgV0Hiz9K1KQoS5nEzMNYNtUV23fMdExW0a10P1Z+Or8hm+znnEwcivHO5iuH1LwH6Gp+txg==",
         "signatures": [
           {
-            "sig": "MEUCIQCv6/a3XPqS+1B0hskFjZcyBVrvGpCPIblyTPtqi2TtKwIgemGLgHPLxme0ATZq+CdJ0NkHnAQfiUBc+291f4Ltzyo=",
+            "sig": "MEYCIQChWOhzeWUzRhvdf6iA2TOJxkS3jJ/VXGpOIv3F4Vjx4gIhAPCnpEqiwdcOCfTzLb9RO2U+g4x13P0dJdOfRWmO5sUw",
             "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
           },
           {
-            "sig": "MEQCIGA28WCPv4zvMyLVSl2RNZBTde9pgqj/9y36/7DpJmX9AiA2Ejcbwukd2oZrCQlukWhCeYZ549j0N+fQ55zIs9FWcg==",
+            "sig": "MEUCIF/ld2dYCCvGaRQvG7twvdd8kXWxkR8kcg/cDEr7Nf+aAiEAthcWXb24PjwmfpQP2n8L4QwKiHefIghz0/I6wTpAtTg=",
             "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
           }
         ],
         "attestations": {
-          "url": "https://registry.npmjs.org/-/npm/v1/attestations/astro@7.4.4",
+          "url": "https://registry.npmjs.org/-/npm/v1/attestations/astro@7.4.14",
           "provenance": {
             "predicateType": "https://slsa.dev/provenance/v1"
           }
         },
-        "unpackedSize": 3486318
-      },
-      "localManifest": "compatibility/evidence/astro-7.4.4.json",
-      "sha256": "0f99ed8767205cf12143d5d598a52b524ec59bd1267f690170e013c99c75a925",
-      "registryUrl": "https://registry.npmjs.org/astro/7.4.4",
-      "selectionQuery": "https://registry.npmjs.org/astro/7.4.4",
-      "retrievedAt": "2026-11-01T00:17:25.579950+00:00",
-      "selectionReason": "Task1 approved Astro documentation pipeline; native Solid 1, Node24.18.0 Vite8.3.5 TS6.0.2 unchanged."
+        "unpackedSize": 3017905
+      }
     },
-    "@astrojs/solid-js@7.1.2": {
+    "@astrojs/solid-js@8.0.0": {
       "name": "@astrojs/solid-js",
-      "version": "7.1.2",
+      "version": "8.0.0",
       "engines": {
         "node": ">=22.23.4"
       },
       "peerDependencies": {
-        "solid-js": "^1.9.13",
-        "solid-devtools": "^0.34.5"
-      },
-      "peerDependenciesMeta": {
-        "solid-devtools": {
-          "optional": true
-        }
+        "solid-js": "^2.0.0",
+        "@solidjs/web": "^2.0.0"
       },
       "dependencies": {
-        "vite": "^8.3.4",
-        "vitefu": "^1.1.3",
-        "vite-plugin-solid": "^2.11.14"
+        "vite": "^8.4.0",
+        "@solidjs/vite-plugin": "^3.0.1",
+        "@astrojs/internal-helpers": "^0.13.3",
+        "@astrojs/solid-js-renderer": "^0.2.0"
       },
       "exports": {
         ".": "./dist/index.js",
         "./client.js": "./dist/client.js",
         "./server.js": "./dist/server.js",
         "./package.json": "./package.json",
-        "./container-renderer": "./dist/container-renderer.js"
+        "./container-renderer": "./dist/container-renderer.js",
+        "./server-function-endpoint.js": "./dist/server-function-endpoint.js"
       },
       "license": "MIT",
+      "localManifest": "upstream/krds/raw/npm/@astrojs__solid-js@8.0.0.json",
+      "sha256": "37a8b2363f5941dfe271620e63076d56764a4d49dfa84fc3490cb2ff9dec9f99",
+      "registryUrl": "https://registry.npmjs.org/@astrojs/solid-js/8.0.0",
+      "selectionQuery": "https://registry.npmjs.org/@astrojs/solid-js/latest",
+      "retrievedAt": "2026-12-05T17:38:52.466563Z",
       "dist": {
-        "shasum": "25c6b9dcec9269bf9087d7d2082b9373d7c8aa0b",
-        "tarball": "https://registry.npmjs.org/@astrojs/solid-js/-/solid-js-7.1.2.tgz",
-        "fileCount": 15,
-        "integrity": "sha512-AXSXsB3t3EISa41A8QLsUhjqDtlKLXUHAirmCY1VKm1SIYJjj6gWvpAKjXhsxZSHxrxwmDH/7LR6+wM/5S7nkg==",
+        "shasum": "62f1570e2982501736a3d65dd85060de5bbd453e",
+        "tarball": "https://registry.npmjs.org/@astrojs/solid-js/-/solid-js-8.0.0.tgz",
+        "fileCount": 14,
+        "integrity": "sha512-mKnfcOR7lkArlBUGV8LdZ32Q+nCfh6eiAojW6ln0C+6uyg2xLLgfyvvu0b5xWv216KvfHqkDL8j0qEvc2kv13Q==",
         "signatures": [
           {
-            "sig": "MEUCIQCP61dw51Bgurynczm3UGQn5STB/N/hwZBWwGQ31cfl9wIgHpcEww3l1pxIIe6etAeiYCrwqpmaM8Rx7byOuVPQYBQ=",
+            "sig": "MEUCIA1c6TKJgVp+h0rdJsc+uIEcnO0vmyA6kSxn5LK9OQ0GAiEAhSqjO6vyS2B4DQ4gaZhSP3IEkeTsLZkJ4LknlvD7DmM=",
             "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
           },
           {
-            "sig": "MEYCIQCdNQv3nhxopTXaKHnw0Hm07Yc/AqsG2rAKaVOR9+CVeQIhAOCAPBdmHe/eUo71oC3cj7cWuzbJdZe71/Ixot2qaDEr",
+            "sig": "MEQCIHQgcFvIDtThaKX3PGn0T7Ic3C9UCP/BhJTKu2GCFAfLAiAcFXLnkkoiUbMGP1iAuYNXVzySJrbu/rtC13EL4N5SZA==",
             "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
           }
         ],
         "attestations": {
-          "url": "https://registry.npmjs.org/-/npm/v1/attestations/@astrojs%2fsolid-js@7.1.2",
+          "url": "https://registry.npmjs.org/-/npm/v1/attestations/@astrojs%2fsolid-js@8.0.0",
           "provenance": {
             "predicateType": "https://slsa.dev/provenance/v1"
           }
         },
-        "unpackedSize": 18576
-      },
-      "localManifest": "compatibility/evidence/astrojs-solid-js-7.1.2.json",
-      "sha256": "78318a87d7b98dd07d1145977264cd233b137482b013bd1fc06c9461ff0fe975",
-      "registryUrl": "https://registry.npmjs.org/@astrojs/solid-js/7.1.2",
-      "selectionQuery": "https://registry.npmjs.org/@astrojs/solid-js/latest",
-      "retrievedAt": "2026-11-01T00:17:25.580288+00:00",
-      "selectionReason": "Task1 approved Astro documentation pipeline; native Solid 1, Node24.18.0 Vite8.3.5 TS6.0.2 unchanged."
+        "unpackedSize": 19302
+      }
     },
-    "@astrojs/check@0.9.12": {
-      "name": "@astrojs/check",
-      "version": "0.9.12",
+    "vite@8.4.1": {
+      "name": "vite",
+      "version": "8.4.1",
+      "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+      },
       "peerDependencies": {
-        "typescript": "^5.0.0 || ^6.0.0"
+        "tsx": "^4.8.1",
+        "jiti": ">=1.21.0",
+        "less": "^4.0.0",
+        "sass": "^1.70.0",
+        "yaml": "^2.4.2",
+        "stylus": ">=0.54.8",
+        "terser": "^5.16.0",
+        "esbuild": "^0.27.0 || ^0.28.0",
+        "sugarss": "^5.0.0",
+        "@types/node": "^20.19.0 || >=22.12.0",
+        "sass-embedded": "^1.70.0",
+        "@vitejs/devtools": "^0.7.1 || ^0.8.0"
       },
-      "dependencies": {
-        "kleur": "^4.1.5",
-        "yargs": "^18.2.0",
-        "chokidar": "^5.0.0",
-        "@astrojs/language-server": "^2.17.3"
-      },
-      "exports": {
-        ".": {
-          "default": "./dist/index.js",
-          "require": "./dist/index.js"
+      "peerDependenciesMeta": {
+        "tsx": {
+          "optional": true
+        },
+        "jiti": {
+          "optional": true
+        },
+        "less": {
+          "optional": true
+        },
+        "sass": {
+          "optional": true
+        },
+        "yaml": {
+          "optional": true
+        },
+        "stylus": {
+          "optional": true
+        },
+        "terser": {
+          "optional": true
+        },
+        "esbuild": {
+          "optional": true
+        },
+        "sugarss": {
+          "optional": true
+        },
+        "@types/node": {
+          "optional": true
+        },
+        "sass-embedded": {
+          "optional": true
+        },
+        "@vitejs/devtools": {
+          "optional": true
         }
       },
-      "license": "MIT",
-      "dist": {
-        "shasum": "f0f4106cd5f0888c478427dc63cc4a8be68f4398",
-        "tarball": "https://registry.npmjs.org/@astrojs/check/-/check-0.9.12.tgz",
-        "fileCount": 10,
-        "integrity": "sha512-hazpqxIfZWj2VhyPyR0pOEQ/IhFDM/2nIApL96zMXABdD8NrUKYDmhxTy7h+drTDl9MQG/Sd1ET/4amadVJUUA==",
-        "signatures": [
-          {
-            "sig": "MEUCIQD9Ib88wMNOnUHwu9Gzi5+fef+IC9tqEnkFvKKUGmdzWgIgL2QHgtpPjXZS7X1a405Izc6Qfo86OJgZsg8/Ff1VuqY=",
-            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
-          },
-          {
-            "sig": "MEUCIFPJDe8LX9+CDBJsqTUzVhw3JMgfHIYtiuzQCcqDIFAHAiEA9mhwK05FoTIKJXQDBDQTgy8GRW5tAcCpGxwd8BQSPjg=",
-            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
-          }
-        ],
-        "attestations": {
-          "url": "https://registry.npmjs.org/-/npm/v1/attestations/@astrojs%2fcheck@0.9.12",
-          "provenance": {
-            "predicateType": "https://slsa.dev/provenance/v1"
-          }
-        },
-        "unpackedSize": 15663
-      },
-      "localManifest": "compatibility/evidence/astrojs-check-0.9.12.json",
-      "sha256": "c3c1d82052a21360cfc7da6f68eac14912ea56c3941de9e319a0e9df65f2fad5",
-      "registryUrl": "https://registry.npmjs.org/@astrojs/check/0.9.12",
-      "selectionQuery": "https://registry.npmjs.org/@astrojs/check/latest",
-      "retrievedAt": "2026-11-01T00:17:25.580385+00:00",
-      "selectionReason": "Task1 approved Astro documentation pipeline; native Solid 1, Node24.18.0 Vite8.3.5 TS6.0.2 unchanged."
-    },
-    "marked@18.1.2": {
-      "name": "marked",
-      "version": "18.1.2",
-      "engines": {
-        "node": ">= 20"
+      "dependencies": {
+        "postcss": "^8.5.34",
+        "rolldown": "~1.3.4",
+        "picomatch": "^4.0.7",
+        "tinyglobby": "^0.2.17",
+        "lightningcss": "^1.33.0"
       },
       "exports": {
-        ".": {
-          "types": "./lib/marked.d.ts",
-          "default": "./lib/marked.esm.js"
+        ".": "./dist/node/index.js",
+        "./client": {
+          "types": "./client.d.ts"
         },
-        "./bin/marked": "./bin/marked.js",
-        "./package.json": "./package.json"
+        "./types/*": {
+          "types": "./types/*"
+        },
+        "./internal": "./dist/node/internal.js",
+        "./package.json": "./package.json",
+        "./dist/client/*": "./dist/client/*",
+        "./module-runner": "./dist/node/module-runner.js",
+        "./types/internal/*": null
       },
       "license": "MIT",
+      "localManifest": "upstream/krds/raw/npm/vite@8.4.1.json",
+      "sha256": "ab04067bbd6b0cf3e9b40a84186c4a67c3b074e74dafe5a4bdbe25ad58c7f24b",
+      "registryUrl": "https://registry.npmjs.org/vite/8.4.1",
+      "selectionQuery": "https://registry.npmjs.org/vite/latest",
+      "retrievedAt": "2026-12-05T17:38:52.674944Z",
       "dist": {
-        "shasum": "358c831ed0c4278f97e517af6769e2f213b048ac",
-        "tarball": "https://registry.npmjs.org/marked/-/marked-18.1.2.tgz",
-        "fileCount": 12,
-        "integrity": "sha512-DfOnvLAQ6WYeWxWO1u4RyFOeqyHup6dks5PPqnoFiooU7ipRvidO/2j8plhAHIiZg574E9ZlzSjUiPMLAzFkgg==",
+        "shasum": "f0a2420d6965e21b7876d3076132ca93ac7d9e82",
+        "tarball": "https://registry.npmjs.org/vite/-/vite-8.4.1.tgz",
+        "fileCount": 39,
+        "integrity": "sha512-2bl8n3+GkKBKQQR8CZC+t+3NvjWCBNh9S0Dbfu7hr7+Jjeg71jcZk7uKF6mo8GZXjIws+Nl6jhvAfHUO320VuQ==",
         "signatures": [
           {
-            "sig": "MEUCIQCYHOpEEqtoMfpyOGQQAsNyyZ9PDsAEpYB6S0zmfCqsJgIgQX+3cbomu5KG0alS0nmQHiJqXZz6ccznuhd/gF63orw=",
+            "sig": "MEUCIHascKMhIIp8jgQxLasii/1BuF0n0Y+5DZj/N0BDORigAiEAk5mhslmW8a4o6IuXzcP0nmJRhVTIE76CcokkNHEBLAg=",
             "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
           },
           {
-            "sig": "MEUCIQC4GWvnL23jOZEc/SOkx38UZAFZEDe4fQnHBVoQKh5b/gIgMUtKI1NdBBtC2EttTu+U7XqXkdio/bo9ZV8NNPWVOTs=",
+            "sig": "MEUCIQDoG65DymRGGbTgliTZFJuKVxIOYvdKwVtI93Vu5W1R+QIgDKNNoZXqC5HEBpYVToBbvAJOESlGPN3v/hvYw8wtWQs=",
             "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
           }
         ],
         "attestations": {
-          "url": "https://registry.npmjs.org/-/npm/v1/attestations/marked@18.1.2",
+          "url": "https://registry.npmjs.org/-/npm/v1/attestations/vite@8.4.1",
           "provenance": {
             "predicateType": "https://slsa.dev/provenance/v1"
           }
         },
-        "unpackedSize": 533908
-      },
-      "localManifest": "compatibility/evidence/marked-18.1.2.json",
-      "sha256": "06b252305362092ad2a6402dd8d3c4a80f022fc70ea12ce275c83a54b3746230",
-      "registryUrl": "https://registry.npmjs.org/marked/18.1.2",
-      "selectionQuery": "https://registry.npmjs.org/marked/latest",
-      "retrievedAt": "2026-11-01T00:17:25.580471+00:00",
-      "selectionReason": "Task1 approved Astro documentation pipeline; native Solid 1, Node24.18.0 Vite8.3.5 TS6.0.2 unchanged."
+        "unpackedSize": 2577948
+      }
     }
   },
   "verification": {
@@ -7714,7 +7089,7 @@
     "selectedDirectPeers": "passed: 269 native-profile peer checks; no missing required peers; optional absent peers excluded",
     "installation": "pending-T01",
     "productionBuilds": "pending-later-tasks",
-    "verificationScope": "Seven stable target profiles and Solid2 production compiler profile. Preview Storybook is a separate pending candidate. No install, transitive lock resolution or runtime behavior was validated.",
+    "verificationScope": "Seven target profiles, including the SolidJS production compiler profile. No install, transitive lock resolution or runtime behavior was validated.",
     "verifiedAt": "2026-10-29T23:36:51.557406+00:00"
   }
 }

@@ -1,9 +1,10 @@
 import { afterEach, expect, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
-import { render } from 'solid-js/web';
-import type { JSX } from 'solid-js';
+import { render, type JSX } from '@solidjs/web';
 import '@unofficial-krds/styles/all.css';
-import * as K from '../src';
+import { BottomSheet } from '../src/components/bottom-sheet';
+import { Modal } from '../src/components/modal';
+const K = { BottomSheet, Modal };
 const cleanups: (() => void)[] = [];
 afterEach(() => { cleanups.splice(0).forEach(cleanup => cleanup()); });
 function mount(view: () => JSX.Element) { const host = document.createElement('div'); document.body.append(host); const dispose = render(view, host); cleanups.push(() => { dispose(); host.remove(); }); return host; }

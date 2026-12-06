@@ -1,8 +1,8 @@
 # Unofficial KRDS documentation
 
-This private documentation workspace uses a static Astro pipeline with one server-rendered and hydrated native Solid 1 app per document. The complete shell, search, home and rich article compose actual public KRDS components. The original 135 HTML paths and 609 source downloads remain preserved. The UI uses the public reset, original local Pretendard GOV fonts and supported light/forced-colors presentation. npm publication and release readiness remain separate gates.
+This private documentation workspace uses a static Astro pipeline with one server-rendered and hydrated native SolidJS app per document. The complete shell, search, home and rich article compose actual public KRDS components. The original 135 HTML paths and 609 source downloads remain preserved. The UI uses the public reset, original local Pretendard GOV fonts and supported light/forced-colors presentation. npm publication and release readiness remain separate gates.
 
-`build:local` runs source generation, original-path route generation and Astro build. `typecheck` runs Astro sync, the official `astro-check` CLI and Solid TSX `tsc`. `test:content` checks the parser, rich public server APIs and TSX types. `test:shell:browser` checks the real shell, keyboard search/menu coordination, FontFace loading, computed root/body/button sizes, 320px and 200% text, no-JS navigation, axe and download bytes in Chromium/WebKit. `test:pipeline` checks routes, public Solid SSR, immutable historical identities, the explicit current-input allowlist and actual failing Astro/TSX diagnostics. Generated routes, data and `.astro` cache are ignored; authored `.astro` imports remain workspace-policy checked. `tests/fixtures/vitepress-baseline.json` preserves the pre-migration 135 HTML paths, heading IDs, local href targets and all 609 source downloads.
+`build:local` runs source generation, original-path route generation and Astro build. `typecheck` runs Astro sync, the official `astro-check` CLI and SolidJS TSX `tsc`. `test:content` checks the parser, rich public server APIs and TSX types. `test:shell:browser` checks the real shell, keyboard search/menu coordination, FontFace loading, computed root/body/button sizes, 320px and 200% text, no-JS navigation, axe and download bytes in Chromium/WebKit. `test:pipeline` checks routes, public Solid SSR, immutable historical identities, the explicit current-input allowlist and actual failing Astro/TSX diagnostics. Generated routes, data and `.astro` cache are ignored; authored `.astro` imports remain workspace-policy checked. `tests/fixtures/vitepress-baseline.json` preserves the pre-migration 135 HTML paths, heading IDs, local href targets and all 609 source downloads.
 
 The seven source/build tests and current browser producer validate the Astro shell. Dependency provenance, exact emitted font assets and original bundled runtime notices are registered through the owning generators. Current-source snapshot changes must be explicitly added to `migration-current-inputs.json`, with exact before/after hashes and reasons in `migration-current-input-diff.json`.
 
@@ -15,7 +15,7 @@ node tools/yarn.mjs workspace @unofficial-krds/docs typecheck
 node apps/docs/scripts/serve.mjs
 ```
 
-The local server prints the docs address (port 49100 by default) and separate free ports for existing native fixture/Storybook outputs. It does not rebuild them. Qwik's real SSR/resume application must use its own server and first-event tests. Solid 2 has no supported native Storybook integration.
+The local server prints the docs address (port 49100 by default) and separate free ports for existing native fixture/Storybook outputs. It does not rebuild them. Qwik's real SSR/resume application must use its own server and first-event tests.
 
 With the selected local Playwright browser cache, the actual docs browser check is:
 
@@ -45,4 +45,4 @@ node tools/yarn.mjs workspace @unofficial-krds/docs exec node --test tests/artif
 
 `tools/refresh-docs-distribution.mjs` rebinds the explicit changed-current-input allowlist and exact emitted original fonts after a build; `generate:notices` then regenerates the linked legal sidecars. It never changes historical checkpoints or expands download paths. `tools/refresh-dependency-provenance.py` refreshes the current lock graph from original local Yarn cache manifests/licenses, preserves retained records and keeps unfetched platform packages explicitly unresolved.
 
-The compiler audit in `scripts/bundle-provenance.mjs` records actual client chunk packages and Astro’s inline island runtime under the ignored `.astro/` cache. The docs notice generator preserves the original Astro, Solid integration and Solid 1 license texts in the served `_legal` output. This audit adds no runtime network access.
+The compiler audit in `scripts/bundle-provenance.mjs` records actual client chunk packages and Astro’s inline island runtime under the ignored `.astro/` cache. The docs notice generator preserves the original Astro, SolidJS integration and SolidJS runtime license texts in the served `_legal` output. This audit adds no runtime network access.

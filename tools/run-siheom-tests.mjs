@@ -2,7 +2,7 @@ import {join} from 'node:path';
 import {readdir,readFile} from 'node:fs/promises';
 import {selectOptions} from './testing/selection.mjs';
 import {root,reportDirectory,writeReport,runSelected} from './testing/support.mjs';
-const directory=await reportDirectory('siheom');const report={kind:'siheom',mode:'pilot',results:[],unsupported:[{framework:'lit',reason:'No upstream native siheom adapter',alternative:'test:contract --framework lit'},{framework:'solid-next',reason:'Solid1 adapter peer does not cover exact Solid2 RC',alternative:'test:contract --framework solid-next'}]};
+const directory=await reportDirectory('siheom');const report={kind:'siheom',mode:'pilot',results:[],unsupported:[{framework:'lit',reason:'No upstream native siheom adapter',alternative:'test:contract --framework lit'},{framework:'solid',reason:'No upstream siheom adapter supports solid-js 2',alternative:'fixture-solid Vitest browser tests and test:contract --framework solid'}]};
 try {
   const options=selectOptions(process.argv.slice(2),'siheom');report.mode=options.probe?'probe':'pilot';
   for(const framework of options.frameworks) {

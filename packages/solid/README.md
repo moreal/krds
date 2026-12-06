@@ -1,6 +1,6 @@
 # @unofficial-krds/solid
 
-Solid 1 components for the 54 web components of KRDS, the Korean government design system. This is an unofficial, independent project. For Solid 2, see `@unofficial-krds/solid-next`.
+SolidJS components for the 54 web components of KRDS, the Korean government design system. This is an unofficial, independent project.
 
 ## Install
 
@@ -13,7 +13,7 @@ mkdir -p /tmp/krds && for name in contracts tokens styles solid; do node tools/y
 npm install /tmp/krds/{contracts,tokens,styles,solid}.tgz
 ```
 
-Peer dependency: `solid-js@^1.9.18`.
+Peer dependencies: `solid-js@^2.0.4` and `@solidjs/web@^2.0.4`.
 
 ## Use
 
@@ -31,7 +31,6 @@ export const Consent = () => (
 - Content goes in `children` and JSX props. Callbacks use the names in the props tables, such as `onCheckedChange`.
 - `Switch` has the same name as the `solid-js` control-flow component. Import one of them under another name if you use both.
 - To change the locale, wrap the app in `KrdsProvider` (`locale`, `direction`, `ownerDocument`). Import it from the root or `@unofficial-krds/solid/provider`.
-- Do not use this package and `@unofficial-krds/solid-next` in the same app.
 - Each component has a guide in the [component guides](https://moreal.github.io/krds/components/) (in Korean).
 
 **License.** Code written for this project is MIT licensed, Copyright (c) 2026 Lee Dogeon. KRDS material and fonts keep their original terms. See [LICENSE.md](LICENSE.md) and [ATTRIBUTION.md](ATTRIBUTION.md). This is not an official KRDS or government distribution.

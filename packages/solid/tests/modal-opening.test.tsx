@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { createSignal } from 'solid-js';
-import { render } from 'solid-js/web';
-import { Modal } from '../src';
+import { render } from '@solidjs/web';
+import { Modal } from '../src/components/modal';
 test('pointer opener wins over an unrelated prior focused control in WebKit', async () => {
     const host = document.createElement('div');
     document.body.append(host);

@@ -1,6 +1,6 @@
 # 설치하기 {#로컬에서-시작하기}
 
-Unofficial KRDS는 KRDS를 React, Vue, Svelte, Angular, Lit, Qwik, Solid 컴포넌트로 구현한 비공식 프로젝트입니다. 공식 KRDS가 아닙니다.
+Unofficial KRDS는 KRDS를 React, Vue, Svelte, Angular, Lit, Qwik, SolidJS 컴포넌트로 구현한 비공식 프로젝트입니다. 공식 KRDS가 아닙니다.
 
 패키지는 아직 npm에 게시하지 않았습니다. 저장소에서 패키지를 빌드하고 tarball로 묶어 앱에 설치합니다.
 
@@ -15,7 +15,7 @@ node tools/yarn.mjs install --immutable
 node tools/yarn.mjs nx run krds-react:build
 ```
 
-`react` 자리에 `vue`, `svelte`, `angular`, `lit`, `qwik`, `solid`, `solid-next` 중 하나를 넣습니다. 공유 패키지 `contracts`, `tokens`, `styles`도 함께 빌드됩니다.
+`react` 자리에 `vue`, `svelte`, `angular`, `lit`, `qwik`, `solid` 중 하나를 넣습니다. 공유 패키지 `contracts`, `tokens`, `styles`도 함께 빌드됩니다.
 
 ## 앱에 설치하기 {#로컬-패키지-파일-검사}
 
@@ -170,7 +170,7 @@ export const Notifications = component$(() => {
 });
 ```
 
-**Solid**
+**SolidJS**
 
 ```tsx
 import { createSignal } from 'solid-js';
@@ -190,8 +190,6 @@ export function Notifications() {
 }
 ```
 
-Solid 2 미리보기 패키지 `@unofficial-krds/solid-next`에는 Toggle switch가 없습니다. 제공하는 컴포넌트는 [프레임워크 호환성](../compatibility/)에 있습니다.
-
 프레임워크마다 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크별 콘텐츠와 이벤트](../compatibility/#native-content-and-event-transport)에 정리되어 있습니다.
 
 ## 로케일 바꾸기 {#set-the-locale}
@@ -200,7 +198,7 @@ Solid 2 미리보기 패키지 `@unofficial-krds/solid-next`에는 Toggle switch
 
 | 프레임워크 | 지정 방법 |
 | --- | --- |
-| React, Vue, Svelte, Qwik, Solid | 앱을 `<KrdsProvider locale="en-US">`로 감쌉니다. `KrdsProvider`는 패키지 루트에서 가져옵니다. |
+| React, Vue, Svelte, Qwik, SolidJS | 앱을 `<KrdsProvider locale="en-US">`로 감쌉니다. `KrdsProvider`는 패키지 루트에서 가져옵니다. |
 | Angular | `providers`에 `provideKrds({ locale: 'en-US' })`를 넣습니다. |
 | Lit | 요소마다 `locale="en-US"`와 `dir="rtl"` 속성을 씁니다. |
 

@@ -12,7 +12,7 @@ export function SkipLinkExample(){return <><K.SkipLink links={[{id:'main',label:
 export function MainMenuExample(){return <K.MainMenu items={[...links,{id:'apply',label:'신청',children:[{id:'new',label:'신규 신청',href:'/local/apply'}]}]}/>;}
 export function BreadcrumbExample(){return <K.Breadcrumb home={home} items={[{id:'apply',label:'신청',href:'/local/apply'}]} currentItem={{id:'detail',label:'신청 상세'}} omitCurrent={false}/>;}
 export function SideNavigationExample(){return <K.SideNavigation title="신청 안내" items={links} currentId="home"/>;}
-export function InPageNavigationExample(){return <><K.InPageNavigation sections={[{id:'example-overview',label:'개요'}]}/><section id="example-overview" tabIndex={-1}><h2>개요</h2></section></>;}
+export function InPageNavigationExample(){return <><K.InPageNavigation sections={[{id:'example-overview',label:'개요'}]}/><section id="example-overview" tabindex={-1}><h2>개요</h2></section></>;}
 export function PaginationExample(){return <K.Pagination pageCount={12} hrefForPage={page=>`/local/results?page=${page}`}/>;}
 export function StructuredListExample(){return <K.StructuredList title="신청 공고" items={[{id:'one',title:'예제 공고',href:'/local/notice',metadata:[{label:'마감일',value:null}]}]}/>;}
 export function CriticalAlertExample(){return <K.CriticalAlert urgency="high" label="긴급 안내" message="예제 서비스 점검 중입니다."/>;}

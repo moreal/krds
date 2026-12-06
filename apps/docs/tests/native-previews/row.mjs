@@ -14,8 +14,8 @@ const RESET = '초기화';
 const invariant = new Set(['critical-alert', 'header']);
 const benignFailure = text => /ERR_ABORTED|cancelled|Load request cancelled|interrupted/i.test(text ?? '');
 // Stable renderer markers inside normalized module IDs; a preview carrying another family's renderer fails.
-const renderers = { react: /node_modules\/\.store\/react-dom-/, svelte: /node_modules\/\.store\/svelte-(npm|virtual)-/, vue: /node_modules\/\.store\/@vue-runtime-dom-/, angular: /node_modules\/\.store\/@angular-core-/, lit: /node_modules\/\.store\/lit-html-/, qwik: /node_modules\/\.store\/(@qwik\.dev-core|@builder\.io-qwik)-/, solid: /node_modules\/\.store\/solid-js-npm-1\./, 'solid-next': /node_modules\/\.store\/solid-js-npm-2\./ };
-const packageDirs = ['react', 'solid', 'svelte', 'vue', 'angular', 'lit', 'qwik', 'solid-next'];
+const renderers = { react: /node_modules\/\.store\/react-dom-/, svelte: /node_modules\/\.store\/svelte-(npm|virtual)-/, vue: /node_modules\/\.store\/@vue-runtime-dom-/, angular: /node_modules\/\.store\/@angular-core-/, lit: /node_modules\/\.store\/lit-html-/, qwik: /node_modules\/\.store\/(@qwik\.dev-core|@builder\.io-qwik)-/, solid: /node_modules\/\.store\/solid-js-npm-/ };
+const packageDirs = ['react', 'solid', 'svelte', 'vue', 'angular', 'lit', 'qwik'];
 
 /** Attach collectors to a page: console/page errors and every request with its final state. */
 export function instrument(page) {
@@ -119,99 +119,89 @@ export async function runRow({ browser, browserName, origin, entry, manifest, re
     await demo.scrollIntoViewIfNeeded();
     assert.equal((await demo.locator('.native-demo-frameworks > [role="tablist"] > [role="tab"][aria-selected="true"] .native-demo-framework-name').textContent()).trim(), entry.label, 'framework tab binding');
     assert.equal((await page.locator('.native-demo-package').textContent()).replace(/\s+/g, ' ').trim(), `${entry.package} ${entry.packageVersion}`, 'displayed package identity');
-    if (entry.status === 'unavailable') {
-      await page.waitForTimeout(400);
-      assert.equal(await demo.locator('iframe').count(), 0, 'unavailable row loads no frame');
-      assert.equal(await demo.getByRole('button', { name: RESET }).count(), 0, 'unavailable row has no Reset');
-      assert.equal((await demo.getByRole('status').first().textContent()).trim(), entry.reason, 'unavailable reason shown');
-      assert.deepEqual(log.requests.filter(r => r.url.includes('/krds/previews/')).map(r => r.url), [], 'unavailable row requests no runtime');
-      row.unavailable = { reason: entry.reason };
-      await shot('unavailable', demo);
-    } else {
-      const item = acceptance.get(entry.acceptanceId);
-      assert.ok(item && item.componentId === entry.componentId && item.classification === entry.classification, `acceptance ${entry.acceptanceId}`);
-      Object.assign(row, { acceptanceId: entry.acceptanceId, classification: entry.classification, artifactSha256: entry.artifactSha256, observableOutcome: item.observableOutcome });
-      assert.equal(manifest.sha256, entry.artifactSha256, 'registry artifact hash equals deployed manifest bytes');
-      row.identity = moduleIdentity(entry, manifest, [...acceptance.values()].map(i => i.componentId));
-      await waitReady(page);
-      row.readyMs = Date.now() - started;
-      const iframe = demo.locator('iframe');
-      assert.equal(await iframe.count(), 1, 'one native frame');
-      assert.equal(await iframe.getAttribute('sandbox'), 'allow-scripts allow-same-origin', 'sandbox');
-      const src = new URL(await iframe.getAttribute('src'));
-      const expected = new URL(entry.entryUrl, origin);
-      assert.equal(src.pathname, expected.pathname, 'entry document');
-      for (const [k, v] of expected.searchParams) assert.equal(src.searchParams.get(k), v, `entry query ${k}`);
-      assert.equal(src.searchParams.get('framework'), entry.framework); assert.equal(src.searchParams.get('componentId'), entry.componentId); assert.equal(src.searchParams.get('exampleId'), entry.exampleId);
-      const token = src.searchParams.get('token');
-      assert.match(token ?? '', /^[0-9a-f]{32}$/, 'runtime token');
-      const height = parseFloat(await iframe.evaluate(n => n.style.height));
-      assert.ok(height >= frameFloor(entry) && height <= 1200, `frame height ${height} (registry minHeight ${entry.minHeight})`);
-      // Selected source binding: registry ↔ manifest binding ↔ displayed bytes ↔ downloadable bytes.
-      const example = entry.sources.find(s => s.role === 'example') ?? entry.sources[0];
-      const bindings = manifest.bindings.filter(b => b.componentId === entry.componentId && b.exampleId === entry.exampleId);
-      for (const s of entry.sources) {
-        const b = bindings.find(x => x.sourcePath === s.path);
-        assert.ok(b && b.sha256 === s.sha256 && b.symbolOrBranch === s.symbolOrBranch, `manifest binding for ${s.path}`);
-        const bytes = await (await page.request.get(origin + s.downloadUrl)).body();
-        assert.equal(sha256(bytes), s.sha256, `download bytes for ${s.path}`);
-        for (const excerpt of s.excerpts ?? []) {
-          const extract = await (await page.request.get(origin + excerpt.downloadUrl)).body();
-          assert.equal(sha256(extract), excerpt.sha256, `excerpt bytes for ${s.path}`);
-        }
-        if (s === example) row.sourceBytes = bytes;
+    assert.equal(entry.status, 'playable', 'every registry row is playable');
+    const item = acceptance.get(entry.acceptanceId);
+    assert.ok(item && item.componentId === entry.componentId && item.classification === entry.classification, `acceptance ${entry.acceptanceId}`);
+    Object.assign(row, { acceptanceId: entry.acceptanceId, classification: entry.classification, artifactSha256: entry.artifactSha256, observableOutcome: item.observableOutcome });
+    assert.equal(manifest.sha256, entry.artifactSha256, 'registry artifact hash equals deployed manifest bytes');
+    row.identity = moduleIdentity(entry, manifest, [...acceptance.values()].map(i => i.componentId));
+    await waitReady(page);
+    row.readyMs = Date.now() - started;
+    const iframe = demo.locator('iframe');
+    assert.equal(await iframe.count(), 1, 'one native frame');
+    assert.equal(await iframe.getAttribute('sandbox'), 'allow-scripts allow-same-origin', 'sandbox');
+    const src = new URL(await iframe.getAttribute('src'));
+    const expected = new URL(entry.entryUrl, origin);
+    assert.equal(src.pathname, expected.pathname, 'entry document');
+    for (const [k, v] of expected.searchParams) assert.equal(src.searchParams.get(k), v, `entry query ${k}`);
+    assert.equal(src.searchParams.get('framework'), entry.framework); assert.equal(src.searchParams.get('componentId'), entry.componentId); assert.equal(src.searchParams.get('exampleId'), entry.exampleId);
+    const token = src.searchParams.get('token');
+    assert.match(token ?? '', /^[0-9a-f]{32}$/, 'runtime token');
+    const height = parseFloat(await iframe.evaluate(n => n.style.height));
+    assert.ok(height >= frameFloor(entry) && height <= 1200, `frame height ${height} (registry minHeight ${entry.minHeight})`);
+    // Selected source binding: registry ↔ manifest binding ↔ displayed bytes ↔ downloadable bytes.
+    const example = entry.sources.find(s => s.role === 'example') ?? entry.sources[0];
+    const bindings = manifest.bindings.filter(b => b.componentId === entry.componentId && b.exampleId === entry.exampleId);
+    for (const s of entry.sources) {
+      const b = bindings.find(x => x.sourcePath === s.path);
+      assert.ok(b && b.sha256 === s.sha256 && b.symbolOrBranch === s.symbolOrBranch, `manifest binding for ${s.path}`);
+      const bytes = await (await page.request.get(origin + s.downloadUrl)).body();
+      assert.equal(sha256(bytes), s.sha256, `download bytes for ${s.path}`);
+      for (const excerpt of s.excerpts ?? []) {
+        const extract = await (await page.request.get(origin + excerpt.downloadUrl)).body();
+        assert.equal(sha256(extract), excerpt.sha256, `excerpt bytes for ${s.path}`);
       }
-      assert.equal(await demo.locator('.native-demo-download a').getAttribute('href'), example.downloadUrl, 'shown source is the example file');
-      // Ranged example: excerpts (exact range bytes) by default, full file only behind "전체 파일 보기".
-      const display = expectedSourceDisplay(example, row.sourceBytes);
-      const source = demo.locator('.native-demo-source');
-      assert.deepEqual(await source.locator('pre code').allTextContents(), display.map(d => d.text), 'displayed source equals selected bytes/excerpts');
-      assert.deepEqual(await source.locator('.native-demo-excerpt > figcaption').allTextContents(), display.flatMap(d => d.label ? [d.label] : []), 'excerpt labels');
-      row.source = { path: example.path, symbolOrBranch: example.symbolOrBranch, sha256: example.sha256, entryUrl: entry.entryUrl };
-      const fullBytes = row.sourceBytes; delete row.sourceBytes;
-      let frame = await frameOf(page);
-      await frame.waitForSelector('[data-preview-return]');
-      row.initial = await observe(frame);
-      await shot('initial');
-      const frameDup = await duplicateIds(frame), shellDup = await duplicateIds(page);
-      assert.deepEqual(frameDup, [], 'duplicate IDs in preview'); assert.deepEqual(shellDup, [], 'duplicate IDs in shell');
-      const media = await frame.evaluate(absent => window.__krdsDeep.all('img').filter(i => !absent.includes(new URL(i.src, location.href).pathname)).filter(i => !/error/.test(i.dataset.krdsState ?? '')).filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src), entry.absentReferences ?? []);
-      // Images the native component itself marks as its error state (Image's load-failure specimen) are exempt; their requests still face the network rules.
-      assert.deepEqual(media, [], 'every preview image resolved');
-      const beforeAction = Date.now();
-      let changed = null;
-      await exercise(frame, scenarioKey(entry), { note: n => Object.assign(row.notes ??= {}, n), acceptance: acceptance.get(entry.acceptanceId), changed: async () => { changed = await observe(frame); await shot('changed'); } });
-      if (!changed) { changed = await observe(frame); if (entry.classification === 'interactive') await shot('changed'); }
-      row.action = changed;
-      row.actionChanged = stable(changed) !== stable(row.initial);
-      // critical-alert's acceptance outcome is that the notice cannot be dismissed: its action proves invariance.
-      if (entry.classification === 'interactive' && !invariant.has(entry.componentId)) assert.ok(row.actionChanged, 'interactive action must change observable state');
-      if (entry.framework === 'qwik') row.qrlRequestsAfterAction = log.requests.filter(r => r.at >= beforeAction && r.url.includes('/krds/previews/qwik/')).map(r => new URL(r.url).pathname);
-      // Escape inside a native overlay is not hijacked by the shell.
-      if (['modal', 'bottom-sheet'].includes(entry.componentId)) assert.equal(new URL(page.url()).searchParams.get('framework'), entry.framework);
-      // Reset: fresh token, same deterministic baseline.
-      await demo.getByRole('button', { name: RESET }).click();
-      await page.waitForFunction(old => { const f = document.querySelector('.native-demo iframe'); return f && f.getAttribute('src') !== old; }, src.href);
-      await waitReady(page);
-      const resetSrc = new URL(await iframe.getAttribute('src'));
-      assert.notEqual(resetSrc.searchParams.get('token'), token, 'reset uses a fresh token');
-      frame = await frameOf(page);
-      await frame.waitForSelector('[data-preview-return]');
-      row.reset = await observe(frame);
-      await shot('reset');
-      assert.equal(stable(row.reset), stable(row.initial), 'reset returns to initial baseline');
-      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no page overflow');
-      // The on-demand full file is checked last: activating a shell control moves page focus (and
-      // scroll) out of the frame, which must not precede the initial/reset baselines or scenarios.
-      if (example.excerpts?.length) {
-        await demo.getByRole('tab', { name: '코드', exact: true }).click();
-        await source.getByRole('button', { name: '전체 파일 보기' }).click();
-        await expect.poll(() => source.locator('pre code').count(), { message: 'full file opens on demand' }).toBe(display.length + 1);
-        assert.equal(await source.locator('pre code').last().textContent(), fullBytes.toString(), 'full file equals downloaded bytes');
-      }
-      row.screenshots = shots;
+      if (s === example) row.sourceBytes = bytes;
     }
-    const files = manifest ? new Set(manifest.files.map(f => f.path)) : null;
+    assert.equal(await demo.locator('.native-demo-download a').getAttribute('href'), example.downloadUrl, 'shown source is the example file');
+    // Ranged example: excerpts (exact range bytes) by default, full file only behind "전체 파일 보기".
+    const display = expectedSourceDisplay(example, row.sourceBytes);
+    const source = demo.locator('.native-demo-source');
+    assert.deepEqual(await source.locator('pre code').allTextContents(), display.map(d => d.text), 'displayed source equals selected bytes/excerpts');
+    assert.deepEqual(await source.locator('.native-demo-excerpt > figcaption').allTextContents(), display.flatMap(d => d.label ? [d.label] : []), 'excerpt labels');
+    row.source = { path: example.path, symbolOrBranch: example.symbolOrBranch, sha256: example.sha256, entryUrl: entry.entryUrl };
+    const fullBytes = row.sourceBytes; delete row.sourceBytes;
+    let frame = await frameOf(page);
+    await frame.waitForSelector('[data-preview-return]');
+    row.initial = await observe(frame);
+    await shot('initial');
+    const frameDup = await duplicateIds(frame), shellDup = await duplicateIds(page);
+    assert.deepEqual(frameDup, [], 'duplicate IDs in preview'); assert.deepEqual(shellDup, [], 'duplicate IDs in shell');
+    const media = await frame.evaluate(absent => window.__krdsDeep.all('img').filter(i => !absent.includes(new URL(i.src, location.href).pathname)).filter(i => !/error/.test(i.dataset.krdsState ?? '')).filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src), entry.absentReferences ?? []);
+    // Images the native component itself marks as its error state (Image's load-failure specimen) are exempt; their requests still face the network rules.
+    assert.deepEqual(media, [], 'every preview image resolved');
+    const beforeAction = Date.now();
+    let changed = null;
+    await exercise(frame, scenarioKey(entry), { note: n => Object.assign(row.notes ??= {}, n), acceptance: acceptance.get(entry.acceptanceId), changed: async () => { changed = await observe(frame); await shot('changed'); } });
+    if (!changed) { changed = await observe(frame); if (entry.classification === 'interactive') await shot('changed'); }
+    row.action = changed;
+    row.actionChanged = stable(changed) !== stable(row.initial);
+    // critical-alert's acceptance outcome is that the notice cannot be dismissed: its action proves invariance.
+    if (entry.classification === 'interactive' && !invariant.has(entry.componentId)) assert.ok(row.actionChanged, 'interactive action must change observable state');
+    if (entry.framework === 'qwik') row.qrlRequestsAfterAction = log.requests.filter(r => r.at >= beforeAction && r.url.includes('/krds/previews/qwik/')).map(r => new URL(r.url).pathname);
+    // Escape inside a native overlay is not hijacked by the shell.
+    if (['modal', 'bottom-sheet'].includes(entry.componentId)) assert.equal(new URL(page.url()).searchParams.get('framework'), entry.framework);
+    // Reset: fresh token, same deterministic baseline.
+    await demo.getByRole('button', { name: RESET }).click();
+    await page.waitForFunction(old => { const f = document.querySelector('.native-demo iframe'); return f && f.getAttribute('src') !== old; }, src.href);
+    await waitReady(page);
+    const resetSrc = new URL(await iframe.getAttribute('src'));
+    assert.notEqual(resetSrc.searchParams.get('token'), token, 'reset uses a fresh token');
+    frame = await frameOf(page);
+    await frame.waitForSelector('[data-preview-return]');
+    row.reset = await observe(frame);
+    await shot('reset');
+    assert.equal(stable(row.reset), stable(row.initial), 'reset returns to initial baseline');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no page overflow');
+    // The on-demand full file is checked last: activating a shell control moves page focus (and
+    // scroll) out of the frame, which must not precede the initial/reset baselines or scenarios.
+    if (example.excerpts?.length) {
+      await demo.getByRole('tab', { name: '코드', exact: true }).click();
+      await source.getByRole('button', { name: '전체 파일 보기' }).click();
+      await expect.poll(() => source.locator('pre code').count(), { message: 'full file opens on demand' }).toBe(display.length + 1);
+      assert.equal(await source.locator('pre code').last().textContent(), fullBytes.toString(), 'full file equals downloaded bytes');
+    }
+    const files = new Set(manifest.files.map(f => f.path));
     const absent = entry.absentReferences ?? [];
     const network = unexpectedNetwork(log, { origin, framework: entry.framework, files, absent });
     if (absent.length) row.absentReferences = absent;

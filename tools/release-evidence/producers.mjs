@@ -3,11 +3,13 @@ import {readFile,readdir,realpath,stat} from 'node:fs/promises';
 import {resolve,join,relative,dirname} from 'node:path';
 import {createHash} from 'node:crypto';
 import {validateStep,nodeCommand,producerEnvironment} from './receipts.mjs';
-import {validateCIResultBinding,validateCapturedNative,validateCapturedSiheom,validateCapturedPreview} from './ci-outputs.mjs';
+import {validateCIResultBinding,validateCapturedNative,validateCapturedSiheom} from './ci-outputs.mjs';
 import {patternProducer,patternArtifactRoots,validatePatternStdout,validatePatternResultBinding} from './patterns.mjs';
 export {patternProducer,validatePatternStdout,validatePatternResultBinding} from './patterns.mjs';
-export {prepareCIOutputs,retainCIOutputs,validateCIResultBinding,validateCapturedNative,validateCapturedSiheom,validateCapturedPreview} from './ci-outputs.mjs';
+export {prepareCIOutputs,retainCIOutputs,validateCIResultBinding,validateCapturedNative,validateCapturedSiheom} from './ci-outputs.mjs';
 export const stable=['solid','react','svelte','vue','lit','qwik','angular'];
+// Lit and SolidJS have no upstream siheom adapter (compatibility/testing.json unsupportedOrSeparate).
+export const siheomFrameworks=stable.filter(id=>!['lit','solid'].includes(id));
 export const hash=value=>createHash('sha256').update(value).digest('hex');
 export const blocked=message=>Object.assign(new Error(message),{code:'EVIDENCE_BLOCKED'});
 const requireFact=(value,message)=>{if(!value)throw blocked(message);};
@@ -24,7 +26,7 @@ export async function readRef(root,ref){
 }
 export async function ref(root,path){const value=await bytes(root,path);return {path:relative(await realpath(root),await realpath(resolve(root,path))),bytes:value.length,sha256:hash(value)};}
 export function parsePatterns(raw,framework){
- requireFact([...stable,'solid-next'].includes(framework),'Unknown native framework');const rows=Array.isArray(raw)?raw:raw?.results;requireFact(Array.isArray(rows)&&rows.length>=15,'Empty/filtered native pattern execution');
+ requireFact(stable.includes(framework),'Unknown native framework');const rows=Array.isArray(raw)?raw:raw?.results;requireFact(Array.isArray(rows)&&rows.length>=15,'Empty/filtered native pattern execution');
  const producer=stable.includes(framework)?patternProducer(framework):null;
  for(const row of rows)requireFact(row&&typeof row==='object'&&(producer?.statusRows?row.status==='passed':row.passed===true||row.ok===true||row.pass===true)&&['passed','ok','pass'].every(key=>row[key]===undefined||row[key]===true)&&(row.status===undefined||row.status==='passed')&&row.skipped!==true&&row.executed!==false&&(row.exitCode===undefined||row.exitCode===0)&&!row.error&&!row.failure&&(!row.errors||Array.isArray(row.errors)&&row.errors.length===0)&&(!row.external||Array.isArray(row.external)&&row.external.length===0),`Native pattern failed/unexecuted: ${row?.id??row?.name}`);
  const cases=patternCases.map((id,index)=>{const [pattern,name]=id.split('/');const found=rows.filter(row=>producer?.statusRows?framework==='qwik'?row.name===producer.caseNames[index]:row.id===id:row.id===`pattern-${pattern}-${name}`||row.name===id||row.pattern===pattern&&row.id===name);requireFact(found.length===1,`Missing/duplicate actual binding case ${id}`);return id;});
@@ -64,13 +66,12 @@ export function parseReview(text,scope,metadataDecision){
 function approvedReview(text,scope,review){const parsed=parseReview(text,scope,review.decision);requireFact(parsed.approved&&review.decision&&parsed.decision.subject===review.subject&&identical(parsed.decision.findings,review.findings)&&parsed.decision.sourceInventorySha256===review.sourceInventory?.sha256&&parsed.decision.sourceFingerprint===review.sourceFingerprint,'Missing or inconsistent current scoped verdict/findings/source subject');return parsed;}
 const omit=new Set(['node_modules','dist','public','.git','.nx','.angular','.vite','.svelte-kit','.cache','__screenshots__','test-results']);
 export function sourceRoots(kind,frameworks=stable){
- requireFact(['patterns','documentation','preview','ci','manualAccessibility','independentReview'].includes(kind),'Unknown producer source kind');
+ requireFact(['patterns','documentation','ci','manualAccessibility','independentReview'].includes(kind),'Unknown producer source kind');
  const common=['tools','tests','packages/test-contracts','package.json','.yarnrc.yml','.yarn/releases','yarn.lock','compatibility/toolchain.json','compatibility/frameworks.json','compatibility/testing.json'];
  if(kind==='patterns')return [...common,'packages/test-contracts/src/patterns','examples/pattern-specs','docs/patterns',...frameworks.flatMap(id=>[`packages/${id}/src`,`packages/${id}/examples/patterns`,`apps/fixture-${id}/src`,`apps/fixture-${id}/scripts`,`apps/fixture-${id}/tests`,`apps/fixture-${id}/public`,`apps/storybook-${id}/src`,...(stable.includes(id)?patternProducer(id).rootScripts:[])])];
  if(kind==='manualAccessibility')return [...sourceRoots('patterns',frameworks),'docs/reviews','compliance/project-identity.json'];
  if(kind==='independentReview')return [...sourceRoots('ci',frameworks),'docs/reviews'];
  if(kind==='documentation')return [...common,'apps/docs','catalog','specs','compliance'];
- if(kind==='preview')return [...common,'packages/solid-next','apps/fixture-solid-next','catalog/fixture-cases.json','tools/run-contract-tests.mjs','tools/testing'];
  if(kind==='ci')return [...common,'tools/ci','.github/workflows','package.json','nx.json','packages','apps','tests','catalog','compliance'];
  return [...common,'docs/reviews','compliance/project-identity.json'];
 }
@@ -80,7 +81,7 @@ export async function inventory(root,roots,{outputs=false}={}){
 }
 export async function validateInventory(root,record,roots,options){const current=await inventory(root,roots,options);requireFact(identical(record,current),'Complete source/artifact inventory is stale or incomplete');return current;}
 export function candidateBinding(kind,candidate,scopes){
- const scope=['patterns','manualAccessibility'].includes(kind)?'stable':kind==='preview'?'preview':'all';
+ const scope=['patterns','manualAccessibility'].includes(kind)?'stable':'all';
  if(scope!=='all'){requireFact(scopes?.[scope],'Missing accepted scoped source/artifact binding');return {sourceCommit:candidate.sourceCommit,lockfileSha256:candidate.lockfileSha256,scope,sourceFingerprint:scopes[scope].sourceFingerprint,artifactSetSha256:scopes[scope].artifactSetSha256};}
  return {sourceCommit:candidate.sourceCommit,lockfileSha256:candidate.lockfileSha256,scope,sourceFingerprint:candidate.sourceFingerprint,repositorySourceSha256:candidate.repositorySourceSha256,artifactManifestSha256:candidate.artifactManifestSha256};
 }
@@ -94,17 +95,14 @@ export function recipe(kind,framework){
  if(kind==='patterns'){const producer=patternProducer(framework);return producer.statusRows?['tools/release-evidence/patterns-browser.mjs',framework]:['tools/yarn.mjs','workspace',`@unofficial-krds/fixture-${framework}`,'exec','node','scripts/patterns-browser.mjs'];}
  if(kind==='docs-tests')return ['tools/yarn.mjs','workspace','@unofficial-krds/docs','test'];
  if(kind==='docs-browser')return ['tools/release-evidence/docs-browser.mjs'];
- if(kind==='preview-contracts')return ['tools/yarn.mjs','test:contract','--framework','solid-next'];
- if(kind==='preview-types')return ['tools/yarn.mjs','workspace','@unofficial-krds/solid-next','typecheck'];
- if(kind==='preview-build')return ['tools/yarn.mjs','workspace','@unofficial-krds/solid-next','build:local'];
  if(kind.startsWith('ci:contracts:')||kind.startsWith('ci:stories:')){const [,tool,id,mode]=kind.split(':');requireFact(stable.includes(id)&&['pilot','catalog'].includes(mode),'Unknown CI native matrix recipe');return ['tools/yarn.mjs',tool==='contracts'?'test:contract':'test:stories','--framework',id,...(mode==='catalog'?['--catalog']:[])];}
- if(kind.startsWith('ci:siheom:')){const id=kind.split(':')[2];requireFact(stable.includes(id)&&id!=='lit','Unsupported siheom adapter');return ['tools/yarn.mjs','test:siheom','--framework',id];}
+ if(kind.startsWith('ci:siheom:')){const id=kind.split(':')[2];requireFact(siheomFrameworks.includes(id),'Unsupported siheom adapter');return ['tools/yarn.mjs','test:siheom','--framework',id];}
  const ci={install:['tools/yarn.mjs','install','--immutable'],workspace:['tools/yarn.mjs','verify:workspace'],catalog:['tools/yarn.mjs','verify:catalog'],coverage:['tools/yarn.mjs','verify:coverage'],selection:['tools/ci/selection.mjs','--full'],targets:['tools/ci/run-targets.mjs'],affected:['tools/ci/check-affected.mjs'],cache:['tools/ci/verify-cache.mjs']};
  requireFact(kind.startsWith('ci:')&&ci[kind.slice(3)],'Unknown capture recipe');return ci[kind.slice(3)];
 }
 async function step(root,receipt,kind,framework,environment={}){return validateStep(receipt,{baseRoot:root,expectedCommand:nodeCommand(root,recipe(kind,framework),{...producerEnvironment(root,kind,framework),...environment})});}
 export async function parseDocsMetadata(root,metadata){
- requireFact(metadata.webEntryCount===54&&exact(metadata.stableFrameworks,stable)&&exact(metadata.previewFrameworks,['solid-next']),'Docs exact 54/seven/native-preview metadata missing');
+ requireFact(metadata.webEntryCount===54&&exact(metadata.stableFrameworks,stable),'Docs exact 54/seven native metadata missing');
  requireFact(metadata.sourceInputs?.length>60&&metadata.distributedSources?.length>0,'Missing docs source/download inventories');
  for(const input of metadata.sourceInputs)requireFact(hash(await bytes(root,input.path))===input.sha256,`Docs source input stale ${input.path}`);
  for(const id of stable){const mapped=new Set(metadata.examples.filter(row=>row.framework===id&&row.status==='compiler-checked'&&row.publicPackageConsumption===true).flatMap(row=>row.componentIds));requireFact(mapped.size===54,`Docs ${id} full compiler mapping missing`);}
@@ -127,7 +125,7 @@ async function validateManualSupport(root,observation){
 export async function inspectReleaseEvidence(root,name,index,candidate,scopes={}){
  try{
   requireFact(index?.schemaVersion===3&&index.reports?.[name],'Missing canonical v3 evidence index/ref');
-  const report=JSON.parse(await readRef(root,index.reports[name]));const expected=candidateBinding(name,candidate,scopes);const frameworks=name==='preview'?['solid-next']:stable;
+  const report=JSON.parse(await readRef(root,index.reports[name]));const expected=candidateBinding(name,candidate,scopes);const frameworks=stable;
   await validateEnvelope(root,report,name,expected,frameworks);const paths=[index.reports[name].path];
   if(name==='patterns'){
    requireFact(exact(report.rows?.map(row=>row.framework),stable),'Every seven native composition producers required');
@@ -146,16 +144,14 @@ export async function inspectReleaseEvidence(root,name,index,candidate,scopes={}
    validateReviewer(report.review,'release');requireFact(identical(report.review.sourceInventory,report.sourceBefore),'Release independent review source inventory incomplete');requireFact(report.review.sourceFingerprint===expected.sourceFingerprint&&report.review.artifactManifestSha256===expected.artifactManifestSha256,'Independent review candidate differs');for(const source of report.review.sources)requireFact(hash(await bytes(root,source.path))===source.sha256,'Independently reviewed source changed');approvedReview((await readRef(root,report.review.report)).toString(),'release',report.review);requireFact(exact(report.checks?.map(row=>row.id),['native-boundaries','catalog-completeness','actual-tarballs','licenses','ssr','user-flows']),'Missing substantive independent release review checks');for(const row of report.checks)requireFact(row.passed===true&&row.observations?.length&&row.observations.every(nonempty)&&row.evidence?.length,'Independent review observations/artifact references missing');for(const row of report.checks)for(const proof of row.evidence)await readRef(root,proof);
   }else if(name==='ci'){
    requireFact(report.ci?.provider==='github-actions'&&/^[0-9]+$/u.test(report.ci.runId)&&/^[0-9]+$/u.test(report.ci.attempt)&&report.ci.sourceSha===expected.sourceCommit&&nonempty(report.ci.workflow),'Actual CI workflow/run/source identity missing');
-   const requiredRecipes=[...['install','workspace','catalog','coverage','selection','targets','affected','cache'].map(id=>`ci:${id}`),...stable.flatMap(id=>['contracts','stories'].flatMap(tool=>['pilot','catalog'].map(mode=>`ci:${tool}:${id}:${mode}`))),...stable.filter(id=>id!=='lit').map(id=>`ci:siheom:${id}`)];requireFact(exact(report.steps?.map(row=>row.recipe),requiredRecipes),'Actual CI execution recipes missing/duplicate/extra');
+   const requiredRecipes=[...['install','workspace','catalog','coverage','selection','targets','affected','cache'].map(id=>`ci:${id}`),...stable.flatMap(id=>['contracts','stories'].flatMap(tool=>['pilot','catalog'].map(mode=>`ci:${tool}:${id}:${mode}`))),...siheomFrameworks.map(id=>`ci:siheom:${id}`)];requireFact(exact(report.steps?.map(row=>row.recipe),requiredRecipes),'Actual CI execution recipes missing/duplicate/extra');
    const captures=new Map();for(const item of report.steps??[]){const capture=await validateCapture(root,item.capture,report,expected,item.recipe,item.execution);await step(root,item.execution,item.recipe);captures.set(item.recipe,capture);let submitted;if(item.recipe==='ci:selection')submitted=report.selection;else if(item.recipe==='ci:targets')submitted=report.targets;else if(item.recipe==='ci:cache')submitted=report.cache;else if(item.recipe==='ci:affected')submitted=report.affected;else if(item.recipe.startsWith('ci:contracts:')||item.recipe.startsWith('ci:stories:')){const [,tool,framework,mode]=item.recipe.split(':');submitted=report.nativeResults?.find(row=>row.framework===framework&&row.tool===tool&&row.mode===mode)?.report;}else if(item.recipe.startsWith('ci:siheom:'))submitted=report.siheom?.find(row=>row.framework===item.recipe.split(':')[2])?.report;await validateCIResultBinding(root,capture,submitted);}
    for(const id of ['install','workspace','catalog','coverage','selection','targets','affected','cache'])await step(root,report.steps?.find(row=>row.recipe===`ci:${id}`)?.execution,`ci:${id}`);
    for(const id of stable)for(const tool of ['contracts','stories'])for(const mode of ['pilot','catalog']){const key=`ci:${tool}:${id}:${mode}`;await step(root,report.steps?.find(row=>row.recipe===key)?.execution,key);const run=report.nativeResults?.find(row=>row.framework===id&&row.tool===tool&&row.mode===mode);requireFact(run,'Missing actual native pilot/catalog result');const data=JSON.parse(await readRef(root,run.report));const count=tool==='contracts'?(mode==='pilot'?10:315):(mode==='pilot'?6:344);const catalog=JSON.parse(await bytes(root,tool==='contracts'?(mode==='pilot'?'catalog/fixture-cases.json':'catalog/full-catalog-scenarios.json'):(mode==='pilot'?'catalog/story-cases.json':'catalog/full-catalog-stories.json')));const identities=catalog.cases.map(row=>tool==='contracts'?`${id} ${row.componentId}/${row.caseId}`:row.id);await validateCapturedNative(root,captures.get(key),run.report,{framework:id,tool,mode,count,identities});}
-   for(const id of stable.filter(id=>id!=='lit')){const key=`ci:siheom:${id}`;await step(root,report.steps?.find(row=>row.recipe===key)?.execution,key);const entry=report.siheom?.find(row=>row.framework===id);requireFact(entry,'Missing actual native siheom report');await validateCapturedSiheom(root,captures.get(key),entry.report,id);}
+   for(const id of siheomFrameworks){const key=`ci:siheom:${id}`;await step(root,report.steps?.find(row=>row.recipe===key)?.execution,key);const entry=report.siheom?.find(row=>row.framework===id);requireFact(entry,'Missing actual native siheom report');await validateCapturedSiheom(root,captures.get(key),entry.report,id);}
    const selection=JSON.parse(await readRef(root,report.selection)),results=JSON.parse(await readRef(root,report.targets));requireFact(selection.scope?.mode==='full'||selection.mode==='full'||selection.full===true,'CI selection is not full');
-   let groups=0;for(const channel of ['stable','preview'])for(const target of ['lint','typecheck','test','build','contract','siheom','storybook-build','stories']){const expected=selection.targets[target].filter(id=>selection[`${channel}Projects`].includes(id)),rows=results.filter(row=>row.channel===channel&&row.target===target);if(!expected.length){requireFact(!rows.length,'Unexpected unsupported/empty target execution');continue;}groups++;requireFact(rows.length===1&&rows[0].status==='passed'&&exact(rows[0].projects,expected),'CI actual target result/project set missing/failed');}requireFact(results.length===groups,'CI target aggregate has extra/duplicate groups');
+   let groups=0;for(const target of ['lint','typecheck','test','build','contract','siheom','storybook-build','stories']){const expected=selection.targets[target],rows=results.filter(row=>row.target===target);if(!expected.length){requireFact(!rows.length,'Unexpected unsupported/empty target execution');continue;}groups++;requireFact(rows.length===1&&rows[0].status==='passed'&&exact(rows[0].projects,expected),'CI actual target result/project set missing/failed');}requireFact(results.length===groups,'CI target aggregate has extra/duplicate groups');
    const cache=JSON.parse(await readRef(root,report.cache));requireFact(cache.status==='passed'&&cache.first?.length&&identical(cache.first,cache.restored),'Actual cold/cache restoration mismatch');
-  }else if(name==='preview'){
-   await validateCapture(root,report.typeCapture,report,expected,'preview-types',report.types);await validateCapture(root,report.buildCapture,report,expected,'preview-build',report.build);const capture=await validateCapture(root,report.contractCapture,report,expected,'preview-contracts',report.contractExecution,report.contractRaw);await step(root,report.types,'preview-types');await step(root,report.build,'preview-build');await step(root,report.contractExecution,'preview-contracts');const canonical=JSON.parse(await bytes(root,'catalog/fixture-cases.json')).cases.map(row=>`solid-next ${row.componentId}/${row.caseId}`);await validateCapturedPreview(root,capture,report.contractRaw,canonical);
   }else throw blocked('Unknown required producer kind');
   return {status:'passed',paths,details:[`${name}: typed genuine producer execution/source/artifact/review evidence validated`]};
  }catch(error){return {status:error.code==='EVIDENCE_FAILED'?'failed':'blocked',details:[error.message]};}

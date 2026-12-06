@@ -37,12 +37,12 @@ test('both selectors share allowlisted URL updates and retain fragments',async()
  assert.equal(url.hash,'#api');assert.equal(resolveDemoSelection({records,query:url.search}).exampleId,'secondary');
 });
 // Task 7 runner planning: coverage is enforced without filters and no empty/missing suite passes.
-import { parseArgs, coverage, planRows, verdict, stable as stableFrameworks, pilots as solid2Pilots, FORMS, OVERLAY, QWIK_QRL } from './native-previews/plan.mjs';
+import { parseArgs, coverage, planRows, verdict, frameworks, FORMS, OVERLAY, QWIK_QRL } from './native-previews/plan.mjs';
 const acceptanceDoc=JSON.parse(await readFile(new URL('../demo-acceptance.json',import.meta.url)));
 const families=acceptanceDoc.items.map(i=>i.componentId);
 const kind=new Map(acceptanceDoc.items.map(i=>[i.componentId,i.classification]));
 const playableRow=(framework,componentId,exampleId='default')=>({framework,componentId,exampleId,status:'playable',acceptanceId:`${componentId}-default`,classification:kind.get(componentId)});
-const completeRegistry=[...stableFrameworks.flatMap(f=>families.map(id=>playableRow(f,id))),...families.map(id=>solid2Pilots.includes(id)?playableRow('solid-next',id):{framework:'solid-next',componentId:id,exampleId:'default',status:'unavailable',reason:'x'}),playableRow('react','button','secondary')];
+const completeRegistry=[...frameworks.flatMap(f=>families.map(id=>playableRow(f,id))),playableRow('react','button','secondary')];
 const definitionsOf=registry=>({schemaVersion:1,demos:registry.map(({framework,componentId,exampleId,status})=>({framework,componentId,exampleId,status}))});
 test('runner flags filter development runs only',()=>{
  assert.deepEqual(parseArgs([]),{frameworks:[],slice:null,browser:'chromium',filtered:false});
@@ -50,30 +50,30 @@ test('runner flags filter development runs only',()=>{
  assert.deepEqual(parseArgs(['--slice','button,modal']).slice,{kind:'components',components:['button','modal']});
  for(const bad of [['--framework','preact'],['--browser','firefox'],['--slice','5/4'],['--bogus']])assert.throws(()=>parseArgs(bad));
 });
-test('unfiltered coverage requires 378 stable + 6 Solid 2 playable + 48 unavailable rows',()=>{
+test('unfiltered coverage requires a playable default for each of 54 families in all seven frameworks',()=>{
  const options=parseArgs([]);
  assert.deepEqual(coverage({registry:completeRegistry,definitions:definitionsOf(completeRegistry),acceptance:acceptanceDoc,options}).problems,[]);
  const missing=completeRegistry.filter(r=>!(r.framework==='vue'&&r.componentId==='tabs'));
  const problems=coverage({registry:missing,definitions:definitionsOf(completeRegistry),acceptance:acceptanceDoc,options}).problems;
  assert.ok(problems.some(p=>p.includes('missing promised pair vue/tabs/default')));assert.ok(problems.some(p=>p.includes('expected 378')));
+ assert.ok(coverage({registry:completeRegistry.map(r=>r.framework==='solid'&&r.componentId==='badge'?{...r,status:'unavailable'}:r),definitions:definitionsOf(completeRegistry),acceptance:acceptanceDoc,options}).problems.some(p=>p.includes('non-playable registry row solid/badge/default')));
  const reactOnly=completeRegistry.filter(r=>r.framework==='react');
  assert.ok(coverage({registry:reactOnly,definitions:definitionsOf(reactOnly),acceptance:acceptanceDoc,options}).problems.some(p=>p.includes('missing playable default solid/')));
  assert.deepEqual(coverage({registry:reactOnly,definitions:definitionsOf(reactOnly),acceptance:acceptanceDoc,options:parseArgs(['--framework','react'])}).problems,[]);
  const wrongKind=completeRegistry.map(r=>r.framework==='react'&&r.componentId==='badge'?{...r,classification:'interactive'}:r);
  assert.ok(coverage({registry:wrongKind,definitions:definitionsOf(wrongKind),acceptance:acceptanceDoc,options}).problems.some(p=>p.includes('acceptance mismatch react/badge')));
 });
-test('Chromium plans every playable and unavailable row; WebKit rotates stable frameworks plus all pilots and breadth',()=>{
+test('Chromium plans every row; WebKit rotates all seven frameworks plus breadth',()=>{
  const chromiumRows=planRows({registry:completeRegistry,options:parseArgs([])});
- assert.equal(chromiumRows.filter(r=>r.entry.status==='playable'&&r.entry.exampleId==='default').length,384);
- assert.equal(chromiumRows.filter(r=>r.entry.status==='unavailable').length,48);assert.equal(chromiumRows.length,433);
+ assert.equal(chromiumRows.filter(r=>r.entry.status==='playable'&&r.entry.exampleId==='default').length,378);
+ assert.equal(chromiumRows.length,379);
  const webkitRows=planRows({registry:completeRegistry,options:parseArgs(['--browser','webkit'])});
  const rotation=webkitRows.filter(r=>r.reasons.includes('webkit-rotation'));
  assert.deepEqual([...new Set(rotation.map(r=>r.entry.componentId))].sort(),[...families].sort());
- assert.deepEqual(new Set(rotation.map(r=>r.entry.framework)),new Set(stableFrameworks));
- assert.deepEqual(webkitRows.filter(r=>r.entry.framework==='solid-next'&&r.entry.status==='playable').map(r=>r.entry.componentId).sort(),[...solid2Pilots].sort());
- for(const f of stableFrameworks)for(const id of [...FORMS,...OVERLAY])assert.ok(webkitRows.some(r=>r.entry.framework===f&&r.entry.componentId===id),`${f}/${id} in WebKit`);
+ assert.deepEqual(new Set(rotation.map(r=>r.entry.framework)),new Set(frameworks));
+ for(const f of frameworks)for(const id of [...FORMS,...OVERLAY])assert.ok(webkitRows.some(r=>r.entry.framework===f&&r.entry.componentId===id),`${f}/${id} in WebKit`);
  for(const id of QWIK_QRL)assert.ok(webkitRows.some(r=>r.entry.framework==='qwik'&&r.entry.componentId===id));
- const shards=[1,2,3].map(i=>planRows({registry:completeRegistry,options:parseArgs(['--slice',`${i}/3`])}).length);assert.equal(shards.reduce((a,b)=>a+b),433);
+ const shards=[1,2,3].map(i=>planRows({registry:completeRegistry,options:parseArgs(['--slice',`${i}/3`])}).length);assert.equal(shards.reduce((a,b)=>a+b),379);
 });
 test('verdict rejects empty suites, missing, failed, duplicate and unplanned results',()=>{
  assert.deepEqual(verdict([],[]),['empty suite: no planned rows']);

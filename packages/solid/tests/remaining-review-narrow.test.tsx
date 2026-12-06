@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from 'vitest';
-import { render } from 'solid-js/web';
+import { render } from '@solidjs/web';
 import * as K from '../src';
 const cleanups: (() => void)[] = [];
 afterEach(() => cleanups.splice(0).forEach(dispose => dispose()));

@@ -1,4 +1,5 @@
-import { createContext, useContext, type Accessor, type JSX } from 'solid-js';
+import { createContext, useContext, type Accessor } from 'solid-js';
+import type { JSX } from '@solidjs/web';
 
 export type KrdsLocale = 'ko-KR' | 'en-US';
 export interface KrdsProviderProps {
@@ -31,7 +32,7 @@ export function KrdsProvider(props: KrdsProviderProps) {
     direction: () => props.direction ?? inherited.direction(),
     getDocument: () => props.ownerDocument ?? inherited.getDocument(),
   };
-  return <KrdsContext.Provider value={environment}>{props.children}</KrdsContext.Provider>;
+  return <KrdsContext value={environment}>{props.children}</KrdsContext>;
 }
 
 /** Component locale props take precedence over this context's locale. */

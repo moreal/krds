@@ -10,13 +10,10 @@
     "qwik",
     "angular"
   ],
-  "previewFrameworks": [
-    "solid-next"
-  ],
   "excludedCanonicalIds": [
     "component_12_08"
   ],
-  "policy": "One record per web-applicable item and native framework. Solid-next is preview, not stable coverage. No bootstrap probe counts as evidence. Planned spec paths reserve future work and need not exist yet.",
+  "policy": "One record per web-applicable item and native framework. No bootstrap probe counts as evidence. Planned spec paths reserve future work and need not exist yet.",
   "coverage": [
     {
       "componentId": "masthead",
@@ -68,13 +65,6 @@
       "evidencePaths": []
     },
     {
-      "componentId": "masthead",
-      "framework": "solid-next",
-      "status": "planned",
-      "specPath": "specs/components/masthead.md",
-      "evidencePaths": []
-    },
-    {
       "componentId": "identifier",
       "framework": "solid",
       "status": "planned",
@@ -119,13 +109,6 @@
     {
       "componentId": "identifier",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/identifier.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "identifier",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/identifier.md",
       "evidencePaths": []
@@ -180,13 +163,6 @@
       "evidencePaths": []
     },
     {
-      "componentId": "header",
-      "framework": "solid-next",
-      "status": "planned",
-      "specPath": "specs/components/header.md",
-      "evidencePaths": []
-    },
-    {
       "componentId": "footer",
       "framework": "solid",
       "status": "planned",
@@ -231,13 +207,6 @@
     {
       "componentId": "footer",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/footer.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "footer",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/footer.md",
       "evidencePaths": []
@@ -292,13 +261,6 @@
       "evidencePaths": []
     },
     {
-      "componentId": "skip-link",
-      "framework": "solid-next",
-      "status": "planned",
-      "specPath": "specs/components/skip-link.md",
-      "evidencePaths": []
-    },
-    {
       "componentId": "main-menu",
       "framework": "solid",
       "status": "planned",
@@ -343,13 +305,6 @@
     {
       "componentId": "main-menu",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/main-menu.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "main-menu",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/main-menu.md",
       "evidencePaths": []
@@ -404,13 +359,6 @@
       "evidencePaths": []
     },
     {
-      "componentId": "breadcrumb",
-      "framework": "solid-next",
-      "status": "planned",
-      "specPath": "specs/components/breadcrumb.md",
-      "evidencePaths": []
-    },
-    {
       "componentId": "side-navigation",
       "framework": "solid",
       "status": "planned",
@@ -455,13 +403,6 @@
     {
       "componentId": "side-navigation",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/side-navigation.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "side-navigation",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/side-navigation.md",
       "evidencePaths": []
@@ -511,13 +452,6 @@
     {
       "componentId": "in-page-navigation",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/in-page-navigation.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "in-page-navigation",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/in-page-navigation.md",
       "evidencePaths": []
@@ -567,13 +501,6 @@
     {
       "componentId": "pagination",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/pagination.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "pagination",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/pagination.md",
       "evidencePaths": []
@@ -623,13 +550,6 @@
     {
       "componentId": "structured-list",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/structured-list.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "structured-list",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/structured-list.md",
       "evidencePaths": []
@@ -679,13 +599,6 @@
     {
       "componentId": "critical-alert",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/critical-alert.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "critical-alert",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/critical-alert.md",
       "evidencePaths": []
@@ -756,13 +669,6 @@
       "evidencePaths": []
     },
     {
-      "componentId": "calendar",
-      "framework": "solid-next",
-      "status": "planned",
-      "specPath": "specs/components/calendar.md",
-      "evidencePaths": []
-    },
-    {
       "componentId": "disclosure",
       "framework": "solid",
       "status": "planned",
@@ -807,13 +713,6 @@
     {
       "componentId": "disclosure",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/disclosure.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "disclosure",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/disclosure.md",
       "evidencePaths": []
@@ -884,13 +783,6 @@
       "evidencePaths": []
     },
     {
-      "componentId": "modal",
-      "framework": "solid-next",
-      "status": "planned",
-      "specPath": "specs/components/modal.md",
-      "evidencePaths": []
-    },
-    {
       "componentId": "badge",
       "framework": "solid",
       "status": "planned",
@@ -935,13 +827,6 @@
     {
       "componentId": "badge",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/badge.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "badge",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/badge.md",
       "evidencePaths": []
@@ -996,13 +881,6 @@
       "evidencePaths": []
     },
     {
-      "componentId": "accordion",
-      "framework": "solid-next",
-      "status": "planned",
-      "specPath": "specs/components/accordion.md",
-      "evidencePaths": []
-    },
-    {
       "componentId": "image",
       "framework": "solid",
       "status": "planned",
@@ -1052,13 +930,6 @@
       "evidencePaths": []
     },
     {
-      "componentId": "image",
-      "framework": "solid-next",
-      "status": "planned",
-      "specPath": "specs/components/image.md",
-      "evidencePaths": []
-    },
-    {
       "componentId": "carousel",
       "framework": "solid",
       "status": "planned",
@@ -1103,13 +974,6 @@
     {
       "componentId": "carousel",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/carousel.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "carousel",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/carousel.md",
       "evidencePaths": []
@@ -1180,13 +1044,6 @@
       "evidencePaths": []
     },
     {
-      "componentId": "tabs",
-      "framework": "solid-next",
-      "status": "planned",
-      "specPath": "specs/components/tabs.md",
-      "evidencePaths": []
-    },
-    {
       "componentId": "table",
       "framework": "solid",
       "status": "planned",
@@ -1231,13 +1088,6 @@
     {
       "componentId": "table",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/table.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "table",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/table.md",
       "evidencePaths": []
@@ -1292,13 +1142,6 @@
       "evidencePaths": []
     },
     {
-      "componentId": "text-list",
-      "framework": "solid-next",
-      "status": "planned",
-      "specPath": "specs/components/text-list.md",
-      "evidencePaths": []
-    },
-    {
       "componentId": "favicon",
       "framework": "solid",
       "status": "planned",
@@ -1348,13 +1191,6 @@
       "evidencePaths": []
     },
     {
-      "componentId": "favicon",
-      "framework": "solid-next",
-      "status": "planned",
-      "specPath": "specs/components/favicon.md",
-      "evidencePaths": []
-    },
-    {
       "componentId": "link",
       "framework": "solid",
       "status": "planned",
@@ -1399,13 +1235,6 @@
     {
       "componentId": "link",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/link.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "link",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/link.md",
       "evidencePaths": []
@@ -1476,13 +1305,6 @@
       "evidencePaths": []
     },
     {
-      "componentId": "button",
-      "framework": "solid-next",
-      "status": "planned",
-      "specPath": "specs/components/button.md",
-      "evidencePaths": []
-    },
-    {
       "componentId": "fab",
       "framework": "solid",
       "status": "planned",
@@ -1527,13 +1349,6 @@
     {
       "componentId": "fab",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/fab.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "fab",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/fab.md",
       "evidencePaths": []
@@ -1588,13 +1403,6 @@
       "evidencePaths": []
     },
     {
-      "componentId": "radio-group",
-      "framework": "solid-next",
-      "status": "planned",
-      "specPath": "specs/components/radio-group.md",
-      "evidencePaths": []
-    },
-    {
       "componentId": "checkbox",
       "framework": "solid",
       "status": "planned",
@@ -1639,13 +1447,6 @@
     {
       "componentId": "checkbox",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/checkbox.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "checkbox",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/checkbox.md",
       "evidencePaths": []
@@ -1716,13 +1517,6 @@
       "evidencePaths": []
     },
     {
-      "componentId": "native-select",
-      "framework": "solid-next",
-      "status": "planned",
-      "specPath": "specs/components/native-select.md",
-      "evidencePaths": []
-    },
-    {
       "componentId": "tag",
       "framework": "solid",
       "status": "planned",
@@ -1767,13 +1561,6 @@
     {
       "componentId": "tag",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/tag.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "tag",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/tag.md",
       "evidencePaths": []
@@ -1828,13 +1615,6 @@
       "evidencePaths": []
     },
     {
-      "componentId": "switch",
-      "framework": "solid-next",
-      "status": "planned",
-      "specPath": "specs/components/switch.md",
-      "evidencePaths": []
-    },
-    {
       "componentId": "step-indicator",
       "framework": "solid",
       "status": "planned",
@@ -1879,13 +1659,6 @@
     {
       "componentId": "step-indicator",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/step-indicator.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "step-indicator",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/step-indicator.md",
       "evidencePaths": []
@@ -1940,13 +1713,6 @@
       "evidencePaths": []
     },
     {
-      "componentId": "spinner",
-      "framework": "solid-next",
-      "status": "planned",
-      "specPath": "specs/components/spinner.md",
-      "evidencePaths": []
-    },
-    {
       "componentId": "help-panel",
       "framework": "solid",
       "status": "planned",
@@ -1991,13 +1757,6 @@
     {
       "componentId": "help-panel",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/help-panel.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "help-panel",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/help-panel.md",
       "evidencePaths": []
@@ -2052,13 +1811,6 @@
       "evidencePaths": []
     },
     {
-      "componentId": "tutorial-panel",
-      "framework": "solid-next",
-      "status": "planned",
-      "specPath": "specs/components/tutorial-panel.md",
-      "evidencePaths": []
-    },
-    {
       "componentId": "contextual-help",
       "framework": "solid",
       "status": "planned",
@@ -2103,13 +1855,6 @@
     {
       "componentId": "contextual-help",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/contextual-help.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "contextual-help",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/contextual-help.md",
       "evidencePaths": []
@@ -2159,13 +1904,6 @@
     {
       "componentId": "coach-mark",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/coach-mark.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "coach-mark",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/coach-mark.md",
       "evidencePaths": []
@@ -2215,13 +1953,6 @@
     {
       "componentId": "tooltip",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/tooltip.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "tooltip",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/tooltip.md",
       "evidencePaths": []
@@ -2271,13 +2002,6 @@
     {
       "componentId": "tts",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/tts.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "tts",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/tts.md",
       "evidencePaths": []
@@ -2348,13 +2072,6 @@
       "evidencePaths": []
     },
     {
-      "componentId": "date-input",
-      "framework": "solid-next",
-      "status": "planned",
-      "specPath": "specs/components/date-input.md",
-      "evidencePaths": []
-    },
-    {
       "componentId": "textarea",
       "framework": "solid",
       "status": "planned",
@@ -2399,13 +2116,6 @@
     {
       "componentId": "textarea",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/textarea.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "textarea",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/textarea.md",
       "evidencePaths": []
@@ -2460,13 +2170,6 @@
       "evidencePaths": []
     },
     {
-      "componentId": "text-input",
-      "framework": "solid-next",
-      "status": "planned",
-      "specPath": "specs/components/text-input.md",
-      "evidencePaths": []
-    },
-    {
       "componentId": "file-upload",
       "framework": "solid",
       "status": "planned",
@@ -2511,13 +2214,6 @@
     {
       "componentId": "file-upload",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/file-upload.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "file-upload",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/file-upload.md",
       "evidencePaths": []
@@ -2572,13 +2268,6 @@
       "evidencePaths": []
     },
     {
-      "componentId": "language-switcher",
-      "framework": "solid-next",
-      "status": "planned",
-      "specPath": "specs/components/language-switcher.md",
-      "evidencePaths": []
-    },
-    {
       "componentId": "resize",
       "framework": "solid",
       "status": "planned",
@@ -2623,13 +2312,6 @@
     {
       "componentId": "resize",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/resize.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "resize",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/resize.md",
       "evidencePaths": []
@@ -2684,13 +2366,6 @@
       "evidencePaths": []
     },
     {
-      "componentId": "accessible-media",
-      "framework": "solid-next",
-      "status": "planned",
-      "specPath": "specs/components/accessible-media.md",
-      "evidencePaths": []
-    },
-    {
       "componentId": "visually-hidden",
       "framework": "solid",
       "status": "planned",
@@ -2735,13 +2410,6 @@
     {
       "componentId": "visually-hidden",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/visually-hidden.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "visually-hidden",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/visually-hidden.md",
       "evidencePaths": []
@@ -2791,13 +2459,6 @@
     {
       "componentId": "range-slider",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/range-slider.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "range-slider",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/range-slider.md",
       "evidencePaths": []
@@ -2847,13 +2508,6 @@
     {
       "componentId": "back-button",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/back-button.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "back-button",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/back-button.md",
       "evidencePaths": []
@@ -2903,13 +2557,6 @@
     {
       "componentId": "bottom-sheet",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/bottom-sheet.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "bottom-sheet",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/bottom-sheet.md",
       "evidencePaths": []
@@ -2959,13 +2606,6 @@
     {
       "componentId": "quantity-toggle",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/quantity-toggle.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "quantity-toggle",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/quantity-toggle.md",
       "evidencePaths": []
@@ -3015,13 +2655,6 @@
     {
       "componentId": "toast",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/toast.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "toast",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/toast.md",
       "evidencePaths": []
@@ -3071,13 +2704,6 @@
     {
       "componentId": "snackbar",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/snackbar.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "snackbar",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/snackbar.md",
       "evidencePaths": []
@@ -3127,13 +2753,6 @@
     {
       "componentId": "tab-bar",
       "framework": "angular",
-      "status": "planned",
-      "specPath": "specs/components/tab-bar.md",
-      "evidencePaths": []
-    },
-    {
-      "componentId": "tab-bar",
-      "framework": "solid-next",
       "status": "planned",
       "specPath": "specs/components/tab-bar.md",
       "evidencePaths": []

@@ -5,7 +5,7 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
-import solid from 'vite-plugin-solid';
+import solid from '@solidjs/vite-plugin';
 import { chromium } from 'playwright';
 
 const directory = resolve(process.argv.find(value => value.startsWith('--output='))?.slice(9) ?? '.superpowers/sdd/PLAN/t10-solid-logs/remaining-review-fix2/hydration');

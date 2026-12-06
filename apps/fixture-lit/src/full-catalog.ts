@@ -57,6 +57,6 @@ export function mountFullCatalog(componentId: string, caseId: string) {
     const element = document.createElement(`krds-${componentId}-fixture`) as HTMLElement & {
         recipe: FullCatalogStoryCase;
     };
-    element.recipe = { ...scenario, id: scenario.storyId, state: scenario.initialState, expected: [], previewFrameworks: [] } as FullCatalogStoryCase;
+    element.recipe = { ...scenario, id: scenario.storyId, state: scenario.initialState, expected: [] } as FullCatalogStoryCase;
     document.getElementById('app')!.append(element);
 }

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test } from 'vitest';
 import { page } from 'vitest/browser';
-import { render } from 'solid-js/web';
+import { render } from '@solidjs/web';
 import * as K from '@unofficial-krds/solid';
 const cleanups: (() => void)[] = [];
 let previousViewport: { width: number; height: number };

@@ -1,6 +1,6 @@
 import { FullCatalogFixture } from './full-catalog-fixture';
 import { fullCatalogStoryCases } from '@unofficial-krds/test-contracts';
-import { createSignal, Match, onCleanup, onMount, Show, Switch } from 'solid-js';
+import { createSignal, Match, onCleanup, onSettled, Show, Switch } from 'solid-js';
 import { Button, Calendar, DateInput, KrdsProvider, Modal, NativeSelect, Tabs } from '@unofficial-krds/solid';
 import type { ButtonProps, NativeSelectProps } from '@unofficial-krds/solid';
 import { createFixtureBridge } from '@unofficial-krds/test-contracts/driver';
@@ -22,9 +22,9 @@ export function FixtureApp(props: {
     const bridge = createFixtureBridge('solid', initialState);
     const [state, setState] = createSignal(bridge.getState());
     const [ready, setReady] = createSignal(false);
-    const unsubscribe = bridge.subscribe(next => setState(next));
-    onMount(() => setReady(true));
-    onCleanup(() => { unsubscribe(); bridge.dispose(); });
+    // subscribe() calls back synchronously, and a component body may not write state, so it starts once settled.
+    onSettled(() => { const unsubscribe = bridge.subscribe(next => setState(next)); setReady(true); return unsubscribe; });
+    onCleanup(() => bridge.dispose());
     const increment = () => {
         const count = Number(state().count) + 1;
         void bridge.setState({ count });
@@ -83,8 +83,8 @@ export function FixtureApp(props: {
       <Match when={props.componentId === 'modal'}>
         <Show when={state().triggerVisible}><Button onClick={() => { if (!state().open)
         openChange({ open: true }); }}>열기</Button></Show>
-        <Button id="solid-next-task">다음 작업</Button>
-        <Modal id="solid-confirmation" title="확인" description="진행할 내용을 확인하세요" open={Boolean(state().open)} onOpenChange={openChange} closeOnOutsideClick={Boolean(state().closeOnOutsideClick)} returnFocusId="solid-next-task" actions={<Button onClick={() => openChange({ open: false })}>확인</Button>}>
+        <Button id="solid-following-task">다음 작업</Button>
+        <Modal id="solid-confirmation" title="확인" description="진행할 내용을 확인하세요" open={Boolean(state().open)} onOpenChange={openChange} closeOnOutsideClick={Boolean(state().closeOnOutsideClick)} returnFocusId="solid-following-task" actions={<Button onClick={() => openChange({ open: false })}>확인</Button>}>
           <Show when={props.caseId === 'nested-date'} fallback={<p>이 작업을 계속하시겠습니까?</p>}>
             <DateInput label="날짜" defaultValue="2024-02-29" referenceDate="2024-02-15"/>
           </Show>
@@ -102,12 +102,12 @@ export function FixtureApp(props: {
             event.preventDefault();
             bridge.recordEvent('submit', Object.fromEntries(new FormData(event.currentTarget)));
         }}>
-          <Show when={props.caseId.includes('range')} fallback={<DateInput id="solid-date" label="날짜" name="visit" value={singleDate()} onValueChange={dateChange} disabled={Boolean(state().disabled)} invalid={Boolean(state().invalid)} error={state().invalid ? '날짜를 확인하세요' : undefined} returnFocusId="solid-next-task" referenceDate={String(state().referenceDate)} today={String(state().today)} min={dateBound('min')} max={dateBound('max')}/>}>
-            <DateInput id="solid-date-range" mode="range" label="방문 기간" name="visit" value={rangeDate()} onValueChange={dateChange} returnFocusId="solid-next-task" disabled={Boolean(state().disabled)} referenceDate={String(state().referenceDate)} today={String(state().today)} min={dateBound('min')} max={dateBound('max')}/>
+          <Show when={props.caseId.includes('range')} fallback={<DateInput id="solid-date" label="날짜" name="visit" value={singleDate()} onValueChange={dateChange} disabled={Boolean(state().disabled)} invalid={Boolean(state().invalid)} error={state().invalid ? '날짜를 확인하세요' : undefined} returnFocusId="solid-following-task" referenceDate={String(state().referenceDate)} today={String(state().today)} min={dateBound('min')} max={dateBound('max')}/>}>
+            <DateInput id="solid-date-range" mode="range" label="방문 기간" name="visit" value={rangeDate()} onValueChange={dateChange} returnFocusId="solid-following-task" disabled={Boolean(state().disabled)} referenceDate={String(state().referenceDate)} today={String(state().today)} min={dateBound('min')} max={dateBound('max')}/>
           </Show>
           <Button type="submit">제출</Button><Button type="reset">초기화</Button>
         </form>
-        <Button id="solid-next-task">다음 작업</Button>
+        <Button id="solid-following-task">다음 작업</Button>
       </Match>
       <Match when={props.componentId === 'calendar'}>
         <Show when={props.caseId.includes('range')} fallback={<Calendar id="solid-calendar" label="날짜 선택" value={singleDate()} onValueChange={dateChange} onConfirm={detail => { if (props.caseId !== 'selection-confirm')

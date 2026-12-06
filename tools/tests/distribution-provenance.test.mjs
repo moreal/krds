@@ -156,7 +156,7 @@ test('native preview inventory is re-verified on load and its runtime notices ar
  const code='export const mounted=true;';
  await f.put('apps/docs/public/previews/react/assets/main.js',code);await f.put('apps/docs/dist/previews/react/assets/main.js',code);
  const artifact={framework:'react',artifactSha256:hash('manifest'),identity:{package:'@unofficial-krds/react',version:'0.1.0',renderer:'react-dom',compiler:'vite'},files:[{path:'assets/main.js',sha256:hash(code),size:Buffer.byteLength(code),rights:'compiled-code',destinations:['apps/docs/public/previews/react/assets/main.js','apps/docs/dist/previews/react/assets/main.js']}],sources:[],bundledDependencies:[{...original,modules:[{id:'node_modules/native-runtime/index.js',sha256:hash('compiled')}]}]};
- f.inventory.nativePreviews={schemaVersion:1,scope:'Additional native previews only; 609 legacy downloads and three legacy font records remain separate.',artifacts:[artifact],fontAssets:[]};await f.save();
+ f.inventory.nativePreviews={schemaVersion:1,scope:'Additional native previews only; 537 legacy downloads and three legacy font records remain separate.',artifacts:[artifact],fontAssets:[]};await f.save();
  const loaded=await loadDistribution(f.root);
  const outputs=await distributionArtifacts(f.root,loaded);
  assert.equal(outputs.get(join(f.root,'apps/docs/public/_legal',document.localPath)).toString(),license);

@@ -52,10 +52,9 @@ export function internalRange(version, range) {
 }
 export async function requireOutside(path) { const resolved=await realpath(path); if (resolved===root || resolved.startsWith(`${root}/`)) throw new Error('Consumer must be outside repository'); return resolved; }
 export function runtimeFramework(name) {
- if(name.startsWith('@unofficial-krds/')&&['react','solid','solid-next','svelte','vue','lit','qwik','angular'].includes(name.slice('@unofficial-krds/'.length)))return name.slice('@unofficial-krds/'.length);
+ if(name.startsWith('@unofficial-krds/')&&['react','solid','svelte','vue','lit','qwik','angular'].includes(name.slice('@unofficial-krds/'.length)))return name.slice('@unofficial-krds/'.length);
  if(['react','react-dom','react-reconciler'].includes(name))return 'react';
- if(name==='solid-js')return 'solid';
- if(name==='@solidjs/web')return 'solid-next';
+ if(['solid-js','@solidjs/web','@solidjs/signals'].includes(name))return 'solid';
  if(name==='vue'||/^@vue\/(?:runtime-|reactivity|shared)/u.test(name))return 'vue';
  if(name==='svelte')return 'svelte';
  if(['lit','lit-html','lit-element','@lit/reactive-element'].includes(name))return 'lit';
@@ -71,7 +70,7 @@ export async function auditBundleModules(ids,id) {
   const match=/^(.*\/node_modules\/\.store\/[^/]+\/package)\//u.exec(module);if(!match)continue;
   let pkg=observed.get(match[1]);if(!pkg){pkg=await json(join(match[1],'package.json'));observed.set(match[1],pkg);}
   const framework=runtimeFramework(pkg.name);
-  if(framework && framework!==id && !(id==='solid-next' && pkg.name==='solid-js'))throw new Error(`Foreign runtime in ${id} bundle: ${pkg.name}@${pkg.version}`);
+  if(framework && framework!==id)throw new Error(`Foreign runtime in ${id} bundle: ${pkg.name}@${pkg.version}`);
   if(/\/(?:all|fonts)\.css(?:\?|$)/u.test(module))throw new Error(`Single-component bundle included aggregate CSS/fonts: ${module}`);
  }
  return [...observed.values()].map(({name,version})=>({name,version}));

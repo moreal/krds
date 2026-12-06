@@ -4,14 +4,14 @@ import {scopedInputs} from './inputs.mjs';
 import {root,hash,files} from './lib.mjs';
 const shared=['assets','contracts','fonts','styles','tokens'];
 const stable=['angular','lit','qwik','react','solid','svelte','vue'];
-export function scopePackageIds(scope='all') {if(!['stable','preview','all'].includes(scope))throw new Error(`Unknown scope ${scope}`);return [...shared,...(scope==='stable'?stable:scope==='preview'?['solid-next']:[...stable,'solid-next'])].sort();}
+export function scopePackageIds(scope='all') {if(!['stable','all'].includes(scope))throw new Error(`Unknown scope ${scope}`);return [...shared,...stable].sort();}
 export const scopeFrameworkIds=scope=>scopePackageIds(scope).filter(id=>!shared.includes(id));
 export function selectCandidates(manifest,scope='all') {const names=scopePackageIds(scope).map(id=>`@unofficial-krds/${id}`),selected=manifest.packages?.filter(p=>names.includes(p.name))??[];if(selected.length!==names.length||new Set(selected.map(p=>p.name)).size!==names.length)throw new Error(`Incomplete/duplicate ${scope} candidate set; expected ${names.length}`);return selected.sort((a,b)=>a.name.localeCompare(b.name));}
 export function artifactSetHash(manifest,scope='all') {return hash(JSON.stringify(selectCandidates(manifest,scope).map(p=>({name:p.name,version:p.version,sha256:p.sha256,normalizedContentSha256:p.normalizedContentSha256,packedManifest:p.packedManifest,files:p.files}))));}
 function projection(name,value,scope){
  if(scope==='all')return value;
  const ids=scopeFrameworkIds(scope),names=new Set(scopePackageIds(scope).map(id=>`@unofficial-krds/${id}`));
- if(name==='compatibility/frameworks.json')return {...value,frameworks:value.frameworks?.filter(row=>ids.includes(row.id)),stableTargets:value.stableTargets?.filter(id=>ids.includes(id)),previewTargets:value.previewTargets?.filter(id=>ids.includes(id))};
+ if(name==='compatibility/frameworks.json')return {...value,frameworks:value.frameworks?.filter(row=>ids.includes(row.id)),stableTargets:value.stableTargets?.filter(id=>ids.includes(id))};
  if(name==='compatibility/toolchain.json') {const environments=Object.fromEntries(Object.entries(value.environments??{}).filter(([,env])=>env.consumers?.some(id=>ids.includes(id))));return {schemaVersion:value.schemaVersion,node:value.node,packageManager:value.packageManager,sharedPins:value.sharedPins,environments};}
  if(name==='compliance/provenance.json'&&Array.isArray(value))return value.filter(row=>row.distributedIn?.some(name=>names.has(name))).map(row=>({...row,distributedIn:row.distributedIn.filter(name=>names.has(name))}));
  return value;

@@ -171,24 +171,6 @@
     "licenseMetadata": "MIT",
     "status": "retrieved"
   },
-  "@ark-ui/solid@5.40.0": {
-    "name": "@ark-ui/solid",
-    "version": "5.40.0",
-    "url": "https://registry.npmjs.org/@ark-ui/solid/-/solid-5.40.0.tgz",
-    "registryUrl": "https://registry.npmjs.org/@ark-ui/solid/5.40.0",
-    "tarballSha256": "1e005414ff68952d6494a0777f5045dc7f7b5e1332ea02b9e1aa63aa86c9dab7",
-    "integrity": "sha512-uXAmFdFiPRiHXaLWGPaChJuNAO6gBTrfCILILjkkWuyaoaOmM1/zuufjW2qq48B2DDbx1CMYyW5OF6pcuZEioA==",
-    "retrievedAt": "2026-10-30T00:05:33.867489+00:00",
-    "documents": [
-      {
-        "upstreamPath": "package/LICENSE",
-        "localPath": "LICENSES/packages/_ark-ui_solid_5.40.0/LICENSE",
-        "sha256": "7df81e062165ecf31b80d0115d46ecd46da7426b2a3622caaac3b91339d48e99"
-      }
-    ],
-    "licenseMetadata": "MIT",
-    "status": "retrieved"
-  },
   "@ark-ui/svelte@5.25.0": {
     "name": "@ark-ui/svelte",
     "version": "5.25.0",
@@ -443,27 +425,6 @@
     "licenseMetadata": "MIT",
     "status": "repository-license-retrieved"
   },
-  "@siheom/solid@0.3.2": {
-    "name": "@siheom/solid",
-    "version": "0.3.2",
-    "url": "https://registry.npmjs.org/@siheom/solid/-/solid-0.3.2.tgz",
-    "registryUrl": "https://registry.npmjs.org/@siheom/solid/0.3.2",
-    "tarballSha256": "811db34a140db46eb05fea707cb67c93287c9e71d6624a7ef3b7073716cb0615",
-    "integrity": "sha512-hVelueVDf0fivchP/SuLm48Yr4ElakuGskfFzGs5qEtIubzyo5aQBb3PS/Z3FVdpeSYOuEhNc0R+6uo+mvulPQ==",
-    "retrievedAt": "2026-10-30T00:05:34.893278+00:00",
-    "documents": [
-      {
-        "upstreamPath": "LICENSE",
-        "localPath": "LICENSES/packages/_siheom_solid_0.3.2/repository-LICENSE",
-        "sha256": "6ac18d9abef0fae55f8dcca79443b8c7e1d9845997486c4e9b64ffa2c9d485b3",
-        "url": "https://raw.githubusercontent.com/twinstae/siheom-ts/fdd31b0441f575fc8464af0cb8d85979d63a1f9b/LICENSE",
-        "gitCommitOrTag": "fdd31b0441f575fc8464af0cb8d85979d63a1f9b",
-        "retrievedAt": "2026-10-30T00:07:23.989957+00:00"
-      }
-    ],
-    "licenseMetadata": "MIT",
-    "status": "repository-license-retrieved"
-  },
   "@siheom/svelte@0.3.2": {
     "name": "@siheom/svelte",
     "version": "0.3.2",
@@ -505,60 +466,6 @@
     ],
     "licenseMetadata": "MIT",
     "status": "repository-license-retrieved"
-  },
-  "@solidjs/testing-library@0.8.10": {
-    "name": "@solidjs/testing-library",
-    "version": "0.8.10",
-    "url": "https://registry.npmjs.org/@solidjs/testing-library/-/testing-library-0.8.10.tgz",
-    "registryUrl": "https://registry.npmjs.org/@solidjs/testing-library/0.8.10",
-    "tarballSha256": "448ec5fd12a06e2a3cf456719f8629edbe174962ac10cd48f4b3eb47c52d8a80",
-    "integrity": "sha512-qdeuIerwyq7oQTIrrKvV0aL9aFeuwTd86VYD3afdq5HYEwoox1OBTJy4y8A3TFZr8oAR0nujYgCzY/8wgHGfeQ==",
-    "retrievedAt": "2026-10-30T00:05:35.065871+00:00",
-    "documents": [
-      {
-        "upstreamPath": "package/LICENSE",
-        "localPath": "LICENSES/packages/_solidjs_testing-library_0.8.10/LICENSE",
-        "sha256": "035389ed56027b7dccc1a8eabb0e4fed4d053a7cf2b7b1f5eefcc28a2846d16a"
-      }
-    ],
-    "licenseMetadata": "MIT",
-    "status": "retrieved"
-  },
-  "@solidjs/vite-plugin@3.0.0-next.53": {
-    "name": "@solidjs/vite-plugin",
-    "version": "3.0.0-next.53",
-    "url": "https://registry.npmjs.org/@solidjs/vite-plugin/-/vite-plugin-3.0.0-next.53.tgz",
-    "registryUrl": "https://registry.npmjs.org/@solidjs/vite-plugin/3.0.0-next.53",
-    "tarballSha256": "412d13861a39ef4b824a885fe9996c3c72555e7c58f8042b6a94b857d420ba1d",
-    "integrity": "sha512-XgPz1Fo0QwbrpeNTTURQQX7D/dLTsLxNYRmVvc2AcSzIakm67BBMPb7AAvF6z2JtMwoVcDgRZzZVJ0m6pV15iA==",
-    "retrievedAt": "2026-10-30T00:05:35.244058+00:00",
-    "documents": [
-      {
-        "upstreamPath": "package/LICENSE",
-        "localPath": "LICENSES/packages/_solidjs_vite-plugin_3.0.0-next.53/LICENSE",
-        "sha256": "63f4f6dc593af38c9bf595bc4f1de2d0fdb8f3d7789bf6b5bb793e088d46d0a9"
-      }
-    ],
-    "licenseMetadata": "MIT",
-    "status": "retrieved"
-  },
-  "@solidjs/web@2.0.0-rc.0": {
-    "name": "@solidjs/web",
-    "version": "2.0.0-rc.0",
-    "url": "https://registry.npmjs.org/@solidjs/web/-/web-2.0.0-rc.0.tgz",
-    "registryUrl": "https://registry.npmjs.org/@solidjs/web/2.0.0-rc.0",
-    "tarballSha256": "14062ae849562e4efcb5031734f6546a29a3f170d5591822fe8b200a1ed8e29c",
-    "integrity": "sha512-pYSaA9+dH8H1h/d/ZF/P2kR6omfzFGNcdzKhWTcg9fJghXhn8+5UrXUr2iYxDdYNOXZzxxFQhYHSJ7P4HKDqgw==",
-    "retrievedAt": "2026-10-30T00:05:35.267636+00:00",
-    "documents": [
-      {
-        "upstreamPath": "package/LICENSE",
-        "localPath": "LICENSES/packages/_solidjs_web_2.0.0-rc.0/LICENSE",
-        "sha256": "59a76ed2f4a3ebe8d20a58869ef9c09420f796aa179420c8fb916f5557defc9b"
-      }
-    ],
-    "licenseMetadata": "MIT",
-    "status": "retrieved"
   },
   "@storybook/angular@10.6.5": {
     "name": "@storybook/angular",
@@ -1241,27 +1148,6 @@
     "licenseMetadata": "Apache-2.0",
     "status": "retrieved"
   },
-  "vite-plugin-solid@2.11.14": {
-    "name": "vite-plugin-solid",
-    "version": "2.11.14",
-    "url": "https://registry.npmjs.org/vite-plugin-solid/-/vite-plugin-solid-2.11.14.tgz",
-    "registryUrl": "https://registry.npmjs.org/vite-plugin-solid/2.11.14",
-    "tarballSha256": "cc1c65cfb4a94d1456307a330713fb46ee643242e28565af9b216a8284f1a617",
-    "integrity": "sha512-7ZVBt8rpoyqmlwin2kRIUveaHoF6/kulY7gsnD+qFh4nS29V4OPAnw+ojoAspXIjObiL9o1xh9a/nTuYHm02Rw==",
-    "retrievedAt": "2026-10-30T00:05:36.703941+00:00",
-    "documents": [],
-    "licenseMetadata": "MIT",
-    "status": "no-license-in-tarball",
-    "repositoryInvestigation": {
-      "exactVersionTag": "vite-plugin-solid@2.11.14",
-      "commit": "ce707ed620d5d4839472f9defb3c52c6ce57840e",
-      "checkedPaths": [
-        "LICENSE",
-        "LICENSE.md"
-      ],
-      "result": "Both exact-commit root paths returned HTTP 404; no full exact original license preserved. Not cleared for copying/bundling."
-    }
-  },
   "vite@8.3.5": {
     "name": "vite",
     "version": "8.3.5",
@@ -1501,42 +1387,6 @@
     "licenseMetadata": "MIT",
     "status": "retrieved"
   },
-  "@babel/core@7.28.5": {
-    "name": "@babel/core",
-    "version": "7.28.5",
-    "url": "https://registry.npmjs.org/@babel/core/-/core-7.28.5.tgz",
-    "registryUrl": "https://registry.npmjs.org/@babel/core/7.28.5",
-    "tarballSha256": "c761b593de533f5797ad62830cb8bfe69e170bd5e0cb06cf36fd50a90df75137",
-    "integrity": "sha512-e7jT4DxYvIDLk1ZHmU/m/mB19rex9sv0c2ftBtjSBv+kVM/902eh0fINUzD7UwLLNR+jU585GxUJ8/EBfAM5fw==",
-    "retrievedAt": "2026-10-30T00:05:37.192247+00:00",
-    "documents": [
-      {
-        "upstreamPath": "package/LICENSE",
-        "localPath": "LICENSES/packages/_babel_core_7.28.5/LICENSE",
-        "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
-      }
-    ],
-    "licenseMetadata": "MIT",
-    "status": "retrieved"
-  },
-  "@babel/preset-typescript@7.28.5": {
-    "name": "@babel/preset-typescript",
-    "version": "7.28.5",
-    "url": "https://registry.npmjs.org/@babel/preset-typescript/-/preset-typescript-7.28.5.tgz",
-    "registryUrl": "https://registry.npmjs.org/@babel/preset-typescript/7.28.5",
-    "tarballSha256": "d569930b492c791303938dbab9c6c9b67c37f2fb0b023f041b9ab137103e51a3",
-    "integrity": "sha512-+bQy5WOI2V6LJZpPVxY+yp66XdZ2yifu0Mc1aP5CQKgjn4QM5IN2i5fAZ4xKop47pr8rpVhiAeu+nDQa12C8+g==",
-    "retrievedAt": "2026-10-30T00:05:37.185901+00:00",
-    "documents": [
-      {
-        "upstreamPath": "package/LICENSE",
-        "localPath": "LICENSES/packages/_babel_preset-typescript_7.28.5/LICENSE",
-        "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
-      }
-    ],
-    "licenseMetadata": "MIT",
-    "status": "retrieved"
-  },
   "@internationalized/date@3.12.4": {
     "name": "@internationalized/date",
     "version": "3.12.4",
@@ -1572,84 +1422,6 @@
     ],
     "licenseMetadata": "MIT",
     "status": "retrieved"
-  },
-  "@solidjs/babel-plugin@2.0.0-rc.19": {
-    "name": "@solidjs/babel-plugin",
-    "version": "2.0.0-rc.19",
-    "url": "https://registry.npmjs.org/@solidjs/babel-plugin/-/babel-plugin-2.0.0-rc.19.tgz",
-    "registryUrl": "https://registry.npmjs.org/@solidjs/babel-plugin/2.0.0-rc.19",
-    "tarballSha256": "b95dcdca32a906af009aab281092bb35e5ea6f4efee4366e967f802c66f95c36",
-    "integrity": "sha512-DZTDg989Znh553C/emDjAJXNEe73G+8jYbLyq9kZSB5HV3bTb9yq2PY/qwfM+NiJIA8qRCVMkrW+XsAE+yO6kQ==",
-    "retrievedAt": "2026-10-30T00:05:37.708158+00:00",
-    "documents": [
-      {
-        "upstreamPath": "package/LICENSE",
-        "localPath": "LICENSES/packages/_solidjs_babel-plugin_2.0.0-rc.19/LICENSE",
-        "sha256": "59a76ed2f4a3ebe8d20a58869ef9c09420f796aa179420c8fb916f5557defc9b"
-      }
-    ],
-    "licenseMetadata": "MIT",
-    "status": "retrieved"
-  },
-  "@solidjs/compiler@2.0.0-rc.19": {
-    "name": "@solidjs/compiler",
-    "version": "2.0.0-rc.19",
-    "url": "https://registry.npmjs.org/@solidjs/compiler/-/compiler-2.0.0-rc.19.tgz",
-    "registryUrl": "https://registry.npmjs.org/@solidjs/compiler/2.0.0-rc.19",
-    "tarballSha256": "d062a38b07c1c78cb74689279540f4cdf4daf93115b7cc117e454ea3258a1543",
-    "integrity": "sha512-1ySojyE1/RXePyoWqm4nXxYWSdrJ4SoxAY8VF2Ac787zGkrme1PKq5fyE1tq/dJxdAAw6Tc2jgAJn0hyq3h9DA==",
-    "retrievedAt": "2026-10-30T00:05:37.729870+00:00",
-    "documents": [
-      {
-        "upstreamPath": "LICENSE",
-        "localPath": "LICENSES/packages/_solidjs_compiler_2.0.0-rc.19/repository-LICENSE",
-        "sha256": "59a76ed2f4a3ebe8d20a58869ef9c09420f796aa179420c8fb916f5557defc9b",
-        "url": "https://raw.githubusercontent.com/solidjs/solid/d2323b077c7dda32ebced7843c2ce2b788a91e8d/LICENSE",
-        "gitCommitOrTag": "d2323b077c7dda32ebced7843c2ce2b788a91e8d",
-        "retrievedAt": "2026-10-30T00:07:27.976763+00:00"
-      }
-    ],
-    "licenseMetadata": "MIT",
-    "status": "repository-license-retrieved"
-  },
-  "@solidjs/router@1.0.0": {
-    "name": "@solidjs/router",
-    "version": "1.0.0",
-    "url": "https://registry.npmjs.org/@solidjs/router/-/router-1.0.0.tgz",
-    "registryUrl": "https://registry.npmjs.org/@solidjs/router/1.0.0",
-    "tarballSha256": "7f787894eedb631e8183a92061cae9a6c573646076407802f3cb39b6e9fd65b2",
-    "integrity": "sha512-cCSk1hvgCowiMa9bzzYWHiLu1U4E22+DfJe6/rOwAyECKrxc3jrd5QnoW3sDDJtW+e077cz/M67bPl3DqOBw1Q==",
-    "retrievedAt": "2026-10-30T00:05:37.774535+00:00",
-    "documents": [
-      {
-        "upstreamPath": "package/LICENSE",
-        "localPath": "LICENSES/packages/_solidjs_router_1.0.0/LICENSE",
-        "sha256": "5f679427d1c408cdb5b7d02474f161d14d6a04bfa015b3a04a637f8662679811"
-      }
-    ],
-    "licenseMetadata": "MIT",
-    "status": "retrieved"
-  },
-  "@solidjs/web@2.0.0-rc.19": {
-    "name": "@solidjs/web",
-    "version": "2.0.0-rc.19",
-    "url": "https://registry.npmjs.org/@solidjs/web/-/web-2.0.0-rc.19.tgz",
-    "registryUrl": "https://registry.npmjs.org/@solidjs/web/2.0.0-rc.19",
-    "tarballSha256": "f6ebdcd96817ea4d9cfbc6c53185effdd2d252c9d12dcef9231dc88cad3e5221",
-    "integrity": "sha512-FTHxQ8aE+vSHWc1exWw2Y+Brb727I4hCiWi+Y0DURbaqCou8xjCTzn8uiPi7mwC1tqpKSWfkn1Iq1ya/Bl9vYQ==",
-    "retrievedAt": "2026-10-30T00:05:37.537377+00:00",
-    "documents": [
-      {
-        "upstreamPath": "LICENSE",
-        "localPath": "LICENSES/packages/_solidjs_web_2.0.0-rc.19/repository-LICENSE",
-        "sha256": "59a76ed2f4a3ebe8d20a58869ef9c09420f796aa179420c8fb916f5557defc9b",
-        "url": "https://raw.githubusercontent.com/solidjs/solid/d2323b077c7dda32ebced7843c2ce2b788a91e8d/LICENSE",
-        "gitCommitOrTag": "d2323b077c7dda32ebced7843c2ce2b788a91e8d",
-        "retrievedAt": "2026-10-30T00:07:28.011997+00:00"
-      }
-    ],
-    "licenseMetadata": "MIT",
-    "status": "repository-license-retrieved"
   },
   "@testing-library/jest-dom@7.0.1": {
     "name": "@testing-library/jest-dom",
@@ -1850,27 +1622,6 @@
     ],
     "licenseMetadata": "ISC",
     "status": "retrieved"
-  },
-  "solid-js@2.0.0-rc.19": {
-    "name": "solid-js",
-    "version": "2.0.0-rc.19",
-    "url": "https://registry.npmjs.org/solid-js/-/solid-js-2.0.0-rc.19.tgz",
-    "registryUrl": "https://registry.npmjs.org/solid-js/2.0.0-rc.19",
-    "tarballSha256": "85316605b4e881cf160dfbedad96f040d0d1331fa3bbcd8e8ab98adc657ad376",
-    "integrity": "sha512-tlA+rZT1n3XkuxW0sMIoRf/QpOa0H9N9ZDrZLQFueUkZp+hElG+EXWBojBYYi4lVBKV8l03RTNgv+lfVCYkp9w==",
-    "retrievedAt": "2026-10-30T00:05:37.804894+00:00",
-    "documents": [
-      {
-        "upstreamPath": "LICENSE",
-        "localPath": "LICENSES/packages/solid-js_2.0.0-rc.19/repository-LICENSE",
-        "sha256": "59a76ed2f4a3ebe8d20a58869ef9c09420f796aa179420c8fb916f5557defc9b",
-        "url": "https://raw.githubusercontent.com/solidjs/solid/d2323b077c7dda32ebced7843c2ce2b788a91e8d/LICENSE",
-        "gitCommitOrTag": "d2323b077c7dda32ebced7843c2ce2b788a91e8d",
-        "retrievedAt": "2026-10-30T00:07:28.565053+00:00"
-      }
-    ],
-    "licenseMetadata": "MIT",
-    "status": "repository-license-retrieved"
   },
   "svelte-check@4.7.7": {
     "name": "svelte-check",

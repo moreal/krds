@@ -1,4 +1,4 @@
-# Solid 1 service presentation components
+# SolidJS service presentation components
 
 These source examples compose the built public `@unofficial-krds/solid` controls through native Solid JSX. They are shared by the fixture and Storybook apps through their existing library dependency. They are not a public package export or a packed-example support claim.
 

@@ -125,7 +125,9 @@ test('Pages home is server-rendered with public Solid controls and historical do
   assert.equal([...html.matchAll(/<main\b/g)].length, 1);
   assert.ok(html.includes('id="docs-main"'));
   for (const component of ['skip-link', 'header', 'main-menu', 'side-navigation', 'breadcrumb', 'in-page-navigation', 'footer', 'structured-list', 'link', 'badge', 'button', 'switch']) assert.ok(html.includes(`data-krds-component="${component}"`), component);
-  assert.ok(html.replace(/<!--.*?-->/g, '').includes('알림 꺼짐 · 버튼 0회 누름'));
+  // The SolidJS compiler writes static template text as numeric character references; the browser reads the same text.
+  const text = html.replace(/<!--.*?-->/g, '').replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)));
+  assert.ok(text.includes('알림 꺼짐 · 버튼 0회 누름'));
   assert.ok(html.includes('id="docs-home-notifications"'));
   assert.ok(html.includes('href="/krds/getting-started/installation.html"'));
   assert.ok(html.includes('lang="ko-KR"'));
@@ -139,7 +141,7 @@ test('Pages home is server-rendered with public Solid controls and historical do
   const metadata = await json('apps/docs/public/docs-metadata.json');
   assert.ok(!metadata.sourceInputs.some(input => /^(?:packages\/[^/]+|apps\/storybook-[^/]+)\/dist\//.test(input.path)), 'live optional dist must not become public inputs');
   const checkpoint = await json('apps/docs/declaration-checkpoint.json');
-  assert.equal(checkpoint.records.length, 385);
+  assert.equal(checkpoint.records.length, 378);
   assert.equal(checkpoint.currentCandidate, false);
   for (const record of checkpoint.records) assert.equal(createHash('sha256').update(await readFile(resolve(root, record.checkpointPath))).digest('hex'), record.sha256);
   for (const page of await pages(site)) assert.ok(!/\]\(\/native\//.test(await readFile(page, 'utf8')), `${page}: public site must not link unhosted previews`);
@@ -153,7 +155,7 @@ test('docs compose public Solid widgets and unmodified registered fonts globally
     // Semantic prose and host layout are native; catalog widgets must come from public subpaths.
     assert.doesNotMatch(source, /<(?:button|input|select|textarea|a|ul|ol|li|table|thead|tbody|tr|th|td)\b/, entry);
     assert.doesNotMatch(source, /data-krds-(?:component|part)\s*=/, `${entry}: no identity decoration`);
-    assert.doesNotMatch(source, /(?:@unofficial-krds\/(?:vue|react|lit|solid-next)|packages\/solid\/src)/, entry);
+    assert.doesNotMatch(source, /(?:@unofficial-krds\/(?:vue|react|lit|svelte|qwik|angular)|packages\/solid\/src)/, entry);
     for (const match of source.matchAll(/from ['"]@unofficial-krds\/solid\/([^'"]+)['"]/g)) imports.add(match[1]);
   }
   for (const component of ['skip-link','header','side-navigation','breadcrumb','in-page-navigation','footer','modal','text-input','structured-list','link','badge','button','switch','text-list','table']) assert.ok(imports.has(component), component);

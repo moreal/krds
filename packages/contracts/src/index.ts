@@ -5,6 +5,6 @@ export type { ComponentKind, CatalogSource, CatalogEntry, ComponentCatalog } fro
 export { daysInMonth } from './date.js';
 export { weekday, addDays, addMonths, calendarMonthGrid } from './calendar-date.js';
 export * from './full-catalog.js';
-export type { StableFrameworkId, NativeCheckKind, NativeCheckReport, StableNativeVerification } from './types.js';
+export type { NativeCheckKind, NativeCheckReport, StableNativeVerification } from './types.js';
 export type { CatalogTypeHeading } from './catalog.js';
 export type { PublicApiVerification, PublicApiConsumerReport } from './types.js';

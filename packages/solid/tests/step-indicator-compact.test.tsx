@@ -1,8 +1,8 @@
 import { afterEach, expect, test } from 'vitest';
 import { page } from 'vitest/browser';
-import { render } from 'solid-js/web';
+import { render } from '@solidjs/web';
 import '@unofficial-krds/styles/all.css';
-import { StepIndicator } from '../src';
+import { StepIndicator } from '../src/components/step-indicator';
 const cleanups: (() => void)[] = [];
 afterEach(async () => { cleanups.splice(0).forEach(cleanup => cleanup()); await page.viewport(1280, 800); });
 const steps = [{ id: 'a', label: '약관 확인', status: 'complete', href: '#a' }, { id: 'b', label: '정보 입력', status: 'current' }, { id: 'c', label: '신청 완료', status: 'pending', href: '#c' }] as const;

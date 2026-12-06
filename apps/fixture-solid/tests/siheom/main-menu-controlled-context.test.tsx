@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from 'vitest';
 import { createSignal } from 'solid-js';
-import { render } from 'solid-js/web';
+import { render } from '@solidjs/web';
 import { MainMenu } from '@unofficial-krds/solid';
 const cleanups: (() => void)[] = [];
 afterEach(() => cleanups.splice(0).forEach(dispose => dispose()));

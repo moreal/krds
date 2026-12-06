@@ -26,7 +26,7 @@ test('docs-preview cache inputs name real files and cover every preview input fa
  for (const input of target.inputs.filter(value => typeof value === 'string' && value.startsWith('{workspaceRoot}/') && !value.includes('*'))) assert.ok(existsSync(join(root, input.slice('{workspaceRoot}/'.length))), `${input} must exist`);
  for (const required of [
   'default', '^default', // native demos, host maps, reused consumers and dependency sources
-  '{workspaceRoot}/apps/docs/demo-definitions.json', '{workspaceRoot}/apps/docs/demo-acceptance.json', // source definitions/acceptance
+  '{workspaceRoot}/apps/docs/demo-acceptance.json', // acceptance (definitions are each fixture's own default input)
   '{workspaceRoot}/catalog/**/*', // catalog IDs
   '{workspaceRoot}/tools/docs-previews/**/*', // host/protocol/manifest/provenance scripts
   '{workspaceRoot}/yarn.lock', '{workspaceRoot}/.yarnrc.yml', '{workspaceRoot}/compatibility/**/*', // lock/toolchain/framework settings
@@ -82,7 +82,7 @@ test('every consumed workspace package is a declared dependency of its preview o
  assert.ok(checked > 0, 'no artifact manifests were checked; an empty suite cannot pass');
 });
 
-test('docs build requires the eight native previews and its library prerequisites without ordinary fixture builds', () => {
+test('docs build requires the seven native previews and its library prerequisites without ordinary fixture builds', () => {
  for (const project of fixtureProjects) assert.ok(docsProject.implicitDependencies.includes(project), `docs implicit dependency ${project}`);
  for (const library of libraries) assert.ok(docsProject.implicitDependencies.includes(library), `docs implicit dependency ${library}`);
  const aggregate = docsProject.targets['docs-previews'];
@@ -123,14 +123,12 @@ test('direct docs build:local assembles validated fresh artifacts first and fail
  const { assemblePreviews } = await docsScript('assemble-previews.mjs');
  const temp = mkdtempSync(join(tmpdir(), 'krds-missing-preview-'));
  try {
-  mkdirSync(join(temp, 'apps/docs/public'), { recursive: true }); mkdirSync(join(temp, 'catalog'), { recursive: true });
+  mkdirSync(join(temp, 'apps/docs/public'), { recursive: true });
   writeFileSync(join(temp, 'apps/docs/public/previews-sentinel'), 'keep');
   // Real definitions and their sources, but no built artifacts at all.
   const copy = path => { mkdirSync(join(temp, path, '..'), { recursive: true }); writeFileSync(join(temp, path), readFileSync(join(root, path))); };
-  for (const path of ['apps/docs/demo-definitions.json', 'catalog/full-catalog-contracts.json']) copy(path);
   for (const framework of frameworks) {
    const fragment = `apps/fixture-${framework}/src/docs-preview/definitions.json`;
-   if (!existsSync(join(root, fragment))) continue;
    copy(fragment);
    for (const demo of read(fragment).demos) for (const source of demo.sources ?? []) if (existsSync(join(root, source.path))) copy(source.path);
   }
@@ -164,7 +162,7 @@ test('Pages workflow builds exact-toolchain preview artifacts in parallel and as
  const workflow = readFileSync(join(root, '.github/workflows/docs-pages.yml'), 'utf8');
  const job = name => { const match = workflow.match(new RegExp(`\\n  ${name}:\\n([\\s\\S]*?)(?=\\n  [a-z-]+:\\n|$)`)); assert.ok(match, `job ${name}`); return match[1]; };
  const preview = job('native-preview'), build = job('build'), deploy = job('deploy');
- assert.match(preview, /strategy:\n\s+fail-fast: false\n\s+matrix:\n\s+framework: \[react, solid, svelte, vue, angular, lit, qwik, solid-next\]/);
+ assert.match(preview, /strategy:\n\s+fail-fast: false\n\s+matrix:\n\s+framework: \[react, solid, svelte, vue, angular, lit, qwik\]/);
  for (const section of [preview, build]) {
   assert.match(section, /node-version: '24\.18\.0'/);
   assert.match(section, /node tools\/ci\/check-toolchain\.mjs\n/);
@@ -181,7 +179,7 @@ test('Pages workflow builds exact-toolchain preview artifacts in parallel and as
  assert.match(build, /ci-artifact\.mjs restore --framework "\$framework" --from "test-results\/docs-previews\/docs-preview-\$framework" --revision "\$GITHUB_SHA"/);
  // The assembler re-hashes every manifest original under packages/*/dist, so the build job must
  // rebuild each consumed native package, not only the docs site's own Solid dependency.
- assert.match(build, /nx run-many -t build --projects=krds-contracts,krds-tokens,krds-styles,krds-fonts,krds-react,krds-solid,krds-solid-next,krds-svelte,krds-vue,krds-angular,krds-lit,krds-qwik\n/);
+ assert.match(build, /nx run-many -t build --projects=krds-contracts,krds-tokens,krds-styles,krds-fonts,krds-react,krds-solid,krds-svelte,krds-vue,krds-angular,krds-lit,krds-qwik\n/);
  assert.match(build, /nx run krds-docs:build --exclude-task-dependencies/);
  for (const command of ['docs typecheck', 'docs test', 'docs test:content', 'docs test:pipeline', 'docs test:previews', 'docs test:previews:browser', 'docs test:previews:browser:webkit', 'docs test:previews:integration', 'docs test:reproducibility', 'docs test:browser', 'verify:licenses']) assert.ok(build.includes(command), command);
  assert.match(build, /path: apps\/docs\/dist/);

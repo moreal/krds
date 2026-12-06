@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { createSignal } from 'solid-js';
-import { render } from 'solid-js/web';
+import { createSignal, flush } from 'solid-js';
+import { render } from '@solidjs/web';
 import { KrdsProvider, useKrdsEnvironment } from '../src/providers';
 
 test('native context inherits reactively without wrapper DOM or document mutation', async () => {
@@ -11,13 +11,15 @@ test('native context inherits reactively without wrapper DOM or document mutatio
   let environment: ReturnType<typeof useKrdsEnvironment> | undefined;
   function Consumer() {
     environment = useKrdsEnvironment();
-    return <span>{environment.locale()}:{environment.direction()}</span>;
+    // One text expression: solid-js separates several dynamic children with comment markers, which this exact-markup check is not about.
+    return <span>{`${environment.locale()}:${environment.direction()}`}</span>;
   }
   const dispose = render(() => <KrdsProvider locale={locale()} direction="rtl"><KrdsProvider><Consumer /></KrdsProvider></KrdsProvider>, host);
   try {
     expect(host.innerHTML).toBe('<span>en-US:rtl</span>');
     expect(environment!.getDocument()).toBe(document);
     setLocale('ko-KR');
+    flush();
     expect(host.textContent).toBe('ko-KR:rtl');
     expect(document.documentElement.lang).toBe(originalLanguage);
   } finally { dispose(); host.remove(); }

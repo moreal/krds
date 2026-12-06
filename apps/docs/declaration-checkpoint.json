@@ -47,12 +47,6 @@
       "sha256": "c5afe491c89f1193a6785f40dc4700ab6e3d3a6bcf002f96eba129a1a45d38a1"
     },
     {
-      "sourcePath": "packages/solid-next/dist/index.d.ts",
-      "checkpointPath": "apps/docs/public/sources/packages/solid-next/dist/index.d.ts.txt",
-      "bytes": 657,
-      "sha256": "e4992c9613e880a11fc5226757b743753e9763c5fb9bf470fe3196e77967428b"
-    },
-    {
       "sourcePath": "packages/react/dist/components/identifier/index.d.ts",
       "checkpointPath": "apps/docs/public/sources/packages/react/dist/components/identifier/index.d.ts.txt",
       "bytes": 337,
@@ -557,12 +551,6 @@
       "sha256": "d5d726b870efa7bd6020706b41bff26612fe74cc85447a7358c5e06e55afcfc3"
     },
     {
-      "sourcePath": "packages/solid-next/dist/components/calendar/index.d.ts",
-      "checkpointPath": "apps/docs/public/sources/packages/solid-next/dist/components/calendar/index.d.ts.txt",
-      "bytes": 1406,
-      "sha256": "7e669c2be8ee85aa813f3bd0e46991f68f206cc1dbf5c7cd012b3e106ab62478"
-    },
-    {
       "sourcePath": "packages/react/dist/components/disclosure/index.d.ts",
       "checkpointPath": "apps/docs/public/sources/packages/react/dist/components/disclosure/index.d.ts.txt",
       "bytes": 382,
@@ -645,12 +633,6 @@
       "checkpointPath": "apps/docs/public/sources/packages/angular/dist/types/unofficial-krds-angular-modal.d.ts.txt",
       "bytes": 67,
       "sha256": "49786b48295b3a8db2434974158ad9100373a0cf2e649e2c24ce74fcc9fe41a6"
-    },
-    {
-      "sourcePath": "packages/solid-next/dist/components/modal/index.d.ts",
-      "checkpointPath": "apps/docs/public/sources/packages/solid-next/dist/components/modal/index.d.ts.txt",
-      "bytes": 701,
-      "sha256": "76c1b7fc235af9c0411955db1f11cdc5690be67cf6663ea4c821d739a48c92f4"
     },
     {
       "sourcePath": "packages/react/dist/components/badge/index.d.ts",
@@ -863,12 +845,6 @@
       "sha256": "3a70e93a05c838b9fa1d1fb0e05e6b04ddcb0300a72998c51d0bed24001b791d"
     },
     {
-      "sourcePath": "packages/solid-next/dist/components/tabs/index.d.ts",
-      "checkpointPath": "apps/docs/public/sources/packages/solid-next/dist/components/tabs/index.d.ts.txt",
-      "bytes": 713,
-      "sha256": "2176fe3996a3a11ae9c3579ab0d1372d21b60007ebb391ecd64c50e848b7b59e"
-    },
-    {
       "sourcePath": "packages/react/dist/components/table/index.d.ts",
       "checkpointPath": "apps/docs/public/sources/packages/react/dist/components/table/index.d.ts.txt",
       "bytes": 360,
@@ -1079,12 +1055,6 @@
       "sha256": "0a7910129182cb8b49c91070d11747eb46fdff948e81c81dcf29e405c04a448e"
     },
     {
-      "sourcePath": "packages/solid-next/dist/components/button/index.d.ts",
-      "checkpointPath": "apps/docs/public/sources/packages/solid-next/dist/components/button/index.d.ts.txt",
-      "bytes": 473,
-      "sha256": "53be991aa346bf72ffe59cf7f01506c0c23f10374bf21e0fb1852caba8d7e2d3"
-    },
-    {
       "sourcePath": "packages/react/dist/components/fab/index.d.ts",
       "checkpointPath": "apps/docs/public/sources/packages/react/dist/components/fab/index.d.ts.txt",
       "bytes": 353,
@@ -1251,12 +1221,6 @@
       "checkpointPath": "apps/docs/public/sources/packages/angular/dist/types/unofficial-krds-angular-native-select.d.ts.txt",
       "bytes": 81,
       "sha256": "1c7ac59056bf3d3c811547269cd645540bc8d651d5838da31e580fd2a2b48a1f"
-    },
-    {
-      "sourcePath": "packages/solid-next/dist/components/native-select/index.d.ts",
-      "checkpointPath": "apps/docs/public/sources/packages/solid-next/dist/components/native-select/index.d.ts.txt",
-      "bytes": 681,
-      "sha256": "f234acafb08d7a0e733dbe6fa86ae16d6c9081163fb29433fca2ee94f6463f14"
     },
     {
       "sourcePath": "packages/react/dist/components/tag/index.d.ts",
@@ -1719,12 +1683,6 @@
       "checkpointPath": "apps/docs/public/sources/packages/angular/dist/types/unofficial-krds-angular-date-input.d.ts.txt",
       "bytes": 75,
       "sha256": "edf94422e67ad8d43e3ec3962c70aa27dd5376ee92457ed72ec1069c8ce91531"
-    },
-    {
-      "sourcePath": "packages/solid-next/dist/components/date-input/index.d.ts",
-      "checkpointPath": "apps/docs/public/sources/packages/solid-next/dist/components/date-input/index.d.ts.txt",
-      "bytes": 1253,
-      "sha256": "55b093db7f51eab7d262a40bff41414e4ef285f389afab940b97d39f110436e9"
     },
     {
       "sourcePath": "packages/react/dist/components/textarea/index.d.ts",

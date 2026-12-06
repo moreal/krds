@@ -23,7 +23,7 @@ function run(script) {
   const result = spawnSync(process.execPath, script, { cwd: site, stdio: 'inherit', env: process.env });
   assert.equal(result.status, 0, `Documentation producer failed: ${script.join(' ')}`);
 }
-// Both compared deployments are clean, complete builds (build:local assembles all eight native
+// Both compared deployments are clean, complete builds (build:local assembles all seven native
 // preview artifacts with complete=true) from these same current inputs.
 const cleanBuild = async () => { await rm(resolve(site, 'dist'), { recursive: true, force: true }); run([resolve(root, 'tools/yarn.mjs'), 'workspace', '@unofficial-krds/docs', 'build:local']); };
 await cleanBuild();
@@ -33,7 +33,7 @@ const metadata = await readFile(resolve(site, 'public/docs-metadata.json'));
 // Storybook build absent. Keep those local outputs intact and restore on failure.
 const hidden = [];
 try {
-  for (const framework of ['react', 'solid', 'svelte', 'vue', 'lit', 'qwik', 'angular', 'solid-next']) {
+  for (const framework of ['react', 'solid', 'svelte', 'vue', 'lit', 'qwik', 'angular']) {
     for (const path of [`packages/${framework}/dist`, `apps/storybook-${framework}/dist`]) {
       const from = resolve(root, path);
       try { await stat(from); } catch (error) { if (error.code === 'ENOENT') continue; throw error; }
@@ -56,8 +56,9 @@ assert.deepEqual(differences, [], 'Same explicit inputs produce the same deploym
 const registry = JSON.parse(await readFile(resolve(site, 'dist/demo-registry.json')));
 assert.deepEqual(await readFile(resolve(site, 'dist/demo-registry.json')), await readFile(resolve(site, 'public/demo-registry.json')), 'deployed registry equals assembled registry');
 const playableDefaults = registry.filter(r => r.status === 'playable' && r.exampleId === 'default');
-const matrix = { stableDefaults: playableDefaults.filter(r => r.framework !== 'solid-next').length, solid2Pilots: playableDefaults.filter(r => r.framework === 'solid-next').length, unavailable: registry.filter(r => r.status === 'unavailable').length, rows: registry.length };
-assert.deepEqual([matrix.stableDefaults, matrix.solid2Pilots, matrix.unavailable], [378, 6, 48], 'complete native matrix assembled');
+const matrix = { playableDefaults: playableDefaults.length, frameworks: new Set(playableDefaults.map(r => r.framework)).size, rows: registry.length };
+assert.deepEqual([matrix.playableDefaults, matrix.frameworks], [378, 7], 'complete native matrix assembled');
+assert.ok(registry.every(r => r.status === 'playable'), 'every registry row is playable');
 const nativeFiles = {};
 for (const framework of [...new Set(registry.filter(r => r.status === 'playable').map(r => r.framework))].sort()) {
   const manifestBytes = await readFile(resolve(site, 'dist/previews', framework, 'artifact-manifest.json'));
@@ -87,4 +88,4 @@ assert.deepEqual(tokenLeaks, [], 'runtime tokens never enter artifacts');
 const evidence = resolve(root, 'test-results/docs-pages');
 await mkdir(evidence, { recursive: true });
 await writeFile(resolve(evidence, 'reproducibility.json'), JSON.stringify({ schemaVersion: 1, status: 'passed', optionalOutputsHidden: hidden.length, fullBuilds: 2, cleanBuilds: true, matrix, nativeFiles: Object.keys(nativeFiles).length, tokenLeaks: 0, deploymentFiles: after }, null, 2) + '\n');
-console.log(`Reproducible deployment: ${Object.keys(after).length} identical files (${Object.keys(nativeFiles).length} native preview files, ${matrix.stableDefaults}+${matrix.solid2Pilots} playable defaults, ${matrix.unavailable} unavailable); ${hidden.length} optional dist outputs hidden during generation.`);
+console.log(`Reproducible deployment: ${Object.keys(after).length} identical files (${Object.keys(nativeFiles).length} native preview files, ${matrix.playableDefaults} playable defaults in ${matrix.frameworks} frameworks); ${hidden.length} optional dist outputs hidden during generation.`);

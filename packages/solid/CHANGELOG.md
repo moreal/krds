@@ -1,3 +1,9 @@
+## Unreleased
+
+### ⚠️  Breaking Changes
+
+- Target solid-js 2: the peer dependencies are now `solid-js@^2.0.4` and `@solidjs/web@^2.0.4` instead of `solid-js@^1.9.18`. Apps on solid-js 1 must upgrade before they update this package. The separate `@unofficial-krds/solid-next` preview package is retired; this package is the only SolidJS adapter.
+
 ## 0.1.0 (2026-10-30)
 
 ### 🚀 Features

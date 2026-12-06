@@ -1,5 +1,4 @@
-import { createSignal, onCleanup, onMount } from 'solid-js';
-import { createStore, reconcile } from 'solid-js/store';
+import { createSignal, createStore, onCleanup, onSettled, reconcile } from 'solid-js';
 import { createFixtureBridge } from '@unofficial-krds/test-contracts/driver';
 import { CatalogView, catalogSeed } from './catalog-view';
 function plain(value: any): any { if (value instanceof File)
@@ -21,12 +20,12 @@ export function FullCatalogFixture(props: {
     const [store, setStore] = createStore(bridge.getState() as Record<string, any>);
     const state = () => props.componentId === 'file-upload' ? { ...store, files: nativeFiles() } : store;
     const [ready, setReady] = createSignal(false);
-    const unsubscribe = bridge.subscribe(next => { if (props.componentId === 'file-upload') {
+    // subscribe() calls back synchronously, and a component body may not write state, so it starts once settled.
+    onSettled(() => { const unsubscribe = bridge.subscribe(next => { if (props.componentId === 'file-upload') {
         const records = (next.files as any[] ?? []).map(record => ({ ...record, file: handles.get(record.id) })).filter(record => record.file);
         setNativeFiles(records);
-    } setStore(reconcile(next)); });
-    onMount(() => setReady(true));
-    onCleanup(() => { unsubscribe(); bridge.dispose(); handles.clear(); });
+    } setStore(reconcile(next)); }); setReady(true); return unsubscribe; });
+    onCleanup(() => { bridge.dispose(); handles.clear(); });
     const patch = (next: Record<string, any>) => { if (props.componentId === 'file-upload' && next.files)
         for (const record of next.files)
             if (record.file instanceof File)

@@ -5,15 +5,12 @@
 | 프레임워크 | 패키지 | 피어 의존성 | 테스트한 버전 |
 | --- | --- | --- | --- |
 | React | `@unofficial-krds/react@0.1.0` | `react@^19.3.1`<br>`react-dom@^19.3.1` | `react@19.3.1`<br>`react-dom@19.3.1` |
-| Solid 1 | `@unofficial-krds/solid@0.1.0` | `solid-js@^1.9.18` | `solid-js@1.9.18` |
+| SolidJS | `@unofficial-krds/solid@0.1.0` | `@solidjs/web@^2.0.4`<br>`solid-js@^2.0.4` | `@solidjs/web@2.0.4`<br>`solid-js@2.0.4` |
 | Svelte | `@unofficial-krds/svelte@0.1.0` | `svelte@^5.57.3` | `svelte@5.57.3` |
 | Vue | `@unofficial-krds/vue@0.1.0` | `vue@^3.5.44` | `vue@3.5.44` |
 | Lit | `@unofficial-krds/lit@0.1.0` | `lit@^3.3.3` | `lit@3.3.3` |
 | Qwik | `@unofficial-krds/qwik@0.1.0` | `@builder.io/qwik@^1.20.3` | `@builder.io/qwik@1.20.3` |
 | Angular | `@unofficial-krds/angular@0.1.0` | `@angular/common@^22.2.4`<br>`@angular/core@^22.2.4`<br>`@angular/forms@^22.2.4` | `@angular/common@22.2.4`<br>`@angular/core@22.2.4`<br>`@angular/forms@22.2.4` |
-| Solid 2 · **미리보기** | `@unofficial-krds/solid-next@0.1.0-preview.0` | `@solidjs/web@2.0.0-rc.19`<br>`solid-js@2.0.0-rc.19` | `@solidjs/web@2.0.0-rc.19`<br>`solid-js@2.0.0-rc.19` |
-
-Solid 2는 미리보기 단계입니다. `@unofficial-krds/solid-next`는 `Button`, `NativeSelect`, `Modal`, `Tabs`, `Calendar`, `DateInput`만 제공합니다.
 
 ## 프레임워크별 콘텐츠와 이벤트 {#native-content-and-event-transport}
 
@@ -22,8 +19,7 @@ Solid 2는 미리보기 단계입니다. `@unofficial-krds/solid-next`는 `Butto
 | 프레임워크 | 가져오기 | 본문 | 동작 버튼 | 열림 변경 |
 | --- | --- | --- | --- | --- |
 | React | `import { Modal } from '@unofficial-krds/react/modal'` | `children` | `actions` 속성. `(close) => …` 함수도 받습니다 | `onOpenChange` |
-| Solid 1 | `import { Modal } from '@unofficial-krds/solid/modal'` | `children` | `actions` 속성 | `onOpenChange` |
-| Solid 2 | `import { Modal } from '@unofficial-krds/solid-next/modal'` | `children` | `actions` 속성 | `onOpenChange` |
+| SolidJS | `import { Modal } from '@unofficial-krds/solid/modal'` | `children` | `actions` 속성 | `onOpenChange` |
 | Vue | `import Modal from '@unofficial-krds/vue/modal'` | 기본 슬롯 | `#actions="{ close }"` 슬롯 | `@open-change` 또는 `v-model` |
 | Svelte | `import Modal from '@unofficial-krds/svelte/modal'` | `children` snippet | `actions` snippet. 인자로 `{ close }`를 받습니다 | `onOpenChange` |
 | Angular | `import { Modal } from '@unofficial-krds/angular/modal'`, 템플릿에서 `<krds-modal>` | 콘텐츠 투영 | `krdsModalActions` 속성을 붙인 요소 | `(openChange)` |
@@ -34,7 +30,7 @@ Vue와 Svelte는 컴포넌트 경로에서 default export로 가져옵니다. �
 
 속성 표의 콜백 이름은 프레임워크마다 이렇게 바뀝니다.
 
-- React, Solid, Svelte: 이름을 그대로 씁니다. 예: `onValueChange`.
+- React, SolidJS, Svelte: 이름을 그대로 씁니다. 예: `onValueChange`.
 - Qwik: 이름 끝에 `$`를 붙입니다. 예: `onValueChange$`.
 - Vue: `on`을 떼고 kebab-case로 바꾼 이벤트입니다. 예: `@value-change`. `Checkbox`, `Switch`, `RadioGroup`, `NativeSelect`, `TextInput`, `Textarea`, `DateInput`, `RangeSlider`, `QuantityToggle`, `Calendar`, `Tabs`, `Disclosure`, `Modal`은 `v-model`도 받습니다.
 - Angular: `on`을 떼고 첫 글자를 소문자로 바꾼 output입니다. 예: `(valueChange)`. Calendar의 확인과 취소만 `(confirmed)`, `(canceled)`입니다.
@@ -47,7 +43,5 @@ Angular의 입력 컨트롤 9개(`NativeSelect`, `DateInput`, `TextInput`, `Text
 ## 버전을 고를 때 {#package-and-browser-boundaries}
 
 - Svelte는 5 버전만 지원합니다.
-- Solid 1과 Solid 2는 패키지가 다릅니다. 한 앱에서 섞어 쓰지 않습니다.
+- SolidJS는 2 버전만 지원합니다. `solid-js`와 `@solidjs/web`을 함께 설치합니다.
 - 피어 의존성 범위 안의 모든 버전을 테스트하지는 않았습니다. 표의 테스트한 버전이 가장 확실합니다.
-
-[Solid 1 → 2](./solid-migration)

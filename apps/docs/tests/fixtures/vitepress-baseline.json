@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "producer": "pre-migration VitePress 1.6.4 dist at 5c8633289609c843e25cd2badd9e67efa1112bcf",
   "recordedAt": "2026-11-01",
-  "pagesNote": "Page paths and heading IDs were revised on 2026-11-15: one example page per framework, and component pages without the repeated example and transport sections. Revised on 2026-11-25: the contributor testing page left the site, and the installation page became a step-by-step guide with CSS and locale steps.",
+  "pagesNote": "Page paths and heading IDs were revised on 2026-11-15: one example page per framework, and component pages without the repeated example and transport sections. Revised on 2026-11-25: the contributor testing page left the site, and the installation page became a step-by-step guide with CSS and locale steps. Revised on 2026-12-06: the SolidJS package is the only Solid adapter, so the Solid migration page and the removed adapter's downloads left the site.",
   "pages": [
     {
       "path": "404.html",
@@ -18,12 +18,6 @@
         "framework-compatibility",
         "native-content-and-event-transport",
         "package-and-browser-boundaries"
-      ]
-    },
-    {
-      "path": "compatibility/solid-migration.html",
-      "headingIds": [
-        "solid-1-→-solid-2"
       ]
     },
     {
@@ -952,7 +946,6 @@
     "#snackbar-·-svelte",
     "#solid",
     "#solid-1-→-solid-2",
-    "#solid-next",
     "#solid-·-48-components",
     "#solid-·-6-components",
     "#source-identity-and-rights",
@@ -1017,7 +1010,6 @@
     "./../compatibility/examples.html#qwik",
     "./../compatibility/examples.html#react",
     "./../compatibility/examples.html#solid",
-    "./../compatibility/examples.html#solid-next",
     "./../compatibility/examples.html#svelte",
     "./../compatibility/examples.html#vue",
     "./../components/",
@@ -1046,7 +1038,6 @@
     "./date-input.html",
     "./disclosure.html",
     "./examples.html",
-    "./examples.html#solid-next",
     "./fab.html",
     "./favicon.html",
     "./file-upload.html",
@@ -1071,7 +1062,6 @@
     "./side-navigation.html",
     "./skip-link.html",
     "./snackbar.html",
-    "./solid-migration.html",
     "./spinner.html",
     "./step-indicator.html",
     "./structured-list.html",
@@ -1092,7 +1082,6 @@
     "/krds/",
     "/krds/compatibility/",
     "/krds/compatibility/examples.html",
-    "/krds/compatibility/solid-migration.html",
     "/krds/components/",
     "/krds/components/button.html",
     "/krds/components/calendar.html",
@@ -1241,8 +1230,6 @@
     "/krds/sources/apps/fixture-react/package.json.txt",
     "/krds/sources/apps/fixture-react/src/CatalogExample.tsx.txt",
     "/krds/sources/apps/fixture-react/src/main.tsx.txt",
-    "/krds/sources/apps/fixture-solid-next/package.json.txt",
-    "/krds/sources/apps/fixture-solid-next/src/main.tsx.txt",
     "/krds/sources/apps/fixture-solid/package.json.txt",
     "/krds/sources/apps/fixture-solid/src/catalog-examples.tsx.txt",
     "/krds/sources/apps/fixture-solid/src/examples.tsx.txt",
@@ -1553,14 +1540,6 @@
     "/krds/sources/packages/react/dist/components/visually-hidden/index.d.ts.txt",
     "/krds/sources/packages/react/examples/catalog.tsx.txt",
     "/krds/sources/packages/react/package.json.txt",
-    "/krds/sources/packages/solid-next/dist/components/button/index.d.ts.txt",
-    "/krds/sources/packages/solid-next/dist/components/calendar/index.d.ts.txt",
-    "/krds/sources/packages/solid-next/dist/components/date-input/index.d.ts.txt",
-    "/krds/sources/packages/solid-next/dist/components/modal/index.d.ts.txt",
-    "/krds/sources/packages/solid-next/dist/components/native-select/index.d.ts.txt",
-    "/krds/sources/packages/solid-next/dist/components/tabs/index.d.ts.txt",
-    "/krds/sources/packages/solid-next/dist/index.d.ts.txt",
-    "/krds/sources/packages/solid-next/package.json.txt",
     "/krds/sources/packages/solid/dist/components/accessible-media/index.d.ts.txt",
     "/krds/sources/packages/solid/dist/components/accordion/index.d.ts.txt",
     "/krds/sources/packages/solid/dist/components/back-button/index.d.ts.txt",
@@ -1888,18 +1867,11 @@
       "kind": "current-input"
     },
     {
-      "sourcePath": "apps/fixture-solid-next/src/main.tsx",
-      "outputPath": "sources/apps/fixture-solid-next/src/main.tsx.txt",
-      "bytes": 6167,
-      "sha256": "8540730e84927e6a52a61908c41638689bbb60e3c91751b860f7b89256bf334d",
-      "kind": "current-input"
-    },
-    {
       "sourcePath": "apps/fixture-solid/src/catalog-examples.tsx",
       "outputPath": "sources/apps/fixture-solid/src/catalog-examples.tsx.txt",
       "bytes": 11771,
       "sha256": "92672a7d08d81ba64f999450da0ec3355091fabfdf211bfc44175157632b739f",
-      "kind": "historical"
+      "kind": "current-input"
     },
     {
       "sourcePath": "apps/fixture-solid/src/examples.tsx",
@@ -2396,13 +2368,6 @@
       "outputPath": "sources/docs/compatibility/react.md.txt",
       "bytes": 3482,
       "sha256": "6ffe0492427a577949d94b0eae9fc753b0f3c37d228caa99efca95e63cdda891",
-      "kind": "current-input"
-    },
-    {
-      "sourcePath": "docs/compatibility/solid-2.md",
-      "outputPath": "sources/docs/compatibility/solid-2.md.txt",
-      "bytes": 4440,
-      "sha256": "04433829cb6bf2b12eb609a1aaa234e8714ed1f4b11471afafd26b0e8fac5960",
       "kind": "current-input"
     },
     {
@@ -4016,62 +3981,6 @@
       "kind": "current-input"
     },
     {
-      "sourcePath": "packages/solid-next/dist/components/button/index.d.ts",
-      "outputPath": "sources/packages/solid-next/dist/components/button/index.d.ts.txt",
-      "bytes": 473,
-      "sha256": "53be991aa346bf72ffe59cf7f01506c0c23f10374bf21e0fb1852caba8d7e2d3",
-      "kind": "historical"
-    },
-    {
-      "sourcePath": "packages/solid-next/dist/components/calendar/index.d.ts",
-      "outputPath": "sources/packages/solid-next/dist/components/calendar/index.d.ts.txt",
-      "bytes": 1406,
-      "sha256": "7e669c2be8ee85aa813f3bd0e46991f68f206cc1dbf5c7cd012b3e106ab62478",
-      "kind": "historical"
-    },
-    {
-      "sourcePath": "packages/solid-next/dist/components/date-input/index.d.ts",
-      "outputPath": "sources/packages/solid-next/dist/components/date-input/index.d.ts.txt",
-      "bytes": 1253,
-      "sha256": "55b093db7f51eab7d262a40bff41414e4ef285f389afab940b97d39f110436e9",
-      "kind": "historical"
-    },
-    {
-      "sourcePath": "packages/solid-next/dist/components/modal/index.d.ts",
-      "outputPath": "sources/packages/solid-next/dist/components/modal/index.d.ts.txt",
-      "bytes": 701,
-      "sha256": "76c1b7fc235af9c0411955db1f11cdc5690be67cf6663ea4c821d739a48c92f4",
-      "kind": "historical"
-    },
-    {
-      "sourcePath": "packages/solid-next/dist/components/native-select/index.d.ts",
-      "outputPath": "sources/packages/solid-next/dist/components/native-select/index.d.ts.txt",
-      "bytes": 681,
-      "sha256": "f234acafb08d7a0e733dbe6fa86ae16d6c9081163fb29433fca2ee94f6463f14",
-      "kind": "historical"
-    },
-    {
-      "sourcePath": "packages/solid-next/dist/components/tabs/index.d.ts",
-      "outputPath": "sources/packages/solid-next/dist/components/tabs/index.d.ts.txt",
-      "bytes": 713,
-      "sha256": "2176fe3996a3a11ae9c3579ab0d1372d21b60007ebb391ecd64c50e848b7b59e",
-      "kind": "historical"
-    },
-    {
-      "sourcePath": "packages/solid-next/dist/index.d.ts",
-      "outputPath": "sources/packages/solid-next/dist/index.d.ts.txt",
-      "bytes": 657,
-      "sha256": "e4992c9613e880a11fc5226757b743753e9763c5fb9bf470fe3196e77967428b",
-      "kind": "historical"
-    },
-    {
-      "sourcePath": "packages/solid-next/package.json",
-      "outputPath": "sources/packages/solid-next/package.json.txt",
-      "bytes": 3180,
-      "sha256": "e601d0dc31995383361515c33a94db9bd89401e5b13596ffb8f0d4b1f5a18d19",
-      "kind": "current-input"
-    },
-    {
       "sourcePath": "packages/solid/dist/components/accessible-media/index.d.ts",
       "outputPath": "sources/packages/solid/dist/components/accessible-media/index.d.ts.txt",
       "bytes": 357,
@@ -5663,12 +5572,6 @@
       "sha256": "c5afe491c89f1193a6785f40dc4700ab6e3d3a6bcf002f96eba129a1a45d38a1"
     },
     {
-      "sourcePath": "packages/solid-next/dist/index.d.ts",
-      "checkpointPath": "apps/docs/public/sources/packages/solid-next/dist/index.d.ts.txt",
-      "bytes": 657,
-      "sha256": "e4992c9613e880a11fc5226757b743753e9763c5fb9bf470fe3196e77967428b"
-    },
-    {
       "sourcePath": "packages/react/dist/components/identifier/index.d.ts",
       "checkpointPath": "apps/docs/public/sources/packages/react/dist/components/identifier/index.d.ts.txt",
       "bytes": 337,
@@ -6173,12 +6076,6 @@
       "sha256": "d5d726b870efa7bd6020706b41bff26612fe74cc85447a7358c5e06e55afcfc3"
     },
     {
-      "sourcePath": "packages/solid-next/dist/components/calendar/index.d.ts",
-      "checkpointPath": "apps/docs/public/sources/packages/solid-next/dist/components/calendar/index.d.ts.txt",
-      "bytes": 1406,
-      "sha256": "7e669c2be8ee85aa813f3bd0e46991f68f206cc1dbf5c7cd012b3e106ab62478"
-    },
-    {
       "sourcePath": "packages/react/dist/components/disclosure/index.d.ts",
       "checkpointPath": "apps/docs/public/sources/packages/react/dist/components/disclosure/index.d.ts.txt",
       "bytes": 382,
@@ -6261,12 +6158,6 @@
       "checkpointPath": "apps/docs/public/sources/packages/angular/dist/types/unofficial-krds-angular-modal.d.ts.txt",
       "bytes": 67,
       "sha256": "49786b48295b3a8db2434974158ad9100373a0cf2e649e2c24ce74fcc9fe41a6"
-    },
-    {
-      "sourcePath": "packages/solid-next/dist/components/modal/index.d.ts",
-      "checkpointPath": "apps/docs/public/sources/packages/solid-next/dist/components/modal/index.d.ts.txt",
-      "bytes": 701,
-      "sha256": "76c1b7fc235af9c0411955db1f11cdc5690be67cf6663ea4c821d739a48c92f4"
     },
     {
       "sourcePath": "packages/react/dist/components/badge/index.d.ts",
@@ -6479,12 +6370,6 @@
       "sha256": "3a70e93a05c838b9fa1d1fb0e05e6b04ddcb0300a72998c51d0bed24001b791d"
     },
     {
-      "sourcePath": "packages/solid-next/dist/components/tabs/index.d.ts",
-      "checkpointPath": "apps/docs/public/sources/packages/solid-next/dist/components/tabs/index.d.ts.txt",
-      "bytes": 713,
-      "sha256": "2176fe3996a3a11ae9c3579ab0d1372d21b60007ebb391ecd64c50e848b7b59e"
-    },
-    {
       "sourcePath": "packages/react/dist/components/table/index.d.ts",
       "checkpointPath": "apps/docs/public/sources/packages/react/dist/components/table/index.d.ts.txt",
       "bytes": 360,
@@ -6695,12 +6580,6 @@
       "sha256": "0a7910129182cb8b49c91070d11747eb46fdff948e81c81dcf29e405c04a448e"
     },
     {
-      "sourcePath": "packages/solid-next/dist/components/button/index.d.ts",
-      "checkpointPath": "apps/docs/public/sources/packages/solid-next/dist/components/button/index.d.ts.txt",
-      "bytes": 473,
-      "sha256": "53be991aa346bf72ffe59cf7f01506c0c23f10374bf21e0fb1852caba8d7e2d3"
-    },
-    {
       "sourcePath": "packages/react/dist/components/fab/index.d.ts",
       "checkpointPath": "apps/docs/public/sources/packages/react/dist/components/fab/index.d.ts.txt",
       "bytes": 353,
@@ -6867,12 +6746,6 @@
       "checkpointPath": "apps/docs/public/sources/packages/angular/dist/types/unofficial-krds-angular-native-select.d.ts.txt",
       "bytes": 81,
       "sha256": "1c7ac59056bf3d3c811547269cd645540bc8d651d5838da31e580fd2a2b48a1f"
-    },
-    {
-      "sourcePath": "packages/solid-next/dist/components/native-select/index.d.ts",
-      "checkpointPath": "apps/docs/public/sources/packages/solid-next/dist/components/native-select/index.d.ts.txt",
-      "bytes": 681,
-      "sha256": "f234acafb08d7a0e733dbe6fa86ae16d6c9081163fb29433fca2ee94f6463f14"
     },
     {
       "sourcePath": "packages/react/dist/components/tag/index.d.ts",
@@ -7335,12 +7208,6 @@
       "checkpointPath": "apps/docs/public/sources/packages/angular/dist/types/unofficial-krds-angular-date-input.d.ts.txt",
       "bytes": 75,
       "sha256": "edf94422e67ad8d43e3ec3962c70aa27dd5376ee92457ed72ec1069c8ce91531"
-    },
-    {
-      "sourcePath": "packages/solid-next/dist/components/date-input/index.d.ts",
-      "checkpointPath": "apps/docs/public/sources/packages/solid-next/dist/components/date-input/index.d.ts.txt",
-      "bytes": 1253,
-      "sha256": "55b093db7f51eab7d262a40bff41414e4ef285f389afab940b97d39f110436e9"
     },
     {
       "sourcePath": "packages/react/dist/components/textarea/index.d.ts",

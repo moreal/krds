@@ -1,6 +1,6 @@
 import { afterEach, expect, test, vi } from 'vitest';
-import { createSignal, Show, ErrorBoundary, type JSX } from 'solid-js';
-import { render } from 'solid-js/web';
+import { createSignal, Show, Errored, flush as flushSync } from 'solid-js';
+import { render, type JSX } from '@solidjs/web';
 import { userEvent } from 'vitest/browser';
 import * as K from '@unofficial-krds/solid';
 
@@ -8,7 +8,7 @@ const cleanups: (() => void)[] = [];
 afterEach(() => { cleanups.splice(0).reverse().forEach(dispose => dispose()); vi.useRealTimers(); window.scrollTo(0, 0); });
 function mount(view: () => JSX.Element) {
   const host = document.createElement('div'); document.body.append(host);
-  let failure:unknown; const dispose = render(() => <ErrorBoundary fallback={error => { failure=error; return null; }}>{view()}</ErrorBoundary>, host); if(failure){dispose();host.remove();throw failure;} cleanups.push(() => { dispose(); host.remove(); }); return host;
+  let failure:unknown; const dispose = render(() => <Errored fallback={error => { failure=error(); return null; }}>{view()}</Errored>, host); if(failure){dispose();host.remove();throw failure;} cleanups.push(() => { dispose(); host.remove(); }); return host;
 }
 const flush = async () => { await Promise.resolve(); await Promise.resolve(); };
 const topics = [{ id: 'one', title: 'Topic', content: 'Content', relatedLinks: [] }];
@@ -46,7 +46,7 @@ test('G4 Help close uses the surviving initiating topic icon after an unusable o
 
 test('G4 Tooltip teardown uses its saved usable ancestor when the trigger disappears', async () => {
   const [show, setShow] = createSignal(true);
-  const host = mount(() => <div tabIndex={-1} id="tooltip-ancestor"><Show when={show()}><K.Tooltip text="Details" relationship="description" triggerLabel="Details help" triggerId="saved-tip" textId="saved-tip-text" defaultOpen/></Show></div>);
+  const host = mount(() => <div tabindex={-1} id="tooltip-ancestor"><Show when={show()}><K.Tooltip text="Details" relationship="description" triggerLabel="Details help" triggerId="saved-tip" textId="saved-tip-text" defaultOpen/></Show></div>);
   setShow(false); await flush(); expect(document.activeElement).toBe(host.firstElementChild);
 });
 
@@ -63,7 +63,7 @@ test('G5 deep current SideNavigation exposes its branch with two-level progressi
 test('G5 externally accepted branch collapse returns a focused descendant to its own trigger', () => {
   const [ids, setIds] = createSignal<readonly string[]>(['a', 'b']);
   const host = mount(() => <K.SideNavigation items={tree} expandedIds={ids()}/>);
-  host.querySelector<HTMLElement>('a')!.focus(); setIds(['a']);
+  host.querySelector<HTMLElement>('a')!.focus(); setIds(['a']); flushSync();
   expect(document.activeElement?.textContent).toContain('B');
 });
 
@@ -101,7 +101,7 @@ test('G10 an actual committed Carousel slide change safely focuses play-pause be
   const [index, setIndex] = createSignal(0);
   const host = mount(() => <K.Carousel index={index()} items={[{ id: 'one', label: 'One', content: 'One' }, { id: 'two', label: 'Two', content: 'Two' }]}/>);
   const content = host.querySelector<HTMLElement>('[data-krds-part="slide"] p')!; content.tabIndex = 0; content.focus();
-  setIndex(1); expect(document.activeElement).toBe(host.querySelector('[data-krds-part="play-pause"]'));
+  setIndex(1); flushSync(); expect(document.activeElement).toBe(host.querySelector('[data-krds-part="play-pause"]'));
 });
 
 test('G11 a remote/nonadjacent Coach boundary suspends ordinary instructions and Next', () => {
@@ -116,11 +116,11 @@ test('G12 same-ID Snackbar action removal restores initiator and resets lost hov
   const [action, setAction] = createSignal<K.SnackbarProps['action']>({ id: 'save', kind: 'button', label: 'Save' });
   const dismissed: unknown[] = [];
   const host = mount(() => <><button id="snack-initiator">Initiate</button><K.Snackbar message={message()} action={action()} durationMs={1000} onDismiss={d => dismissed.push(d)}/></>);
-  host.querySelector<HTMLButtonElement>('#snack-initiator')!.focus(); setMessage({ id: 'same', title: 'Saved', text: 'Result' });
+  host.querySelector<HTMLButtonElement>('#snack-initiator')!.focus(); setMessage({ id: 'same', title: 'Saved', text: 'Result' }); flushSync();
   host.querySelector<HTMLButtonElement>('[data-krds-part="action"]')!.focus(); setAction(undefined); await flush();
   expect(document.activeElement?.id).toBe('snack-initiator');
   const surface = host.querySelector<HTMLElement>('[data-krds-component="snackbar"][data-krds-part="root"]')!;
-  surface.dispatchEvent(new PointerEvent('pointerenter')); setMessage(null); setMessage({ id: 'next', title: 'Next', text: 'Next result' });
+  surface.dispatchEvent(new PointerEvent('pointerenter')); flushSync(); setMessage(null); flushSync(); setMessage({ id: 'next', title: 'Next', text: 'Next result' }); flushSync();
   vi.advanceTimersByTime(1000); expect(dismissed).toHaveLength(1);
 });
 
@@ -159,8 +159,8 @@ test('G12 same-ID button-to-link replacement restores its removed initiator thro
   const [message, setMessage] = createSignal<K.SnackbarProps['message']>(null);
   const [action, setAction] = createSignal<K.SnackbarProps['action']>({ id: 'a', kind: 'button', label: 'Act' });
   const [initiator, setInitiator] = createSignal(true);
-  const host = mount(() => <div id="snackbar-ancestor" tabIndex={-1}><Show when={initiator()}><button id="replacement-initiator">Show</button></Show><K.Snackbar message={message()} action={action()} onDismiss={() => {}}/></div>);
-  host.querySelector<HTMLButtonElement>('button')!.focus(); setMessage({ id: 'same', title: 'Title', text: 'Message' });
+  const host = mount(() => <div id="snackbar-ancestor" tabindex={-1}><Show when={initiator()}><button id="replacement-initiator">Show</button></Show><K.Snackbar message={message()} action={action()} onDismiss={() => {}}/></div>);
+  host.querySelector<HTMLButtonElement>('button')!.focus(); setMessage({ id: 'same', title: 'Title', text: 'Message' }); flushSync();
   host.querySelector<HTMLButtonElement>('[data-krds-part="action"]')!.focus(); setInitiator(false); setAction({ id: 'a', kind: 'link', label: 'Route', href: '#route' }); await flush();
   expect(document.activeElement?.id).toBe('snackbar-ancestor');
 });
@@ -176,7 +176,7 @@ test('G14 Accordion rejects duplicate item IDs and unknown committed open IDs', 
 });
 
 test('G15 Tag keyboard reentry starts at the first enabled item after roving away', async () => {
-  const host = mount(() => <><button tabIndex={0}>Before tags</button><K.Tag mode="toggle" items={[{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }]}/><button tabIndex={0}>After tags</button></>);
+  const host = mount(() => <><button tabindex={0}>Before tags</button><K.Tag mode="toggle" items={[{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }]}/><button tabindex={0}>After tags</button></>);
   host.querySelector<HTMLButtonElement>('button')!.focus(); await userEvent.keyboard('{Tab}{ArrowRight}{Tab}{Shift>}{Tab}{/Shift}');
   expect(document.activeElement?.textContent).toBe('A');
 });

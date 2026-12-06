@@ -3,8 +3,8 @@
   "compilerOptions": {
     "noEmit": true,
     "jsx": "preserve",
-    "jsxImportSource": "solid-js",
+    "jsxImportSource": "@solidjs/web",
     "types": ["node"]
   },
-  "include": ["tests/**/*.tsx", "vitest.config.ts"]
+  "include": ["tests/**/*.ts", "tests/**/*.tsx", "vitest.config.ts"]
 }

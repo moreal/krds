@@ -1,4 +1,4 @@
-import { render } from 'solid-js/web';
+import { render } from '@solidjs/web';
 import { FixtureApp } from './fixture-app';
 import { PatternFixture } from './examples/pattern-fixture';
 import '@unofficial-krds/styles/reset.css';

@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        framework: [react, solid, svelte, vue, angular, lit, qwik, solid-next]
+        framework: [react, solid, svelte, vue, angular, lit, qwik]
     env:
       NX_NO_CLOUD: 'true'
       NX_DAEMON: 'false'
@@ -93,14 +93,14 @@ jobs:
           path: test-results/docs-previews
       - name: Restore exact same-revision preview artifacts
         run: |
-          for framework in react solid svelte vue angular lit qwik solid-next; do
+          for framework in react solid svelte vue angular lit qwik; do
             node tools/yarn.mjs exec node tools/docs-previews/ci-artifact.mjs restore --framework "$framework" --from "test-results/docs-previews/docs-preview-$framework" --revision "$GITHUB_SHA"
           done
       # Every restored artifact manifest records its compiled inputs under packages/*/dist and the
       # assembler re-hashes them, so each native package the previews consume must be rebuilt here
       # at the same revision. Only the docs-preview bundles themselves are never rebuilt.
       - name: Build documentation and native package prerequisites
-        run: node tools/yarn.mjs exec nx run-many -t build --projects=krds-contracts,krds-tokens,krds-styles,krds-fonts,krds-react,krds-solid,krds-solid-next,krds-svelte,krds-vue,krds-angular,krds-lit,krds-qwik
+        run: node tools/yarn.mjs exec nx run-many -t build --projects=krds-contracts,krds-tokens,krds-styles,krds-fonts,krds-react,krds-solid,krds-svelte,krds-vue,krds-angular,krds-lit,krds-qwik
       - name: Assemble previews and build documentation (no native rebuild)
         run: node tools/yarn.mjs exec nx run krds-docs:build --exclude-task-dependencies
       - name: Validate Astro and Solid types, references, previews, downloads and rights

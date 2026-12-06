@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { renderToString } from 'solid-js/web';
+import { renderToString } from '@solidjs/web';
 import * as Public from '@unofficial-krds/solid';
 import { fullCatalogStoryCases } from '@unofficial-krds/test-contracts';
 

@@ -1,4 +1,4 @@
-import {hydrate} from 'solid-js/web';
+import {hydrate} from '@solidjs/web';
 import App from './App';
 const before=document.querySelector('#ssr-button');
 const dispose=hydrate(()=><App/>,document.querySelector('#app')!);

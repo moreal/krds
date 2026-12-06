@@ -1,6 +1,5 @@
 import { afterEach, expect, test } from 'vitest';
-import { render } from 'solid-js/web';
-import type { JSX } from 'solid-js';
+import { render, type JSX } from '@solidjs/web';
 import { LanguageSwitcher } from '../src/components/language-switcher';
 
 const cleanups: (() => void)[] = [];

@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from 'vitest';
-import { createSignal } from 'solid-js';
-import { render } from 'solid-js/web';
+import { createSignal, flush } from 'solid-js';
+import { render } from '@solidjs/web';
 import { CatalogView } from '../../src/catalog-view';
 const cleanups: (() => void)[] = [];
 afterEach(() => cleanups.splice(0).forEach(dispose => dispose()));
@@ -34,7 +34,7 @@ test('TTS host actually disposes its local active driver and retains truthful li
   const patch = (change: Record<string, any>) => setState(previous => ({ ...previous, ...change }));
   const dispose = render(() => <CatalogView componentId="tts" state={state} emit={(name, detail) => { if (name === 'request') requests.push(detail); }} patch={patch}/>, host);
   cleanups.push(() => { dispose(); host.remove(); });
-  host.querySelector<HTMLButtonElement>('[data-krds-part="play"]')!.click();
+  host.querySelector<HTMLButtonElement>('[data-krds-part="play"]')!.click(); flush();
   expect(host.querySelector('[data-krds-host="speech-driver-active"]')?.textContent).toBe('true');
   expect(host.querySelector('[data-krds-host="speech-driver-lifecycle"]')?.textContent).toBe('playing');
   patch({ __host: { mounted: false } }); await Promise.resolve(); await Promise.resolve();

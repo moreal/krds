@@ -1,5 +1,5 @@
 import { defineConfig, type Plugin } from 'vite';
-import solid from 'vite-plugin-solid';
+import solid from '@solidjs/vite-plugin';
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -40,7 +40,7 @@ const capture: Plugin = {
       entryUrl: `/krds/previews/solid/index.html?component=${d.componentId}&example=${d.exampleId}`,
     })));
     writeArtifactManifest({ framework: 'solid', root, outputDir: resolve(fixture, 'dist/docs-preview'), definitions, bindings,
-      modules: { identity: { package: '@unofficial-krds/solid', version: '0.1.0', renderer: 'solid-js/web@1.9.18', compiler: 'vite-plugin-solid@2.11.14' }, inputs } });
+      modules: { identity: { package: '@unofficial-krds/solid', version: '0.1.0', renderer: '@solidjs/web@2.0.4', compiler: '@solidjs/vite-plugin@3.0.1' }, inputs } });
   },
 };
 // The landscape example is a served local asset (not an inlined data URI), like the absent failure specimen reference.

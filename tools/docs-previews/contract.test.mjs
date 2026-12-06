@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, symlinkSync, mkdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { validateDefinitions, validateArtifact, validateRanges, validateRegistry, frameworks, pilots, sha256, readContained } from './contract.mjs';
+import { validateDefinitions, validateArtifact, validateRanges, validateRegistry, frameworks, catalogIds, sha256, readContained } from './contract.mjs';
 import { writeArtifactManifest } from './manifest.mjs';
 const acceptance = JSON.parse(readFileSync('apps/docs/demo-acceptance.json'));
 const ids = acceptance.items.map(x => x.componentId);
-const expectedIds = [...JSON.parse(readFileSync('catalog/full-catalog-contracts.json')).items.map(x => x.id), ...pilots].sort();
+const expectedIds = [...catalogIds].sort();
 const source = { path: 'example.ts', role: 'example', language: 'typescript', symbolOrBranch: 'Example' };
-const all = { schemaVersion: 1, demos: frameworks.flatMap(framework => ids.map(componentId => ({ framework, componentId, exampleId: 'default', ...(framework === 'solid-next' && !pilots.includes(componentId) ? { status: 'unavailable', reason: 'Not exported' } : { status: 'playable', acceptanceId: componentId + '-default', classification: 'interactive', sources: [source] }) }))) };
+const all = { schemaVersion: 1, demos: frameworks.flatMap(framework => ids.map(componentId => ({ framework, componentId, exampleId: 'default', status: 'playable', acceptanceId: componentId + '-default', classification: 'interactive', sources: [source] }))) };
 test('54 explicit acceptance contracts with local state, action, outcome and reset', () => {
     assert.deepEqual([...ids].sort(), expectedIds);
     assert.equal(ids.length, 54);
@@ -19,10 +19,10 @@ test('54 explicit acceptance contracts with local state, action, outcome and res
     }
     assert.match(JSON.stringify(acceptance.items.find(x => x.componentId === 'tts')), /simulation/);
 });
-test('378 stable + six preview + 48 unavailable defaults', () => { assert.deepEqual(validateDefinitions(all, ids, { complete: true }), { complete: true, defaultCount: 384, unavailableCount: 48 }); });
+test('seven frameworks each promise all 54 playable defaults', () => { assert.equal(frameworks.length, 7); assert.deepEqual(validateDefinitions(all, ids, { complete: true }), { complete: true, defaultCount: 378 }); });
 test('partial never claims completeness and complete rejects missing defaults', () => { const partial = { schemaVersion: 1, demos: [] }; assert.equal(validateDefinitions(partial, ids).complete, false); assert.throws(() => validateDefinitions(partial, ids, { complete: true }), /missing default/); });
-test('reject duplicate, splash, unknown keys and unavailable URL', () => {
-    for (const change of [d => d.demos.push(d.demos[0]), d => d.demos[0].componentId = 'splash-screen', d => d.demos[0].surprise = true, d => { d.demos.at(-1).entryUrl = '/krds/previews/solid-next/'; }]) {
+test('reject duplicate, splash, unknown keys, unknown frameworks and non-playable rows', () => {
+    for (const change of [d => d.demos.push(d.demos[0]), d => d.demos[0].componentId = 'splash-screen', d => d.demos[0].surprise = true, d => { d.demos.at(-1).entryUrl = '/krds/previews/react/'; }, d => { d.demos[0].framework = 'preact'; }, d => { d.demos[0].status = 'unavailable'; }, d => { d.demos[0].reason = 'Not exported'; }]) {
         const d = structuredClone(all);
         change(d);
         assert.throws(() => validateDefinitions(d, ids));
@@ -91,12 +91,14 @@ test('UTF-8 ranges bind exact byte boundaries, hashes and line spans', () => {
     for (const r of [{ ...range, start: 1 }, { ...range, end: 2 }, { ...range, sha256: '0'.repeat(64) }, { ...range, endLine: 2 }])
         assert.throws(() => validateRanges(b, [r], 'example'));
 });
-test('registry rejects unavailable URLs and arbitrary entry URLs', () => {
-    const d = { status: 'unavailable', framework: 'solid-next', componentId: 'badge', exampleId: 'default', label: 'Solid 2', channel: 'preview', package: '@unofficial-krds/solid-next', packageVersion: '0.1.0', reason: 'Not exported' };
+test('registry accepts only playable rows of the seven frameworks and rejects arbitrary entry URLs', () => {
+    const d = { status: 'playable', framework: 'solid', componentId: 'badge', exampleId: 'default', label: 'SolidJS', package: '@unofficial-krds/solid', packageVersion: '0.1.0', entryUrl: '/krds/previews/solid/index.html?component=badge&example=default', artifactSha256: 'a'.repeat(64), minHeight: 240, layout: 'inline', acceptanceId: 'badge-default', classification: 'static', sources: [{ ...source, sha256: 'a'.repeat(64), downloadUrl: '/krds/demo-sources/example.ts.txt' }] };
     validateRegistry([d]);
-    assert.throws(() => validateRegistry([{ ...d, framework: 'react', channel: 'stable' }]), /invalid unavailable/);
-    assert.throws(() => validateRegistry([{ ...d, componentId: 'button' }]), /invalid unavailable/);
-    assert.throws(() => validateRegistry([{ ...d, entryUrl: 'https://example.com' }]), /unknown key/);
+    assert.throws(() => validateRegistry([{ ...d, status: 'unavailable' }]), /invalid playable registry/);
+    assert.throws(() => validateRegistry([{ ...d, reason: 'Not exported' }]), /unknown key/);
+    assert.throws(() => validateRegistry([{ ...d, channel: 'stable' }]), /unknown key/);
+    assert.throws(() => validateRegistry([{ ...d, framework: 'preact', entryUrl: '/krds/previews/preact/index.html?component=badge&example=default' }]), /invalid registry identity/);
+    assert.throws(() => validateRegistry([{ ...d, entryUrl: 'https://example.com' }]), /invalid entry URL/);
 });
 test('browser protocol strict messages and transport identity', async () => {
     const { parsePreviewMessage, parsePreviewInit, matchesPreviewEvent } = await import('./protocol.ts');
@@ -113,18 +115,16 @@ test('browser protocol strict messages and transport identity', async () => {
     assert.equal(parsePreviewInit({ ...identity, type: 'init', presentation: { colorMode: 'dark', reducedMotion: true } }), null);
 });
 test('registry rejects malformed identity, unknown catalog and unsafe source ranges/URLs', () => {
-    const base = { status: 'unavailable', framework: 'solid-next', componentId: 'badge', exampleId: 'default', label: 'Solid 2', channel: 'preview', package: '@unofficial-krds/solid-next', packageVersion: '0.1.0', reason: 'Not exported' };
-    for (const [key, value] of Object.entries({ componentId: 'not-in-catalog', exampleId: 2, label: true, package: {}, packageVersion: [], reason: {} }))
-        assert.throws(() => validateRegistry([{ ...base, [key]: value }]), undefined, key);
-    const playable = { ...base, status: 'playable', framework: 'react', channel: 'stable', componentId: 'button', entryUrl: '/krds/previews/react/index.html?component=button&example=default', artifactSha256: 'a'.repeat(64), minHeight: 240, layout: 'inline', acceptanceId: 'button-default', classification: 'interactive', sources: [{ ...source, sha256: 'a'.repeat(64), downloadUrl: '/krds/demo-sources/example.ts.txt' }] };
-    delete playable.reason;
+    const playable = { status: 'playable', framework: 'react', componentId: 'button', exampleId: 'default', label: 'React', package: '@unofficial-krds/react', packageVersion: '0.1.0', entryUrl: '/krds/previews/react/index.html?component=button&example=default', artifactSha256: 'a'.repeat(64), minHeight: 240, layout: 'inline', acceptanceId: 'button-default', classification: 'interactive', sources: [{ ...source, sha256: 'a'.repeat(64), downloadUrl: '/krds/demo-sources/example.ts.txt' }] };
     validateRegistry([playable]);
+    for (const [key, value] of Object.entries({ componentId: 'not-in-catalog', exampleId: 2, label: true, package: {}, packageVersion: [] }))
+        assert.throws(() => validateRegistry([{ ...playable, [key]: value }]), undefined, key);
     for (const sourceChange of [{ downloadUrl: '/krds/demo-sources/../outside' }, { ranges: {} }, { ranges: [{ start: 4, end: 2, sha256: 'a'.repeat(64), startLine: 1, endLine: 1 }] }])
         assert.throws(() => validateRegistry([{ ...playable, sources: [{ ...playable.sources[0], ...sourceChange }] }]));
 });
 test('exact unique registry and authoring source sets preserve required host/data files', () => {
     const example = { ...source, sha256: 'a'.repeat(64), downloadUrl: '/krds/demo-sources/example.ts.txt' };
-    const base = { status: 'playable', framework: 'react', componentId: 'button', exampleId: 'default', label: 'React', channel: 'stable', package: '@unofficial-krds/react', packageVersion: '0.1.0', entryUrl: '/krds/previews/react/index.html?component=button&example=default', artifactSha256: 'a'.repeat(64), minHeight: 240, layout: 'inline', acceptanceId: 'button-default', classification: 'interactive' };
+    const base = { status: 'playable', framework: 'react', componentId: 'button', exampleId: 'default', label: 'React', package: '@unofficial-krds/react', packageVersion: '0.1.0', entryUrl: '/krds/previews/react/index.html?component=button&example=default', artifactSha256: 'a'.repeat(64), minHeight: 240, layout: 'inline', acceptanceId: 'button-default', classification: 'interactive' };
     for (const role of ['host', 'data']) {
         const required = { path: role === 'host' ? 'host.ts' : 'data.json', role, language: role === 'host' ? 'typescript' : 'json', symbolOrBranch: role };
         const definitions = { schemaVersion: 1, demos: [{ framework: 'react', componentId: 'button', exampleId: 'default', status: 'playable', acceptanceId: 'button-default', classification: 'interactive', sources: [source, required] }] };
@@ -139,7 +139,7 @@ test('exact unique registry and authoring source sets preserve required host/dat
 });
 
 test('registry absentReferences must be derived from the acceptance inventory', () => {
-    const row = componentId => ({ status: 'playable', framework: 'qwik', componentId, exampleId: 'default', label: 'Qwik', channel: 'stable', package: '@unofficial-krds/qwik', packageVersion: '0.1.0', entryUrl: `/krds/previews/qwik/${componentId}/default/index.html`, artifactSha256: '0'.repeat(64), minHeight: 240, layout: 'inline', acceptanceId: `${componentId}-default`, classification: 'static', sources: [{ ...source, sha256: '1'.repeat(64), downloadUrl: '/krds/demo-sources/example.ts.txt' }] });
+    const row = componentId => ({ status: 'playable', framework: 'qwik', componentId, exampleId: 'default', label: 'Qwik', package: '@unofficial-krds/qwik', packageVersion: '0.1.0', entryUrl: `/krds/previews/qwik/${componentId}/default/index.html`, artifactSha256: '0'.repeat(64), minHeight: 240, layout: 'inline', acceptanceId: `${componentId}-default`, classification: 'static', sources: [{ ...source, sha256: '1'.repeat(64), downloadUrl: '/krds/demo-sources/example.ts.txt' }] });
     const good = '/krds/previews/qwik/local-assets/intentional-missing-image.svg';
     assert.doesNotThrow(() => validateRegistry([{ ...row('image'), absentReferences: [good] }]));
     for (const bad of [[], ['/krds/previews/qwik/local-assets/other.svg'], ['/krds/previews/react/local-assets/intentional-missing-image.svg'], [good, good], good])
@@ -165,7 +165,7 @@ test('registry excerpts are index-aligned with ranges and their bytes are hash-c
     const excerpt = { startLine: 2, endLine: 4, sha256: range.sha256, downloadUrl: `/krds/demo-sources/example.ts.excerpt-${start}-${end}.txt` };
     const files = new Map([['/krds/demo-sources/example.ts.txt', full], [excerpt.downloadUrl, full.subarray(start, end)]]);
     const readSource = url => { if (!files.has(url)) throw new Error('missing ' + url); return files.get(url); };
-    const row = sources => ({ status: 'playable', framework: 'react', componentId: 'tabs', exampleId: 'default', label: 'React', channel: 'stable', package: '@unofficial-krds/react', packageVersion: '0.1.0', entryUrl: '/krds/previews/react/index.html?component=tabs&example=default', artifactSha256: 'a'.repeat(64), minHeight: 240, layout: 'inline', acceptanceId: 'tabs-default', classification: 'interactive', sources });
+    const row = sources => ({ status: 'playable', framework: 'react', componentId: 'tabs', exampleId: 'default', label: 'React', package: '@unofficial-krds/react', packageVersion: '0.1.0', entryUrl: '/krds/previews/react/index.html?component=tabs&example=default', artifactSha256: 'a'.repeat(64), minHeight: 240, layout: 'inline', acceptanceId: 'tabs-default', classification: 'interactive', sources });
     const good = { ...source, symbolOrBranch: 'Tabs', sha256: sha256(full), downloadUrl: '/krds/demo-sources/example.ts.txt', ranges: [range], excerpts: [excerpt] };
     validateRegistry([row([good])]);
     validateRegistry([row([good])], undefined, { readSource });

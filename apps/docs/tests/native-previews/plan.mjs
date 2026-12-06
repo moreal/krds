@@ -1,9 +1,7 @@
 // Pure planning for the native preview acceptance runner. No browser here, so the
 // coverage rules are unit-testable. Filters narrow development runs only; an
 // unfiltered run enforces the complete promised matrix and never passes empty.
-export const frameworks = ['react', 'solid', 'svelte', 'vue', 'angular', 'lit', 'qwik', 'solid-next'];
-export const stable = frameworks.filter(f => f !== 'solid-next');
-export const pilots = ['button', 'tabs', 'native-select', 'modal', 'date-input', 'calendar'];
+export const frameworks = ['react', 'solid', 'svelte', 'vue', 'angular', 'lit', 'qwik'];
 export const browsers = ['chromium', 'webkit'];
 export const FORMS = ['text-input', 'textarea', 'native-select', 'radio-group', 'checkbox', 'switch', 'range-slider', 'quantity-toggle', 'date-input', 'calendar', 'tag', 'file-upload'];
 export const OVERLAY = ['accordion', 'disclosure', 'tabs', 'modal', 'bottom-sheet', 'help-panel', 'tooltip', 'tutorial-panel', 'toast', 'snackbar'];
@@ -12,7 +10,7 @@ export const QWIK_QRL = ['button', 'text-input', 'native-select', 'modal', 'cale
 // Final visual audit set (spec Task 7): Button, Accordion, Input, Select, Modal, Tabs,
 // Calendar, FileUpload, one navigation and one static-media example.
 export const VISUAL = ['button', 'accordion', 'text-input', 'native-select', 'modal', 'tabs', 'calendar', 'file-upload', 'pagination', 'image'];
-export const STABLE_DEFAULTS = 378, PILOT_DEFAULTS = 6, UNAVAILABLE = 48, FAMILIES = 54;
+export const FAMILIES = 54, DEFAULTS = frameworks.length * FAMILIES;
 
 const pair = d => `${d.framework}/${d.componentId}/${d.exampleId}`;
 
@@ -69,28 +67,20 @@ export function coverage({ registry, definitions, acceptance, options }) {
       if (!item || item.componentId !== r.componentId || item.classification !== r.classification) problems.push(`acceptance mismatch ${pair(r)} -> ${r.acceptanceId}`);
     }
   }
-  // Each selected framework must promise its full family set: stable 54 defaults, Solid 2 six pilots + 48 unavailable.
+  // Each selected framework must promise a playable default for every family.
   for (const framework of selected) {
-    const defaults = registry.filter(r => r.framework === framework && r.exampleId === 'default');
-    const playable = defaults.filter(r => r.status === 'playable').map(r => r.componentId);
-    const unavailable = defaults.filter(r => r.status === 'unavailable').map(r => r.componentId);
-    const wantPlayable = framework === 'solid-next' ? pilots : families;
-    for (const id of wantPlayable) if (!playable.includes(id)) problems.push(`missing playable default ${framework}/${id}`);
-    if (framework === 'solid-next') for (const id of families.filter(f => !pilots.includes(f))) if (!unavailable.includes(id)) problems.push(`missing unavailable Solid 2 row ${id}`);
+    const playable = registry.filter(r => r.framework === framework && r.exampleId === 'default' && r.status === 'playable').map(r => r.componentId);
+    for (const id of families) if (!playable.includes(id)) problems.push(`missing playable default ${framework}/${id}`);
   }
+  for (const r of registry) if (r.status !== 'playable') problems.push(`non-playable registry row ${pair(r)}`);
   if (!options.frameworks.length) {
-    const playableDefaults = registry.filter(r => r.status === 'playable' && r.exampleId === 'default');
-    const stableCount = playableDefaults.filter(r => r.framework !== 'solid-next').length;
-    const pilotCount = playableDefaults.filter(r => r.framework === 'solid-next').length;
-    const unavailableCount = registry.filter(r => r.status === 'unavailable').length;
-    if (stableCount !== STABLE_DEFAULTS) problems.push(`expected ${STABLE_DEFAULTS} stable playable defaults, found ${stableCount}`);
-    if (pilotCount !== PILOT_DEFAULTS) problems.push(`expected ${PILOT_DEFAULTS} Solid 2 playable pilots, found ${pilotCount}`);
-    if (unavailableCount !== UNAVAILABLE) problems.push(`expected ${UNAVAILABLE} unavailable Solid 2 rows, found ${unavailableCount}`);
+    const defaults = registry.filter(r => r.status === 'playable' && r.exampleId === 'default').length;
+    if (defaults !== DEFAULTS) problems.push(`expected ${DEFAULTS} playable defaults, found ${defaults}`);
   }
   return { problems, selected };
 }
 
-/** Rows for one browser. Chromium: every playable + unavailable row. WebKit: rotation + breadth. */
+/** Rows for one browser. Chromium: every row. WebKit: rotation + breadth. */
 export function planRows({ registry, options }) {
   const selected = options.frameworks.length ? options.frameworks : frameworks;
   const inScope = registry.filter(r => selected.includes(r.framework));
@@ -101,20 +91,18 @@ export function planRows({ registry, options }) {
   else {
     const reasons = new Map();
     const add = (r, why) => { if (!r) return; const k = pair(r); if (!reasons.has(k)) reasons.set(k, { entry: r, reasons: [] }); reasons.get(k).reasons.push(why); };
-    const stableSelected = stable.filter(f => selected.includes(f));
-    // Rotate stable frameworks across the families; fall back to the next one that has a playable row.
+    const rotation = frameworks.filter(f => selected.includes(f));
+    // Rotate frameworks across the families; fall back to the next one that has a playable row.
     families.forEach((id, i) => {
-      for (let k = 0; k < stableSelected.length; k++) {
-        const fw = stableSelected[(i + k) % stableSelected.length];
+      for (let k = 0; k < rotation.length; k++) {
+        const fw = rotation[(i + k) % rotation.length];
         const r = inScope.find(x => x.framework === fw && x.componentId === id && x.exampleId === 'default' && x.status === 'playable');
         if (r) { add(r, 'webkit-rotation'); break; }
       }
     });
     for (const fw of selected) {
-      const want = fw === 'solid-next' ? pilots : [...FORMS, ...OVERLAY, ...(fw === 'qwik' ? QWIK_QRL : [])];
-      for (const id of want) add(inScope.find(x => x.framework === fw && x.componentId === id && x.exampleId === 'default' && x.status === 'playable'), fw === 'solid-next' ? 'solid2-pilot' : FORMS.includes(id) ? 'forms' : OVERLAY.includes(id) ? 'overlay' : 'qwik-qrl');
-      // One unavailable Solid 2 row proves no frame/runtime is loaded in WebKit too.
-      if (fw === 'solid-next') add(inScope.find(x => x.framework === fw && x.status === 'unavailable'), 'solid2-unavailable');
+      const want = [...FORMS, ...OVERLAY, ...(fw === 'qwik' ? QWIK_QRL : [])];
+      for (const id of want) add(inScope.find(x => x.framework === fw && x.componentId === id && x.exampleId === 'default' && x.status === 'playable'), FORMS.includes(id) ? 'forms' : OVERLAY.includes(id) ? 'overlay' : 'qwik-qrl');
     }
     rows = [...reasons.values()];
   }

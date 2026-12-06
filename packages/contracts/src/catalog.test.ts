@@ -50,10 +50,10 @@ describe('frozen catalog integrity', () => {
 });
 
 describe('honest native coverage', () => {
-  it('accepts all planned stable and preview entries without implementation claims', () => {
+  it('accepts all planned entries without implementation claims', () => {
     expect(validateCoverage(plannedCoverage, catalog)).toEqual([]);
     expect(validateCoverage(coverage, catalog)).toEqual([]);
-    expect(plannedCoverage.coverage).toHaveLength(432);
+    expect(plannedCoverage.coverage).toHaveLength(378);
   });
   it('rejects missing native framework work', () => {
     const value = copy(plannedCoverage); value.coverage.pop();

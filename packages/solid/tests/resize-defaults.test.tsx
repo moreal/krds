@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from 'vitest';
-import { render } from 'solid-js/web';
-import { Resize } from '../src';
+import { render } from '@solidjs/web';
+import { Resize } from '../src/components/resize';
 const cleanups: (() => void)[] = [];
 afterEach(() => { cleanups.splice(0).forEach(cleanup => cleanup()); });
 // KRDS component_10_02 L896-905, L918: the default options pair the official wording with the scale; the trigger shows the selected one.

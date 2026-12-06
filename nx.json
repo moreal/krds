@@ -142,7 +142,6 @@
       "inputs": [
         "default",
         "^default",
-        "{workspaceRoot}/apps/docs/demo-definitions.json",
         "{workspaceRoot}/apps/docs/demo-acceptance.json",
         "{workspaceRoot}/catalog/**/*",
         "{workspaceRoot}/tools/docs-previews/**/*",
@@ -199,13 +198,6 @@
           "krds-lit",
           "krds-qwik",
           "krds-angular"
-        ],
-        "projectsRelationship": "independent",
-        "versionPlans": true
-      },
-      "solid2-preview": {
-        "projects": [
-          "krds-solid-next"
         ],
         "projectsRelationship": "independent",
         "versionPlans": true

@@ -1,19 +1,22 @@
-import { For, Show, createEffect, type JSX } from 'solid-js';
+import { For, Show } from 'solid-js';
+import type { JSX } from '@solidjs/web';
 import type { TextListContract, TextListItem } from '@unofficial-krds/contracts';
-import { owned } from '../../internal/catalog';
+import { owned, validateConfiguration } from '../../internal/catalog';
 export type TextListProps = TextListContract & {
   renderItem?: (item: TextListItem) => JSX.Element;
   /** Native ordered-list starting number. Ignored for unordered lists. */
   start?: number;
 };
 export function TextList(props: TextListProps) {
-  createEffect(() => {
-    const validate = (items: readonly TextListItem[], depth: number) => {
+  const validate = () => {
+    const visit = (items: readonly TextListItem[], depth: number) => {
       if (depth > 3 && items.length) throw new TypeError('TextList supports at most three levels');
-      items.forEach(item => validate(item.children ?? [], depth + 1));
+      items.forEach(item => visit(item.children ?? [], depth + 1));
     };
-    validate(props.items, 1);
-  });
+    visit(props.items, 1);
+  };
+  // Configuration errors throw from render(); the effect keeps checking later changes.
+  validateConfiguration(validate);
   function Items(p: { items: readonly TextListItem[]; level: number }) {
     const contents = () => <For each={p.items}>{item => <li role="listitem" {...owned('text-list', 'item', `level-${p.level}`)}>
       <Show when={props.renderItem} fallback={<span {...owned('text-list', 'content')}>{item.content}</span>}>

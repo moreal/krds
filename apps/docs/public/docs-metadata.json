@@ -13,9 +13,6 @@
     "qwik",
     "angular"
   ],
-  "previewFrameworks": [
-    "solid-next"
-  ],
   "examples": [
     {
       "framework": "react",
@@ -147,47 +144,47 @@
       "status": "compiler-checked",
       "command": "node tools/yarn.mjs workspace @unofficial-krds/fixture-solid typecheck",
       "evidencePaths": [
-        "apps/docs/compiler-checkpoints/final-versions/solid/proof.json",
-        "apps/docs/compiler-checkpoints/final-versions/solid/result.json",
-        "apps/docs/compiler-checkpoints/final-versions/solid/stdout.log",
-        "apps/docs/compiler-checkpoints/final-versions/solid/stderr.log",
-        "apps/docs/compiler-checkpoints/final-versions/solid/package-build-result.json",
-        "apps/docs/compiler-checkpoints/final-versions/solid/package-build-stdout.log",
-        "apps/docs/compiler-checkpoints/final-versions/solid/package-build-stderr.log"
+        "apps/docs/compiler-checkpoints/solidjs/solid/proof.json",
+        "apps/docs/compiler-checkpoints/solidjs/solid/result.json",
+        "apps/docs/compiler-checkpoints/solidjs/solid/stdout.log",
+        "apps/docs/compiler-checkpoints/solidjs/solid/stderr.log",
+        "apps/docs/compiler-checkpoints/solidjs/solid/package-build-result.json",
+        "apps/docs/compiler-checkpoints/solidjs/solid/package-build-stdout.log",
+        "apps/docs/compiler-checkpoints/solidjs/solid/package-build-stderr.log"
       ],
       "proofInputs": [
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/proof.json",
-          "bytes": 50981,
-          "sha256": "6925fd251afe8a8a688e1a480a310aa40ec40e6c8bc58cce023f81a3b09bf1d4"
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/proof.json",
+          "bytes": 51328,
+          "sha256": "f61c7383b6228e367ebb67f1eec8d51b77e4d9789c25a917958bd3cd275dbe46"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/result.json",
-          "bytes": 423,
-          "sha256": "216f80fead653cbce427fcbb4566032bd001e2cc1c2d2250a0742ee1c8d9aa50"
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/result.json",
+          "bytes": 407,
+          "sha256": "6ec139a14715c34fabe10ab0eb1a5e9fbe8157a87bf148885f20d8f443d678f0"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/stdout.log",
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/stdout.log",
           "bytes": 0,
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/stderr.log",
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/stderr.log",
           "bytes": 0,
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/package-build-result.json",
-          "bytes": 416,
-          "sha256": "09299de67b3e7578ddb104a6cbb3cadd5adf2c101f822d07c48ea1b33a166757"
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/package-build-result.json",
+          "bytes": 400,
+          "sha256": "89b8edc5a0e21b9a26c58888113365e6971563b047086db67a4cf106dabd9be4"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/package-build-stdout.log",
-          "bytes": 8635,
-          "sha256": "72de18f4d844a41dfe7f14ef20dff7aff156c84386886e655ec7f0b7fec16db6"
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/package-build-stdout.log",
+          "bytes": 8634,
+          "sha256": "b0591f9f22507fcc4b3ac702313d842f0e084b9bb16aa3ed7e8b1874f662e2fa"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/package-build-stderr.log",
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/package-build-stderr.log",
           "bytes": 332,
           "sha256": "d5be3733d7cee4a7a6b8ff5485a6099619141ae66c0b5c9d79591f4cd2d7f23b"
         }
@@ -196,13 +193,13 @@
       "checkpointOnly": true,
       "currentCandidate": false,
       "notes": [
-        "Nx 버전 적용 완료 후 새로 만든 컴파일러 체크포인트입니다. 공개 @unofficial-krds/solid 버전은 0.1.0입니다. 소스와 보존된 명령·로그 바이트는 해시로 고정됩니다. 컴파일 성공만으로는 네이티브 동작, SSR/하이드레이션/resume, 수동 검사, 최종 릴리스 인수가 인정되지 않습니다."
+        "SolidJS 2 이식 뒤 새로 만든 컴파일러 체크포인트입니다. 공개 @unofficial-krds/solid 버전은 0.1.0입니다. 소스와 보존된 명령·로그 바이트는 해시로 고정됩니다. 컴파일 성공만으로는 네이티브 동작, SSR/하이드레이션, 수동 검사, 최종 릴리스 인수가 인정되지 않습니다."
       ]
     },
     {
       "framework": "solid",
       "sourcePath": "apps/fixture-solid/src/catalog-examples.tsx",
-      "sourceSha256": "92672a7d08d81ba64f999450da0ec3355091fabfdf211bfc44175157632b739f",
+      "sourceSha256": "23a2160a4cdaa4c057a71d71ff88f49a19c5903f392671d53ba223f58c24afc9",
       "componentIds": [
         "masthead",
         "identifier",
@@ -256,47 +253,47 @@
       "status": "compiler-checked",
       "command": "node tools/yarn.mjs workspace @unofficial-krds/fixture-solid typecheck",
       "evidencePaths": [
-        "apps/docs/compiler-checkpoints/final-versions/solid/proof.json",
-        "apps/docs/compiler-checkpoints/final-versions/solid/result.json",
-        "apps/docs/compiler-checkpoints/final-versions/solid/stdout.log",
-        "apps/docs/compiler-checkpoints/final-versions/solid/stderr.log",
-        "apps/docs/compiler-checkpoints/final-versions/solid/package-build-result.json",
-        "apps/docs/compiler-checkpoints/final-versions/solid/package-build-stdout.log",
-        "apps/docs/compiler-checkpoints/final-versions/solid/package-build-stderr.log"
+        "apps/docs/compiler-checkpoints/solidjs/solid/proof.json",
+        "apps/docs/compiler-checkpoints/solidjs/solid/result.json",
+        "apps/docs/compiler-checkpoints/solidjs/solid/stdout.log",
+        "apps/docs/compiler-checkpoints/solidjs/solid/stderr.log",
+        "apps/docs/compiler-checkpoints/solidjs/solid/package-build-result.json",
+        "apps/docs/compiler-checkpoints/solidjs/solid/package-build-stdout.log",
+        "apps/docs/compiler-checkpoints/solidjs/solid/package-build-stderr.log"
       ],
       "proofInputs": [
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/proof.json",
-          "bytes": 50981,
-          "sha256": "6925fd251afe8a8a688e1a480a310aa40ec40e6c8bc58cce023f81a3b09bf1d4"
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/proof.json",
+          "bytes": 51328,
+          "sha256": "f61c7383b6228e367ebb67f1eec8d51b77e4d9789c25a917958bd3cd275dbe46"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/result.json",
-          "bytes": 423,
-          "sha256": "216f80fead653cbce427fcbb4566032bd001e2cc1c2d2250a0742ee1c8d9aa50"
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/result.json",
+          "bytes": 407,
+          "sha256": "6ec139a14715c34fabe10ab0eb1a5e9fbe8157a87bf148885f20d8f443d678f0"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/stdout.log",
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/stdout.log",
           "bytes": 0,
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/stderr.log",
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/stderr.log",
           "bytes": 0,
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/package-build-result.json",
-          "bytes": 416,
-          "sha256": "09299de67b3e7578ddb104a6cbb3cadd5adf2c101f822d07c48ea1b33a166757"
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/package-build-result.json",
+          "bytes": 400,
+          "sha256": "89b8edc5a0e21b9a26c58888113365e6971563b047086db67a4cf106dabd9be4"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/package-build-stdout.log",
-          "bytes": 8635,
-          "sha256": "72de18f4d844a41dfe7f14ef20dff7aff156c84386886e655ec7f0b7fec16db6"
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/package-build-stdout.log",
+          "bytes": 8634,
+          "sha256": "b0591f9f22507fcc4b3ac702313d842f0e084b9bb16aa3ed7e8b1874f662e2fa"
         },
         {
-          "path": "apps/docs/compiler-checkpoints/final-versions/solid/package-build-stderr.log",
+          "path": "apps/docs/compiler-checkpoints/solidjs/solid/package-build-stderr.log",
           "bytes": 332,
           "sha256": "d5be3733d7cee4a7a6b8ff5485a6099619141ae66c0b5c9d79591f4cd2d7f23b"
         }
@@ -305,7 +302,7 @@
       "checkpointOnly": true,
       "currentCandidate": false,
       "notes": [
-        "Nx 버전 적용 완료 후 새로 만든 컴파일러 체크포인트입니다. 공개 @unofficial-krds/solid 버전은 0.1.0입니다. 소스와 보존된 명령·로그 바이트는 해시로 고정됩니다. 컴파일 성공만으로는 네이티브 동작, SSR/하이드레이션/resume, 수동 검사, 최종 릴리스 인수가 인정되지 않습니다."
+        "SolidJS 2 이식 뒤 새로 만든 컴파일러 체크포인트입니다. 공개 @unofficial-krds/solid 버전은 0.1.0입니다. 소스와 보존된 명령·로그 바이트는 해시로 고정됩니다. 컴파일 성공만으로는 네이티브 동작, SSR/하이드레이션, 수동 검사, 최종 릴리스 인수가 인정되지 않습니다."
       ]
     },
     {
@@ -4430,8 +4427,8 @@
     {
       "sourcePath": "compliance/license-policy.json",
       "outputPath": "sources/compliance/license-policy.json.txt",
-      "bytes": 211171,
-      "sha256": "b503c300f40a756698b61bac0c99b32ceb2e2526e7ca397e82398fae83377843"
+      "bytes": 208769,
+      "sha256": "d15ab503502d65d4322a6160110c56c495cada2bd23adc4680410ad96f4ec5c6"
     },
     {
       "sourcePath": "LICENSES/KRDS-copyright-en.html",
@@ -4448,8 +4445,8 @@
     {
       "sourcePath": "compliance/provenance.json",
       "outputPath": "sources/compliance/provenance.json.txt",
-      "bytes": 2056645,
-      "sha256": "6f715991a3f6d705755ac2aaf066fb1ed723be6c9c78099de80c01e0d8ddba4c"
+      "bytes": 2035151,
+      "sha256": "363ad7887ec06e1f3e65865b13db9496ee978758b597f3c69c421e5720f2455e"
     },
     {
       "sourcePath": "compliance/provenance-asset-sources.json",
@@ -4466,8 +4463,8 @@
     {
       "sourcePath": "compliance/provenance-dependencies.json",
       "outputPath": "sources/compliance/provenance-dependencies.json.txt",
-      "bytes": 1284289,
-      "sha256": "1d4ee970f7cc83b4d9d94252044f8db3dcc836f4162c6fc4935cc35f53f79e36"
+      "bytes": 1290859,
+      "sha256": "13a87b500cb64567d285de97529c97964ffe41a1952443063ec7148fe5328eb4"
     },
     {
       "sourcePath": "examples/pattern-specs/form-errors.md",
@@ -4514,8 +4511,8 @@
     {
       "sourcePath": "catalog/components.json",
       "outputPath": "sources/catalog/components.json.txt",
-      "bytes": 125882,
-      "sha256": "19e186cae7c965dec3697ae20d993b9c676cb4852b6e668eb03c2c9d02e12ae4"
+      "bytes": 124287,
+      "sha256": "4f46498d43766790d74afd16d854b57f9140165dd3a6c2e1c5e0641db9cd26c5"
     },
     {
       "sourcePath": "docs/patterns/evidence/sources.json",
@@ -4526,44 +4523,44 @@
     {
       "sourcePath": "specs/components/header.md",
       "outputPath": "sources/specs/components/header.md.txt",
-      "bytes": 29071,
-      "sha256": "2a1602d7ddb185b6cf0462bc2fd5b7a6f5048bd799c96b85ea4f045618949f18"
+      "bytes": 28951,
+      "sha256": "28bf939bf550d0a34c1498235118afdd3a376011a7108de8f57d2eb36d82091a"
     },
     {
       "sourcePath": "specs/components/side-navigation.md",
       "outputPath": "sources/specs/components/side-navigation.md.txt",
-      "bytes": 30074,
-      "sha256": "d9744bead43b63627201e1bbf65c61ffe4adcf27d3c28177dd613a29d6cc47cb"
+      "bytes": 29943,
+      "sha256": "b5cd93ecc1e88ce16e0b0ab91dd65723291a588a6445d40c5230eb0ee9f769ad"
     },
     {
       "sourcePath": "specs/components/footer.md",
       "outputPath": "sources/specs/components/footer.md.txt",
-      "bytes": 18207,
-      "sha256": "09f38a02fa7d8f6b3a91be879c5fa8471a148707635515c12965723ce41e6285"
+      "bytes": 18087,
+      "sha256": "f1477528f63cda77608e98b9a5d3d14a5e99cbbfa698a9f891d3214f70ef4efb"
     },
     {
       "sourcePath": "specs/components/skip-link.md",
       "outputPath": "sources/specs/components/skip-link.md.txt",
-      "bytes": 21267,
-      "sha256": "2b7a65e2676c9a634f2e1214b4dd50ae229a77e764ad7909d09444b351314848"
+      "bytes": 21136,
+      "sha256": "79cb91064a0f3ade7f84e2f9d0d48def442dbdc0921a6359015063d5f8e2713e"
     },
     {
       "sourcePath": "specs/components/main-menu.md",
       "outputPath": "sources/specs/components/main-menu.md.txt",
-      "bytes": 32201,
-      "sha256": "dd1804babda501c63a05efbd51d374c9aa5ec8d73c4ffe10e74306dc1e0b309b"
+      "bytes": 32078,
+      "sha256": "87cb5bf095952159034e0110faedbd4ef1f21a976ca57138a533adc9b655682e"
     },
     {
       "sourcePath": "specs/components/masthead.md",
       "outputPath": "sources/specs/components/masthead.md.txt",
-      "bytes": 15038,
-      "sha256": "13f40778f7312e8d0587d6b3e3f0ff1b4438dc5b3751111b8596cb4082234690"
+      "bytes": 14915,
+      "sha256": "d8626f4cc1e979abc8127a96cfdd3d9878d529237652cbbf671f897a23ab5096"
     },
     {
       "sourcePath": "specs/components/identifier.md",
       "outputPath": "sources/specs/components/identifier.md.txt",
-      "bytes": 14062,
-      "sha256": "e45cf7845cc2ef12964643d088c3efd43ebdf32704c85a77178b72c496006fd0"
+      "bytes": 13942,
+      "sha256": "fb4291652ef9af27134f944077dfadc45486ded7102c837d326c9c0cacd756cc"
     },
     {
       "sourcePath": "specs/components/button.md",
@@ -4580,20 +4577,20 @@
     {
       "sourcePath": "specs/components/text-input.md",
       "outputPath": "sources/specs/components/text-input.md.txt",
-      "bytes": 22651,
-      "sha256": "32fe7c00b331974690cd645028521531f7c25647a4d85848f369632ad2ecdb2b"
+      "bytes": 22527,
+      "sha256": "9e118e642ca04fcc1a9cc5fbf035949ca78c38153c2dd8b14f7c757c503841cf"
     },
     {
       "sourcePath": "specs/components/textarea.md",
       "outputPath": "sources/specs/components/textarea.md.txt",
-      "bytes": 20144,
-      "sha256": "4c2489afd03f69b809c1c60a2a37dc29fa70edfd8c9a41d821fab04c97a41333"
+      "bytes": 20020,
+      "sha256": "f64c15f4f5485985bc20e4b198d883747b17a761018fc469a03acaab74133390"
     },
     {
       "sourcePath": "specs/components/radio-group.md",
       "outputPath": "sources/specs/components/radio-group.md.txt",
-      "bytes": 29186,
-      "sha256": "1cd0be3782100efaf507079e9aafb20fdc235d77e249417cd03f0c226db92a7e"
+      "bytes": 29063,
+      "sha256": "859a575661bde669a732726527dd70cfb37245b2a01b82e6b6e292062fffb963"
     },
     {
       "sourcePath": "specs/components/modal.md",
@@ -4604,50 +4601,50 @@
     {
       "sourcePath": "specs/components/structured-list.md",
       "outputPath": "sources/specs/components/structured-list.md.txt",
-      "bytes": 20705,
-      "sha256": "6d954fc168e7f2e428a8eb43d6632a9bfde635f37e5299b7d1ec8197a43a0782"
+      "bytes": 20574,
+      "sha256": "094174be0baa2d3c6db15fddb1a4c1948c1001eeac4429d37acc3473a3a55f56"
     },
     {
       "sourcePath": "specs/components/pagination.md",
       "outputPath": "sources/specs/components/pagination.md.txt",
-      "bytes": 32504,
-      "sha256": "f99891fc4d4d27a97cd98d84a986df10776725efd19c63575e50681a50bad0d7"
+      "bytes": 32381,
+      "sha256": "463be0d67c8c8528dbe67be32f0688f60691a343eeb15652b1473edda2063181"
     },
     {
       "sourcePath": "specs/components/spinner.md",
       "outputPath": "sources/specs/components/spinner.md.txt",
-      "bytes": 21154,
-      "sha256": "f29988da8c6c2523dd42629f068ae7ebbe7addc6972180a9d1e5a1ae3df7a982"
+      "bytes": 21023,
+      "sha256": "ec795beb994e0e18b8e6bc1534870cc430ce948805b262214378864140e2c40f"
     },
     {
       "sourcePath": "specs/components/README.md",
       "outputPath": "sources/specs/components/README.md.txt",
-      "bytes": 9100,
-      "sha256": "b7c2693262fc29144041ef83f38c3697f9b13663e6f127ef47eeef74982c2050"
+      "bytes": 9069,
+      "sha256": "90adf6356ecb6c5dcfe46147b2e279c21637aa9bd1cae5112c012bb860209bb8"
     },
     {
       "sourcePath": "packages/contracts/src/types.ts",
       "outputPath": "sources/packages/contracts/src/types.ts.txt",
-      "bytes": 3042,
-      "sha256": "6687a5fb1abd38d220ab226d63aaa3707ef32ace9ff24fef6de0022787165d05"
+      "bytes": 2912,
+      "sha256": "7f301ae62793a81344d927e8b8079f1904a56e1764785d402ab86abcfd4e0f9c"
     },
     {
       "sourcePath": "specs/components/breadcrumb.md",
       "outputPath": "sources/specs/components/breadcrumb.md.txt",
-      "bytes": 23375,
-      "sha256": "564968ee793011eb046734bb244a3c03b805a4b0f066cc6a91a3516a30763d5e"
+      "bytes": 23250,
+      "sha256": "ae9bd4096db052cbacce3f78f0ed59e8a1e8a0e8befdee26a2ad264b38f189f3"
     },
     {
       "sourcePath": "specs/components/in-page-navigation.md",
       "outputPath": "sources/specs/components/in-page-navigation.md.txt",
-      "bytes": 22832,
-      "sha256": "5e98495e159ccd4553ef66f075c651e9f03cfe24896870568126097c433d03be"
+      "bytes": 22712,
+      "sha256": "fe7eb5cd950a6bbff54066fdf12ce0a8740ff588e9ea6770d1e48cf38ec0a333"
     },
     {
       "sourcePath": "specs/components/critical-alert.md",
       "outputPath": "sources/specs/components/critical-alert.md.txt",
-      "bytes": 21905,
-      "sha256": "99cb1d993d3eaa3d9dae3de04a651d0ac5a85d85cd48e7f3701f26a4bf9bc1e5"
+      "bytes": 21781,
+      "sha256": "3aafd346e5ae45f669b5bd59dfeb1f717640cf68a7ae628a2f745cebe74675b7"
     },
     {
       "sourcePath": "specs/components/calendar.md",
@@ -4658,32 +4655,32 @@
     {
       "sourcePath": "specs/components/disclosure.md",
       "outputPath": "sources/specs/components/disclosure.md.txt",
-      "bytes": 18984,
-      "sha256": "bb13b30966ab0da7a6ceb7446541fffdc893a9208d541c9bf59302979f9e743f"
+      "bytes": 18860,
+      "sha256": "3053e850aee5c9f87a9ed372e7ad1b3a2a38d4665f362ee6799e34a3d5563556"
     },
     {
       "sourcePath": "specs/components/badge.md",
       "outputPath": "sources/specs/components/badge.md.txt",
-      "bytes": 18006,
-      "sha256": "c0290b7a593a517e430d37695e01c7ef309159596880232a4076992e02448e22"
+      "bytes": 17881,
+      "sha256": "0b5db6362c933f4e361236cc55ade3fda8986b85aac8c54794f07e72c636b8bc"
     },
     {
       "sourcePath": "specs/components/accordion.md",
       "outputPath": "sources/specs/components/accordion.md.txt",
-      "bytes": 23497,
-      "sha256": "c6840f384143dcd32098ea95e11fd83dfed37b24df91656019045f500508233b"
+      "bytes": 23372,
+      "sha256": "33b40b377ca2203653607fe3fc8c0de47df038b928df4fb26e97e24202480240"
     },
     {
       "sourcePath": "specs/components/image.md",
       "outputPath": "sources/specs/components/image.md.txt",
-      "bytes": 18145,
-      "sha256": "0a89a00bf986392b44498c0f137ffc408fb4f33e77ba359cf4cbdecc6c930159"
+      "bytes": 18025,
+      "sha256": "09509d0bb4adeb76af5ac11746ab1de5d12a8d69dbb80ca8b505c378c8613c9f"
     },
     {
       "sourcePath": "specs/components/carousel.md",
       "outputPath": "sources/specs/components/carousel.md.txt",
-      "bytes": 38195,
-      "sha256": "cc3f11c8c219ada4ebaa1bc8eaaed3f5125f92669c5e966625759eeca2caffc0"
+      "bytes": 38071,
+      "sha256": "635c99b30cf4c789de207dbf4f3457688e1684175e7665b98beae1d9013365f5"
     },
     {
       "sourcePath": "specs/components/tabs.md",
@@ -4694,92 +4691,92 @@
     {
       "sourcePath": "specs/components/table.md",
       "outputPath": "sources/specs/components/table.md.txt",
-      "bytes": 23321,
-      "sha256": "8a43408df27bfa824dcdbb8d0e1bb63485b9a93972f152bb88ecbc198e4cd508"
+      "bytes": 23190,
+      "sha256": "2440b4b4eb90ab8f359fbeb4520b8fcc3b13b9716b775ca04f0def64707597ea"
     },
     {
       "sourcePath": "specs/components/text-list.md",
       "outputPath": "sources/specs/components/text-list.md.txt",
-      "bytes": 17787,
-      "sha256": "5aca12dd7ee3619af71d53c3794b2cd3308982ffe979585892187e1b1d3078c9"
+      "bytes": 17663,
+      "sha256": "00e887fa2a5c6c49cd2e333115455b0fa0b17547a9fe20db4a864619ff1e8094"
     },
     {
       "sourcePath": "specs/components/favicon.md",
       "outputPath": "sources/specs/components/favicon.md.txt",
-      "bytes": 12485,
-      "sha256": "d48cdb887c12baabd2ec07927a4b102434050f300c39b225655269732b93c050"
+      "bytes": 12361,
+      "sha256": "e33c0e401a28af42cc543d03a9730c0ed95b6ab7206ea0cc77bcbc8ad81fa08d"
     },
     {
       "sourcePath": "specs/components/link.md",
       "outputPath": "sources/specs/components/link.md.txt",
-      "bytes": 21049,
-      "sha256": "d5de9ac665dc810f6aba0961f5e165fabd327815d76daceded6ba4c2d5c6ea33"
+      "bytes": 20929,
+      "sha256": "2bec20290ea85c7f9894f047295394d54136bb8f17a54bd40dbee28d6bdad7b7"
     },
     {
       "sourcePath": "specs/components/fab.md",
       "outputPath": "sources/specs/components/fab.md.txt",
-      "bytes": 15732,
-      "sha256": "d73a33e3f310378badb98881370d47d8a18e6a73e94b70c050b6ce37d4c1f362"
+      "bytes": 15608,
+      "sha256": "2828e62ce4918a54a3fbf75f89b24afdb0ceb02c948477bee88eda2b298959a8"
     },
     {
       "sourcePath": "specs/components/checkbox.md",
       "outputPath": "sources/specs/components/checkbox.md.txt",
-      "bytes": 25095,
-      "sha256": "77e140e6a3ec7276246afa45ddb769fdaa84fdfb113ed4718cf8ac22ca4ac430"
+      "bytes": 24971,
+      "sha256": "8a4872932363710b7311cb386548850e7c4a14bae9715eb081c623b969abd113"
     },
     {
       "sourcePath": "specs/components/tag.md",
       "outputPath": "sources/specs/components/tag.md.txt",
-      "bytes": 24708,
-      "sha256": "210cbba55c048de7fa56055108cd04319431b768ca773058a6e19a46115f2f9d"
+      "bytes": 24584,
+      "sha256": "8eebb6be17eb8a0d1ffdca75727f9a1ee0f5b93da5a24da5a3c060c0fdcadd18"
     },
     {
       "sourcePath": "specs/components/switch.md",
       "outputPath": "sources/specs/components/switch.md.txt",
-      "bytes": 23660,
-      "sha256": "4530dd619063216062e61ede81c7fc0b9fa00ab6397b5a1eee46a4a976cd7753"
+      "bytes": 23529,
+      "sha256": "709f395249f3f8fd7d4385b596489af5d06ccb9fc7dd6b1836903beb121e340f"
     },
     {
       "sourcePath": "specs/components/step-indicator.md",
       "outputPath": "sources/specs/components/step-indicator.md.txt",
-      "bytes": 19335,
-      "sha256": "8e7c0f612944fd1e842ffc7f00ad7a5475a34b2f2081361a22d5b02e99aedcc0"
+      "bytes": 19204,
+      "sha256": "213be73e1757c8bcab563ca349c51d52cad62a441bb70215579bc5540b8d13a6"
     },
     {
       "sourcePath": "specs/components/help-panel.md",
       "outputPath": "sources/specs/components/help-panel.md.txt",
-      "bytes": 29178,
-      "sha256": "9e366d28eb4c55ab9687382a1a2fb1c72d5ec487dace85bcb61d6449ced433a7"
+      "bytes": 29058,
+      "sha256": "01e76a51784f31f960f55916cb71cfea4de5f878eb713f3358de68a034d31f5b"
     },
     {
       "sourcePath": "specs/components/tutorial-panel.md",
       "outputPath": "sources/specs/components/tutorial-panel.md.txt",
-      "bytes": 32164,
-      "sha256": "9ce0164b348c1f88359684cad2f1031467aeb3674a722d5685547a2a7e148702"
+      "bytes": 32040,
+      "sha256": "c811a519c51797be53665a30f8141f1b6d5758975ef63a8b69c8fb74a8ed81e6"
     },
     {
       "sourcePath": "specs/components/contextual-help.md",
       "outputPath": "sources/specs/components/contextual-help.md.txt",
-      "bytes": 27077,
-      "sha256": "b8d562704efe71b79654c5f2751b8915d23cac305dbae418f36c41212f017a1c"
+      "bytes": 26953,
+      "sha256": "fe60bdd5d6f10a42693fe63c6cbce25353795a9d7f32d0a3950eeb428ab1017d"
     },
     {
       "sourcePath": "specs/components/coach-mark.md",
       "outputPath": "sources/specs/components/coach-mark.md.txt",
-      "bytes": 32407,
-      "sha256": "fc1b566a1d5580e50dbe749503b0942a3a6cd1895bb9df7b9ddae1bdb9d93214"
+      "bytes": 32283,
+      "sha256": "590faced259b3485616c84bac2582db01e794e5665f0fe70001e19952f438320"
     },
     {
       "sourcePath": "specs/components/tooltip.md",
       "outputPath": "sources/specs/components/tooltip.md.txt",
-      "bytes": 29779,
-      "sha256": "8071ff5593a497d4e8e1765061cec95fe6a70226da1e11871f2a71d367c296da"
+      "bytes": 29655,
+      "sha256": "94313b28409c03c743a13fde4eae4141ed2560ddc8bea52b31f9a8d34ee0a8aa"
     },
     {
       "sourcePath": "specs/components/tts.md",
       "outputPath": "sources/specs/components/tts.md.txt",
-      "bytes": 16722,
-      "sha256": "4931943896a411252a2eb17fff6ffd3678a2d17d0a0d5327ba03b25b8ec4f9f5"
+      "bytes": 16598,
+      "sha256": "eef797090e2ea414095e99ed77a2f48436e3e7bceaef3804e65b7ba5916a7ddb"
     },
     {
       "sourcePath": "specs/components/date-input.md",
@@ -4790,74 +4787,74 @@
     {
       "sourcePath": "specs/components/file-upload.md",
       "outputPath": "sources/specs/components/file-upload.md.txt",
-      "bytes": 33920,
-      "sha256": "8dc1989b271ac7710f240a814a6a097b22b32ec8885dda10155c0e80c422800b"
+      "bytes": 33800,
+      "sha256": "2b96a1f0e02b28ae124be9ba306298a27c6d42e61b475b679d796bb6a04bd492"
     },
     {
       "sourcePath": "specs/components/language-switcher.md",
       "outputPath": "sources/specs/components/language-switcher.md.txt",
-      "bytes": 20804,
-      "sha256": "a81388cd34eeddda2a05b5da34cd03bee7151173aa8b96ec542fc6c72a8eb68d"
+      "bytes": 20684,
+      "sha256": "fa0abfdbb6422c542755a964884529c10f6fa5e4a0a5796c63b969d0b31b2d5b"
     },
     {
       "sourcePath": "specs/components/resize.md",
       "outputPath": "sources/specs/components/resize.md.txt",
-      "bytes": 19957,
-      "sha256": "afcca1bc9a29232406a009894d81f67b2051f4d4322e7a1922a0b1a4474d909d"
+      "bytes": 19834,
+      "sha256": "eed2c3b45fea458c7351e4a64a01aab1969d5dea40913914c7ac9e9e0817dfee"
     },
     {
       "sourcePath": "specs/components/accessible-media.md",
       "outputPath": "sources/specs/components/accessible-media.md.txt",
-      "bytes": 19915,
-      "sha256": "a9f5678aee3b88760c7fb75d1d73df79243f9a9a6cfae4791a298fb1a5975943"
+      "bytes": 19790,
+      "sha256": "d739887cfc5ef6296be97b9a01bb99a9f32397e0800ebaa7952f94d9d92f2cb5"
     },
     {
       "sourcePath": "specs/components/visually-hidden.md",
       "outputPath": "sources/specs/components/visually-hidden.md.txt",
-      "bytes": 20173,
-      "sha256": "114025a6f1e83a10cf246e5d80151168fabe7d427d5f926d981a28c64b0edfd7"
+      "bytes": 20049,
+      "sha256": "ca28da7c222afb8406526b8b0438d37457076c43bd362e5e8f83b4598a36b640"
     },
     {
       "sourcePath": "specs/components/range-slider.md",
       "outputPath": "sources/specs/components/range-slider.md.txt",
-      "bytes": 17019,
-      "sha256": "042801fda66f4af46fbabb7eec05adbb701a514407b755d1d5cb3d6ba72ec797"
+      "bytes": 16896,
+      "sha256": "bee33a4a6e965ee076baba04d9cc2263c1804e9d3c47800386ae7d3919a41b91"
     },
     {
       "sourcePath": "specs/components/back-button.md",
       "outputPath": "sources/specs/components/back-button.md.txt",
-      "bytes": 13599,
-      "sha256": "af9cf8b4b0486c649e5e245da56c694683d0330b66593cc16b17c5d8abcfea2f"
+      "bytes": 13474,
+      "sha256": "731749a2f22bffd30927ef573050d91dea5f5d4dde0af5e6f7e2661bcbe865e7"
     },
     {
       "sourcePath": "specs/components/bottom-sheet.md",
       "outputPath": "sources/specs/components/bottom-sheet.md.txt",
-      "bytes": 17159,
-      "sha256": "f6dbc691fa65db50798f3316200da266b1de85657c9c923599efbb267a05e548"
+      "bytes": 17034,
+      "sha256": "5bf5ade4575014f1c7e928e544f3147ecd6824211b3baca20567d10a534c5575"
     },
     {
       "sourcePath": "specs/components/quantity-toggle.md",
       "outputPath": "sources/specs/components/quantity-toggle.md.txt",
-      "bytes": 15743,
-      "sha256": "5e5aea815a1f4cb5696fe0ec9812a6b02a194afcdf3740a9b6f0613fd9b41726"
+      "bytes": 15620,
+      "sha256": "26ea6d6f4443b699568d2b8460c8b352bf5ec43573fe983e5d4d50b5660213a4"
     },
     {
       "sourcePath": "specs/components/toast.md",
       "outputPath": "sources/specs/components/toast.md.txt",
-      "bytes": 19220,
-      "sha256": "3617b67459c8149900b6a8429100a5c6686dc202f7c84887bff424c5bd11bc8a"
+      "bytes": 19096,
+      "sha256": "667fe8f1fde10e6b8442869c86a923adb8fda4094ded17f596b7eb6efe80f3be"
     },
     {
       "sourcePath": "specs/components/snackbar.md",
       "outputPath": "sources/specs/components/snackbar.md.txt",
-      "bytes": 21094,
-      "sha256": "525e2f283f6e7b92d04b3cd14777d09ac0a6e3b6855f2583112ae6a1f43b66e3"
+      "bytes": 20963,
+      "sha256": "4f0a68b7d9d75f1076c475883eba118f85a6b7843054eb7b0874c05e7da1390e"
     },
     {
       "sourcePath": "specs/components/tab-bar.md",
       "outputPath": "sources/specs/components/tab-bar.md.txt",
-      "bytes": 19740,
-      "sha256": "725c3013c0288da0fedaacada068dadf1dd6393250cf0413614895464118e38d"
+      "bytes": 19609,
+      "sha256": "0da1bc11ab0e0ead5d8a709df1a97e2dfa0fb7a2626296923940ba966de6e26a"
     },
     {
       "sourcePath": "packages/react/package.json",
@@ -4892,14 +4889,14 @@
     {
       "sourcePath": "packages/solid/package.json",
       "outputPath": "sources/packages/solid/package.json.txt",
-      "bytes": 13214,
-      "sha256": "cc4097697cdeb607093b50b8997654304517f2e47c1cf57adc2c92f4c2b6782d"
+      "bytes": 13210,
+      "sha256": "5f060a69f580ed391672e29f6d12f7b27508ed0d32be9b94416128886f9e503e"
     },
     {
       "sourcePath": "docs/compatibility/solid.md",
       "outputPath": "sources/docs/compatibility/solid.md.txt",
-      "bytes": 10531,
-      "sha256": "5ba1672ab9642c3cea56649ebcb169582131df84d870b0b0008b8a205edc8eac"
+      "bytes": 2667,
+      "sha256": "c42a474f1dc536b9ec53bdc3845f8ab426f644e6f8b62f8e009910c024b9d484"
     },
     {
       "sourcePath": "apps/fixture-solid/src/examples.tsx",
@@ -4911,13 +4908,13 @@
       "sourcePath": "apps/fixture-solid/src/catalog-examples.tsx",
       "outputPath": "sources/apps/fixture-solid/src/catalog-examples.tsx.txt",
       "bytes": 11771,
-      "sha256": "92672a7d08d81ba64f999450da0ec3355091fabfdf211bfc44175157632b739f"
+      "sha256": "23a2160a4cdaa4c057a71d71ff88f49a19c5903f392671d53ba223f58c24afc9"
     },
     {
       "sourcePath": "apps/fixture-solid/src/main.tsx",
       "outputPath": "sources/apps/fixture-solid/src/main.tsx.txt",
       "bytes": 975,
-      "sha256": "5f95b36e2bfe2d981a9d1324d0297b82d9682b7d303fa95594981bdb293640c4"
+      "sha256": "14f391dba27ac9925457224ddf24587ba0bcce937238bc37e7bda3792d457aa9"
     },
     {
       "sourcePath": "packages/svelte/package.json",
@@ -5312,8 +5309,8 @@
     {
       "sourcePath": "apps/fixture-lit/src/full-catalog.ts",
       "outputPath": "sources/apps/fixture-lit/src/full-catalog.ts.txt",
-      "bytes": 3129,
-      "sha256": "8be1b6382ef6ddfd68360a6147d1267449e55544be5c17d83538e8c1ea0c4430"
+      "bytes": 3106,
+      "sha256": "4274edc30c74f2514ccb7b25114870d8a0c5a86251b55b19b8f838000ad76746"
     },
     {
       "sourcePath": "packages/qwik/package.json",
@@ -5364,24 +5361,6 @@
       "sha256": "3b141413e1a09b28ba611193df5094262b1f5063c6e775a47562e4c2c069bbf3"
     },
     {
-      "sourcePath": "packages/solid-next/package.json",
-      "outputPath": "sources/packages/solid-next/package.json.txt",
-      "bytes": 3180,
-      "sha256": "e601d0dc31995383361515c33a94db9bd89401e5b13596ffb8f0d4b1f5a18d19"
-    },
-    {
-      "sourcePath": "docs/compatibility/solid-2.md",
-      "outputPath": "sources/docs/compatibility/solid-2.md.txt",
-      "bytes": 4440,
-      "sha256": "04433829cb6bf2b12eb609a1aaa234e8714ed1f4b11471afafd26b0e8fac5960"
-    },
-    {
-      "sourcePath": "apps/fixture-solid-next/src/main.tsx",
-      "outputPath": "sources/apps/fixture-solid-next/src/main.tsx.txt",
-      "bytes": 6167,
-      "sha256": "8540730e84927e6a52a61908c41638689bbb60e3c91751b860f7b89256bf334d"
-    },
-    {
       "sourcePath": "packages/react/dist/components/masthead/index.d.ts",
       "outputPath": "sources/packages/react/dist/components/masthead/index.d.ts.txt",
       "bytes": 373,
@@ -5422,12 +5401,6 @@
       "outputPath": "sources/packages/angular/dist/types/unofficial-krds-angular-masthead.d.ts.txt",
       "bytes": 73,
       "sha256": "c5afe491c89f1193a6785f40dc4700ab6e3d3a6bcf002f96eba129a1a45d38a1"
-    },
-    {
-      "sourcePath": "packages/solid-next/dist/index.d.ts",
-      "outputPath": "sources/packages/solid-next/dist/index.d.ts.txt",
-      "bytes": 657,
-      "sha256": "e4992c9613e880a11fc5226757b743753e9763c5fb9bf470fe3196e77967428b"
     },
     {
       "sourcePath": "packages/react/dist/components/identifier/index.d.ts",
@@ -5934,12 +5907,6 @@
       "sha256": "d5d726b870efa7bd6020706b41bff26612fe74cc85447a7358c5e06e55afcfc3"
     },
     {
-      "sourcePath": "packages/solid-next/dist/components/calendar/index.d.ts",
-      "outputPath": "sources/packages/solid-next/dist/components/calendar/index.d.ts.txt",
-      "bytes": 1406,
-      "sha256": "7e669c2be8ee85aa813f3bd0e46991f68f206cc1dbf5c7cd012b3e106ab62478"
-    },
-    {
       "sourcePath": "packages/react/dist/components/disclosure/index.d.ts",
       "outputPath": "sources/packages/react/dist/components/disclosure/index.d.ts.txt",
       "bytes": 382,
@@ -6022,12 +5989,6 @@
       "outputPath": "sources/packages/angular/dist/types/unofficial-krds-angular-modal.d.ts.txt",
       "bytes": 67,
       "sha256": "49786b48295b3a8db2434974158ad9100373a0cf2e649e2c24ce74fcc9fe41a6"
-    },
-    {
-      "sourcePath": "packages/solid-next/dist/components/modal/index.d.ts",
-      "outputPath": "sources/packages/solid-next/dist/components/modal/index.d.ts.txt",
-      "bytes": 701,
-      "sha256": "76c1b7fc235af9c0411955db1f11cdc5690be67cf6663ea4c821d739a48c92f4"
     },
     {
       "sourcePath": "packages/react/dist/components/badge/index.d.ts",
@@ -6240,12 +6201,6 @@
       "sha256": "3a70e93a05c838b9fa1d1fb0e05e6b04ddcb0300a72998c51d0bed24001b791d"
     },
     {
-      "sourcePath": "packages/solid-next/dist/components/tabs/index.d.ts",
-      "outputPath": "sources/packages/solid-next/dist/components/tabs/index.d.ts.txt",
-      "bytes": 713,
-      "sha256": "2176fe3996a3a11ae9c3579ab0d1372d21b60007ebb391ecd64c50e848b7b59e"
-    },
-    {
       "sourcePath": "packages/react/dist/components/table/index.d.ts",
       "outputPath": "sources/packages/react/dist/components/table/index.d.ts.txt",
       "bytes": 360,
@@ -6456,12 +6411,6 @@
       "sha256": "0a7910129182cb8b49c91070d11747eb46fdff948e81c81dcf29e405c04a448e"
     },
     {
-      "sourcePath": "packages/solid-next/dist/components/button/index.d.ts",
-      "outputPath": "sources/packages/solid-next/dist/components/button/index.d.ts.txt",
-      "bytes": 473,
-      "sha256": "53be991aa346bf72ffe59cf7f01506c0c23f10374bf21e0fb1852caba8d7e2d3"
-    },
-    {
       "sourcePath": "packages/react/dist/components/fab/index.d.ts",
       "outputPath": "sources/packages/react/dist/components/fab/index.d.ts.txt",
       "bytes": 353,
@@ -6628,12 +6577,6 @@
       "outputPath": "sources/packages/angular/dist/types/unofficial-krds-angular-native-select.d.ts.txt",
       "bytes": 81,
       "sha256": "1c7ac59056bf3d3c811547269cd645540bc8d651d5838da31e580fd2a2b48a1f"
-    },
-    {
-      "sourcePath": "packages/solid-next/dist/components/native-select/index.d.ts",
-      "outputPath": "sources/packages/solid-next/dist/components/native-select/index.d.ts.txt",
-      "bytes": 681,
-      "sha256": "f234acafb08d7a0e733dbe6fa86ae16d6c9081163fb29433fca2ee94f6463f14"
     },
     {
       "sourcePath": "packages/react/dist/components/tag/index.d.ts",
@@ -7096,12 +7039,6 @@
       "outputPath": "sources/packages/angular/dist/types/unofficial-krds-angular-date-input.d.ts.txt",
       "bytes": 75,
       "sha256": "edf94422e67ad8d43e3ec3962c70aa27dd5376ee92457ed72ec1069c8ce91531"
-    },
-    {
-      "sourcePath": "packages/solid-next/dist/components/date-input/index.d.ts",
-      "outputPath": "sources/packages/solid-next/dist/components/date-input/index.d.ts.txt",
-      "bytes": 1253,
-      "sha256": "55b093db7f51eab7d262a40bff41414e4ef285f389afab940b97d39f110436e9"
     },
     {
       "sourcePath": "packages/react/dist/components/textarea/index.d.ts",
@@ -7949,8 +7886,8 @@
   "sourceInputs": [
     {
       "path": "apps/docs/declaration-checkpoint.json",
-      "bytes": 117781,
-      "sha256": "25222dee323850252d9407b32ed7c155acf02f0e3aba816a0775a0a122e88dac"
+      "bytes": 115674,
+      "sha256": "630f185a38b02dba97ce1aba7d4ab3f1713255edbaed82743e730d42bc9ae918"
     },
     {
       "path": "apps/docs/public/sources/packages/react/dist/components/masthead/index.d.ts.txt",
@@ -7986,11 +7923,6 @@
       "path": "apps/docs/public/sources/packages/angular/dist/types/unofficial-krds-angular-masthead.d.ts.txt",
       "bytes": 73,
       "sha256": "c5afe491c89f1193a6785f40dc4700ab6e3d3a6bcf002f96eba129a1a45d38a1"
-    },
-    {
-      "path": "apps/docs/public/sources/packages/solid-next/dist/index.d.ts.txt",
-      "bytes": 657,
-      "sha256": "e4992c9613e880a11fc5226757b743753e9763c5fb9bf470fe3196e77967428b"
     },
     {
       "path": "apps/docs/public/sources/packages/react/dist/components/identifier/index.d.ts.txt",
@@ -8413,11 +8345,6 @@
       "sha256": "d5d726b870efa7bd6020706b41bff26612fe74cc85447a7358c5e06e55afcfc3"
     },
     {
-      "path": "apps/docs/public/sources/packages/solid-next/dist/components/calendar/index.d.ts.txt",
-      "bytes": 1406,
-      "sha256": "7e669c2be8ee85aa813f3bd0e46991f68f206cc1dbf5c7cd012b3e106ab62478"
-    },
-    {
       "path": "apps/docs/public/sources/packages/react/dist/components/disclosure/index.d.ts.txt",
       "bytes": 382,
       "sha256": "87fa61f8395178e8a8e9acee63f62024c5ff9269a47adbd82699d31b044e8bbb"
@@ -8486,11 +8413,6 @@
       "path": "apps/docs/public/sources/packages/angular/dist/types/unofficial-krds-angular-modal.d.ts.txt",
       "bytes": 67,
       "sha256": "49786b48295b3a8db2434974158ad9100373a0cf2e649e2c24ce74fcc9fe41a6"
-    },
-    {
-      "path": "apps/docs/public/sources/packages/solid-next/dist/components/modal/index.d.ts.txt",
-      "bytes": 701,
-      "sha256": "76c1b7fc235af9c0411955db1f11cdc5690be67cf6663ea4c821d739a48c92f4"
     },
     {
       "path": "apps/docs/public/sources/packages/react/dist/components/badge/index.d.ts.txt",
@@ -8668,11 +8590,6 @@
       "sha256": "3a70e93a05c838b9fa1d1fb0e05e6b04ddcb0300a72998c51d0bed24001b791d"
     },
     {
-      "path": "apps/docs/public/sources/packages/solid-next/dist/components/tabs/index.d.ts.txt",
-      "bytes": 713,
-      "sha256": "2176fe3996a3a11ae9c3579ab0d1372d21b60007ebb391ecd64c50e848b7b59e"
-    },
-    {
       "path": "apps/docs/public/sources/packages/react/dist/components/table/index.d.ts.txt",
       "bytes": 360,
       "sha256": "2e7cebddeb4b3ec086727441610b432fc3b7ff1ff90a01b256a9fee84a7353fd"
@@ -8848,11 +8765,6 @@
       "sha256": "0a7910129182cb8b49c91070d11747eb46fdff948e81c81dcf29e405c04a448e"
     },
     {
-      "path": "apps/docs/public/sources/packages/solid-next/dist/components/button/index.d.ts.txt",
-      "bytes": 473,
-      "sha256": "53be991aa346bf72ffe59cf7f01506c0c23f10374bf21e0fb1852caba8d7e2d3"
-    },
-    {
       "path": "apps/docs/public/sources/packages/react/dist/components/fab/index.d.ts.txt",
       "bytes": 353,
       "sha256": "d05b015617ce9ae227c6c4f7962800e3a14f9bf12bf086ead122ee5d1a24b7d4"
@@ -8991,11 +8903,6 @@
       "path": "apps/docs/public/sources/packages/angular/dist/types/unofficial-krds-angular-native-select.d.ts.txt",
       "bytes": 81,
       "sha256": "1c7ac59056bf3d3c811547269cd645540bc8d651d5838da31e580fd2a2b48a1f"
-    },
-    {
-      "path": "apps/docs/public/sources/packages/solid-next/dist/components/native-select/index.d.ts.txt",
-      "bytes": 681,
-      "sha256": "f234acafb08d7a0e733dbe6fa86ae16d6c9081163fb29433fca2ee94f6463f14"
     },
     {
       "path": "apps/docs/public/sources/packages/react/dist/components/tag/index.d.ts.txt",
@@ -9381,11 +9288,6 @@
       "path": "apps/docs/public/sources/packages/angular/dist/types/unofficial-krds-angular-date-input.d.ts.txt",
       "bytes": 75,
       "sha256": "edf94422e67ad8d43e3ec3962c70aa27dd5376ee92457ed72ec1069c8ce91531"
-    },
-    {
-      "path": "apps/docs/public/sources/packages/solid-next/dist/components/date-input/index.d.ts.txt",
-      "bytes": 1253,
-      "sha256": "55b093db7f51eab7d262a40bff41414e4ef285f389afab940b97d39f110436e9"
     },
     {
       "path": "apps/docs/public/sources/packages/react/dist/components/textarea/index.d.ts.txt",
@@ -9879,23 +9781,23 @@
     },
     {
       "path": "compatibility/frameworks.json",
-      "bytes": 18483,
-      "sha256": "899524501ed8f0b6595cad573789c90bb6661d99ec6111b4eedfac61d69e65e8"
+      "bytes": 16391,
+      "sha256": "f61db926178c40334ed7100df5b641ab9c6132f1e034538bd54b2950d9957773"
     },
     {
       "path": "catalog/components.json",
-      "bytes": 125882,
-      "sha256": "19e186cae7c965dec3697ae20d993b9c676cb4852b6e668eb03c2c9d02e12ae4"
+      "bytes": 124287,
+      "sha256": "4f46498d43766790d74afd16d854b57f9140165dd3a6c2e1c5e0641db9cd26c5"
     },
     {
       "path": "catalog/coverage.json",
-      "bytes": 84796,
-      "sha256": "b01b8a846cc121f04fe6df5a578744501c73218b3d59250aac64e9515413cb95"
+      "bytes": 74737,
+      "sha256": "c48d6126c29a52b1ff6cc8dc9a12910aeb214acd7739c2118414a9e60bda5743"
     },
     {
       "path": "catalog/full-catalog-stories.json",
-      "bytes": 754582,
-      "sha256": "7b0b27e91ad2c056c4c249bc9391e1b5e0acaa01896b18da8754e2fbec0ea6da"
+      "bytes": 734286,
+      "sha256": "7ec459cfd5bbc6892c16483451984a18422aafd9ae350c17fd2468516473dfc2"
     },
     {
       "path": "catalog/component-summaries.json",
@@ -9914,8 +9816,8 @@
     },
     {
       "path": "packages/contracts/src/types.ts",
-      "bytes": 3042,
-      "sha256": "6687a5fb1abd38d220ab226d63aaa3707ef32ace9ff24fef6de0022787165d05"
+      "bytes": 2912,
+      "sha256": "7f301ae62793a81344d927e8b8079f1904a56e1764785d402ab86abcfd4e0f9c"
     },
     {
       "path": "packages/styles/src/parts.json",
@@ -9929,8 +9831,8 @@
     },
     {
       "path": "packages/solid/package.json",
-      "bytes": 13214,
-      "sha256": "cc4097697cdeb607093b50b8997654304517f2e47c1cf57adc2c92f4c2b6782d"
+      "bytes": 13210,
+      "sha256": "5f060a69f580ed391672e29f6d12f7b27508ed0d32be9b94416128886f9e503e"
     },
     {
       "path": "packages/svelte/package.json",
@@ -9958,29 +9860,24 @@
       "sha256": "0d24467f4a6fcc02dc768f639e714f8980501758e31f8099e569012b688eba3d"
     },
     {
-      "path": "packages/solid-next/package.json",
-      "bytes": 3180,
-      "sha256": "e601d0dc31995383361515c33a94db9bd89401e5b13596ffb8f0d4b1f5a18d19"
-    },
-    {
       "path": "docs/getting-started/forms.md",
       "bytes": 4252,
       "sha256": "67971c6fbc674001bc4a8ae0b8b18ac0dc4519cbc7faea690aa026a0da8710c4"
     },
     {
       "path": "docs/getting-started/installation.md",
-      "bytes": 8225,
-      "sha256": "5a9eef22683c0f67c9e040b5c858bf10a3accab836debb88b9fc6a10b39e5c61"
+      "bytes": 8025,
+      "sha256": "76aca26d5aa339758221eb91eb6942edd7429910708e430b43f5d5c0ff7f7296"
     },
     {
       "path": "docs/getting-started/locale-dates.md",
-      "bytes": 2871,
-      "sha256": "8ec76b9d1a570cfd8e93b1e5b8d4e859708158d4a89dae8610e2f15d42cad356"
+      "bytes": 2776,
+      "sha256": "82ac2c23b498c353fd9f1a0ac0c3b770512f346edcc06ddd36b91506abae8448"
     },
     {
       "path": "docs/getting-started/ssr-portals.md",
-      "bytes": 2820,
-      "sha256": "4e6ad6bb952e397e595d2e578d9e87c5593c0899e9bf9e7a61f0daa6ba2901da"
+      "bytes": 3140,
+      "sha256": "411a48369f4e5c2b32d97d4a4b47c002d1f859910d9df644474ed5eca67a2f2f"
     },
     {
       "path": "docs/getting-started/styling.md",
@@ -9999,8 +9896,8 @@
     },
     {
       "path": "docs/patterns/native-handoff.md",
-      "bytes": 12152,
-      "sha256": "35e4443696d10d60c05503c9f83d4f8295d9d4d96e1485f6cfe48791c35b55c8"
+      "bytes": 12154,
+      "sha256": "894710ea8147a3111cfecd97540fc9cce2369e7099b4cb28af581cabb069cc5d"
     },
     {
       "path": "docs/patterns/sources.md",
@@ -10009,8 +9906,8 @@
     },
     {
       "path": "apps/docs/example-evidence.json",
-      "bytes": 198932,
-      "sha256": "5faa212db172d08f1433eccc31fbe952a2bc3331194986bc66c215e744afa534"
+      "bytes": 198708,
+      "sha256": "5702c22c8a88be22df2db92b29f9675673988d170df12267fc957430a7794d5d"
     },
     {
       "path": "packages/react/examples/catalog.tsx",
@@ -10058,44 +9955,44 @@
       "sha256": "243f137ee6cf7631bea2efc7716aa96a0a7091cde9e399caa06126251db92f8e"
     },
     {
-      "path": "apps/docs/compiler-checkpoints/final-versions/solid/proof.json",
-      "bytes": 50981,
-      "sha256": "6925fd251afe8a8a688e1a480a310aa40ec40e6c8bc58cce023f81a3b09bf1d4"
+      "path": "apps/docs/compiler-checkpoints/solidjs/solid/proof.json",
+      "bytes": 51328,
+      "sha256": "f61c7383b6228e367ebb67f1eec8d51b77e4d9789c25a917958bd3cd275dbe46"
     },
     {
-      "path": "apps/docs/compiler-checkpoints/final-versions/solid/result.json",
-      "bytes": 423,
-      "sha256": "216f80fead653cbce427fcbb4566032bd001e2cc1c2d2250a0742ee1c8d9aa50"
+      "path": "apps/docs/compiler-checkpoints/solidjs/solid/result.json",
+      "bytes": 407,
+      "sha256": "6ec139a14715c34fabe10ab0eb1a5e9fbe8157a87bf148885f20d8f443d678f0"
     },
     {
-      "path": "apps/docs/compiler-checkpoints/final-versions/solid/stdout.log",
+      "path": "apps/docs/compiler-checkpoints/solidjs/solid/stdout.log",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "apps/docs/compiler-checkpoints/final-versions/solid/stderr.log",
+      "path": "apps/docs/compiler-checkpoints/solidjs/solid/stderr.log",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "apps/docs/compiler-checkpoints/final-versions/solid/package-build-result.json",
-      "bytes": 416,
-      "sha256": "09299de67b3e7578ddb104a6cbb3cadd5adf2c101f822d07c48ea1b33a166757"
+      "path": "apps/docs/compiler-checkpoints/solidjs/solid/package-build-result.json",
+      "bytes": 400,
+      "sha256": "89b8edc5a0e21b9a26c58888113365e6971563b047086db67a4cf106dabd9be4"
     },
     {
-      "path": "apps/docs/compiler-checkpoints/final-versions/solid/package-build-stdout.log",
-      "bytes": 8635,
-      "sha256": "72de18f4d844a41dfe7f14ef20dff7aff156c84386886e655ec7f0b7fec16db6"
+      "path": "apps/docs/compiler-checkpoints/solidjs/solid/package-build-stdout.log",
+      "bytes": 8634,
+      "sha256": "b0591f9f22507fcc4b3ac702313d842f0e084b9bb16aa3ed7e8b1874f662e2fa"
     },
     {
-      "path": "apps/docs/compiler-checkpoints/final-versions/solid/package-build-stderr.log",
+      "path": "apps/docs/compiler-checkpoints/solidjs/solid/package-build-stderr.log",
       "bytes": 332,
       "sha256": "d5be3733d7cee4a7a6b8ff5485a6099619141ae66c0b5c9d79591f4cd2d7f23b"
     },
     {
       "path": "apps/fixture-solid/src/catalog-examples.tsx",
       "bytes": 11771,
-      "sha256": "92672a7d08d81ba64f999450da0ec3355091fabfdf211bfc44175157632b739f"
+      "sha256": "23a2160a4cdaa4c057a71d71ff88f49a19c5903f392671d53ba223f58c24afc9"
     },
     {
       "path": "apps/fixture-svelte/src/public-examples/MastheadExample.svelte",
@@ -10574,8 +10471,8 @@
     },
     {
       "path": "specs/components/masthead.md",
-      "bytes": 15038,
-      "sha256": "13f40778f7312e8d0587d6b3e3f0ff1b4438dc5b3751111b8596cb4082234690"
+      "bytes": 14915,
+      "sha256": "d8626f4cc1e979abc8127a96cfdd3d9878d529237652cbbf671f897a23ab5096"
     },
     {
       "path": "catalog/component-guides/masthead.json",
@@ -10589,8 +10486,8 @@
     },
     {
       "path": "specs/components/identifier.md",
-      "bytes": 14062,
-      "sha256": "e45cf7845cc2ef12964643d088c3efd43ebdf32704c85a77178b72c496006fd0"
+      "bytes": 13942,
+      "sha256": "fb4291652ef9af27134f944077dfadc45486ded7102c837d326c9c0cacd756cc"
     },
     {
       "path": "catalog/component-guides/identifier.json",
@@ -10604,8 +10501,8 @@
     },
     {
       "path": "specs/components/header.md",
-      "bytes": 29071,
-      "sha256": "2a1602d7ddb185b6cf0462bc2fd5b7a6f5048bd799c96b85ea4f045618949f18"
+      "bytes": 28951,
+      "sha256": "28bf939bf550d0a34c1498235118afdd3a376011a7108de8f57d2eb36d82091a"
     },
     {
       "path": "catalog/component-guides/header.json",
@@ -10619,8 +10516,8 @@
     },
     {
       "path": "specs/components/footer.md",
-      "bytes": 18207,
-      "sha256": "09f38a02fa7d8f6b3a91be879c5fa8471a148707635515c12965723ce41e6285"
+      "bytes": 18087,
+      "sha256": "f1477528f63cda77608e98b9a5d3d14a5e99cbbfa698a9f891d3214f70ef4efb"
     },
     {
       "path": "catalog/component-guides/footer.json",
@@ -10634,8 +10531,8 @@
     },
     {
       "path": "specs/components/skip-link.md",
-      "bytes": 21267,
-      "sha256": "2b7a65e2676c9a634f2e1214b4dd50ae229a77e764ad7909d09444b351314848"
+      "bytes": 21136,
+      "sha256": "79cb91064a0f3ade7f84e2f9d0d48def442dbdc0921a6359015063d5f8e2713e"
     },
     {
       "path": "catalog/component-guides/skip-link.json",
@@ -10649,8 +10546,8 @@
     },
     {
       "path": "specs/components/main-menu.md",
-      "bytes": 32201,
-      "sha256": "dd1804babda501c63a05efbd51d374c9aa5ec8d73c4ffe10e74306dc1e0b309b"
+      "bytes": 32078,
+      "sha256": "87cb5bf095952159034e0110faedbd4ef1f21a976ca57138a533adc9b655682e"
     },
     {
       "path": "catalog/component-guides/main-menu.json",
@@ -10664,8 +10561,8 @@
     },
     {
       "path": "specs/components/breadcrumb.md",
-      "bytes": 23375,
-      "sha256": "564968ee793011eb046734bb244a3c03b805a4b0f066cc6a91a3516a30763d5e"
+      "bytes": 23250,
+      "sha256": "ae9bd4096db052cbacce3f78f0ed59e8a1e8a0e8befdee26a2ad264b38f189f3"
     },
     {
       "path": "catalog/component-guides/breadcrumb.json",
@@ -10679,8 +10576,8 @@
     },
     {
       "path": "specs/components/side-navigation.md",
-      "bytes": 30074,
-      "sha256": "d9744bead43b63627201e1bbf65c61ffe4adcf27d3c28177dd613a29d6cc47cb"
+      "bytes": 29943,
+      "sha256": "b5cd93ecc1e88ce16e0b0ab91dd65723291a588a6445d40c5230eb0ee9f769ad"
     },
     {
       "path": "catalog/component-guides/side-navigation.json",
@@ -10694,8 +10591,8 @@
     },
     {
       "path": "specs/components/in-page-navigation.md",
-      "bytes": 22832,
-      "sha256": "5e98495e159ccd4553ef66f075c651e9f03cfe24896870568126097c433d03be"
+      "bytes": 22712,
+      "sha256": "fe7eb5cd950a6bbff54066fdf12ce0a8740ff588e9ea6770d1e48cf38ec0a333"
     },
     {
       "path": "catalog/component-guides/in-page-navigation.json",
@@ -10709,8 +10606,8 @@
     },
     {
       "path": "specs/components/pagination.md",
-      "bytes": 32504,
-      "sha256": "f99891fc4d4d27a97cd98d84a986df10776725efd19c63575e50681a50bad0d7"
+      "bytes": 32381,
+      "sha256": "463be0d67c8c8528dbe67be32f0688f60691a343eeb15652b1473edda2063181"
     },
     {
       "path": "catalog/component-guides/pagination.json",
@@ -10724,8 +10621,8 @@
     },
     {
       "path": "specs/components/structured-list.md",
-      "bytes": 20705,
-      "sha256": "6d954fc168e7f2e428a8eb43d6632a9bfde635f37e5299b7d1ec8197a43a0782"
+      "bytes": 20574,
+      "sha256": "094174be0baa2d3c6db15fddb1a4c1948c1001eeac4429d37acc3473a3a55f56"
     },
     {
       "path": "catalog/component-guides/structured-list.json",
@@ -10739,8 +10636,8 @@
     },
     {
       "path": "specs/components/critical-alert.md",
-      "bytes": 21905,
-      "sha256": "99cb1d993d3eaa3d9dae3de04a651d0ac5a85d85cd48e7f3701f26a4bf9bc1e5"
+      "bytes": 21781,
+      "sha256": "3aafd346e5ae45f669b5bd59dfeb1f717640cf68a7ae628a2f745cebe74675b7"
     },
     {
       "path": "catalog/component-guides/critical-alert.json",
@@ -10769,8 +10666,8 @@
     },
     {
       "path": "specs/components/disclosure.md",
-      "bytes": 18984,
-      "sha256": "bb13b30966ab0da7a6ceb7446541fffdc893a9208d541c9bf59302979f9e743f"
+      "bytes": 18860,
+      "sha256": "3053e850aee5c9f87a9ed372e7ad1b3a2a38d4665f362ee6799e34a3d5563556"
     },
     {
       "path": "catalog/component-guides/disclosure.json",
@@ -10799,8 +10696,8 @@
     },
     {
       "path": "specs/components/badge.md",
-      "bytes": 18006,
-      "sha256": "c0290b7a593a517e430d37695e01c7ef309159596880232a4076992e02448e22"
+      "bytes": 17881,
+      "sha256": "0b5db6362c933f4e361236cc55ade3fda8986b85aac8c54794f07e72c636b8bc"
     },
     {
       "path": "catalog/component-guides/badge.json",
@@ -10814,8 +10711,8 @@
     },
     {
       "path": "specs/components/accordion.md",
-      "bytes": 23497,
-      "sha256": "c6840f384143dcd32098ea95e11fd83dfed37b24df91656019045f500508233b"
+      "bytes": 23372,
+      "sha256": "33b40b377ca2203653607fe3fc8c0de47df038b928df4fb26e97e24202480240"
     },
     {
       "path": "catalog/component-guides/accordion.json",
@@ -10829,8 +10726,8 @@
     },
     {
       "path": "specs/components/image.md",
-      "bytes": 18145,
-      "sha256": "0a89a00bf986392b44498c0f137ffc408fb4f33e77ba359cf4cbdecc6c930159"
+      "bytes": 18025,
+      "sha256": "09509d0bb4adeb76af5ac11746ab1de5d12a8d69dbb80ca8b505c378c8613c9f"
     },
     {
       "path": "catalog/component-guides/image.json",
@@ -10844,8 +10741,8 @@
     },
     {
       "path": "specs/components/carousel.md",
-      "bytes": 38195,
-      "sha256": "cc3f11c8c219ada4ebaa1bc8eaaed3f5125f92669c5e966625759eeca2caffc0"
+      "bytes": 38071,
+      "sha256": "635c99b30cf4c789de207dbf4f3457688e1684175e7665b98beae1d9013365f5"
     },
     {
       "path": "catalog/component-guides/carousel.json",
@@ -10874,8 +10771,8 @@
     },
     {
       "path": "specs/components/table.md",
-      "bytes": 23321,
-      "sha256": "8a43408df27bfa824dcdbb8d0e1bb63485b9a93972f152bb88ecbc198e4cd508"
+      "bytes": 23190,
+      "sha256": "2440b4b4eb90ab8f359fbeb4520b8fcc3b13b9716b775ca04f0def64707597ea"
     },
     {
       "path": "catalog/component-guides/table.json",
@@ -10889,8 +10786,8 @@
     },
     {
       "path": "specs/components/text-list.md",
-      "bytes": 17787,
-      "sha256": "5aca12dd7ee3619af71d53c3794b2cd3308982ffe979585892187e1b1d3078c9"
+      "bytes": 17663,
+      "sha256": "00e887fa2a5c6c49cd2e333115455b0fa0b17547a9fe20db4a864619ff1e8094"
     },
     {
       "path": "catalog/component-guides/text-list.json",
@@ -10904,8 +10801,8 @@
     },
     {
       "path": "specs/components/favicon.md",
-      "bytes": 12485,
-      "sha256": "d48cdb887c12baabd2ec07927a4b102434050f300c39b225655269732b93c050"
+      "bytes": 12361,
+      "sha256": "e33c0e401a28af42cc543d03a9730c0ed95b6ab7206ea0cc77bcbc8ad81fa08d"
     },
     {
       "path": "catalog/component-guides/favicon.json",
@@ -10919,8 +10816,8 @@
     },
     {
       "path": "specs/components/link.md",
-      "bytes": 21049,
-      "sha256": "d5de9ac665dc810f6aba0961f5e165fabd327815d76daceded6ba4c2d5c6ea33"
+      "bytes": 20929,
+      "sha256": "2bec20290ea85c7f9894f047295394d54136bb8f17a54bd40dbee28d6bdad7b7"
     },
     {
       "path": "catalog/component-guides/link.json",
@@ -10949,8 +10846,8 @@
     },
     {
       "path": "specs/components/fab.md",
-      "bytes": 15732,
-      "sha256": "d73a33e3f310378badb98881370d47d8a18e6a73e94b70c050b6ce37d4c1f362"
+      "bytes": 15608,
+      "sha256": "2828e62ce4918a54a3fbf75f89b24afdb0ceb02c948477bee88eda2b298959a8"
     },
     {
       "path": "catalog/component-guides/fab.json",
@@ -10964,8 +10861,8 @@
     },
     {
       "path": "specs/components/radio-group.md",
-      "bytes": 29186,
-      "sha256": "1cd0be3782100efaf507079e9aafb20fdc235d77e249417cd03f0c226db92a7e"
+      "bytes": 29063,
+      "sha256": "859a575661bde669a732726527dd70cfb37245b2a01b82e6b6e292062fffb963"
     },
     {
       "path": "catalog/component-guides/radio-group.json",
@@ -10979,8 +10876,8 @@
     },
     {
       "path": "specs/components/checkbox.md",
-      "bytes": 25095,
-      "sha256": "77e140e6a3ec7276246afa45ddb769fdaa84fdfb113ed4718cf8ac22ca4ac430"
+      "bytes": 24971,
+      "sha256": "8a4872932363710b7311cb386548850e7c4a14bae9715eb081c623b969abd113"
     },
     {
       "path": "catalog/component-guides/checkbox.json",
@@ -11009,8 +10906,8 @@
     },
     {
       "path": "specs/components/tag.md",
-      "bytes": 24708,
-      "sha256": "210cbba55c048de7fa56055108cd04319431b768ca773058a6e19a46115f2f9d"
+      "bytes": 24584,
+      "sha256": "8eebb6be17eb8a0d1ffdca75727f9a1ee0f5b93da5a24da5a3c060c0fdcadd18"
     },
     {
       "path": "catalog/component-guides/tag.json",
@@ -11024,8 +10921,8 @@
     },
     {
       "path": "specs/components/switch.md",
-      "bytes": 23660,
-      "sha256": "4530dd619063216062e61ede81c7fc0b9fa00ab6397b5a1eee46a4a976cd7753"
+      "bytes": 23529,
+      "sha256": "709f395249f3f8fd7d4385b596489af5d06ccb9fc7dd6b1836903beb121e340f"
     },
     {
       "path": "catalog/component-guides/switch.json",
@@ -11039,8 +10936,8 @@
     },
     {
       "path": "specs/components/step-indicator.md",
-      "bytes": 19335,
-      "sha256": "8e7c0f612944fd1e842ffc7f00ad7a5475a34b2f2081361a22d5b02e99aedcc0"
+      "bytes": 19204,
+      "sha256": "213be73e1757c8bcab563ca349c51d52cad62a441bb70215579bc5540b8d13a6"
     },
     {
       "path": "catalog/component-guides/step-indicator.json",
@@ -11054,8 +10951,8 @@
     },
     {
       "path": "specs/components/spinner.md",
-      "bytes": 21154,
-      "sha256": "f29988da8c6c2523dd42629f068ae7ebbe7addc6972180a9d1e5a1ae3df7a982"
+      "bytes": 21023,
+      "sha256": "ec795beb994e0e18b8e6bc1534870cc430ce948805b262214378864140e2c40f"
     },
     {
       "path": "catalog/component-guides/spinner.json",
@@ -11069,8 +10966,8 @@
     },
     {
       "path": "specs/components/help-panel.md",
-      "bytes": 29178,
-      "sha256": "9e366d28eb4c55ab9687382a1a2fb1c72d5ec487dace85bcb61d6449ced433a7"
+      "bytes": 29058,
+      "sha256": "01e76a51784f31f960f55916cb71cfea4de5f878eb713f3358de68a034d31f5b"
     },
     {
       "path": "catalog/component-guides/help-panel.json",
@@ -11084,8 +10981,8 @@
     },
     {
       "path": "specs/components/tutorial-panel.md",
-      "bytes": 32164,
-      "sha256": "9ce0164b348c1f88359684cad2f1031467aeb3674a722d5685547a2a7e148702"
+      "bytes": 32040,
+      "sha256": "c811a519c51797be53665a30f8141f1b6d5758975ef63a8b69c8fb74a8ed81e6"
     },
     {
       "path": "catalog/component-guides/tutorial-panel.json",
@@ -11099,8 +10996,8 @@
     },
     {
       "path": "specs/components/contextual-help.md",
-      "bytes": 27077,
-      "sha256": "b8d562704efe71b79654c5f2751b8915d23cac305dbae418f36c41212f017a1c"
+      "bytes": 26953,
+      "sha256": "fe60bdd5d6f10a42693fe63c6cbce25353795a9d7f32d0a3950eeb428ab1017d"
     },
     {
       "path": "catalog/component-guides/contextual-help.json",
@@ -11114,8 +11011,8 @@
     },
     {
       "path": "specs/components/coach-mark.md",
-      "bytes": 32407,
-      "sha256": "fc1b566a1d5580e50dbe749503b0942a3a6cd1895bb9df7b9ddae1bdb9d93214"
+      "bytes": 32283,
+      "sha256": "590faced259b3485616c84bac2582db01e794e5665f0fe70001e19952f438320"
     },
     {
       "path": "catalog/component-guides/coach-mark.json",
@@ -11129,8 +11026,8 @@
     },
     {
       "path": "specs/components/tooltip.md",
-      "bytes": 29779,
-      "sha256": "8071ff5593a497d4e8e1765061cec95fe6a70226da1e11871f2a71d367c296da"
+      "bytes": 29655,
+      "sha256": "94313b28409c03c743a13fde4eae4141ed2560ddc8bea52b31f9a8d34ee0a8aa"
     },
     {
       "path": "catalog/component-guides/tooltip.json",
@@ -11144,8 +11041,8 @@
     },
     {
       "path": "specs/components/tts.md",
-      "bytes": 16722,
-      "sha256": "4931943896a411252a2eb17fff6ffd3678a2d17d0a0d5327ba03b25b8ec4f9f5"
+      "bytes": 16598,
+      "sha256": "eef797090e2ea414095e99ed77a2f48436e3e7bceaef3804e65b7ba5916a7ddb"
     },
     {
       "path": "catalog/component-guides/tts.json",
@@ -11174,8 +11071,8 @@
     },
     {
       "path": "specs/components/textarea.md",
-      "bytes": 20144,
-      "sha256": "4c2489afd03f69b809c1c60a2a37dc29fa70edfd8c9a41d821fab04c97a41333"
+      "bytes": 20020,
+      "sha256": "f64c15f4f5485985bc20e4b198d883747b17a761018fc469a03acaab74133390"
     },
     {
       "path": "catalog/component-guides/textarea.json",
@@ -11189,8 +11086,8 @@
     },
     {
       "path": "specs/components/text-input.md",
-      "bytes": 22651,
-      "sha256": "32fe7c00b331974690cd645028521531f7c25647a4d85848f369632ad2ecdb2b"
+      "bytes": 22527,
+      "sha256": "9e118e642ca04fcc1a9cc5fbf035949ca78c38153c2dd8b14f7c757c503841cf"
     },
     {
       "path": "catalog/component-guides/text-input.json",
@@ -11204,8 +11101,8 @@
     },
     {
       "path": "specs/components/file-upload.md",
-      "bytes": 33920,
-      "sha256": "8dc1989b271ac7710f240a814a6a097b22b32ec8885dda10155c0e80c422800b"
+      "bytes": 33800,
+      "sha256": "2b96a1f0e02b28ae124be9ba306298a27c6d42e61b475b679d796bb6a04bd492"
     },
     {
       "path": "catalog/component-guides/file-upload.json",
@@ -11219,8 +11116,8 @@
     },
     {
       "path": "specs/components/language-switcher.md",
-      "bytes": 20804,
-      "sha256": "a81388cd34eeddda2a05b5da34cd03bee7151173aa8b96ec542fc6c72a8eb68d"
+      "bytes": 20684,
+      "sha256": "fa0abfdbb6422c542755a964884529c10f6fa5e4a0a5796c63b969d0b31b2d5b"
     },
     {
       "path": "catalog/component-guides/language-switcher.json",
@@ -11234,8 +11131,8 @@
     },
     {
       "path": "specs/components/resize.md",
-      "bytes": 19957,
-      "sha256": "afcca1bc9a29232406a009894d81f67b2051f4d4322e7a1922a0b1a4474d909d"
+      "bytes": 19834,
+      "sha256": "eed2c3b45fea458c7351e4a64a01aab1969d5dea40913914c7ac9e9e0817dfee"
     },
     {
       "path": "catalog/component-guides/resize.json",
@@ -11249,8 +11146,8 @@
     },
     {
       "path": "specs/components/accessible-media.md",
-      "bytes": 19915,
-      "sha256": "a9f5678aee3b88760c7fb75d1d73df79243f9a9a6cfae4791a298fb1a5975943"
+      "bytes": 19790,
+      "sha256": "d739887cfc5ef6296be97b9a01bb99a9f32397e0800ebaa7952f94d9d92f2cb5"
     },
     {
       "path": "catalog/component-guides/accessible-media.json",
@@ -11264,8 +11161,8 @@
     },
     {
       "path": "specs/components/visually-hidden.md",
-      "bytes": 20173,
-      "sha256": "114025a6f1e83a10cf246e5d80151168fabe7d427d5f926d981a28c64b0edfd7"
+      "bytes": 20049,
+      "sha256": "ca28da7c222afb8406526b8b0438d37457076c43bd362e5e8f83b4598a36b640"
     },
     {
       "path": "catalog/component-guides/visually-hidden.json",
@@ -11279,8 +11176,8 @@
     },
     {
       "path": "specs/components/range-slider.md",
-      "bytes": 17019,
-      "sha256": "042801fda66f4af46fbabb7eec05adbb701a514407b755d1d5cb3d6ba72ec797"
+      "bytes": 16896,
+      "sha256": "bee33a4a6e965ee076baba04d9cc2263c1804e9d3c47800386ae7d3919a41b91"
     },
     {
       "path": "catalog/component-guides/range-slider.json",
@@ -11294,8 +11191,8 @@
     },
     {
       "path": "specs/components/back-button.md",
-      "bytes": 13599,
-      "sha256": "af9cf8b4b0486c649e5e245da56c694683d0330b66593cc16b17c5d8abcfea2f"
+      "bytes": 13474,
+      "sha256": "731749a2f22bffd30927ef573050d91dea5f5d4dde0af5e6f7e2661bcbe865e7"
     },
     {
       "path": "catalog/component-guides/back-button.json",
@@ -11309,8 +11206,8 @@
     },
     {
       "path": "specs/components/bottom-sheet.md",
-      "bytes": 17159,
-      "sha256": "f6dbc691fa65db50798f3316200da266b1de85657c9c923599efbb267a05e548"
+      "bytes": 17034,
+      "sha256": "5bf5ade4575014f1c7e928e544f3147ecd6824211b3baca20567d10a534c5575"
     },
     {
       "path": "catalog/component-guides/bottom-sheet.json",
@@ -11324,8 +11221,8 @@
     },
     {
       "path": "specs/components/quantity-toggle.md",
-      "bytes": 15743,
-      "sha256": "5e5aea815a1f4cb5696fe0ec9812a6b02a194afcdf3740a9b6f0613fd9b41726"
+      "bytes": 15620,
+      "sha256": "26ea6d6f4443b699568d2b8460c8b352bf5ec43573fe983e5d4d50b5660213a4"
     },
     {
       "path": "catalog/component-guides/quantity-toggle.json",
@@ -11339,8 +11236,8 @@
     },
     {
       "path": "specs/components/toast.md",
-      "bytes": 19220,
-      "sha256": "3617b67459c8149900b6a8429100a5c6686dc202f7c84887bff424c5bd11bc8a"
+      "bytes": 19096,
+      "sha256": "667fe8f1fde10e6b8442869c86a923adb8fda4094ded17f596b7eb6efe80f3be"
     },
     {
       "path": "catalog/component-guides/toast.json",
@@ -11354,8 +11251,8 @@
     },
     {
       "path": "specs/components/snackbar.md",
-      "bytes": 21094,
-      "sha256": "525e2f283f6e7b92d04b3cd14777d09ac0a6e3b6855f2583112ae6a1f43b66e3"
+      "bytes": 20963,
+      "sha256": "4f0a68b7d9d75f1076c475883eba118f85a6b7843054eb7b0874c05e7da1390e"
     },
     {
       "path": "catalog/component-guides/snackbar.json",
@@ -11369,8 +11266,8 @@
     },
     {
       "path": "specs/components/tab-bar.md",
-      "bytes": 19740,
-      "sha256": "725c3013c0288da0fedaacada068dadf1dd6393250cf0413614895464118e38d"
+      "bytes": 19609,
+      "sha256": "0da1bc11ab0e0ead5d8a709df1a97e2dfa0fb7a2626296923940ba966de6e26a"
     },
     {
       "path": "catalog/component-guides/tab-bar.json",
@@ -11379,8 +11276,8 @@
     },
     {
       "path": "docs/compatibility/framework-usage.md",
-      "bytes": 3794,
-      "sha256": "82061fce66349f11132837c88b0cd936f0aec9a7616cb26808a977bfd3cd8db7"
+      "bytes": 3642,
+      "sha256": "1f3e1fc1e577368b1c060333d70641a200af5594d3b9bb48dfb264b256bc9bd0"
     },
     {
       "path": "apps/docs/artifact-checkpoint.json",
@@ -11404,8 +11301,8 @@
     },
     {
       "path": "compliance/license-policy.json",
-      "bytes": 211171,
-      "sha256": "b503c300f40a756698b61bac0c99b32ceb2e2526e7ca397e82398fae83377843"
+      "bytes": 208769,
+      "sha256": "d15ab503502d65d4322a6160110c56c495cada2bd23adc4680410ad96f4ec5c6"
     },
     {
       "path": "LICENSES/KRDS-copyright-en.html",
@@ -11419,8 +11316,8 @@
     },
     {
       "path": "compliance/provenance.json",
-      "bytes": 2056645,
-      "sha256": "6f715991a3f6d705755ac2aaf066fb1ed723be6c9c78099de80c01e0d8ddba4c"
+      "bytes": 2035151,
+      "sha256": "363ad7887ec06e1f3e65865b13db9496ee978758b597f3c69c421e5720f2455e"
     },
     {
       "path": "compliance/provenance-asset-sources.json",
@@ -11434,8 +11331,8 @@
     },
     {
       "path": "compliance/provenance-dependencies.json",
-      "bytes": 1284289,
-      "sha256": "1d4ee970f7cc83b4d9d94252044f8db3dcc836f4162c6fc4935cc35f53f79e36"
+      "bytes": 1290859,
+      "sha256": "13a87b500cb64567d285de97529c97964ffe41a1952443063ec7148fe5328eb4"
     },
     {
       "path": "examples/pattern-specs/form-errors.md",
@@ -11474,8 +11371,8 @@
     },
     {
       "path": "specs/components/README.md",
-      "bytes": 9100,
-      "sha256": "b7c2693262fc29144041ef83f38c3697f9b13663e6f127ef47eeef74982c2050"
+      "bytes": 9069,
+      "sha256": "90adf6356ecb6c5dcfe46147b2e279c21637aa9bd1cae5112c012bb860209bb8"
     },
     {
       "path": "docs/compatibility/react.md",
@@ -11494,13 +11391,13 @@
     },
     {
       "path": "docs/compatibility/solid.md",
-      "bytes": 10531,
-      "sha256": "5ba1672ab9642c3cea56649ebcb169582131df84d870b0b0008b8a205edc8eac"
+      "bytes": 2667,
+      "sha256": "c42a474f1dc536b9ec53bdc3845f8ab426f644e6f8b62f8e009910c024b9d484"
     },
     {
       "path": "apps/fixture-solid/src/main.tsx",
       "bytes": 975,
-      "sha256": "5f95b36e2bfe2d981a9d1324d0297b82d9682b7d303fa95594981bdb293640c4"
+      "sha256": "14f391dba27ac9925457224ddf24587ba0bcce937238bc37e7bda3792d457aa9"
     },
     {
       "path": "docs/compatibility/svelte.md",
@@ -11529,8 +11426,8 @@
     },
     {
       "path": "apps/fixture-lit/src/full-catalog.ts",
-      "bytes": 3129,
-      "sha256": "8be1b6382ef6ddfd68360a6147d1267449e55544be5c17d83538e8c1ea0c4430"
+      "bytes": 3106,
+      "sha256": "4274edc30c74f2514ccb7b25114870d8a0c5a86251b55b19b8f838000ad76746"
     },
     {
       "path": "docs/compatibility/qwik.md",
@@ -11551,16 +11448,6 @@
       "path": "apps/fixture-angular/src/fixture-app.ts",
       "bytes": 11982,
       "sha256": "3b141413e1a09b28ba611193df5094262b1f5063c6e775a47562e4c2c069bbf3"
-    },
-    {
-      "path": "docs/compatibility/solid-2.md",
-      "bytes": 4440,
-      "sha256": "04433829cb6bf2b12eb609a1aaa234e8714ed1f4b11471afafd26b0e8fac5960"
-    },
-    {
-      "path": "apps/fixture-solid-next/src/main.tsx",
-      "bytes": 6167,
-      "sha256": "8540730e84927e6a52a61908c41638689bbb60e3c91751b860f7b89256bf334d"
     }
   ]
 }
