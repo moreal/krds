@@ -35,8 +35,8 @@ test('release emits every accepted CI selector once, without a second broad Chro
   const steps=api.releaseSteps(options), recipes=steps.filter(s=>s.recipe?.startsWith('ci:')).map(s=>s.recipe);
   const expected=['install','workspace','catalog','coverage','selection','affected','targets','cache'].map(id=>`ci:${id}`);
   for(const id of ['solid','react','svelte','vue','lit','qwik','angular']) for(const tool of ['contracts','stories']) for(const mode of ['pilot','catalog']) expected.push(`ci:${tool}:${id}:${mode}`);
-  for(const id of ['react','svelte','vue','qwik','angular']) expected.push(`ci:siheom:${id}`);
-  assert.equal(recipes.length,41); assert.deepEqual([...recipes].sort(),expected.sort());
+  for(const id of ['solid','react','svelte','vue','qwik','angular']) expected.push(`ci:siheom:${id}`);
+  assert.equal(recipes.length,42); assert.deepEqual([...recipes].sort(),expected.sort());
   for(const recipe of recipes){const step=steps.find(s=>s.recipe===recipe);assert.ok(step.args.includes('--execute'));assert.equal(step.args[0],'tools/release-evidence/record.mjs');}
   const additional=steps.filter(s=>s.args[0]==='tools/yarn.mjs' && ['test:contract','test:stories'].includes(s.args[1]));
   assert.equal(additional.length,8);

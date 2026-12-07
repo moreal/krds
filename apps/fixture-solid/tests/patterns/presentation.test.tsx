@@ -1,16 +1,14 @@
 import { expect,test } from 'vitest';
-import { page } from 'vitest/browser';
-import { fireEvent } from '@testing-library/dom';
+import { fireEvent,render } from '@solidjs/testing-library';
+import { given,assertions,query,runSiheom } from '@siheom/solid';
 import { flush } from 'solid-js';
-import { render } from '../render';
 import { getPresentation,presentationCases } from '@unofficial-krds/test-contracts/patterns';
 import { KrdsProvider } from '@unofficial-krds/solid';
 import { PatternPresentation } from '../../src/examples/presentation';
 import { PatternFixture } from '../../src/examples/pattern-fixture';
 
 test('SolidJS renders native form composition separately from stories',async()=>{
- render(()=><PatternFixture patternId="form-errors" caseId="error-summary-focus"/>);
- await expect.element(page.getByRole('button',{name:'예제 저장'})).toBeVisible();
+ await runSiheom(given.render(()=><PatternFixture patternId="form-errors" caseId="error-summary-focus"/>),assertions.visible(query.button('예제 저장')));
 });
 test.each(presentationCases)('plain presentation $id mounts with no driver bridge or request',item=>{
  const state=getPresentation(item.patternId,item.variant).state;

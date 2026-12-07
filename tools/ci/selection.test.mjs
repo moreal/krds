@@ -49,12 +49,14 @@ test('unsupported siheom stays explicitly separate from required suites', () => 
 });
 
 test('a fixture without an upstream siheom adapter needs no siheom target and may not invent one', () => {
-  const testing = {requiredStorybookFrameworks: ['solid'], requiredSiheomFrameworks: ['react'], unsupportedOrSeparate: [{framework: 'solid', siheom: {status: 'unsupported-upstream'}}]};
-  const nodes = {'fixture-solid': {data: {targets: {build: {}, test: {}, contract: {}}}}, 'storybook-solid': {data: {targets: {build: {}, test: {}, 'storybook-build': {}, stories: {}}}}};
+  const testing = {requiredStorybookFrameworks: ['lit'], requiredSiheomFrameworks: ['solid'], unsupportedOrSeparate: [{framework: 'lit', siheom: {status: 'unsupported-upstream'}}]};
+  const nodes = {'fixture-lit': {data: {targets: {build: {}, test: {}, contract: {}}}}, 'storybook-lit': {data: {targets: {build: {}, test: {}, 'storybook-build': {}, stories: {}}}}, 'fixture-solid': {data: {targets: {build: {}, test: {}, contract: {}, siheom: {}}}}};
   const selection = api.buildSelection(nodes, Object.keys(nodes), testing);
-  assert.deepEqual(selection.targets.contract, ['fixture-solid']);
-  assert.deepEqual(selection.targets.siheom, []);
-  const invented = structuredClone(nodes); invented['fixture-solid'].data.targets.siheom = {};
+  assert.deepEqual(selection.targets.contract, ['fixture-lit', 'fixture-solid']);
+  assert.deepEqual(selection.targets.siheom, ['fixture-solid']);
+  const invented = structuredClone(nodes); invented['fixture-lit'].data.targets.siheom = {};
   assert.throws(() => api.buildSelection(invented, Object.keys(invented), testing), /invents an unsupported upstream siheom/);
-  assert.throws(() => api.buildSelection({'storybook-vue': nodes['storybook-solid']}, ['storybook-vue'], testing), /Storybook capability must be required/);
+  const missing = structuredClone(nodes); delete missing['fixture-solid'].data.targets.siheom;
+  assert.throws(() => api.buildSelection(missing, Object.keys(missing), testing), /fixture-solid is missing mandatory siheom/);
+  assert.throws(() => api.buildSelection({'storybook-vue': nodes['storybook-lit']}, ['storybook-vue'], testing), /Storybook capability must be required/);
 });

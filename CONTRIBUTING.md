@@ -49,7 +49,7 @@ node tools/yarn.mjs exec node apps/docs/scripts/serve.mjs
 | 네이티브 siheom | 사용자가 관찰할 수 있는 컴포넌트 동작 확인 | 예제 앱의 `tests/siheom/`, `node tools/yarn.mjs test:siheom --framework react` |
 | Playwright 프로덕션 앱 | 빌드한 앱에서 초점, 폼 제출, 네트워크 요청, 프레임워크별 경계 확인 | 예제 앱과 `tools/run-contract-tests.mjs`, `node tools/yarn.mjs test:contract --framework react` |
 
-명령의 `react` 자리에 다른 프레임워크 이름을 넣습니다. 해당 프레임워크가 그 테스트를 지원할 때만 실행됩니다. Lit과 SolidJS에는 지원되는 upstream siheom 어댑터가 없습니다. Lit은 Playwright 브라우저 테스트를, SolidJS는 `apps/fixture-solid`의 Vitest 브라우저 모드 테스트와 Playwright 계약 테스트를 씁니다.
+명령의 `react` 자리에 다른 프레임워크 이름을 넣습니다. 해당 프레임워크가 그 테스트를 지원할 때만 실행됩니다. Lit에는 지원되는 upstream siheom 어댑터가 없으므로 Playwright 브라우저 테스트를 씁니다. SolidJS는 `@siheom/solid`를 로컬 패치(`.yarn/patches/@siheom-solid-npm-0.3.2-solid2.patch`)로 Solid 2 peer에 맞춰 씁니다.
 
 ### 스토리는 결정적으로
 

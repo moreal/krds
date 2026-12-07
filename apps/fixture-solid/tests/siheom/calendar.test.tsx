@@ -1,9 +1,8 @@
 import { expect, test } from 'vitest';
-import { page } from 'vitest/browser';
-import { fireEvent, screen } from '@testing-library/dom';
+import { fireEvent, render, screen } from '@solidjs/testing-library';
 import { createSignal, flush } from 'solid-js';
 import * as solid from '@unofficial-krds/solid';
-import { render } from '../render';
+import { assertions, query, runSiheom } from '@siheom/solid';
 
 const Calendar = (props: any) => {
   expect(typeof (solid as any).Calendar).toBe('function');
@@ -14,7 +13,7 @@ const day = (name: string) => screen.getByRole('button', { name: new RegExp(`^${
 test('calendar renders six native rows, full Korean names and sequential enabled dates', async () => {
   render(() => <Calendar label="날짜 선택" referenceDate="2024-02-15" today="2024-02-29" />);
   expect(screen.getByRole('table', { name: '2024년 2월' }).querySelectorAll('tbody tr')).toHaveLength(6);
-  await expect.element(page.getByRole('button', { name: '확인' })).toBeVisible();
+  await runSiheom(assertions.visible(query.button('확인')));
   const leap = day('2024년 2월 29일 목요일');
   expect(leap).toHaveAttribute('aria-current', 'date');
   expect(leap).not.toHaveAttribute('tabindex', '-1');

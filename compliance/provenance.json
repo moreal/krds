@@ -1169,6 +1169,65 @@
     "distributedIn": []
   },
   {
+    "id": "package-@siheom/solid@0.3.2",
+    "name": "@siheom/solid@0.3.2",
+    "sourceKind": "package",
+    "upstreamUrl": "https://registry.npmjs.org/@siheom/solid/0.3.2",
+    "versionOrCommit": "0.3.2",
+    "upstreamPath": "package.json (registry published manifest)",
+    "sha256": "25192129b07d4c9cb465a0e1e835c3012c28d4d3f2cc007e142fce84719c8b64",
+    "retrievedAt": "2026-10-29T23:27:33.614Z",
+    "copyrightNotice": "Copyright (c) 2025 Taehee Kim",
+    "licenseIdOrRef": "MIT",
+    "licenseTextPath": "LICENSES/packages/_siheom_solid_0.3.2/repository-LICENSE",
+    "rightsStatus": "verified",
+    "rightsEvidenceUrls": [
+      "https://registry.npmjs.org/@siheom/solid/0.3.2",
+      "https://registry.npmjs.org/@siheom/solid/-/solid-0.3.2.tgz",
+      "https://raw.githubusercontent.com/twinstae/siheom-ts/fdd31b0441f575fc8464af0cb8d85979d63a1f9b/LICENSE"
+    ],
+    "metadataNotes": [
+      "Metadata/license supply-chain record only; not evidence that this external dependency is copied into a public package.",
+      "SHA-256 identifies the exact preserved registry manifest; tarball integrity/hash and full document hashes are in provenance-package-sources.json."
+    ],
+    "localPaths": [
+      "upstream/krds/raw/npm/@siheom__solid.json"
+    ],
+    "modified": false,
+    "changeSummary": "Original retained without changes.",
+    "distributedIn": []
+  },
+  {
+    "id": "local-patch-@siheom/solid@0.3.2-solid2",
+    "name": "@siheom/solid@0.3.2 local Solid 2 peer-range patch",
+    "sourceKind": "package",
+    "upstreamUrl": "https://registry.npmjs.org/@siheom/solid/0.3.2",
+    "versionOrCommit": "0.3.2",
+    "upstreamPath": "package/package.json",
+    "sha256": "167a9d11a5438a6f7cadb28794fd289ed215db22278865db2b176f2e70d01f43",
+    "retrievedAt": "2026-10-29T23:27:33.614Z",
+    "copyrightNotice": "Copyright (c) 2025 Taehee Kim",
+    "licenseIdOrRef": "MIT",
+    "licenseTextPath": "LICENSES/packages/_siheom_solid_0.3.2/repository-LICENSE",
+    "rightsStatus": "verified",
+    "rightsEvidenceUrls": [
+      "https://registry.npmjs.org/@siheom/solid/0.3.2",
+      "https://registry.npmjs.org/@siheom/solid/-/solid-0.3.2.tgz",
+      "https://raw.githubusercontent.com/twinstae/siheom-ts/fdd31b0441f575fc8464af0cb8d85979d63a1f9b/LICENSE"
+    ],
+    "metadataNotes": [
+      "Local test-only modification of a lock-resolved external dependency; nothing from @siheom/solid is copied into or bundled with a public package.",
+      "First local path is the unmodified original package.json from the Yarn integrity-protected cache (the patch base, git blob 88589ad); the second is the Yarn patch applied to it through the patch: resolution in yarn.lock. The upstream package, its license and package-@siheom/solid@0.3.2 stay unchanged."
+    ],
+    "localPaths": [
+      "compliance/provenance-dependency-manifests/_siheom_solid_0.3.2.json",
+      ".yarn/patches/@siheom-solid-npm-0.3.2-solid2.patch"
+    ],
+    "modified": true,
+    "changeSummary": "Yarn patch of package.json only: peerDependencies solid-js ^1.9.0 -> ^2.0.0 and @solidjs/testing-library ^0.8.0 -> ^1.0.0-0, so apps/fixture-solid can run @siheom/solid on solid-js 2 with @solidjs/testing-library 1.0.0-rc.2. No runtime file, other peer, dependency or license text is changed.",
+    "distributedIn": []
+  },
+  {
     "id": "package-@siheom/svelte@0.3.2",
     "name": "@siheom/svelte@0.3.2",
     "sourceKind": "package",
@@ -13303,6 +13362,33 @@
     ],
     "localPaths": [
       "compliance/provenance-dependency-manifests/_solidjs_signals_2.0.4.json"
+    ],
+    "modified": false,
+    "changeSummary": "Original retained without changes.",
+    "distributedIn": []
+  },
+  {
+    "id": "dependency-@solidjs/testing-library@1.0.0-rc.2",
+    "name": "@solidjs/testing-library@1.0.0-rc.2",
+    "sourceKind": "package",
+    "upstreamUrl": "https://registry.npmjs.org/@solidjs/testing-library/1.0.0-rc.2",
+    "versionOrCommit": "1.0.0-rc.2",
+    "upstreamPath": "package/package.json",
+    "sha256": "e5033596a8b4e422422c7218ae63a3d3c527c21d9df82624eea924c4f395753b",
+    "retrievedAt": "2026-12-07T00:31:19+00:00",
+    "copyrightNotice": "Copyright (c) 2020-2021 Ryan Carniato",
+    "licenseIdOrRef": "MIT",
+    "licenseTextPath": "LICENSES/dependencies/_solidjs_testing-library_1.0.0-rc.2/LICENSE",
+    "rightsStatus": "verified",
+    "rightsEvidenceUrls": [
+      "https://registry.npmjs.org/@solidjs/testing-library/1.0.0-rc.2"
+    ],
+    "metadataNotes": [
+      "Lock-resolved external dependency only; no copied or bundled code declared.",
+      "Original manifest and optional root license/notice text extracted without modification from Yarn integrity-protected cache; exact cache file/hash is in provenance-dependencies.json."
+    ],
+    "localPaths": [
+      "compliance/provenance-dependency-manifests/_solidjs_testing-library_1.0.0-rc.2.json"
     ],
     "modified": false,
     "changeSummary": "Original retained without changes.",

@@ -7421,6 +7421,38 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@siheom/solid@npm:0.3.2":
+  version: 0.3.2
+  resolution: "@siheom/solid@npm:0.3.2"
+  dependencies:
+    "@siheom/core": "npm:0.4.1"
+  peerDependencies:
+    "@solidjs/testing-library": ^0.8.0
+    "@testing-library/dom": ^10.0.0
+    "@testing-library/jest-dom": ^6.0.0 || ^7.0.0
+    "@testing-library/user-event": ^14.0.0
+    solid-js: ^1.9.0
+    vitest: ^4.1.10
+  checksum: 10c0/519690b8e9c1ac338bc1c0cf7f19f87f78f06e5e63262f5c6378755a2a6d4b578eb1250f4c9102ddec14de452bb6bf8c9846ffbbe188378e16c51f6193e87c70
+  languageName: node
+  linkType: hard
+
+"@siheom/solid@patch:@siheom/solid@npm%3A0.3.2#~/.yarn/patches/@siheom-solid-npm-0.3.2-solid2.patch":
+  version: 0.3.2
+  resolution: "@siheom/solid@patch:@siheom/solid@npm%3A0.3.2#~/.yarn/patches/@siheom-solid-npm-0.3.2-solid2.patch::version=0.3.2&hash=1dfb3e"
+  dependencies:
+    "@siheom/core": "npm:0.4.1"
+  peerDependencies:
+    "@solidjs/testing-library": ^0.8.0
+    "@testing-library/dom": ^10.0.0
+    "@testing-library/jest-dom": ^6.0.0 || ^7.0.0
+    "@testing-library/user-event": ^14.0.0
+    solid-js: ^1.9.0
+    vitest: ^4.1.10
+  checksum: 10c0/838bbc97554645da9dfea22e36dc099799a097d9978b3583f382a37424fd655296f7dd65641a44f9560ffe4dce440fe798567f39fbb6b1f2a988d9c89b0139b1
+  languageName: node
+  linkType: hard
+
 "@siheom/svelte@npm:0.3.2":
   version: 0.3.2
   resolution: "@siheom/svelte@npm:0.3.2"
@@ -7530,6 +7562,18 @@ __metadata:
   version: 2.0.4
   resolution: "@solidjs/signals@npm:2.0.4"
   checksum: 10c0/610d0d6770b832a8a55857317a046f0f2b505a77ef050105df8926910ffeb4ae6c21a730d33f0a808e51d61d074e2ff9ac6fdf5412f950100ac70e4c5c9d4158
+  languageName: node
+  linkType: hard
+
+"@solidjs/testing-library@npm:1.0.0-rc.2":
+  version: 1.0.0-rc.2
+  resolution: "@solidjs/testing-library@npm:1.0.0-rc.2"
+  dependencies:
+    "@testing-library/dom": "npm:^10.4.2"
+  peerDependencies:
+    "@solidjs/web": ">=2.0.0-0"
+    solid-js: ">=2.0.0-0"
+  checksum: 10c0/e4a2a09fe69d2424e27b4fa78246c9d5732cff0107e93b7020a1f0494230f34db391af90f44c22ebb4fdff8414d5c6444219276a1c08601320331665bbeaf946
   languageName: node
   linkType: hard
 
@@ -7957,7 +8001,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@testing-library/dom@npm:10.4.2, @testing-library/dom@npm:9.x.x || 10.x.x, @testing-library/dom@npm:^10.4.1":
+"@testing-library/dom@npm:10.4.2, @testing-library/dom@npm:9.x.x || 10.x.x, @testing-library/dom@npm:^10.4.1, @testing-library/dom@npm:^10.4.2":
   version: 10.4.2
   resolution: "@testing-library/dom@npm:10.4.2"
   dependencies:
@@ -8741,7 +8785,10 @@ __metadata:
   dependencies:
     "@axe-core/playwright": "npm:4.14.0"
     "@playwright/test": "npm:1.64.1"
+    "@siheom/core": "npm:0.4.1"
+    "@siheom/solid": "patch:@siheom/solid@npm%3A0.3.2#~/.yarn/patches/@siheom-solid-npm-0.3.2-solid2.patch"
     "@solidjs/compiler": "npm:2.0.3"
+    "@solidjs/testing-library": "npm:1.0.0-rc.2"
     "@solidjs/vite-plugin": "npm:3.0.1"
     "@solidjs/web": "npm:2.0.4"
     "@testing-library/dom": "npm:10.4.2"

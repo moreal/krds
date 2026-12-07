@@ -425,6 +425,27 @@
     "licenseMetadata": "MIT",
     "status": "repository-license-retrieved"
   },
+  "@siheom/solid@0.3.2": {
+    "name": "@siheom/solid",
+    "version": "0.3.2",
+    "url": "https://registry.npmjs.org/@siheom/solid/-/solid-0.3.2.tgz",
+    "registryUrl": "https://registry.npmjs.org/@siheom/solid/0.3.2",
+    "tarballSha256": "811db34a140db46eb05fea707cb67c93287c9e71d6624a7ef3b7073716cb0615",
+    "integrity": "sha512-hVelueVDf0fivchP/SuLm48Yr4ElakuGskfFzGs5qEtIubzyo5aQBb3PS/Z3FVdpeSYOuEhNc0R+6uo+mvulPQ==",
+    "retrievedAt": "2026-10-30T00:05:34.893278+00:00",
+    "documents": [
+      {
+        "upstreamPath": "LICENSE",
+        "localPath": "LICENSES/packages/_siheom_solid_0.3.2/repository-LICENSE",
+        "sha256": "6ac18d9abef0fae55f8dcca79443b8c7e1d9845997486c4e9b64ffa2c9d485b3",
+        "url": "https://raw.githubusercontent.com/twinstae/siheom-ts/fdd31b0441f575fc8464af0cb8d85979d63a1f9b/LICENSE",
+        "gitCommitOrTag": "fdd31b0441f575fc8464af0cb8d85979d63a1f9b",
+        "retrievedAt": "2026-10-30T00:07:23.989957+00:00"
+      }
+    ],
+    "licenseMetadata": "MIT",
+    "status": "repository-license-retrieved"
+  },
   "@siheom/svelte@0.3.2": {
     "name": "@siheom/svelte",
     "version": "0.3.2",

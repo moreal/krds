@@ -5,7 +5,7 @@ assertNode();
 const graph = loadGraph();
 const testing = readJson('compatibility/testing.json');
 assert.deepEqual([...testing.requiredStorybookFrameworks].sort(), ['angular', 'lit', 'qwik', 'react', 'solid', 'svelte', 'vue']);
-assert.deepEqual([...testing.requiredSiheomFrameworks].sort(), ['angular', 'qwik', 'react', 'svelte', 'vue']);
+assert.deepEqual([...testing.requiredSiheomFrameworks].sort(), ['angular', 'qwik', 'react', 'solid', 'svelte', 'vue']);
 const frameworks = testing.requiredStorybookFrameworks;
 const native = frameworks.map(f => `krds-${f}`);
 const behaviors = [...frameworks.map(f => `fixture-${f}`), ...frameworks.map(f => `storybook-${f}`)];

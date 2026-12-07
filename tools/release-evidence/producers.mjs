@@ -8,8 +8,8 @@ import {patternProducer,patternArtifactRoots,validatePatternStdout,validatePatte
 export {patternProducer,validatePatternStdout,validatePatternResultBinding} from './patterns.mjs';
 export {prepareCIOutputs,retainCIOutputs,validateCIResultBinding,validateCapturedNative,validateCapturedSiheom} from './ci-outputs.mjs';
 export const stable=['solid','react','svelte','vue','lit','qwik','angular'];
-// Lit and SolidJS have no upstream siheom adapter (compatibility/testing.json unsupportedOrSeparate).
-export const siheomFrameworks=stable.filter(id=>!['lit','solid'].includes(id));
+// Lit has no upstream siheom adapter (compatibility/testing.json unsupportedOrSeparate).
+export const siheomFrameworks=stable.filter(id=>id!=='lit');
 export const hash=value=>createHash('sha256').update(value).digest('hex');
 export const blocked=message=>Object.assign(new Error(message),{code:'EVIDENCE_BLOCKED'});
 const requireFact=(value,message)=>{if(!value)throw blocked(message);};

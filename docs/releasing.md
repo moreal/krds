@@ -10,7 +10,7 @@ Node `24.18.0`, workspace Corepack `0.36.0`, vendored Yarn `4.14.1`을 사용한
 
 `lint`, `typecheck`, `test`, `build`, `contract`, `siheom`, `storybook-build`, `stories`
 
-fixture에는 `contract`, 지원하는 5개 fixture에는 `siheom`, 각 Storybook에는 `storybook-build`와 `stories`가 필수다. 프로젝트·test·build의 0개 선택은 실패다. runner 자체도 빈 행동 suite를 실패시켜야 하며 probe는 카탈로그 증거를 대신하지 않는다. Lit와 SolidJS에는 지원되지 않는 upstream siheom target을 추가하지 않는다. 그 근거는 `compatibility/testing.json`과 CI 선택 보고서에 남고, native contract는 계속 실행한다.
+fixture에는 `contract`, 지원하는 6개 fixture에는 `siheom`, 각 Storybook에는 `storybook-build`와 `stories`가 필수다. 프로젝트·test·build의 0개 선택은 실패다. runner 자체도 빈 행동 suite를 실패시켜야 하며 probe는 카탈로그 증거를 대신하지 않는다. Lit에는 지원되지 않는 upstream siheom target을 추가하지 않는다. SolidJS는 `@siheom/solid` 0.3.2를 `.yarn/patches/@siheom-solid-npm-0.3.2-solid2.patch`로 고쳐 쓴다. 이 patch는 manifest의 peer 범위만 `solid-js ^2.0.0`, `@solidjs/testing-library ^1.0.0-0`으로 바꾼다. 패키지가 Solid를 직접 부르는 곳은 `@solidjs/testing-library`의 `render` 하나뿐이고 Solid 2용 `@solidjs/testing-library` 1.0.0-rc.2를 쓰므로 런타임 코드는 바꾸지 않는다. 그 근거는 `compatibility/testing.json`과 CI 선택 보고서에 남고, native contract는 계속 실행한다.
 
 `tools/ci/check-affected.mjs`는 실제 Nx 선택을 토큰, 공통 계약, React 소스, lockfile, 공유 순수 상태 fixture, fixture manifest, story manifest, story coverage의 8가지 변경으로 검사한다. 현재 catalog manifest 변경은 보수적으로 전체 프로젝트를 선택한다. lockfile 변경도 전체 범위다. 각 case의 예상 프로젝트와 실제 target 목록은 `test-results/ci/affected-regressions.json`에 기록한다.
 
@@ -51,7 +51,7 @@ PR은 정확한 base/head로 `nx release plan:check`를 실행한다. 전체 fal
 1. `prepare-versions`에서 고정 도구·immutable 설치, 정확한 bootstrap 버전과 실제 계획을 확인한 뒤 Nx version/changelog dry-run을 실행한다. 실패 종료 코드는 pipefail을 통해 유지하고 로그를 보존한다. preview 성공은 릴리스 인수가 아니다.
 2. 검토한 source checkpoint에서 T01이 로컬 Nx 적용을 수행하고 root가 version/lock/changelog 및 필요한 source metadata를 검토·커밋한다. 이 별도 단계는 source preview 또는 최종 CI의 성공으로 숨겨 수행하지 않는다.
 3. `verify-candidate`에서 같은 새 HEAD와 명시된 `KRDS_RELEASE_SOURCE_SHA`의 일치, source 변경·미추적 파일 부재, 공개 12개 목표 버전을 확인한다. T16의 기존 generated evidence 예외만 허용하고 source·version·lock·changelog·LICENSE/NOTICE/provenance·docs/generated/public은 예외로 만들지 않는다. 이미 소비된 version plan과 source-only Nx 준비 명령은 실행하지 않는다. 커밋된 lockfile로 immutable 설치한다.
-4. 전체 build·typecheck·test·lint, 필수 5개 siheom, 전체 coverage를 실행한다. 정식 7개 renderer 각각에 Chromium·Firefox·WebKit을 명시하고, contract 기본 pilot 10개와 `--catalog` 315개를 각각 실행한다. story도 기본 canonical 6개와 `--catalog` staged 344개를 각각 실행해 renderer·browser별 350개 상태를 요구한다. 작성된 catalog 수는 실제 행동 검증 성공을 뜻하지 않는다.
+4. 전체 build·typecheck·test·lint, 필수 6개 siheom, 전체 coverage를 실행한다. 정식 7개 renderer 각각에 Chromium·Firefox·WebKit을 명시하고, contract 기본 pilot 10개와 `--catalog` 315개를 각각 실행한다. story도 기본 canonical 6개와 `--catalog` staged 344개를 각각 실행해 renderer·browser별 350개 상태를 요구한다. 작성된 catalog 수는 실제 행동 검증 성공을 뜻하지 않는다.
 5. 전체 지원 runtime/compiler 행렬, SSR/hydration·Qwik resume, 고지 재생성·라이선스를 실행한다. 고지 생성은 검토된 HEAD의 source에 대해 멱등이어야 한다. LICENSE/NOTICE/provenance나 docs/generated/public이 달라지면 후보를 차단하고 별도 검토·metadata commit 후 다시 시작한다. `node tools/yarn.mjs pack:all --build`로 공개 12개 패키지를 내부 의존 순서대로 실제 빌드하여 source/output attestation을 생성한 뒤 tarball을 검사하고 독립 소비를 실행한다. build attestation이 없는 기존 dist를 패키징 증거로 인정하지 않는다.
 6. 검토된 versioned HEAD, 실제 tarball manifest와 근거를 후보 archive로 보존한다. 마지막 별도 job은 같은 source SHA·archive·lockfile·artifact manifest 해시를 확인해 복원하고 `verify:release`를 필수 실행한다. `verify-candidate`를 선택했다면 앞선 job이 실패하거나 skip되어도 마지막 job은 실행 후 실패하며, 이를 성공하는 skip으로 대체하지 않는다. source preview 단계는 이 인수 job을 요청하지 않는다.
 

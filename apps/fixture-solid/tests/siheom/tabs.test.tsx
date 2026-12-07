@@ -1,6 +1,8 @@
 import { afterEach, expect, test } from 'vitest';
+import { cleanup, render } from '@solidjs/testing-library';
+import { withThrownErrorsHandled } from '../thrown-errors';
 import { createSignal, flush } from 'solid-js';
-import { cleanup, render } from '../render';
+import { given, runSiheom } from '@siheom/solid';
 import userEvent from '@testing-library/user-event';
 import * as Native from '@unofficial-krds/solid';
 
@@ -12,7 +14,7 @@ const key = (name: string) => document.activeElement!.dispatchEvent(new Keyboard
 
 test('tabs preserve sequential access and manual selection while arrows skip disabled tabs', async () => {
   const Tabs = tabs(); const events: unknown[] = []; const user = userEvent.setup();
-  render(() => <Tabs label="정보" items={items()} onValueChange={(d: unknown) => events.push(d)} />);
+  await runSiheom(given.render(() => <Tabs label="정보" items={items()} onValueChange={(d: unknown) => events.push(d)} />));
   expect(all().map(tab => tab.tabIndex)).toEqual([0, -1, 0]);
   all()[0]!.focus(); key('ArrowRight'); expect(document.activeElement).toBe(all()[2]); expect(all()[0]!.getAttribute('aria-selected')).toBe('true'); expect(events).toEqual([]);
   await user.keyboard('{Enter}'); expect(all()[2]!.getAttribute('aria-selected')).toBe('true'); expect(events).toEqual([{ value: 'second' }]);
@@ -51,9 +53,9 @@ test('tabs support vertical keyboard policy, unique instance ids and empty/all-d
 
 test('tabs reject duplicate values and invalid selected values as configuration errors', () => {
   const Tabs = tabs();
-  expect(() => render(() => <Tabs label="중복" items={[...items(), items()[0]!]} />)).toThrow(TypeError);
-  expect(() => render(() => <Tabs label="누락" items={items()} value="absent" />)).toThrow(TypeError);
-  expect(() => render(() => <Tabs label="중복 모드" items={items()} value="first" defaultValue="first" />)).toThrow(TypeError);
+  expect(() => withThrownErrorsHandled(() => render(() => <Tabs label="중복" items={[...items(), items()[0]!]} />))).toThrow(TypeError);
+  expect(() => withThrownErrorsHandled(() => render(() => <Tabs label="누락" items={items()} value="absent" />))).toThrow(TypeError);
+  expect(() => withThrownErrorsHandled(() => render(() => <Tabs label="중복 모드" items={items()} value="first" defaultValue="first" />))).toThrow(TypeError);
 });
 
 test('tabs dynamic items preserve valid selection and defaultValue is read once', () => {
@@ -101,9 +103,9 @@ test('tab panels retain their context stop when text precedes a later or nested 
 
 test('tabs reject blank primitive names and ignore blank naming overrides when another valid name exists', () => {
   const Tabs = tabs();
-  for (const label of ['', '   ', false]) expect(() => render(() => <Tabs label={label} items={items()} />)).toThrow(TypeError);
-  expect(() => render(() => <Tabs aria-label="   " items={items()} />)).toThrow(TypeError);
-  expect(() => render(() => <Tabs aria-labelledby="   " items={items()} />)).toThrow(TypeError);
+  for (const label of ['', '   ', false]) expect(() => withThrownErrorsHandled(() => render(() => <Tabs label={label} items={items()} />))).toThrow(TypeError);
+  expect(() => withThrownErrorsHandled(() => render(() => <Tabs aria-label="   " items={items()} />))).toThrow(TypeError);
+  expect(() => withThrownErrorsHandled(() => render(() => <Tabs aria-labelledby="   " items={items()} />))).toThrow(TypeError);
   const view = render(() => <><Tabs label="보이는 이름" aria-labelledby="   " aria-label="   " items={items()} /><Tabs aria-label="직접 이름" aria-labelledby="" items={items()} /></>);
   expect(view.getByRole('tablist', { name: '보이는 이름' })).not.toBeNull();
   expect(view.getByRole('tablist', { name: '직접 이름' }).hasAttribute('aria-labelledby')).toBe(false);

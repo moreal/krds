@@ -9475,8 +9475,8 @@
       },
       {
         "sourcePath": "compliance/license-policy.json",
-        "sha256": "d15ab503502d65d4322a6160110c56c495cada2bd23adc4680410ad96f4ec5c6",
-        "bytes": 208769,
+        "sha256": "2140e482a02564c9c08e91aad33e4ec513c3f2081ecc5b246db700a79a3632fc",
+        "bytes": 209042,
         "destination": "apps/docs/public/sources/compliance/license-policy.json.txt",
         "rights": "mixed-record"
       },
@@ -9513,8 +9513,8 @@
       },
       {
         "sourcePath": "compliance/provenance.json",
-        "sha256": "363ad7887ec06e1f3e65865b13db9496ee978758b597f3c69c421e5720f2455e",
-        "bytes": 2035151,
+        "sha256": "401e2f67826123b7a758e6d9793ce0f8ba213bbf31074a8e3ce4d1b627be9ea2",
+        "bytes": 2039742,
         "destination": "apps/docs/public/sources/compliance/provenance.json.txt",
         "rights": "mixed-record"
       },
@@ -9534,8 +9534,8 @@
       },
       {
         "sourcePath": "compliance/provenance-dependencies.json",
-        "sha256": "13a87b500cb64567d285de97529c97964ffe41a1952443063ec7148fe5328eb4",
-        "bytes": 1290859,
+        "sha256": "87b3a9ac7ded117fc39a545931dfa1e5e7c81a19bcd49348f94d7b992e18f89e",
+        "bytes": 1292129,
         "destination": "apps/docs/public/sources/compliance/provenance-dependencies.json.txt",
         "rights": "mixed-record"
       },
@@ -10041,8 +10041,8 @@
       },
       {
         "sourcePath": "specs/components/header.md",
-        "sha256": "28bf939bf550d0a34c1498235118afdd3a376011a7108de8f57d2eb36d82091a",
-        "bytes": 28951,
+        "sha256": "550d0756d57671caafdcd58f4e3fd6b9c1c40c42e930da4e6c1af0fe0e0e337a",
+        "bytes": 28940,
         "destination": "apps/docs/public/sources/specs/components/header.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10056,8 +10056,8 @@
       },
       {
         "sourcePath": "specs/components/side-navigation.md",
-        "sha256": "b5cd93ecc1e88ce16e0b0ab91dd65723291a588a6445d40c5230eb0ee9f769ad",
-        "bytes": 29943,
+        "sha256": "5dad93c8846c4b1363c825cefd813071758aa3d6b89a581c42892ee059933118",
+        "bytes": 29932,
         "destination": "apps/docs/public/sources/specs/components/side-navigation.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10071,8 +10071,8 @@
       },
       {
         "sourcePath": "specs/components/footer.md",
-        "sha256": "f1477528f63cda77608e98b9a5d3d14a5e99cbbfa698a9f891d3214f70ef4efb",
-        "bytes": 18087,
+        "sha256": "a607877fbfa72fdb35d34839b50c76fd8c488a000e6a55f00a8f35eec89b0a75",
+        "bytes": 18076,
         "destination": "apps/docs/public/sources/specs/components/footer.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10086,8 +10086,8 @@
       },
       {
         "sourcePath": "specs/components/skip-link.md",
-        "sha256": "79cb91064a0f3ade7f84e2f9d0d48def442dbdc0921a6359015063d5f8e2713e",
-        "bytes": 21136,
+        "sha256": "c731113fb0d70346b4880f558b4fc301e14d6d8ce2f9afb56b651220fd54beb8",
+        "bytes": 21125,
         "destination": "apps/docs/public/sources/specs/components/skip-link.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10101,8 +10101,8 @@
       },
       {
         "sourcePath": "specs/components/main-menu.md",
-        "sha256": "87cb5bf095952159034e0110faedbd4ef1f21a976ca57138a533adc9b655682e",
-        "bytes": 32078,
+        "sha256": "32bd6806a5456f5bab4c5d5a168aeb63c6156e86dea0d1c83cf3472d9dcdcc0c",
+        "bytes": 32070,
         "destination": "apps/docs/public/sources/specs/components/main-menu.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10116,8 +10116,8 @@
       },
       {
         "sourcePath": "specs/components/masthead.md",
-        "sha256": "d8626f4cc1e979abc8127a96cfdd3d9878d529237652cbbf671f897a23ab5096",
-        "bytes": 14915,
+        "sha256": "474f4b55d01f5880227da85e67b70b9570625d548e4a978d005085e3e2d0c81d",
+        "bytes": 14907,
         "destination": "apps/docs/public/sources/specs/components/masthead.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10131,8 +10131,8 @@
       },
       {
         "sourcePath": "specs/components/identifier.md",
-        "sha256": "fb4291652ef9af27134f944077dfadc45486ded7102c837d326c9c0cacd756cc",
-        "bytes": 13942,
+        "sha256": "50bfe47714da9b3e22b81dfba2014a11bc3100e6cc3932074f87e5a010f1483a",
+        "bytes": 13931,
         "destination": "apps/docs/public/sources/specs/components/identifier.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10176,8 +10176,8 @@
       },
       {
         "sourcePath": "specs/components/text-input.md",
-        "sha256": "9e118e642ca04fcc1a9cc5fbf035949ca78c38153c2dd8b14f7c757c503841cf",
-        "bytes": 22527,
+        "sha256": "0f920abbdf9b80e51c84ffd84d409a4ba5db21a73ad558966428b234b7f67ad7",
+        "bytes": 22519,
         "destination": "apps/docs/public/sources/specs/components/text-input.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10191,8 +10191,8 @@
       },
       {
         "sourcePath": "specs/components/textarea.md",
-        "sha256": "f64c15f4f5485985bc20e4b198d883747b17a761018fc469a03acaab74133390",
-        "bytes": 20020,
+        "sha256": "324cd5b2c41897085aa6605acd8fade1dbc47a086da7ed2719884d4b2f02e16b",
+        "bytes": 20012,
         "destination": "apps/docs/public/sources/specs/components/textarea.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10206,8 +10206,8 @@
       },
       {
         "sourcePath": "specs/components/radio-group.md",
-        "sha256": "859a575661bde669a732726527dd70cfb37245b2a01b82e6b6e292062fffb963",
-        "bytes": 29063,
+        "sha256": "86e629027efa3b15387c692efcbe0c311930419e83f481b4204fd28ed2926d73",
+        "bytes": 29055,
         "destination": "apps/docs/public/sources/specs/components/radio-group.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10236,8 +10236,8 @@
       },
       {
         "sourcePath": "specs/components/structured-list.md",
-        "sha256": "094174be0baa2d3c6db15fddb1a4c1948c1001eeac4429d37acc3473a3a55f56",
-        "bytes": 20574,
+        "sha256": "be0c3de49a7234a51a6ed40d6d767313df6aec83fcf81cbb046df9b32101a051",
+        "bytes": 20563,
         "destination": "apps/docs/public/sources/specs/components/structured-list.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10251,8 +10251,8 @@
       },
       {
         "sourcePath": "specs/components/pagination.md",
-        "sha256": "463be0d67c8c8528dbe67be32f0688f60691a343eeb15652b1473edda2063181",
-        "bytes": 32381,
+        "sha256": "0ef520e8cb441d08988b2e1c758ac20554c75cfc26aebbcb7dea3b31b5ff7d20",
+        "bytes": 32373,
         "destination": "apps/docs/public/sources/specs/components/pagination.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10266,8 +10266,8 @@
       },
       {
         "sourcePath": "specs/components/spinner.md",
-        "sha256": "ec795beb994e0e18b8e6bc1534870cc430ce948805b262214378864140e2c40f",
-        "bytes": 21023,
+        "sha256": "2074fcebd9760524b9a018f0e9fafb9e9e3253364d6163940c853d5b4f595958",
+        "bytes": 21012,
         "destination": "apps/docs/public/sources/specs/components/spinner.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10296,8 +10296,8 @@
       },
       {
         "sourcePath": "specs/components/breadcrumb.md",
-        "sha256": "ae9bd4096db052cbacce3f78f0ed59e8a1e8a0e8befdee26a2ad264b38f189f3",
-        "bytes": 23250,
+        "sha256": "bec245a7ab358e55f005e8ed6fd3a3c9556ed4c5074a3a7929ab0527f2a6a689",
+        "bytes": 23239,
         "destination": "apps/docs/public/sources/specs/components/breadcrumb.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10311,8 +10311,8 @@
       },
       {
         "sourcePath": "specs/components/in-page-navigation.md",
-        "sha256": "fe7eb5cd950a6bbff54066fdf12ce0a8740ff588e9ea6770d1e48cf38ec0a333",
-        "bytes": 22712,
+        "sha256": "17660fc79bfdc6115e738d3af6c0f699fbb778857a2fded0844a5c6703ca6bf3",
+        "bytes": 22701,
         "destination": "apps/docs/public/sources/specs/components/in-page-navigation.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10326,8 +10326,8 @@
       },
       {
         "sourcePath": "specs/components/critical-alert.md",
-        "sha256": "3aafd346e5ae45f669b5bd59dfeb1f717640cf68a7ae628a2f745cebe74675b7",
-        "bytes": 21781,
+        "sha256": "7f6876a803ebaacddae422e55b3da18f22a341d0441cd87fdda1d99e4abb0eb7",
+        "bytes": 21773,
         "destination": "apps/docs/public/sources/specs/components/critical-alert.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10356,8 +10356,8 @@
       },
       {
         "sourcePath": "specs/components/disclosure.md",
-        "sha256": "3053e850aee5c9f87a9ed372e7ad1b3a2a38d4665f362ee6799e34a3d5563556",
-        "bytes": 18860,
+        "sha256": "14c3827276408159381eb017088ae2236bf65c4ce16fede3a2611e6d170b5855",
+        "bytes": 18852,
         "destination": "apps/docs/public/sources/specs/components/disclosure.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10371,8 +10371,8 @@
       },
       {
         "sourcePath": "specs/components/badge.md",
-        "sha256": "0b5db6362c933f4e361236cc55ade3fda8986b85aac8c54794f07e72c636b8bc",
-        "bytes": 17881,
+        "sha256": "5d974aaf524d70fc228583748aefe031663c4206ab02871a4c983cb4df766ab6",
+        "bytes": 17870,
         "destination": "apps/docs/public/sources/specs/components/badge.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10386,8 +10386,8 @@
       },
       {
         "sourcePath": "specs/components/accordion.md",
-        "sha256": "33b40b377ca2203653607fe3fc8c0de47df038b928df4fb26e97e24202480240",
-        "bytes": 23372,
+        "sha256": "02ee5c2b638a56ced0eeb9121578ee14f6604f1689400724d5f249c88eca6028",
+        "bytes": 23361,
         "destination": "apps/docs/public/sources/specs/components/accordion.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10401,8 +10401,8 @@
       },
       {
         "sourcePath": "specs/components/image.md",
-        "sha256": "09509d0bb4adeb76af5ac11746ab1de5d12a8d69dbb80ca8b505c378c8613c9f",
-        "bytes": 18025,
+        "sha256": "b5303b8fdc8ec33e6701b55f3b65139474bc5647f39c683a577aaf9d8dd44204",
+        "bytes": 18014,
         "destination": "apps/docs/public/sources/specs/components/image.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10416,8 +10416,8 @@
       },
       {
         "sourcePath": "specs/components/carousel.md",
-        "sha256": "635c99b30cf4c789de207dbf4f3457688e1684175e7665b98beae1d9013365f5",
-        "bytes": 38071,
+        "sha256": "ec8e8f151c4f9372691ef5de466e04963b608b5e738777ec9a86b452f26e5b6d",
+        "bytes": 38063,
         "destination": "apps/docs/public/sources/specs/components/carousel.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10446,8 +10446,8 @@
       },
       {
         "sourcePath": "specs/components/table.md",
-        "sha256": "2440b4b4eb90ab8f359fbeb4520b8fcc3b13b9716b775ca04f0def64707597ea",
-        "bytes": 23190,
+        "sha256": "7ad8c2600558bfbd0a826535a6ccb118b2652521e014d9cfd7bc950cd0b077e9",
+        "bytes": 23179,
         "destination": "apps/docs/public/sources/specs/components/table.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10461,8 +10461,8 @@
       },
       {
         "sourcePath": "specs/components/text-list.md",
-        "sha256": "00e887fa2a5c6c49cd2e333115455b0fa0b17547a9fe20db4a864619ff1e8094",
-        "bytes": 17663,
+        "sha256": "109cc4e22e90dbedfb81436ad3a470053eedaa0eaa2dc981bc19d48239d3ebb5",
+        "bytes": 17655,
         "destination": "apps/docs/public/sources/specs/components/text-list.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10476,8 +10476,8 @@
       },
       {
         "sourcePath": "specs/components/favicon.md",
-        "sha256": "e33c0e401a28af42cc543d03a9730c0ed95b6ab7206ea0cc77bcbc8ad81fa08d",
-        "bytes": 12361,
+        "sha256": "f8cf1e8c630fec17c2dc287cccac039ef945de0021dafd05e2419a6e0bae67bb",
+        "bytes": 12353,
         "destination": "apps/docs/public/sources/specs/components/favicon.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10491,8 +10491,8 @@
       },
       {
         "sourcePath": "specs/components/link.md",
-        "sha256": "2bec20290ea85c7f9894f047295394d54136bb8f17a54bd40dbee28d6bdad7b7",
-        "bytes": 20929,
+        "sha256": "e38573d31afd01b999736d1579c5d9797ea2970599a05739588b11b1cac6ee62",
+        "bytes": 20918,
         "destination": "apps/docs/public/sources/specs/components/link.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10506,8 +10506,8 @@
       },
       {
         "sourcePath": "specs/components/fab.md",
-        "sha256": "2828e62ce4918a54a3fbf75f89b24afdb0ceb02c948477bee88eda2b298959a8",
-        "bytes": 15608,
+        "sha256": "1e29a143ff076bcbd72fa45ab2732cfe6bd4afba706db7147db2eb988bd19a43",
+        "bytes": 15600,
         "destination": "apps/docs/public/sources/specs/components/fab.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10521,8 +10521,8 @@
       },
       {
         "sourcePath": "specs/components/checkbox.md",
-        "sha256": "8a4872932363710b7311cb386548850e7c4a14bae9715eb081c623b969abd113",
-        "bytes": 24971,
+        "sha256": "b0b0ab98dde870b9d2f41c8eda5afe7a16a8a53badf777b8bb0b74b70249526a",
+        "bytes": 24963,
         "destination": "apps/docs/public/sources/specs/components/checkbox.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10536,8 +10536,8 @@
       },
       {
         "sourcePath": "specs/components/tag.md",
-        "sha256": "8eebb6be17eb8a0d1ffdca75727f9a1ee0f5b93da5a24da5a3c060c0fdcadd18",
-        "bytes": 24584,
+        "sha256": "f31f1c52158069125a36bf4ca4ce373f3a3ef441a23b5e1a17c0dbb77610e5f5",
+        "bytes": 24576,
         "destination": "apps/docs/public/sources/specs/components/tag.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10551,8 +10551,8 @@
       },
       {
         "sourcePath": "specs/components/switch.md",
-        "sha256": "709f395249f3f8fd7d4385b596489af5d06ccb9fc7dd6b1836903beb121e340f",
-        "bytes": 23529,
+        "sha256": "1e2ab75ea26c3a3a02580dcd141e3d6fa4d4bdf7a13611c986e830f6b7c5d2a3",
+        "bytes": 23518,
         "destination": "apps/docs/public/sources/specs/components/switch.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10566,8 +10566,8 @@
       },
       {
         "sourcePath": "specs/components/step-indicator.md",
-        "sha256": "213be73e1757c8bcab563ca349c51d52cad62a441bb70215579bc5540b8d13a6",
-        "bytes": 19204,
+        "sha256": "db47e55d8e219bfd8d103eb7b74586c0cb9667ee8f411672827c7027dff37e24",
+        "bytes": 19193,
         "destination": "apps/docs/public/sources/specs/components/step-indicator.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10581,8 +10581,8 @@
       },
       {
         "sourcePath": "specs/components/help-panel.md",
-        "sha256": "01e76a51784f31f960f55916cb71cfea4de5f878eb713f3358de68a034d31f5b",
-        "bytes": 29058,
+        "sha256": "2f89e724bd5be15b99deccdffe4489eb54adcc0ab21a4ae0df7b54cfdfda5039",
+        "bytes": 29047,
         "destination": "apps/docs/public/sources/specs/components/help-panel.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10596,8 +10596,8 @@
       },
       {
         "sourcePath": "specs/components/tutorial-panel.md",
-        "sha256": "c811a519c51797be53665a30f8141f1b6d5758975ef63a8b69c8fb74a8ed81e6",
-        "bytes": 32040,
+        "sha256": "a0b5db692d4112b9024e67c88084331036060e23f350d721116e4aae0a01a54e",
+        "bytes": 32032,
         "destination": "apps/docs/public/sources/specs/components/tutorial-panel.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10611,8 +10611,8 @@
       },
       {
         "sourcePath": "specs/components/contextual-help.md",
-        "sha256": "fe60bdd5d6f10a42693fe63c6cbce25353795a9d7f32d0a3950eeb428ab1017d",
-        "bytes": 26953,
+        "sha256": "a6c68a8393269ad361aeabea5d6a02748eee63273e976b1897b0f908858d4ef5",
+        "bytes": 26945,
         "destination": "apps/docs/public/sources/specs/components/contextual-help.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10626,8 +10626,8 @@
       },
       {
         "sourcePath": "specs/components/coach-mark.md",
-        "sha256": "590faced259b3485616c84bac2582db01e794e5665f0fe70001e19952f438320",
-        "bytes": 32283,
+        "sha256": "551b1b9202d644b9cb678ffa8c34164d727fe7cde1f4f8f6b6a626544b16c325",
+        "bytes": 32275,
         "destination": "apps/docs/public/sources/specs/components/coach-mark.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10641,8 +10641,8 @@
       },
       {
         "sourcePath": "specs/components/tooltip.md",
-        "sha256": "94313b28409c03c743a13fde4eae4141ed2560ddc8bea52b31f9a8d34ee0a8aa",
-        "bytes": 29655,
+        "sha256": "b3f839f910da157cb42a162a6e5e6408ca15d74cfc58204212ac9fc84d99a227",
+        "bytes": 29647,
         "destination": "apps/docs/public/sources/specs/components/tooltip.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10656,8 +10656,8 @@
       },
       {
         "sourcePath": "specs/components/tts.md",
-        "sha256": "eef797090e2ea414095e99ed77a2f48436e3e7bceaef3804e65b7ba5916a7ddb",
-        "bytes": 16598,
+        "sha256": "8a7937390faa528adf5a7c3fd876c9d7906781019d62f536c37c178a71bb3408",
+        "bytes": 16590,
         "destination": "apps/docs/public/sources/specs/components/tts.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10686,8 +10686,8 @@
       },
       {
         "sourcePath": "specs/components/file-upload.md",
-        "sha256": "2b96a1f0e02b28ae124be9ba306298a27c6d42e61b475b679d796bb6a04bd492",
-        "bytes": 33800,
+        "sha256": "c92a6c3d08b3112477762f072516cfba8fdde8e453a6ece1387fb85116c61470",
+        "bytes": 33789,
         "destination": "apps/docs/public/sources/specs/components/file-upload.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10701,8 +10701,8 @@
       },
       {
         "sourcePath": "specs/components/language-switcher.md",
-        "sha256": "fa0abfdbb6422c542755a964884529c10f6fa5e4a0a5796c63b969d0b31b2d5b",
-        "bytes": 20684,
+        "sha256": "89dbf3397065497af0fae2c96d0c311114473df7d3e30f6e56311b364169df32",
+        "bytes": 20673,
         "destination": "apps/docs/public/sources/specs/components/language-switcher.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10716,8 +10716,8 @@
       },
       {
         "sourcePath": "specs/components/resize.md",
-        "sha256": "eed2c3b45fea458c7351e4a64a01aab1969d5dea40913914c7ac9e9e0817dfee",
-        "bytes": 19834,
+        "sha256": "48946add7c2308e93d57904e6d7f8afcaac70a1a263a0b339bdda47b13e85104",
+        "bytes": 19826,
         "destination": "apps/docs/public/sources/specs/components/resize.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10731,8 +10731,8 @@
       },
       {
         "sourcePath": "specs/components/accessible-media.md",
-        "sha256": "d739887cfc5ef6296be97b9a01bb99a9f32397e0800ebaa7952f94d9d92f2cb5",
-        "bytes": 19790,
+        "sha256": "2eadf2edbdb49f814590feb5f2f86c0980a918c03b28597f13d62b9418b81222",
+        "bytes": 19779,
         "destination": "apps/docs/public/sources/specs/components/accessible-media.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10746,8 +10746,8 @@
       },
       {
         "sourcePath": "specs/components/visually-hidden.md",
-        "sha256": "ca28da7c222afb8406526b8b0438d37457076c43bd362e5e8f83b4598a36b640",
-        "bytes": 20049,
+        "sha256": "63c8265cda2cc1f1d083b7da4de930ce331f0066215d8d38f3315e2e45b025ec",
+        "bytes": 20041,
         "destination": "apps/docs/public/sources/specs/components/visually-hidden.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10761,8 +10761,8 @@
       },
       {
         "sourcePath": "specs/components/range-slider.md",
-        "sha256": "bee33a4a6e965ee076baba04d9cc2263c1804e9d3c47800386ae7d3919a41b91",
-        "bytes": 16896,
+        "sha256": "37e7a5df2967d70f86a360edeb30dca7b11690a472a8c703b89a04879d40f506",
+        "bytes": 16888,
         "destination": "apps/docs/public/sources/specs/components/range-slider.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10776,8 +10776,8 @@
       },
       {
         "sourcePath": "specs/components/back-button.md",
-        "sha256": "731749a2f22bffd30927ef573050d91dea5f5d4dde0af5e6f7e2661bcbe865e7",
-        "bytes": 13474,
+        "sha256": "3d2b72782e2908bd2f08c70ba8230036018447ec1e81129d50ede98119cc106f",
+        "bytes": 13463,
         "destination": "apps/docs/public/sources/specs/components/back-button.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10791,8 +10791,8 @@
       },
       {
         "sourcePath": "specs/components/bottom-sheet.md",
-        "sha256": "5bf5ade4575014f1c7e928e544f3147ecd6824211b3baca20567d10a534c5575",
-        "bytes": 17034,
+        "sha256": "355fdfb88a662efba2403e526a547e3368d3f35a562f6a0df33032688350f756",
+        "bytes": 17023,
         "destination": "apps/docs/public/sources/specs/components/bottom-sheet.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10806,8 +10806,8 @@
       },
       {
         "sourcePath": "specs/components/quantity-toggle.md",
-        "sha256": "26ea6d6f4443b699568d2b8460c8b352bf5ec43573fe983e5d4d50b5660213a4",
-        "bytes": 15620,
+        "sha256": "1931131e18625e93cf227226950c94c4aae761bb7541bfa0ab11d2c817647582",
+        "bytes": 15612,
         "destination": "apps/docs/public/sources/specs/components/quantity-toggle.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10821,8 +10821,8 @@
       },
       {
         "sourcePath": "specs/components/toast.md",
-        "sha256": "667fe8f1fde10e6b8442869c86a923adb8fda4094ded17f596b7eb6efe80f3be",
-        "bytes": 19096,
+        "sha256": "b8f9a2b93ae3d014cc7500e00c9325514567100a916eb9ce64a12af15b68e190",
+        "bytes": 19088,
         "destination": "apps/docs/public/sources/specs/components/toast.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10836,8 +10836,8 @@
       },
       {
         "sourcePath": "specs/components/snackbar.md",
-        "sha256": "4f0a68b7d9d75f1076c475883eba118f85a6b7843054eb7b0874c05e7da1390e",
-        "bytes": 20963,
+        "sha256": "9c04b8332ed5813ce1f0a2ce491a86489438cb554d65fc19d37c2dc96290136c",
+        "bytes": 20952,
         "destination": "apps/docs/public/sources/specs/components/snackbar.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -10851,8 +10851,8 @@
       },
       {
         "sourcePath": "specs/components/tab-bar.md",
-        "sha256": "0da1bc11ab0e0ead5d8a709df1a97e2dfa0fb7a2626296923940ba966de6e26a",
-        "bytes": 19609,
+        "sha256": "00671d51e8294a2ba6e5ca8f2d2442498cf8bf7f9f2972f31871719045700d96",
+        "bytes": 19598,
         "destination": "apps/docs/public/sources/specs/components/tab-bar.md.txt",
         "rights": "krds-reference-adaptation",
         "upstreamReferences": [
@@ -14353,7 +14353,7 @@
         "url": "https://www.krds.go.kr/html/site/service/service_02_04.html"
       }
     ],
-    "metadataSha256": "f6aa42d3f1bf46f10047a720b7c2e0127b983fdd70bb9289cc72cc51b3d6861d",
+    "metadataSha256": "99d8fc1ed7d94f233c8e93cb34065cd8fdb9fd0f6fb6ec4990acb325fc600b9e",
     "reboundAt": "2026-11-01"
   },
   "exclusions": [

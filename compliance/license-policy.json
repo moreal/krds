@@ -56,6 +56,7 @@
     "LICENSES/packages/vue_3.5.44/LICENSE": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175",
     "LICENSES/packages/_ark-ui_svelte_5.25.0/repository-LICENSE": "1ad675033bca604060fe02612c2d9d6f6c9dfa4f50f71ba78c7ab3fa406efeae",
     "LICENSES/packages/vue-tsc_3.3.14/LICENSE": "a56351045b45475385a9479d7310208ff0be9489babdb4e635fcea5d7dc1fb02",
+    "LICENSES/packages/_siheom_solid_0.3.2/repository-LICENSE": "6ac18d9abef0fae55f8dcca79443b8c7e1d9845997486c4e9b64ffa2c9d485b3",
     "LICENSES/packages/_vitejs_plugin-vue_6.0.10/LICENSE": "29b68325fe026047d13e187b44c33b2acacf7dc647dec4583702e59f235e13b5",
     "LICENSES/packages/_angular_platform-server_22.2.4/LICENSE": "15e77c4692114f87c2020353626c868472c23954a4ed37ecc4c1522d14be1eb7",
     "LICENSES/packages/_testing-library_jest-dom_7.0.1/LICENSE": "bf8fd38056b7606deccfcadb4d8ca1c210082d8ef5513426d2650daedc30bed3",
@@ -1610,7 +1611,8 @@
     "LICENSES/dependencies/_solidjs_compiler_2.0.3/LICENSE": "59a76ed2f4a3ebe8d20a58869ef9c09420f796aa179420c8fb916f5557defc9b",
     "LICENSES/dependencies/_solidjs_vite-plugin_3.0.1/LICENSE": "63f4f6dc593af38c9bf595bc4f1de2d0fdb8f3d7789bf6b5bb793e088d46d0a9",
     "LICENSES/dependencies/seroval_1.8.5/LICENSE": "2bd8a2c61751fc47dcd214f864b6fcdbcb518995fbf497c81a06c3bfe8d1d9d4",
-    "LICENSES/dependencies/seroval-plugins_1.8.1/LICENSE": "2bd8a2c61751fc47dcd214f864b6fcdbcb518995fbf497c81a06c3bfe8d1d9d4"
+    "LICENSES/dependencies/seroval-plugins_1.8.1/LICENSE": "2bd8a2c61751fc47dcd214f864b6fcdbcb518995fbf497c81a06c3bfe8d1d9d4",
+    "LICENSES/dependencies/_solidjs_testing-library_1.0.0-rc.2/LICENSE": "035389ed56027b7dccc1a8eabb0e4fed4d053a7cf2b7b1f5eefcc28a2846d16a"
   },
   "staticAssetRoots": [
     "packages/assets/icons",

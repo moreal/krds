@@ -1,0 +1,18 @@
+diff --git a/package.json b/package.json
+index 88589ad..02064c8 100644
+--- a/package.json
++++ b/package.json
+@@ -39,11 +39,11 @@
+     "@siheom/core": "0.4.1"
+   },
+   "peerDependencies": {
+-    "@solidjs/testing-library": "^0.8.0",
++    "@solidjs/testing-library": "^1.0.0-0",
+     "@testing-library/dom": "^10.0.0",
+     "@testing-library/jest-dom": "^6.0.0 || ^7.0.0",
+     "@testing-library/user-event": "^14.0.0",
+-    "solid-js": "^1.9.0",
++    "solid-js": "^2.0.0",
+     "vitest": "^4.1.10"
+   },
+   "devDependencies": {

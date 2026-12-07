@@ -1,9 +1,8 @@
 import { expect, test } from 'vitest';
-import { page } from 'vitest/browser';
-import { fireEvent, screen } from '@testing-library/dom';
+import { fireEvent, render, screen } from '@solidjs/testing-library';
 import { createSignal, flush } from 'solid-js';
 import * as solid from '@unofficial-krds/solid';
-import { render } from '../render';
+import { assertions, query, runSiheom } from '@siheom/solid';
 
 const DateInput = (props: any) => {
   expect(typeof (solid as any).DateInput).toBe('function');
@@ -14,7 +13,7 @@ const enter = (input: HTMLElement) => { fireEvent.keyDown(input, { key: 'Enter' 
 test('date input retains raw draft, commits leap date once and submits canonical value', async () => {
   const changes: unknown[] = [];
   render(() => <form><DateInput label="방문일" name="visit" onValueChange={(v:any) => changes.push(v)} /></form>);
-  await expect.element(page.getByRole('textbox', { name: '방문일' })).toBeVisible();
+  await runSiheom(assertions.visible(query.textbox('방문일')));
   const input = screen.getByRole('textbox', { name: '방문일' }) as HTMLInputElement;
   expect(input).toHaveAttribute('type', 'text');
   fireEvent.input(input, { target: { value: '2024-02-29' } }); flush();

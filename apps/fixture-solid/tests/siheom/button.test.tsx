@@ -2,7 +2,9 @@ import { beforeEach, expect, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { createSignal, flush, type Component } from 'solid-js';
 import type { JSX } from '@solidjs/web';
-import { render } from '../render';
+import { render } from '@solidjs/testing-library';
+import { withThrownErrorsHandled } from '../thrown-errors';
+import { assertions, given, query, runSiheom } from '@siheom/solid';
 import * as Krds from '@unofficial-krds/solid';
 import { FixtureApp } from '../../src/fixture-app';
 
@@ -11,10 +13,9 @@ const Button = Reflect.get(Krds, 'Button') as Component<TestButtonProps>;
 beforeEach(() => expect(Button, 'public native Solid Button').toBeTypeOf('function'));
 
 test('canonical disabled button uses native disabled semantics', async () => {
-  render(() => <FixtureApp componentId="button" caseId="disabled" />);
-  await expect.element(page.getByRole('status', { name: 'Fixture health' })).toHaveTextContent('ready');
+  await runSiheom(given.render(() => <FixtureApp componentId="button" caseId="disabled" />), assertions.textContent(query.status('Fixture health'), 'ready'));
   expect(window.__KRDS_FIXTURE__?.framework).toBe('solid');
-  await expect.element(page.getByRole('button', { name: '저장' })).toBeDisabled();
+  await runSiheom(assertions.disabled(query.button('저장')));
 });
 
 test('default button never submits and pointer, Enter, Space activate exactly once', async () => {
@@ -81,15 +82,15 @@ test('reactive disabled suppresses actions and form data while icon names stay a
 });
 
 test('invalid presentation options and missing accessible action names are configuration errors', () => {
-  expect(() => render(() => <Button variant="unknown">실행</Button>)).toThrow(TypeError);
-  expect(() => render(() => <Button size="unknown">실행</Button>)).toThrow(TypeError);
-  expect(() => render(() => <Button />)).toThrow(TypeError);
+  expect(() => withThrownErrorsHandled(() => render(() => <Button variant="unknown">실행</Button>))).toThrow(TypeError);
+  expect(() => withThrownErrorsHandled(() => render(() => <Button size="unknown">실행</Button>))).toThrow(TypeError);
+  expect(() => withThrownErrorsHandled(() => render(() => <Button />))).toThrow(TypeError);
 });
 
 // A decorative glyph must never silently become the action's accessible name.
 test('decorative icons require an explicit accessible action name', () => {
-  expect(() => render(() => <Button icon={<span>×</span>} />)).toThrow(TypeError);
-  expect(() => render(() => <Button><span aria-hidden="true">×</span></Button>)).toThrow(TypeError);
+  expect(() => withThrownErrorsHandled(() => render(() => <Button icon={<span>×</span>} />))).toThrow(TypeError);
+  expect(() => withThrownErrorsHandled(() => render(() => <Button><span aria-hidden="true">×</span></Button>))).toThrow(TypeError);
   const view = render(() => <Button aria-label="닫기" icon={<span>×</span>} />);
   expect(view.getByRole('button', { name: '닫기' })).toBeVisible();
 });

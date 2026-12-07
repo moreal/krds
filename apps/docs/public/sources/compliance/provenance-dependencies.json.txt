@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "lockfileSha256": "0b192e4d048d611df1e70863373f07384d810a4ac5e8acadcf56aeb089d4f3dd",
+  "lockfileSha256": "83f105f30d4fe2e6227b4d46043b31ffab4728f43474eefd6609885923abfd74",
   "retrievedAt": "2026-10-30T00:10:08.665961+00:00",
   "method": "All npm resolutions in yarn.lock matched to unmodified original package manifests in the integrity-protected Yarn cache. Cache is excluded from public packages. Metadata does not establish copying/bundling.",
-  "lockResolutionCount": 1978,
+  "lockResolutionCount": 1980,
   "missingManifests": [
     [
       "@astrojs/compiler-binding-android-arm64",
@@ -7271,6 +7271,16 @@
       "cacheFile": "@siheom-react-npm-0.4.1-8017f0a9db-368a5d498b.zip",
       "cacheSha256": "81e68653ff3cd1b9671fde068f382462779518b0eec2478da7594f5ca1d373ab"
     },
+    "@siheom/solid@0.3.2": {
+      "name": "@siheom/solid",
+      "version": "0.3.2",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_siheom_solid_0.3.2.json",
+      "manifestSha256": "167a9d11a5438a6f7cadb28794fd289ed215db22278865db2b176f2e70d01f43",
+      "licenseDocuments": [],
+      "cacheFile": "@siheom-solid-npm-0.3.2-f6bbeb5668-519690b8e9.zip",
+      "cacheSha256": "6a2a60d6942f46ac5a61220114c32f49094651f8c7dadfa56d9d6033e8d745aa"
+    },
     "@siheom/svelte@0.3.2": {
       "name": "@siheom/svelte",
       "version": "0.3.2",
@@ -7340,6 +7350,21 @@
       ],
       "cacheFile": "@solidjs-signals-npm-2.0.4-a2a6f60af7-610d0d6770.zip",
       "cacheSha256": "5c3fd92aae8bf120057375cfddf28648f6514feae80b1f9b117e0ff0eec0c7c1"
+    },
+    "@solidjs/testing-library@1.0.0-rc.2": {
+      "name": "@solidjs/testing-library",
+      "version": "1.0.0-rc.2",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_solidjs_testing-library_1.0.0-rc.2.json",
+      "manifestSha256": "e5033596a8b4e422422c7218ae63a3d3c527c21d9df82624eea924c4f395753b",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/_solidjs_testing-library_1.0.0-rc.2/LICENSE",
+          "sha256": "035389ed56027b7dccc1a8eabb0e4fed4d053a7cf2b7b1f5eefcc28a2846d16a"
+        }
+      ],
+      "cacheFile": "@solidjs-testing-library-npm-1.0.0-rc.2-c8de1b8611-e4a2a09fe6.zip",
+      "cacheSha256": "bc0fd05513040d526f9bccedda861f20e2883e8230c7b2f8b345b4705369d06a"
     },
     "@solidjs/vite-plugin@3.0.1": {
       "name": "@solidjs/vite-plugin",
@@ -27911,8 +27936,8 @@
     }
   ],
   "lastRefresh": {
-    "observedAt": "2026-12-05T18:13:11.502481+00:00",
-    "lockfileSha256": "0b192e4d048d611df1e70863373f07384d810a4ac5e8acadcf56aeb089d4f3dd",
+    "observedAt": "2026-12-07T00:32:51.698486+00:00",
+    "lockfileSha256": "83f105f30d4fe2e6227b4d46043b31ffab4728f43474eefd6609885923abfd74",
     "method": "Current npm graph rebound to original local Yarn cache manifests and license bytes; original retrieval records retained."
   }
 }

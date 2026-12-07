@@ -100,7 +100,7 @@
       },
       "notes": [
         "SolidJS runtime solid-js and @solidjs/web 2.0.4. @ark-ui/solid is not used: its solid-js >=1.6.0 range is not evidence of solid-js 2 API compatibility.",
-        "No upstream siheom adapter supports solid-js 2: @siheom/solid 0.3.2 peers solid-js ^1.9.0. Behavioral tests run in Vitest browser mode with the @solidjs/web render and Testing Library DOM queries."
+        "Behavioral tests use @siheom/solid 0.3.2 through the local patch .yarn/patches/@siheom-solid-npm-0.3.2-solid2.patch, which moves its solid-js and @solidjs/testing-library peers to Solid 2 (@solidjs/testing-library 1.0.0-rc.2)."
       ],
       "verification": {
         "runtimeBounds": {

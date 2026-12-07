@@ -3,6 +3,7 @@
   "krdsBaselineId": "krds-web-2026-10-30-kit-1.1.0-d6bb184c823e",
   "requiredSiheomFrameworks": [
     "react",
+    "solid",
     "svelte",
     "vue",
     "angular",
@@ -96,6 +97,102 @@
         "input": "vitest/browser userEvent via createReactSiheom: real Playwright provider input",
         "canonicalCoverage": false,
         "ownerReport": ".superpowers/sdd/PLAN/task-T05-react-report.md"
+      }
+    },
+    {
+      "framework": "solid",
+      "required": true,
+      "adapter": {
+        "package": "@siheom/solid",
+        "version": "0.3.2",
+        "manifest": "upstream/krds/raw/npm/@siheom__solid.json",
+        "peerDependencies": {
+          "vitest": "^4.1.10",
+          "solid-js": "^1.9.0",
+          "@testing-library/dom": "^10.0.0",
+          "@solidjs/testing-library": "^0.8.0",
+          "@testing-library/jest-dom": "^6.0.0 || ^7.0.0",
+          "@testing-library/user-event": "^14.0.0"
+        },
+        "dependencies": {
+          "@siheom/core": "0.4.1"
+        },
+        "localPatch": {
+          "path": ".yarn/patches/@siheom-solid-npm-0.3.2-solid2.patch",
+          "dependencySpecifier": "patch:@siheom/solid@npm%3A0.3.2#~/.yarn/patches/@siheom-solid-npm-0.3.2-solid2.patch",
+          "changes": "package.json only: peerDependencies solid-js ^1.9.0 -> ^2.0.0 and @solidjs/testing-library ^0.8.0 -> ^1.0.0-0. No runtime file changes.",
+          "patchedPeerDependencies": {
+            "solid-js": "^2.0.0",
+            "@solidjs/testing-library": "^1.0.0-0"
+          },
+          "reason": "Upstream 0.3.2 peers solid-js ^1.9.0, but its only Solid-specific call is render(() => component({})) from @solidjs/testing-library, which the Solid 2 line (1.0.0-rc.2) provides. The patch moves only these two peers to Solid 2; no other peer is widened.",
+          "knownInstallWarnings": "Yarn reads peer ranges from the original manifest even for a patched package, so install reports two peer warnings for @siheom/solid (solid-js, @solidjs/testing-library). The installed package.json carries the patched ranges."
+        }
+      },
+      "testingLibrary": {
+        "package": "@solidjs/testing-library",
+        "version": "1.0.0-rc.2",
+        "manifest": "upstream/krds/raw/npm/@solidjs__testing-library@1.0.0-rc.2.json",
+        "peerDependencies": {
+          "solid-js": ">=2.0.0-0",
+          "@solidjs/web": ">=2.0.0-0"
+        },
+        "selectionNote": "npm latest (0.8.10) supports Solid 1 only; 1.0.0-rc.2 is the Solid 2 line."
+      },
+      "directDevDependencies": {
+        "@testing-library/dom": "10.4.2",
+        "@testing-library/user-event": "14.6.8",
+        "@testing-library/jest-dom": "7.0.1",
+        "@siheom/solid": "patch:@siheom/solid@npm%3A0.3.2#~/.yarn/patches/@siheom-solid-npm-0.3.2-solid2.patch",
+        "@siheom/core": "0.4.1",
+        "@solidjs/testing-library": "1.0.0-rc.2",
+        "vitest": "4.1.10",
+        "@vitest/browser-playwright": "4.1.10",
+        "playwright": "1.64.1"
+      },
+      "compilerToolchain": "native-vite8",
+      "provider": {
+        "package": "@vitest/browser-playwright",
+        "version": "4.1.10",
+        "factory": "playwright()",
+        "headless": true
+      },
+      "validation": {
+        "publishedMetadata": "retrieved",
+        "directPeerRanges": "passed-with-local-patch",
+        "install": "passed-with-two-accepted-peer-warnings",
+        "types": "passed-native-app-and-test-typecheck",
+        "browser": "passed-native-probe-and-separate-focus",
+        "scope": "Vitest browser-mode native adapter render/click/controlled update/cleanup probe on solid-js 2.0.4; test-only probe, no KRDS coverage.",
+        "typesEvidence": "node tools/yarn.mjs workspace @unofficial-krds/fixture-solid typecheck (tsc -p tsconfig.json --noEmit over the app and tests) exited 0 on 2026-12-07 on the final apps/fixture-solid/tests tree."
+      },
+      "status": "verified",
+      "concerns": [
+        "@siheom/solid peer ranges come from the local patch, not from an upstream release; re-check on every @siheom/solid upgrade."
+      ],
+      "executionEvidence": {
+        "command": "PLAYWRIGHT_BROWSERS_PATH=\"$HOME/Library/Caches/ms-playwright\" node tools/yarn.mjs test:siheom --framework solid --probe",
+        "report": "test-results/t05/siheom-1796603691576-47398-af6a5f1b/report.json",
+        "vitestReport": "test-results/t05/siheom-1796603691576-47398-af6a5f1b/solid-vitest.json",
+        "tests": [
+          "native adapter renders, clicks, applies controlled bridge updates and cleans up",
+          "native adapter reports focus separately after its synthetic click"
+        ],
+        "input": "adapter default Testing Library synthetic user-event in actual Playwright browser",
+        "runAt": "2026-12-07",
+        "runtime": "solid-js 2.0.4, @solidjs/web 2.0.4, @solidjs/testing-library 1.0.0-rc.2, patched @siheom/solid 0.3.2, headless Chromium",
+        "canonicalCoverage": false,
+        "ownerReport": "test-results/t05/siheom-1796603679455-47293-70623a63/report.json",
+        "pilotRun": {
+          "command": "PLAYWRIGHT_BROWSERS_PATH=\"$HOME/Library/Caches/ms-playwright\" node tools/yarn.mjs test:siheom --framework solid",
+          "status": "passed",
+          "report": "test-results/t05/siheom-1796603679455-47293-70623a63/report.json",
+          "vitestReport": "test-results/t05/siheom-1796603679455-47293-70623a63/solid-vitest.json",
+          "tests": 303,
+          "passed": 303,
+          "files": 19,
+          "note": "Run on the final apps/fixture-solid/tests tree; the runner resolved @siheom/solid to the patch: specifier."
+        }
       }
     },
     {
@@ -746,16 +843,6 @@
         "projectOwnedAdapter": "not-created"
       },
       "requiredAlternative": "Native fixture + Playwright including custom events and Shadow DOM; optional project-owned siheom bridge needs separate proof."
-    },
-    {
-      "framework": "solid",
-      "siheom": {
-        "status": "unsupported-upstream",
-        "evidenceUrl": "https://registry.npmjs.org/@siheom/solid/latest",
-        "reason": "@siheom/solid 0.3.2 peers solid-js ^1.9.0 and has no SolidJS 2 adapter.",
-        "projectOwnedAdapter": "not-created"
-      },
-      "requiredAlternative": "Native fixture behavior tests in Vitest browser mode (apps/fixture-solid) + native contract Playwright; never widen the @siheom/solid peer."
     }
   ],
   "playwright": {

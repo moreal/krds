@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from 'vitest';
 import { createSignal, flush } from 'solid-js';
 import { render, type JSX } from '@solidjs/web';
-import { withThrownErrorsHandled } from '../render';
+import { withThrownErrorsHandled } from '../thrown-errors';
 import * as K from '@unofficial-krds/solid';
 
 const cleanups: (() => void)[] = [];

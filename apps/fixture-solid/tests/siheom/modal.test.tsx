@@ -1,6 +1,8 @@
 import { afterEach, expect, test } from 'vitest';
-import { cleanup, render } from '../render';
+import { cleanup, render } from '@solidjs/testing-library';
+import { withThrownErrorsHandled } from '../thrown-errors';
 import { createSignal, Errored, Show } from 'solid-js';
+import { given, runSiheom } from '@siheom/solid';
 import userEvent from '@testing-library/user-event';
 import * as Native from '@unofficial-krds/solid';
 
@@ -12,7 +14,7 @@ const key = (name: string, extras: KeyboardEventInit = {}) => document.activeEle
 
 test('modal has native dialog semantics, final close control and default contextual focus', async () => {
   const Modal = modal();
-  render(() => <Modal defaultOpen title="확인" description="설명" actions={<button>확인 동작</button>}><input aria-label="입력" /></Modal>);
+  await runSiheom(given.render(() => <Modal defaultOpen title="확인" description="설명" actions={<button>확인 동작</button>}><input aria-label="입력" /></Modal>));
   await tick();
   expect(dialog().getAttribute('aria-modal')).toBe('true');
   expect(document.getElementById(dialog().getAttribute('aria-labelledby')!)?.textContent).toBe('확인');
@@ -90,7 +92,7 @@ test('modal preserves previous inert and scroll states and defaults backdrop to 
 
 test('modal rejects controlled/default conflict and later initial focus target', async () => {
   const Modal = modal();
-  expect(() => render(() => <Modal title="충돌" open defaultOpen />)).toThrow(TypeError);
+  expect(() => withThrownErrorsHandled(() => render(() => <Modal title="충돌" open defaultOpen />))).toThrow(TypeError);
   // Initial focus validation occurs after portal mount, so an Errored boundary catches it reactively.
   let thrown: unknown;
   render(() => <Errored fallback={error => { thrown = error(); return <p>설정 오류</p>; }}><Modal title="잘못된 초점" defaultOpen initialFocusId="later"><button>첫 동작</button><button id="later">나중 동작</button></Modal></Errored>);
@@ -128,6 +130,6 @@ test('modal cannot reuse backdrop ownership across two different pointer gesture
 
 test('modal rejects blank primitive titles and blank explicit icon labels', () => {
   const Modal = modal();
-  for (const title of ['', '   ', false]) expect(() => render(() => <Modal title={title} />)).toThrow(TypeError);
-  for (const closeLabel of ['', '   ']) expect(() => render(() => <Modal title="명명된 대화상자" closeLabel={closeLabel} />)).toThrow(TypeError);
+  for (const title of ['', '   ', false]) expect(() => withThrownErrorsHandled(() => render(() => <Modal title={title} />))).toThrow(TypeError);
+  for (const closeLabel of ['', '   ']) expect(() => withThrownErrorsHandled(() => render(() => <Modal title="명명된 대화상자" closeLabel={closeLabel} />))).toThrow(TypeError);
 });

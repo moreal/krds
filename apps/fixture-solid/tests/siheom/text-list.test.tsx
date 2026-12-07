@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
-import { render } from '../render';
+import { render } from '@solidjs/testing-library';
+import { withThrownErrorsHandled } from '../thrown-errors';
 import { TextList } from '@unofficial-krds/solid/text-list';
 import { Table } from '@unofficial-krds/solid/table';
 import { Link } from '@unofficial-krds/solid/link';
@@ -30,5 +31,5 @@ test('actual KRDS CSS computes decimal, dot, hollow and dash markers',()=>{
 test('default string and three-level children stay intact and reject deeper data',()=>{
  const view=render(()=><TextList items={[{id:'a',content:'one',children:[{id:'b',content:'two',children:[{id:'c',content:'three'}]}]}]} />);
  expect(view.container.querySelectorAll('li')).toHaveLength(3);
- expect(()=>render(()=><TextList items={[{id:'a',content:'one',children:[{id:'b',content:'two',children:[{id:'c',content:'three',children:[{id:'d',content:'four'}]}]}]}]} />)).toThrow('at most three levels');
+ expect(()=>withThrownErrorsHandled(() => render(()=><TextList items={[{id:'a',content:'one',children:[{id:'b',content:'two',children:[{id:'c',content:'three',children:[{id:'d',content:'four'}]}]}]}]} />))).toThrow('at most three levels');
 });

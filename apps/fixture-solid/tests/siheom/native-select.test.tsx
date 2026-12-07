@@ -1,9 +1,9 @@
 import { beforeEach, expect, test } from 'vitest';
-import { page } from 'vitest/browser';
 import { createSignal, flush, type Component } from 'solid-js';
 import type { JSX } from '@solidjs/web';
-import { fireEvent } from '@testing-library/dom';
-import { render } from '../render';
+import { fireEvent, render } from '@solidjs/testing-library';
+import { withThrownErrorsHandled } from '../thrown-errors';
+import { assertions, given, query, runSiheom } from '@siheom/solid';
 import * as Krds from '@unofficial-krds/solid';
 import { FixtureApp } from '../../src/fixture-app';
 
@@ -19,9 +19,8 @@ const settleReset = () => new Promise<void>(resolve => queueMicrotask(resolve));
 beforeEach(() => expect(NativeSelect, 'public native Solid NativeSelect').toBeTypeOf('function'));
 
 test.each(['controlled', 'form-reset'])('canonical native-select/%s exposes the real select', async caseId => {
-  render(() => <FixtureApp componentId="native-select" caseId={caseId} />);
-  await expect.element(page.getByRole('status', { name: 'Fixture health' })).toHaveTextContent('ready');
-  await expect.element(page.getByRole('combobox', { name: '지역' })).toBeVisible();
+  await runSiheom(given.render(() => <FixtureApp componentId="native-select" caseId={caseId} />), assertions.textContent(query.status('Fixture health'), 'ready'));
+  await runSiheom(assertions.visible(query.combobox('지역')));
 });
 
 test('first enabled option initializes native FormData without a callback or submission', () => {
@@ -140,11 +139,11 @@ test('no enabled options preserve absent selection across reset with no successf
 });
 
 test('invalid values, duplicate options, absent names and conflicting modes are configuration errors', () => {
-  expect(() => render(() => <NativeSelect label="지역" options={options} value="missing" />)).toThrow(TypeError);
-  expect(() => render(() => <NativeSelect label="지역" options={[options[1]!, options[1]!]} />)).toThrow(TypeError);
-  expect(() => render(() => <NativeSelect options={options} />)).toThrow(TypeError);
-  expect(() => render(() => <NativeSelect label="지역" options={options} size="huge" />)).toThrow(TypeError);
-  expect(() => render(() => <NativeSelect label="지역" options={options} value="seoul" defaultValue="busan" />)).toThrow(TypeError);
+  expect(() => withThrownErrorsHandled(() => render(() => <NativeSelect label="지역" options={options} value="missing" />))).toThrow(TypeError);
+  expect(() => withThrownErrorsHandled(() => render(() => <NativeSelect label="지역" options={[options[1]!, options[1]!]} />))).toThrow(TypeError);
+  expect(() => withThrownErrorsHandled(() => render(() => <NativeSelect options={options} />))).toThrow(TypeError);
+  expect(() => withThrownErrorsHandled(() => render(() => <NativeSelect label="지역" options={options} size="huge" />))).toThrow(TypeError);
+  expect(() => withThrownErrorsHandled(() => render(() => <NativeSelect label="지역" options={options} value="seoul" defaultValue="busan" />))).toThrow(TypeError);
 });
 
 const unnamedLabels: { name: string; label: () => JSX.Element }[] = [
@@ -155,7 +154,7 @@ const unnamedLabels: { name: string; label: () => JSX.Element }[] = [
 ];
 
 test.each(unnamedLabels)('rejects $name label without an accessible alternative', ({ label }) => {
-  expect(() => render(() => <NativeSelect options={options} label={label()} />)).toThrow(TypeError);
+  expect(() => withThrownErrorsHandled(() => render(() => <NativeSelect options={options} label={label()} />))).toThrow(TypeError);
 });
 
 test.each(unnamedLabels)('accepts explicit accessible aria-label with $name label', ({ label }) => {

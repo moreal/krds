@@ -1744,6 +1744,46 @@
         "shasum": "c216b90dc0ad3a30b231aca819f2da2ce48b0be7"
       }
     },
+    "@siheom/solid@0.3.2": {
+      "name": "@siheom/solid",
+      "version": "0.3.2",
+      "peerDependencies": {
+        "vitest": "^4.1.10",
+        "solid-js": "^1.9.0",
+        "@testing-library/dom": "^10.0.0",
+        "@solidjs/testing-library": "^0.8.0",
+        "@testing-library/jest-dom": "^6.0.0 || ^7.0.0",
+        "@testing-library/user-event": "^14.0.0"
+      },
+      "dependencies": {
+        "@siheom/core": "0.4.1"
+      },
+      "exports": {
+        ".": {
+          "import": {
+            "types": "./dist/esm/index.d.ts",
+            "default": "./dist/esm/index.mjs"
+          },
+          "require": {
+            "types": "./dist/cjs/index.d.cts",
+            "default": "./dist/cjs/index.cjs"
+          }
+        },
+        "./package.json": "./package.json"
+      },
+      "license": "MIT",
+      "gitHead": "fdd31b0441f575fc8464af0cb8d85979d63a1f9b",
+      "localManifest": "upstream/krds/raw/npm/@siheom__solid.json",
+      "sha256": "25192129b07d4c9cb465a0e1e835c3012c28d4d3f2cc007e142fce84719c8b64",
+      "registryUrl": "https://registry.npmjs.org/@siheom/solid/0.3.2",
+      "selectionQuery": "https://registry.npmjs.org/@siheom/solid/latest",
+      "retrievedAt": "2026-10-29T23:27:33.614Z",
+      "dist": {
+        "tarball": "https://registry.npmjs.org/@siheom/solid/-/solid-0.3.2.tgz",
+        "integrity": "sha512-hVelueVDf0fivchP/SuLm48Yr4ElakuGskfFzGs5qEtIubzyo5aQBb3PS/Z3FVdpeSYOuEhNc0R+6uo+mvulPQ==",
+        "shasum": "06950b445d12f76e254316d896ef0168bb484f93"
+      }
+    },
     "@siheom/svelte@0.3.2": {
       "name": "@siheom/svelte",
       "version": "0.3.2",
@@ -6660,6 +6700,35 @@
         "tarball": "https://registry.npmjs.org/@solidjs/web/-/web-2.0.4.tgz",
         "integrity": "sha512-E7bEnI/+z5Lj8fthibMbud8zXbdn5fc0/QJpC4kruxmVIwj/FyrkgiMVqfBmILjaYtKXD3QNEZCKyTV3agbH5A==",
         "shasum": "84e128daba8b4f9a9fc3626b2c8dff73cc26a1ca"
+      }
+    },
+    "@solidjs/testing-library@1.0.0-rc.2": {
+      "name": "@solidjs/testing-library",
+      "version": "1.0.0-rc.2",
+      "engines": {
+        "node": ">= 14"
+      },
+      "peerDependencies": {
+        "solid-js": ">=2.0.0-0",
+        "@solidjs/web": ">=2.0.0-0"
+      },
+      "dependencies": {
+        "@testing-library/dom": "^10.4.2"
+      },
+      "exports": {
+        "import": "./dist/index.js",
+        "require": "./dist/index.cjs"
+      },
+      "license": "MIT",
+      "localManifest": "upstream/krds/raw/npm/@solidjs__testing-library@1.0.0-rc.2.json",
+      "sha256": "45b48c32f229e8512d7c99b441344528b05e987565c17ce1beba9b2f7b44d65a",
+      "registryUrl": "https://registry.npmjs.org/@solidjs/testing-library/1.0.0-rc.2",
+      "selectionQuery": "https://registry.npmjs.org/@solidjs/testing-library/1.0.0-rc.2",
+      "retrievedAt": "2026-12-07T00:31:19.000Z",
+      "dist": {
+        "tarball": "https://registry.npmjs.org/@solidjs/testing-library/-/testing-library-1.0.0-rc.2.tgz",
+        "integrity": "sha512-QZqIVoyDAqaGgSsWQ3gnYGaG1peFkNF0/n5uM+393g5plZlcvgxmUgdjsQtwrRLVZCrh0K1lp7YHxsAlN5XPkA==",
+        "shasum": "6e2699cff221c6bb7a81e0a037bdd86d1bf20a77"
       }
     },
     "@solidjs/vite-plugin@3.0.1": {
