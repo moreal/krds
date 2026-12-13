@@ -10,3 +10,6 @@ export type { CatalogTypeHeading } from './catalog.js';
 export type { PublicApiVerification, PublicApiConsumerReport } from './types.js';
 export { highlightSegments } from './highlight.js';
 export type { HighlightSegment } from './highlight.js';
+export { pageWindow } from './page-window.js';
+export type { PageWindowItem } from './page-window.js';
+export { hostAccepted } from './host-answer.js';

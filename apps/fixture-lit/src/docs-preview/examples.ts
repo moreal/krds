@@ -12,7 +12,6 @@ type El = HTMLElement & Record<string, any> & {updateComplete: Promise<boolean>}
 type Ctx = {bind<T extends EventTarget>(target: T): T; id: string; element: El; form: HTMLFormElement; announce(text: string): void; action(label: string, run: (event: MouseEvent) => void, id?: string): El; button(label: string, options?: {id?: string; type?: 'button' | 'reset'; variant?: string}): El; reset(label: string, run: () => void): El; state: Record<string, any>; note(text: string, id?: string): HTMLElement; count: number};
 
 const assets: Record<string, string> = {'specimen-audio.wav': audio, 'specimen-landscape.svg': landscape, 'specimen-logo.svg': logo, 'service-logo.svg': serviceLogo, 'specimen-icon-light.svg': light, 'specimen-icon-dark.svg': dark};
-/** In-frame destinations: every `/local/<name>` anchor is a real same-document URL that renders visible route content. */
 export const routeUrl = (_id: string, route: string) => { const query = new URLSearchParams(location.search); query.set('component', _id); query.set('example', 'default'); query.set('route', route); return `${location.pathname}?${query}`; };
 function local(value: any, id: string): any {
  if (typeof value === 'string' && value.startsWith('/local-assets/')) return assets[value.split('/').pop()!] ?? `${(import.meta as any).env.BASE_URL}local-assets/${value.split('/').pop()}`;
@@ -21,13 +20,11 @@ function local(value: any, id: string): any {
  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, local(item, id)]));
  return value;
 }
-/** Null values mean “not supplied”; this keeps every Lit element uncontrolled unless the example intentionally controls it. */
-function initial(value: Record<string, unknown>, id: string) {
+function suppliedState(value: Record<string, unknown>, id: string) {
  const out: Record<string, unknown> = {};
  for (const [key, item] of Object.entries(local(structuredClone(value), id))) if (item !== null) out[key] = item;
  return out;
 }
-/** Every host control is the public `krds-button` element; its focusable part lives in the shadow root. */
 const hostButton = (label: string, options: {id?: string; type?: 'button' | 'reset'; variant?: string} = {}) => {
  const button = document.createElement('krds-button') as El;
  button.variant = options.variant ?? 'secondary'; button.size = 'small'; button.type = options.type ?? 'button';
@@ -47,7 +44,6 @@ const builders: Record<string, (c: Ctx) => void> = {
   c.element.addEventListener('open-change', ((event: CustomEvent) => c.announce(`열린 항목: ${event.detail.ids?.join(', ') || '없음'}`)) as EventListener);
  },
  'back-button'(c) {
-  // Local history driver: ['parent','current']; the visible route follows the back request.
   const history = ['parent', 'current'];
   const view = c.note('현재 화면: current');
   view.dataset.routeView = '';
@@ -68,7 +64,6 @@ const builders: Record<string, (c: Ctx) => void> = {
   c.element.addEventListener('value-change', ((event: CustomEvent) => c.announce(`선택한 날짜: ${event.detail.value}`)) as EventListener);
  },
  carousel(c) {
-  // Passive timer playback must not produce callbacks; only user intent changes are counted.
   const status = c.note('자동 재생 요청 0회');
   status.dataset.carouselRequests = '';
   c.element.addEventListener('playing-change', ((event: CustomEvent) => { if (event.detail.playing) { c.count++; status.textContent = `자동 재생 요청 ${c.count}회`; } }) as EventListener);
@@ -119,7 +114,6 @@ const builders: Record<string, (c: Ctx) => void> = {
   c.element.replaceWith(footer); footer.append(c.element);
  },
  image(c) {
-  // The loaded example plus an intentionally absent reference: the failure specimen keeps its informative alternative.
   const {failureSpecimen, ...own} = c.state;
   const specimen = document.createElement('krds-image') as El;
   Object.assign(specimen, {...own, ...failureSpecimen});
@@ -127,7 +121,6 @@ const builders: Record<string, (c: Ctx) => void> = {
  },
  'in-page-navigation'(c) {
   c.element.addEventListener('active-change', ((event: CustomEvent) => { c.element.activeId = event.detail.id; c.announce(`현재 구간: ${event.detail.id}`); }) as EventListener);
-  // DOM outline first; desktop grid places it visually on the right.
   const layout = document.createElement('div');
   layout.dataset.layout = 'desktop-side';
   layout.style.cssText = 'display:grid;grid-template-columns:minmax(0,1fr) 16rem;gap:24px;inline-size:100%;align-items:start';
@@ -175,7 +168,6 @@ const builders: Record<string, (c: Ctx) => void> = {
  },
  pagination(c) {
   c.element.addEventListener('page-change', ((event: CustomEvent) => c.announce(`현재 페이지: ${event.detail.page}`)) as EventListener);
-  // Page boundaries stay in-frame; modified clicks keep native browser behaviour.
   c.form.addEventListener('click', event => { const me = event as MouseEvent; if (sameTarget(event, 'a[href]') && me.button === 0 && !me.metaKey && !me.ctrlKey && !me.shiftKey && !me.altKey) event.preventDefault(); });
  },
  resize(c) {
@@ -318,15 +310,13 @@ function tutorialTargets(c: Ctx) {
  c.element.addEventListener('stop', () => { c.element.activeStepId = null; mark(null); });
 }
 
-/** A fresh native instance per mount; only the selected custom element is connected. */
 export function mountLitExample(container: HTMLElement, id: string) {
  const record = acceptance.find(x => x.componentId === id); const build = builders[id];
  if (!record || !build) throw Error('Missing Lit example ' + id);
  registerKrdsElements(customElements);
  const element = document.createElement('krds-' + id) as El;
- const state = initial(record.initialState as Record<string, unknown>, id) as Record<string, any>;
+ const state = suppliedState(record.initialState as Record<string, unknown>, id) as Record<string, any>;
  const initialState = structuredClone(state);
- // Controlled `page`/`running`/`activePanel` are replaced by their uncontrolled Lit equivalents so no mode switches occur.
  if ('page' in state) { state.defaultPage = state.page; delete state.page; }
  if (id === 'tutorial-panel') { delete state.running; delete state.activePanel; delete state.activeStepId; state.defaultRunning = false; state.defaultActivePanel = 'tutorial'; }
  if (id === 'bottom-sheet') { delete state.defaultOpen; }
@@ -334,11 +324,10 @@ export function mountLitExample(container: HTMLElement, id: string) {
  if (id === 'image') delete state.failureSpecimen;
  if (id === 'pagination') { const template = String(record.initialState.hrefTemplate); delete state.hrefTemplate; state.hrefForPage = (page: number) => routeUrl(id, template.replace('/local/', '').replace('{page}', String(page)).replaceAll('/', '-').replace(/[?=]/g, '-')); }
  Object.assign(element, state);
- // Explicit disposal: every listener on the example element and its form is bound to one AbortController.
  const abort = new AbortController();
  const bind = <T extends EventTarget>(target: T): T => { const original = target.addEventListener.bind(target); target.addEventListener = ((type: string, listener: any, options?: any) => original(type, listener, {...(typeof options === 'object' ? options : {capture: !!options}), signal: abort.signal})) as typeof target.addEventListener; return target; };
  bind(element);
- const result = document.createElement('output'); result.dataset.demoResult = ''; result.setAttribute('aria-live', 'polite'); result.hidden = true; // announcements appear only after a real action
+ const result = document.createElement('output'); result.dataset.demoResult = ''; result.setAttribute('aria-live', 'polite'); result.hidden = true;
  const form = document.createElement('form'); bind(form); form.addEventListener('submit', event => event.preventDefault());
  const resets = document.createElement('div'); resets.dataset.demoActions = ''; resets.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px';
  const ctx: Ctx = {bind, id, element, form, count: 0,
@@ -349,13 +338,10 @@ export function mountLitExample(container: HTMLElement, id: string) {
   note(text, noteId) { const p = document.createElement('p'); p.textContent = text; if (noteId) p.id = noteId; form.append(p); return p; }};
  form.append(element);
  build(ctx);
- // Hosts add trigger controls before the primary element so the document order is trigger, component, result.
  form.append(result);
- // Reset controls sit in an actions row after the result region, never inside it.
  if (resets.childElementCount) form.append(resets);
  container.append(form);
  return {element, dispose() {
-  // Every example listener is signal-bound, so one abort removes them all.
   abort.abort(); form.remove();
  }};
 }

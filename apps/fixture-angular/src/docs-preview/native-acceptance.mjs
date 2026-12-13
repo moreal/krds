@@ -1,8 +1,3 @@
-// Owner-level native acceptance for every Angular docs-preview default.
-// Serves the built dist/docs-preview at the final /krds/previews/angular/ prefix from a loopback server
-// and drives each acceptance item: initial state, listed actions, observable outcome and reload baseline.
-// Every example runs inside an iframe with the docs shell's exact sandbox (allow-scripts allow-same-origin: no forms,
-// popups, modals or top navigation) under a same-origin parent that speaks the real ready/size/return-focus protocol.
 import { createServer } from 'node:http';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve, extname } from 'node:path';
@@ -62,7 +57,6 @@ const signature = page => preview(page).evaluate(host => ({
   aria: [...host.querySelectorAll('[aria-checked],[aria-selected],[aria-pressed],[aria-expanded],[aria-valuenow],[aria-current]')].map(e => ['aria-checked', 'aria-selected', 'aria-pressed', 'aria-expanded', 'aria-valuenow', 'aria-current'].map(name => e.getAttribute(name))),
 }));
 const pageOnly = new Set(['keyboard', 'mouse', 'clock', 'context', 'screenshot', 'goBack', 'request']);
-/** Loads one example in the sandboxed iframe; returns a view whose locators/evaluate target the frame and whose input targets the page. */
 async function embed(page, id, example = 'default') {
   const minHeight = definitions.find(d => d.componentId === id)?.minHeight ?? 240;
   await page.goto(`${origin}${parentPath}?component=${id}&example=${example}&minHeight=${minHeight}`);
@@ -77,8 +71,7 @@ async function embed(page, id, example = 'default') {
 const shot = (page, name) => page.screenshot({ path: resolve(evidence, `${name}.png`), fullPage: true });
 const linkToDestination = async (page, link) => {
   await expect(link).toHaveAttribute('href', /^\/krds\/previews\/angular\/index\.html\?.*route=/);
-  // Modified click stays native: the component must not script it. (The sandbox has no allow-popups, so the browser's
-  // new-window request is dropped; the in-frame document must stay put.)
+  // The sandbox has no allow-popups, so the browser drops the modified click's new-window request and the frame stays put.
   await page.evaluate(() => { window.__modified = null; window.addEventListener('click', event => { if (event.shiftKey) window.__modified = event.defaultPrevented; }, { once: true }); });
   await link.click({ modifiers: ['Shift'] });
   assert.equal(await page.evaluate(() => window.__modified), false, 'modified click is left to the browser');
@@ -100,7 +93,6 @@ const scenarios = {
     await expect(part(page, 'accessible-media', 'root')).toHaveAttribute('data-krds-state', 'paused');
     const transcript = part(page, 'accessible-media', 'transcript');
     await expect(transcript).toHaveText('약 2초 동안 일정한 높이의 예제 신호음이 들립니다.');
-    // Association: the media is described by the alternatives region that holds the transcript.
     const describedBy = await media.getAttribute('aria-describedby');
     assert.ok(describedBy && await page.locator('#' + describedBy).evaluate(e => e.contains(e.ownerDocument.querySelector('[data-krds-part=transcript]'))), 'media aria-describedby points at the transcript region');
     await expect(media).toHaveAccessibleDescription('약 2초 동안 일정한 높이의 예제 신호음이 들립니다.');
@@ -139,7 +131,7 @@ const scenarios = {
     await expect(page.getByRole('status')).toHaveText('parent');
     assert.equal(new URL(page.url()).searchParams.get('route'), 'parent');
     assert.equal(new URL(page.url()).searchParams.get('component'), 'back-button');
-    // Real in-frame history entry: traversing back returns to the example (page.goBack waits on the top document).
+    // page.goBack waits on the top document, not on the frame's own history.
     await page.evaluate(() => history.back());
     await expect(page.getByRole('status')).toHaveText('현재 화면: /local/current');
   },
@@ -288,7 +280,6 @@ const scenarios = {
   async 'file-upload'(page) {
     const input = page.locator('input[type=file]');
     const picker = page.getByRole('button', { name: '파일 선택 첨부 서류', exact: true });
-    // Single Tab stop: the visible picker is the only focusable/announced control; the native input stays labelled in the form.
     await expect(input).toHaveAttribute('tabindex', '-1');
     await expect(input).toHaveAttribute('aria-hidden', 'true');
     await expect(input).toHaveAttribute('name', 'documents');
@@ -716,7 +707,6 @@ const scenarios = {
     await expect(page.getByRole('tab', { name: '튜토리얼' })).toHaveAttribute('aria-selected', 'true');
     await expect(page.getByRole('tab', { name: '튜토리얼' })).toHaveAttribute('data-krds-state', 'selected');
     await expect(page.getByRole('tabpanel', { name: '튜토리얼' })).toBeVisible();
-    // Overview: every task, no back control, step lists collapsed behind each task toggle.
     await expect(tasks).toHaveCount(2);
     await expect(tasks.locator('h3')).toHaveText(['예제 신청하기', '신청 내용 확인하기']);
     await expect(back).toHaveCount(0);
@@ -726,7 +716,6 @@ const scenarios = {
     await part(page, 'tutorial-panel', 'start').first().click();
     await expect(page.getByRole('status')).toHaveText('현재 대상: 신청인 이름');
     await expect(page.locator('#applicant-name')).toHaveAttribute('data-active-target', 'true');
-    // Task view: only the active task, with the labelled back control and the current step marked.
     await expect(tasks).toHaveCount(1);
     await expect(tasks.locator('h3')).toHaveText('예제 신청하기');
     await expect(back).toBeVisible();
@@ -767,7 +756,6 @@ try {
     page.setDefaultTimeout(5000);
     const errors = []; const badRequests = [];
     page.on('pageerror', e => errors.push(String(e)));
-    // Exactly one whitelisted failure: the Image acceptance item's intentionally missing local src (HTTP 404 and its console report).
     const allowedMissing = id === 'image' ? `${origin}${base}local-assets/intentional-missing-image.svg` : null;
     const allowed = { response: 0, console: 0 };
     page.on('console', message => { if (message.type() !== 'error') return; if (allowedMissing && message.location().url === allowedMissing && /404/.test(message.text())) { allowed.console++; return; } errors.push(message.text()); });
@@ -778,7 +766,6 @@ try {
       let view = await embed(page, id);
       await expect(view.locator('[data-preview-return]')).toBeVisible();
       await page.waitForFunction(() => window.__messages.some(m => m.type === 'ready') && window.__messages.some(m => m.type === 'size' && m.height > 0));
-      // R2: every host control is the public Button; reset rows follow the result region.
       assert.deepEqual(await view.evaluate(() => [...document.querySelectorAll('docs-preview button')].filter(b => !b.hasAttribute('data-preview-return') && !b.closest('[data-krds-component]:not([data-krds-component=button])') && b.getAttribute('data-krds-component') !== 'button').map(b => b.textContent.trim())), [], 'no raw button in host area');
       assert.deepEqual(await view.evaluate(() => [...document.querySelectorAll('docs-preview button')].filter(b => /초기화/.test(b.textContent)).filter(b => { const result = b.closest('form,docs-preview')?.querySelector('output,[role=status]'); return !!result && (result.contains(b) || !(result.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)); }).map(b => b.textContent.trim())), [], 'reset row follows the result region');
       const before = await signature(view);
@@ -788,7 +775,6 @@ try {
       await expect(view.locator('[data-preview-return]')).toBeVisible();
       assert.deepEqual(await signature(view), before, 'reload restores native baseline');
       await page.waitForFunction(() => window.__messages.some(m => m.type === 'ready'));
-      // An open bottom sheet correctly traps focus, so the frame exit is reachable only after the sheet is dismissed.
       if (id === 'bottom-sheet') { await view.getByRole('button', { name: '닫기', exact: true }).click(); await expect(view.getByRole('dialog')).toBeHidden(); }
       await view.locator('[data-preview-return]').focus();
       await page.keyboard.press('Enter');
@@ -803,7 +789,6 @@ try {
       console.log('FAIL', id, String(error).slice(0, 500), errors, badRequests);
     } finally { await page.close(); }
   }
-  // Unknown identities must be rejected by the host rather than rendering a fallback example.
   const page = await browser.newPage();
   const rejectionErrors = [];
   page.on('pageerror', e => rejectionErrors.push(String(e)));

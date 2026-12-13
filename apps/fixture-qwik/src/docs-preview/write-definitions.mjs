@@ -1,6 +1,3 @@
-// Regenerates source bindings in definitions.json from the live source files, so hashes and line spans never go stale by hand.
-// Each example symbol gets one exact UTF-8 byte range (plus one range per shared helper it cannot be read without);
-// every definition also binds entry.ssr.tsx (symbol `render`) as a host source.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -13,7 +10,6 @@ const bytes = readFileSync(examplesPath);
 const text = bytes.toString('utf8');
 const byteOffset = index => Buffer.byteLength(text.slice(0, index), 'utf8');
 
-/** A top-level `export const Symbol =` statement runs until the next blank line (examples contain none; verified below). */
 function rangeOf(symbol) {
   const start = text.search(new RegExp(`^export const ${symbol}\\b`, 'm'));
   if (start < 0) throw new Error(`No top-level export ${symbol} in examples.tsx`);

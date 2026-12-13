@@ -6,7 +6,6 @@ import { TabsExample } from './TabsExample';
 import { CalendarExample } from './CalendarExample';
 import { DateInputExample } from './DateInputExample';
 
-// One selection entry per component; the docs bind each line as the host source range.
 export const examples = {
   'accessible-media': Examples.AccessibleMediaExample,
   'accordion': Examples.AccordionExample,

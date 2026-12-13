@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch, nextTick, useId, onMounted, onUnmounted } from 'vue';
-import type { PaginationContract } from '@unofficial-krds/contracts';
+import { pageWindow, type PaginationContract } from '@unofficial-krds/contracts';
 import { useOwned, useNativeReset, focusDestination } from '../catalog-state';
 const p = defineProps<PaginationContract>();
 const emit = defineEmits<{
@@ -17,16 +17,7 @@ let media: MediaQueryList | undefined;
 function responsive() { narrow.value = media?.matches ?? false; }
 onMounted(() => { media = matchMedia('(max-width: 767px)'); responsive(); media.addEventListener('change', responsive); });
 onUnmounted(() => media?.removeEventListener('change', responsive));
-const pages = computed(() => {
-    const count = p.pageCount, limit = narrow.value ? 7 : 11;
-    if (count <= limit)
-        return Array.from({ length: count }, (_, i) => i + 1);
-    const length = limit - 4;
-    let start = Math.max(2, state.value.value - Math.floor(length / 2));
-    let end = Math.min(count - 1, start + length - 1);
-    start = Math.max(2, end - length + 1);
-    return [1, ...(start > 2 ? ['gap-before'] : []), ...Array.from({ length: end - start + 1 }, (_, i) => start + i), ...(end < count - 1 ? ['gap-after'] : []), count];
-});
+const pages = computed(() => pageWindow(p.pageCount, state.value.value, narrow.value));
 useNativeReset(input, () => { draft.value = String(state.value.value); invalid.value = false; }, () => {
     if (input.value)
         input.value.value = draft.value;

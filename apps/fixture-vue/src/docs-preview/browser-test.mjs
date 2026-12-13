@@ -1,10 +1,3 @@
-// Sandbox parity: every scenario runs inside an <iframe sandbox="allow-scripts allow-same-origin"> exactly as the docs shell embeds it
-// (no allow-forms/popups/modals/top-navigation), with ready/size/return-focus transport messages checked from the parent.
-// Owner-level native Vue acceptance proof for the docs live previews.
-// Serves dist/docs-preview at /krds/previews/vue/ from a loopback server, then for every acceptance item in
-// apps/docs/demo-acceptance.json: verifies initial state, performs the listed actions, asserts the observable outcome
-// and confirms that a reload restores the baseline. Fails on page errors, console errors, non-loopback requests,
-// HTTP errors and any acceptance id lacking a definition or a scenario.
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { createHash } from 'node:crypto';
@@ -56,7 +49,6 @@ const signature = page => page.evaluate(() => ({
 }));
 const inside = (page, selector) => page.evaluate(sel => { const el = document.querySelector(sel); return !!el && el.contains(document.activeElement); }, selector);
 
-// Load the sandboxed iframe from the local parent page and return a page-like view bound to the frame.
 async function open(page, id) {
   await page.goto(entry(id));
   const handle = await page.locator('iframe#preview').elementHandle();
@@ -67,7 +59,6 @@ async function open(page, id) {
   await expect(view.locator('[data-preview-return]')).toBeVisible();
   return view;
 }
-// Transport checks from the parent: identity-bound ready and size messages.
 async function transport(page) {
   await expect.poll(() => page.evaluate(() => window.__msgs.map(m => m.type))).toEqual(expect.arrayContaining(['ready', 'size']));
   const msgs = await page.evaluate(() => window.__msgs);
@@ -75,7 +66,6 @@ async function transport(page) {
   assert.ok(msgs.filter(m => m.type === 'size').every(m => m.height > 0), 'positive size');
   assert.ok(!msgs.some(m => m.type === 'error'), 'no host error message');
 }
-// One scenario per acceptance id. Each receives helpers and performs the listed actions then asserts the observable outcome.
 const scenarios = {
   'accessible-media': async ({ page, shot }) => {
     const media = page.locator('audio');
@@ -183,7 +173,7 @@ const scenarios = {
     await toggle.focus();
     await page.keyboard.press('Enter');
     await expect(toggle).toHaveText('정지');
-    await expect(page.locator('p[role=status]')).toHaveText('자동 재생 요청 0회'); // already playing: no same-intent duplicate callback
+    await expect(page.locator('p[role=status]')).toHaveText('자동 재생 요청 0회');
     await page.clock.runFor(6100);
     await expect.poll(active).toBe('three');
   },
@@ -328,7 +318,6 @@ const scenarios = {
     await expect(footer).toContainText('독립 예제 운영기관');
   },
   image: async ({ page, part, allow }) => {
-    // Loaded local landscape + a failure specimen whose intentionally absent src yields one whitelisted 404.
     const ok = page.getByRole('img', { name: '산과 강이 있는 독립 예제 그림' });
     await expect(ok).toHaveAttribute('src', `${base}local-assets/example-landscape.svg`);
     await expect.poll(() => ok.evaluate(e => e.complete && e.naturalWidth > 0)).toBe(true);
@@ -523,7 +512,6 @@ const scenarios = {
     await expect(content).toHaveCSS('font-size', '17.6px');
     await trigger.click();
     await expect(part('list')).toBeVisible();
-    // Every option of the expanded control must lie within the frame height last reported to the parent.
     await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
     const reported = (await page.__real.evaluate(() => window.__msgs)).filter(m => m.type === 'size').at(-1).height;
     const bottoms = await part('option').evaluateAll(els => els.map(e => Math.ceil(e.getBoundingClientRect().bottom + scrollY)));
@@ -565,14 +553,12 @@ const scenarios = {
     await save.click();
     await expect(part('root')).toHaveCount(1);
     await expect(part('root')).toContainText('신청이 저장되었습니다.');
-    // hover pauses
     await part('root').hover();
     await page.clock.runFor(6000);
     await expect(part('root')).toHaveCount(1);
     await page.mouse.move(2, 2);
     await page.clock.runFor(5100);
     await expect(part('root')).toHaveCount(0);
-    // hidden document pauses
     await save.click();
     await expect(part('root')).toHaveCount(1);
     await page.evaluate(() => { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
@@ -581,7 +567,6 @@ const scenarios = {
     await page.evaluate(() => { Object.defineProperty(document, 'hidden', { value: false, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
     await page.clock.runFor(5100);
     await expect(part('root')).toHaveCount(0);
-    // focus pauses, close focused notification restores focus
     await save.click();
     await part('close').focus();
     await page.clock.runFor(6000);
@@ -589,7 +574,6 @@ const scenarios = {
     await page.keyboard.press('Enter');
     await expect(part('root')).toHaveCount(0);
     await expect(save).toBeFocused();
-    // configured action
     await save.click();
     await expect(part('action')).toHaveAttribute('href', '#local-history');
     await part('action').click();
@@ -734,7 +718,6 @@ const scenarios = {
     await expect(panel).toBeVisible();
     await expect(page.locator('p[role=status]')).toHaveText('현재 대상: 없음');
     await shot('tutorial-panel-overview');
-    // overview: all tasks listed, no back control until a task is active
     await expect(part('back')).toHaveCount(0);
     await expect(part('title')).toHaveText('따라하기');
     await expect(part('task-list')).toBeVisible();
@@ -745,7 +728,6 @@ const scenarios = {
     await page.getByRole('button', { name: /따라하기 시작|시작/ }).first().click();
     await expect(page.locator('p[role=status]')).toHaveText('현재 대상: 신청인 이름');
     await expect(page.locator('#applicant-name')).toHaveAttribute('data-active-target', 'true');
-    // task view: only the active task, back control labelled 작업 목록
     await expect(part('back')).toHaveAccessibleName('작업 목록');
     await expect(part('task-list').locator('> li')).toHaveCount(1);
     await shot('tutorial-panel-task-view');
@@ -769,7 +751,6 @@ const scenarios = {
 };
 async function shot_nav(page, name) { await page.screenshot({ path: resolve(evidence, `${name}-navigation.png`), fullPage: true }); }
 
-// IME composition, paste and editing for text-input and textarea.
 function ime(id) {
   return async ({ page }) => {
     const label = id === 'textarea' ? '신청 사유' : '신청인 이름';
@@ -803,7 +784,6 @@ function ime(id) {
   };
 }
 
-// ----- runner -----
 const results = [];
 const missing = definitions.filter(d => !scenarios[d.componentId]).map(d => d.componentId);
 for (const d of definitions) {

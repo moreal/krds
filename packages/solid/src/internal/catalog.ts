@@ -16,9 +16,6 @@ export function settleThenNotify(write: (() => void) | undefined, notify: () => 
     if (write) { write(); flush(); }
     notify();
 }
-export function declinedOnRejection(ask: () => boolean | PromiseLike<boolean>): Promise<boolean> {
-    return new Promise<boolean>(resolve => resolve(ask())).catch(() => false);
-}
 export type ReadOnce<T> = () => T;
 export function stateValue<T>(value: Accessor<T | undefined>, initial: ReadOnce<T | undefined>, fallback: ReadOnce<T>, notify?: (value: T) => void) {
     const controlled = untrack(() => value() !== undefined);

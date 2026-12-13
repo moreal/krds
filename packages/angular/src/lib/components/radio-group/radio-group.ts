@@ -15,7 +15,7 @@ import {ControlMode,valueOwner,type ValueOwner} from '../../internal/behavior';
  <legend data-krds-component="radio-group" data-krds-part="legend">{{label}}</legend>
  @for(option of options;track option.value;let i=$index){<div data-krds-component="radio-group" data-krds-part="item">
   <input data-krds-component="radio-group" data-krds-part="control" type="radio" tabindex="0" [id]="optionId(option,i)" [attr.name]="name||null" [value]="option.value" [checked]="current()===option.value" [disabled]="!!option.disabled||isDisabled()" [required]="required" (change)="request(option.value)" (keydown)="key($event,i)" (blur)="onTouched()"/>
-  <label data-krds-component="radio-group" data-krds-part="label" [for]="optionId(option,i)">{{option.label}}<span data-krds-component="radio-group" data-krds-part="indicator" aria-hidden="true"></span></label>
+  <label data-krds-component="radio-group" data-krds-part="label" [for]="optionId(option,i)">{{option.label}}</label>
  </div>}
 </fieldset>`})
 export class RadioGroup extends RequiredValidator implements OnInit,OnDestroy,ControlValueAccessor {

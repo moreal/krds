@@ -19,7 +19,7 @@ export class FileUploadExample {
   readonly files = signal<readonly FileRecord[]>([]);
   readonly receipt = signal('');
   submit(): void {
-    // Handled on click: the docs iframe sandbox blocks form submission. Local submit gate: the selected File objects stay in memory and are never sent anywhere.
+    // Handled on click: the docs iframe sandbox blocks form submission.
     this.receipt.set('제출한 파일: ' + (this.files().map(record => record.file.name).join(', ') || '없음'));
   }
 }

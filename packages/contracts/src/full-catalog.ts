@@ -404,7 +404,6 @@ export const fullCatalogDefinitions = {
     ],
     "parts": [
       "root",
-      "icon",
       "label",
       "message",
       "link"
@@ -666,7 +665,6 @@ export const fullCatalogDefinitions = {
       "legend",
       "item",
       "control",
-      "indicator",
       "label",
       "help",
       "error"
@@ -692,7 +690,6 @@ export const fullCatalogDefinitions = {
     "parts": [
       "root",
       "control",
-      "indicator",
       "label",
       "legend",
       "help",
@@ -745,9 +742,6 @@ export const fullCatalogDefinitions = {
     "parts": [
       "root",
       "control",
-      "track",
-      "handle",
-      "state-icon",
       "label",
       "help"
     ],
@@ -2013,12 +2007,6 @@ export const fullCatalogPartStates = {
       "unchecked",
       "disabled",
       "invalid"
-    ],
-    "indicator": [
-      "checked",
-      "unchecked",
-      "disabled",
-      "invalid"
     ]
   },
   "checkbox": {
@@ -2030,13 +2018,6 @@ export const fullCatalogPartStates = {
       "invalid"
     ],
     "control": [
-      "checked",
-      "unchecked",
-      "mixed",
-      "disabled",
-      "invalid"
-    ],
-    "indicator": [
       "checked",
       "unchecked",
       "mixed",
@@ -2075,21 +2056,6 @@ export const fullCatalogPartStates = {
       "disabled"
     ],
     "control": [
-      "checked",
-      "unchecked",
-      "disabled"
-    ],
-    "track": [
-      "checked",
-      "unchecked",
-      "disabled"
-    ],
-    "handle": [
-      "checked",
-      "unchecked",
-      "disabled"
-    ],
-    "state-icon": [
       "checked",
       "unchecked",
       "disabled"

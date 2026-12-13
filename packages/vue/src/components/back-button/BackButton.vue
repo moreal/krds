@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onUnmounted, ref } from 'vue';
-import type { BackButtonContract } from '@unofficial-krds/contracts';
+import { hostAccepted, type BackButtonContract } from '@unofficial-krds/contracts';
 const p = defineProps<BackButtonContract>();
 const emit = defineEmits<{
     backRequest: [
@@ -20,7 +20,7 @@ async function activate() {
             throw new TypeError('Dirty navigation requires confirmation');
         pending.value = true;
         try {
-            const allowed = await p.requestConfirmation();
+            const allowed = await hostAccepted(p.requestConfirmation);
             if (allowed && !disposed)
                 emit('backRequest', { reason: 'confirmed' });
         }
@@ -44,7 +44,7 @@ async function fallback(event: MouseEvent) {
     const destination = p.fallbackHref;
     pending.value = true;
     try {
-        const allowed = await p.requestConfirmation();
+        const allowed = await hostAccepted(p.requestConfirmation);
         if (allowed && !disposed && destination && destination === p.fallbackHref && !p.canGoBack)
             window.location.assign(destination);
     }

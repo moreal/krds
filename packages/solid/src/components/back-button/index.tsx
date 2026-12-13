@@ -1,6 +1,6 @@
 import { Show, createSignal, onSettled } from 'solid-js';
-import type { BackButtonContract } from '@unofficial-krds/contracts';
-import { declinedOnRejection, owned, settleThenNotify } from '../../internal/catalog';
+import { hostAccepted, type BackButtonContract } from '@unofficial-krds/contracts';
+import { owned, settleThenNotify } from '../../internal/catalog';
 import { Modal } from '../modal';
 
 export type BackButtonProps = BackButtonContract;
@@ -21,7 +21,7 @@ export function BackButton(props: BackButtonProps) {
     if (!props.requestConfirmation) { setConfirm(true); return; }
     const token = ++generation;
     setPending(true);
-    const accepted = await declinedOnRejection(() => props.requestConfirmation!());
+    const accepted = await hostAccepted(() => props.requestConfirmation!());
     if (!alive || token !== generation) return;
     setPending(false);
     if (accepted) props.onBackRequest({ reason: 'confirmed' });

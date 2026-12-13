@@ -5,7 +5,7 @@ registerKrdsElements(customElements);
 const cleanup: (() => void)[] = [];
 afterEach(() => { for (const callback of cleanup.splice(0)) callback(); });
 type Host = HTMLElement & { updateComplete: Promise<unknown> };
-async function mount(page: number) { const host = document.createElement('krds-pagination') as Host; Object.assign(host, { variant: 'direct-page', defaultPage: page, pageCount: 3, hrefForPage: (n: number) => `#page-${n}` }); document.body.append(host); await host.updateComplete; cleanup.push(() => host.remove()); return host.shadowRoot!; }
+async function mount(page: number, pageCount = 3) { const host = document.createElement('krds-pagination') as Host; Object.assign(host, { variant: 'direct-page', defaultPage: page, pageCount, hrefForPage: (n: number) => `#page-${n}` }); document.body.append(host); await host.updateComplete; cleanup.push(() => host.remove()); return host.shadowRoot!; }
 // KRDS component_03_06: prev/next stay rendered and turn disabled at the boundary (markup guide L1533-1541, example L1458);
 // direct-page keeps the number list and follows previous, list, next, input, total, go (L969, L1316).
 const facts = (root: ParentNode) => {
@@ -35,3 +35,7 @@ test('Pagination lists at most 7 items on a narrow screen and 11 on a wide one',
   } finally { await page.viewport(1280, 800); }
   expect(await items()).toEqual(['1', '…', '12', '13', '14', '15', '16', '17', '18', '…', '30']);
 });
+// KRDS component_03_06 L1461-1474: the guide's example shows page 4 of 99 as 1 to 8, an ellipsis and 99.
+const items = (root: ParentNode) => [...root.querySelectorAll('[data-krds-component="pagination"][data-krds-part="item"]')].map(item => item.textContent);
+const guideExample = ['1', '2', '3', '4', '5', '6', '7', '8', '…', '99'];
+test('Pagination shows page 4 of 99 the way the KRDS guide example does', async () => expect(items(await mount(4, 99))).toEqual(guideExample));

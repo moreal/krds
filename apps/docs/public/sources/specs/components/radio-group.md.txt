@@ -44,7 +44,7 @@
 
 ## 파트와 상태 속성 {#stable-parts-and-states}
 
-root, legend, item, control, indicator, label, help, error; checked,unchecked,disabled,invalid.
+root, legend, item, control, label, help, error; checked,unchecked,disabled,invalid.
 
 렌더링되는 모든 소유 파트는 `data-krds-component="radio-group"`, 하나의 `data-krds-part` 토큰, 공백으로 구분한 `data-krds-state` 집합을 사용합니다. 네이티브/ARIA 상태가 기준입니다. 위 나열은 파트/상태 어휘이며 `packages/contracts/src/full-catalog.ts`에 고정되어 있습니다. 자산 전용 Favicon에는 런타임 파트가 없습니다.
 

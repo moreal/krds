@@ -40,8 +40,7 @@
         "label",
         "control",
         "hint",
-        "error",
-        "icon"
+        "error"
       ],
       "states": {
         "root": [
@@ -83,6 +82,11 @@
         "content": [
           "open",
           "closed"
+        ]
+      },
+      "presentation": {
+        "hosts": [
+          "bottom-sheet"
         ]
       }
     },
@@ -565,7 +569,6 @@
     "critical-alert": {
       "parts": [
         "root",
-        "icon",
         "label",
         "message",
         "link"
@@ -940,7 +943,6 @@
         "legend",
         "item",
         "control",
-        "indicator",
         "label",
         "help",
         "error"
@@ -963,12 +965,6 @@
           "unchecked",
           "disabled",
           "invalid"
-        ],
-        "indicator": [
-          "checked",
-          "unchecked",
-          "disabled",
-          "invalid"
         ]
       },
       "presentation": {
@@ -986,7 +982,6 @@
       "parts": [
         "root",
         "control",
-        "indicator",
         "label",
         "legend",
         "help",
@@ -1001,13 +996,6 @@
           "invalid"
         ],
         "control": [
-          "checked",
-          "unchecked",
-          "mixed",
-          "disabled",
-          "invalid"
-        ],
-        "indicator": [
           "checked",
           "unchecked",
           "mixed",
@@ -1075,9 +1063,6 @@
       "parts": [
         "root",
         "control",
-        "track",
-        "handle",
-        "state-icon",
         "label",
         "help"
       ],
@@ -1088,21 +1073,6 @@
           "disabled"
         ],
         "control": [
-          "checked",
-          "unchecked",
-          "disabled"
-        ],
-        "track": [
-          "checked",
-          "unchecked",
-          "disabled"
-        ],
-        "handle": [
-          "checked",
-          "unchecked",
-          "disabled"
-        ],
-        "state-icon": [
           "checked",
           "unchecked",
           "disabled"

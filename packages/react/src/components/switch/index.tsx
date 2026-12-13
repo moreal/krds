@@ -8,4 +8,4 @@ export function Switch({ checked, defaultChecked, onCheckedChange, label, id: pr
     state.commit(next);
     onCheckedChange?.({ checked: next });
 } if (state.controlled)
-    e.currentTarget.checked = state.latest.current; }}/><label {...part('switch', 'label')} htmlFor={id}>{label}<span {...part('switch', 'track')} aria-hidden="true"><span {...part('switch', 'handle')}/></span></label></div>; }
+    e.currentTarget.checked = state.latest.current; }}/><label {...part('switch', 'label')} htmlFor={id}>{label}</label></div>; }

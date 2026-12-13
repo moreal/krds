@@ -23,5 +23,5 @@ export function RadioGroup({ value, defaultValue, onValueChange, options, label,
         state.commit(option.value);
         onValueChange?.({ value: option.value });
     } if (state.controlled)
-        reconcile(); }}/><label {...part('radio-group', 'label')} htmlFor={controlIds[i]}>{option.label}<span {...part('radio-group', 'indicator')} aria-hidden="true"/></label></div>; })}</fieldset>;
+        reconcile(); }}/><label {...part('radio-group', 'label')} htmlFor={controlIds[i]}>{option.label}</label></div>; })}</fieldset>;
 }

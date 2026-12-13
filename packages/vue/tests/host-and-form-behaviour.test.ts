@@ -27,7 +27,7 @@ test('CoachMark advances an action-gated step when the host verifier accepts the
   expect(onStepChange.mock.calls).toEqual([[{ id: 'two', reason: 'target-action' }]]);
 });
 
-for (const [name, verifier] of [['declines', async () => false], ['rejects', () => Promise.reject(new Error('검증 실패'))], ['throws', () => { throw new Error('검증 실패'); }]] as const)
+for (const [name, verifier] of [['declines', async () => false], ['answers a non-boolean', () => 'yes' as unknown as boolean], ['rejects', () => Promise.reject(new Error('검증 실패'))], ['throws', () => { throw new Error('검증 실패'); }]] as const)
   test(`CoachMark keeps the step and accepts a later action when the host verifier ${name}`, async () => {
     let accept = false; const verify = vi.fn(() => accept ? true : verifier());
     const { target, onStepChange } = await tour(verify);

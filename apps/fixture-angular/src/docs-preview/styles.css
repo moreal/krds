@@ -3,7 +3,6 @@
 @import '@unofficial-krds/styles/base.css';
 @import '@unofficial-krds/styles/all.css';
 
-/* Preview page layout only; component appearance comes from the shared KRDS styles. */
 html, body { margin: 0; min-width: 0; }
 body { padding: 24px; }
 docs-preview { display: block; min-width: 0; }

@@ -208,3 +208,33 @@ test('BackButton fallback link with unsaved input warns before leaving on the fi
     } finally { await close(); }
   }
 });
+
+test('BackButton navigates only when the host confirmation answers true', async () => {
+  const { page, close } = await open('back-button-host-answers');
+  const errors = []; page.on('pageerror', error => errors.push(error.message));
+  try {
+    const button = page.locator('button[data-krds-component="back-button"][data-krds-part="root"]');
+    for (let attempt = 1; attempt <= 5; attempt++) {
+      await button.click();
+      await page.waitForFunction(count => document.getElementById('back-log')?.textContent.split(',').filter(entry => entry === 'asked').length === count && !document.querySelector('[data-krds-component="back-button"][aria-busy]'), attempt);
+      await page.waitForTimeout(50);
+      const log = (await page.locator('#back-log').textContent()).split(',');
+      assert.equal(log.includes('confirmed'), attempt === 5, `answer ${attempt}`);
+    }
+    assert.deepEqual(errors, [], 'a declined answer is not an error');
+  } finally { await close(); }
+});
+
+test('CoachMark advances an action step only when the host verification answers true', async () => {
+  const { page, close } = await open('coach-mark-host-answers');
+  const errors = []; page.on('pageerror', error => errors.push(error.message));
+  try {
+    for (let attempt = 1; attempt <= 5; attempt++) {
+      await page.locator('#coach-target').click();
+      await page.waitForFunction(count => document.getElementById('coach-log')?.textContent.split(',').filter(entry => entry === 'asked').length === count, attempt);
+      await page.waitForTimeout(100);
+      assert.equal((await page.locator('#coach-log').textContent()).includes('two:target-action'), attempt === 5, `answer ${attempt}`);
+    }
+    assert.deepEqual(errors, [], 'a declined answer is not an error');
+  } finally { await close(); }
+});

@@ -1,5 +1,6 @@
 export type ModalDismissReason = 'close' | 'escape' | 'outside';
 export interface ModalComposition {
+    hosts?: 'bottom-sheet';
     headingRenderedBy?: 'modal' | 'composer';
     onDismissReason?: (reason: ModalDismissReason) => void;
 }

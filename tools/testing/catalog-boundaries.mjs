@@ -32,9 +32,12 @@ export async function assertCatalogBoundary(page,fixture) {
     case 'masthead': await assertMastheadPolicy(page,fixture);return;
     case 'identifier': await expect(root(page,id)).toContainText(s.relationshipText);await tag(root(page,id).getByRole('img',{name:s.institutionName,exact:true}),'img');return;
     case 'header': await tag(root(page,id),'header');await tag(role(page,'link',s.home.label),'a');return;
-    case 'footer': await tag(root(page,id),'footer');await expect(root(page,id)).toContainText(s.copyrightText);return;
+    case 'footer': await tag(root(page,id),'footer');await expect(root(page,id)).toContainText(s.copyrightText);await expect(part(page,id,'policies').locator('[data-krds-component="footer"][data-krds-part="privacy-link"]')).toHaveCount(1);return;
     case 'skip-link': for(const link of s.links)await tag(role(page,'link',link.label),'a');return;
-    case 'main-menu': case 'side-navigation': case 'in-page-navigation': case 'pagination': case 'breadcrumb': case 'tab-bar':
+    case 'main-menu':
+      await tag(root(page,id),'nav');
+      expect(await root(page,id).evaluate(nav=>{const parent=(name,...parents)=>[...nav.getRootNode().querySelectorAll(`[data-krds-component="main-menu"][data-krds-part="${name}"]`)].every(node=>parents.some(owner=>node.parentElement?.matches(`[data-krds-component="main-menu"][data-krds-part="${owner}"]`)));return parent('list','root','mobile-content')&&parent('item','list','submenu')&&parent('submenu','item');})).toBe(true);return;
+    case 'side-navigation': case 'in-page-navigation': case 'pagination': case 'breadcrumb': case 'tab-bar':
       await tag(root(page,id),'nav');return;
     case 'structured-list': await expect(root(page,id).locator('[data-krds-part="item"]')).toHaveCount(s.items.length);for(const item of s.items)await expect(root(page,id)).toContainText(item.title);return;
     case 'critical-alert': await expect(root(page,id)).toContainText(s.label);await expect(root(page,id)).toContainText(s.message);return;
@@ -43,7 +46,7 @@ export async function assertCatalogBoundary(page,fixture) {
     case 'step-indicator': await ownedList(page,id,'ol');for(const step of s.steps)await expect(root(page,id)).toContainText(step.label);return;
     case 'spinner': await expect(root(page,id)).toContainText(s.pending?s.label:s.completionMessage);return;
     case 'help-panel': if(!h.removePanelOpener)await tag(part(page,id,'opener'),'button');if(s.open??s.defaultOpen)await tag(part(page,id,'close'),'button');return;
-    case 'tutorial-panel': await tag(part(page,id,'opener'),'button');if(s.open??s.defaultOpen)await tag(part(page,id,'close'),'button');return;
+    case 'tutorial-panel': await tag(part(page,id,'opener'),'button');if(s.open??s.defaultOpen){await tag(part(page,id,'close'),'button');expect(await part(page,id,'close').evaluate(node=>node.parentElement?.matches('[data-krds-component="tutorial-panel"][data-krds-part="header"]'))).toBe(true);}return;
     case 'coach-mark': if(!(s.open??s.defaultOpen)){await tag(page.locator(`[id="${s.startActionId}"]`),'button');await expect(part(page,id,'popover')).toBeHidden();return;}await expect(part(page,id,'popover')).toBeVisible();await expect(part(page,id,'title')).toContainText(s.steps.find(step=>step.id===(s.stepId??s.defaultStepId))?.title??s.steps[0].title);return;
     case 'contextual-help': await tag(role(page,'button',s.triggerLabel),'button');return;
     case 'tooltip': await tag(page.locator(`[id="${s.triggerId}"]`),'button');return;
@@ -54,7 +57,11 @@ export async function assertCatalogBoundary(page,fixture) {
     case 'accessible-media': await tag(part(page,id,'media'),s.media.kind==='audio'?'audio':'video');return;
     case 'visually-hidden': await expect(page.locator(`[id="${s.id}"]`)).toHaveCount(1);return;
     case 'back-button': await tag(role(page,s.canGoBack?'button':'link',s.label),s.canGoBack?'button':'a');return;
-    case 'bottom-sheet': await expect(role(page,'dialog',s.title)).toBeVisible();await tag(role(page,'dialog',s.title).getByRole('button',{name:'닫기',exact:true}),'button');return;
+    case 'bottom-sheet': {
+      const dialog=role(page,'dialog',s.title);await expect(dialog).toBeVisible();await tag(dialog.getByRole('button',{name:'닫기',exact:true}),'button');
+      const [box,viewport]=await Promise.all([dialog.boundingBox(),page.evaluate(()=>({width:document.documentElement.clientWidth,height:document.documentElement.clientHeight}))]);
+      expect({left:Math.round(box.x),width:Math.round(box.width),bottom:Math.round(box.y+box.height)},'the sheet surface is anchored to the viewport bottom edge at full width').toEqual({left:0,width:viewport.width,bottom:viewport.height});return;
+    }
     case 'toast': case 'snackbar': await expect(root(page,id)).toHaveCount(1);await expect(root(page,id).getByRole('status')).toContainText(s.message.text);return;
     case 'favicon': await expect(page.locator('head link[rel="icon"]')).not.toHaveCount(0);return;
     default: throw new Error(`No native semantic boundary for ${id}`);

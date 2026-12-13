@@ -69,7 +69,6 @@ export interface LinkData {
 | 파트 | 상태 값 |
 | --- | --- |
 | `root` | `high`, `medium`, `low` |
-| `icon` | 없음 |
 | `label` | `high`, `medium`, `low` |
 | `message` | 없음 |
 | `link` | 없음 |

@@ -3,8 +3,9 @@ import { createPortal } from 'react-dom';
 import { focusSafe, focusSelector, usable } from './catalog-utils.js';
 import { acquireDocumentLayer, claimLayerEscape } from './document-layer.js';
 export function useNarrow() { const [narrow, setNarrow] = useState(false); useEffect(() => { const media = window.matchMedia('(max-width: 767px)'); const update = () => setNarrow(media.matches); update(); media.addEventListener('change', update); return () => media.removeEventListener('change', update); }, []); return narrow; }
-export function NativeLayer({ open, titleId, label, descriptionId, children, onEscape, onOutside, onReleased, initialFocusId, surface = 'child-as-dialog' }: {
+export function NativeLayer({ open, titleId, label, descriptionId, children, onEscape, onOutside, onReleased, initialFocusId, surface = 'child-as-dialog', hosts }: {
     surface?: 'child-as-dialog' | 'modal-parts';
+    hosts?: 'bottom-sheet';
     open: boolean;
     titleId?: string;
     label?: string;
@@ -73,7 +74,7 @@ export function NativeLayer({ open, titleId, label, descriptionId, children, onE
         original.current = node; };
     const semantics = { role: 'dialog', 'aria-modal': true as const, 'aria-label': label, 'aria-labelledby': label === undefined ? titleId : undefined, 'aria-describedby': descriptionId, tabIndex: -1, ref: attach };
     if (!open || !portal) return null;
-    if (surface === 'modal-parts') return createPortal(<><div data-krds-component="modal" data-krds-part="backdrop" data-krds-state="open" onClick={() => current.current.onOutside?.()}/><div {...semantics} data-krds-component="modal" data-krds-part="content" data-krds-state="open">{children}</div></>, portal);
+    if (surface === 'modal-parts') return createPortal(<><div data-krds-component="modal" data-krds-part="backdrop" data-krds-state="open" onClick={() => current.current.onOutside?.()}/><div {...semantics} data-krds-component="modal" data-krds-part="content" data-krds-state="open" data-krds-hosts={hosts}>{children}</div></>, portal);
     if (!isValidElement(children) || typeof children.type !== 'string') throw new TypeError('NativeLayer hosts one native element.');
     return createPortal(cloneElement(children as ReactElement<Record<string, unknown>>, semantics), portal);
 }

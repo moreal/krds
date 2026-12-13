@@ -88,7 +88,6 @@ export interface RadioGroupOption extends SelectOption {
 | `legend` | 없음 |
 | `item` | `checked`, `unchecked`, `disabled`, `invalid` |
 | `control` | `checked`, `unchecked`, `disabled`, `invalid` |
-| `indicator` | `checked`, `unchecked`, `disabled`, `invalid` |
 | `label` | 없음 |
 | `help` | 없음 |
 | `error` | 없음 |

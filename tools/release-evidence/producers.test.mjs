@@ -75,10 +75,17 @@ test('F1 recorder description cannot launch a job and declares the actual produc
  const {record}=await import('./record.mjs');const result=await record({recipeName:'patterns',framework:'solid'});
  assert.equal(result.executionPerformed,false);assert.match(result.command.environment.PATTERN_STATIC_ROOT,/apps\/fixture-solid\/dist$/u);assert.equal(result.command.executable,process.execPath);
 });
-test('F1 docs producer redirect preserves every original assertion and shares the actual browser types',async()=>{
- const source=readFileSync(join(root,'apps/docs/tests/browser.mjs'),'utf8'),output='/private/tmp/unit-docs-output';const redirected=api.redirectDocsProducer(source,root,output);
- assert.equal(redirected.replace(`const root = ${JSON.stringify(root)};`,"const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');").replace(`const evidence = ${JSON.stringify(output)};`,"const evidence = resolve(root, process.env.KRDS_DOCS_EVIDENCE ?? 'test-results/docs-pages/browser');"),source);
- const {createRequire}=await import('node:module');const original=createRequire(join(root,'apps/docs/package.json'))('@playwright/test'),retained=createRequire(join(root,'test-results/redirected-producer.mjs'))('@playwright/test');assert.equal(original.chromium,retained.chromium);assert.equal(original.webkit,retained.webkit);
+test('F1 docs browser evidence binds the unmodified producer and shares the browser types it launches',async()=>{
+ const fixture=mkdtempSync('/private/tmp/krds-docs-producer-unit-');try{
+  const fs=await import('node:fs');fs.mkdirSync(join(fixture,'apps/docs/tests'),{recursive:true});fs.mkdirSync(join(fixture,'apps/docs/dist/components'),{recursive:true});
+  writeFileSync(join(fixture,'apps/docs/tests/browser.mjs'),'await runDocsBrowser({ root, evidence });');writeFileSync(join(fixture,'apps/docs/dist/index.html'),'home');writeFileSync(join(fixture,'apps/docs/dist/components/badge.html'),'badge');
+  const responses=[];for(const browser of ['chromium','webkit'])for(const path of ['apps/docs/dist/index.html','apps/docs/dist/components/badge.html'])responses.push({browser,...await api.ref(fixture,path)});
+  const raw={schemaVersion:1,kind:'actual-docs-responses',producerSha256:api.hash('await runDocsBrowser({ root, evidence });'),producerOutput:'test-results/docs',responses};
+  assert.equal((await api.validateServedDocs(fixture,raw,{requireProducer:true})).responses,4);
+  writeFileSync(join(fixture,'apps/docs/tests/browser.mjs'),'changed');await assert.rejects(api.validateServedDocs(fixture,raw,{requireProducer:true}),/producer source changed/);
+ }finally{rmSync(fixture,{recursive:true,force:true});}
+ const {createRequire}=await import('node:module');const {pathToFileURL}=await import('node:url');const docs=createRequire(join(root,'apps/docs/package.json')),patched=docs('@playwright/test'),imported=await import(pathToFileURL(join(docs.resolve('@playwright/test/package.json'),'../index.mjs')).href);
+ assert.equal(imported.chromium,patched.chromium);assert.equal(imported.webkit,patched.webkit);
 });
 
 

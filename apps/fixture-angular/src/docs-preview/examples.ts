@@ -54,7 +54,6 @@ import { TtsExample } from './TtsExample';
 import { TutorialPanelExample } from './TutorialPanelExample';
 import { VisuallyHiddenExample } from './VisuallyHiddenExample';
 
-/** Explicit allowlist: one actual standalone Angular example per catalog component (default example only). */
 export const examples: Readonly<Record<string, Type<unknown>>> = {
   'accessible-media': AccessibleMediaExample,
   'accordion': AccordionExample,

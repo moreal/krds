@@ -1,4 +1,3 @@
-// Owner-level native Qwik acceptance: serves the static artifact at its final prefix from loopback and drives every acceptance ID.
 import { createServer } from 'node:http';
 import { readFileSync, mkdirSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { resolve, extname } from 'node:path';
@@ -11,7 +10,6 @@ import assert from 'node:assert/strict';
 const repo = fileURLToPath(new URL('../../../..', import.meta.url));
 const artifact = resolve(repo, process.env.QWIK_PREVIEW_ARTIFACT || 'apps/fixture-qwik/dist/docs-preview');
 const only = process.env.QWIK_PREVIEW_ONLY?.split(',').filter(Boolean);
-// Subset runs never overwrite the full-run evidence: they write beneath qwik-browser/subset/.
 const evidence = resolve(repo, '.superpowers/sdd/2026-11-01-native-live-previews/qwik-browser', only ? 'subset' : '');
 const resultFile = resolve(evidence, only ? 'result-subset.json' : 'result.json');
 mkdirSync(evidence, { recursive: true });
@@ -22,7 +20,6 @@ const manifest = JSON.parse(readFileSync(resolve(artifact, 'q-manifest.json'), '
 const symbolKinds = new Map(Object.entries(manifest.symbols).map(([name, s]) => [name, `${s.ctxKind}:${s.ctxName}`]));
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.wav': 'audio/wav' };
 
-// Embedded proof parent: a tiny loopback page that owns the iframe like the docs shell (identity, token, init, return-focus target).
 const parentPage = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>Qwik owner parent</title></head><body>
 <button id="before" type="button">예시 앞</button><div id="frame-slot"></div><div id="exit" tabindex="-1">예시 다음: 소스 코드</div>
 <script type="module">
@@ -60,7 +57,6 @@ const entry = id => `${prefix}${id}/default/index.html`;
 const missingImageUrl = `${origin}${prefix}local-assets/intentional-missing-image.svg`;
 const clocked = new Set(['carousel', 'snackbar']);
 const tick = page => page.clock.runFor(100);
-// Image must expose its error state even when the SSR <img> fails before resumption (package fix in final round 2).
 let record_imageState;
 
 const part = (page, id, name) => page.locator(`[data-krds-component="${id}"][data-krds-part="${name}"]`);
@@ -70,7 +66,6 @@ const signature = page => page.locator('#preview-root').evaluate(root => ({
   aria: [...root.querySelectorAll('[aria-checked],[aria-selected],[aria-pressed],[aria-expanded],[aria-valuenow],[aria-current]')].map(e => ['aria-checked', 'aria-selected', 'aria-pressed', 'aria-expanded', 'aria-valuenow', 'aria-current'].map(a => e.getAttribute(a))),
   dialogs: [...document.querySelectorAll('dialog,[role=dialog]')].map(e => e.hasAttribute('open') || (e.getAttribute('role') === 'dialog' && e.checkVisibility())),
 }));
-/** Every document (top-level or sandboxed) must keep element ids unique, at baseline and after the scenario. */
 const assertUniqueIds = async (page, when) => { const duplicates = await page.locator('html').evaluate(() => { const seen = new Map(); for (const e of document.querySelectorAll('[id]')) seen.set(e.id, (seen.get(e.id) ?? 0) + 1); return [...seen].filter(([, n]) => n > 1).map(([id, n]) => `${id}×${n}`); }); assert.deepEqual(duplicates, [], `duplicate element ids ${when}`); };
 const routeShown = async (page, path) => { await expect(page.locator(`#route-${path.replace(/[^a-z0-9]+/g, '-')}`)).toBeVisible(); await expect(page.getByRole('heading', { name: '로컬 예제 목적지' }).filter({ visible: true })).toHaveCount(1); };
 const status = page => page.locator('#preview-root .preview-status');
@@ -80,7 +75,6 @@ const formResult = page => page.getByLabel('입력 결과');
 /** Real IME composition through Chromium's input pipeline (compositionstart/update/end), then a committed insert. */
 async function compose(page, partial, committed) { const cdp = await page.context().newCDPSession(page); for (const text of partial) await cdp.send('Input.imeSetComposition', { text, selectionStart: text.length, selectionEnd: text.length }); await cdp.send('Input.insertText', { text: committed }); await cdp.detach(); }
 
-/** Each scenario performs the acceptance actions and asserts its observable outcome. `native` marks outcomes owned by browser anchors (no QRL). */
 const scenarios = {
   async button(page) { await page.getByRole('button', { name: '신청하기', exact: true }).click(); await expect(status(page)).toHaveText('신청 버튼을 1회 눌렀습니다.'); },
   async 'text-input'(page) {
@@ -154,7 +148,7 @@ const scenarios = {
   async 'contextual-help'(page) { const content = part(page, 'contextual-help', 'popover'); await expect(content).toBeHidden(); await page.getByRole('button', { name: '신청 자격 도움말', exact: true }).click(); await expect(content).toBeVisible(); await expect(content).toContainText('신청 자격에 관한 예제 설명입니다.'); await expect(part(page, 'contextual-help', 'close')).toBeFocused(); assert.ok(await content.evaluate(e => e.contains(document.activeElement)), 'focus is inside content'); await page.keyboard.press('Escape'); await expect(content).toBeHidden(); await expect(page.getByRole('button', { name: '신청 자격 도움말', exact: true })).toBeFocused(); },
   async 'bottom-sheet'(page) {
     const dialog = page.getByRole('dialog', { name: '지역 선택' }), inside = () => dialog.evaluate(d => d.contains(document.activeElement)); await expect(dialog).toBeVisible(); await expect(dialog).toHaveAccessibleName('지역 선택');
-    await expect.poll(inside).toBe(true); // open focuses the named dialog
+    await expect.poll(inside).toBe(true);
     for (const key of ['Tab', 'Tab', 'Tab', 'Tab', 'Tab', 'Shift+Tab', 'Shift+Tab']) { await page.keyboard.press(key); assert.equal(await inside(), true, `focus trapped after ${key}`); }
     const busan = dialog.getByRole('radio', { name: '부산', exact: true }); await busan.check(); await expect(busan).toBeChecked();
     await dialog.getByRole('button', { name: '닫기' }).first().click(); await expect(dialog).toBeHidden(); await expect(status(page)).toHaveText('선택 지역: 부산');
@@ -199,9 +193,9 @@ const scenarios = {
   async 'back-button'(page) { await page.getByRole('button', { name: '뒤로가기' }).click(); await expect(status(page)).toHaveText('현재 경로: /local/parent'); },
   async pagination(page) {
     const current = page.locator('[aria-current=page]'), prior = page.getByRole('link', { name: '이전', exact: true }), next = page.getByRole('link', { name: '다음', exact: true }), links = part(page, 'pagination', 'link');
-    await expect(current).toHaveText('1'); await expect(prior).toHaveCount(0); await expect(next).toHaveAttribute('href', '#route-results-page-2'); // first page: prior unavailable
+    await expect(current).toHaveText('1'); await expect(prior).toHaveCount(0); await expect(next).toHaveAttribute('href', '#route-results-page-2');
     await links.filter({ hasText: /^12$/ }).click(); await expect(current).toHaveText('12'); await expect(status(page)).toHaveText('현재 페이지: 12');
-    await expect(next).toHaveCount(0); await expect(prior).toHaveAttribute('href', '#route-results-page-11'); // last page: next unavailable
+    await expect(next).toHaveCount(0); await expect(prior).toHaveAttribute('href', '#route-results-page-11');
     await prior.click(); await expect(current).toHaveText('11'); await expect(next).toHaveAttribute('href', '#route-results-page-12');
     await links.filter({ hasText: /^1$/ }).click(); await expect(current).toHaveText('1'); await expect(status(page)).toHaveText('현재 페이지: 1'); await expect(prior).toHaveCount(0);
   },
@@ -260,10 +254,10 @@ const scenarios = {
   async image(page) {
     const ok = page.getByRole('img', { name: '산과 강이 있는 독립 예제 그림' });
     await expect(ok).toHaveAttribute('src', /\/krds\/previews\/qwik\/assets\/[^/]*example-landscape[^/]*\.svg$/);
-    await expect.poll(() => ok.evaluate(e => e.complete && e.naturalWidth > 0)).toBe(true); // resolved local image
+    await expect.poll(() => ok.evaluate(e => e.complete && e.naturalWidth > 0)).toBe(true);
     await expect(ok).toHaveAttribute('alt', '산과 강이 있는 독립 예제 그림'); await expect(ok).not.toHaveAttribute('data-krds-state', 'error');
     const img = page.getByRole('img', { name: '불러올 수 없는 예제 그림' }); await expect(img).toHaveAttribute('src', '/krds/previews/qwik/local-assets/intentional-missing-image.svg');
-    await expect.poll(() => img.evaluate(e => e.complete && e.naturalWidth === 0)).toBe(true); // real load failure
+    await expect.poll(() => img.evaluate(e => e.complete && e.naturalWidth === 0)).toBe(true);
     await expect(img).toHaveAttribute('data-krds-state', 'error'); record_imageState = 'error'; await expect(img).toBeVisible(); await expect(img).toHaveAttribute('alt', '불러올 수 없는 예제 그림'); const box = await img.boundingBox(); assert.ok(box && box.width > 0 && box.height > 0, 'alternative keeps its reserved box');
   },
   async identifier(page) { const info = page.getByRole('contentinfo'); await expect(info.locator('[data-krds-component=identifier][data-krds-part=root]')).toBeVisible(); assert.equal(await info.evaluate(e => e.lastElementChild?.dataset.krdsComponent), 'identifier'); },
@@ -281,22 +275,17 @@ const scenarios = {
   async 'text-list'(page) { await expect(page.locator('#preview-root ol')).toHaveCount(1); await expect(page.getByRole('listitem')).toHaveCount(2); },
   async 'visually-hidden'(page) { await expect(page.getByRole('button', { name: '신청 확인' })).toHaveAccessibleDescription('신청 내용을 확인하세요'); await expect(page.locator('#hidden-help')).toHaveCSS('position', 'absolute'); },
 };
-// Outcomes owned by native anchors/focus rather than adapter QRLs (still recorded, not required).
 const nativeOutcome = new Set(['skip-link', 'link', 'main-menu', 'tab-bar', 'breadcrumb', 'masthead', 'badge', 'image', 'identifier', 'footer', 'step-indicator', 'table', 'text-list', 'visually-hidden', 'accessible-media', 'favicon', 'critical-alert']);
-/** Docs-shell view: frame-scoped queries, parent-owned input devices/clock, exactly as a reader drives the sandboxed iframe. */
 const framedView = (parent, frame) => new Proxy(parent, { get(target, key) { if (key === 'framed') return true; if (['getByRole', 'getByText', 'getByLabel', 'locator'].includes(key)) return frame[key].bind(frame); const value = target[key]; return typeof value === 'function' ? value.bind(target) : value; } });
 const sandbox = 'allow-scripts allow-same-origin';
 
-// Lets the verifier operate native media playback without a separate user gesture.
 const browser = await chromium.launch({ headless: true, args: ['--autoplay-policy=no-user-gesture-required'] });
 const results = [];
 const executed = new Map();
 let categories;
 try {
-  // Mapping completeness is a gate: every acceptance ID needs a definition and a scenario.
   const mappingErrors = [];
   for (const a of acceptance) { if (!definitions.some(d => d.acceptanceId === a.acceptanceId)) mappingErrors.push(`${a.acceptanceId}: no definition`); if (!scenarios[a.componentId]) mappingErrors.push(`${a.acceptanceId}: no scenario`); }
-  // R3: every definition binds its example symbol to exact byte ranges, and entry.ssr.tsx (symbol render) as a host source.
   for (const d of definitions) {
     const tag = `${d.acceptanceId}`; const example = d.sources.find(x => x.role === 'example');
     if (!example?.ranges?.length) { mappingErrors.push(`${tag}: example has no ranges`); continue; }
@@ -325,7 +314,6 @@ try {
       assert.match(html, /q:container="paused"/); assert.match(html, /q:render="ssr"/); assert.ok(!/<script[^>]+src=/.test(html), 'no CSR entry script');
       await expect(page.locator('[data-preview-return]')).toBeVisible(); await page.waitForLoadState('networkidle');
       const staticHandlers = await page.locator('#preview-root').evaluate(root => [...root.querySelectorAll('*')].flatMap(e => [...e.attributes].filter(a => a.name.startsWith('on:') || a.name.startsWith('on-document:') || a.name.startsWith('on-window:')).map(a => a.value)));
-      // R2: no raw host <button> (every button belongs to a KRDS component, incl. the public Button); reset row follows the result region.
       const hostLayout = await page.locator('#preview-root').evaluate(root => ({
         raw: [...root.querySelectorAll('button')].filter(b => !b.closest('[data-krds-component]')).length,
         resetBeforeResult: [...root.querySelectorAll('output')].some(o => { const reset = [...root.querySelectorAll('button')].find(b => /초기화/.test(b.textContent ?? '')); return !!reset && !!(o.compareDocumentPosition(reset) & Node.DOCUMENT_POSITION_PRECEDING); }),
@@ -345,8 +333,6 @@ try {
       await shot(`${id}-outcome`);
       await page.goto(origin + entry(id)); await expect(page.locator('[data-preview-return]')).toBeVisible(); await page.waitForLoadState('networkidle');
       assert.deepEqual(await signature(page), before, 'reload restores native baseline');
-      // Embedded session: real iframe identity, ready/size, host return-control focus transfer, and recreate-to-reset.
-      // Sandbox parity: the same scenario inside the docs iframe sandbox (no allow-forms/popups/modals/top-navigation).
       const parent = await context.newPage(); parent.setDefaultTimeout(5000); parent.on('pageerror', e => errors.push(`parent pageerror ${e.message}`)); parent.on('console', m => { if (m.type() === 'error') errors.push(`parent console ${m.text()} @ ${m.location()?.url ?? ''}`); });
       parent.on('response', r => { if (r.status() >= 400) errors.push(`parent ${r.status()} ${r.url()}`); }); parent.on('request', r => { if (!r.url().startsWith(origin) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) outside.push(r.url()); });
       const frameSymbols = []; await parent.exposeFunction('__qwikSymbol', s => frameSymbols.push(s));
@@ -358,13 +344,11 @@ try {
       const heights = await parent.evaluate(() => window.__messages.filter(m => m.type === 'size').map(m => m.height)); assert.ok(heights.every(h => h > 0 && Number.isFinite(h))); const definition = definitions.find(d => d.componentId === id); const applied = heights.map(h => Math.max(definition.layout === 'overlay' ? 640 : 240, Math.min(1200, h))); assert.ok(applied.every(h => h >= 240 && h <= 1200 && (definition.layout !== 'overlay' || h >= 640))); record.sizes = { raw: heights, applied };
       await expect(frame.locator('[data-preview-return]')).toBeVisible(); await parent.waitForLoadState('networkidle');
       const view = framedView(parent, frame); await assertUniqueIds(view, 'sandboxed baseline'); const framedBefore = await signature(view); assert.deepEqual(framedBefore, before, 'sandboxed frame starts at the same baseline');
-      // Keyboard entry starts at the frame document, as after the shell's 예시 focus order.
       await frame.locator('body').evaluate(body => { body.tabIndex = -1; body.focus(); body.removeAttribute('tabindex'); });
       const frameStart = frameSymbols.length; await scenarios[id](view, name => parent.screenshot({ path: resolve(evidence, `${name}-sandboxed.png`), fullPage: true })); await parent.waitForTimeout(50); await assertUniqueIds(view, 'sandboxed after scenario');
       const frameKinds = [...new Set(frameSymbols.slice(frameStart).map(s => symbolKinds.get(s) ?? `unknown:${s}`))];
       if (a.classification === 'interactive' && !nativeOutcome.has(id)) assert.ok(frameKinds.some(k => k.startsWith('eventHandler:') || k.startsWith('jSXProp:')), `sandboxed first interaction executed no lazy handler QRL (${frameKinds.join(', ')})`);
       await parent.screenshot({ path: resolve(evidence, `${id}-sandboxed-outcome.png`), fullPage: true });
-      // Recreate the iframe (shell 초기화) and require the exact native baseline.
       await parent.evaluate(() => window.__mount()); await expect(frame.locator('[data-preview-return]')).toBeVisible(); await parent.waitForLoadState('networkidle');
       await expect.poll(() => signature(view)).toEqual(before); record.embeddedReset = true;
       if (id === 'bottom-sheet') { await frame.getByRole('dialog').getByRole('button', { name: '닫기' }).first().click(); await expect(frame.getByRole('dialog')).toBeHidden(); }
@@ -373,7 +357,6 @@ try {
       record.embedded = { ready: true, sizes: heights.length, returnFocus: true };
       await parent.close();
       if (id === 'image') {
-        // Controller ruling: exactly the acceptance's intentionally missing src may 404 — once per document load (2 top-level + 2 sandboxed mounts).
         const allowed = errors.filter(e => e.includes(missingImageUrl)); errors.splice(0, errors.length, ...errors.filter(e => !e.includes(missingImageUrl)));
         const counts = { top404: allowed.filter(e => e.startsWith('404 ')).length, topConsole: allowed.filter(e => e.startsWith('console ')).length, frame404: allowed.filter(e => e.startsWith('parent 404 ')).length, frameConsole: allowed.filter(e => e.startsWith('parent console ')).length };
         record.whitelisted = counts; record.imageState = record_imageState;

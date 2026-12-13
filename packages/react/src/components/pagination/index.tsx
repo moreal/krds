@@ -1,5 +1,5 @@
 import { useId, useRef, useState, useEffect, useLayoutEffect, type MouseEvent } from 'react';
-import type { PaginationContract } from '@unofficial-krds/contracts';
+import { pageWindow, type PaginationContract } from '@unofficial-krds/contracts';
 import { part, useValue, useFormReset, usable } from '../../catalog-utils.js';
 import { useNarrow } from '../../native-layer.js';
 export type PaginationProps = PaginationContract;
@@ -77,19 +77,7 @@ export function Pagination({ page, defaultPage, pageCount, hrefForPage, onPageCh
     const request = (next: number) => { if (next === state.current || next < 1 || next > pageCount)
         return; state.commit(next); onPageChange?.({ page: next }); };
     const narrow = useNarrow();
-    const numbers: (number | 'start-gap' | 'end-gap')[] = (() => {
-        const budget = narrow ? 7 : 11;
-        if (pageCount <= budget) return Array.from({ length: pageCount }, (_, index) => index + 1);
-        const radius = narrow ? 1 : 3;
-        let first = Math.max(2, state.current - radius), last = Math.min(pageCount - 1, state.current + radius);
-        const size = () => 2 + last - first + 1 + Number(first > 2) + Number(last < pageCount - 1);
-        while (size() < budget) {
-            if (first > 2) first--;
-            else if (last < pageCount - 1) last++;
-            else break;
-        }
-        return [1, ...(first > 2 ? ['start-gap' as const] : []), ...Array.from({ length: last - first + 1 }, (_, index) => first + index), ...(last < pageCount - 1 ? ['end-gap' as const] : []), pageCount];
-    })();
+    const numbers = pageWindow(pageCount, state.current, narrow);
     const plain = (e: MouseEvent) => !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0;
     if (variant === 'load-more') {
         if (!loadMore)

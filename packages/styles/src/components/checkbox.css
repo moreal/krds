@@ -7,7 +7,6 @@
 [data-krds-component="checkbox"][data-krds-part="control"]:indeterminate::before { clip-path: inset(40% 5%); transform: none; }
 [data-krds-component="checkbox"][data-krds-part="control"]:disabled { background: var(--krds-light-color-element-disabled-light); border-color: var(--krds-light-color-element-disabled-dark); color: var(--krds-light-color-element-disabled-dark); cursor: not-allowed; }
 [data-krds-component="checkbox"][data-krds-part="legend"] { font-weight: 700; }
-[data-krds-component="checkbox"][data-krds-part="indicator"] { display: none; }
 [data-krds-component="checkbox"][data-krds-part="label"] { min-inline-size: 0; cursor: pointer; }
 [data-krds-component="checkbox"][data-krds-part="label"]:has(> [data-krds-component="checkbox"][data-krds-part="control"]) { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--krds-gap-3); }
 [data-krds-component="checkbox"][data-krds-part="control"]:disabled ~ [data-krds-component="checkbox"][data-krds-part="label"], [data-krds-component="checkbox"][data-krds-part="label"]:has(> [data-krds-component="checkbox"][data-krds-part="control"]:disabled) { color: var(--krds-light-color-text-disabled); cursor: not-allowed; }

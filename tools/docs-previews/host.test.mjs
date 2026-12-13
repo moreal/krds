@@ -26,7 +26,21 @@ test('native host validates identity and strict parent init, measures readiness 
  const exit=row.children.find(c=>c.dataset&&c.dataset.previewReturn!==undefined);assert.ok(exit,'[data-preview-return] still resolves inside the row');assert.equal(exit.tag,'button');
  exit.click();assert.equal(sent.at(-1).data.type,'return-focus');
  host.dispose();host.dispose();assert.ok(disconnected);assert.equal(listeners.size,0);assert.equal(controls.length,0);const count=sent.length;host.ready();measured();assert.equal(sent.length,count);
- window.location.search='?component=button&example=default&token=invalid';assert.throws(()=>createPreviewHost({framework:'react',root}),/identity/);
+});
+test('native host returns null for an invalid identity and starts no transport',()=>{
+ const sent=[], listeners=new Map(), observed=[];
+ const parent={postMessage:data=>sent.push(data)};
+ globalThis.document={documentElement:{dataset:{}},createElement:()=>({dataset:{},style:{},append(){},addEventListener(){},remove(){}})};
+ globalThis.ResizeObserver=class{observe(target){observed.push(target)}disconnect(){}};
+ const root={scrollHeight:10,getBoundingClientRect:()=>({height:10,top:0}),append(){},addEventListener(){},removeEventListener(){}};
+ for(const search of ['?component=button&example=default&token=invalid','?component=splash-screen&example=default&token=0123456789abcdef','?component=Button&example=default&token=0123456789abcdef','?component=button&example=&token=0123456789abcdef','?example=default&token=0123456789abcdef']){
+  globalThis.window={parent,location:{search,origin:'https://local'},addEventListener:(name,fn)=>listeners.set(name,fn),removeEventListener:name=>listeners.delete(name),requestAnimationFrame:()=>1,cancelAnimationFrame(){}};
+  assert.equal(createPreviewHost({framework:'react',root}),null,search);
+ }
+ assert.deepEqual(sent,[]);assert.equal(listeners.size,0);assert.deepEqual(observed,[]);
+ const win={location:{search:'?component=button&example=default',origin:'https://local'},addEventListener(){},removeEventListener(){},requestAnimationFrame:()=>1,cancelAnimationFrame(){}};
+ win.parent=win;globalThis.window=win;
+ assert.notEqual(createPreviewHost({framework:'react',root}),null,'a full-page preview needs no token');
 });
 test('native host measures the actual document bottom spacing instead of a fixed allowance',()=>{
  const sent=[]; let frame;
@@ -159,6 +173,23 @@ test('native host treats a fixed box within one pixel of the viewport bottom as 
  const host=createPreviewHost({framework:'react',root});
  host.ready();list=[fixed(300,599,700)];frame();assert.equal(sent.at(-1).height,116,'one pixel short of the viewport bottom still tracks the viewport');
  host.ready();list=[fixed(300,598,700)];frame();assert.equal(sent.at(-1).height,300+700+16,'two pixels short extends from its top by its content');
+ delete globalThis.getComputedStyle;host.dispose();
+});
+test('native host reserves the height of a fixed KRDS tab bar below its exit control, inside shadow roots too',()=>{
+ const sent=[]; let frame; const controls=[];
+ globalThis.window={scrollY:0,innerHeight:300,parent:{postMessage:data=>sent.push(data)},location:{search:'?component=tab-bar&example=default&token=0123456789abcdef',origin:'https://local'},addEventListener(){},removeEventListener(){},requestAnimationFrame:fn=>{frame=fn;return 1},cancelAnimationFrame(){}};
+ const bar={dataset:{krdsComponent:'tab-bar',krdsPart:'root'},style:{position:'fixed',display:'block',visibility:'visible'},getBoundingClientRect:()=>({width:100,height:75.5,top:224.5,bottom:300})};
+ let list=[bar];
+ globalThis.document={documentElement:{dataset:{}},body:{querySelectorAll:()=>list},createElement:tag=>({tag,dataset:{},style:{},children:[],append(...n){this.children.push(...n)},addEventListener(){},remove(){}})};
+ globalThis.getComputedStyle=e=>e.style?.position?e.style:{paddingBottom:'0px',marginBottom:'0px',borderBottomWidth:'0px',position:'static'};
+ globalThis.ResizeObserver=class{observe(){}disconnect(){}};
+ const root={scrollHeight:100,getBoundingClientRect:()=>({height:100,top:0}),append:el=>controls.push(el),addEventListener(){},removeEventListener(){}};
+ const host=createPreviewHost({framework:'react',root});host.ready();frame();
+ assert.equal(controls[0].style.paddingBlockEnd,'76px');
+ list=[{style:{},shadowRoot:{querySelectorAll:()=>[bar]},getBoundingClientRect:()=>({width:0,height:0,bottom:0})}];frame();
+ assert.equal(controls[0].style.paddingBlockEnd,'76px','a bar rendered in an open shadow root is found');
+ list=[];frame();
+ assert.equal(controls[0].style.paddingBlockEnd,'0px','nothing is reserved without a tab bar');
  delete globalThis.getComputedStyle;host.dispose();
 });
 test('full-page return navigates to the preserved .html component route (astro build.format preserve)',()=>{

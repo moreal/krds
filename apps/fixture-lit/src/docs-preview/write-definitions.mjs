@@ -1,8 +1,3 @@
-// Regenerates the derived inputs of the Lit docs-preview so hashes and byte ranges never go stale by hand:
-//   * data.json    = the acceptance inventory items (apps/docs/demo-acceptance.json), pretty-printed;
-//   * definitions.json source ranges = the exact `builders.<id>` symbol (plus the module-level helper functions it
-//     calls, because the symbol cannot be read without them) in examples.ts and the component's own entry in data.json.
-// `--check` fails instead of writing. Offsets are UTF-8 bytes; lines are 1-based and inclusive (contract validateRanges).
 import {readFileSync, writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -18,23 +13,20 @@ const write = (path, text) => {
   writeFileSync(path, text);
 };
 
-// 1. data.json mirrors the acceptance inventory.
 const items = JSON.parse(readFileSync(resolve(repo, 'apps/docs/demo-acceptance.json'), 'utf8')).items;
 const dataPath = resolve(here, 'data.json');
 write(dataPath, JSON.stringify(items, null, 2));
 const dataText = readFileSync(dataPath, 'utf8');
 
-/** Byte range of [startChar, endChar) of `text` widened to whole lines at the start. */
 function range(text, startChar, endChar) {
   const lineStart = text.lastIndexOf('\n', startChar - 1) + 1;
-  const from = text.slice(lineStart, startChar).trim() ? startChar : lineStart; // entries sharing a line start at their own symbol
+  const from = text.slice(lineStart, startChar).trim() ? startChar : lineStart;
   const bytes = Buffer.from(text);
   const start = Buffer.byteLength(text.slice(0, from));
   const end = Buffer.byteLength(text.slice(0, endChar));
   return {start, end, sha256: sha256(bytes.subarray(start, end)), startLine: text.slice(0, from).split('\n').length, endLine: text.slice(0, endChar - 1).split('\n').length};
 }
 
-// 2. data.json: one range per top-level array element (an object spanning "\n  {" .. "\n  }").
 const dataRanges = new Map();
 {
   let from = 0;
@@ -47,7 +39,6 @@ const dataRanges = new Map();
   }
 }
 
-// 3. examples.ts: the `builders` property for each component plus the module-level helpers it calls.
 const examplesPath = resolve(here, 'examples.ts');
 const examples = readFileSync(examplesPath, 'utf8');
 const file = ts.createSourceFile('examples.ts', examples, ts.ScriptTarget.Latest, true);
@@ -69,7 +60,6 @@ for (const [id, property] of symbols) {
   exampleRanges.set(id, nodes.map(node => range(examples, node.getStart(file), node.end)));
 }
 
-// 4. definitions.json.
 const definitionsPath = resolve(here, 'definitions.json');
 const definitions = JSON.parse(readFileSync(definitionsPath, 'utf8'));
 for (const demo of definitions.demos.filter(d => d.exampleId === 'default')) {

@@ -100,5 +100,5 @@ test('ContextualHelp end placement aligns the native popover with its actual tri
 });
 
 test('RadioGroup uses one visible native circle with its label in the same row',()=>{
- render(<K.RadioGroup label="신청 동의" options={[{value:'agree',label:'동의합니다'}]}/>);const control=screen.getByRole('radio',{name:'동의합니다'}),label=screen.getByText('동의합니다');const box=control.getBoundingClientRect(),text=label.getBoundingClientRect();expect(Math.abs(box.top-text.top)).toBeLessThan(8);expect(text.left).toBeGreaterThanOrEqual(box.right);expect(document.querySelector('[data-krds-component="radio-group"][data-krds-part="indicator"]')).not.toBeVisible();
+ render(<K.RadioGroup label="신청 동의" options={[{value:'agree',label:'동의합니다'}]}/>);const control=screen.getByRole('radio',{name:'동의합니다'}),label=screen.getByText('동의합니다');const box=control.getBoundingClientRect(),text=label.getBoundingClientRect();expect(Math.abs(box.top-text.top)).toBeLessThan(8);expect(text.left).toBeGreaterThanOrEqual(box.right);
 });

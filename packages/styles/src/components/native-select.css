@@ -32,7 +32,6 @@
 [data-krds-component="native-select"][data-krds-part="control"]:disabled { background-color: var(--krds-light-color-input-surface-disabled); background-image: linear-gradient(45deg, transparent 43%, var(--krds-light-color-icon-disabled-on) 43%, var(--krds-light-color-icon-disabled-on) 57%, transparent 57%), linear-gradient(135deg, transparent 43%, var(--krds-light-color-icon-disabled-on) 43%, var(--krds-light-color-icon-disabled-on) 57%, transparent 57%); border-color: var(--krds-light-color-input-border-disabled); border-width: var(--krds-light-border-width-variable-regular); color: var(--krds-light-color-text-disabled-on); }
 [data-krds-component="native-select"][data-krds-part="hint"], [data-krds-component="native-select"][data-krds-part="error"] { inline-size: 100%; margin: 0; font-size: var(--krds-pc-font-size-label-xsmall); color: var(--krds-light-color-text-subtle); }
 [data-krds-component="native-select"][data-krds-part="error"] { color: var(--krds-light-color-text-danger); }
-[data-krds-component="native-select"][data-krds-part="icon"] { display: none; }
 @media (max-width: 767px) {
   [data-krds-component="native-select"][data-krds-part="control"] { font-size: var(--krds-mobile-font-size-label-medium); }
   [data-krds-component="native-select"][data-krds-part="control"][data-krds-size="small"] { font-size: var(--krds-mobile-font-size-label-small); }

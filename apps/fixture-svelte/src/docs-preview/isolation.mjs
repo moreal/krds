@@ -22,7 +22,6 @@ const ordinaryRestore=run('build');
 assert.match(ordinaryRestore,/cache/i);assert.deepEqual(snapshot(true),preview);
 const previewRestore=run('docs-preview');
 assert.match(previewRestore,/cache/i);assert.deepEqual(snapshot(false),ordinary);
-// Delete each target's real output and require cache restoration without losing its sibling.
 rmSync(resolve(dist,'index.html'));rmSync(resolve(dist,'assets'),{recursive:true,force:true});
 const ordinaryDeleted=run('build');assert.match(ordinaryDeleted,/local cache|existing outputs match the cache/i);
 assert.deepEqual(snapshot(false),ordinary);assert.deepEqual(snapshot(true),preview);

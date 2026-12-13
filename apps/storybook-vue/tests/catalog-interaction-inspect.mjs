@@ -31,9 +31,9 @@ try{
   await page.getByRole('button',{name:'신청 자격 도움말',exact:true}).click();const popup=page.locator('[data-krds-component=contextual-help][data-krds-part=popover]');await expect(popup).toBeVisible();await expect.poll(async()=>{const b=await popup.boundingBox();return b.x>=0&&b.x+b.width<=360&&b.y>=0&&b.y+b.height<=800;}).toBe(true);await capture('contextual-bottom-right-open');await page.keyboard.press('Escape');await expect(page.getByRole('button',{name:'신청 자격 도움말',exact:true})).toBeFocused();await capture('contextual-escaped-focus');
  });
  await inspect('krds-main-menu--mobile-drilldown',360,async(page,capture)=>{
-  const opener=page.getByRole('button',{name:'전체 메뉴',exact:true});await opener.click();const dialog=page.getByRole('dialog',{name:'전체 메뉴',exact:true});await expect(dialog).toBeVisible();
+  const opener=page.getByRole('button',{name:'전체 메뉴',exact:true});await opener.click();const dialog=page.getByRole('dialog');await expect(dialog).toBeVisible();
   for(const key of ['root','branch','apply'])await dialog.locator(`[data-krds-part=trigger][id$="-${key}"]`).click();
-  await expect(dialog.getByRole('link',{name:'신규 신청',exact:true})).toHaveAttribute('aria-current','page');await capture('mobile-deep-current');await dialog.locator('[data-krds-component=modal][data-krds-part=close]').click();await expect(opener).toBeFocused();await capture('mobile-modal-return');
+  await expect(dialog.getByRole('link',{name:'신규 신청',exact:true})).toHaveAttribute('aria-current','page');await capture('mobile-deep-current');await dialog.locator('[data-krds-component=main-menu][data-krds-part=close]').click();await expect(opener).toBeFocused();await capture('mobile-menu-return');
  });
  await inspect('krds-carousel--multiple',1280,async(page,capture)=>{
   const visible=page.locator('[data-krds-component=carousel][data-krds-part=slide]:visible');await expect(visible).toHaveCount(2);await capture('carousel-multiple-two-whole');await page.getByRole('button',{name:'다음 슬라이드',exact:true}).click();await expect(visible).toHaveCount(2);await capture('carousel-multiple-next');

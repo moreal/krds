@@ -1,6 +1,6 @@
 import { html, render as renderNative } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import type { CoachMarkStep, CoachMarkBoundary, CoachMarkContract, TutorialStopDetails } from '@unofficial-krds/contracts';
+import { hostAccepted, type CoachMarkStep, type CoachMarkBoundary, type CoachMarkContract, type TutorialStopDetails } from '@unofficial-krds/contracts';
 import { shadowStyles } from '@unofficial-krds/styles/lit';
 import { KrdsElement, ValueState, unique, composedParent } from '../base.js';
 import { target, usable } from '../catalog-support.js';
@@ -9,7 +9,7 @@ const presentations = new WeakMap<Document, CoachMark>();
 let serial = 0;
 /** Adjacent native insertion preserves the actual host target, its input state and IME. */
 export class CoachMark extends KrdsElement {
-    static override properties = { open: { type: Boolean }, defaultOpen: { type: Boolean, attribute: 'default-open' }, steps: { attribute: false }, boundaries: { attribute: false }, stepId: { type: String, attribute: 'step-id' }, defaultStepId: { type: String, attribute: 'default-step-id' }, onTargetAction: { attribute: false }, startActionId: { type: String, attribute: 'start-action-id' }, fallbackFocusId: { type: String, attribute: 'fallback-focus-id' }, waiting: { state: true }, missing: { state: true }, linked: { type: Boolean }, verificationFailed: { state: true } };
+    static override properties = { open: { type: Boolean }, defaultOpen: { type: Boolean, attribute: 'default-open' }, steps: { attribute: false }, boundaries: { attribute: false }, stepId: { type: String, attribute: 'step-id' }, defaultStepId: { type: String, attribute: 'default-step-id' }, onTargetAction: { attribute: false }, startActionId: { type: String, attribute: 'start-action-id' }, fallbackFocusId: { type: String, attribute: 'fallback-focus-id' }, waiting: { state: true }, missing: { state: true }, linked: { type: Boolean } };
     declare open: boolean | undefined;
     declare defaultOpen: boolean | undefined;
     declare steps: readonly CoachMarkStep[];
@@ -22,7 +22,6 @@ export class CoachMark extends KrdsElement {
     declare private waiting: boolean;
     declare private missing: boolean;
     declare linked: boolean;
-    declare private verificationFailed: boolean;
     private presentStepId = '';
     private focusStepId: string | null = null;
     private openState = new ValueState<boolean>();
@@ -33,11 +32,11 @@ export class CoachMark extends KrdsElement {
     private generation = 0;
     private pendingStop = false;
     private readonly uid = `krds-coach-mark-${++serial}`;
-    constructor() { super(); this.steps = []; this.boundaries = []; this.startActionId = ''; this.fallbackFocusId = ''; this.waiting = false; this.missing = false; this.linked = false; this.verificationFailed = false; }
+    constructor() { super(); this.steps = []; this.boundaries = []; this.startActionId = ''; this.fallbackFocusId = ''; this.waiting = false; this.missing = false; this.linked = false; }
     get committedOpen() { return this.openState.read(this.open, this.defaultOpen, () => false); }
     get committedStep() { const id = this.stepState.read(this.stepId, this.defaultStepId, () => this.steps[0]?.id ?? ''); const step = this.steps.find(step => step.id === id); if (!step)
         throw new TypeError('Coach mark requires a valid step'); return step; }
-    private route = () => { this.generation++; this.waiting = false; this.verificationFailed = false; this.stop('route-change'); this.requestUpdate(); };
+    private route = () => { this.generation++; this.waiting = false; this.stop('route-change'); this.requestUpdate(); };
     private resize = () => this.position();
     override connectedCallback() { super.connectedCallback(); this.ownerDocument.defaultView!.addEventListener('popstate', this.route); this.ownerDocument.defaultView!.addEventListener('resize', this.resize); this.ownerDocument.addEventListener('scroll', this.resize, true); this.observer = new MutationObserver(() => { if (this.committedOpen && this.nativeTarget && !this.nativeTarget.isConnected) {
         this.clear();
@@ -75,20 +74,16 @@ export class CoachMark extends KrdsElement {
             await Promise.resolve();
             if (generation !== this.generation || !this.isConnected || !this.committedOpen)
                 return;
-            const accepted = await this.onTargetAction({ stepId: step.id, targetId: step.targetId });
+            const accepted = await hostAccepted(() => this.onTargetAction?.({ stepId: step.id, targetId: step.targetId }));
             if (!this.isConnected || generation !== this.generation || !this.committedOpen || this.committedStep.id !== step.id)
                 return;
-            if (accepted === true) {
+            if (accepted) {
                 const index = this.steps.findIndex(item => item.id === step.id);
                 if (index === this.steps.length - 1)
                     this.stop('finish');
                 else
                     this.change(index + 1, 'target-action');
             }
-        }
-        catch {
-            if (generation === this.generation)
-                this.verificationFailed = true;
         }
         finally {
             if (generation === this.generation) {
@@ -129,7 +124,6 @@ export class CoachMark extends KrdsElement {
             this.nativeTarget = nativeTarget;
             this.boundary = boundary;
             this.presentStepId = step.id;
-            this.verificationFailed = false;
             nativeTarget.addEventListener('click', this.targetAction);
             nativeTarget.scrollIntoView({ block: 'nearest' });
         }
@@ -148,7 +142,7 @@ export class CoachMark extends KrdsElement {
         const index = this.steps.findIndex(item => item.id === step.id);
         const titleId = `${this.uid}-title`;
         return html`${ready ? html`<div data-krds-component="coach-mark" data-krds-part="spotlight" data-krds-state="" part="spotlight" aria-hidden="true"></div>` : ''}<div data-krds-component="coach-mark" data-krds-part="popover" data-krds-state=${!ready ? 'missing-target' : this.waiting ? 'waiting' : ''} part="popover" role="region" aria-labelledby=${titleId} style=${ifDefined(inline ? 'position:static' : undefined)} @keydown=${(event: KeyboardEvent) => { if (ready && event.key === 'Escape' && !event.isComposing)
-            this.stop(); }}><h3 data-krds-component="coach-mark" data-krds-part="title" data-krds-state="" part="title" id=${titleId} tabindex="-1">${step.title}</h3><p data-krds-component="coach-mark" data-krds-part="instruction" data-krds-state="" part="instruction">${ready ? step.instruction : '대상을 찾을 수 없습니다. 화면을 확인한 후 다시 시작하세요.'}</p><p data-krds-component="coach-mark" data-krds-part="position" data-krds-state="" part="position">${index + 1} / ${this.steps.length}</p>${ready && step.requiresAction ? html `<p role="status">${this.waiting ? '작업 확인 중' : this.verificationFailed ? '작업 확인에 실패했습니다. 다시 시도하세요.' : '대상에서 작업을 완료하세요'}</p>` : ''}<div data-krds-component="coach-mark" data-krds-part="actions" data-krds-state="" part="actions"><button data-krds-component="coach-mark" data-krds-part="stop" data-krds-state="" part="stop" type="button" @click=${() => this.stop()}>그만보기</button><button data-krds-component="coach-mark" data-krds-part="previous" data-krds-state="" part="previous" type="button" ?hidden=${index <= 0} ?disabled=${!ready} @click=${() => this.change(index - 1, 'previous')}>이전</button><button data-krds-component="coach-mark" data-krds-part="next" data-krds-state="" part="next" type="button" ?disabled=${!ready || !!step.requiresAction} @click=${() => index === this.steps.length - 1 ? this.stop('finish') : this.change(index + 1, 'next')}>${this.steps.length === 1 ? '확인' : index === this.steps.length - 1 ? '마치기' : '다음'}</button></div></div>`;
+            this.stop(); }}><h3 data-krds-component="coach-mark" data-krds-part="title" data-krds-state="" part="title" id=${titleId} tabindex="-1">${step.title}</h3><p data-krds-component="coach-mark" data-krds-part="instruction" data-krds-state="" part="instruction">${ready ? step.instruction : '대상을 찾을 수 없습니다. 화면을 확인한 후 다시 시작하세요.'}</p><p data-krds-component="coach-mark" data-krds-part="position" data-krds-state="" part="position">${index + 1} / ${this.steps.length}</p>${ready && step.requiresAction ? html `<p role="status">${this.waiting ? '작업 확인 중' : '대상에서 작업을 완료하세요'}</p>` : ''}<div data-krds-component="coach-mark" data-krds-part="actions" data-krds-state="" part="actions"><button data-krds-component="coach-mark" data-krds-part="stop" data-krds-state="" part="stop" type="button" @click=${() => this.stop()}>그만보기</button><button data-krds-component="coach-mark" data-krds-part="previous" data-krds-state="" part="previous" type="button" ?hidden=${index <= 0} ?disabled=${!ready} @click=${() => this.change(index - 1, 'previous')}>이전</button><button data-krds-component="coach-mark" data-krds-part="next" data-krds-state="" part="next" type="button" ?disabled=${!ready || !!step.requiresAction} @click=${() => index === this.steps.length - 1 ? this.stop('finish') : this.change(index + 1, 'next')}>${this.steps.length === 1 ? '확인' : index === this.steps.length - 1 ? '마치기' : '다음'}</button></div></div>`;
     }
     private position() { const popup = this.boundary?.querySelector<HTMLElement>('[part="root"]'); if (!popup || !this.nativeTarget)
         return; const rect = this.nativeTarget.getBoundingClientRect(); const spotlight = popup.querySelector<HTMLElement>('[part="spotlight"]'); if (spotlight) { spotlight.style.left = `${rect.left}px`; spotlight.style.top = `${rect.top}px`; spotlight.style.width = `${rect.width}px`; spotlight.style.height = `${rect.height}px`; } const view = this.ownerDocument.defaultView!; let ancestor: Element | null = this.nativeTarget; while (ancestor && !ancestor.matches('dialog:modal')) ancestor = composedParent(ancestor); if (ancestor) { popup.style.position = 'static'; popup.style.maxInlineSize = '100%'; popup.style.maxBlockSize = 'none'; popup.style.overflow = 'visible'; popup.style.left = 'auto'; popup.style.top = 'auto'; return; } popup.style.position = 'fixed'; popup.style.maxInlineSize = 'min(24rem,calc(100vw - 16px))'; popup.style.maxBlockSize = 'calc(100dvh - 16px)'; popup.style.overflow = 'auto'; popup.style.zIndex = '1000'; const below = Math.max(0, view.innerHeight - rect.bottom - 16); const above = Math.max(0, rect.top - 16); const placeBelow = below >= 160 || below >= above; popup.style.maxBlockSize = `${Math.max(1, placeBelow ? below : above)}px`; const content = popup.querySelector<HTMLElement>('[part="popover"]'); if (content) { content.style.maxBlockSize = popup.style.maxBlockSize; content.style.boxSizing = 'border-box'; } const box = popup.getBoundingClientRect(); popup.style.left = `${Math.max(8, Math.min(rect.left, view.innerWidth - box.width - 8))}px`; popup.style.top = `${placeBelow ? rect.bottom + 8 : Math.max(8, rect.top - box.height - 8)}px`; }

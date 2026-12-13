@@ -3,7 +3,7 @@ import { render } from '@solidjs/web';
 import { Pagination } from '../src/components/pagination';
 const cleanups: (() => void)[] = [];
 afterEach(() => { cleanups.splice(0).forEach(cleanup => cleanup()); });
-function mount(page: number) { const host = document.createElement('div'); document.body.append(host); const dispose = render(() => <Pagination variant="direct-page" defaultPage={page} pageCount={3} hrefForPage={n => `#page-${n}`}/>, host); cleanups.push(() => { dispose(); host.remove(); }); return host; }
+function mount(page: number, pageCount = 3) { const host = document.createElement('div'); document.body.append(host); const dispose = render(() => <Pagination variant="direct-page" defaultPage={page} pageCount={pageCount} hrefForPage={n => `#page-${n}`}/>, host); cleanups.push(() => { dispose(); host.remove(); }); return host; }
 // KRDS component_03_06: prev/next stay rendered and turn disabled at the boundary (markup guide L1533-1541, example L1458);
 // direct-page keeps the number list and follows previous, list, next, input, total, go (L969, L1316).
 const facts = (root: ParentNode) => {
@@ -24,3 +24,7 @@ test('Pagination names number links as pages and the last one as the last page',
   expect(names(mount(1))).toEqual([['2', '페이지 2'], ['3', '마지막 페이지, 3']]);
   expect(names(mount(3))).toEqual([['1', '페이지 1'], ['2', '페이지 2']]);
 });
+// KRDS component_03_06 L1461-1474: the guide's example shows page 4 of 99 as 1 to 8, an ellipsis and 99.
+const items = (root: ParentNode) => [...root.querySelectorAll('[data-krds-component="pagination"][data-krds-part="item"]')].map(item => item.textContent);
+const guideExample = ['1', '2', '3', '4', '5', '6', '7', '8', '…', '99'];
+test('Pagination shows page 4 of 99 the way the KRDS guide example does', () => expect(items(mount(4, 99))).toEqual(guideExample));

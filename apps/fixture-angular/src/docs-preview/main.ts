@@ -3,12 +3,11 @@ import { PreviewApplication, selectedExample } from './app';
 import { createPreviewHost } from '../../../../tools/docs-previews/host';
 
 const root = document.querySelector<HTMLElement>('docs-preview')!;
-if (!selectedExample()) {
-  // Unknown or excluded identities are rejected before any renderer or transport starts.
+const host = createPreviewHost({ framework: 'angular', root });
+if (!host || !selectedExample()) {
   root.textContent = '지원하지 않는 예제입니다.';
-  try { createPreviewHost({ framework: 'angular', root }).error('Unknown Angular component or example'); } catch { /* invalid identity: nothing to announce */ }
+  host?.error('Unknown Angular component or example');
 } else {
-  const host = createPreviewHost({ framework: 'angular', root });
   bootstrapApplication(PreviewApplication)
     .then(app => {
       host.ready();

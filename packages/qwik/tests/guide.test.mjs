@@ -53,6 +53,31 @@ test('Pagination names page links and lists at most 11 items on a wide screen an
   }
 });
 
+// KRDS component_03_06 L1461-1474: the guide's example shows page 4 of 99 as 1 to 8, an ellipsis and 99.
+test('Pagination shows page 4 of 99 the way the KRDS guide example does', async () => {
+  const { page, close } = await open('pagination-example', 1280);
+  try { assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('[data-krds-component="pagination"][data-krds-part="item"]')].map(item => item.textContent)), ['1', '2', '3', '4', '5', '6', '7', '8', '…', '99']); }
+  finally { await close(); }
+});
+
+// KRDS component_08_05 L1203-1206, L1239-1246: a click toggles the tooltip only on a touch interface; a mouse shows it on hover and hides it on leave.
+test('Tooltip with touchToggle stays open when a mouse clicks its trigger, and a touch tap toggles it', async () => {
+  const { page, close } = await open('tooltip-touch-toggle', 1280);
+  try {
+    const trigger = page.getByRole('button', { name: '신청 도움말', exact: true }), shown = () => page.locator('[role="tooltip"]').evaluate(popup => !popup.hidden);
+    const settled = expected => page.waitForFunction(expected => !document.querySelector('[role="tooltip"]').hidden === expected, expected, { timeout: 3000 }).catch(() => {});
+    const tap = () => trigger.evaluate(node => { node.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', bubbles: true, composed: true })); node.click(); });
+    await trigger.hover(); await settled(true);
+    assert.equal(await shown(), true, 'a mouse hover');
+    await trigger.click(); await page.waitForTimeout(300);
+    assert.equal(await shown(), true, 'a mouse click after hovering');
+    await tap(); await settled(false);
+    assert.equal(await shown(), false, 'a touch tap');
+    await tap(); await settled(true);
+    assert.equal(await shown(), true, 'a second touch tap');
+  } finally { await close(); }
+});
+
 test('Footer renders link ids as data only: a link repeated in the utility and policy lists does not duplicate a DOM id', async () => {
   const { page, close } = await open('footer', 1280);
   try {

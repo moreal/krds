@@ -73,7 +73,6 @@ title: 'Checkbox'
 | --- | --- |
 | `root` | `checked`, `unchecked`, `mixed`, `disabled`, `invalid` |
 | `control` | `checked`, `unchecked`, `mixed`, `disabled`, `invalid` |
-| `indicator` | `checked`, `unchecked`, `mixed`, `disabled`, `invalid` |
 | `label` | 없음 |
 | `legend` | 없음 |
 | `help` | 없음 |

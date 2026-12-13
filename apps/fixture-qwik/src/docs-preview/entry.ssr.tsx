@@ -1,4 +1,3 @@
-// Build-time only: selects the native component$ for an explicit identity and prerenders it with the actual client manifest.
 import { renderToString } from '@builder.io/qwik/server';
 import { manifest } from '@qwik-client-manifest';
 import { examples } from './examples';

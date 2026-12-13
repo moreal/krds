@@ -10,4 +10,4 @@ export function Checkbox({ checked, defaultChecked, onCheckedChange, indetermina
     state.commit(next);
     onCheckedChange?.({ checked: next });
 } if (state.controlled)
-    reconcile(); }}/><label {...part('checkbox', 'label')} htmlFor={id}>{label}<span {...part('checkbox', 'indicator', token)} aria-hidden="true"/></label></div>; }
+    reconcile(); }}/><label {...part('checkbox', 'label')} htmlFor={id}>{label}</label></div>; }

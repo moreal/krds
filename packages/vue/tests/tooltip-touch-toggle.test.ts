@@ -1,0 +1,22 @@
+import { afterEach, expect, test } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { createApp, h, nextTick } from 'vue';
+import { Tooltip } from '../src/index';
+const cleanup: (() => void)[] = [];
+afterEach(() => { for (const callback of cleanup.splice(0)) callback(); });
+const settle = async () => { await nextTick(); await new Promise(resolve => setTimeout(resolve, 20)); };
+
+// KRDS component_08_05 L1203-1206, L1239-1246: a click toggles the tooltip only on a touch interface; a mouse shows it on hover and hides it on leave.
+test('Tooltip with touchToggle stays open when a mouse clicks its trigger, and a touch tap toggles it', async () => {
+  const host = document.createElement('div'); document.body.append(host);
+  const app = createApp({ render: () => h(Tooltip, { touchToggle: true, text: '신청 도움말을 엽니다', triggerLabel: '신청 도움말', triggerId: 'help-trigger', textId: 'help-tooltip' }) }); app.mount(host);
+  cleanup.push(() => { app.unmount(); host.remove(); }); await nextTick();
+  const trigger = host.querySelector('button')!, popup = host.querySelector<HTMLElement>('[role="tooltip"]')!;
+  const tap = async () => { trigger.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', bubbles: true, composed: true })); trigger.click(); await settle(); };
+  await userEvent.click(trigger); await settle();
+  expect(popup.hidden, 'a mouse click after hovering').toBe(false);
+  await tap();
+  expect(popup.hidden, 'a touch tap').toBe(true);
+  await tap();
+  expect(popup.hidden, 'a second touch tap').toBe(false);
+});

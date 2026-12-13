@@ -1,6 +1,6 @@
 import {guardNativeLinkRequest,nativeLinkRequest}from '../../internal/native-link';
 import { $, component$, useSignal, Slot, useId, useComputed$, useVisibleTask$, useTask$, type JSXChildren, type QRL } from '@builder.io/qwik';
-import type { PaginationContract } from '@unofficial-krds/contracts';
+import { pageWindow, type PaginationContract } from '@unofficial-krds/contracts';
 import { owned, states, safeRel, useField, useReset, useNarrow, usable, focusTarget, restore, ignoredKey, type NativeContract } from '../../internal/catalog';
 const PageLink = component$<{
     number: number;
@@ -14,16 +14,6 @@ const PageLink = component$<{
     }) => void>;
 }>(p => { const href = useSignal(p.hrefTemplate?.replace('{page}', String(p.number)) ?? `/local/results?page=${p.number}`); useTask$(async ({ track, cleanup }) => {let active=true;cleanup(()=>active=false);const page=track(()=>p.number),template=track(()=>p.hrefTemplate),format=track(()=>p.hrefForPage$);const next=format?await format(page):template?.replace('{page}',String(page))??`/local/results?page=${page}`;if(active)href.value=next;}); return <a {...owned('pagination', p.label === '다음' ? 'next' : p.label === '이전' ? 'previous' : 'link', p.number === p.page ? 'current' : '')} href={p.number === p.page ? undefined : href.value} aria-current={p.number === p.page ? 'page' : undefined} aria-label={p.label || p.number === p.page ? undefined : p.last ? `마지막 페이지, ${p.number}` : `페이지 ${p.number}`} tabIndex={p.number === p.page ? -1 : undefined} rel={p.label === '다음' ? 'next' : p.label === '이전' ? 'prev' : undefined} data-krds-native-request={p.onPageChange$ ? 'true' : undefined} onClick$={[guardNativeLinkRequest,$((event:MouseEvent) => { if (p.number !== p.page && nativeLinkRequest(event))
     return p.onPageChange$?.({ page: p.number }); })]}>{p.label ?? p.number}</a>; });
-type PageWindowItem = number | 'start-gap' | 'end-gap';
-function pageWindow(total: number, current: number, narrow: boolean): PageWindowItem[] {
-    const budget = narrow ? 7 : 11;
-    if (total <= budget) return Array.from({ length: total }, (_, index) => index + 1);
-    const radius = narrow ? 1 : 3;
-    let first = Math.max(2, current - radius), last = Math.min(total - 1, current + radius);
-    const size = () => 2 + last - first + 1 + Number(first > 2) + Number(last < total - 1);
-    while (size() < budget) { if (first > 2) first--; else if (last < total - 1) last++; else break; }
-    return [1, ...(first > 2 ? ['start-gap' as const] : []), ...Array.from({ length: last - first + 1 }, (_, index) => first + index), ...(last < total - 1 ? ['end-gap' as const] : []), total];
-}
 export type PaginationProps = NativeContract<PaginationContract & {
     hrefTemplate?: string;
 }>;

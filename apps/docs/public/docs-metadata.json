@@ -4571,8 +4571,8 @@
     {
       "sourcePath": "specs/components/native-select.md",
       "outputPath": "sources/specs/components/native-select.md.txt",
-      "bytes": 4515,
-      "sha256": "9d030a7311a120d1a75729ef437590d21d4e524964d9e04c09aa3693cdde0b22"
+      "bytes": 4487,
+      "sha256": "285d3f4aea3ac7c88701de1ece219b2297d55c2e44c44d02fe4c1b2eb9bcb94c"
     },
     {
       "sourcePath": "specs/components/text-input.md",
@@ -4589,8 +4589,8 @@
     {
       "sourcePath": "specs/components/radio-group.md",
       "outputPath": "sources/specs/components/radio-group.md.txt",
-      "bytes": 29055,
-      "sha256": "86e629027efa3b15387c692efcbe0c311930419e83f481b4204fd28ed2926d73"
+      "bytes": 29044,
+      "sha256": "fd054dedc9fcdeae901a45cd2789ea8c867572ea62e53283899ad253bb8de2c6"
     },
     {
       "sourcePath": "specs/components/modal.md",
@@ -4643,8 +4643,8 @@
     {
       "sourcePath": "specs/components/critical-alert.md",
       "outputPath": "sources/specs/components/critical-alert.md.txt",
-      "bytes": 21773,
-      "sha256": "7f6876a803ebaacddae422e55b3da18f22a341d0441cd87fdda1d99e4abb0eb7"
+      "bytes": 21767,
+      "sha256": "51ef0b0eb690a8148941f053a8051e09638e4abf7bbed876926ed379c270a04d"
     },
     {
       "sourcePath": "specs/components/calendar.md",
@@ -4721,8 +4721,8 @@
     {
       "sourcePath": "specs/components/checkbox.md",
       "outputPath": "sources/specs/components/checkbox.md.txt",
-      "bytes": 24963,
-      "sha256": "b0b0ab98dde870b9d2f41c8eda5afe7a16a8a53badf777b8bb0b74b70249526a"
+      "bytes": 24952,
+      "sha256": "5ad245b94c54e70d18c2b136c93e080dc68b3f60871771dfd296867e2b2b3679"
     },
     {
       "sourcePath": "specs/components/tag.md",
@@ -4733,8 +4733,8 @@
     {
       "sourcePath": "specs/components/switch.md",
       "outputPath": "sources/specs/components/switch.md.txt",
-      "bytes": 23518,
-      "sha256": "1e2ab75ea26c3a3a02580dcd141e3d6fa4d4bdf7a13611c986e830f6b7c5d2a3"
+      "bytes": 23491,
+      "sha256": "9c7759d4785bcc96e42d152556ce238591f16d0e9679c3525bc9dfd6e61b30fb"
     },
     {
       "sourcePath": "specs/components/step-indicator.md",
@@ -9811,8 +9811,8 @@
     },
     {
       "path": "packages/contracts/src/full-catalog.ts",
-      "bytes": 57278,
-      "sha256": "0bb8a1128bab7a210427d3c0642c660d96031fe173c597170a9eac8d95e86738"
+      "bytes": 56737,
+      "sha256": "3e6b2afdb3a078fb79add49cb4884c1e2079e5452243973993f3f3a920eff968"
     },
     {
       "path": "packages/contracts/src/types.ts",
@@ -9821,8 +9821,8 @@
     },
     {
       "path": "packages/styles/src/parts.json",
-      "bytes": 34939,
-      "sha256": "3e60812e2976d0b78831509c84571f37bff0ca4413b8245d7306adcd441be0da"
+      "bytes": 34345,
+      "sha256": "908e523aac287c2e4e612651d6a5aa5f231049a23f50876830192e0cbc3f2f4d"
     },
     {
       "path": "packages/react/package.json",
@@ -10636,8 +10636,8 @@
     },
     {
       "path": "specs/components/critical-alert.md",
-      "bytes": 21773,
-      "sha256": "7f6876a803ebaacddae422e55b3da18f22a341d0441cd87fdda1d99e4abb0eb7"
+      "bytes": 21767,
+      "sha256": "51ef0b0eb690a8148941f053a8051e09638e4abf7bbed876926ed379c270a04d"
     },
     {
       "path": "catalog/component-guides/critical-alert.json",
@@ -10861,8 +10861,8 @@
     },
     {
       "path": "specs/components/radio-group.md",
-      "bytes": 29055,
-      "sha256": "86e629027efa3b15387c692efcbe0c311930419e83f481b4204fd28ed2926d73"
+      "bytes": 29044,
+      "sha256": "fd054dedc9fcdeae901a45cd2789ea8c867572ea62e53283899ad253bb8de2c6"
     },
     {
       "path": "catalog/component-guides/radio-group.json",
@@ -10876,8 +10876,8 @@
     },
     {
       "path": "specs/components/checkbox.md",
-      "bytes": 24963,
-      "sha256": "b0b0ab98dde870b9d2f41c8eda5afe7a16a8a53badf777b8bb0b74b70249526a"
+      "bytes": 24952,
+      "sha256": "5ad245b94c54e70d18c2b136c93e080dc68b3f60871771dfd296867e2b2b3679"
     },
     {
       "path": "catalog/component-guides/checkbox.json",
@@ -10891,8 +10891,8 @@
     },
     {
       "path": "specs/components/native-select.md",
-      "bytes": 4515,
-      "sha256": "9d030a7311a120d1a75729ef437590d21d4e524964d9e04c09aa3693cdde0b22"
+      "bytes": 4487,
+      "sha256": "285d3f4aea3ac7c88701de1ece219b2297d55c2e44c44d02fe4c1b2eb9bcb94c"
     },
     {
       "path": "catalog/component-guides/native-select.json",
@@ -10921,8 +10921,8 @@
     },
     {
       "path": "specs/components/switch.md",
-      "bytes": 23518,
-      "sha256": "1e2ab75ea26c3a3a02580dcd141e3d6fa4d4bdf7a13611c986e830f6b7c5d2a3"
+      "bytes": 23491,
+      "sha256": "9c7759d4785bcc96e42d152556ce238591f16d0e9679c3525bc9dfd6e61b30fb"
     },
     {
       "path": "catalog/component-guides/switch.json",

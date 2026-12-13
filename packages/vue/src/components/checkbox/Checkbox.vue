@@ -42,7 +42,7 @@ useNativeReset(control, state.reset, sync);
 <template>
 <div data-krds-part="root" :data-krds-state="tokens" :data-krds-appearance="appearance??'default'" :data-krds-size="size??'medium'" data-krds-component="checkbox">
 <input :id="id" ref="control" type="checkbox" data-krds-part="control" data-krds-state="" :checked="state.value.value" :name="name" :form="form" :value="value??'on'" :disabled="disabled" :required="required" :aria-invalid="invalid||undefined" :aria-describedby="[helpId,invalid?errorId:undefined].filter(Boolean).join(' ')||undefined" @change="change" data-krds-component="checkbox"/>
-<label :for="id" data-krds-part="label" data-krds-component="checkbox" data-krds-state=""><slot>{{label}}</slot><span data-krds-part="indicator" :data-krds-state="mark" aria-hidden="true" data-krds-component="checkbox"></span></label>
+<label :for="id" data-krds-part="label" data-krds-component="checkbox" data-krds-state=""><slot>{{label}}</slot></label>
 <slot name="help"/>
 <slot name="error"/>
 </div>

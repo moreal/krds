@@ -1,9 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { expect, test } from 'vitest';
+import { page } from 'vitest/browser';
 import { Pagination } from '../src/lib/components/pagination/pagination';
-function mount(page: number) {
+function mount(page: number, pageCount = 3) {
   const fixture = TestBed.createComponent(Pagination);
-  fixture.componentRef.setInput('variant', 'direct-page'); fixture.componentRef.setInput('defaultPage', page); fixture.componentRef.setInput('pageCount', 3); fixture.componentRef.setInput('hrefForPage', (n: number) => `#page-${n}`);
+  fixture.componentRef.setInput('variant', 'direct-page'); fixture.componentRef.setInput('defaultPage', page); fixture.componentRef.setInput('pageCount', pageCount); fixture.componentRef.setInput('hrefForPage', (n: number) => `#page-${n}`);
   fixture.detectChanges(); document.body.append(fixture.nativeElement);
   return fixture;
 }
@@ -32,4 +33,13 @@ test('Pagination names number links as pages and the last one as the last page',
     try { expect(names(fixture.nativeElement as HTMLElement)).toEqual(expected); }
     finally { fixture.destroy(); (fixture.nativeElement as HTMLElement).remove(); }
   }
+});
+// KRDS component_03_06 L1461-1474: the guide's example shows page 4 of 99 as 1 to 8, an ellipsis and 99.
+const items = (root: ParentNode) => [...root.querySelectorAll('[data-krds-component="pagination"][data-krds-part="item"]')].map(item => item.textContent);
+const guideExample = ['1', '2', '3', '4', '5', '6', '7', '8', '…', '99'];
+test('Pagination shows page 4 of 99 the way the KRDS guide example does', async () => {
+  await page.viewport(1280, 800);
+  const fixture = mount(4, 99);
+  try { expect(items(fixture.nativeElement as HTMLElement)).toEqual(guideExample); }
+  finally { fixture.destroy(); (fixture.nativeElement as HTMLElement).remove(); }
 });

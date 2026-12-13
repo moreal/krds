@@ -1,5 +1,5 @@
 import { For, Show, createEffect, createMemo, createSignal, createUniqueId, onSettled, untrack } from 'solid-js';
-import type { PaginationContract } from '@unofficial-krds/contracts';
+import { pageWindow, type PaginationContract } from '@unofficial-krds/contracts';
 import { owned, stateValue, focusTarget, ignoredKey, resetField, settleThenNotify } from '../../internal/catalog';
 import { narrowViewport } from '../../internal/panel';
 
@@ -35,19 +35,7 @@ export function Pagination(props: PaginationProps) {
     if (number < 1 || number > props.pageCount || number === page.read()) { event.preventDefault(); return; }
     if (props.onPageChange) { event.preventDefault(); page.request(number); }
   };
-  const numbers = createMemo<(number | 'start-gap' | 'end-gap')[]>(() => {
-    const total = props.pageCount, budget = narrow() ? 7 : 11;
-    if (total <= budget) return Array.from({ length: total }, (_, index) => index + 1);
-    const radius = narrow() ? 1 : 3;
-    let first = Math.max(2, page.read() - radius), last = Math.min(total - 1, page.read() + radius);
-    const size = () => 2 + last - first + 1 + Number(first > 2) + Number(last < total - 1);
-    while (size() < budget) {
-      if (first > 2) first--;
-      else if (last < total - 1) last++;
-      else break;
-    }
-    return [1, ...(first > 2 ? ['start-gap' as const] : []), ...Array.from({ length: last - first + 1 }, (_, index) => first + index), ...(last < total - 1 ? ['end-gap' as const] : []), total];
-  });
+  const numbers = createMemo(() => pageWindow(props.pageCount, page.read(), narrow()));
   return <nav ref={root} {...owned('pagination')} data-krds-variant={props.variant ?? 'number-links'} aria-label={props.variant==='load-more'?'결과 더보기':'페이지 이동'}>
     <Show when={props.variant === 'load-more'} fallback={<>
       <Show when={page.read() > 1} fallback={<a {...owned('pagination', 'previous', 'disabled')} role="link" aria-disabled="true">이전</a>}><a {...owned('pagination', 'previous')} href={props.hrefForPage(page.read() - 1)} rel="prev" onClick={event => request(page.read() - 1, event)}>이전</a></Show>

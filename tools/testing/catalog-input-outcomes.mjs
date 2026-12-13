@@ -20,18 +20,15 @@ export const inputOutcomes={
       const control=input(p,s,'checkbox');await mixed(control,false,true);
       await expect.poll(()=>control.evaluate(node=>{
         const parent=current=>current.assignedSlot??current.parentNode??current.host;
-        const owner=current=>{for(let item=current;item;item=parent(item))if(item.nodeType===1&&item.matches('[data-krds-component="checkbox"][data-krds-part="root"]'))return item;return null;};
-        const root=owner(node);if(!root)return [];
-        const indicators=[];
-        const visit=current=>{if(current.nodeType===1&&current.matches('[data-krds-component="checkbox"][data-krds-part="indicator"]')&&owner(current)===root)indicators.push(current.getAttribute('data-krds-state'));for(const child of (current.shadowRoot??current).childNodes??[])visit(child);};
-        visit(root);return indicators;
-      })).toEqual([expect.stringMatching(/\bmixed\b/)]);
+        for(let item=node;item;item=parent(item))if(item.nodeType===1&&item.matches('[data-krds-component="checkbox"][data-krds-part="root"]'))return item.getAttribute('data-krds-state');
+        return null;
+      })).toMatch(/\bmixed\b/);
       await quiet(d);
     },
     3:async(p,d,{initialState:s})=>{const control=input(p,s,'checkbox');await expect(control).toBeDisabled();expect(await form(control,s.name)).toEqual([]);await quiet(d);},
     4:async(p,d,{initialState:s})=>{const control=input(p,s,'checkbox');await control.click();await mixed(control,true,false);await request(d,'checkedChange',{checked:true});const before=await d.readEvents();await nativeReset(p);await mixed(control,false,true);await events(d,null,before);},
     5:async(p,d,{initialState:s,host:h})=>{const disabled=p.locator(`[id="${h.children.find(c=>c.disabled).id}"]`);await expect(disabled).toBeDisabled();const before=await disabled.isChecked();await input(p,s,'checkbox').click();expect(await disabled.isChecked()).toBe(before);},
-    6:async(p,d,{initialState:s})=>{const control=input(p,s,'checkbox');await control.focus();await expect(control).toBeFocused();expect(await control.evaluate(node=>{const style=getComputedStyle(node);const indicator=node.closest('[data-krds-part="root"]')?.querySelector('[data-krds-part="indicator"]');return style.outlineStyle!=='none'||(indicator&&getComputedStyle(indicator).outlineStyle!=='none');})).toBe(true);await expect(control).toHaveAccessibleName(s.label);},
+    6:async(p,d,{initialState:s})=>{const control=input(p,s,'checkbox');await control.focus();await expect(control).toBeFocused();expect(await control.evaluate(node=>getComputedStyle(node).outlineStyle)).not.toBe('none');await expect(control).toHaveAccessibleName(s.label);},
     7:async(p,d,{initialState:s})=>{const control=input(p,s,'checkbox');await mixed(control,false,true);await control.click();await mixed(control,false,true);expect(await form(control,s.name)).toEqual([]);await request(d,'checkedChange',{checked:true});},
     8:async(p,d,{initialState:s,host:h})=>{const control=input(p,s,'checkbox');await control.click();for(const child of h.children)await expect(p.locator(`[id="${child.id}"]`)).toBeChecked();await request(d,'checkedChange',{checked:true});const before=await d.readEvents();await nativeReset(p);await mixed(control,false,true);for(const child of h.children)await expect(p.locator(`[id="${child.id}"]`)).toBeChecked({checked:child.defaultChecked});await events(d,null,before);},
     9:async(p,d,{initialState:s})=>{const control=input(p,s,'checkbox');await control.click();await request(d,'checkedChange',{checked:!(s.checked??s.defaultChecked??false)});const before=await d.readEvents();const bits=await control.evaluate(n=>({checked:n.checked,indeterminate:n.indeterminate}));await nativeReset(p);await mixed(control,bits.checked,bits.indeterminate);await events(d,null,before);},

@@ -4,6 +4,7 @@ import { TutorialPanel } from '../../src/components/tutorial-panel';
 import { BottomSheet } from '../../src/components/bottom-sheet';
 import { Modal } from '../../src/components/modal';
 import { BackButton } from '../../src/components/back-button';
+import { CoachMark, CoachMarkOutlet } from '../../src/components/coach-mark';
 
 const tasks = [{ id: 'apply', title: '예제 신청하기', steps: [{ id: 'one', title: '이름 입력', targetId: 'applicant-name', instruction: '이름을 입력하세요' }, { id: 'two', title: '신청 저장', targetId: 'save-application', instruction: '저장하세요' }] }];
 export const FileUploadAnatomy = component$(() => <FileUpload label="첨부 서류" name="documents" files={[]} accept=".txt" onFilesChange$={() => {}}/>);
@@ -32,6 +33,18 @@ export const BottomSheetNestedDismissAnatomy = component$(() => {
 export const BackButtonDirtyFallbackAnatomy = component$(() => {
   const log = useSignal<string[]>([]);
   return <><output id="back-log">{log.value.join(',')}</output><BackButton canGoBack={false} fallbackHref="/left.html" dirty={true} requestConfirmation$={() => { log.value = [...log.value, 'asked']; return false; }} onBackRequest$={detail => { log.value = [...log.value, detail.reason]; }}/></>;
+});
+export const BackButtonHostAnswersAnatomy = component$(() => {
+  const log = useSignal<string[]>([]), calls = useSignal(0);
+  return <><output id="back-log">{log.value.join(',')}</output><BackButton canGoBack={true} dirty={true} requestConfirmation$={() => { const call = calls.value++; log.value = [...log.value, 'asked']; if (call === 0) return Promise.reject(new Error('host failed')); if (call === 1) throw new Error('host failed'); return [false, 'yes' as unknown as boolean, true][call - 2]; }} onBackRequest$={detail => { log.value = [...log.value, detail.reason]; }}/></>;
+});
+export const CoachMarkHostAnswersAnatomy = component$(() => {
+  const log = useSignal<string[]>([]), calls = useSignal(0);
+  return <><output id="coach-log">{log.value.join(',')}</output>
+    <CoachMark defaultOpen={true} defaultStepId="one" startActionId="coach-start" steps={[{ id: 'one', title: '첫 단계', targetId: 'coach-target', instruction: '저장하세요', requiresAction: true }, { id: 'two', title: '둘째 단계', targetId: 'coach-target', instruction: '끝' }]} boundaries={[{ targetId: 'coach-target', insertionBoundaryId: 'coach-target-after' }]}
+      onTargetAction$={() => { const call = calls.value++; log.value = [...log.value, 'asked']; if (call === 0) return Promise.reject(new Error('host failed')); if (call === 1) throw new Error('host failed'); return [false, 'yes' as unknown as boolean, true][call - 2]; }} onStepChange$={detail => { log.value = [...log.value, `${detail.id}:${detail.reason}`]; }}>
+      <button id="coach-target" type="button">저장</button><div id="coach-target-after"><CoachMarkOutlet targetId="coach-target"/></div>
+    </CoachMark><button id="coach-start" type="button">시작</button></>;
 });
 export const BackButtonDirtyFallbackBuiltInAnatomy = component$(() => {
   const log = useSignal<string[]>([]);

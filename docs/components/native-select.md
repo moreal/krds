@@ -71,7 +71,6 @@ title: 'Select'
 | `control` | `disabled`, `invalid` |
 | `hint` | 없음 |
 | `error` | 없음 |
-| `icon` | 없음 |
 
 ```css
 [data-krds-component="native-select"][data-krds-part="root"] { /* ... */ }

@@ -39,10 +39,7 @@ useNativeReset(control, state.reset, sync);
 <template>
 <div data-krds-part="root" :data-krds-state="disabled?'disabled':state.value.value?'checked':'unchecked'" :data-krds-size="size??'medium'" data-krds-component="switch">
 <input ref="control" :id="id" type="checkbox" role="switch" data-krds-part="control" data-krds-state="" :checked="state.value.value" :aria-checked="state.value.value" :name="name" :form="form" :value="value??'on'" :disabled="disabled" :required="required" :aria-invalid="invalid||undefined" :aria-describedby="[helpId,invalid?errorId:undefined].filter(Boolean).join(' ')||undefined" @change="change" data-krds-component="switch"/>
-<label :for="id" data-krds-part="label" data-krds-component="switch" data-krds-state="">{{label}}<span data-krds-part="track" data-krds-state="" aria-hidden="true" data-krds-component="switch">
-<span data-krds-part="handle" data-krds-state="" data-krds-component="switch"/>
-</span>
-</label>
+<label :for="id" data-krds-part="label" data-krds-component="switch" data-krds-state="">{{label}}</label>
 <slot name="help"/>
 </div>
 </template>

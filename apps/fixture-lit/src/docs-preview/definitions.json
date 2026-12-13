@@ -18,11 +18,11 @@
           "symbolOrBranch": "builders.accessible-media",
           "ranges": [
             {
-              "start": 18399,
-              "end": 18423,
+              "start": 17582,
+              "end": 17606,
               "sha256": "34a65aeff6aca143af6dd9c9968678c2bdd9e674f66ae8111981f3a6f4f9e26a",
-              "startLine": 267,
-              "endLine": 267
+              "startLine": 259,
+              "endLine": 259
             }
           ]
         },
@@ -72,11 +72,11 @@
           "symbolOrBranch": "builders.accordion",
           "ranges": [
             {
-              "start": 3621,
-              "end": 3801,
+              "start": 3264,
+              "end": 3444,
               "sha256": "63ccaf3097ca64e7a22a0944ef7a5a553c7093478403e6564be50378f928ed72",
-              "startLine": 46,
-              "endLine": 48
+              "startLine": 43,
+              "endLine": 45
             }
           ]
         },
@@ -126,11 +126,11 @@
           "symbolOrBranch": "builders.back-button",
           "ranges": [
             {
-              "start": 3803,
-              "end": 4214,
-              "sha256": "c37be581b6a3a627c75e031607799366ec57557bf41046d05a1c364f8470b072",
-              "startLine": 49,
-              "endLine": 55
+              "start": 3446,
+              "end": 3764,
+              "sha256": "167401d89dcd2f1c0c98457d4b2ca88d46534be4f798666e9f847a34048e266a",
+              "startLine": 46,
+              "endLine": 51
             }
           ]
         },
@@ -180,11 +180,11 @@
           "symbolOrBranch": "builders.badge",
           "ranges": [
             {
-              "start": 18425,
-              "end": 18436,
+              "start": 17608,
+              "end": 17619,
               "sha256": "f9a4e7b9f12fa6f0ad4ce8365d4bc37e0e102fe0ba1af1db1b0912030797e934",
-              "startLine": 268,
-              "endLine": 268
+              "startLine": 260,
+              "endLine": 260
             }
           ]
         },
@@ -234,11 +234,11 @@
           "symbolOrBranch": "builders.bottom-sheet",
           "ranges": [
             {
-              "start": 4216,
-              "end": 5080,
+              "start": 3766,
+              "end": 4630,
               "sha256": "67a7c762e388def926faf39af0826ead86c51196944a046a5f6ce3b4b971ea73",
-              "startLine": 56,
-              "endLine": 64
+              "startLine": 52,
+              "endLine": 60
             }
           ]
         },
@@ -288,11 +288,11 @@
           "symbolOrBranch": "builders.breadcrumb",
           "ranges": [
             {
-              "start": 18438,
-              "end": 18454,
+              "start": 17621,
+              "end": 17637,
               "sha256": "e02fac8b53e686bfbf833ca05d0d10db9415805c2349ad4b2008ac32626bf701",
-              "startLine": 269,
-              "endLine": 269
+              "startLine": 261,
+              "endLine": 261
             }
           ]
         },
@@ -342,11 +342,11 @@
           "symbolOrBranch": "builders.button",
           "ranges": [
             {
-              "start": 3453,
-              "end": 3619,
+              "start": 3096,
+              "end": 3262,
               "sha256": "3b171d5e8b0f10654bd67c541398de4d5d5b3ae47f891fcf43de9e8410cb5626",
-              "startLine": 42,
-              "endLine": 45
+              "startLine": 39,
+              "endLine": 42
             }
           ]
         },
@@ -396,11 +396,11 @@
           "symbolOrBranch": "builders.calendar",
           "ranges": [
             {
-              "start": 5082,
-              "end": 5318,
+              "start": 4632,
+              "end": 4868,
               "sha256": "6e90cb17f43d4605b947a4d765bd3783783949bc7923a2f3467b687273a900a5",
-              "startLine": 65,
-              "endLine": 69
+              "startLine": 61,
+              "endLine": 65
             }
           ]
         },
@@ -450,11 +450,11 @@
           "symbolOrBranch": "builders.carousel",
           "ranges": [
             {
-              "start": 5320,
-              "end": 5721,
-              "sha256": "4a16ee0a02120baa253d863321d3fa5c4dbb66ca3c6c92e525335d2043995a88",
-              "startLine": 70,
-              "endLine": 75
+              "start": 4870,
+              "end": 5177,
+              "sha256": "6136e0b93438ce224c1e407155c12732adafe206cec5a218069b384c38cff2c5",
+              "startLine": 66,
+              "endLine": 70
             }
           ]
         },
@@ -504,18 +504,18 @@
           "symbolOrBranch": "builders.checkbox",
           "ranges": [
             {
-              "start": 5723,
-              "end": 5746,
+              "start": 5179,
+              "end": 5202,
               "sha256": "fbc6d12c1b9ea3de65a912ad1a0149e230ca99d762a04f93eb7eaff498bf5749",
-              "startLine": 76,
-              "endLine": 76
+              "startLine": 71,
+              "endLine": 71
             },
             {
-              "start": 18940,
-              "end": 20103,
+              "start": 18123,
+              "end": 19286,
               "sha256": "d9e9f1717ba5ddd5e7e3118334c86c117575d2b8404d5b897388053ddce27a3f",
-              "startLine": 280,
-              "endLine": 291
+              "startLine": 272,
+              "endLine": 283
             }
           ]
         },
@@ -565,18 +565,18 @@
           "symbolOrBranch": "builders.coach-mark",
           "ranges": [
             {
-              "start": 5914,
-              "end": 5954,
+              "start": 5370,
+              "end": 5410,
               "sha256": "aba9455283044aaf7c62f76574e80cf4721edf46b0ff869cc10c17e61b20f376",
-              "startLine": 77,
-              "endLine": 77
+              "startLine": 72,
+              "endLine": 72
             },
             {
-              "start": 20104,
-              "end": 22745,
+              "start": 19287,
+              "end": 21928,
               "sha256": "8e126fc45904ac3ef3abb9ccc05502dec46638f511f5d709c2db064842705619",
-              "startLine": 292,
-              "endLine": 319
+              "startLine": 284,
+              "endLine": 311
             }
           ]
         },
@@ -626,11 +626,11 @@
           "symbolOrBranch": "builders.contextual-help",
           "ranges": [
             {
-              "start": 5956,
-              "end": 6169,
+              "start": 5412,
+              "end": 5625,
               "sha256": "c403fe8863ce4574d5ba899263aec82c08806d21446f72f978d7860a42b8dac5",
-              "startLine": 78,
-              "endLine": 80
+              "startLine": 73,
+              "endLine": 75
             }
           ]
         },
@@ -680,11 +680,11 @@
           "symbolOrBranch": "builders.critical-alert",
           "ranges": [
             {
-              "start": 6171,
-              "end": 6193,
+              "start": 5627,
+              "end": 5649,
               "sha256": "c4f637eeeedd7d1b03262305b7ce958abdcc6317b88200a6e8285176b9f7daca",
-              "startLine": 81,
-              "endLine": 81
+              "startLine": 76,
+              "endLine": 76
             }
           ]
         },
@@ -734,11 +734,11 @@
           "symbolOrBranch": "builders.date-input",
           "ranges": [
             {
-              "start": 6195,
-              "end": 6435,
+              "start": 5651,
+              "end": 5891,
               "sha256": "2c94ca4ba025a5741c24b80319e10af34e14c3cf98389a2af1f6c82d1925107d",
-              "startLine": 82,
-              "endLine": 86
+              "startLine": 77,
+              "endLine": 81
             }
           ]
         },
@@ -788,11 +788,11 @@
           "symbolOrBranch": "builders.disclosure",
           "ranges": [
             {
-              "start": 6437,
-              "end": 6637,
+              "start": 5893,
+              "end": 6093,
               "sha256": "88242a9afe79e59b27127f8fb895582d3135cf8e343d765d3d360f36ad71e0c6",
-              "startLine": 87,
-              "endLine": 89
+              "startLine": 82,
+              "endLine": 84
             }
           ]
         },
@@ -842,11 +842,11 @@
           "symbolOrBranch": "builders.fab",
           "ranges": [
             {
-              "start": 6639,
-              "end": 6739,
+              "start": 6095,
+              "end": 6195,
               "sha256": "1ca81c4ae032e31b8256f0bc73afefe629bba50012389a77571748497e5ed4b7",
-              "startLine": 90,
-              "endLine": 92
+              "startLine": 85,
+              "endLine": 87
             }
           ]
         },
@@ -896,11 +896,11 @@
           "symbolOrBranch": "builders.favicon",
           "ranges": [
             {
-              "start": 6741,
-              "end": 6848,
+              "start": 6197,
+              "end": 6304,
               "sha256": "8adfb56fdc2a3a35183c469a76d8535b6ce53258767109c759805522938add46",
-              "startLine": 93,
-              "endLine": 93
+              "startLine": 88,
+              "endLine": 88
             }
           ]
         },
@@ -950,11 +950,11 @@
           "symbolOrBranch": "builders.file-upload",
           "ranges": [
             {
-              "start": 6850,
-              "end": 7313,
+              "start": 6306,
+              "end": 6769,
               "sha256": "a6019b6361c63a2372131dbb49de77ea98d1da557ddcd11e0092da81d6aafe5d",
-              "startLine": 94,
-              "endLine": 98
+              "startLine": 89,
+              "endLine": 93
             }
           ]
         },
@@ -1004,11 +1004,11 @@
           "symbolOrBranch": "builders.footer",
           "ranges": [
             {
-              "start": 7315,
-              "end": 7327,
+              "start": 6771,
+              "end": 6783,
               "sha256": "bc9dfac0e9acfce2e01de37a1275ee17df4d55c21283976d1978e99482bbb782",
-              "startLine": 99,
-              "endLine": 99
+              "startLine": 94,
+              "endLine": 94
             }
           ]
         },
@@ -1058,11 +1058,11 @@
           "symbolOrBranch": "builders.header",
           "ranges": [
             {
-              "start": 7329,
-              "end": 8062,
+              "start": 6785,
+              "end": 7518,
               "sha256": "a6f874786da723901a139586d4b5b0ed76cc5ac05000e1a6fe13c83733961fcf",
-              "startLine": 100,
-              "endLine": 111
+              "startLine": 95,
+              "endLine": 106
             }
           ]
         },
@@ -1112,11 +1112,11 @@
           "symbolOrBranch": "builders.help-panel",
           "ranges": [
             {
-              "start": 8064,
-              "end": 8518,
+              "start": 7520,
+              "end": 7974,
               "sha256": "1f1dba1bda78fef764c54248bb7c37257335ed54f99c34c371104e05ff47221f",
-              "startLine": 112,
-              "endLine": 116
+              "startLine": 107,
+              "endLine": 111
             }
           ]
         },
@@ -1166,11 +1166,11 @@
           "symbolOrBranch": "builders.identifier",
           "ranges": [
             {
-              "start": 8520,
-              "end": 8693,
+              "start": 7976,
+              "end": 8149,
               "sha256": "21fbd2b22876de00a9b9200faed77b1935ae36ea7922fa0a5dfc50163bb980ed",
-              "startLine": 117,
-              "endLine": 120
+              "startLine": 112,
+              "endLine": 115
             }
           ]
         },
@@ -1220,11 +1220,11 @@
           "symbolOrBranch": "builders.image",
           "ranges": [
             {
-              "start": 8695,
-              "end": 9021,
-              "sha256": "8de804ae22dc2193d505b966c68118ea1a623ca1d106d2db82b49c4d8854c613",
-              "startLine": 121,
-              "endLine": 127
+              "start": 8151,
+              "end": 8357,
+              "sha256": "b6c4760711c804890054b470c492bce9c48aad337e80796535b3f176eb99674b",
+              "startLine": 116,
+              "endLine": 121
             }
           ]
         },
@@ -1274,11 +1274,11 @@
           "symbolOrBranch": "builders.in-page-navigation",
           "ranges": [
             {
-              "start": 9023,
-              "end": 10108,
-              "sha256": "07cf0c6ab6e93de9df6b1b342dd906c2830c450e0c3147d786fc1f43ff4c2d36",
-              "startLine": 128,
-              "endLine": 145
+              "start": 8359,
+              "end": 9374,
+              "sha256": "fe2d13496e2e60c29ce36ed0400f7c85285107399802afbb1d226fe960174dcd",
+              "startLine": 122,
+              "endLine": 138
             }
           ]
         },
@@ -1328,11 +1328,11 @@
           "symbolOrBranch": "builders.language-switcher",
           "ranges": [
             {
-              "start": 10110,
-              "end": 10803,
+              "start": 9376,
+              "end": 10069,
               "sha256": "96f4d8bb31db1c80a566d03a315867c65b16e696482e2fbf02d356f3e6dd0a2d",
-              "startLine": 146,
-              "endLine": 150
+              "startLine": 139,
+              "endLine": 143
             }
           ]
         },
@@ -1382,11 +1382,11 @@
           "symbolOrBranch": "builders.link",
           "ranges": [
             {
-              "start": 10805,
-              "end": 10815,
+              "start": 10071,
+              "end": 10081,
               "sha256": "861560bd2bab5ad15897e35c65505fe1701d6d573ad53230593533901330c79e",
-              "startLine": 151,
-              "endLine": 151
+              "startLine": 144,
+              "endLine": 144
             }
           ]
         },
@@ -1436,11 +1436,11 @@
           "symbolOrBranch": "builders.main-menu",
           "ranges": [
             {
-              "start": 10817,
-              "end": 10834,
+              "start": 10083,
+              "end": 10100,
               "sha256": "45e0851501d9be45275226a64f2588444d89dc8cc8801ed8b5a433c1cd922888",
-              "startLine": 152,
-              "endLine": 152
+              "startLine": 145,
+              "endLine": 145
             }
           ]
         },
@@ -1490,11 +1490,11 @@
           "symbolOrBranch": "builders.masthead",
           "ranges": [
             {
-              "start": 10836,
-              "end": 11504,
+              "start": 10102,
+              "end": 10770,
               "sha256": "ed23f6048d7c04176a35a6908b9ef62aa1b30c360a1bdb8f24552bea98235dfe",
-              "startLine": 153,
-              "endLine": 160
+              "startLine": 146,
+              "endLine": 153
             }
           ]
         },
@@ -1544,11 +1544,11 @@
           "symbolOrBranch": "builders.modal",
           "ranges": [
             {
-              "start": 11506,
-              "end": 12166,
+              "start": 10772,
+              "end": 11432,
               "sha256": "ee0edc726946a4485f293f8399017a4d78b5b46c7d37cb92e5b53c8519cce44b",
-              "startLine": 161,
-              "endLine": 170
+              "startLine": 154,
+              "endLine": 163
             }
           ]
         },
@@ -1598,11 +1598,11 @@
           "symbolOrBranch": "builders.native-select",
           "ranges": [
             {
-              "start": 12168,
-              "end": 12460,
+              "start": 11434,
+              "end": 11726,
               "sha256": "dc8dd3bf7302fc60118cd9d4dfad3d25aebada5224765665d5b5d5b32ede001e",
-              "startLine": 171,
-              "endLine": 175
+              "startLine": 164,
+              "endLine": 168
             }
           ]
         },
@@ -1652,11 +1652,11 @@
           "symbolOrBranch": "builders.pagination",
           "ranges": [
             {
-              "start": 12462,
-              "end": 12925,
-              "sha256": "322adfc60a71ce2052c532b1e9471dea46f6e87688602058ff6cc7cfde8c32d3",
-              "startLine": 176,
-              "endLine": 180
+              "start": 11728,
+              "end": 12108,
+              "sha256": "40b14af7c592236a1a8f1d5e1f608c7931b51c24c6287c5188782fd12aa3f671",
+              "startLine": 169,
+              "endLine": 172
             }
           ]
         },
@@ -1706,18 +1706,18 @@
           "symbolOrBranch": "builders.quantity-toggle",
           "ranges": [
             {
-              "start": 5799,
-              "end": 5830,
+              "start": 5255,
+              "end": 5286,
               "sha256": "90abc8cc1063ab0c07ba17c56a7f149b1f120c0d76bb7dda10816f0e41282fe8",
-              "startLine": 76,
-              "endLine": 76
+              "startLine": 71,
+              "endLine": 71
             },
             {
-              "start": 18940,
-              "end": 20103,
+              "start": 18123,
+              "end": 19286,
               "sha256": "d9e9f1717ba5ddd5e7e3118334c86c117575d2b8404d5b897388053ddce27a3f",
-              "startLine": 280,
-              "endLine": 291
+              "startLine": 272,
+              "endLine": 283
             }
           ]
         },
@@ -1767,18 +1767,18 @@
           "symbolOrBranch": "builders.radio-group",
           "ranges": [
             {
-              "start": 5748,
-              "end": 5775,
+              "start": 5204,
+              "end": 5231,
               "sha256": "9a2bb1e2b7a3f80e3eb9ebb3720ece8c5fce308f418f85ade167e60ddbb95cf7",
-              "startLine": 76,
-              "endLine": 76
+              "startLine": 71,
+              "endLine": 71
             },
             {
-              "start": 18940,
-              "end": 20103,
+              "start": 18123,
+              "end": 19286,
               "sha256": "d9e9f1717ba5ddd5e7e3118334c86c117575d2b8404d5b897388053ddce27a3f",
-              "startLine": 280,
-              "endLine": 291
+              "startLine": 272,
+              "endLine": 283
             }
           ]
         },
@@ -1828,18 +1828,18 @@
           "symbolOrBranch": "builders.range-slider",
           "ranges": [
             {
-              "start": 5832,
-              "end": 5860,
+              "start": 5288,
+              "end": 5316,
               "sha256": "7615f9b16556f2f491813ab91b9a4f927e0a8c63c88cf841778c09660273a3ae",
-              "startLine": 76,
-              "endLine": 76
+              "startLine": 71,
+              "endLine": 71
             },
             {
-              "start": 18940,
-              "end": 20103,
+              "start": 18123,
+              "end": 19286,
               "sha256": "d9e9f1717ba5ddd5e7e3118334c86c117575d2b8404d5b897388053ddce27a3f",
-              "startLine": 280,
-              "endLine": 291
+              "startLine": 272,
+              "endLine": 283
             }
           ]
         },
@@ -1889,11 +1889,11 @@
           "symbolOrBranch": "builders.resize",
           "ranges": [
             {
-              "start": 12927,
-              "end": 13603,
+              "start": 12110,
+              "end": 12786,
               "sha256": "a32236bbbc4a4e5e3ddcd69b592522f563dd62d49457355ee062b9872cf218a2",
-              "startLine": 181,
-              "endLine": 189
+              "startLine": 173,
+              "endLine": 181
             }
           ]
         },
@@ -1943,11 +1943,11 @@
           "symbolOrBranch": "builders.side-navigation",
           "ranges": [
             {
-              "start": 13605,
-              "end": 14414,
+              "start": 12788,
+              "end": 13597,
               "sha256": "bbf1cfa681312ddbebabc6eec594096f074844cfe221cf945dba2ab69fea5298",
-              "startLine": 190,
-              "endLine": 201
+              "startLine": 182,
+              "endLine": 193
             }
           ]
         },
@@ -1997,18 +1997,18 @@
           "symbolOrBranch": "builders.skip-link",
           "ranges": [
             {
-              "start": 14416,
-              "end": 14450,
+              "start": 13599,
+              "end": 13633,
               "sha256": "711bd45035d339d374c1e244d574054821c1e3ca483fe29dbddf820fa199d91f",
-              "startLine": 202,
-              "endLine": 202
+              "startLine": 194,
+              "endLine": 194
             },
             {
-              "start": 18460,
-              "end": 18734,
+              "start": 17643,
+              "end": 17917,
               "sha256": "e702aa015bd8a1f04d14ef06189b3a674e5639dd421eb49fa9e297086eb67e6c",
-              "startLine": 272,
-              "endLine": 276
+              "startLine": 264,
+              "endLine": 268
             }
           ]
         },
@@ -2058,11 +2058,11 @@
           "symbolOrBranch": "builders.snackbar",
           "ranges": [
             {
-              "start": 14452,
-              "end": 14990,
+              "start": 13635,
+              "end": 14173,
               "sha256": "1f0eab9cca31fa72b4c5fd01e3b0668f09db9883403ece06a3ffaa21f6d91a71",
-              "startLine": 203,
-              "endLine": 212
+              "startLine": 195,
+              "endLine": 204
             }
           ]
         },
@@ -2112,11 +2112,11 @@
           "symbolOrBranch": "builders.spinner",
           "ranges": [
             {
-              "start": 14992,
-              "end": 15142,
+              "start": 14175,
+              "end": 14325,
               "sha256": "7fa691c726cce3fe4e2aafdeac5c8bf2272c9a6505446cd4b03b9461a591036c",
-              "startLine": 213,
-              "endLine": 215
+              "startLine": 205,
+              "endLine": 207
             }
           ]
         },
@@ -2166,11 +2166,11 @@
           "symbolOrBranch": "builders.step-indicator",
           "ranges": [
             {
-              "start": 15144,
-              "end": 15166,
+              "start": 14327,
+              "end": 14349,
               "sha256": "a05f1e12424c04f6f7ddcbe31085e6f0895cb2e02efb3dadbec2c0a658e9f5fe",
-              "startLine": 216,
-              "endLine": 216
+              "startLine": 208,
+              "endLine": 208
             }
           ]
         },
@@ -2220,11 +2220,11 @@
           "symbolOrBranch": "builders.structured-list",
           "ranges": [
             {
-              "start": 15168,
-              "end": 15549,
+              "start": 14351,
+              "end": 14732,
               "sha256": "6889134803efd766040685de359a1e0181d2d6d18de80eb298a8dec5b449cf79",
-              "startLine": 217,
-              "endLine": 223
+              "startLine": 209,
+              "endLine": 215
             }
           ]
         },
@@ -2274,18 +2274,18 @@
           "symbolOrBranch": "builders.switch",
           "ranges": [
             {
-              "start": 5777,
-              "end": 5797,
+              "start": 5233,
+              "end": 5253,
               "sha256": "d9ce4a1f19eefb4591f9bd5b9ccde5dda9d233b638dfa8b11b56bfe39a6ad44b",
-              "startLine": 76,
-              "endLine": 76
+              "startLine": 71,
+              "endLine": 71
             },
             {
-              "start": 18940,
-              "end": 20103,
+              "start": 18123,
+              "end": 19286,
               "sha256": "d9e9f1717ba5ddd5e7e3118334c86c117575d2b8404d5b897388053ddce27a3f",
-              "startLine": 280,
-              "endLine": 291
+              "startLine": 272,
+              "endLine": 283
             }
           ]
         },
@@ -2335,18 +2335,18 @@
           "symbolOrBranch": "builders.tab-bar",
           "ranges": [
             {
-              "start": 15551,
-              "end": 15667,
+              "start": 14734,
+              "end": 14850,
               "sha256": "dda9da4914e1f2570696ab10ba51adfd51cc3a370bed871b133692f3680898f9",
-              "startLine": 224,
-              "endLine": 224
+              "startLine": 216,
+              "endLine": 216
             },
             {
-              "start": 18735,
-              "end": 18939,
+              "start": 17918,
+              "end": 18122,
               "sha256": "4cf5c49d0e2a8d7a36a5c41807d23e52a57f2bbffb820a73207854b4a7dcd905",
-              "startLine": 277,
-              "endLine": 279
+              "startLine": 269,
+              "endLine": 271
             }
           ]
         },
@@ -2396,11 +2396,11 @@
           "symbolOrBranch": "builders.table",
           "ranges": [
             {
-              "start": 15669,
-              "end": 15680,
+              "start": 14852,
+              "end": 14863,
               "sha256": "cae893b29744c8a3fc15e10e0d3970aba9211562e4621046e6701d1665ea06fd",
-              "startLine": 225,
-              "endLine": 225
+              "startLine": 217,
+              "endLine": 217
             }
           ]
         },
@@ -2450,11 +2450,11 @@
           "symbolOrBranch": "builders.tabs",
           "ranges": [
             {
-              "start": 15682,
-              "end": 16018,
+              "start": 14865,
+              "end": 15201,
               "sha256": "281a31084869980cad73122883d5351ab8d5db9f623f0c2f47e29c1333a375d8",
-              "startLine": 226,
-              "endLine": 230
+              "startLine": 218,
+              "endLine": 222
             }
           ]
         },
@@ -2504,11 +2504,11 @@
           "symbolOrBranch": "builders.tag",
           "ranges": [
             {
-              "start": 16020,
-              "end": 16389,
+              "start": 15203,
+              "end": 15572,
               "sha256": "410efe5fd26ee0c463cea690a15c78687b61ac36baa539f2bc8189b883607c0f",
-              "startLine": 231,
-              "endLine": 234
+              "startLine": 223,
+              "endLine": 226
             }
           ]
         },
@@ -2558,18 +2558,18 @@
           "symbolOrBranch": "builders.text-input",
           "ranges": [
             {
-              "start": 5862,
-              "end": 5888,
+              "start": 5318,
+              "end": 5344,
               "sha256": "2d6e8027a557d6d1c7e434729c6e1132994010a6f80d79e5f80904b7b437dc88",
-              "startLine": 76,
-              "endLine": 76
+              "startLine": 71,
+              "endLine": 71
             },
             {
-              "start": 18940,
-              "end": 20103,
+              "start": 18123,
+              "end": 19286,
               "sha256": "d9e9f1717ba5ddd5e7e3118334c86c117575d2b8404d5b897388053ddce27a3f",
-              "startLine": 280,
-              "endLine": 291
+              "startLine": 272,
+              "endLine": 283
             }
           ]
         },
@@ -2619,11 +2619,11 @@
           "symbolOrBranch": "builders.text-list",
           "ranges": [
             {
-              "start": 16391,
-              "end": 16408,
+              "start": 15574,
+              "end": 15591,
               "sha256": "bc3eb382dd0134a51af8a536620a14397d3d378d4353f782bb0ecc0dd6caa613",
-              "startLine": 235,
-              "endLine": 235
+              "startLine": 227,
+              "endLine": 227
             }
           ]
         },
@@ -2673,18 +2673,18 @@
           "symbolOrBranch": "builders.textarea",
           "ranges": [
             {
-              "start": 5890,
-              "end": 5912,
+              "start": 5346,
+              "end": 5368,
               "sha256": "db3b5b456f0771afa5d231f34f44bc9705d5a2d32d7aff247be19d07b0476fa3",
-              "startLine": 76,
-              "endLine": 76
+              "startLine": 71,
+              "endLine": 71
             },
             {
-              "start": 18940,
-              "end": 20103,
+              "start": 18123,
+              "end": 19286,
               "sha256": "d9e9f1717ba5ddd5e7e3118334c86c117575d2b8404d5b897388053ddce27a3f",
-              "startLine": 280,
-              "endLine": 291
+              "startLine": 272,
+              "endLine": 283
             }
           ]
         },
@@ -2734,11 +2734,11 @@
           "symbolOrBranch": "builders.toast",
           "ranges": [
             {
-              "start": 16410,
-              "end": 17093,
+              "start": 15593,
+              "end": 16276,
               "sha256": "3f6acbf1f81054e8da1fac4f0e49c9183c0d7639b00b1dfd6abb4b440821c60c",
-              "startLine": 236,
-              "endLine": 246
+              "startLine": 228,
+              "endLine": 238
             }
           ]
         },
@@ -2788,11 +2788,11 @@
           "symbolOrBranch": "builders.tooltip",
           "ranges": [
             {
-              "start": 17095,
-              "end": 17306,
+              "start": 16278,
+              "end": 16489,
               "sha256": "2a986e24a8b81d9ad70f02174394641c4b85dbe90ded45ee5c843fecf968368c",
-              "startLine": 247,
-              "endLine": 249
+              "startLine": 239,
+              "endLine": 241
             }
           ]
         },
@@ -2842,11 +2842,11 @@
           "symbolOrBranch": "builders.tts",
           "ranges": [
             {
-              "start": 17308,
-              "end": 18066,
+              "start": 16491,
+              "end": 17249,
               "sha256": "26b4d8a5a48e61d89f3e607364adb4479cd4790ab5a086b804999b19601f09d8",
-              "startLine": 250,
-              "endLine": 259
+              "startLine": 242,
+              "endLine": 251
             }
           ]
         },
@@ -2896,18 +2896,18 @@
           "symbolOrBranch": "builders.tutorial-panel",
           "ranges": [
             {
-              "start": 18068,
-              "end": 18112,
+              "start": 17251,
+              "end": 17295,
               "sha256": "a4459d793c54d4b5775c40b0997529ad9084d5fce961de98227a13b5571b16be",
-              "startLine": 260,
-              "endLine": 260
+              "startLine": 252,
+              "endLine": 252
             },
             {
-              "start": 20104,
-              "end": 22745,
+              "start": 19287,
+              "end": 21928,
               "sha256": "8e126fc45904ac3ef3abb9ccc05502dec46638f511f5d709c2db064842705619",
-              "startLine": 292,
-              "endLine": 319
+              "startLine": 284,
+              "endLine": 311
             }
           ]
         },
@@ -2957,11 +2957,11 @@
           "symbolOrBranch": "builders.visually-hidden",
           "ranges": [
             {
-              "start": 18114,
-              "end": 18397,
+              "start": 17297,
+              "end": 17580,
               "sha256": "9c6bbfd79127c2d49223a5457fb76f7f4307480ac04fd7bb025b6346d91f3f13",
-              "startLine": 261,
-              "endLine": 266
+              "startLine": 253,
+              "endLine": 258
             }
           ]
         },

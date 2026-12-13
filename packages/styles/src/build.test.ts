@@ -33,7 +33,7 @@ test('modal close is a sized themed control without a base reset dependency', ()
   const narrowText = narrow.toString();
   assert.match(narrowText, /\[data-krds-part="close"\]\s*\{[^}]*inset-block-start: var\(--krds-gap-6\)[^}]*inset-inline-end: var\(--krds-gap-6\)/u);
   assert.match(narrowText, /\[data-krds-part="content"\]\s*\{[^}]*padding-block-start: calc\(var\(--krds-gap-6\)[^}]*size-height-7/u);
-  const contentHostingBottomSheet = postcss.parse(read('./components/bottom-sheet.css')).nodes.find(node => node.type === 'rule' && node.selector.startsWith('[data-krds-component="modal"][data-krds-part="content"]:has('));
+  const contentHostingBottomSheet = rules.nodes.find(node => node.type === 'rule' && node.selector === '[data-krds-component="modal"][data-krds-part="content"][data-krds-hosts="bottom-sheet"]');
   assert.ok(contentHostingBottomSheet && contentHostingBottomSheet.type === 'rule');
   assert.ok(contentHostingBottomSheet.nodes.some(node => node.type === 'decl' && node.prop === 'padding'), 'a hosted bottom sheet renders no close, so it resets the close-row padding');
   assert.doesNotMatch(css, /font-size:\s*0|text-indent|overflow:\s*hidden/u);

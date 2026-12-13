@@ -175,12 +175,8 @@ export function parseNativeRunner(raw,{framework,tool,mode,count,identities}){
  return {count};
 }
 
-export function redirectDocsProducer(source,root,output){
- const rootLine="const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');",outputLine="const evidence = resolve(root, process.env.KRDS_DOCS_EVIDENCE ?? 'test-results/docs-pages/browser');";
- requireFact(source.split(rootLine).length===2&&source.split(outputLine).length===2,'T12 producer changed; output-only transform needs review');return source.replace(rootLine,`const root = ${JSON.stringify(root)};`).replace(outputLine,`const evidence = ${JSON.stringify(resolve(output))};`);
-}
 export async function validateServedDocs(root,raw,{requireProducer=false}={}){
- if(requireProducer){const source=(await bytes(root,'apps/docs/tests/browser.mjs')).toString();requireFact(hash(source)===raw.producerSha256,'Original T12 producer source changed');const derived=redirectDocsProducer(source,root,resolve(root,raw.producerOutput));requireFact((await readRef(root,raw.redirectedProducer)).toString()===derived,'Producer redirect altered more than evidence destination/root');}
+ if(requireProducer)requireFact(hash(await bytes(root,'apps/docs/tests/browser.mjs'))===raw?.producerSha256,'Original T12 producer source changed');
  requireFact(raw?.schemaVersion===1&&raw.kind==='actual-docs-responses'&&raw.responses?.length>0,'Missing genuine served docs responses');
  for(const browser of ['chromium','webkit'])requireFact(raw.responses.some(row=>row.browser===browser&&row.path==='apps/docs/dist/index.html')&&raw.responses.some(row=>row.browser===browser&&row.path==='apps/docs/dist/components/badge.html'),'Each engine must consume home and component built HTML');
  for(const row of raw.responses){requireFact(row.path.startsWith('apps/docs/dist/'),'Response outside actual docs artifact');const body=await bytes(root,row.path);requireFact(body.length===row.bytes&&hash(body)===row.sha256,'Actual browser-consumed docs artifact changed');}

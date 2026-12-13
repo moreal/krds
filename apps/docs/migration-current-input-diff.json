@@ -202,7 +202,7 @@
     {
       "sourcePath": "specs/components/checkbox.md",
       "before": "ad18330d89d49a1618554d096a08ec54c3b0a1e7aedfee878c5ab17a80f109f1",
-      "after": "b0b0ab98dde870b9d2f41c8eda5afe7a16a8a53badf777b8bb0b74b70249526a",
+      "after": "5ad245b94c54e70d18c2b136c93e080dc68b3f60871771dfd296867e2b2b3679",
       "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed. siheom (2026-12-07): the testing paragraph names only Lit as lacking a supported siheom adapter; SolidJS behavior tests use the shared siheom path through the patched @siheom/solid."
     },
     {
@@ -220,7 +220,7 @@
     {
       "sourcePath": "specs/components/critical-alert.md",
       "before": "68a09c252e55d172ba8cb65d8922b2fbcf58fc8ceab6cb2d0f6d720eb09bbef7",
-      "after": "7f6876a803ebaacddae422e55b3da18f22a341d0441cd87fdda1d99e4abb0eb7",
+      "after": "51ef0b0eb690a8148941f053a8051e09638e4abf7bbed876926ed379c270a04d",
       "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed. siheom (2026-12-07): the testing paragraph names only Lit as lacking a supported siheom adapter; SolidJS behavior tests use the shared siheom path through the patched @siheom/solid."
     },
     {
@@ -322,7 +322,7 @@
     {
       "sourcePath": "specs/components/native-select.md",
       "before": "4787b488f6d827ce2a31c2a249ee5717bd9acd6d395e66e7a7257cb98f1bfbac",
-      "after": "9d030a7311a120d1a75729ef437590d21d4e524964d9e04c09aa3693cdde0b22",
+      "after": "285d3f4aea3ac7c88701de1ece219b2297d55c2e44c44d02fe4c1b2eb9bcb94c",
       "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance."
     },
     {
@@ -340,7 +340,7 @@
     {
       "sourcePath": "specs/components/radio-group.md",
       "before": "6df3e6c08b3d07a947e2e89c2c1311064c52669fe4569582c9530969dece3992",
-      "after": "86e629027efa3b15387c692efcbe0c311930419e83f481b4204fd28ed2926d73",
+      "after": "fd054dedc9fcdeae901a45cd2789ea8c867572ea62e53283899ad253bb8de2c6",
       "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed. siheom (2026-12-07): the testing paragraph names only Lit as lacking a supported siheom adapter; SolidJS behavior tests use the shared siheom path through the patched @siheom/solid."
     },
     {
@@ -394,7 +394,7 @@
     {
       "sourcePath": "specs/components/switch.md",
       "before": "454e493e7c319303d7e6619cb9fbee4490d2ae90e2566465ff76e053ed189bd2",
-      "after": "1e2ab75ea26c3a3a02580dcd141e3d6fa4d4bdf7a13611c986e830f6b7c5d2a3",
+      "after": "9c7759d4785bcc96e42d152556ce238591f16d0e9679c3525bc9dfd6e61b30fb",
       "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed. siheom (2026-12-07): the testing paragraph names only Lit as lacking a supported siheom adapter; SolidJS behavior tests use the shared siheom path through the patched @siheom/solid."
     },
     {

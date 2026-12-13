@@ -10,35 +10,34 @@ async function mount(view: ReactNode) { const host = document.createElement('div
 const settle = () => act(async () => { await new Promise(resolve => setTimeout(resolve, 20)); });
 const dialogNamed = (name: string) => [...document.querySelectorAll('[role="dialog"]')].find(node => node.getAttribute('aria-labelledby') && document.getElementById(node.getAttribute('aria-labelledby')!)?.textContent === name) ?? null;
 
-test('BackButton stays on the page when the host confirmation rejects, and a later confirmation still navigates', async () => {
+const answers: (() => unknown)[] = [() => Promise.reject(new Error('host failed')), () => { throw new Error('host failed'); }, () => false, () => 'yes', () => Promise.resolve(true)];
+const nextAnswer = () => { let call = 0; return () => answers[call++]() as boolean | Promise<boolean>; };
+
+test('BackButton navigates only when the host confirmation answers true', async () => {
   const navigate = vi.fn();
-  let answer: () => Promise<boolean> = () => Promise.reject(new Error('host dialog failed'));
-  const host = await mount(<BackButton canGoBack dirty requestConfirmation={() => answer()} onBackRequest={navigate} />);
+  const host = await mount(<BackButton canGoBack dirty requestConfirmation={nextAnswer()} onBackRequest={navigate} />);
   const button = host.querySelector('button')!;
-  await userEvent.click(button);
-  await settle();
-  expect(navigate).not.toHaveBeenCalled();
-  expect(button.getAttribute('aria-busy')).toBeNull();
-  answer = () => Promise.resolve(true);
-  await userEvent.click(button);
-  await settle();
+  for (let attempt = 1; attempt < answers.length; attempt++) {
+    await userEvent.click(button); await settle();
+    expect(navigate, `answer ${attempt} keeps the page`).not.toHaveBeenCalled();
+    expect(button.getAttribute('aria-busy')).toBeNull();
+  }
+  await userEvent.click(button); await settle();
   expect(navigate).toHaveBeenCalledExactlyOnceWith({ reason: 'confirmed' });
 });
 
-test('CoachMark keeps the step when the host verification rejects, and a later verification still advances', async () => {
+test('CoachMark advances an action step only when the host verification answers true', async () => {
   const changes = vi.fn();
-  let verify: () => Promise<boolean> = () => Promise.reject(new Error('verification failed'));
   const steps = [{ id: 'save', targetId: 'save-target', title: '저장', instruction: '저장을 누르세요', requiresAction: true }, { id: 'done', targetId: 'save-target', title: '완료', instruction: '끝' }];
-  const host = await mount(<><button id="save-target" type="button">저장하기</button><div id="save-boundary" /><CoachMark steps={steps} boundaries={[{ targetId: 'save-target', insertionBoundaryId: 'save-boundary' }]} defaultOpen onStepChange={changes} onTargetAction={() => verify()} /></>);
+  const host = await mount(<><button id="save-target" type="button">저장하기</button><div id="save-boundary" /><CoachMark steps={steps} boundaries={[{ targetId: 'save-target', insertionBoundaryId: 'save-boundary' }]} defaultOpen onStepChange={changes} onTargetAction={nextAnswer()} /></>);
   const target = host.querySelector<HTMLButtonElement>('#save-target')!;
-  await userEvent.click(target);
-  await settle();
-  expect(changes).not.toHaveBeenCalled();
-  expect(document.querySelector('[data-krds-component="coach-mark"][data-krds-part="title"]')?.textContent).toBe('저장');
-  expect(document.querySelector('[data-krds-component="coach-mark"][data-krds-part="root"]')?.getAttribute('data-krds-state')).not.toContain('waiting');
-  verify = () => Promise.resolve(true);
-  await userEvent.click(target);
-  await settle();
+  for (let attempt = 1; attempt < answers.length; attempt++) {
+    await userEvent.click(target); await settle();
+    expect(changes, `answer ${attempt} keeps the step`).not.toHaveBeenCalled();
+    expect(document.querySelector('[data-krds-component="coach-mark"][data-krds-part="title"]')?.textContent).toBe('저장');
+    expect(document.querySelector('[data-krds-component="coach-mark"][data-krds-part="root"]')?.getAttribute('data-krds-state')).not.toContain('waiting');
+  }
+  await userEvent.click(target); await settle();
   expect(changes).toHaveBeenCalledExactlyOnceWith({ id: 'done', reason: 'target-action' });
 });
 

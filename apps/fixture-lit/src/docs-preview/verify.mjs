@@ -1,7 +1,3 @@
-// Owner-level browser proof: every acceptance item is mounted from the built dist/docs-preview artifact,
-// its initial state is checked, the listed actions are performed, the observable outcome is asserted and the
-// reload / reset baseline is confirmed. Any page error, console error, non-loopback request, failed same-origin
-// request or acceptance ID without a scenario fails the run.
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {readFile, mkdir, writeFile} from 'node:fs/promises';
@@ -19,7 +15,6 @@ const acceptance = JSON.parse(await readFile(resolve(repo, 'apps/docs/demo-accep
 assert.equal(definitions.length, 54);
 assert.deepEqual(definitions.map(d => d.acceptanceId).sort(), acceptance.map(a => a.acceptanceId).sort(), 'definitions cover every acceptance ID');
 
-// R3: every example source range resolves (offsets, hashes, lines) to its own symbol; data ranges cover only that component.
 {
   const {validateRanges} = await import('../../../../tools/docs-previews/contract.mjs');
   for (const demo of definitions) {
@@ -35,11 +30,9 @@ assert.deepEqual(definitions.map(d => d.acceptanceId).sort(), acceptance.map(a =
 }
 const base = '/krds/previews/lit/';
 const types = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.wav': 'audio/wav', '.json': 'application/json', '.woff2': 'font/woff2'};
-// Minimal docs-shell stand-in: the exact sandbox of the docs iframe, plus a transport message log.
 const parentHtml = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>sandbox parent</title></head><body style="margin:0"><iframe id="f" name="f" title="preview" sandbox="allow-scripts allow-same-origin" style="border:0;display:block;width:1100px;height:900px"></iframe><script>
 const f=document.getElementById('f');window.__msgs=[];
 addEventListener('message',e=>{window.__msgs.push({origin:e.origin,fromFrame:e.source===f.contentWindow,data:e.data});
-  // Same reply the docs shell sends once the frame reports ready.
   if(e.source===f.contentWindow&&e.data&&e.data.type==='ready'){const {version,framework,componentId,exampleId,token}=e.data;f.contentWindow.postMessage({version,framework,componentId,exampleId,token,type:'init',presentation:{colorMode:'forced-colors',reducedMotion:true}},location.origin);}
 });
 f.src=new URLSearchParams(location.search).get('src');
@@ -96,8 +89,7 @@ const signature = page => page.locator('#preview-root > form').evaluate(rootElem
   walk(rootElement);
   return out;
 });
-// The sandbox has no allow-popups, so a real new-tab open is blocked by design; the native modified-click path is proven by
-// checking the anchor is a real href and the component never cancels a modified click.
+// The sandbox has no allow-popups, so a modified click opens no tab; only its unprevented default is observable.
 const modifiedClickIsNative = async (page, locator) => {
   const href = await locator.getAttribute('href'); assert.ok(href && !href.startsWith('#'), 'real destination href');
   const before = page.url();
@@ -112,7 +104,6 @@ const assertIdentityQuery = (page, id) => {
 const frameMessages = page => page.real.evaluate(() => window.__msgs);
 const need = (cond, message) => assert.ok(cond, message);
 
-/** Scenario table: one entry per acceptance ID. Each performs the listed actions and asserts the observable outcome. */
 const scenarios = {
   async 'accessible-media'(page, id) {
     const media = page.locator('audio');
@@ -124,7 +115,6 @@ const scenarios = {
     assert.equal(await media.evaluate(e => e.paused), true);
     await expect(media).toHaveAccessibleName('로컬 예제 미디어');
     await expect(part(page, id, 'transcript')).toContainText('약 2초 동안 일정한 높이의 예제 신호음이 들립니다.');
-    // The media's computed description is the (unlabelled) transcript text.
     await expect(media).toHaveAccessibleDescription('약 2초 동안 일정한 높이의 예제 신호음이 들립니다.');
     const describedBy = await media.getAttribute('aria-describedby');
     assert.ok(describedBy);
@@ -166,7 +156,6 @@ const scenarios = {
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     await expect(dialog).toHaveAccessibleName('지역 선택');
-    // Focus is trapped while the sheet is open.
     for (let i = 0; i < 6; i++) { await page.keyboard.press('Tab'); assert.equal(await focusedTag(page), 'KRDS-BOTTOM-SHEET'); }
     await page.getByRole('radio', {name: '부산', exact: true}).check();
     await expect(page.getByRole('radio', {name: '부산', exact: true})).toBeChecked();
@@ -316,7 +305,6 @@ const scenarios = {
   async 'file-upload'(page, id) {
     const input = page.locator('input[type=file]');
     await expect(part(page, id, 'count')).toContainText('0 / 3개');
-    // Single Tab stop: the visible picker button; the native input is tabindex=-1 and aria-hidden but stays in the form.
     await page.keyboard.press('Tab');
     await expect(part(page, id, 'picker')).toBeFocused();
     await expect(part(page, id, 'picker')).toHaveAccessibleName('파일 선택');
@@ -461,7 +449,6 @@ const scenarios = {
     await opener.click();
     await expect(dialog).toBeVisible();
     await expect(dialog).toHaveAccessibleName('신청 확인');
-    // The confirm control is the public krds-button; no raw <button> is authored in the actions region.
     assert.equal(await page.locator('krds-modal').evaluate(e => [e.shadowRoot.querySelectorAll('[data-krds-part="actions"] button').length, e.shadowRoot.querySelectorAll('[data-krds-part="actions"] krds-button[data-krds-close]').length]).then(String), '0,1');
     await page.screenshot({path: resolve(evidence, 'modal-open.png'), fullPage: true});
     await page.keyboard.press('Escape');
@@ -588,7 +575,6 @@ const scenarios = {
     const visible = () => page.locator('krds-snackbar').evaluateAll(es => es.filter(e => { const r = e.shadowRoot.querySelector('[data-krds-part="root"]'); return r && !r.hidden; }).length);
     assert.equal(await visible(), 1);
     await expect(part(page, id, 'title')).toHaveText('저장 완료');
-    // Hover keeps the notification; hiding the document pauses exposure; time resumes afterwards.
     await part(page, id, 'root').hover();
     await page.clock.fastForward(6000);
     assert.equal(await visible(), 1);
@@ -599,7 +585,6 @@ const scenarios = {
     await page.evaluate(() => { delete document.hidden; document.dispatchEvent(new Event('visibilitychange')); });
     await page.clock.fastForward(5100);
     await expect.poll(visible).toBe(0);
-    // Fresh load: close focused notification, then activate the configured action.
     await run.reload();
     await part(page, id, 'close').focus();
     await page.keyboard.press('Enter');
@@ -727,7 +712,6 @@ const scenarios = {
     const ordered = await hostEl(page, id).evaluate(e => e.ordered);
     await expect(page.getByRole('listitem')).toHaveCount(2);
     assert.equal(await part(page, id, 'root').evaluate(e => e.tagName), ordered ? 'OL' : 'UL');
-    // The shared sheet numbers ordered items either natively or with a list-item counter marker.
     const numbered = await part(page, id, 'item').first().evaluate(e => getComputedStyle(e).listStyleType === 'decimal' || /counter\(list-item/.test(getComputedStyle(e, '::before').content));
     assert.equal(numbered, !!ordered);
   },
@@ -790,13 +774,11 @@ const scenarios = {
     const start = part(page, id, 'start').first();
     await expect(part(page, id, 'tab')).toHaveCount(2);
     await expect(part(page, id, 'tab').and(page.locator('[aria-selected="true"]'))).toHaveText('튜토리얼');
-    // Overview: every task is listed and there is no back control.
     await expect(part(page, id, 'title')).toHaveText('따라하기');
     await expect(part(page, id, 'task')).toHaveCount(2);
     await expect(part(page, id, 'back')).toHaveCount(0);
     await expect(part(page, id, 'step').and(page.locator('[aria-current="step"]'))).toHaveCount(0);
     await expect(page.locator('krds-tutorial-panel #tutorial-start')).toHaveCount(1);
-    // Mounted baseline (controller ruling): panel open, tutorial tab, NOT running, start action present and enabled.
     assert.equal(await hostEl(page, id).evaluate(e => e.shadowRoot.querySelector('[part="root"]').dataset.krdsState), 'open idle');
     await expect(start).toBeVisible(); await expect(start).toBeEnabled();
     await expect(page.getByRole('button', {name: '따라하기 중지'})).toHaveCount(0);
@@ -804,7 +786,6 @@ const scenarios = {
     await start.click();
     await expect(status).toHaveText('현재 대상: 신청인 이름');
     await expect(page.locator('#applicant-name')).toHaveAttribute('data-tour-active', '');
-    // Task view: only the active task is listed and the back control is labelled 작업 목록.
     await expect(part(page, id, 'task')).toHaveCount(1);
     await expect(part(page, id, 'task')).toContainText('예제 신청하기');
     await expect(part(page, id, 'back')).toHaveAccessibleName('작업 목록');
@@ -845,13 +826,10 @@ const scenarios = {
     assert.equal(await page.locator('#hidden-help').getAttribute('id'), 'hidden-help');
   },
 };
-// Components with the same shell behaviour but a distinct acceptance entry keep their own scenario keys.
 
 const replayEvents = ['click', 'value-change', 'checked-change', 'open-change', 'selection-change', 'files-change', 'page-change', 'action', 'request', 'back-request', 'locale-request', 'playing-change', 'dismiss', 'step-change', 'start', 'stop', 'topic-change', 'active-change', 'expanded-change', 'icon-action', 'menu-request'];
-// Examples whose handlers announce into the output: replaying events on the live element must visibly change it.
 const visibleReaction = new Set(['button', 'accordion', 'back-button', 'bottom-sheet', 'calendar', 'checkbox', 'contextual-help', 'date-input', 'disclosure', 'fab', 'file-upload', 'help-panel', 'language-switcher', 'in-page-navigation', 'native-select', 'pagination', 'quantity-toggle', 'radio-group', 'range-slider', 'resize', 'side-navigation', 'snackbar', 'switch', 'tabs', 'tag', 'text-input', 'textarea', 'tooltip', 'tts']);
 const disposal = [];
-// Verifier-only page hook: tracks live document/window listeners (no production bridge).
 const trackListeners = () => {
   const live = new Map(); const ids = new WeakMap(); let next = 0;
   const key = (target, type, listener, options) => `${target === window ? 'w' : 'd'}|${type}|${(typeof options === 'object' ? options.capture : options) ? 1 : 0}|${ids.get(listener) ?? ids.set(listener, ++next).get(listener)}`;
@@ -860,7 +838,6 @@ const trackListeners = () => {
     target.addEventListener = (type, listener, options) => { if (listener) { live.set(key(target, type, listener, options), 1); if (options?.signal) options.signal.addEventListener('abort', () => live.delete(key(target, type, listener, options))); if (options?.once) { const k = key(target, type, listener, options); add(type, function wrap() { live.delete(k); }, {...options, once: true}); } } return add(type, listener, options); };
     target.removeEventListener = (type, listener, options) => { if (listener) live.delete(key(target, type, listener, options)); return remove(type, listener, options); };
   }
-  // Verifier-only instrumentation: count listeners registered with an AbortSignal (the examples' own) and their invocations.
   const infos = new WeakMap(); const order = [];
   const proto = EventTarget.prototype; const protoAdd = proto.addEventListener;
   proto.addEventListener = function (type, listener, options) {
@@ -904,22 +881,18 @@ try {
       const load = async () => {
         await real.goto(entry);
         await expect.poll(() => real.frames().some(f => f.name() === 'f' && f.url().includes('/index.html'))).toBe(true); await expect(page.locator('[data-preview-return]')).toBeVisible(); 
-        // Embedded transport: ready and size arrive from the sandboxed frame with the exact identity.
         await expect.poll(async () => (await frameMessages(page)).map(m => m.data.type)).toEqual(expect.arrayContaining(['ready', 'size']));
         for (const m of await frameMessages(page)) { assert.equal(m.origin, origin); assert.equal(m.fromFrame, true); assert.deepEqual([m.data.version, m.data.framework, m.data.componentId, m.data.exampleId, m.data.token], [1, 'lit', id, 'default', token]); }
         assert.ok((await frameMessages(page)).some(m => m.data.type === 'size' && m.data.height > 0));
-        // The host's init handler applies the presentation to the frame document (its re-measure coalesces with the ready measure).
         await expect.poll(() => page.evaluate(() => [document.documentElement.dataset.previewColorMode, document.documentElement.dataset.previewReducedMotion])).toEqual(['forced-colors', 'true']);
       };
       await load();
             await expect(hostEl(page, id)).toHaveCount(1);
       assert.equal(await hostEl(page, id).evaluate(e => !!e.shadowRoot || e.constructor.name === 'Favicon'), true, 'actual Lit custom element');
       await page.waitForTimeout(80);
-      // R2: every host control is the public krds-button; the example authors no raw <button>, and reset rows follow the result.
       assert.equal(await page.evaluate(() => document.querySelectorAll('#preview-root button:not([data-preview-return])').length), 0, 'no raw <button> in the example host');
       assert.equal(await page.evaluate(() => [...document.querySelectorAll('#preview-root form > krds-button, #preview-root [data-demo-actions] krds-button')].every(e => e.shadowRoot?.querySelector('button[data-krds-component="button"]'))), true, 'host controls are actual krds-button elements');
       assert.equal(await page.evaluate(() => { const result = document.querySelector('[data-demo-result]'); const row = document.querySelector('[data-demo-actions]'); return row ? !result.contains(row) && !!(result.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING) : true; }), true, 'reset row follows the result region');
-      // The host root is flush with the page padding at any width (rem is 10px under KRDS base; no max-width centring).
       assert.ok(await page.evaluate(() => document.querySelector('#preview-root > form').getBoundingClientRect().left <= 24), 'host content is not indented');
       const before = await signature(page);
       const listenersAtLoad = await page.evaluate(() => window.__krdsVerifyListeners());
@@ -927,7 +900,6 @@ try {
       await scenario(page, id, context, {reload: load});
       await page.screenshot({path: resolve(evidence, `${id}.png`), fullPage: true});
       {
-        // The reset control replaces the native instance and restores the baseline.
         if (['breadcrumb', 'footer', 'link', 'main-menu', 'tab-bar', 'snackbar'].includes(id)) { await load(); await page.waitForTimeout(80); }
         const old = await hostEl(page, id).evaluateHandle(e => e);
         const oldHandles = await old.evaluateHandle(el => ({element: el, output: document.querySelector('[data-demo-result]')}));
@@ -943,16 +915,13 @@ try {
           const end = window.__krdsSignalInfo(element);
           return {before: text, after: output.textContent, threw, registered: end.registered, live: end.live, calls: end.calls - start.calls};
         }, replayEvents);
-        // (a) positive control: the live listeners react to the replayed events.
         const live = await replay();
         assert.equal(live.threw, null);
         assert.ok(live.registered > 0 && live.live === live.registered && live.calls > 0, `listeners are registered, live and invoked before dispose: ${JSON.stringify(live)}`);
         if (visibleReaction.has(id)) assert.notEqual(live.after, live.before, 'live listener visibly changes the output');
-        // The shell recreates the frame; the production pagehide path disposes the example and the host.
         await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
         await expect.poll(() => old.evaluate(e => e.isConnected)).toBe(false);
         await old.dispose();
-        // (b) after dispose the same interaction no longer changes the output; the replay itself invokes no example listener.
         const dead = await replay();
         assert.equal(dead.after, dead.before, 'disposed listeners are removed');
         assert.equal(dead.calls, 0, 'no example listener is invoked after dispose');
@@ -960,7 +929,6 @@ try {
         assert.equal(dead.registered, live.registered);
         const stats = {registered: live.registered, calls: live.calls};
         await oldHandles.dispose();
-        // (c) after dispose nothing of the example remains and document/window listeners did not accumulate.
         await expect(hostEl(page, id)).toHaveCount(0);
         const live2 = await page.evaluate(() => window.__krdsVerifyListeners?.() ?? null);
         assert.ok(live2 <= listenersAtLoad, `document/window listeners released on dispose: ${live2} <= ${listenersAtLoad}`);

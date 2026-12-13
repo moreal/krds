@@ -56,7 +56,7 @@ export const staticOutcomes={
       for(let current=node;current&&current!==document.body;current=parentOf(current)){for(let before=current.previousElementSibling;before;before=before.previousElementSibling)if(!allowedBefore(before))return false;}
       return true;
     })).toBe(true);await noHorizontalOverflow(p);},
-    5:async(p)=>{const icon=part(p,'critical-alert','icon');await expect(icon).toHaveAttribute('aria-hidden','true');await expect(icon.getByRole('img')).toHaveCount(0);},
+    5:async(p,d,{initialState:s})=>{const r=root(p,'critical-alert');await expect(r.getByRole('img')).toHaveCount(0);expect((await r.innerText()).trim().startsWith(s.label)).toBe(true);},
   },
   badge:{
     2:async(p,d,{initialState:s})=>{await expect(root(p,'badge')).toHaveText(s.label);await noInteractive(root(p,'badge'));await quiet(d);},

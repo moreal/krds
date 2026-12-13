@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// Recompute source ranges in definitions.json by locating each example symbol,
-// so hashes never go stale by hand. Run: node write-definitions.mjs [--check]
+// Run: node write-definitions.mjs [--check]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,7 +13,6 @@ const lineOf = (bytes, offset) => bytes.subarray(0, offset).toString().split('\n
 function range(bytes, start, end) {
   return { start, end, sha256: sha256(bytes.subarray(start, end)), startLine: lineOf(bytes, start), endLine: lineOf(bytes, end - 1) };
 }
-// Top-level declarations are one logical statement each; a declaration ends at the blank line after it.
 function declaration(bytes, text, pattern, label) {
   const match = pattern.exec(text);
   if (!match) throw new Error(`symbol not found: ${label}`);

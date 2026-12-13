@@ -1,6 +1,6 @@
 <script lang="ts">
 import {untrack,tick,onMount,mount,unmount} from 'svelte';
-import type {CoachMarkContract} from '@unofficial-krds/contracts';
+import {hostAccepted,type CoachMarkContract} from '@unofficial-krds/contracts';
 import {owned,control,ignoredKey} from './catalog-state.svelte.js';
 import {claimCoach} from './coach-state.js';
 import {currentModal} from './modal-state.js';
@@ -18,9 +18,6 @@ const current=$derived(p.steps.find(item=>item.id===committedStep));
 function stop(why:'stop'|'finish'|'target-removed'|'route-change'='stop'){
  if(p.onStop)p.onStop({reason:why,running:false,returnTo:{panel:'tutorial',open:true,startActionId:p.startActionId}});
  else open.request(false);
-}
-function targetActionAccepted(detail:{stepId:string;targetId:string}):Promise<boolean>{
- return new Promise<boolean|undefined>(resolve=>resolve(p.onTargetAction?.(detail))).then(Boolean,()=>false);
 }
 function advance(delta:number,why:typeof reason){
  const index=p.steps.findIndex(item=>item.id===step.value);
@@ -67,7 +64,7 @@ $effect(()=>{
     timer=undefined;await tick();
     const stepStillShown=()=>active&&open.value&&step.value===stepId&&!missing;
     try{
-     if(stepStillShown()&&await targetActionAccepted({stepId,targetId})&&stepStillShown()&&target?.isConnected&&document.getElementById(targetId)===target)advance(1,'target-action');
+     if(stepStillShown()&&await hostAccepted(()=>p.onTargetAction?.({stepId,targetId}))&&stepStillShown()&&target?.isConnected&&document.getElementById(targetId)===target)advance(1,'target-action');
     }finally{pending=false;if(active)pendingAction=false;}
    },0);
   };

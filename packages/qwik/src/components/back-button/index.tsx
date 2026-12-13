@@ -1,5 +1,5 @@
 import { $, component$, useSignal } from '@builder.io/qwik';
-import type { BackButtonContract } from '@unofficial-krds/contracts';
+import { hostAccepted, type BackButtonContract } from '@unofficial-krds/contracts';
 import { owned, type NativeContract } from '../../internal/catalog';
 import { Modal } from '../modal';
 export type BackButtonProps = NativeContract<BackButtonContract>;
@@ -14,7 +14,7 @@ export const BackButton = component$<BackButtonProps>((props) => {
     if (!props.requestConfirmation$) { confirm.value = true; return; }
     pending.value = true;
     try {
-      if (await props.requestConfirmation$()) await props.onBackRequest$({ reason: 'confirmed' });
+      if (await hostAccepted(props.requestConfirmation$)) await props.onBackRequest$({ reason: 'confirmed' });
     } finally {
       pending.value = false;
     }

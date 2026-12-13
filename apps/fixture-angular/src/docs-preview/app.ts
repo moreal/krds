@@ -4,7 +4,6 @@ import { examples } from './examples';
 
 const params = new URLSearchParams(location.search);
 
-/** Selects exactly one native example by URL identity; a local route shows its deterministic in-frame destination. */
 export function selectedExample(): Type<unknown> | null {
   const componentId = params.get('component') ?? '';
   return params.get('example') === 'default' && Object.hasOwn(examples, componentId) ? examples[componentId] : null;

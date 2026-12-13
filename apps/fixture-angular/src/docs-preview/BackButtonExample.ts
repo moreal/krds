@@ -12,7 +12,6 @@ import { localRoute } from './preview-data';
     <p role="status">현재 화면: /local/current</p>`,
 })
 export class BackButtonExample {
-  // Local history mock: the prior entry is the in-frame parent destination (/local/parent), never the real browser history.
   readonly parent = localRoute('parent');
   goBack(): void { location.assign(this.parent); }
 }

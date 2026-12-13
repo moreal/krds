@@ -36,6 +36,7 @@ function restoreFocus(doc: Document, opener: HTMLElement | undefined, ancestors:
 }
 export type ModalDismissReason = 'close' | 'escape' | 'outside';
 export interface ComposingSurface {
+    hosts: 'bottom-sheet';
     ownsHeading: boolean;
     reportDismissCause: (reason: ModalDismissReason) => void;
 }
@@ -210,7 +211,7 @@ export function ModalSurface(props: ModalSurfaceProps) {
             }));
             return <div ref={root} data-krds-component="modal" data-krds-part="root" data-krds-state="open" dir={props.dir || environment.direction()} lang={(props.locale ?? environment.locale()).slice(0, 2)} style={{ position: 'fixed', inset: '0', 'z-index': '1000' }}>
           <div ref={backdrop} data-krds-component="modal" data-krds-part="backdrop" data-krds-state="open"/>
-          <div {...rest} ref={[(element: HTMLDivElement) => { content = element; }, props.ref]} id={contentId()} role="dialog" aria-modal="true" aria-labelledby={props.titleId ?? `${contentId()}-title`} aria-describedby={props.description != null ? props.descriptionId ?? `${contentId()}-description` : undefined} tabindex={-1} data-krds-component="modal" data-krds-part="content" data-krds-state="open">
+          <div {...rest} ref={[(element: HTMLDivElement) => { content = element; }, props.ref]} id={contentId()} role="dialog" aria-modal="true" aria-labelledby={props.titleId ?? `${contentId()}-title`} aria-describedby={props.description != null ? props.descriptionId ?? `${contentId()}-description` : undefined} tabindex={-1} data-krds-component="modal" data-krds-part="content" data-krds-state="open" data-krds-hosts={surface?.hosts}>
             <Show when={!surface?.ownsHeading}><h2 id={props.titleId ?? `${contentId()}-title`} data-krds-component="modal" data-krds-part="title" data-krds-state="">{props.title}</h2></Show>
             <Show when={!surface?.ownsHeading && props.description != null}><div id={props.descriptionId ?? `${contentId()}-description`} data-krds-component="modal" data-krds-part="description" data-krds-state="">{props.description}</div></Show>
             <div data-krds-component="modal" data-krds-part="body" data-krds-state="">{props.children}</div>

@@ -13,7 +13,6 @@ mkdirSync(evidence, { recursive: true });
 const definitions = JSON.parse(readFileSync(new URL('./definitions.json', import.meta.url))).demos.filter(d => d.exampleId === 'default');
 const acceptance = JSON.parse(readFileSync(resolve(root, 'apps/docs/demo-acceptance.json'))).items;
 assert.equal(definitions.length, 54);
-// R3: example sources with ranges must resolve to their symbol.
 for (const d of definitions) {
   const example = d.sources.find(x => x.role === 'example'), host = d.sources.find(x => x.path.endsWith('/examples.ts'));
   assert.ok(host && host.role === 'host' && host.ranges?.length === 1, `${d.componentId}: examples.ts selection binding`);
@@ -50,7 +49,7 @@ const part = (page, id, name) => page.locator(`[data-krds-component="${id}"][dat
 const signature = page => page.locator('#preview-root').evaluate(rootEl => ({ text: rootEl.innerText, inputs: [...rootEl.querySelectorAll('input,select,textarea')].map(e => [e.name, e.value, e.checked]), aria: [...rootEl.querySelectorAll('[aria-checked],[aria-selected],[aria-pressed],[aria-expanded],[aria-valuenow]')].map(e => [e.getAttribute('aria-checked'), e.getAttribute('aria-selected'), e.getAttribute('aria-pressed'), e.getAttribute('aria-expanded'), e.getAttribute('aria-valuenow')]) }));
 const scenarios = {};
 const modKey = process.platform === 'darwin' ? 'Meta' : 'Control';
-// Sandbox has no allow-popups: assert the native modified-click default is not suppressed by the component.
+// The sandbox has no allow-popups, so a modified click opens nothing; only its unprevented default is observable.
 const modifiedClickKeepsDefault = async (page, link) => {
   await page.evaluate(() => { window.__modDefaultPrevented = null; document.addEventListener('click', e => { window.__modDefaultPrevented = e.defaultPrevented; }, { once: true }); });
   await link.click({ modifiers: [modKey] });
@@ -62,7 +61,6 @@ const resetInForm = async page => { await page.getByRole('button', { name: '입�
 const formResult = page => page.getByLabel('입력 결과');
 const nav = async (page, link, text) => { await link.focus(); await link.press('Enter'); await expect(page.locator('#preview-route')).toContainText(text); };
 
-// ---- pilots -------------------------------------------------------------
 scenarios['button'] = async ({ page }) => {
   await expect(status(page)).toHaveText('아직 신청하지 않았습니다.');
   await byName(page, 'button', '신청하기').click();
@@ -126,7 +124,6 @@ scenarios['date-input'] = async ({ page }) => {
   await expect(status(page)).toHaveText('입력한 날짜: 없음');
 };
 
-// ---- remaining 48 -------------------------------------------------------
 scenarios['accessible-media'] = async ({ page }) => {
   const media = page.locator('audio');
   await expect(media).toHaveAttribute('controls', '');
@@ -735,7 +732,6 @@ const run = async () => {
         await expect.poll(async () => (await msgs()).some(m => m.type === 'ready' && m.componentId === id && m.token === token)).toBe(true);
         await expect.poll(async () => (await msgs()).some(m => m.type === 'size' && m.height > 0)).toBe(true);
         const before = await signature(page);
-        // Host controls use the public Button; no raw <button> may exist outside a krds component root.
         assert.deepEqual(await frame.evaluate(() => [...document.querySelectorAll('#preview-root button, #preview-root input[type=button], #preview-root input[type=reset], #preview-root input[type=submit]')].filter(b => !b.closest('[data-krds-component]') && !b.matches('[data-krds-component]')).map(b => b.textContent.trim())), [], 'raw host buttons');
         assert.deepEqual(await frame.evaluate(() => [...document.querySelectorAll('output, [role=status]')].flatMap(r => [...r.querySelectorAll('button')].map(b => b.textContent.trim()))), [], 'controls inside result regions');
         await scenarios[id]({ page, shot, expected404, real, landscape });

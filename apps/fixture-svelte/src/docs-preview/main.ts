@@ -65,7 +65,7 @@ const root = document.getElementById('preview-root')!;
 const params = new URLSearchParams(location.search);
 const key = params.get('component') ?? '';
 const host = createPreviewHost({framework:'svelte',root});
-if (!Object.hasOwn(examples,key) || params.get('example') !== 'default') { root.textContent='지원하지 않는 예제입니다.'; host.error('Unknown Svelte example'); } else {
+if (!host || !Object.hasOwn(examples,key) || params.get('example') !== 'default') { root.textContent='지원하지 않는 예제입니다.'; host?.error('Unknown Svelte example'); } else {
 const app = params.has('route')
   ? mount(RouteDestination, {target:root, props:{route:params.get('route') ?? '', back:`${location.pathname}?component=${key}&example=default`}})
   : mount(examples[key as keyof typeof examples], {target:root});

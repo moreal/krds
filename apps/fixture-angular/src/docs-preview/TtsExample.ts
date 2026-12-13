@@ -19,7 +19,6 @@ type SpeechState = 'idle' | 'playing' | 'paused';
 export class TtsExample {
   readonly state = signal<SpeechState>('idle');
   readonly labels: Record<SpeechState, string> = { idle: '준비', playing: '읽는 중', paused: '일시 정지됨' };
-  // Local speech mock: requests change visible state only; no speechSynthesis or remote voice service is used.
   request(action: 'play' | 'pause' | 'resume' | 'stop'): void {
     this.state.set(action === 'pause' ? 'paused' : action === 'stop' ? 'idle' : 'playing');
   }

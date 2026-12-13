@@ -71,9 +71,6 @@ title: 'Toggle switch'
 | --- | --- |
 | `root` | `checked`, `unchecked`, `disabled` |
 | `control` | `checked`, `unchecked`, `disabled` |
-| `track` | `checked`, `unchecked`, `disabled` |
-| `handle` | `checked`, `unchecked`, `disabled` |
-| `state-icon` | `checked`, `unchecked`, `disabled` |
 | `label` | 없음 |
 | `help` | 없음 |
 

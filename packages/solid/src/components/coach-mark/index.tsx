@@ -1,8 +1,8 @@
 import { TutorialCoordinator } from '../../internal/tutorial-context';
 import { Show, createMemo, createEffect, createSignal, createUniqueId, onSettled, untrack, useContext } from 'solid-js';
 import { Portal } from '@solidjs/web';
-import type { CoachMarkContract } from '@unofficial-krds/contracts';
-import { declinedOnRejection, owned, stateValue, ignoredKey, restore, validateConfiguration } from '../../internal/catalog';
+import { hostAccepted, type CoachMarkContract } from '@unofficial-krds/contracts';
+import { owned, stateValue, ignoredKey, restore, validateConfiguration } from '../../internal/catalog';
 export type CoachMarkProps=CoachMarkContract;
 export function CoachMark(props:CoachMarkProps){
  const coordinator=useContext(TutorialCoordinator);const linked=()=>Boolean(coordinator||props.onStop);const uid=createUniqueId();
@@ -32,7 +32,7 @@ export function CoachMark(props:CoachMarkProps){
   const action=()=>{
    if(!item.requiresAction||pendingAction())return;setPendingAction(true);
    // Wait until native/delegated target handlers have committed their host result.
-   task=setTimeout(async()=>{const verified=await declinedOnRejection(()=>props.onTargetAction!({stepId,targetId:actualTarget.id}));if(token!==generation)return;setPendingAction(false);if(verified&&open.read()&&step.read()===stepId&&target()===actualTarget&&actualTarget.isConnected)move('target-action');},0);
+   task=setTimeout(async()=>{const verified=await hostAccepted(()=>props.onTargetAction!({stepId,targetId:actualTarget.id}));if(token!==generation)return;setPendingAction(false);if(verified&&open.read()&&step.read()===stepId&&target()===actualTarget&&actualTarget.isConnected)move('target-action');},0);
   };
   actualTarget.addEventListener('click',action);
   return()=>{generation++;clearTimeout(task);observer.disconnect();document.removeEventListener('scroll',measure,true);window.removeEventListener('resize',measure);actualTarget.removeEventListener('click',action);};

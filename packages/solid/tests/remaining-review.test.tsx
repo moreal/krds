@@ -190,12 +190,17 @@ test('G16 an accepted pointer-close timer cannot restore over a reopened Context
   vi.runOnlyPendingTimers(); expect(document.activeElement?.id).toBe('context-inner');
 });
 
-test('Tooltip with touchToggle still opens on mouse hover and on keyboard focus, and a touch tap toggles it', async () => {
+// KRDS component_08_05 L1203-1206, L1239-1246: a click toggles the tooltip only on a touch interface; a mouse shows it on hover and hides it on leave.
+test('Tooltip with touchToggle opens on mouse hover and on keyboard focus, stays open when a mouse clicks, and a touch tap toggles it', async () => {
   // Kept away from where earlier tests left the real pointer, so only the dispatched pointer events count.
   const host = mount(() => <div style={{ position: "fixed", right: "0", bottom: "0" }}><K.Tooltip text="Details" relationship="description" triggerLabel="Details help" triggerId="touch-hover-tip" textId="touch-hover-tip-text" touchToggle/></div>);
   const root = host.querySelector<HTMLElement>('[data-krds-part="root"]')!, trigger = host.querySelector<HTMLButtonElement>('#touch-hover-tip')!, popup = host.querySelector<HTMLElement>('#touch-hover-tip-text')!;
   root.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
   expect(popup.hidden).toBe(false);
+  trigger.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'mouse', bubbles: true }));
+  trigger.focus(); trigger.click();
+  expect(popup.hidden, 'a mouse click after hovering').toBe(false);
+  trigger.blur();
   root.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse' }));
   await new Promise(resolve => setTimeout(resolve, 200));
   expect(popup.hidden).toBe(true);
@@ -211,8 +216,9 @@ test('Tooltip with touchToggle still opens on mouse hover and on keyboard focus,
   expect(popup.hidden).toBe(false);
   await new Promise(resolve => setTimeout(resolve, 200));
   expect(popup.hidden).toBe(false);
+  trigger.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', bubbles: true }));
   trigger.click();
-  expect(popup.hidden).toBe(true);
+  expect(popup.hidden, 'a second touch tap').toBe(true);
 });
 
 test('Tooltip without a placement sits where its reported default placement says', async () => {

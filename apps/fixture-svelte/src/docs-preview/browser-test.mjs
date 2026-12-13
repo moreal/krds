@@ -1,7 +1,3 @@
-// Owner-level native Svelte acceptance proof. Serves dist/docs-preview at /krds/previews/svelte/ from a loopback server
-// and, for every apps/docs/demo-acceptance.json item, checks initial state, performs the actions, asserts the outcome
-// and confirms reload restores the baseline. Any page/console error, non-loopback or failing request, or unmapped
-// acceptance ID fails the run.
 import {createServer} from 'node:http';
 import {readFileSync,mkdirSync,writeFileSync,existsSync,statSync} from 'node:fs';
 import {resolve,extname} from 'node:path';
@@ -19,7 +15,6 @@ assert.deepEqual(definitions.map(d=>d.acceptanceId).sort(),acceptance.map(a=>a.a
 const base='/krds/previews/svelte/';
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.wav':'audio/wav','.vtt':'text/vtt','.woff2':'font/woff2','.woff':'font/woff','.json':'application/json'};
 const SANDBOX='allow-scripts allow-same-origin';
-// Minimal docs-shell stand-in: embeds the preview in an iframe with exactly the docs sandbox and speaks the host protocol.
 const PARENT=`<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}iframe{display:block;width:1100px;height:900px;border:0}</style></head><body><script>
 const q=new URLSearchParams(location.search),c=q.get('c'),token='tok_'+'a1B2c3D4e5F6g7H8';
 const id={version:1,framework:'svelte',componentId:c,exampleId:'default',token};
@@ -42,7 +37,6 @@ const form=async(page,text)=>{await page.getByRole('button',{name:'입력 확인
 const reset=async(page)=>{await page.getByRole('button',{name:'입력 초기화'}).click();await expect(page.getByLabel('입력 결과')).toHaveText('');};
 const modifiedClickNotPrevented=(link)=>link.evaluate(a=>{let prevented;const spy=e=>{prevented=e.defaultPrevented;e.preventDefault();};window.addEventListener('click',spy,{once:true});a.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,ctrlKey:true,metaKey:true}));window.removeEventListener('click',spy);return prevented===false;});
 const FRAME_PROPS=new Set(['getByRole','getByText','getByLabel','locator','evaluate','waitForFunction']);
-// Scenario objects drive the sandboxed frame for DOM queries and the top page for input devices, clock and screenshots.
 const embed=(page)=>{const frame=()=>page.frames().find(f=>f.url().includes(base+'index.html'));return new Proxy(page,{get(t,p){if(p==='setFrameHeight')return h=>t.evaluate(h=>{document.querySelector('iframe').style.height=h+'px';},h);if(p==='frame')return frame;if(FRAME_PROPS.has(p)){const f=frame();return f[p].bind(f);}const v=t[p];return typeof v==='function'?v.bind(t):v;}});};
 const openEmbedded=async(page,id)=>{await page.goto(`${url}?c=${id}`);await page.waitForFunction(()=>window.__msgs&&window.__msgs.some(m=>m.type==='ready'||m.type==='error'));const f=page.frames().find(x=>x.url().includes(base+'index.html'));await expect(f.locator('[data-preview-return]')).toBeVisible();await f.evaluate(()=>document.fonts.ready);return f;};
 const SCRIPTS={
@@ -102,7 +96,6 @@ const SCRIPTS={
 'visually-hidden-default':async(page)=>{const b=page.getByRole('button',{name:'신청 확인'});await expect(b).toHaveAccessibleDescription('신청 내용을 확인하세요');await expect(page.locator('#hidden-help')).toHaveCSS('position','absolute');const box=await page.locator('#hidden-help').boundingBox();assert.ok(!box||(box.width<=1&&box.height<=1),'visually absent');assert.ok((await page.locator('#hidden-help').textContent()).includes('신청 내용을 확인하세요'));},
 };
 const results=[];const failures=[];
-// An acceptance ID without a mapping must fail, never be skipped.
 for(const a of acceptance){if(typeof SCRIPTS[a.acceptanceId]!=='function'){results.push({componentId:a.componentId,acceptanceId:a.acceptanceId,status:'failed',error:'missing acceptance scenario mapping'});failures.push(a.acceptanceId);}}
 const extra=Object.keys(SCRIPTS).filter(k=>!acceptance.some(a=>a.acceptanceId===k));if(extra.length){console.log('UNKNOWN SCRIPT IDS',extra);failures.push(...extra);}
 try{
@@ -123,7 +116,6 @@ for(const d of definitions){
   assert.equal(await page.locator('#preview-root').evaluate(r=>[...r.querySelectorAll('output,[role=status]')].some(o=>o.querySelector('button'))),false,'no control inside a result region');
   assert.deepEqual(errors,[],'no page/console errors');assert.deepEqual(bad,[],'no external or failing requests');
   await shot(page,`${id}-outcome.png`);
-  // Embedded transport: ready + a finite size were announced, no error, and the exit control requests parent focus.
   const msgs=await raw.evaluate(()=>window.__msgs);assert.ok(msgs.some(m=>m.type==='ready'),'ready message');assert.ok(msgs.some(m=>m.type==='size'&&Number.isFinite(m.height)&&m.height>0),'size message');assert.ok(!msgs.some(m=>m.type==='error'),'no error message');
   if(!(await page.locator('[data-preview-return]').count())){await openEmbedded(raw,id);}
   await raw.evaluate(()=>{window.__msgs.length=0;});await page.locator('[data-preview-return]').evaluate(e=>e.click());await raw.waitForFunction(()=>window.__msgs.some(m=>m.type==='return-focus'));

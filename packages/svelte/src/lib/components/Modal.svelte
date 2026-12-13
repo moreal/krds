@@ -6,7 +6,7 @@ import type { ModalProps } from './types.js';
 import { context } from './context.js';
 import { openModalDialog, modalDialogKeydown, modalOutsidePress, type ModalComposition, type ModalDismissReason } from './modal-state.js';
 const provider = context();
-let { open, defaultOpen, onOpenChange, onDismissReason, title, titleId, descriptionId, trigger, id = generatedId, description, children, actions, closeOnOutsideClick = false, showCloseButton = true, closeLabel, initialFocusId, returnFocusId, locale, headingRenderedBy = 'modal' }: ModalProps & ModalComposition = $props();
+let { open, defaultOpen, onOpenChange, onDismissReason, title, titleId, descriptionId, trigger, id = generatedId, description, children, actions, closeOnOutsideClick = false, showCloseButton = true, closeLabel, initialFocusId, returnFocusId, locale, hosts, headingRenderedBy = 'modal' }: ModalProps & ModalComposition = $props();
 const ownership=controlOwnership(()=>open,untrack(()=>defaultOpen),'Modal');
 let local = $state(untrack(() => defaultOpen ?? false));
 let actual = $derived(ownership.read() === undefined ? local : open!);
@@ -50,7 +50,7 @@ const key = (event: KeyboardEvent) => modalDialogKeydown(dialog, event, () => re
 <div data-krds-component="modal" data-krds-part="root" data-krds-state="open" dir={provider.direction} lang={(locale??provider.locale??'ko-KR').slice(0,2)} style="position:fixed;inset:0;z-index:1000">
  <div data-krds-component="modal" data-krds-part="backdrop" data-krds-state="open" style="background:transparent"></div>
  <!-- svelte-ignore a11y_no_redundant_roles (Explicit role keeps the cross-renderer DOM contract.) -->
- <dialog bind:this={dialog!} {id} role="dialog" aria-modal="true" aria-labelledby={titleId??`${id}-title`} aria-describedby={description!=null?descriptionId??`${id}-description`:undefined} tabindex="-1" data-krds-component="modal" data-krds-part="content" data-krds-state="open" onkeydown={key} oncancel={(event)=>event.preventDefault()} {...outsidePress}>
+ <dialog bind:this={dialog!} {id} role="dialog" aria-modal="true" aria-labelledby={titleId??`${id}-title`} aria-describedby={description!=null?descriptionId??`${id}-description`:undefined} tabindex="-1" data-krds-component="modal" data-krds-part="content" data-krds-state="open" data-krds-hosts={hosts} onkeydown={key} oncancel={(event)=>event.preventDefault()} {...outsidePress}>
   {#if headingRenderedBy==='modal'}<h2 id={titleId??`${id}-title`} data-krds-component="modal" data-krds-part="title" data-krds-state="">{title}</h2>{/if}
   {#if headingRenderedBy==='modal'&&description!=null}<div id={descriptionId??`${id}-description`} data-krds-component="modal" data-krds-part="description" data-krds-state="">{description}</div>{/if}
   <div data-krds-component="modal" data-krds-part="body" data-krds-state="">{@render children?.({close:()=>request(false)})}</div>

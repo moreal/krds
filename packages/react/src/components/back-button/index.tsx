@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import type { BackButtonContract } from '@unofficial-krds/contracts';
-import { acceptedByHost, part } from '../../catalog-utils.js';
+import { hostAccepted, type BackButtonContract } from '@unofficial-krds/contracts';
+import { part } from '../../catalog-utils.js';
 export type BackButtonProps = BackButtonContract;
 export function BackButton({label='뒤로가기',canGoBack,fallbackHref,dirty=false,onBackRequest,requestConfirmation}:BackButtonProps) {
   const [pending,setPending]=useState(false);
@@ -18,7 +18,7 @@ export function BackButton({label='뒤로가기',canGoBack,fallbackHref,dirty=fa
     if(!dirty){onBackRequest({reason:'activate'});return;}
     const token=++generation.current;
     busy.current=true;setPending(true);
-    const accepted=await acceptedByHost(requestConfirmation!);
+    const accepted=await hostAccepted(requestConfirmation!);
     if(!alive.current||generation.current!==token)return;
     busy.current=false;setPending(false);
     if(accepted&&(latest.current.canGoBack||latest.current.fallbackHref))latest.current.onBackRequest({reason:'confirmed'});

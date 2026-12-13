@@ -13,14 +13,10 @@ import specimenIconDark from '../../public/local-assets/specimen-icon-dark.svg?u
 import exampleLandscape from '../../public/local-assets/example-landscape.svg?url';
 import specimenAudio from '../../public/local-assets/specimen-audio.wav?url';
 
-/** Local destinations stay inside this frame: a fragment link reveals deterministic route content without leaving the static document. */
 export const route = (path: string) => `#route-${path.replace(/[^a-z0-9]+/g, '-')}`;
 export const LocalDestinations = component$<{ paths: readonly string[] }>(({ paths }) => <div class="preview-routes">{paths.map(path => <section key={path} id={route(path).slice(1)} class="preview-route" tabIndex={-1}><h2>로컬 예제 목적지</h2><p><code>/local/{path}</code></p></section>)}</div>);
 
-/**
- * Native form host. The docs iframe sandbox blocks form submission, so a click QRL reads FormData directly and
- * reset calls the allowed form.reset(); every native field returns to its default.
- */
+/** The docs iframe sandbox blocks form submission, so a click QRL reads FormData directly. */
 export const FormExample = component$(() => {
   const result = useSignal('');
   return <form preventdefault:submit onReset$={() => { result.value = ''; }}>
@@ -121,9 +117,8 @@ export const HeaderExample = component$(() => <>
   <LocalDestinations paths={['home', 'policy', 'apply', 'history', 'support']}/>
 </>);
 
-/** Footer renders each LinkData.id as a DOM id, so the utility and policy copies of 이용약관 need distinct ids. */
 export const FooterExample = component$(() => <>
-  <Footer serviceLogo={{ src: specimenLogo, alt: '예제 서비스' }} contacts={[{ label: '예제 문의', text: '로컬 예제 연락처' }]} utilityLinks={[{ id: 'utility-policy', label: '이용약관', href: route('policy') }]} privacyPolicy={{ href: route('privacy'), label: '개인정보처리방침' }} policyLinks={[{ id: 'policy', label: '이용약관', href: route('policy') }]} copyrightText="Independent local specimen" institution={{ ...identifier, relationshipText: '독립 운영기관이 운영하는 예제 서비스입니다.' }}/>
+  <Footer serviceLogo={{ src: specimenLogo, alt: '예제 서비스' }} contacts={[{ label: '예제 문의', text: '로컬 예제 연락처' }]} utilityLinks={[{ id: 'policy', label: '이용약관', href: route('policy') }]} privacyPolicy={{ href: route('privacy'), label: '개인정보처리방침' }} policyLinks={[{ id: 'policy', label: '이용약관', href: route('policy') }]} copyrightText="Independent local specimen" institution={{ ...identifier, relationshipText: '독립 운영기관이 운영하는 예제 서비스입니다.' }}/>
   <LocalDestinations paths={['policy', 'privacy']}/>
 </>);
 
@@ -172,7 +167,6 @@ export const PaginationExample = component$(() => {
 
 export const StructuredListExample = component$(() => {
   const result = useSignal('없음');
-  // Share/save are local item actions placed after each item's readable content.
   const actions = (title: string) => <><Button type="button" variant="text" size="small" onClick$={() => { result.value = `${title} 공유 링크를 준비했습니다.`; }}>{`${title} 공유`}</Button><Button type="button" variant="text" size="small" onClick$={() => { result.value = `${title}을(를) 저장했습니다.`; }}>{`${title} 저장`}</Button></>;
   return <>
     <StructuredList variant="list" items={[{ id: 'a', title: '예제 신청 공고', href: route('notice/a'), metadata: [{ label: '마감일', value: '2026-11-30' }, { label: '담당 부서', value: '예제 부서' }] }, { id: 'b', title: '다음 신청 공고', href: route('notice/b'), metadata: [{ label: '마감일', value: '2026-12-31' }] }]} itemActionsById={{ a: actions('예제 신청 공고'), b: actions('다음 신청 공고') }}/>
@@ -192,7 +186,6 @@ export const BadgeExample = component$(() => <p>처리 상태: <Badge label="진
 
 export const AccordionExample = component$(() => <Accordion items={[{ id: 'eligibility', title: '신청 자격', content: '예제 신청 자격 안내' }, { id: 'documents', title: '제출 서류', content: '예제 제출 서류 안내' }]} defaultOpenIds={[]} multiple={true} variant="default"/>);
 
-/** Acceptance: the local src is intentionally absent (never emitted), so the informative alternative must survive a real 404. */
 export const missingImageSrc = '/krds/previews/qwik/local-assets/intentional-missing-image.svg';
 export const ImageExample = component$(() => <>
   <Image src={exampleLandscape} alt="산과 강이 있는 독립 예제 그림" width={640} height={360} loading="eager"/>
@@ -342,7 +335,6 @@ export const TabBarExample = component$(() => <>
   <LocalDestinations paths={['home', 'apply', 'profile']}/>
 </>);
 
-/** Each catalog ID selects its native component$ before build-time renderToString. */
 export const examples: Record<string, Component<object>> = {
   'accessible-media': AccessibleMediaExample, accordion: AccordionExample, 'back-button': BackButtonExample, badge: BadgeExample,
   'bottom-sheet': BottomSheetExample, breadcrumb: BreadcrumbExample, button: ButtonExample, calendar: CalendarExample, carousel: CarouselExample,

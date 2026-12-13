@@ -53,7 +53,7 @@ function up(e: PointerEvent) {
 <Teleport v-if="state.value.value" to="body">
 <div ref="portal" data-krds-component="modal" data-krds-part="root" data-krds-state="open" style="position:fixed;inset:0;z-index:1000">
 <div data-krds-component="modal" data-krds-part="backdrop" data-krds-state="open" @click="dismissOnOutside&&close('outside')"></div>
-<div ref="dialog" role="dialog" aria-modal="true" :aria-labelledby="titleId" :aria-describedby="description!=null?descriptionId:undefined" tabindex="-1" data-krds-component="modal" data-krds-part="content" data-krds-state="open">
+<div ref="dialog" role="dialog" aria-modal="true" :aria-labelledby="titleId" :aria-describedby="description!=null?descriptionId:undefined" tabindex="-1" data-krds-component="modal" data-krds-part="content" data-krds-state="open" data-krds-hosts="bottom-sheet">
 <div data-krds-component="modal" data-krds-part="body" data-krds-state="">
 <div data-krds-part="root" data-krds-state="open" data-krds-component="bottom-sheet">
 <button type="button" data-krds-part="handle" aria-label="시트 닫기" @pointerdown="down" @pointerup="up" @pointercancel="pointerStart=null" @click="dragged?dragged=false:close('close')" data-krds-component="bottom-sheet" data-krds-state=""></button>

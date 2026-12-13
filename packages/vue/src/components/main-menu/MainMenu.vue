@@ -2,7 +2,8 @@
 import { computed, ref, useId, nextTick, onMounted, onUnmounted, watchEffect, watch } from 'vue';
 import type { MainMenuContract } from '@unofficial-krds/contracts';
 import { useOwned, uniqueIds } from '../catalog-state';
-import Modal from '../modal/Modal.vue';
+import { useLayer } from '../catalog-layer';
+import { restore } from '../modal/stack';
 import MainMenuBranch from './MainMenuBranch.vue';
 import { useHostOwnsMobileTrigger } from './host-trigger';
 const p = withDefaults(defineProps<MainMenuContract>(), { mobileOpen: undefined, defaultMobileOpen: undefined });
@@ -25,11 +26,13 @@ const emit = defineEmits<{
 }>();
 const expanded = useOwned(() => p.expandedId, () => p.defaultExpandedId, null, id => emit('expandedChange', { id }));
 const mobile = useOwned(() => p.mobileOpen, () => p.defaultMobileOpen, false, open => emit('mobileOpenChange', { open }));
-const id = useId(), root = ref<HTMLElement>(), narrow = ref(false);
+const id = useId(), root = ref<HTMLElement>(), panel = ref<HTMLElement>(), narrow = ref(false);
 const hostOwnsMobileTrigger = useHostOwnsMobileTrigger();
 let pendingReturn: { expected: string | null; triggerId: string; initiator: Element | null } | undefined;
 let media: MediaQueryList | undefined;
-const showMobile = computed(() => narrow.value || mobile.value.value);
+const mobileLayerOpen = computed(() => narrow.value && mobile.value.value);
+let opener: HTMLElement | null = null;
+useLayer(mobileLayerOpen, panel, panel, () => mobile.request(false), () => restore(document, opener, p.mobileTriggerId), true, undefined, () => { opener = document.activeElement instanceof HTMLElement ? document.activeElement : null; });
 function findPath(items: readonly import('@unofficial-krds/contracts').NavigationItem[], key: string | null): string[] {
     for (const item of items) {
         if (item.id === key)
@@ -104,7 +107,7 @@ function mobileBack() {
     expanded.request(next);
 }
 // A desktop dropdown closes on a press outside the menu (component_03_02 L1303–1306).
-watch(() => !showMobile.value && expanded.value.value !== null && root.value, (nav, _, onCleanup) => {
+watch(() => !narrow.value && expanded.value.value !== null && root.value, (nav, _, onCleanup) => {
     if (!nav)
         return;
     const outside = (e: PointerEvent) => {
@@ -129,11 +132,11 @@ watch(expanded.value, value => {
 <nav ref="root" data-krds-component="main-menu" data-krds-part="root" data-krds-state="" :aria-label="label??'메인 메뉴'" :data-krds-layout="narrow?'mobile':'desktop'" @keydown="close">
 <template v-if="!hostOwnsMobileTrigger">
 <template v-if="$slots['mobile-trigger']">
-<slot v-if="showMobile" name="mobile-trigger" :open="mobile.value.value" :open-menu="()=>mobile.request(true)"/>
+<slot v-if="narrow" name="mobile-trigger" :open="mobile.value.value" :open-menu="()=>mobile.request(true)"/>
 </template>
-<button v-else :id="mobileTriggerId" type="button" data-krds-component="main-menu" data-krds-part="mobile-trigger" data-krds-state="" :hidden="!showMobile" :aria-expanded="mobile.value.value" :aria-controls="`${id}-mobile`" @click="mobile.request(true)">{{mobileTriggerLabel??'전체 메뉴'}}</button>
+<button v-else :id="mobileTriggerId" type="button" data-krds-component="main-menu" data-krds-part="mobile-trigger" data-krds-state="" :hidden="!narrow" :aria-expanded="mobile.value.value" :aria-controls="`${id}-mobile`" @click="mobile.request(true)">{{mobileTriggerLabel??'전체 메뉴'}}</button>
 </template>
-<template v-if="!showMobile">
+<template v-if="!narrow">
 <label v-if="query!==undefined">메뉴 검색<input type="search" data-krds-component="main-menu" data-krds-part="search" data-krds-state="" :value="query" @input="emit('queryChange',{value:($event.target as HTMLInputElement).value})"/>
 </label>
 <button v-if="context.label" type="button" data-krds-component="main-menu" data-krds-part="back" data-krds-state="" @click="mobileBack">이전 메뉴</button>
@@ -143,8 +146,9 @@ watch(expanded.value, value => {
 <MainMenuBranch v-for="item in context.items" :key="item.id" :item="item" :current-id="currentId" :path="path" :prefix="id" @toggle="toggle"/>
 </ul>
 </template>
-<Modal :open="mobile.value.value" title="전체 메뉴" @open-change="mobile.request($event.open)">
-<div :id="`${id}-mobile`" data-krds-component="main-menu" data-krds-part="mobile-content" data-krds-state="mobile-open">
+<Teleport v-if="mobileLayerOpen" to="body">
+<div ref="panel" :id="`${id}-mobile`" role="dialog" aria-modal="true" :aria-label="label??'메인 메뉴'" tabindex="-1" data-krds-component="main-menu" data-krds-part="mobile-content" data-krds-state="mobile-open">
+<button type="button" data-krds-component="main-menu" data-krds-part="close" data-krds-state="" @click="mobile.request(false)">메뉴 닫기</button>
 <button type="button" data-krds-component="main-menu" data-krds-part="back" data-krds-state="" :hidden="!expanded.value.value" @click="mobileBack">이전 메뉴</button>
 <label v-if="query!==undefined">메뉴 검색<input type="search" data-krds-component="main-menu" data-krds-part="search" data-krds-state="" :value="query" @input="emit('queryChange',{value:($event.target as HTMLInputElement).value})"/>
 </label>
@@ -154,6 +158,6 @@ watch(expanded.value, value => {
 <MainMenuBranch v-for="item in context.items" :key="item.id" :item="item" :current-id="currentId" :path="path" :prefix="id" @toggle="toggle"/>
 </ul>
 </div>
-</Modal>
+</Teleport>
 </nav>
 </template>

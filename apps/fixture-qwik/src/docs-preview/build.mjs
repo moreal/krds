@@ -1,4 +1,3 @@
-// Qwik docs preview builder: optimizer client build, SSR build, then build-time prerender of every (component, example) document.
 import { spawnSync } from 'node:child_process';
 import { readFileSync, rmSync, mkdirSync, writeFileSync, readdirSync, renameSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -7,7 +6,6 @@ import { createHash } from 'node:crypto';
 import { writeArtifactManifest } from '../../../../tools/docs-previews/manifest.mjs';
 import { normalizeClientManifest } from '../../../../tools/docs-previews/qwik-manifest.mjs';
 
-// Source ranges are derived from the live example file before anything reads definitions.json.
 if (spawnSync(process.execPath, ['src/docs-preview/write-definitions.mjs'], { stdio: 'inherit' }).status !== 0) process.exit(1);
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const root = resolve('../..');
@@ -46,14 +44,12 @@ for (const demo of definitions.demos.filter(d => d.status === 'playable')) {
   writeFileSync(`${dir}/index.html`, (await render(demo.componentId, demo.exampleId)).html);
 }
 
-// Deployed inventory = modules with code in emitted client chunks/stylesheets. SSR modules only produced HTML at build time.
 const client = JSON.parse(readFileSync('dist/docs-preview-capture/client.json', 'utf8'));
 const server = JSON.parse(readFileSync('dist/docs-preview-capture/server.json', 'utf8'));
 for (const chunk of client.chunks) if (!existsSync(`dist/docs-preview/${chunk.fileName.replace(/^krds\/previews\/qwik\//, '')}`)) throw new Error(`Inventory chunk ${chunk.fileName} not deployed`);
 const ids = new Set();
 for (const module of client.modules) { if (ids.has(module.id)) throw new Error(`Duplicate deployed module ${module.id}`); ids.add(module.id); }
 const inputs = client.modules.map(({ id, sha256, originals, package: name, version }) => ({ id, sha256, originals, package: name, version }));
-// The prerender host (entry.ssr.tsx, symbol `render`) produced every deployed HTML document; its server-graph module is the compiled input of that host binding.
 const ssrHost = `${sourceRoot}/entry.ssr.tsx`;
 const hostModules = server.modules.filter(m => m.originals.some(o => o.path === ssrHost));
 if (!hostModules.length) throw new Error(`${ssrHost} not found in the SSR module graph`);

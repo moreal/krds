@@ -4,7 +4,7 @@ import type { OpenChangeDetails } from '@unofficial-krds/contracts';
 import { attrs, controlMode, type Locale } from '../../internal/behavior';
 import { captureModalPointer, clearModalPointer } from '../../internal/event-props';
 import { startModal } from '../../internal/modal-service';
-import { ModalOwnedHeading } from '../../internal/modal-owned-heading';
+import { ModalComposition, type ModalComposed } from '../../internal/modal-composition';
 export interface ModalProps {
     id?: string;
     title: JSXChildren;
@@ -31,7 +31,7 @@ export const Modal = component$<ModalProps>((props) => {
     controlMode(props.open, props.defaultOpen, controlled);
     if (props.title == null || props.title === '')
         throw new TypeError('Modal requires a visible title');
-    const ownedTitleId = useContext(ModalOwnedHeading, { titleId: undefined } as { titleId?: string }).titleId, ownedHeading = props.titleId != null && ownedTitleId === props.titleId;
+    const composition = useContext(ModalComposition, {} as ModalComposed), composed = props.titleId != null && composition.titleId === props.titleId;
     const initialOpen = props.open ?? props.defaultOpen ?? false;
     const internal = useSignal(props.defaultOpen ?? false), opened = useSignal(false);
     const resource = useSignal<NoSerialize<ReturnType<typeof startModal>>>();
@@ -58,9 +58,9 @@ export const Modal = component$<ModalProps>((props) => {
     }, { strategy: 'document-ready' });
     return <div hidden={!isOpen.value} inert={!isOpen.value} dir={environment.direction} lang={props.locale ?? environment.locale} id={`${id}-root`} {...attrs('modal', 'root', isOpen.value ? 'open' : 'closed')} style={{ position: 'fixed', inset: '0', zIndex: '1000' }}>
   {isOpen.value && <><div {...attrs('modal', 'backdrop', 'open')}/>
-  <div id={id} role="dialog" aria-modal="true" aria-labelledby={props.titleId ?? `${id}-title`} aria-describedby={props.description != null ? props.descriptionId ?? `${id}-description` : undefined} tabIndex={-1} {...attrs('modal', 'content', 'open')}>
-   {!ownedHeading && <h2 id={props.titleId ?? `${id}-title`} {...attrs('modal', 'title')}>{props.title}</h2>}
-   {!ownedHeading && props.description != null && <div id={props.descriptionId ?? `${id}-description`} {...attrs('modal', 'description')}>{props.description}</div>}
+  <div id={id} role="dialog" aria-modal="true" aria-labelledby={props.titleId ?? `${id}-title`} aria-describedby={props.description != null ? props.descriptionId ?? `${id}-description` : undefined} tabIndex={-1} {...attrs('modal', 'content', 'open')} data-krds-hosts={composed ? composition.hosts : undefined}>
+   {!composed && <h2 id={props.titleId ?? `${id}-title`} {...attrs('modal', 'title')}>{props.title}</h2>}
+   {!composed && props.description != null && <div id={props.descriptionId ?? `${id}-description`} {...attrs('modal', 'description')}>{props.description}</div>}
    <div {...attrs('modal', 'body')}><Slot /></div>
    {props.actions != null && <div {...attrs('modal', 'actions')}>{props.actions}</div>}
    {props.showCloseButton !== false && <button type="button" aria-label={props.closeLabel ?? ((props.locale ?? environment.locale) === 'en-US' ? 'Close' : '닫기')} onClick$={close} {...attrs('modal', 'close')}><span aria-hidden="true">×</span></button>}

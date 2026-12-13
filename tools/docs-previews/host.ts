@@ -2,15 +2,16 @@ import { parsePreviewInit, parsePreviewMessage, type FrameworkId, type PreviewId
 const viewportEdgeTolerancePx = 1;
 const maxScannedElements = 2000;
 const minimumBottomSpacingPx = 16;
-/** Native renderers own mount/dispose. This helper only owns frame transport and its final exit control. */
-export function createPreviewHost(options: { framework: FrameworkId; root: HTMLElement; componentId?: string; exampleId?: string }) {
+export type PreviewHost = { identity: PreviewIdentity; ready(): void; error(message: string): void; dispose(): void };
+/** Native renderers own mount/dispose. This helper only owns frame transport and its final exit control. Returns null for an invalid identity. */
+export function createPreviewHost(options: { framework: FrameworkId; root: HTMLElement; componentId?: string; exampleId?: string }): PreviewHost | null {
  const query = new URLSearchParams(window.location.search);
  const componentId = options.componentId ?? query.get('component') ?? '';
  const exampleId = options.exampleId ?? query.get('example') ?? '';
  const token = query.get('token') ?? '';
  const candidate = { version: 1 as const, framework: options.framework, componentId, exampleId, token };
  const embedded = window.parent !== window;
- if (!/^[a-z][a-z0-9-]*$/.test(componentId) || componentId === 'splash-screen' || !/^[a-z][a-z0-9-]*$/.test(exampleId) || (embedded && !parsePreviewMessage({ ...candidate, type: 'ready' }))) throw new Error('Invalid native preview identity');
+ if (!/^[a-z][a-z0-9-]*$/.test(componentId) || componentId === 'splash-screen' || !/^[a-z][a-z0-9-]*$/.test(exampleId) || (embedded && !parsePreviewMessage({ ...candidate, type: 'ready' }))) return null;
  const identity: PreviewIdentity = candidate;
  let disposed = false;
  let scheduled = 0;
@@ -21,6 +22,7 @@ export function createPreviewHost(options: { framework: FrameworkId; root: HTMLE
  const measure = () => {
   scheduled = 0;
   if (disposed) return;
+  exitRow.style.paddingBlockEnd = `${tabBarHeight()}px`;
   const rect = options.root.getBoundingClientRect();
   const spacing = pageBottomSpacing();
   const flowBottom = Math.max(rect.height, options.root.scrollHeight) + Math.max(0, rect.top);
@@ -51,6 +53,19 @@ export function createPreviewHost(options: { framework: FrameworkId; root: HTMLE
    bottom = Math.max(bottom, style.position === 'fixed' ? fixedOverlayBottom(element as HTMLElement, box) : absoluteOverlayBottom(box));
   }
   return bottom;
+ };
+ // The host pads its content by the fixed tab bar's height (specs/components/tab-bar.md#responsive-mobile-requirements).
+ const tabBarHeight = () => {
+  const scope = overlayScanScope();
+  if (!scope) return 0;
+  const scopes: ParentNode[] = [scope];
+  let height = 0;
+  for (let index = 0; index < scopes.length; index++) for (const element of Array.from(scopes[index].querySelectorAll('*')).slice(0, maxScannedElements)) {
+   if (element.shadowRoot) scopes.push(element.shadowRoot);
+   const data = (element as HTMLElement).dataset;
+   if (data?.krdsComponent === 'tab-bar' && data.krdsPart === 'root') { watchOverlay(element); height = Math.max(height, Math.ceil(element.getBoundingClientRect().height)); }
+  }
+  return height;
  };
  const pageBottomSpacing = () => {
   const elements = [document.documentElement, document.body];

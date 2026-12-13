@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// Recompute source ranges in definitions.json by locating each example symbol,
-// so hashes never go stale by hand. Run: node write-definitions.mjs [--check]
+// Run: node write-definitions.mjs [--check]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,7 +14,6 @@ function range(bytes, start, end) {
   return { start, end, sha256: sha256(bytes.subarray(start, end)), startLine: lineOf(bytes, start), endLine: lineOf(bytes, end - 1) };
 }
 const re = name => new RegExp(`^(?:export )?(?:const|function) ${name}\\b`, 'm');
-// A one-line declaration ends at its line end; a function whose first line ends with "{" ends at the next "}" line.
 function declaration(text, name) {
   const match = re(name).exec(text);
   if (!match) throw new Error(`symbol not found: ${name}`);
@@ -30,7 +28,6 @@ export function catalogRanges(bytes, symbol) {
   const text = bytes.toString();
   const main = declaration(text, symbol);
   const ranges = [main];
-  // Shared declarations the example cannot be read without (props constants, form wrapper, route helper).
   for (const helper of declared(text)) if (helper !== symbol && new RegExp(`\\b${helper}\\b`).test(main.text)) ranges.push(declaration(text, helper));
   return [...new Map(ranges.map(r => [r.start, r])).values()].sort((a, b) => a.start - b.start).map(r => range(bytes, r.start, r.end));
 }
