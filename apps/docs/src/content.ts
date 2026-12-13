@@ -4,8 +4,9 @@ export type DocInline =
  | { type: 'break' }
  | { type: 'link'; href: string; title?: string; target?: string; rel?: string; children: DocInline[] }
  | { type: 'strong' | 'em' | 'del' | 'kbd' | 'sub' | 'sup' | 'mark' | 'abbr'; title?: string; children: DocInline[] };
-/** One highlighted token: `t` is the text, `c` a CSS color expression (`var(--docs-code-token-*)`). Built by scripts/highlight.mjs. */
-export type CodeToken = { t: string; c?: string };
+type TokenText = string;
+type CssColorVariable = string;
+export type CodeToken = { t: TokenText; c?: CssColorVariable };
 export type DocBlock =
  | { type: 'demo'; componentId: string }
  | { type: 'heading'; level: number; id: string; children: DocInline[] }

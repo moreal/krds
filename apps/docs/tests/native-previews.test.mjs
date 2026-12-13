@@ -129,6 +129,26 @@ test('page source join inlines excerpts instead of a ranged full file, and full 
  files.set(`/krds/demo-sources/a.tsx.excerpt-${start}-${end}.txt`,Buffer.from('tampered'));
  await assert.rejects(demoFiles(record,read),/Stale preview source/);
 });
+import {tokensSpellingExactly as tokensFor,tokensUrl} from '../src/demo-source-view.ts';
+test('the shown source carries highlight tokens, and a ranged one publishes full-file tokens that spell the file',async()=>{
+ const hash=b=>createHash('sha256').update(b).digest('hex');
+ const full=Buffer.from('const label = "탭";\nexport function Tabs(){ return <b>{label}</b>; }\n'),start=full.indexOf('export'),end=full.length;
+ const url='/krds/demo-sources/a.tsx.txt',excerptUrl=`/krds/demo-sources/a.tsx.excerpt-${start}-${end}.txt`;
+ const files=new Map([[url,full],[excerptUrl,full.subarray(start,end)],['/krds/demo-sources/host.ts.txt',Buffer.from('const host = 1;')]]);
+ const record={sources:[{path:'host.ts',role:'host',language:'ts',symbolOrBranch:'host',sha256:hash(files.get('/krds/demo-sources/host.ts.txt')),downloadUrl:'/krds/demo-sources/host.ts.txt'},{path:'a.tsx',role:'example',language:'tsx',symbolOrBranch:'Tabs',sha256:hash(full),downloadUrl:url,excerpts:[{startLine:2,endLine:2,sha256:hash(full.subarray(start,end)),downloadUrl:excerptUrl}]}]};
+ const published=new Map();
+ const [host,example]=await demoFiles(record,async u=>files.get(u),(u,text)=>{published.set(u,text);});
+ assert.equal('lines' in host,false,'a file the view never renders carries no tokens');
+ const excerpt=example.excerpts[0];
+ assert.equal(excerpt.lines.map(line=>line.map(token=>token.t).join('')).join('\n'),excerpt.value);
+ assert.ok(excerpt.lines.flat().some(token=>token.c),'the excerpt is colored');
+ assert.equal(example.tokensUrl,'/krds/demo-sources/a.tsx.tokens.json');assert.equal(tokensUrl(example),example.tokensUrl);
+ const lines=JSON.parse(published.get(example.tokensUrl));
+ assert.deepEqual(tokensFor(full.toString(),lines),lines);
+ assert.equal(tokensFor(full.toString()+'changed',lines),undefined,'tokens for other text are not used');
+ assert.equal(tokensFor('a',[[{t:'a',c:'red'}]]),undefined,'only site color variables are accepted');
+ assert.equal(tokensFor('a',{}),undefined);
+});
 import {pngStats,isBlank} from './native-previews/png.mjs';
 import {deflateSync,crc32} from 'node:zlib';
 test('shell capture gate decodes PNGs and rejects a flat unpainted frame (review M10)',()=>{

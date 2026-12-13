@@ -16,11 +16,13 @@ const readSource=url=>readFileSync(publicSource(url));
 validateRegistry(registry,undefined,{readSource});
 const catalog=JSON.parse(await readFile(resolve(site,'../../catalog/components.json'),'utf8'));
 const componentPages=new Map(catalog.components.filter(component=>component.id!=='splash-screen').map(component=>[`components/${component.id}.md`,component.id]));
+const publishedTokenFiles=new Map();
+const publishTokenFile=async(url,text)=>{if(publishedTokenFiles.has(url)){if(publishedTokenFiles.get(url)!==text)throw new Error(`${url}: inconsistent highlight tokens`);return;}publishedTokenFiles.set(url,text);await writeFile(publicSource(url),text);};
 for(const page of pages){
  const componentId=componentPages.get(page.sourcePath);
  const records=registry.filter(record=>record.componentId===componentId);
  if(!componentId||!records.length)continue;
- page.demos=await Promise.all(records.map(async record=>({...record,files:await demoFiles(record,url=>readFile(publicSource(url)))})));
+ page.demos=await Promise.all(records.map(async record=>({...record,files:await demoFiles(record,url=>readFile(publicSource(url)),publishTokenFile)})));
  const title=page.blocks.findIndex(block=>block.type==='heading'&&block.level===1);
  const summary=page.blocks[title+1]?.type==='paragraph'?1:0;
  page.blocks.splice(title+1+summary,0,{type:'demo',componentId});
