@@ -11,7 +11,7 @@
     },
     {
       "sourcePath": "apps/fixture-angular/package.json",
-      "reason": "Native docs preview workspace scripts: adds the dedicated docs-preview:local build (and, where present, scoped ordinary-output cleanup) without changing dependencies, versions or the ordinary build:local output."
+      "reason": "Native docs preview workspace scripts: adds the dedicated docs-preview:local build (and, where present, scoped ordinary-output cleanup) without changing dependencies, versions or the ordinary build:local output. Adds test:docs-preview (2026-12-13), which runs the docs-preview acceptance scripts in CI; no dependency or version change."
     },
     {
       "sourcePath": "apps/fixture-lit/package.json",
@@ -19,23 +19,23 @@
     },
     {
       "sourcePath": "apps/fixture-qwik/package.json",
-      "reason": "Native docs preview workspace scripts: adds the dedicated docs-preview:local build (and, where present, scoped ordinary-output cleanup) without changing dependencies, versions or the ordinary build:local output."
+      "reason": "Native docs preview workspace scripts: adds the dedicated docs-preview:local build (and, where present, scoped ordinary-output cleanup) without changing dependencies, versions or the ordinary build:local output. Adds test:docs-preview (2026-12-13), which runs the docs-preview acceptance scripts in CI; no dependency or version change."
     },
     {
       "sourcePath": "apps/fixture-react/package.json",
-      "reason": "Native docs preview workspace scripts: adds the dedicated docs-preview:local build (and, where present, scoped ordinary-output cleanup) without changing dependencies, versions or the ordinary build:local output."
+      "reason": "Native docs preview workspace scripts: adds the dedicated docs-preview:local build (and, where present, scoped ordinary-output cleanup) without changing dependencies, versions or the ordinary build:local output. Adds test:docs-preview (2026-12-13), which runs the docs-preview acceptance scripts in CI; no dependency or version change."
     },
     {
       "sourcePath": "apps/fixture-solid/package.json",
-      "reason": "Native docs preview workspace scripts: adds the dedicated docs-preview:local build (and, where present, scoped ordinary-output cleanup) without changing dependencies, versions or the ordinary build:local output."
+      "reason": "Native docs preview workspace scripts: adds the dedicated docs-preview:local build (and, where present, scoped ordinary-output cleanup) without changing dependencies, versions or the ordinary build:local output. Adds test:docs-preview (2026-12-13), which runs the docs-preview acceptance scripts in CI; no dependency or version change."
     },
     {
       "sourcePath": "apps/fixture-svelte/package.json",
-      "reason": "Native docs preview workspace scripts: adds the dedicated docs-preview:local build (and, where present, scoped ordinary-output cleanup) without changing dependencies, versions or the ordinary build:local output."
+      "reason": "Native docs preview workspace scripts: adds the dedicated docs-preview:local build (and, where present, scoped ordinary-output cleanup) without changing dependencies, versions or the ordinary build:local output. Adds test:docs-preview (2026-12-13), which runs the docs-preview acceptance scripts in CI; no dependency or version change."
     },
     {
       "sourcePath": "apps/fixture-vue/package.json",
-      "reason": "Native docs preview workspace scripts: adds the dedicated docs-preview:local build (and, where present, scoped ordinary-output cleanup) without changing dependencies, versions or the ordinary build:local output."
+      "reason": "Native docs preview workspace scripts: adds the dedicated docs-preview:local build (and, where present, scoped ordinary-output cleanup) without changing dependencies, versions or the ordinary build:local output. Adds test:docs-preview (2026-12-13), which runs the docs-preview acceptance scripts in CI; no dependency or version change."
     },
     {
       "sourcePath": "packages/react/package.json",
@@ -340,6 +340,22 @@
     {
       "sourcePath": "packages/test-contracts/src/patterns/index.ts",
       "reason": "Exports the shared pattern model additions of 2026-12-13: sort values, query terms, writing help, the consent stop notice and the layout search label."
+    },
+    {
+      "sourcePath": "apps/fixture-angular/src/public-catalog-examples.ts",
+      "reason": "Comment cleanup (2026-12-13): the leading comment that described how the fixture checks its own declarations is removed; the Angular example template, imports and component code are unchanged."
+    },
+    {
+      "sourcePath": "apps/fixture-lit/src/examples/catalog.ts",
+      "reason": "Comment cleanup (2026-12-13): the leading comment that described the fixture compiler check is removed; the Lit example code is unchanged."
+    },
+    {
+      "sourcePath": "apps/fixture-react/src/CatalogExample.tsx",
+      "reason": "Comment cleanup (2026-12-13): the comment above CatalogExample that described the fixture and its stories is removed; the React example code is unchanged."
+    },
+    {
+      "sourcePath": "apps/fixture-solid/src/examples.tsx",
+      "reason": "Comment cleanup (2026-12-13): the leading comment that described the fixture compiler check is removed; the SolidJS example code is unchanged."
     }
   ]
 }

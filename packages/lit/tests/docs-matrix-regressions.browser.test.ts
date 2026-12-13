@@ -98,3 +98,24 @@ test('BottomSheet returns focus to the control that opened it and uses returnFoc
   sheet.open = false; await sheet.updateComplete; await frame();
   expect(deepActive(), 'returnFocusId is the fallback for a removed opener').toBe(fallback);
 });
+
+test('BottomSheet is hosted in the modal content and shows its action area only when actions are given', async () => {
+  const sheet = document.createElement('krds-bottom-sheet') as Host;
+  Object.assign(sheet, { open: true, title: '지역 선택' });
+  document.body.append(sheet);
+  cleanup.push(() => sheet.remove());
+  await sheet.updateComplete;
+  const dialog = sheet.shadowRoot!.querySelector('dialog')!;
+  const owned = (node: Element): string[] => [...node.children].flatMap(child => { if (!child.hasAttribute('data-krds-part') || !child.getClientRects().length) return owned(child); const inner = owned(child); return [`${child.getAttribute('data-krds-component')}:${child.getAttribute('data-krds-part')}${inner.length ? `[${inner.join(',')}]` : ''}`]; });
+  expect([dialog.getAttribute('data-krds-component'), dialog.getAttribute('data-krds-part'), dialog.getAttribute('data-krds-hosts')]).toEqual(['modal', 'content', 'bottom-sheet']);
+  expect(owned(dialog).join(',')).toBe('modal:body[bottom-sheet:root[bottom-sheet:handle,bottom-sheet:header[bottom-sheet:title,bottom-sheet:close],bottom-sheet:body]]');
+  const button = document.createElement('button'); button.type = 'button'; button.slot = 'actions'; button.textContent = '적용';
+  sheet.append(button); await frame(); await sheet.updateComplete;
+  expect(owned(dialog).join(','), 'slotted actions open the action area').toMatch(/,modal:actions\[bottom-sheet:actions\]$/);
+  expect(button.assignedSlot?.closest('[data-krds-part="actions"]')?.getAttribute('data-krds-component')).toBe('bottom-sheet');
+  button.remove(); await frame(); await sheet.updateComplete;
+  expect(owned(dialog).join(',')).not.toContain('actions');
+  sheet.actions = '선택 완료'; await sheet.updateComplete;
+  expect(sheet.shadowRoot!.querySelector('[data-krds-component="bottom-sheet"][data-krds-part="actions"]')!.textContent).toBe('선택 완료');
+  expect(owned(dialog).join(','), 'the actions property opens the action area').toMatch(/,modal:actions\[bottom-sheet:actions\]$/);
+});

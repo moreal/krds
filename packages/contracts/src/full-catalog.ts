@@ -1233,8 +1233,6 @@ export const fullCatalogDefinitions = {
     ],
     "parts": [
       "root",
-      "backdrop",
-      "content",
       "handle",
       "header",
       "title",
@@ -2479,15 +2477,6 @@ export const fullCatalogPartStates = {
   },
   "bottom-sheet": {
     "root": [
-      "open",
-      "closed",
-      "dragging"
-    ],
-    "backdrop": [
-      "open",
-      "closed"
-    ],
-    "content": [
       "open",
       "closed",
       "dragging"

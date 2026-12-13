@@ -38,3 +38,12 @@ test('Tooltip with touchToggle stays open when a mouse clicks its trigger, and a
   await tap();
   expect(popup.hidden, 'a second touch tap').toBe(false);
 });
+
+// KRDS component_08_05 L1034-1035: a tooltip runs from mouse, keyboard and pen; touch toggling is opt-in for a separate activation button.
+test('Tooltip without touchToggle leaves a touch tap to the trigger', async () => {
+  const { host, root } = mount();
+  await act(async () => root.render(<Tooltip text="신청 도움말을 엽니다" triggerLabel="신청 도움말" triggerId="help-trigger" textId="help-tooltip"/>));
+  const trigger = host.querySelector('button')!, popup = host.querySelector<HTMLElement>('[role="tooltip"]')!;
+  await act(async () => { trigger.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', bubbles: true, composed: true })); trigger.click(); });
+  expect(popup.hidden).toBe(true);
+});

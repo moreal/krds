@@ -1,6 +1,6 @@
 import { useControlledMode } from '../../use-controlled-mode.js';
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { addDays, addMonths, calendarMonthGrid, daysInMonth, formatIsoDate, parseIsoDate, weekday, type ValueChangeDetails } from '@unofficial-krds/contracts';
+import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, daysInMonth, formatIsoDate, parseIsoDate, weekday, type ValueChangeDetails } from '@unofficial-krds/contracts';
 import { useKrdsEnvironment, type KrdsLocale } from '../../providers/index.js';
 import { clone, configuration, dictionary, empty, equal, notify, pair, text, validate, type DateModeProps, type DateValue } from './model.js';
 export interface CalendarTranslations { previousMonth: string; nextMonth: string; today: string; clear: string; cancel: string; confirm: string; selected: string; unavailable: string; adjacentMonth: string; dateLabel: string; visibleDayLabel: string; monthLabel: string; startLabel: string; endLabel: string; weekdayNames: string[]; weekdayShortNames: string[]; monthNames: string[]; }
@@ -16,7 +16,7 @@ export function Calendar(props: CalendarProps) {
   const controlled = useControlledMode(props.value, props.defaultValue, 'Calendar');
   const environment = useKrdsEnvironment(); const locale = props.locale ?? environment.locale;
   const t = calendarTranslations(locale, props.translations); const { min, max, referenceDate } = configuration(props);
-  const range = props.mode === 'range'; const initialMode = useRef(range); if (initialMode.current !== range) throw new TypeError('Calendar mode is immutable.');
+  const mountedMode = useRef(props.mode); assertDateModeUnchanged('Calendar', mountedMode.current, props.mode); const range = props.mode === 'range';
   const [local, setLocal] = useState<DateValue>(() => clone(validate(props.defaultValue ?? empty(range), range, min, max)));
   const committed = validate(controlled ? props.value! : local, range, min, max);
   const firstMonth = (value: DateValue) => { const date = pair(value)[0] ?? referenceDate; return (date.slice(0, 7) < min.slice(0, 7) ? min : date.slice(0, 7) > max.slice(0, 7) ? max : date).slice(0, 7) + '-01'; };

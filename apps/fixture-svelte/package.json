@@ -11,7 +11,8 @@
     "contract": "node ../../tools/yarn.mjs test:contract --framework svelte && node ../../tools/yarn.mjs test:contract --framework svelte --catalog --automated",
     "siheom": "node ../../tools/yarn.mjs test:siheom --framework svelte",
     "siheom:local": "vitest run --config vitest.config.ts",
-    "docs-preview:local": "vite build --config vite.docs-preview.config.ts"
+    "docs-preview:local": "vite build --config vite.docs-preview.config.ts",
+    "test:docs-preview": "node src/docs-preview/browser-test.mjs && node src/docs-preview/isolation.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

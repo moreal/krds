@@ -288,7 +288,7 @@ export const ResizeExample = component$(() => {
   return <><Resize value={value.value} defaultOpen={false} onValueChange$={detail => { value.value = detail.value; }}/><section class="preview-scaled" style={{ 'font-size': `${value.value}%` }}>확대된 예제 내용과 <Button type="button" variant="secondary" size="small">작업</Button></section></>;
 });
 
-export const AccessibleMediaExample = component$(() => <AccessibleMedia media={{ kind: 'audio', src: specimenAudio, type: 'audio/wav' }} captionTracks={[]} transcript={{ content: '약 2초 동안 일정한 높이의 예제 신호음이 들립니다.' }} title="로컬 예제 미디어" controls={true} autoplay={false}/>);
+export const AccessibleMediaExample = component$(() => <AccessibleMedia media={{ kind: 'audio', src: specimenAudio, type: 'audio/wav' }} captionTracks={[]} transcript={{ content: '약 1초 동안 일정한 높이의 예제 신호음이 들립니다.' }} title="로컬 예제 미디어" controls={true} autoplay={false}/>);
 
 export const VisuallyHiddenExample = component$(() => <><Button type="button" aria-describedby="hidden-help">신청 확인</Button><VisuallyHidden id="hidden-help" content="신청 내용을 확인하세요" variant="text" lang="ko"/></>);
 

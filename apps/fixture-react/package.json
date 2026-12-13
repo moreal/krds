@@ -11,7 +11,8 @@
     "contract": "node ../../tools/run-contract-tests.mjs --framework react",
     "siheom": "node ../../tools/run-siheom-tests.mjs --framework react",
     "siheom:local": "vitest run --config vitest.config.ts",
-    "docs-preview:local": "vite build --config vite.docs-preview.config.ts"
+    "docs-preview:local": "vite build --config vite.docs-preview.config.ts",
+    "test:docs-preview": "node src/docs-preview/native-acceptance.mjs && node src/docs-preview/smoke.mjs && node src/docs-preview/isolation.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

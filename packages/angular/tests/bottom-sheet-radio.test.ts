@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import '../../styles/dist/all.css';
 import { expect, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
-import { BottomSheet } from '../src/lib/components/bottom-sheet/bottom-sheet';
+import { BottomSheet, BottomSheetActions } from '../src/lib/components/bottom-sheet/bottom-sheet';
 import { RadioGroup } from '../src/lib/components/radio-group/radio-group';
 
 @Component({ selector: 'host-sheet', standalone: true, imports: [BottomSheet, RadioGroup], template: `
@@ -42,3 +42,20 @@ test('controlled radio group reverts a change the parent rejects after the next 
 
 @Component({ selector: 'host-reject', standalone: true, imports: [RadioGroup], template: `<krds-radio-group label="지역" name="r2" [options]="options" value="seoul"/>` })
 class Rejecting { options = [{ value: 'seoul', label: '서울' }, { value: 'busan', label: '부산' }]; }
+
+@Component({ selector: 'host-sheet-actions', standalone: true, imports: [BottomSheet, BottomSheetActions], template: `
+  <krds-bottom-sheet title="지역 선택" [open]="true"><p>본문</p>@if(withActions()){<button type="button" krdsBottomSheetActions>적용</button>}</krds-bottom-sheet>` })
+class WithActions { withActions = signal(false); }
+
+test('bottom-sheet places projected actions in the modal action area and renders none without them', async () => {
+  const fixture = TestBed.createComponent(WithActions);
+  fixture.detectChanges(); await settle(); fixture.detectChanges();
+  const part = (component: string, name: string) => document.querySelector<HTMLElement>(`[data-krds-component="${component}"][data-krds-part="${name}"]`);
+  try {
+    expect(part('modal', 'actions')).toBeNull();
+    fixture.componentInstance.withActions.set(true); fixture.detectChanges(); await settle(); fixture.detectChanges();
+    expect(part('modal', 'actions')?.parentElement).toBe(part('modal', 'content'));
+    expect(part('bottom-sheet', 'actions')?.parentElement).toBe(part('modal', 'actions'));
+    expect(part('bottom-sheet', 'actions')?.textContent).toBe('적용');
+  } finally { fixture.destroy(); }
+});

@@ -2,7 +2,7 @@
 import {controlOwnership} from './control-ownership.svelte.js';
 const generatedId = $props.id();
 import { tick, flushSync, untrack } from 'svelte';
-import { parseIsoDate } from '@unofficial-krds/contracts';
+import { assertDateModeUnchanged, parseIsoDate } from '@unofficial-krds/contracts';
 import Calendar from './Calendar.svelte';
 import type { DateInputProps, DateValue } from './types.js';
 import { bounds, empty, equal, texts, validateValue, dateDictionary, template } from './date-utils.js';
@@ -39,8 +39,7 @@ let isInvalid = $derived(Boolean(localError || error || invalid));
 let firstInvalid = $derived(Boolean(localFields[0] || error || invalid));
 let secondInvalid = $derived(Boolean(localFields[1] || error || invalid));
 $effect(() => {
-    if (mode !== initialMode)
-        throw new TypeError('DateInput mode is immutable');
+    assertDateModeUnchanged('DateInput', initialMode, mode);
     bounds(min, max, referenceDate, today);
     validateValue(mode, committed, min, max);
     draft = texts(committed);

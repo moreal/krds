@@ -67,7 +67,7 @@ function up(e: PointerEvent) {
 </div>
 </div>
 </div>
-<div data-krds-component="modal" data-krds-part="actions" data-krds-state="">
+<div v-if="$slots.actions" data-krds-component="modal" data-krds-part="actions" data-krds-state="">
 <div data-krds-part="actions" data-krds-component="bottom-sheet" data-krds-state="">
 <slot name="actions"/>
 </div>

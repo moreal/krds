@@ -60,7 +60,19 @@ export async function assertCatalogBoundary(page,fixture) {
     case 'bottom-sheet': {
       const dialog=role(page,'dialog',s.title);await expect(dialog).toBeVisible();await tag(dialog.getByRole('button',{name:'닫기',exact:true}),'button');
       const [box,viewport]=await Promise.all([dialog.boundingBox(),page.evaluate(()=>({width:document.documentElement.clientWidth,height:document.documentElement.clientHeight}))]);
-      expect({left:Math.round(box.x),width:Math.round(box.width),bottom:Math.round(box.y+box.height)},'the sheet surface is anchored to the viewport bottom edge at full width').toEqual({left:0,width:viewport.width,bottom:viewport.height});return;
+      expect({left:Math.round(box.x),width:Math.round(box.width),bottom:Math.round(box.y+box.height)},'the sheet surface is anchored to the viewport bottom edge at full width').toEqual({left:0,width:viewport.width,bottom:viewport.height});
+      const sheet=await dialog.evaluate(node=>{
+        const flat=element=>element.localName==='slot'?element.assignedNodes({flatten:true}):[...(element.shadowRoot??element).childNodes];
+        const owned=element=>['modal','bottom-sheet'].includes(element.getAttribute('data-krds-component'))&&element.getClientRects().length>0;
+        const shape=element=>flat(element).filter(child=>child.nodeType===1).flatMap(child=>{if(!owned(child))return shape(child);const inner=shape(child);return [`${child.getAttribute('data-krds-component')}:${child.getAttribute('data-krds-part')}${inner.length?`[${inner.join(',')}]`:''}`];});
+        const slots=[];const collect=element=>{for(const child of flat(element))if(child.nodeType===1){if(child.matches('[data-krds-component="bottom-sheet"]:is([data-krds-part="body"],[data-krds-part="actions"])')&&flat(child).some(next=>next.nodeType===1||next.nodeType===3&&next.data.trim()))slots.push(child.getBoundingClientRect().bottom);collect(child);}};collect(node);
+        const style=getComputedStyle(node),backdrop=node.matches(':modal')?getComputedStyle(node,'::backdrop'):getComputedStyle(node.parentElement.querySelector(':scope > [data-krds-component="modal"][data-krds-part="backdrop"]')??node.parentElement);
+        return {surface:`${node.getAttribute('data-krds-component')}:${node.getAttribute('data-krds-part')}:${node.getAttribute('data-krds-hosts')}`,shape:shape(node).join(','),overlay:backdrop.backgroundColor,gap:Math.round(document.documentElement.clientHeight-Math.max(...slots)),inset:Math.round(parseFloat(style.paddingBlockEnd)+parseFloat(style.borderBlockEndWidth))};
+      });
+      const hosted='modal:body[bottom-sheet:root[bottom-sheet:handle,bottom-sheet:header[bottom-sheet:title,bottom-sheet:close],bottom-sheet:body]]';
+      expect({surface:sheet.surface,overlay:sheet.overlay},'every renderer hosts the sheet in the modal content over the modal dim (frozen .krds-modal[data-type=bottom-sheet])').toEqual({surface:'modal:content:bottom-sheet',overlay:'rgba(0, 0, 0, 0.75)'});
+      expect([hosted,`${hosted},modal:actions[bottom-sheet:actions]`],`same parts and nesting in every renderer (got ${sheet.shape})`).toContain(sheet.shape);
+      expect(Math.abs(sheet.gap-sheet.inset),`the sheet body or actions ends at the content padding edge (gap ${sheet.gap}px, content inset ${sheet.inset}px)`).toBeLessThanOrEqual(1);return;
     }
     case 'toast': case 'snackbar': await expect(root(page,id)).toHaveCount(1);await expect(root(page,id).getByRole('status')).toContainText(s.message.text);return;
     case 'favicon': await expect(page.locator('head link[rel="icon"]')).not.toHaveCount(0);return;

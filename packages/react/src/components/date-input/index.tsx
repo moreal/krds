@@ -1,7 +1,7 @@
 import { useControlledMode } from '../../use-controlled-mode.js';
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
-import { parseIsoDate } from '@unofficial-krds/contracts';
+import { assertDateModeUnchanged, parseIsoDate } from '@unofficial-krds/contracts';
 import { useKrdsEnvironment, type KrdsLocale } from '../../providers/index.js';
 import { Calendar, type CalendarTranslations } from '../calendar/index.js';
 import { clone, configuration, dictionary, empty, equal, notify, pair, text, validate, type DateModeProps, type DateValue } from '../calendar/model.js';
@@ -16,7 +16,7 @@ const noRequest: ParentRequest = { kind: 'none' };
 export function DateInput(props: DateInputProps) {
   const controlled = useControlledMode(props.value, props.defaultValue, 'DateInput');
   const env = useKrdsEnvironment(); const locale = props.locale ?? env.locale; const t = translations(locale, props.translations);
-  const range = props.mode === 'range'; const originalMode = useRef(range); if (range !== originalMode.current) throw new TypeError('DateInput mode is immutable.');
+  const mountedMode = useRef(props.mode); assertDateModeUnchanged('DateInput', mountedMode.current, props.mode); const range = props.mode === 'range';
   const bounds = configuration(props); const generatedId = useId(); const id = props.id ?? generatedId;
   const [baseline] = useState<DateValue>(() => clone(validate(props.defaultValue ?? empty(range), range, bounds.min, bounds.max)));
   const [local, setLocal] = useState<DateValue>(() => clone(baseline)); const committed = validate(controlled ? props.value! : local, range, bounds.min, bounds.max);

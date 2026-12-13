@@ -1,7 +1,7 @@
 import { useKrdsEnvironment } from '../../providers';
-import { $, component$, sync$, useComputed$, useId, useOnDocument, useSignal, useTask$, useVisibleTask$, type JSXChildren, type QRL } from '@builder.io/qwik';
+import { $, component$, useConstant, sync$, useComputed$, useId, useOnDocument, useSignal, useTask$, useVisibleTask$, type JSXChildren, type QRL } from '@builder.io/qwik';
 import { isServer } from '@builder.io/qwik/build';
-import type { ValueChangeDetails } from '@unofficial-krds/contracts';
+import { assertDateModeUnchanged, type ValueChangeDetails } from '@unofficial-krds/contracts';
 import { attrs, controlMode, copyValue, dateConfig, emptyValue, endpoints, sameValue, states, textFor, validateValue, type DateValue, type Locale } from '../../internal/behavior';
 import { initializeKeyboardBoundary, preventDateEnter } from '../../internal/event-props';
 import { Calendar, type CalendarTranslations } from '../calendar';
@@ -45,8 +45,11 @@ const compositionEnd = sync$((_: CompositionEvent, element: HTMLInputElement) =>
 export const DateInput = component$<DateInputProps>((props) => {
     const environment = useKrdsEnvironment();
     useOnDocument('qinit', initializeKeyboardBoundary);
-    const generated = useId(), id = props.id ?? `krds-date-${generated}`, range = props.mode === 'range', controlled = props.value !== undefined;
-    controlMode(props.value, props.defaultValue, controlled);
+    const generated = useId(), id = props.id ?? `krds-date-${generated}`;
+    const mounted = useConstant(() => ({ mode: props.mode, controlled: props.value !== undefined }));
+    assertDateModeUnchanged('DateInput', mounted.mode, props.mode);
+    controlMode(props.value, props.defaultValue, mounted.controlled);
+    const range = mounted.mode === 'range', controlled = mounted.controlled;
     if (props.mode !== undefined && !['single', 'range'].includes(props.mode))
         throw new TypeError('Invalid date mode');
     if (props.label == null || props.label === '')
@@ -59,12 +62,7 @@ export const DateInput = component$<DateInputProps>((props) => {
     ]>(textFor(initial)), error = useSignal<Validation | null>(null), open = useSignal(false), composing = useSignal(false);
     const editRevision = useSignal(0), requestSequence = useSignal(0);
     const inFlight = useSignal<CommitOperation[]>([]);
-    const committed = useComputed$(() => {
-        controlMode(props.value, props.defaultValue, controlled);
-        if ((props.mode === 'range') !== range)
-            throw new TypeError('Date mode is immutable');
-        return validateValue(controlled ? props.value! : internal.value, range, config.value.min, config.value.max);
-    });
+    const committed = useComputed$(() => validateValue(controlled ? props.value! : internal.value, range, config.value.min, config.value.max));
     useTask$(({ track }) => {
         const value = track(() => committed.value);
         const acknowledged = inFlight.value.filter(operation => sameValue(operation.value, value)).at(-1);

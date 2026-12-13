@@ -1,5 +1,5 @@
 import { booleanAttribute, afterEveryRender, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, inject, Input, Output, signal, ViewChild, type OnInit, type OnChanges, type SimpleChanges } from '@angular/core';
-import { addDays, addMonths, calendarMonthGrid, formatIsoDate, parseIsoDate, weekday, type DateRangeValue, type ValueChangeDetails } from '@unofficial-krds/contracts';
+import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, formatIsoDate, parseIsoDate, weekday, type DateRangeValue, type ValueChangeDetails } from '@unofficial-krds/contracts';
 import { oneOf, checkBounds, checkDate, composing, ControlMode, dateFields, emptyDate, KRDS_ENVIRONMENT, same, type DateValue, type Locale } from '../../internal/behavior';
 import { calendarTranslations, interpolate, type CalendarTranslations } from '../../internal/translations';
 @Component({ selector: 'krds-calendar', standalone: true, host: { '[attr.id]': 'null' }, changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,7 +31,10 @@ export class Calendar implements OnInit, OnChanges {
     @Input()
     label = '';
     @Input()
-    mode: 'single' | 'range' = 'single';
+    get mode(): 'single' | 'range' { return this.dateMode; }
+    set mode(next: 'single' | 'range') { if (this.initialized)
+        assertDateModeUnchanged('Calendar', this.dateMode, next); this.dateMode = next; }
+    private dateMode: 'single' | 'range' = 'single';
     @Input()
     value: DateValue | undefined;
     @Input()
@@ -64,17 +67,15 @@ export class Calendar implements OnInit, OnChanges {
     readonly month = signal('2000-01-01');
     private readonly local = signal<DateValue>(null);
     private readonly controlMode = new ControlMode();
-    private initialMode = 'single';
     private initialized = false;
     private pendingFocus: string | null = null;
     constructor() { afterEveryRender(() => { if (this.pendingFocus && this.root) {
         this.root.nativeElement.querySelector<HTMLElement>(`[data-date="${this.pendingFocus}"]`)?.focus();
         this.pendingFocus = null;
     } }); }
-    ngOnInit(): void { this.initialMode = this.mode; this.controlMode.check(this.value, this.defaultValue); this.local.set(this.defaultValue === undefined ? emptyDate(this.mode) : this.defaultValue); this.initialized = true; this.validate(); this.resetDraft(); }
+    ngOnInit(): void { this.controlMode.check(this.value, this.defaultValue); this.local.set(this.defaultValue === undefined ? emptyDate(this.mode) : this.defaultValue); this.initialized = true; this.validate(); this.resetDraft(); }
     ngOnChanges(changes: SimpleChanges): void { if (!this.initialized)
-        return; if (this.mode !== this.initialMode)
-        throw new TypeError('Calendar mode is immutable.'); this.controlMode.check(this.value, this.defaultValue); this.validate(); if (changes['value'])
+        return; this.controlMode.check(this.value, this.defaultValue); this.validate(); if (changes['value'])
         this.resetDraft(); }
     private validate(): void { oneOf(this.mode, ['single', 'range'], 'calendar mode'); checkBounds(this.min, this.max, this.referenceDate, this.today); checkDate(this.current(), this.mode, this.min, this.max); this.t(); }
     current(): DateValue { return this.value === undefined ? this.local() : this.value; }

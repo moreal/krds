@@ -1,1 +1,1 @@
-export { BottomSheet } from '@unofficial-krds/angular';
+export { BottomSheet, BottomSheetActions } from '@unofficial-krds/angular';

@@ -1806,8 +1806,6 @@
     "bottom-sheet": {
       "parts": [
         "root",
-        "backdrop",
-        "content",
         "handle",
         "header",
         "title",
@@ -1817,15 +1815,6 @@
       ],
       "states": {
         "root": [
-          "open",
-          "closed",
-          "dragging"
-        ],
-        "backdrop": [
-          "open",
-          "closed"
-        ],
-        "content": [
           "open",
           "closed",
           "dragging"

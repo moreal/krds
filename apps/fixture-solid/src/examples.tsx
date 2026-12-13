@@ -1,7 +1,6 @@
 import { createSignal } from 'solid-js';
 import { Button, Calendar, DateInput, KrdsProvider, Modal, NativeSelect, Tabs } from '@unofficial-krds/solid';
 
-/** Compiled documentation examples use only the built public package. */
 export function ControlledRegionExample() {
   const [region, setRegion] = createSignal('seoul');
   return <NativeSelect label="지역" name="region" value={region()}

@@ -1,4 +1,3 @@
-/** Compiler-checked public-package examples for every native web catalog element. */
 import { Carousel, FAB, Tag, BackButton, TTS, Resize, AccessibleMedia, Toast, Snackbar, BottomSheet, ContextualHelp, Tooltip, HelpPanel, TutorialPanel, CoachMark, Header, Footer, SkipLink, MainMenu, Breadcrumb, SideNavigation, InPageNavigation, Pagination, StructuredList, LanguageSwitcher, TabBar, Masthead, Identifier, CriticalAlert, Badge, Image, Link, VisuallyHidden, Spinner, Disclosure, Accordion, TextList, Table, StepIndicator, Favicon, TextInput, Textarea, Checkbox, Switch, RadioGroup, RangeSlider, QuantityToggle, FileUpload, Button, NativeSelect, Modal, Tabs, Calendar, DateInput, registerKrdsElements } from '@unofficial-krds/lit';
 import '@unofficial-krds/tokens/tokens.css';
 export function createLitCatalogExamples(registry: CustomElementRegistry) {

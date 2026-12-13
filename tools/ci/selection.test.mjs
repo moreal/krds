@@ -34,14 +34,15 @@ test('selection rejects empty suites and missing required native targets', () =>
   assert.equal(typeof api.buildSelection, 'function');
   const testing = {requiredStorybookFrameworks: ['react'], requiredSiheomFrameworks: ['react'], unsupportedOrSeparate: []};
   assert.throws(() => api.buildSelection({}, [], testing), /zero/i);
-  assert.throws(() => api.buildSelection({'fixture-react': {data: {targets: {build: {}, test: {}, contract: {}}}}}, ['fixture-react'], testing), /siheom/);
+  assert.throws(() => api.buildSelection({'fixture-react': {data: {targets: {build: {}, test: {}, contract: {}, siheom: {}}}}}, ['fixture-react'], testing), /fixture-react is missing mandatory docs-preview-test/);
+  assert.throws(() => api.buildSelection({'fixture-react': {data: {targets: {build: {}, test: {}, contract: {}, 'docs-preview-test': {}}}}}, ['fixture-react'], testing), /siheom/);
   assert.throws(() => api.buildSelection({'storybook-react': {data: {targets: {build: {}, test: {}, 'storybook-build': {}}}}}, ['storybook-react'], testing), /stories/);
 });
 
 test('unsupported siheom stays explicitly separate from required suites', () => {
   assert.equal(typeof api.buildSelection, 'function');
   const testing = {requiredStorybookFrameworks: ['lit'], requiredSiheomFrameworks: [], unsupportedOrSeparate: [{framework: 'lit', siheom: {status: 'unsupported-upstream'}}]};
-  const targets = {build: {}, test: {}, contract: {}};
+  const targets = {build: {}, test: {}, contract: {}, 'docs-preview-test': {}};
   const selection = api.buildSelection({'fixture-lit': {data: {targets}}}, ['fixture-lit'], testing);
   assert.deepEqual(selection.targets.contract, ['fixture-lit']);
   assert.deepEqual(selection.targets.siheom, []);
@@ -50,7 +51,7 @@ test('unsupported siheom stays explicitly separate from required suites', () => 
 
 test('a fixture without an upstream siheom adapter needs no siheom target and may not invent one', () => {
   const testing = {requiredStorybookFrameworks: ['lit'], requiredSiheomFrameworks: ['solid'], unsupportedOrSeparate: [{framework: 'lit', siheom: {status: 'unsupported-upstream'}}]};
-  const nodes = {'fixture-lit': {data: {targets: {build: {}, test: {}, contract: {}}}}, 'storybook-lit': {data: {targets: {build: {}, test: {}, 'storybook-build': {}, stories: {}}}}, 'fixture-solid': {data: {targets: {build: {}, test: {}, contract: {}, siheom: {}}}}};
+  const nodes = {'fixture-lit': {data: {targets: {build: {}, test: {}, contract: {}, 'docs-preview-test': {}}}}, 'storybook-lit': {data: {targets: {build: {}, test: {}, 'storybook-build': {}, stories: {}}}}, 'fixture-solid': {data: {targets: {build: {}, test: {}, contract: {}, 'docs-preview-test': {}, siheom: {}}}}};
   const selection = api.buildSelection(nodes, Object.keys(nodes), testing);
   assert.deepEqual(selection.targets.contract, ['fixture-lit', 'fixture-solid']);
   assert.deepEqual(selection.targets.siheom, ['fixture-solid']);

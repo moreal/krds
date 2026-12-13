@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { controlContract, oneOf } from '../control';
 import { computed, nextTick, onMounted, onUnmounted, ref, useId, useSlots, watch } from 'vue';
-import { parseIsoDate } from '@unofficial-krds/contracts';
+import { assertDateModeUnchanged, parseIsoDate } from '@unofficial-krds/contracts';
 import Modal from '../modal/Modal.vue';
 import Calendar from '../calendar/Calendar.vue';
 import { useKrds } from '../context';
@@ -31,7 +31,7 @@ const p = withDefaults(defineProps<{
     referenceDate?: string;
     today?: string;
 }>(), { mode: 'single', required: false, disabled: false, withCalendar: true, referenceDate: '2000-01-01' });
-controlContract(() => ({ value: p.value, modelValue: p.modelValue, defaultValue: p.defaultValue }));
+const controlled = controlContract(() => ({ value: p.value, modelValue: p.modelValue, defaultValue: p.defaultValue }));
 const emit = defineEmits<{
     'update:modelValue': [
         value: DateValue
@@ -48,14 +48,13 @@ if (!p.label && !slots.label) throw new TypeError('DateInput needs a task-specif
 const canonicalInputs = ref<HTMLInputElement[]>([]);
 const id = p.id ?? useId();
 oneOf(p.mode, ['single','range'], 'date mode');
-const firstMode = p.mode;
-const range = computed(() => p.mode === 'range');
+const mountedMode = p.mode;
+const range = mountedMode === 'range';
 const limits = computed(() => bounds(p));
 const words = computed(() => dictionary(dateWords((p.locale ?? context.locale.value) === 'en-US'), p.translations));
-const baseline = copy(p.defaultValue ?? empty(range.value));
+const baseline = copy(p.defaultValue ?? empty(range));
 const local = ref<DateValue>(copy(baseline));
-const controlled = computed(() => p.value !== undefined || p.modelValue !== undefined);
-const committed = computed(() => validate(p.modelValue !== undefined ? p.modelValue : p.value !== undefined ? p.value : local.value, range.value, limits.value.min, limits.value.max));
+const committed = computed(() => validate(!controlled ? local.value : p.modelValue !== undefined ? p.modelValue : p.value!, range, limits.value.min, limits.value.max));
 const raw = ref<[
     string,
     string
@@ -71,26 +70,25 @@ const fields = ref<HTMLInputElement[]>([]);
 const calendar = ref<InstanceType<typeof Calendar>>();
 function display() { const [a, b] = ends(committed.value); raw.value = [a ?? '', b ?? '']; error.value = ''; errorField.value = 'every'; validity(); }
 watch(committed, display, { deep: true, immediate: true });
-watch(() => p.mode, () => { if (p.mode !== firstMode)
-    throw new TypeError('DateInput mode is immutable'); });
+watch(() => p.mode, mode => assertDateModeUnchanged('DateInput', mountedMode, mode));
 watch(() => p.disabled, disabled => { if (disabled)
     popup.value = false; });
 function parsed(): Parsed {
   const [start, end] = raw.value;
   const wordsForDate = words.value;
-  if (!start && (!range.value || !end)) {
-    return p.required ? { error: wordsForDate.requiredError, field: 0 } : { value: empty(range.value), error: '', field: 'every' };
+  if (!start && (!range || !end)) {
+    return p.required ? { error: wordsForDate.requiredError, field: 0 } : { value: empty(range), error: '', field: 'every' };
   }
   if (start && !parseIsoDate(start)) return { error: wordsForDate.formatError, field: 0 };
-  if (range.value && end && !parseIsoDate(end)) return { error: wordsForDate.formatError, field: 1 };
-  if (range.value && (!start || !end)) return { error: wordsForDate.incompleteRangeError, field: start ? 1 : 0 };
-  if (range.value && start > end) return { error: wordsForDate.orderError, field: 'every' };
-  for (const field of range.value ? [0, 1] as const : [0] as const) {
+  if (range && end && !parseIsoDate(end)) return { error: wordsForDate.formatError, field: 1 };
+  if (range && (!start || !end)) return { error: wordsForDate.incompleteRangeError, field: start ? 1 : 0 };
+  if (range && start > end) return { error: wordsForDate.orderError, field: 'every' };
+  for (const field of range ? [0, 1] as const : [0] as const) {
     const date = raw.value[field];
     if (date < limits.value.min) return { error: interpolate(wordsForDate.minError, { min: limits.value.min }), field };
     if (date > limits.value.max) return { error: interpolate(wordsForDate.maxError, { max: limits.value.max }), field };
   }
-  return { value: range.value ? { start, end } : start, error: '', field: 'every' };
+  return { value: range ? { start, end } : start, error: '', field: 'every' };
 }
 function validity() {
   if (composing.value) return;
@@ -104,7 +102,7 @@ function syncCanonical(value: DateValue) {
 }
 function change(index: number, e: Event) { raw.value[index] = (e.target as HTMLInputElement).value; validity(); }
 function notify(value: DateValue) { if (equal(value, committed.value))
-    return; if (!controlled.value)
+    return; if (!controlled)
     local.value = copy(value); emit('update:modelValue', copy(value)); emit('valueChange', { value: copy(value) }); }
 async function commit() { if (p.disabled || composing.value)
     return false; const result = parsed(); error.value = result.error; errorField.value = result.field; if (result.value === undefined) {
@@ -129,7 +127,7 @@ function reset(event: Event) {
   const timer = setTimeout(() => {
     pendingResets.delete(timer);
     if (event.defaultPrevented || event.target !== fields.value[0]?.form) return;
-    if (!controlled.value) local.value = copy(baseline);
+    if (!controlled) local.value = copy(baseline);
     popup.value = false;
     display();
   }, 0);
@@ -148,8 +146,8 @@ function submit(event: Event) {
   }
   if (!equal(result.value, committed.value)) {
     notify(result.value);
-    if (!controlled.value) syncCanonical(result.value);
-    if (controlled.value) {
+    if (!controlled) syncCanonical(result.value);
+    if (controlled) {
       event.preventDefault();
       void nextTick(display);
     }
@@ -202,7 +200,7 @@ const canonical = computed(() => ends(committed.value));
 <input v-if="range" :ref="(el)=>{if(el)canonicalInputs[1]=el as HTMLInputElement}" type="hidden" :name="`${name}.end`" :value="canonical[1]??''" :form="p.form" :disabled="disabled" />
 </template>
 <Modal :id="`${id}-popup`" :open="popup" :title="words.calendarTitle" :return-focus-id="`${id}-trigger`" @open-change="popup=$event.open">
-<Calendar ref="calendar" :mode="mode" :value="committed" :required="required" :disabled="disabled" :min="min" :max="max" :locale="locale" :translations="calendarTranslations" :reference-date="referenceDate" :today="today" @confirm="confirmed" @cancel="popup=false" />
+<Calendar ref="calendar" :mode="mountedMode" :value="committed" :required="required" :disabled="disabled" :min="min" :max="max" :locale="locale" :translations="calendarTranslations" :reference-date="referenceDate" :today="today" @confirm="confirmed" @cancel="popup=false" />
 </Modal>
 </component>
 </template>

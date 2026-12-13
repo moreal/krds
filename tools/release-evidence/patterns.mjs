@@ -32,12 +32,6 @@ export function validatePatternStdout(stdout,raw,framework){
  else for(const id of parsed.caseIds){const label=framework==='react'?`pattern-${id.replace('/','-')}`:framework==='lit'?`${id.split('/')[1]} true`:id;check(stdout.split(/\r?\n/u).filter(line=>framework==='lit'?line.trimEnd()===label:line===`PASS ${label}`).length===(framework==='lit'?rows.filter(row=>row.id===id.split('/')[1]).length:1),`Original subprocess did not execute ${id}`);}
  return parsed;
 }
-export function redirectQwikProducer(source,root,output){
- const from="const root=resolve(import.meta.dirname,'../../..'),require=createRequire(resolve(root,'apps/fixture-qwik/package.json'));";
- const out="const directory=resolve(root,'.superpowers/sdd/PLAN/t11-qwik-logs'),production=process.env.KRDS_PATTERN_PRODUCTION;";
- check(source.split(from).length===2&&source.split(out).length===2,'Qwik producer changed; root/output-only transform needs review');
- return source.replace(from,`const root=${JSON.stringify(resolve(root))},require=createRequire(resolve(root,'apps/fixture-qwik/package.json'));`).replace(out,`const directory=${JSON.stringify(resolve(output))},production=process.env.KRDS_PATTERN_PRODUCTION;`);
-}
 export async function preparePatternOutputs(root,framework,destination,artifact){
  const sourceDirectory=resolve(destination,'native-output');
  const state={schemaVersion:1,framework,directory:relative(root,destination),sourceDirectory:relative(root,sourceDirectory),fresh:true,artifact:artifact??null};
@@ -61,7 +55,7 @@ export async function validatePatternResultBinding(root,capture,submitted){
  check(same(capture.execution.command.environment,environment),'Pattern output/artifact environment was substituted');
  const raw=JSON.parse(await readRef(root,submitted));
  if(['svelte','angular'].includes(framework))check(raw.artifact===environment.KRDS_RELEASE_PATTERN_ARTIFACT,'Native producer served another artifact root');
- if(framework==='qwik'){const producer=JSON.parse(await bytes(root,`${output.directory}/producer.json`)),source=await bytes(root,patternProducer(framework).entry);check(producer.sourceSha256===hash(source),'Original Qwik source changed');check((await readRef(root,producer.redirected)).toString()===redirectQwikProducer(source.toString(),root,resolve(root,output.directory)),'Qwik redirected producer changed assertions');}
+ if(framework==='qwik'){const producer=JSON.parse(await bytes(root,`${output.directory}/producer.json`)),source=await bytes(root,patternProducer(framework).entry);check(producer.sourceSha256===hash(source),'Original Qwik source changed');}
  const stdout=await bytes(root,capture.execution.stdout.path);check(hash(stdout)===capture.execution.stdout.sha256,'Original native stdout changed');validatePatternStdout(stdout.toString(),raw,framework);
  return {raw,environment,artifact:state.artifact??undefined};
 }

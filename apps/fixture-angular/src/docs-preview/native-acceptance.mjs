@@ -92,10 +92,10 @@ const scenarios = {
     assert.ok(advanced > 0, 'native playback advances currentTime');
     await expect(part(page, 'accessible-media', 'root')).toHaveAttribute('data-krds-state', 'paused');
     const transcript = part(page, 'accessible-media', 'transcript');
-    await expect(transcript).toHaveText('약 2초 동안 일정한 높이의 예제 신호음이 들립니다.');
+    await expect(transcript).toHaveText('약 1초 동안 일정한 높이의 예제 신호음이 들립니다.');
     const describedBy = await media.getAttribute('aria-describedby');
     assert.ok(describedBy && await page.locator('#' + describedBy).evaluate(e => e.contains(e.ownerDocument.querySelector('[data-krds-part=transcript]'))), 'media aria-describedby points at the transcript region');
-    await expect(media).toHaveAccessibleDescription('약 2초 동안 일정한 높이의 예제 신호음이 들립니다.');
+    await expect(media).toHaveAccessibleDescription('약 1초 동안 일정한 높이의 예제 신호음이 들립니다.');
     assert.equal(await transcript.getAttribute('id'), describedBy, 'aria-describedby points directly at the transcript');
     const alternatives = page.getByRole('region', { name: '로컬 예제 미디어 대체 정보' });
     await expect(alternatives).toBeVisible();
@@ -231,7 +231,7 @@ const scenarios = {
     await trigger.click();
     await expect(part(page, 'contextual-help', 'popover')).toBeVisible();
     await expect(part(page, 'contextual-help', 'popover')).toContainText('신청 자격에 관한 예제 설명입니다.');
-    await expect(page.getByRole('button', { name: '도움말 닫기' })).toBeFocused();
+    await expect(part(page, 'contextual-help', 'popover').getByRole('button', { name: '닫기', exact: true })).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(part(page, 'contextual-help', 'popover')).toBeHidden();
     await expect(trigger).toBeFocused();
@@ -279,7 +279,7 @@ const scenarios = {
   },
   async 'file-upload'(page) {
     const input = page.locator('input[type=file]');
-    const picker = page.getByRole('button', { name: '파일 선택 첨부 서류', exact: true });
+    const picker = page.getByRole('group', { name: '첨부 서류' }).getByRole('button', { name: '파일 선택', exact: true });
     await expect(input).toHaveAttribute('tabindex', '-1');
     await expect(input).toHaveAttribute('aria-hidden', 'true');
     await expect(input).toHaveAttribute('name', 'documents');
@@ -325,7 +325,7 @@ const scenarios = {
     await expect(page.getByText('예제 신청 자격 도움말')).toBeVisible();
     await page.getByRole('button', { name: '도움말 닫기' }).click();
     await expect(part(page, 'help-panel', 'root')).toBeHidden();
-    await expect(page.getByRole('button', { name: '도움말 패널 열기' })).toBeFocused();
+    await expect(page.getByRole('button', { name: '도움말 열기', exact: true })).toBeFocused();
   },
   async identifier(page) {
     const footer = page.getByRole('contentinfo');
@@ -344,9 +344,7 @@ const scenarios = {
     await expect.poll(() => specimen.evaluate(e => e.complete)).toBe(true);
     assert.ok(await specimen.evaluate(e => e.naturalWidth === 0), 'specimen intentionally fails to load');
     await expect(specimen).toHaveAttribute('data-krds-state', 'error');
-    const figures = part(page, 'image', 'figure');
-    await expect(figures.first()).not.toHaveAttribute('data-krds-state', 'error');
-    await expect(figures.nth(1)).toHaveAttribute('data-krds-state', 'error');
+    await expect(img).toHaveAttribute('data-krds-state', 'loaded');
     await expect(part(page, 'image', 'description')).toHaveText('이미지를 불러올 수 없습니다.');
     await expect(part(page, 'image', 'description')).toBeVisible();
     const box = await specimen.boundingBox();
@@ -581,7 +579,7 @@ const scenarios = {
     await expect(control).not.toBeChecked();
   },
   async 'tab-bar'(page) {
-    await expect(page.getByRole('navigation', { name: '하단 탐색' })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: '주요 화면' })).toBeVisible();
     await expect(page.getByRole('tab')).toHaveCount(0);
     await expect(page.getByRole('link', { name: /홈/ })).toHaveAttribute('aria-current', 'page');
     await linkToDestination(page, page.getByRole('link', { name: /신청/ }));
@@ -702,7 +700,7 @@ const scenarios = {
     await expect(page.getByRole('status')).toHaveText('현재 대상: 없음');
     await expect(part(page, 'tutorial-panel', 'title')).toHaveText('따라하기');
     await expect(panel).toHaveAccessibleName('따라하기');
-    await expect(page.getByRole('tablist', { name: '안내 종류' })).toBeVisible();
+    await expect(page.getByRole('tablist', { name: '지원 패널' })).toBeVisible();
     await expect(part(page, 'tutorial-panel', 'tab')).toHaveText(['도움말', '튜토리얼']);
     await expect(page.getByRole('tab', { name: '튜토리얼' })).toHaveAttribute('aria-selected', 'true');
     await expect(page.getByRole('tab', { name: '튜토리얼' })).toHaveAttribute('data-krds-state', 'selected');

@@ -1,6 +1,6 @@
 import { useKrdsEnvironment } from '../../providers';
-import { $, component$, useComputed$, useId, useOnDocument, useSignal, useTask$, type JSXChildren, type QRL } from '@builder.io/qwik';
-import { calendarMonthGrid, parseIsoDate } from '@unofficial-krds/contracts';
+import { $, component$, useConstant, useComputed$, useId, useOnDocument, useSignal, useTask$, type JSXChildren, type QRL } from '@builder.io/qwik';
+import { assertDateModeUnchanged, calendarMonthGrid, parseIsoDate } from '@unofficial-krds/contracts';
 import type { ValueChangeDetails } from '@unofficial-krds/contracts';
 import { attrs, controlMode, copyValue, dateConfig, emptyValue, endpoints, interpolate, sameValue, validateValue, type DateValue, type Locale } from '../../internal/behavior';
 import { initializeKeyboardBoundary, preventCalendarNavigation } from '../../internal/event-props';
@@ -30,8 +30,11 @@ export interface CalendarProps {
 export const Calendar = component$<CalendarProps>((props) => {
     const environment = useKrdsEnvironment();
     useOnDocument('qinit', initializeKeyboardBoundary);
-    const generated = useId(), id = props.id ?? `krds-calendar-${generated}`, range = props.mode === 'range', controlled = props.value !== undefined;
-    controlMode(props.value, props.defaultValue, controlled);
+    const generated = useId(), id = props.id ?? `krds-calendar-${generated}`;
+    const mounted = useConstant(() => ({ mode: props.mode, controlled: props.value !== undefined }));
+    assertDateModeUnchanged('Calendar', mounted.mode, props.mode);
+    controlMode(props.value, props.defaultValue, mounted.controlled);
+    const range = mounted.mode === 'range', controlled = mounted.controlled;
     if (props.mode !== undefined && !['single', 'range'].includes(props.mode))
         throw new TypeError('Invalid date mode');
     if (!props.label && !props['aria-label'] && !props['aria-labelledby'])
@@ -39,12 +42,7 @@ export const Calendar = component$<CalendarProps>((props) => {
     const config = useComputed$(() => dateConfig(props));
     const initial = copyValue(validateValue(props.value !== undefined ? props.value : (props.defaultValue !== undefined ? props.defaultValue : emptyValue(range)), range, config.value.min, config.value.max));
     const internal = useSignal<DateValue>(initial), draft = useSignal<DateValue>(copyValue(initial)), month = useSignal(initialMonth(initial, config.value));
-    const committed = useComputed$(() => {
-        controlMode(props.value, props.defaultValue, controlled);
-        if ((props.mode === 'range') !== range)
-            throw new TypeError('Date mode is immutable');
-        return validateValue(controlled ? props.value! : internal.value, range, config.value.min, config.value.max);
-    });
+    const committed = useComputed$(() => validateValue(controlled ? props.value! : internal.value, range, config.value.min, config.value.max));
     const t = useComputed$(() => calendarTranslations(props.locale ?? environment.locale, props.translations));
     useTask$(({ track }) => { const value = track(() => committed.value); draft.value = copyValue(value); month.value = initialMonth(value, config.value); });
     const focusDate = $(async (date: string) => { month.value = `${date.slice(0, 7)}-01`; await afterRender(); document.getElementById(id)?.querySelector<HTMLButtonElement>(`[data-date="${date}"]`)?.focus(); });

@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from 'vitest';
 import { createRoot } from 'react-dom/client';
-import { act } from 'react';
+import { act, type ReactNode } from 'react';
 import '@unofficial-krds/styles/all.css';
 import { Modal } from '../src/index';
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -25,6 +25,22 @@ test('BottomSheet handle is a CSS-drawn bar with no text that keeps its accessib
   cleanup.push(() => { act(() => root.unmount()); host.remove(); });
   const handle = document.querySelector<HTMLElement>('[data-krds-component="bottom-sheet"][data-krds-part="handle"]')!;
   expect([handle.textContent, handle.getAttribute('aria-label')]).toEqual(['', '시트 닫기']);
+});
+
+test('BottomSheet places actions in the modal action area, padding-10 below the body and padding-6 above the content edge, and renders no action area without them', async () => {
+  const { BottomSheet } = await import('../src/index');
+  const host = document.createElement('div'); document.body.append(host); const root = createRoot(host);
+  const render = (actions?: ReactNode) => act(async () => root.render(<BottomSheet title="지역 선택" open={true} actions={actions}><div>본문</div></BottomSheet>));
+  cleanup.push(() => { act(() => root.unmount()); host.remove(); });
+  await render();
+  expect(document.querySelector('[data-krds-component="modal"][data-krds-part="actions"]')).toBeNull();
+  await render(<button type="button">적용</button>);
+  const part = (component: string, name: string) => document.querySelector<HTMLElement>(`[data-krds-component="${component}"][data-krds-part="${name}"]`)!;
+  expect(part('modal', 'actions').parentElement).toBe(part('modal', 'content'));
+  expect(part('bottom-sheet', 'actions').parentElement).toBe(part('modal', 'actions'));
+  const style = (element: HTMLElement) => getComputedStyle(element), button = part('bottom-sheet', 'actions').querySelector('button')!.getBoundingClientRect(), content = part('modal', 'content');
+  expect(Math.round(button.top - part('bottom-sheet', 'body').getBoundingClientRect().bottom), 'only the frozen .modal-btn.btn-wrap padding-10 separates the body from the buttons').toBe(Math.round(parseFloat(style(part('bottom-sheet', 'actions')).paddingBlockStart)));
+  expect(Math.round(content.getBoundingClientRect().bottom - button.bottom), 'only the content padding and border sit below the buttons').toBe(Math.round(parseFloat(style(content).paddingBlockEnd) + parseFloat(style(content).borderBlockEndWidth)));
 });
 
 test('BottomSheet follows the shared order (handle, then header with title and close, then body) and a handle tap requests close', async () => {

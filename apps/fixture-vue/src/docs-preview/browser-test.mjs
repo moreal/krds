@@ -77,9 +77,9 @@ const scenarios = {
     await expect.poll(() => media.evaluate(e => !e.paused)).toBe(true);
     await media.evaluate(e => e.pause());
     await expect.poll(() => media.evaluate(e => e.paused)).toBe(true);
-    await expect(page.getByText('약 2초 동안 일정한 높이의 예제 신호음이 들립니다.', { exact: true })).toBeVisible();
-    await expect(media).toHaveAccessibleDescription('약 2초 동안 일정한 높이의 예제 신호음이 들립니다.');
-    await expect(page.locator('[data-krds-component="accessible-media"][data-krds-part="transcript"]')).toContainText("약 2초");
+    await expect(page.getByText('약 1초 동안 일정한 높이의 예제 신호음이 들립니다.', { exact: true })).toBeVisible();
+    await expect(media).toHaveAccessibleDescription('약 1초 동안 일정한 높이의 예제 신호음이 들립니다.');
+    await expect(page.locator('[data-krds-component="accessible-media"][data-krds-part="transcript"]')).toContainText("약 1초");
     await shot('static-media');
   },
   accordion: async ({ page, part }) => {
@@ -419,17 +419,18 @@ const scenarios = {
   },
   pagination: async ({ page, part }) => {
     const nav = page.getByRole('navigation', { name: '페이지 이동' });
+    const unavailable = async locator => { await expect(locator).toHaveAttribute('aria-disabled', 'true'); await expect(locator).not.toHaveAttribute('href'); };
     await expect(nav.locator('[aria-current=page]')).toHaveText('1');
-    assert.equal(await part('previous').count(), 0, 'no previous link on the first page');
+    await unavailable(part('previous'));
     await expect(part('next')).toHaveAttribute('rel', 'next');
     await part('link').filter({ hasText: /^12$/ }).click();
     await expect(nav.locator('[aria-current=page]')).toHaveText('12');
     await expect(page.locator('p[role=status]')).toHaveText('현재 12쪽');
-    assert.equal(await part('next').count(), 0, 'no next link on the last page');
+    await unavailable(part('next'));
     await expect(part('previous')).toHaveAttribute('rel', 'prev');
     await part('link').filter({ hasText: /^1$/ }).click();
     await expect(nav.locator('[aria-current=page]')).toHaveText('1');
-    assert.equal(await part('previous').count(), 0);
+    await unavailable(part('previous'));
     await shot_nav(page, 'pagination');
   },
   'quantity-toggle': async ({ page, part }) => {
@@ -504,12 +505,13 @@ const scenarios = {
   resize: async ({ page, part }) => {
     const trigger = part('trigger');
     const content = page.locator('.resized');
-    await expect(trigger).toHaveText('화면 크기 100%');
-    await expect(content).toHaveCSS('font-size', '16px');
+    const size = async () => parseFloat(await content.evaluate(e => getComputedStyle(e).fontSize));
+    const base = await size();
+    await expect(trigger).toHaveText('화면 크기 보통 100%');
     await trigger.focus();
     await page.keyboard.press('ArrowDown');
-    await expect(trigger).toHaveText('화면 크기 110%');
-    await expect(content).toHaveCSS('font-size', '17.6px');
+    await expect(trigger).toHaveText('화면 크기 조금 크게 110%');
+    await expect.poll(async () => await size() / base).toBeCloseTo(1.1, 2);
     await trigger.click();
     await expect(part('list')).toBeVisible();
     await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
@@ -518,7 +520,7 @@ const scenarios = {
     assert.ok(bottoms.length === 5 && bottoms.every(b => b <= reported), `all options within reported frame height ${reported}: ${bottoms}`);
     await part('option').filter({ hasText: '150%' }).click();
     await expect(trigger).toHaveText('화면 크기 가장 크게 150%');
-    await expect(content).toHaveCSS('font-size', '24px');
+    await expect.poll(async () => await size() / base).toBeCloseTo(1.5, 2);
     await page.keyboard.press('Tab');
     await expect(content.getByRole('button', { name: '작업' })).toBeFocused();
   },

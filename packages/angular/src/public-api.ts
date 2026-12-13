@@ -11,7 +11,7 @@ export { AccessibleMedia } from './lib/components/accessible-media/accessible-me
 export { Accordion } from './lib/components/accordion/accordion';
 export { BackButton } from './lib/components/back-button/back-button';
 export { Badge } from './lib/components/badge/badge';
-export { BottomSheet } from './lib/components/bottom-sheet/bottom-sheet';
+export { BottomSheet, BottomSheetActions } from './lib/components/bottom-sheet/bottom-sheet';
 export { Breadcrumb } from './lib/components/breadcrumb/breadcrumb';
 export { Carousel } from './lib/components/carousel/carousel';
 export { Checkbox } from './lib/components/checkbox/checkbox';

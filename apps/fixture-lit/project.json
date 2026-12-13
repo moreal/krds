@@ -82,6 +82,17 @@
       "options": {
         "command": "node tools/yarn.mjs workspace @unofficial-krds/fixture-lit docs-preview:local"
       }
+    },
+    "docs-preview-test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node tools/yarn.mjs workspace @unofficial-krds/fixture-lit test:docs-preview"
+      },
+      "cache": false,
+      "dependsOn": [
+        "docs-preview",
+        "^build"
+      ]
     }
   }
 }

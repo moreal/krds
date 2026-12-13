@@ -1,11 +1,8 @@
-/* KRDS-derived: frozen component.css lines 1848–1906 plus accepted detailed bottom-sheet guidance. */
-[data-krds-component="bottom-sheet"][data-krds-part="backdrop"] { position: fixed; inset: 0; background: var(--krds-light-color-background-dim); }
-[data-krds-component="bottom-sheet"][data-krds-part="content"] { position: fixed; inset-inline: 0; inset-block-end: 0; inline-size: 100%; max-inline-size: 100%; max-block-size: 90dvh; overflow: auto; margin: 0; padding: var(--krds-padding-6); padding-block-end: max(var(--krds-padding-6), env(safe-area-inset-bottom, 0px)); border: var(--krds-number-1) solid var(--krds-light-color-border-gray); border-start-start-radius: var(--krds-radius-xlarge1); border-start-end-radius: var(--krds-radius-xlarge1); background: var(--krds-light-color-surface-white-subtler); color: var(--krds-light-color-text-basic); box-shadow: 0 0 .2rem 0 var(--krds-light-color-alpha-shadow2), 0 1.6rem 2.4rem 0 var(--krds-light-color-alpha-shadow3); font-size: var(--krds-pc-font-size-body-medium); }
-[data-krds-component="bottom-sheet"][data-krds-part="content"]::backdrop { background: var(--krds-light-color-background-dim); }
+/* KRDS-derived: frozen component.css lines 1848–1906 plus accepted detailed bottom-sheet guidance. The sheet is the modal variant .krds-modal[data-type=bottom-sheet]: the modal owns the dim and the content surface (modal.css). */
 [data-krds-component="bottom-sheet"][data-krds-part="handle"] { display: block; touch-action: none; inline-size: 4rem; min-block-size: var(--krds-size-height-5); margin-inline: auto; border: 0; border-radius: var(--krds-radius-max); background: transparent; color: var(--krds-light-color-text-subtle); }
 [data-krds-component="bottom-sheet"][data-krds-part="handle"]::before { content: ""; display: block; inline-size: 100%; block-size: var(--krds-number-4); background: currentColor; border-radius: var(--krds-radius-max); }
 /* Frozen lines 1865-1876 (header row: space-between, padding-6 around; heading-small title), 1877-1880 (conts: no block padding) and 1897-1902 (btn-wrap: padding-10 above, equal-width buttons).
- * The content box already carries the padding-6 inset, so the body supplies the padding-6 below the header or title in every renderer shape. */
+ * The modal content carries the padding-6 inset, so the body supplies the padding-6 below the header or title. */
 [data-krds-component="bottom-sheet"][data-krds-part="header"] { display: flex; flex: none; align-items: center; justify-content: space-between; gap: var(--krds-gap-4); }
 [data-krds-component="bottom-sheet"][data-krds-part="title"] { margin: 0; font-size: var(--krds-pc-font-size-heading-small); font-weight: 700; }
 [data-krds-component="bottom-sheet"][data-krds-part="body"] { padding-block: var(--krds-padding-6) 0; }
@@ -13,6 +10,5 @@
 [data-krds-component="bottom-sheet"][data-krds-part="actions"] > * { flex: 1; }
 /* Frozen .krds-btn.icon (lines 562-578): the close is a transparent, borderless control; the 4rem minimum target and text label are an independent adaptation (no icon asset). */
 [data-krds-component="bottom-sheet"][data-krds-part="close"] { flex: none; min-inline-size: var(--krds-size-height-6); min-block-size: var(--krds-size-height-6); padding: 0 var(--krds-padding-3); border: 0; border-radius: var(--krds-radius-medium1); background: transparent; color: inherit; font: inherit; cursor: pointer; }
-@media (max-width: 767px) { [data-krds-component="bottom-sheet"][data-krds-part="content"] { font-size: var(--krds-mobile-font-size-body-medium); } [data-krds-component="bottom-sheet"][data-krds-part="title"] { font-size: var(--krds-mobile-font-size-heading-small); } }
-@media (prefers-reduced-motion: reduce) { [data-krds-component="bottom-sheet"][data-krds-part="content"] { transform: none; } }
-[data-krds-component="bottom-sheet"][data-krds-part="root"][data-krds-state~="closed"], [data-krds-component="bottom-sheet"][data-krds-part="content"][data-krds-state~="closed"], [data-krds-component="bottom-sheet"][data-krds-part="backdrop"][data-krds-state~="closed"] { display: none; }
+@media (max-width: 767px) { [data-krds-component="bottom-sheet"][data-krds-part="title"] { font-size: var(--krds-mobile-font-size-heading-small); } }
+[data-krds-component="bottom-sheet"][data-krds-part="root"][data-krds-state~="closed"] { display: none; }

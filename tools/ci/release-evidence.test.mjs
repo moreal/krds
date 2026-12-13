@@ -17,7 +17,7 @@ test('bare checkout describes ci:install and captures/validates a real child wit
   const bare=await mkdtemp(join(tmpdir(),'krds-bare-ci-'));
   try{
     const source=new URL('../../',import.meta.url);
-    const paths=['compatibility/toolchain.json','tests/consumers/lib.mjs','tools/ci/collect-release-evidence.mjs','tools/ci/common.mjs','tools/ci/check-release-phase.mjs','tools/verify-release.mjs',...['record','record-support','producers','receipts','receipt-step','patterns','ci-outputs'].map(name=>`tools/release-evidence/${name}.mjs`)];
+    const paths=['compatibility/toolchain.json','tests/consumers/lib.mjs','tools/ci/collect-release-evidence.mjs','tools/ci/common.mjs','tools/ci/selection.mjs','tools/ci/check-release-phase.mjs','tools/verify-release.mjs',...['record','record-support','producers','receipts','receipt-step','patterns','ci-outputs'].map(name=>`tools/release-evidence/${name}.mjs`)];
     for(const path of paths){const destination=join(bare,path);await mkdir(join(destination,'..'),{recursive:true});await cp(new URL(path,source),destination);}
     const described=spawnSync(process.execPath,['tools/release-evidence/record.mjs','--recipe','ci:install'],{cwd:bare,encoding:'utf8'});
     assert.equal(described.status,0,described.stderr);const description=JSON.parse(described.stdout);

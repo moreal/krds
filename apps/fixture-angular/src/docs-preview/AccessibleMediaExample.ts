@@ -10,5 +10,5 @@ import { localAsset } from './preview-data';
 })
 export class AccessibleMediaExample {
   readonly media = { kind: 'audio' as const, src: localAsset('specimen-audio.wav'), type: 'audio/wav' };
-  readonly transcript = { content: '약 2초 동안 일정한 높이의 예제 신호음이 들립니다.' };
+  readonly transcript = { content: '약 1초 동안 일정한 높이의 예제 신호음이 들립니다.' };
 }

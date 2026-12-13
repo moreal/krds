@@ -1,6 +1,6 @@
 import { For, Show, createEffect, createMemo, createSignal, createUniqueId, flush, omit, untrack } from 'solid-js';
 import type { JSX } from '@solidjs/web';
-import { addDays, addMonths, calendarMonthGrid, parseIsoDate, weekday } from '@unofficial-krds/contracts';
+import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, parseIsoDate, weekday } from '@unofficial-krds/contracts';
 import type { DateRangeValue, ValueChangeDetails } from '@unofficial-krds/contracts';
 import { useKrdsEnvironment } from '../../providers';
 import { settleThenNotify, validateConfiguration } from '../../internal/catalog';
@@ -28,22 +28,24 @@ export type CalendarProps = CalendarBaseProps & (DateModeProps extends infer P ?
 export function Calendar(props: CalendarProps): JSX.Element {
   const environment = useKrdsEnvironment();
   const native = omit(props, 'mode','value','defaultValue','onValueChange','onConfirm','onCancel','label','min','max','disabled','required','locale','translations','referenceDate','today','id','class','style','dir','aria-label','aria-labelledby','ref');
-  const { range, controlled, explicitId } = untrack(() => {
+  const { mountedMode, range, controlled, explicitId } = untrack(() => {
     if (!props.label && !props['aria-label'] && !props['aria-labelledby']) throw new TypeError('Calendar requires an accessible label.');
     const range = props.mode === 'range';
     const controlled = props.value !== undefined;
     if (props.mode !== undefined && props.mode !== 'single' && props.mode !== 'range') throw new TypeError('Invalid date mode.');
     if (controlled && props.defaultValue !== undefined) throw new TypeError('value and defaultValue are mutually exclusive.');
-    return { range, controlled, explicitId: props.id };
+    return { mountedMode: props.mode, range, controlled, explicitId: props.id };
   });
   const validConfig = () => dateConfig(props);
   const config = createMemo(validConfig);
   const initial = untrack(() => { const bounds = validConfig(); return copyValue(validateValue(props.value !== undefined ? props.value : props.defaultValue ?? emptyValue(range), range, bounds.min, bounds.max)); });
   const [internal, setInternal] = createSignal<DateValue>(initial);
   const committed = createMemo(() => {
-    if ((props.mode === 'range') !== range || (props.value !== undefined) !== controlled) throw new TypeError('Date mode and control mode are immutable.');
+    assertDateModeUnchanged('Calendar', mountedMode, props.mode);
+    if ((props.value !== undefined) !== controlled) throw new TypeError('Calendar cannot change controlled mode');
     return validateValue(controlled ? props.value! : internal(), range, config().min, config().max);
   });
+  validateConfiguration(committed);
   const [draft, setDraft] = createSignal<DateValue>(copyValue(initial));
   const initialMonth = (value: DateValue) => {
     const target = endpoints(value)[0] ?? config().referenceDate;

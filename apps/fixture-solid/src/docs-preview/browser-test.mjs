@@ -127,11 +127,11 @@ scenarios['date-input'] = async ({ page }) => {
 scenarios['accessible-media'] = async ({ page }) => {
   const media = page.locator('audio');
   await expect(media).toHaveAttribute('controls', '');
-  await expect(media).toHaveAccessibleDescription('약 2초 동안 일정한 높이의 예제 신호음이 들립니다.');
+  await expect(media).toHaveAccessibleDescription('약 1초 동안 일정한 높이의 예제 신호음이 들립니다.');
   await expect(media).toHaveAttribute('aria-describedby', /transcript/);
   await expect(media.locator('source')).toHaveAttribute('src', /\.wav$/);
   await expect.poll(() => media.evaluate(e => e.readyState)).toBeGreaterThan(0);
-  await expect(page.locator('#preview-root')).toContainText('약 2초 동안 일정한 높이의 예제 신호음이 들립니다.');
+  await expect(page.locator('#preview-root')).toContainText('약 1초 동안 일정한 높이의 예제 신호음이 들립니다.');
   expect(await media.evaluate(e => e.paused)).toBe(true);
 };
 scenarios['accordion'] = async ({ page }) => {
@@ -283,7 +283,8 @@ scenarios['favicon'] = async ({ page }) => {
 scenarios['file-upload'] = async ({ page, shot }) => {
   const input = page.locator('input[type=file]');
   const picker = part(page, 'file-upload', 'picker');
-  await expect(picker).toHaveAccessibleName('파일 선택 첨부 서류');
+  await expect(page.getByRole('group', { name: '첨부 서류' }).getByRole('button', { name: '파일 선택', exact: true })).toHaveCount(1);
+  await expect(picker).toHaveAccessibleName('파일 선택');
   await expect(picker).toHaveAccessibleDescription(/\.txt,\.pdf/);
   await expect(input).toHaveAttribute('tabindex', '-1');
   await expect(input).toHaveAttribute('aria-hidden', 'true');
@@ -397,16 +398,18 @@ scenarios['masthead'] = async ({ page }) => {
 };
 scenarios['pagination'] = async ({ page }) => {
   const links = part(page, 'pagination', 'link');
+  const unavailable = async locator => { await expect(locator).toHaveAttribute('aria-disabled', 'true'); await expect(locator).not.toHaveAttribute('href'); };
   await expect(page.locator('[aria-current=page]')).toHaveText('1');
-  expect(await part(page, 'pagination', 'previous').count()).toBe(0);
-  await expect(part(page, 'pagination', 'next')).toBeVisible();
+  await unavailable(part(page, 'pagination', 'previous'));
+  await expect(part(page, 'pagination', 'next')).toHaveAttribute('href', /results\?page=2$/);
   await expect(links.filter({ hasText: /^12$/ })).toHaveAttribute('href', /results\?page=12$/);
   await links.filter({ hasText: /^12$/ }).click();
   await expect(page.locator('[aria-current=page]')).toHaveText('12');
-  expect(await part(page, 'pagination', 'next').count()).toBe(0);
-  await expect(part(page, 'pagination', 'prev').or(part(page, 'pagination', 'previous'))).toBeVisible();
+  await unavailable(part(page, 'pagination', 'next'));
+  await expect(part(page, 'pagination', 'previous')).toHaveAttribute('href', /results\?page=11$/);
   await links.filter({ hasText: /^1$/ }).click();
   await expect(page.locator('[aria-current=page]')).toHaveText('1');
+  await unavailable(part(page, 'pagination', 'previous'));
 };
 scenarios['quantity-toggle'] = async ({ page }) => {
   const input = page.locator('input[name=quantity]');
@@ -642,6 +645,8 @@ scenarios['tooltip'] = async ({ page }) => {
   await expect(c).toBeFocused();
   await expect(page.getByRole('tooltip')).toBeVisible();
   await expect(page.getByRole('tooltip')).toHaveText('신청 도움말을 엽니다');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('tooltip')).toBeHidden();
 };
 scenarios['tts'] = async ({ page }) => {
   await expect(page.getByRole('note')).toContainText('시뮬레이션');

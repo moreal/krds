@@ -11,7 +11,8 @@
     "contract": "node ../../tools/yarn.mjs test:contract --framework solid",
     "siheom": "node ../../tools/yarn.mjs test:siheom --framework solid",
     "siheom:local": "vitest run --config vitest.config.ts",
-    "docs-preview:local": "vite build --config vite.docs-preview.config.ts"
+    "docs-preview:local": "vite build --config vite.docs-preview.config.ts",
+    "test:docs-preview": "node src/docs-preview/browser-test.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

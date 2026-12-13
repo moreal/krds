@@ -4,7 +4,7 @@ import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {assertNode, readJson, yarn, git as runGit, writeJson} from './common.mjs';
 
-export const targets = ['lint', 'typecheck', 'test', 'build', 'contract', 'siheom', 'storybook-build', 'stories'];
+export const targets = ['lint', 'typecheck', 'test', 'build', 'contract', 'siheom', 'docs-preview-test', 'storybook-build', 'stories'];
 export function resolveScope({base, head, git = runGit} = {}) {
   if (/^[a-f0-9]{40}$/i.test(head ?? '')) {
     let checkout;
@@ -33,7 +33,7 @@ export function buildSelection(nodes, projects, testing) {
     for (const target of targets) if (project.targets[target]) result.targets[target].push(name);
     const framework = name.replace(/^(fixture|storybook)-/, '');
     if (name.startsWith('storybook-') && !testing.requiredStorybookFrameworks.includes(framework)) throw new Error(`${name}: Storybook capability must be required`);
-    const required = name.startsWith('fixture-') ? ['contract', ...(testing.requiredSiheomFrameworks.includes(framework) ? ['siheom'] : [])]
+    const required = name.startsWith('fixture-') ? ['contract', 'docs-preview-test', ...(testing.requiredSiheomFrameworks.includes(framework) ? ['siheom'] : [])]
       : name.startsWith('storybook-') && testing.requiredStorybookFrameworks.includes(framework) ? ['storybook-build', 'stories'] : [];
     for (const target of required) if (!project.targets[target]) throw new Error(`${name} is missing mandatory ${target}`);
     if (name.startsWith('fixture-') && testing.unsupportedOrSeparate.some(row => row.framework === framework && row.siheom?.status === 'unsupported-upstream') && project.targets.siheom) {

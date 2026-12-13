@@ -1,6 +1,6 @@
 import { html, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { addDays, addMonths, calendarMonthGrid, parseIsoDate, weekday, daysInMonth, formatIsoDate } from '@unofficial-krds/contracts';
+import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, parseIsoDate, weekday, daysInMonth, formatIsoDate } from '@unofficial-krds/contracts';
 import type { DateRangeValue } from '@unofficial-krds/contracts';
 import { KrdsElement, ValueState } from '../base.js';
 import { empty, equal, validateValue, translations, template, type DateValue, type CalendarTranslations } from './model.js';
@@ -20,13 +20,13 @@ export class Calendar extends KrdsElement {
     declare private view: string;
     private state = new ValueState<DateValue>();
     private previous: DateValue | undefined;
-    private initialMode?: string;
+    private mountedMode?: 'single' | 'range';
+    private get dateMode() { return this.mountedMode ?? this.mode; }
     constructor() { super(); this.mode = 'single'; this.disabled = false; this.required = false; this.referenceDate = '2000-01-01'; this.translations = {}; this.tentative = null; this.view = '2000-01-01'; }
-    get committedValue() { const value = this.state.read(this.value, this.defaultValue, () => empty(this.mode)); validateValue(value, this.mode, this.min, this.max); return value; }
+    get committedValue() { const value = this.state.read(this.value, this.defaultValue, () => empty(this.dateMode)); validateValue(value, this.dateMode, this.min, this.max); return value; }
     override willUpdate(_changed: PropertyValues) {
-        if (this.initialMode && this.mode !== this.initialMode)
-            throw new TypeError('Calendar mode is immutable');
-        this.initialMode = this.mode;
+        this.mountedMode ??= this.mode;
+        assertDateModeUnchanged('Calendar', this.mountedMode, this.mode);
         if (!parseIsoDate(this.referenceDate) || (this.today !== undefined && !parseIsoDate(this.today)))
             throw new RangeError('Invalid calendar reference date');
         const committed = this.committedValue;
@@ -46,7 +46,7 @@ export class Calendar extends KrdsElement {
         return date === this.tentative; if (!this.tentative)
         return false; return !!this.tentative.start && date >= this.tentative.start && date <= (this.tentative.end ?? this.tentative.start); }
     private select(date: string) { if (this.unavailable(date))
-        return; if (this.mode === 'single')
+        return; if (this.dateMode === 'single')
         this.tentative = date;
     else {
         const range = this.tentative as DateRangeValue;
@@ -56,7 +56,7 @@ export class Calendar extends KrdsElement {
             this.tentative = { start: range.start < date ? range.start : date, end: range.start < date ? date : range.start };
     } this.view = date; }
     private canConfirm() { try {
-        validateValue(this.tentative, this.mode, this.min, this.max);
+        validateValue(this.tentative, this.dateMode, this.min, this.max);
         if (this.required && (this.tentative === null || (typeof this.tentative === 'object' && !this.tentative.start)))
             return false;
         return !this.disabled;
@@ -147,7 +147,7 @@ export class Calendar extends KrdsElement {
             return html `<td data-krds-component="calendar" data-krds-part="cell" part="cell" data-krds-state=""><button data-krds-component="calendar" data-krds-part="day" part="day" data-krds-state=${state} type="button" data-date=${date} ?disabled=${disabled} aria-label=${name} aria-pressed=${String(selected)} aria-current=${ifDefined(this.today === date ? 'date' : undefined)} @click=${() => this.select(date)} @keydown=${(event: KeyboardEvent) => this.key(event, date)}>${template(t.visibleDayLabel, { year: day.year, month: day.month, day: day.day })}</button></td>`;
         })}</tr>`)}</tbody></table></div><div data-krds-component="calendar" data-krds-part="footer" part="footer" data-krds-state="">
    ${this.today ? html `<button data-krds-component="calendar" data-krds-part="today" part="today" data-krds-state=${this.unavailable(this.today) ? 'disabled' : ''} type="button" ?disabled=${this.unavailable(this.today)} @click=${() => this.focusDate(this.today!)}>${t.today}</button>` : ''}
-   ${!this.required ? html `<button data-krds-component="calendar" data-krds-part="clear" part="clear" data-krds-state=${this.disabled ? 'disabled' : ''} type="button" ?disabled=${this.disabled} @click=${() => { this.tentative = empty(this.mode); }}>${t.clear}</button>` : ''}
+   ${!this.required ? html `<button data-krds-component="calendar" data-krds-part="clear" part="clear" data-krds-state=${this.disabled ? 'disabled' : ''} type="button" ?disabled=${this.disabled} @click=${() => { this.tentative = empty(this.dateMode); }}>${t.clear}</button>` : ''}
    <button data-krds-component="calendar" data-krds-part="cancel" part="cancel" data-krds-state=${this.disabled ? 'disabled' : ''} type="button" ?disabled=${this.disabled} @click=${() => { this.tentative = structuredClone(this.committedValue); this.emit('cancel', {}); }}>${t.cancel}</button><button data-krds-component="calendar" data-krds-part="confirm" part="confirm" data-krds-state=${!this.canConfirm() ? 'disabled' : ''} type="button" ?disabled=${!this.canConfirm()} @click=${() => this.confirm()}>${t.confirm}</button></div></div>`;
     }
 }

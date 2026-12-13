@@ -16,7 +16,7 @@ export function targetCommands(worker) {
     const lit = target === 'test' && projects.includes('fixture-lit');
     const groups = [projects.filter(p => !(lit && p === 'fixture-lit')), ...(lit ? [['fixture-lit']] : [])].filter(g => g.length);
     for (const group of groups) {
-      const heavy = ['build', 'typecheck', 'test', 'contract', 'siheom', 'storybook-build', 'stories'].includes(target) && ['stable-angular', 'docs'].includes(worker.id);
+      const heavy = ['build', 'typecheck', 'test', 'contract', 'siheom', 'docs-preview-test', 'storybook-build', 'stories'].includes(target) && ['stable-angular', 'docs'].includes(worker.id);
       commands.push({target, projects: group, timeoutMs: lit && group.length === 1 && group[0] === 'fixture-lit' ? 10 * minute : heavy ? 30 * minute : 20 * minute,
         args: ['tools/yarn.mjs', 'nx', 'run-many', '-t', target, `--projects=${group.join(',')}`, '--parallel=2', '--outputStyle=stream']});
     }

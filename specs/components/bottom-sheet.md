@@ -16,6 +16,8 @@
 
 하단 오버레이/시트에는 선택적 시각 헤더, 드래그 핸들, 본문, 분명히 알아볼 수 있는 상단 닫기 버튼이 있습니다. 닫기는 확정되지 않은 선택·동작을 취소합니다. 시트는 한 번에 하나만 둡니다. 긴 정책·작업 단계 콘텐츠는 피합니다. 원문의 핸들 설명은 슬라이더 문구를 반복한 것이며 범위 컨트롤을 구현하라는 지시가 아닙니다.
 
+시트는 Modal의 바텀시트 변형입니다(고정 `component.css`의 `.krds-modal[data-type=bottom-sheet]`). 오버레이와 시트 표면은 Modal의 `backdrop`과 `content`(`data-krds-hosts="bottom-sheet"`)가 그립니다. Modal `body` 안에 시트 `root`(핸들, 헤더, 설명, 시트 `body`)가 놓이고, 동작을 넘긴 경우에만 Modal `actions` 안에 시트 `actions`가 놓입니다. 모든 렌더러가 이 구조를 씁니다.
+
 ## API와 기본값 {#plain-semantic-api}
 
 독립 API: open/defaultOpen=false, onOpenChange({open,reason}), 필수 접근 가능한 제목(보이는 제목 또는 aria-label), description?, content, onCancel(), initialFocusId?, returnFocusId?, dismissOnOutside=false. 첫 계약은 모달 전용입니다. 드래그로 닫기는 선택이며 동등한 닫기 동작이 있어야 합니다.
@@ -42,7 +44,7 @@
 
 ## 파트와 상태 속성 {#stable-parts-and-states}
 
-파트: root, backdrop, content, handle, header, title, body, actions, close. 상태: open,closed,dragging.
+파트: root, handle, header, title, body, actions, close. 상태: open,closed,dragging.
 
 렌더링되는 모든 소유 파트는 `data-krds-component="bottom-sheet"`, 하나의 `data-krds-part` 토큰, 공백으로 구분된 `data-krds-state` 집합을 가집니다. 네이티브·ARIA 상태가 우선합니다. 위 문장의 열거는 파트·상태 어휘이며 `packages/contracts/src/full-catalog.ts`에 고정되어 있습니다. 자산 전용 Favicon에는 런타임 파트가 없습니다.
 

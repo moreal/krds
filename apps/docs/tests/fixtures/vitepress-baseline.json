@@ -1862,14 +1862,14 @@
       "outputPath": "sources/apps/fixture-angular/src/public-catalog-examples.ts.txt",
       "bytes": 9335,
       "sha256": "d3ab112ccc88d186fdf177e25022d4cc433c5e168d595b751401e5691666d4c1",
-      "kind": "historical"
+      "kind": "current-input"
     },
     {
       "sourcePath": "apps/fixture-lit/src/examples/catalog.ts",
       "outputPath": "sources/apps/fixture-lit/src/examples/catalog.ts.txt",
       "bytes": 13497,
       "sha256": "31eda727a5cbf37dd2c329a8d61c5fe8a4bbcc549d663e8a3bc0b0d98ee16292",
-      "kind": "historical"
+      "kind": "current-input"
     },
     {
       "sourcePath": "apps/fixture-lit/src/full-catalog.ts",
@@ -1918,7 +1918,7 @@
       "outputPath": "sources/apps/fixture-solid/src/examples.tsx.txt",
       "bytes": 1621,
       "sha256": "243f137ee6cf7631bea2efc7716aa96a0a7091cde9e399caa06126251db92f8e",
-      "kind": "historical"
+      "kind": "current-input"
     },
     {
       "sourcePath": "apps/fixture-solid/src/main.tsx",

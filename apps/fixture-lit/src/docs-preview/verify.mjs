@@ -114,8 +114,8 @@ const scenarios = {
     await expect.poll(() => media.evaluate(e => Math.round(e.currentTime * 10))).toBe(4);
     assert.equal(await media.evaluate(e => e.paused), true);
     await expect(media).toHaveAccessibleName('로컬 예제 미디어');
-    await expect(part(page, id, 'transcript')).toContainText('약 2초 동안 일정한 높이의 예제 신호음이 들립니다.');
-    await expect(media).toHaveAccessibleDescription('약 2초 동안 일정한 높이의 예제 신호음이 들립니다.');
+    await expect(part(page, id, 'transcript')).toContainText('약 1초 동안 일정한 높이의 예제 신호음이 들립니다.');
+    await expect(media).toHaveAccessibleDescription('약 1초 동안 일정한 높이의 예제 신호음이 들립니다.');
     const describedBy = await media.getAttribute('aria-describedby');
     assert.ok(describedBy);
     assert.deepEqual(await media.evaluate((e, id) => { const t = e.getRootNode().getElementById(id); return [t.getAttribute('aria-label'), t.getAttribute('aria-labelledby')]; }, describedBy), [null, null]);
@@ -471,18 +471,19 @@ const scenarios = {
   async pagination(page, id) {
     const prev = part(page, id, 'previous'); const next = part(page, id, 'next');
     const currentPage = part(page, id, 'link').and(page.locator('[aria-current="page"]'));
+    const unavailable = async locator => { await expect(locator).toHaveAttribute('aria-disabled', 'true'); await expect(locator).not.toHaveAttribute('href'); };
     await expect(currentPage).toHaveText('1');
-    await expect(prev, 'the first page has no previous link').toHaveCount(0);
+    await unavailable(prev);
     assert.equal(await currentPage.getAttribute('href'), null);
     const links = part(page, id, 'link');
     await expect(links.filter({hasText: /^12$/})).toHaveAttribute('href', /route=results-page-12/);
     await links.filter({hasText: /^12$/}).click();
     await expect(currentPage).toHaveText('12');
-    await expect(next, 'the last page has no next link').toHaveCount(0);
+    await unavailable(next);
     await expect(prev).toHaveAttribute('href', /route=results-page-11/);
     await links.filter({hasText: /^1$/}).click();
     await expect(currentPage).toHaveText('1');
-    await expect(prev).toHaveCount(0);
+    await unavailable(prev);
     await expect(result(page)).toHaveText('현재 페이지: 1');
   },
   async 'quantity-toggle'(page, id) {

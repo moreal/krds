@@ -95,6 +95,17 @@
       "options": {
         "command": "node tools/yarn.mjs workspace @unofficial-krds/fixture-vue docs-preview:local"
       }
+    },
+    "docs-preview-test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node tools/yarn.mjs workspace @unofficial-krds/fixture-vue test:docs-preview"
+      },
+      "cache": false,
+      "dependsOn": [
+        "docs-preview",
+        "^build"
+      ]
     }
   }
 }

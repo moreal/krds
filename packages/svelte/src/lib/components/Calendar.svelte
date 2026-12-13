@@ -2,7 +2,7 @@
 import {controlOwnership} from './control-ownership.svelte.js';
 const generatedId = $props.id();
 import { tick, untrack } from 'svelte';
-import { parseIsoDate, formatIsoDate, calendarMonthGrid, addDays, addMonths, weekday, daysInMonth } from '@unofficial-krds/contracts';
+import { assertDateModeUnchanged, parseIsoDate, formatIsoDate, calendarMonthGrid, addDays, addMonths, weekday, daysInMonth } from '@unofficial-krds/contracts';
 import type { CalendarProps, DateValue } from './types.js';
 import { bounds, empty, equal, texts, validateValue, calendarDictionary, template } from './date-utils.js';
 import { context } from './context.js';
@@ -28,8 +28,7 @@ function viewFor(v: DateValue) {
     return date;
 }
 $effect(() => {
-    if (mode !== initialMode)
-        throw new TypeError('Calendar mode is immutable');
+    assertDateModeUnchanged('Calendar', initialMode, mode);
     bounds(min, max, referenceDate, today);
     validateValue(mode, committed, min, max);
     tentative = typeof committed === 'object' && committed !== null ? { ...committed } : committed;

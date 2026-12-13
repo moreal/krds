@@ -4,6 +4,8 @@ export { frameworkIds, validateCatalog, validateCoverage } from './catalog.js';
 export type { ComponentKind, CatalogSource, CatalogEntry, ComponentCatalog } from './catalog.js';
 export { daysInMonth } from './date.js';
 export { weekday, addDays, addMonths, calendarMonthGrid } from './calendar-date.js';
+export { assertDateModeUnchanged } from './date-mode.js';
+export type { DateMode } from './date-mode.js';
 export * from './full-catalog.js';
 export type { NativeCheckKind, NativeCheckReport, StableNativeVerification } from './types.js';
 export type { CatalogTypeHeading } from './catalog.js';

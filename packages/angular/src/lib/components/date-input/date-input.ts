@@ -1,6 +1,6 @@
 import { booleanAttribute, afterEveryRender, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, forwardRef, inject, Input, Output, signal, ViewChild, type OnInit, type OnChanges, type OnDestroy, type SimpleChanges } from '@angular/core';
 import { NG_VALUE_ACCESSOR, NG_VALIDATORS, type AbstractControl, type ControlValueAccessor, type ValidationErrors, type Validator } from '@angular/forms';
-import { parseIsoDate, type ValueChangeDetails } from '@unofficial-krds/contracts';
+import { assertDateModeUnchanged, parseIsoDate, type ValueChangeDetails } from '@unofficial-krds/contracts';
 import { oneOf, checkBounds, checkDate, composing, ControlMode, dateFields, emptyDate, KRDS_ENVIRONMENT, same, type DateValue, type Locale } from '../../internal/behavior';
 import { dateTranslations, interpolate, type DateInputTranslations, type CalendarTranslations } from '../../internal/translations';
 import { Calendar } from '../calendar/calendar';
@@ -30,7 +30,10 @@ export class DateInput implements OnInit, OnChanges, OnDestroy, ControlValueAcce
     @Input({ required: true })
     label = '';
     @Input()
-    mode: 'single' | 'range' = 'single';
+    get mode(): 'single' | 'range' { return this.dateMode; }
+    set mode(next: 'single' | 'range') { if (this.initialized)
+        assertDateModeUnchanged('DateInput', this.dateMode, next); this.dateMode = next; }
+    private dateMode: 'single' | 'range' = 'single';
     @Input()
     value: DateValue | undefined;
     @Input()
@@ -85,7 +88,6 @@ export class DateInput implements OnInit, OnChanges, OnDestroy, ControlValueAcce
     readonly formDisabled = signal(false);
     private readonly local = signal<DateValue>(null);
     private readonly controlMode = new ControlMode();
-    private initialMode: 'single' | 'range' = 'single';
     private baseline: DateValue = null;
     private forms = false;
     private initialized = false;
@@ -130,7 +132,6 @@ export class DateInput implements OnInit, OnChanges, OnDestroy, ControlValueAcce
         form?.addEventListener('submit', this.submit, true);
     } }); }
     ngOnInit(): void {
-        this.initialMode = this.mode;
         this.controlMode.check(this.value, this.defaultValue);
         this.baseline = this.defaultValue === undefined ? emptyDate(this.mode) : this.defaultValue;
         if (!this.forms)
@@ -142,8 +143,6 @@ export class DateInput implements OnInit, OnChanges, OnDestroy, ControlValueAcce
     ngOnChanges(changes: SimpleChanges): void {
         if (!this.initialized)
             return;
-        if (this.initialMode !== this.mode)
-            throw new TypeError('DateInput mode is immutable.');
         this.controlMode.check(this.value, this.defaultValue);
         this.validateConfiguration();
         if (changes['value']) {

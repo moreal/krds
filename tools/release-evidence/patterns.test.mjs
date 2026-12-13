@@ -62,11 +62,19 @@ test('R5 fresh output retention rejects historical result substitution, changed 
   await writeFile(join(temporary,execution.stdout.path),'unrelated successful subprocess');await assert.rejects(api.validatePatternResultBinding(temporary,capture,capture.result));
  }finally{await rm(temporary,{recursive:true,force:true});}
 });
-test('R5 Qwik output/root-only redirect preserves the original assertion body and rejects changed producer anchors',async()=>{
- const {redirectQwikProducer}=await import('./patterns.mjs'),source=await readFile(join(root,'tests/patterns/qwik/browser.mjs'),'utf8'),output='/private/tmp/unit-qwik-output';
- const derived=redirectQwikProducer(source,root,output);
- assert.equal(derived.replace(`const root=${JSON.stringify(root)},require=`,"const root=resolve(import.meta.dirname,'../../..'),require=").replace(`const directory=${JSON.stringify(output)},production=`,"const directory=resolve(root,'.superpowers/sdd/PLAN/t11-qwik-logs'),production="),source);
- assert.throws(()=>redirectQwikProducer(source.replace("'../../..'","'changed-root'"),root,output));
+test('R5 Qwik output binding accepts the unmodified producer and rejects a changed producer source',async()=>{
+ const {preparePatternOutputs,retainPatternOutputs,patternEnvironment,patternProducer}=await import('./patterns.mjs'),{captureStep,nodeCommand}=await import('./receipts.mjs');
+ const temporary=await mkdtemp('/private/tmp/krds-pattern-qwik-unit-');try{
+  const entry=patternProducer('qwik').entry,source=await readFile(join(root,entry));await mkdir(dirname(join(temporary,entry)),{recursive:true});await writeFile(join(temporary,entry),source);
+  const destination=join(temporary,'test-results/capture');await mkdir(destination,{recursive:true});
+  const state=await preparePatternOutputs(temporary,'qwik',destination),environment=patternEnvironment(temporary,'qwik',destination),output=join(destination,'native-output');
+  const raw={results:patternProducer('qwik').caseNames.map(name=>({name,status:'passed'})),errors:[],external:[],requests:[],screens:[]};
+  const script=`const fs=require('node:fs');fs.writeFileSync(${JSON.stringify(join(output,'producer.json'))},${JSON.stringify(JSON.stringify({source:entry,sourceSha256:api.hash(source)}))});fs.writeFileSync(${JSON.stringify(join(output,'browser.json'))},${JSON.stringify(JSON.stringify(raw))});console.log('Qwik T11 browser 15/15');`;
+  const execution=await captureStep('unit-qwik-pattern-output',nodeCommand(temporary,['-e',script],environment),{baseRoot:temporary,output:join(destination,'process')});assert.equal(execution.exitCode,0);
+  const candidate={sourceCommit:null},outputs=await retainPatternOutputs(temporary,'qwik',destination,state,execution,candidate),capture={framework:'qwik',candidate,execution,outputs,result:outputs.result};
+  assert.equal((await api.validatePatternResultBinding(temporary,capture,capture.result)).raw.results.length,15);
+  await writeFile(join(temporary,entry),source.toString().replace("'../../..'","'changed-root'"));await assert.rejects(api.validatePatternResultBinding(temporary,capture,capture.result));
+ }finally{await rm(temporary,{recursive:true,force:true});}
 });
 test('R5 all native output destinations are capture-local and refuse pre-existing output directories',async()=>{
  const {preparePatternOutputs,patternEnvironment}=await import('./patterns.mjs'),temporary=await mkdtemp('/private/tmp/krds-pattern-fresh-unit-');try{

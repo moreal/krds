@@ -73,8 +73,6 @@ export interface OpenChangeDetails {
 | 파트 | 상태 값 |
 | --- | --- |
 | `root` | `open`, `closed`, `dragging` |
-| `backdrop` | `open`, `closed` |
-| `content` | `open`, `closed`, `dragging` |
 | `handle` | `dragging` |
 | `header` | 없음 |
 | `title` | 없음 |

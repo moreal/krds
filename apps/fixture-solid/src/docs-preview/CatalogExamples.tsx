@@ -16,7 +16,7 @@ function FormExample(props: { children: JSX.Element }) {
   return <form ref={form} onSubmit={event => event.preventDefault()} onReset={() => setResult('')}>{props.children}<output aria-label="입력 결과">{result()}</output><div class="preview-actions"><K.Button type="button" variant="tertiary" size="small" onClick={() => setResult(JSON.stringify(Object.fromEntries(new FormData(form))))}>입력 확인</K.Button><K.Button type="reset" variant="secondary" size="small">입력 초기화</K.Button></div></form>;
 }
 
-const AccessibleMediaProps = {"media": {"kind": "audio", "src": asset5, "type": "audio/wav"}, "captionTracks": [], "transcript": {"content": "약 2초 동안 일정한 높이의 예제 신호음이 들립니다."}, "title": "로컬 예제 미디어", "controls": true, "autoplay": false} satisfies K.AccessibleMediaProps;
+const AccessibleMediaProps = {"media": {"kind": "audio", "src": asset5, "type": "audio/wav"}, "captionTracks": [], "transcript": {"content": "약 1초 동안 일정한 높이의 예제 신호음이 들립니다."}, "title": "로컬 예제 미디어", "controls": true, "autoplay": false} satisfies K.AccessibleMediaProps;
 const AccordionProps = {"items": [{"id": "eligibility", "title": "신청 자격", "content": "예제 신청 자격 안내"}, {"id": "documents", "title": "제출 서류", "content": "예제 제출 서류 안내"}], "defaultOpenIds": [], "multiple": true, "variant": "default"} satisfies K.AccordionProps;
 const BadgeProps = {"label": "진행 중", "appearance": "outline", "tone": "information", "size": "medium", "numeric": false} satisfies K.BadgeProps;
 const BreadcrumbProps = {"home": {"href": localRoute('home'), "label": "홈"}, "items": [{"id": "apply", "label": "신청", "href": localRoute('apply')}], "omitCurrent": true, "maxVisible": 4, "currentItem": {"id": "detail", "label": "신청 상세"}} satisfies K.BreadcrumbProps;

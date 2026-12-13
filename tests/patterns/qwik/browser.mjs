@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url';
 process.env.PLAYWRIGHT_BROWSERS_PATH??='/private/tmp/krds-playwright-1.64.1';
 const root=resolve(import.meta.dirname,'../../..'),require=createRequire(resolve(root,'apps/fixture-qwik/package.json'));
 const {chromium}=require('playwright');const {default:AxeBuilder}=await import(require.resolve('@axe-core/playwright'));
-const directory=resolve(root,'.superpowers/sdd/PLAN/t11-qwik-logs'),production=process.env.KRDS_PATTERN_PRODUCTION;
+const directory=resolve(root,process.env.KRDS_PATTERN_OUTPUT??'.superpowers/sdd/PLAN/t11-qwik-logs'),production=process.env.KRDS_PATTERN_PRODUCTION;
 assert(production,'Use leased immutable production copy through KRDS_PATTERN_PRODUCTION');await mkdir(directory,{recursive:true});
 const {startProductionSsr}=await import(pathToFileURL(resolve(production,'server.mjs'))),server=await startProductionSsr(),browser=await chromium.launch();
 const results=[],errors=[],external=[],screens=[],requests=[];const context=await browser.newContext({viewport:{width:1280,height:900},locale:'ko-KR',reducedMotion:'reduce'}),page=await context.newPage();

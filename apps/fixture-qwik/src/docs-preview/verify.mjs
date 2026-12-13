@@ -92,7 +92,6 @@ const scenarios = {
   async 'native-select'(page) { const s = page.getByLabel('지역', { exact: true }); await s.selectOption('busan'); await expect(s).toHaveValue('busan'); await submit(page).click(); await expect(formResult(page)).toContainText('"region":"busan"'); },
   async checkbox(page) {
     const c = page.getByRole('checkbox', { name: '이용약관 동의' }), root = part(page, 'checkbox', 'root'), committed = state => expect(root).toHaveAttribute('data-krds-state', new RegExp(`(^|\\s)${state}(\\s|$)`));
-    // Each toggle is asserted on both the native control and the adapter's committed state before the next user action.
     await page.getByText('이용약관 동의', { exact: true }).click(); await expect(c).toBeChecked(); await committed('checked');
     await c.press('Space'); await expect(c).not.toBeChecked(); await committed('unchecked'); await c.press('Space'); await expect(c).toBeChecked(); await committed('checked'); await submit(page).click(); await expect(formResult(page)).toContainText('"consent":"agreed"');
     await reset(page).click(); await expect(c).not.toBeChecked();
@@ -165,27 +164,21 @@ const scenarios = {
   },
   async 'tutorial-panel'(page, shot) {
     const panel = part(page, 'tutorial-panel', 'root'), tasks = part(page, 'tutorial-panel', 'task'), back = part(page, 'tutorial-panel', 'back');
-    // Overview: every task listed, no back control, titled 따라하기.
     await expect(part(page, 'tutorial-panel', 'title')).toHaveText('따라하기'); await expect(tasks).toHaveCount(2); await expect(back).toHaveCount(0); await expect(part(page, 'tutorial-panel', 'stop')).toHaveCount(0); await shot('tutorial-panel-overview');
     await page.getByRole('button', { name: '따라하기 시작' }).click(); await expect(status(page)).toHaveText('현재 대상: 신청인 이름'); await expect(page.locator('#applicant-name')).toHaveAttribute('data-active-target', 'true');
-    // Task view: only the active task, visible back control "작업 목록", current step marked.
     await expect(back).toBeVisible(); await expect(back).toHaveText('작업 목록'); await expect(tasks).toHaveCount(1); await expect(tasks).toContainText('예제 신청하기'); await expect(panel).not.toContainText('제출 내용 확인하기'); await shot('tutorial-panel-task-view');
     await expect(part(page, 'tutorial-panel', 'step').filter({ hasText: '이름 입력' })).toHaveAttribute('data-krds-state', /current/);
     await part(page, 'tutorial-panel', 'step').filter({ hasText: '신청 저장' }).click(); await expect(status(page)).toHaveText('현재 대상: 신청 저장'); await expect(page.locator('#save-application')).toHaveAttribute('data-active-target', 'true');
     await page.getByRole('button', { name: '따라하기 중지' }).click(); await expect(status(page)).toHaveText('현재 대상: 없음'); await expect(page.getByRole('button', { name: '따라하기 시작' })).toBeFocused();
-    // Back from a task view returns to the overview (null task change).
     await page.getByRole('button', { name: '따라하기 시작' }).click(); await expect(back).toBeVisible(); await back.click(); await expect(back).toHaveCount(0); await expect(tasks).toHaveCount(2);
   },
   async toast(page) { const save = page.getByRole('button', { name: '신청 저장' }); await save.click(); await expect(part(page, 'toast', 'root')).toBeVisible(); await expect(part(page, 'toast', 'root')).toContainText('신청이 저장되었습니다.'); await expect(page.locator('#saved-result')).toHaveText('신청이 저장되었습니다.'); await expect(save).toBeFocused(); },
   async snackbar(page) {
     const root = part(page, 'snackbar', 'root'), origin = page.locator('#after-notification'); await expect(root).toHaveCount(1); await expect(root).toContainText('예제 신청을 저장했습니다.');
-    // Focus/hover, hidden document and a deterministic clock never dismiss the persistent (durationMs null) message.
     await root.hover(); await part(page, 'snackbar', 'close').focus(); await page.locator('html').evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); });
     await page.clock.fastForward(20000); await tick(page); await expect(root).toHaveCount(1);
     await page.locator('html').evaluate(() => { delete document.visibilityState; delete document.hidden; document.dispatchEvent(new Event('visibilitychange')); }); await page.clock.fastForward(20000); await tick(page); await expect(root).toHaveCount(1);
-    // Close the focused notification: it disappears and focus goes to the configured fallback.
     await expect(part(page, 'snackbar', 'close')).toBeFocused(); await page.keyboard.press('Enter'); await tick(page); await expect(root).toHaveCount(0); await expect(origin).toBeFocused();
-    // Re-show twice: still only one snackbar; then the configured action.
     await origin.click(); await tick(page); await origin.click(); await tick(page); await expect(root).toHaveCount(1);
     await page.getByRole('button', { name: '실행 취소', exact: true }).click(); await tick(page); await expect(status(page)).toHaveText('저장을 취소했습니다.'); await expect(root).toHaveCount(0);
   },
@@ -193,11 +186,12 @@ const scenarios = {
   async 'back-button'(page) { await page.getByRole('button', { name: '뒤로가기' }).click(); await expect(status(page)).toHaveText('현재 경로: /local/parent'); },
   async pagination(page) {
     const current = page.locator('[aria-current=page]'), prior = page.getByRole('link', { name: '이전', exact: true }), next = page.getByRole('link', { name: '다음', exact: true }), links = part(page, 'pagination', 'link');
-    await expect(current).toHaveText('1'); await expect(prior).toHaveCount(0); await expect(next).toHaveAttribute('href', '#route-results-page-2');
+    const unavailable = async locator => { await expect(locator).toHaveAttribute('aria-disabled', 'true'); await expect(locator).not.toHaveAttribute('href'); };
+    await expect(current).toHaveText('1'); await unavailable(prior); await expect(next).toHaveAttribute('href', '#route-results-page-2');
     await links.filter({ hasText: /^12$/ }).click(); await expect(current).toHaveText('12'); await expect(status(page)).toHaveText('현재 페이지: 12');
-    await expect(next).toHaveCount(0); await expect(prior).toHaveAttribute('href', '#route-results-page-11');
+    await unavailable(next); await expect(prior).toHaveAttribute('href', '#route-results-page-11');
     await prior.click(); await expect(current).toHaveText('11'); await expect(next).toHaveAttribute('href', '#route-results-page-12');
-    await links.filter({ hasText: /^1$/ }).click(); await expect(current).toHaveText('1'); await expect(status(page)).toHaveText('현재 페이지: 1'); await expect(prior).toHaveCount(0);
+    await links.filter({ hasText: /^1$/ }).click(); await expect(current).toHaveText('1'); await expect(status(page)).toHaveText('현재 페이지: 1'); await unavailable(prior);
   },
   async 'language-switcher'(page) {
     // Two languages link only to the other one (component_10_01 L934–935): the Korean page shows English, the English page shows 한국어.
@@ -210,7 +204,6 @@ const scenarios = {
     const play = part(page, 'carousel', 'play-pause'), root = part(page, 'carousel', 'root'); await expect(play).toHaveText('정지'); await page.keyboard.press('Tab'); await expect(play).toBeFocused(); await page.clock.runFor(100); await expect(play).toHaveText(/재생/);
     for (let i = 0; i < 6 && await root.evaluate(e => e.contains(document.activeElement)); i++) await page.keyboard.press('Tab'); assert.equal(await root.evaluate(e => e.contains(document.activeElement)), false, 'focus left the carousel');
     await page.clock.fastForward(6500); await expect(position).toHaveText(/2\s*\/\s*3/); await expect(status(page)).toHaveText('자동 재생 요청 0회');
-    // Ruling: keyboard Play yields 0 or 1 onPlayingChange (never a duplicate) and advancement resumes.
     await play.focus(); await page.keyboard.press('Enter'); await page.clock.runFor(100); await expect(status(page)).toHaveText(/자동 재생 요청 [01]회/); await page.clock.fastForward(6100); await expect(position).toHaveText(/3\s*\/\s*3/); await expect(status(page)).toHaveText(/자동 재생 요청 [01]회/);
   },
   async 'skip-link'(page) { await page.keyboard.press('Tab'); const link = page.getByRole('link', { name: '본문 바로가기' }); await expect(link).toBeFocused(); await expect(link).toBeVisible(); await page.keyboard.press('Enter'); await expect(page.locator('#main-content')).toBeFocused(); },
@@ -242,11 +235,10 @@ const scenarios = {
     const media = part(page, 'accessible-media', 'media'), root = part(page, 'accessible-media', 'root'), transcript = part(page, 'accessible-media', 'transcript');
     await expect(media).toHaveAttribute('controls', ''); await expect(media).not.toHaveAttribute('autoplay', /.*/); await expect(media).toHaveAccessibleName('로컬 예제 미디어');
     await expect.poll(() => media.evaluate(e => e.duration)).toBeGreaterThan(0.5); assert.ok(await media.evaluate(e => e.duration <= 2.5), 'short local specimen');
-    // Operate the native element's playback (the same play/pause the native controls dispatch), observed via its canplay/play/timeupdate events.
     await media.evaluate(e => new Promise((resolve, reject) => { if (e.readyState >= 3) resolve(); else { e.addEventListener('canplay', () => resolve(), { once: true }); e.addEventListener('error', () => reject(new Error('media error')), { once: true }); e.load(); } }));
-    await media.evaluate(e => e.play()); await expect(media).toHaveAttribute('data-krds-state', 'playing'); await expect.poll(() => media.evaluate(e => e.currentTime)).toBeGreaterThan(0.05);
-    await media.evaluate(e => e.pause()); await expect(media).toHaveAttribute('data-krds-state', 'paused');
-    await expect(transcript).toHaveText('약 2초 동안 일정한 높이의 예제 신호음이 들립니다.'); await expect(media).toHaveAccessibleDescription('약 2초 동안 일정한 높이의 예제 신호음이 들립니다.');
+    await media.evaluate(e => e.play()); await expect(root).toHaveAttribute('data-krds-state', 'playing'); await expect.poll(() => media.evaluate(e => e.currentTime)).toBeGreaterThan(0.05);
+    await media.evaluate(e => e.pause()); await expect(root).toHaveAttribute('data-krds-state', 'paused');
+    await expect(transcript).toHaveText('약 1초 동안 일정한 높이의 예제 신호음이 들립니다.'); await expect(media).toHaveAccessibleDescription('약 1초 동안 일정한 높이의 예제 신호음이 들립니다.');
     assert.equal(await media.evaluate(m => document.getElementById(m.getAttribute('aria-describedby'))?.dataset.krdsPart), 'transcript', 'media is described by the transcript'); assert.equal(await transcript.getAttribute('aria-label'), null, 'transcript is unlabelled');
     await expect(part(page, 'accessible-media', 'alternatives')).toHaveAccessibleName('로컬 예제 미디어 대체 정보');
   },

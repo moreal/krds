@@ -5,7 +5,7 @@ import { part, useValue, focusSafe, usable } from '../../catalog-utils.js';
 export interface TooltipProps extends TooltipContract {
     children?: ReactNode;
 }
-export function Tooltip({ open, defaultOpen, onOpenChange, text, relationship = 'description', triggerLabel, triggerId, textId, placement = 'top', fallbackFocusId, touchToggle = true, children }: TooltipProps) {
+export function Tooltip({ open, defaultOpen, onOpenChange, text, relationship = 'description', triggerLabel, triggerId, textId, placement = 'top', fallbackFocusId, touchToggle = false, children }: TooltipProps) {
     const touch=useRef(false);
     const state = useValue(open, defaultOpen, false, 'Tooltip');
     const root = useRef<HTMLSpanElement>(null);

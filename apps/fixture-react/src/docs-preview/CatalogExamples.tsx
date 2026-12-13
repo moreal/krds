@@ -271,7 +271,7 @@ export function LanguageSwitcherExample(){const [locale,setLocale]=useState('ko'
 
 export function ResizeExample(){const [value,setValue]=useState('100');return <><Resize value={value} onValueChange={({value})=>setValue(value)}/><section style={{fontSize:`${value}%`}}>확대된 예제 내용과 <Button variant="secondary" size="small">작업</Button></section></>;}
 
-const AccessibleMediaExampleProps = {"media": {"kind": "audio", "src": asset4, "type": "audio/wav"}, "captionTracks": [], "transcript": {"content": "약 2초 동안 일정한 높이의 예제 신호음이 들립니다."}, "title": "로컬 예제 미디어", "controls": true, "autoplay": false} satisfies AccessibleMediaProps;
+const AccessibleMediaExampleProps = {"media": {"kind": "audio", "src": asset4, "type": "audio/wav"}, "captionTracks": [], "transcript": {"content": "약 1초 동안 일정한 높이의 예제 신호음이 들립니다."}, "title": "로컬 예제 미디어", "controls": true, "autoplay": false} satisfies AccessibleMediaProps;
 
 export function AccessibleMediaExample(){return <AccessibleMedia {...AccessibleMediaExampleProps}/>;}
 

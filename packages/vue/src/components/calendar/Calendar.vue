@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { controlContract, oneOf } from '../control';
-import { addDays, addMonths, calendarMonthGrid, daysInMonth, parseIsoDate, weekday } from '@unofficial-krds/contracts';
+import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, daysInMonth, parseIsoDate, weekday } from '@unofficial-krds/contracts';
 import { computed, nextTick, ref, useId, watch } from 'vue';
 import { useKrds } from '../context';
 import { bounds, calendarWords, copy, dictionary, empty, ends, equal, interpolate, validate } from '../date-model';
@@ -21,7 +21,7 @@ const p = withDefaults(defineProps<{
     label?: string;
     id?: string;
 }>(), { mode: 'single', disabled: false, required: false, referenceDate: '2000-01-01' });
-controlContract(() => ({ value: p.value, modelValue: p.modelValue, defaultValue: p.defaultValue }));
+const controlled = controlContract(() => ({ value: p.value, modelValue: p.modelValue, defaultValue: p.defaultValue }));
 const emit = defineEmits<{
     'update:modelValue': [
         value: DateValue
@@ -42,34 +42,33 @@ const emit = defineEmits<{
 const context = useKrds();
 const id = p.id ?? useId();
 oneOf(p.mode, ['single','range'], 'date mode');
-const initialMode = p.mode;
-const range = computed(() => p.mode === 'range');
+const mountedMode = p.mode;
+const range = mountedMode === 'range';
 const limits = computed(() => bounds(p));
 const words = computed(() => { const w = dictionary(calendarWords((p.locale ?? context.locale.value) === 'en-US'), p.translations); if (w.weekdays.length !== 7 || w.weekdayLabels.length !== 7 || w.months.length !== 12)
     throw new TypeError('Complete weekday and month arrays required'); return w; });
-const local = ref<DateValue>(copy(p.defaultValue ?? empty(range.value)));
-const committed = computed(() => validate(p.modelValue !== undefined ? p.modelValue : p.value !== undefined ? p.value : local.value, range.value, limits.value.min, limits.value.max));
+const local = ref<DateValue>(copy(p.defaultValue ?? empty(range)));
+const committed = computed(() => validate(!controlled ? local.value : p.modelValue !== undefined ? p.modelValue : p.value!, range, limits.value.min, limits.value.max));
 const tentative = ref<DateValue>(copy(committed.value));
 function startMonth(v: DateValue) { const d = ends(v)[0] ?? p.referenceDate; return (d < limits.value.min ? limits.value.min : d > limits.value.max ? limits.value.max : d).slice(0, 7) + '-01'; }
 const month = ref(startMonth(committed.value));
 const root = ref<HTMLElement>();
-watch(() => p.mode, () => { if (p.mode !== initialMode)
-    throw new TypeError('Calendar mode is immutable'); });
+watch(() => p.mode, mode => assertDateModeUnchanged('Calendar', mountedMode, mode));
 watch(committed, v => { tentative.value = copy(v); month.value = startMonth(v); }, { deep: true });
 const grid = computed(() => calendarMonthGrid(month.value));
 const rows = computed(() => Array.from({ length: 6 }, (_, i) => grid.value.slice(i * 7, i * 7 + 7)));
 const unavailable = (d: string) => p.disabled || d < limits.value.min || d > limits.value.max;
-const selected = (d: string) => { const [a, b] = ends(tentative.value); return range.value ? !!a && d >= a && d <= (b ?? a) : a === d; };
-function state(d: string) { const [a, b] = ends(tentative.value); return [d === p.today ? 'today' : '', selected(d) ? 'selected' : '', range.value && d === a ? 'range-start' : '', range.value && d === b ? 'range-end' : '', range.value && a && b && d > a && d < b ? 'in-range' : '', d.slice(0, 7) !== month.value.slice(0, 7) ? 'outside-month' : '', unavailable(d) ? 'disabled' : ''].filter(Boolean).join(' '); }
+const selected = (d: string) => { const [a, b] = ends(tentative.value); return range ? !!a && d >= a && d <= (b ?? a) : a === d; };
+function state(d: string) { const [a, b] = ends(tentative.value); return [d === p.today ? 'today' : '', selected(d) ? 'selected' : '', range && d === a ? 'range-start' : '', range && d === b ? 'range-end' : '', range && a && b && d > a && d < b ? 'in-range' : '', d.slice(0, 7) !== month.value.slice(0, 7) ? 'outside-month' : '', unavailable(d) ? 'disabled' : ''].filter(Boolean).join(' '); }
 function fields(d: string) { const part = parseIsoDate(d)!; return { ...part, weekday: words.value.weekdays[weekday(d)]!, monthName: words.value.months[part.month - 1]! }; }
 const heading = computed(() => interpolate(words.value.monthLabel, fields(month.value)));
-function name(d: string) { const [a, b] = ends(tentative.value); return [interpolate(words.value.dateLabel, fields(d)), d === p.today ? words.value.today : '', selected(d) ? words.value.selected : '', unavailable(d) ? words.value.unavailable : '', d.slice(0, 7) !== month.value.slice(0, 7) ? words.value.adjacentMonth : '', range.value && d === a ? words.value.startLabel : '', range.value && d === b ? words.value.endLabel : ''].filter(Boolean).join(', '); }
+function name(d: string) { const [a, b] = ends(tentative.value); return [interpolate(words.value.dateLabel, fields(d)), d === p.today ? words.value.today : '', selected(d) ? words.value.selected : '', unavailable(d) ? words.value.unavailable : '', d.slice(0, 7) !== month.value.slice(0, 7) ? words.value.adjacentMonth : '', range && d === a ? words.value.startLabel : '', range && d === b ? words.value.endLabel : ''].filter(Boolean).join(', '); }
 function choose(d: string) { if (unavailable(d))
-    return; const [a, b] = ends(tentative.value); tentative.value = range.value ? (!a || b ? { start: d, end: null } : { start: d < a ? d : a, end: d < a ? a : d }) : d; month.value = d.slice(0, 7) + '-01'; }
-const complete = computed(() => { const [a, b] = ends(tentative.value); return !p.disabled && (!range.value || !!a === !!b) && (!p.required || !!a) && (!a || !unavailable(a)) && (!b || !unavailable(b)); });
+    return; const [a, b] = ends(tentative.value); tentative.value = range ? (!a || b ? { start: d, end: null } : { start: d < a ? d : a, end: d < a ? a : d }) : d; month.value = d.slice(0, 7) + '-01'; }
+const complete = computed(() => { const [a, b] = ends(tentative.value); return !p.disabled && (!range || !!a === !!b) && (!p.required || !!a) && (!a || !unavailable(a)) && (!b || !unavailable(b)); });
 function confirm() { if (!complete.value)
     return; const next = copy(tentative.value); if (!equal(next, committed.value)) {
-    if (p.modelValue === undefined && p.value === undefined)
+    if (!controlled)
         local.value = copy(next);
     emit('update:modelValue', copy(next));
     emit('valueChange', { value: copy(next) });

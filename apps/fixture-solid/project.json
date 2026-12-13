@@ -108,6 +108,17 @@
       "dependsOn": [
         "^build"
       ]
+    },
+    "docs-preview-test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node tools/yarn.mjs workspace @unofficial-krds/fixture-solid test:docs-preview"
+      },
+      "cache": false,
+      "dependsOn": [
+        "docs-preview",
+        "^build"
+      ]
     }
   }
 }

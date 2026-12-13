@@ -76,3 +76,18 @@ test('Tabs renders labels and panel content given as accessors', () => {
   const host = mount(() => <K.Tabs aria-label="Views" items={[{ value: 'a', label: () => <span>Lazy label</span>, content: () => <p>Lazy content</p> }]}/>);
   expect([host.querySelector('[role="tab"]')?.textContent, host.querySelector('[role="tabpanel"]')?.textContent]).toEqual(['Lazy label', 'Lazy content']);
 });
+
+for (const name of ['Calendar', 'DateInput'] as const) for (const [change, before, after, message] of [
+  ['single to range', { mode: 'single' }, { mode: 'range' }, /date mode/],
+  ['uncontrolled to controlled', {}, { value: '2024-02-10' }, /controlled mode/],
+  ['controlled to uncontrolled', { value: '2024-02-10' }, { value: undefined }, /controlled mode/],
+] as const)
+  test(`${name}: a ${change} change after mount reaches the Errored boundary as a TypeError and the component stops rendering`, () => {
+    const [props, setProps] = createSignal<Record<string, unknown>>(before);
+    const Rendered = K[name] as (props: Record<string, unknown>) => JSX.Element;
+    const host = mount(() => boundary(() => <Rendered label="방문일" mode={props().mode} value={props().value}/>));
+    expect([reported(host), host.querySelector('[data-krds-part="root"]') !== null]).toEqual([undefined, true]);
+    setProps(after); flush();
+    expect(reported(host)).toMatch(/^TypeError: /); expect(reported(host)).toMatch(message);
+    expect(host.querySelector('[data-krds-part="root"]')).toBeNull();
+  });

@@ -12,7 +12,6 @@ export interface CatalogExampleProps {
     onEvent?: (name: string, detail: unknown) => void;
     onCommit?: (patch: Data) => void;
 }
-/** Explicit native examples with local host state. Stories contain no behavior tests. */
 export function CatalogExample({ componentId, initialState, host: initialHost = {}, state: remote = {}, onEvent, onCommit }: CatalogExampleProps) {
     const [local, setLocal] = useState<Data>({});
     const data = { ...initialState, ...local, ...remote };

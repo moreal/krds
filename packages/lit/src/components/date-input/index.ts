@@ -1,7 +1,7 @@
 import { html, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { live } from 'lit/directives/live.js';
-import { parseIsoDate } from '@unofficial-krds/contracts';
+import { assertDateModeUnchanged, parseIsoDate } from '@unofficial-krds/contracts';
 import type { DateRangeValue } from '@unofficial-krds/contracts';
 import { KrdsElement, ValueState } from '../base.js';
 import { FormControlController } from '../../controllers/form-control-controller.js';
@@ -49,14 +49,14 @@ export class DateInput extends KrdsElement {
     readonly formControl = new FormControlController(this);
     private state = new ValueState<DateValue>();
     private previous: DateValue | undefined;
-    private initialMode?: string;
+    private mountedMode?: 'single' | 'range';
+    private get dateMode() { return this.mountedMode ?? this.mode; }
     private composing = false;
     private localAffected: readonly number[] = [];
     constructor() { super(); this.mode = 'single'; this.name = ''; this.required = false; this.disabled = false; this.withCalendar = true; this.referenceDate = '2000-01-01'; this.translations = {}; this.error = ''; this.invalid = false; this.autocomplete = 'off'; this.draftStart = ''; this.draftEnd = ''; this.localError = ''; this.popup = false; }
-    get committedValue() { const value = this.state.read(this.value, this.defaultValue, () => empty(this.mode)); validateValue(value, this.mode, this.min, this.max); return value; }
+    get committedValue() { const value = this.state.read(this.value, this.defaultValue, () => empty(this.dateMode)); validateValue(value, this.dateMode, this.min, this.max); return value; }
     private display(value: DateValue) { this.draftStart = typeof value === 'string' ? value : value && typeof value === 'object' ? value.start ?? '' : ''; this.draftEnd = value && typeof value === 'object' ? value.end ?? '' : ''; }
-    override willUpdate(_changed: PropertyValues) { if (this.initialMode && this.initialMode !== this.mode)
-        throw new TypeError('DateInput mode is immutable'); this.initialMode = this.mode; bounds(this.min, this.max); if (!parseIsoDate(this.referenceDate) || (this.today !== undefined && !parseIsoDate(this.today)))
+    override willUpdate(_changed: PropertyValues) { this.mountedMode ??= this.mode; assertDateModeUnchanged('DateInput', this.mountedMode, this.mode); bounds(this.min, this.max); if (!parseIsoDate(this.referenceDate) || (this.today !== undefined && !parseIsoDate(this.today)))
         throw new RangeError('Invalid reference date'); const value = this.committedValue; if (this.previous === undefined || !equal(value, this.previous)) {
         this.previous = structuredClone(value);
         this.display(value);
@@ -67,16 +67,16 @@ export class DateInput extends KrdsElement {
     private async focusCalendar() { const modal = this.renderRoot.querySelector<Modal>('krds-modal'); if (!modal)
         return; await modal.updateComplete; const calendar = modal.shadowRoot?.querySelector<Calendar>('krds-calendar'); if (!calendar || calendar.hasAttribute('data-focused'))
         return; calendar.setAttribute('data-focused', ''); await calendar.updateComplete; const selected = calendar.shadowRoot?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]:not(:disabled)') ?? calendar.shadowRoot?.querySelector<HTMLButtonElement>('button[data-date]:not(:disabled):not([data-krds-state~="outside-month"])') ?? calendar.shadowRoot?.querySelector<HTMLButtonElement>('button:not(:disabled)'); selected?.focus(); }
-    private rawValue(): DateValue { return this.mode === 'single' ? this.draftStart || null : { start: this.draftStart || null, end: this.draftEnd || null }; }
+    private rawValue(): DateValue { return this.dateMode === 'single' ? this.draftStart || null : { start: this.draftStart || null, end: this.draftEnd || null }; }
     private validation(): { message: string; affected: readonly number[] } {
         const t = dictionary(this.locale, this.translations);
-        const dates = this.mode === 'single' ? [this.draftStart] : [this.draftStart, this.draftEnd];
+        const dates = this.dateMode === 'single' ? [this.draftStart] : [this.draftStart, this.draftEnd];
         const malformed = dates.flatMap((date, index) => date && !parseIsoDate(date) ? [index] : []);
         if (malformed.length) return { message: t.formatError, affected: malformed };
-        if (this.mode === 'range' && !!dates[0] !== !!dates[1]) {
+        if (this.dateMode === 'range' && !!dates[0] !== !!dates[1]) {
             return { message: t.incompleteRangeError, affected: [dates[0] ? 1 : 0] };
         }
-        if (this.mode === 'range' && dates[0] && dates[1] && dates[0] > dates[1]) {
+        if (this.dateMode === 'range' && dates[0] && dates[1] && dates[0] > dates[1]) {
             return { message: t.orderError, affected: [1] };
         }
         if (this.required && dates.every(date => !date)) {
@@ -92,7 +92,7 @@ export class DateInput extends KrdsElement {
     private validationAnchor(affected: readonly number[]): HTMLInputElement | undefined {
         return this.renderRoot.querySelectorAll<HTMLInputElement>('input')[affected[0] ?? 0];
     }
-    private syncForm() { const value = this.committedValue; let payload: string | FormData = typeof value === 'string' ? value : ''; if (this.mode === 'range') {
+    private syncForm() { const value = this.committedValue; let payload: string | FormData = typeof value === 'string' ? value : ''; if (this.dateMode === 'range') {
         payload = new FormData();
         if (this.name) {
             const range = value as DateRangeValue;
@@ -126,7 +126,7 @@ export class DateInput extends KrdsElement {
     resetControl() { this.state.reset(); this.display(this.committedValue); this.localError = ''; this.popup = false; this.requestUpdate(); }
     restoreControl(state: string | FormData | File | null) { if (typeof state === 'string') {
         const value = JSON.parse(state) as DateValue;
-        validateValue(value, this.mode, this.min, this.max);
+        validateValue(value, this.dateMode, this.min, this.max);
         this.state.set(value);
         this.display(this.committedValue);
         this.localError = '';
@@ -163,16 +163,16 @@ export class DateInput extends KrdsElement {
         const field = (end = false) => {
             const fieldInvalid = this.invalid || !!this.error || (!!this.localError && this.localAffected.includes(end ? 1 : 0));
             const fieldState = [this.formControl.disabled ? 'disabled' : '', fieldInvalid ? 'invalid' : ''].filter(Boolean).join(' ');
-            return html `<input data-krds-component="date-input" data-krds-part=${this.mode === 'single' ? 'control' : end ? 'end-input' : 'start-input'} part=${this.mode === 'single' ? 'control' : end ? 'end-input' : 'start-input'} data-krds-state=${fieldState} id=${end ? 'end' : 'control'} type="text" inputmode="numeric" autocomplete=${this.autocomplete} placeholder="YYYY-MM-DD" .value=${live(end ? this.draftEnd : this.draftStart)} ?disabled=${this.formControl.disabled} ?required=${this.required} aria-invalid=${ifDefined(fieldInvalid ? 'true' : undefined)} aria-describedby=${error ? 'hint error' : 'hint'} @input=${(event: InputEvent) => this.input(event, end)} @keydown=${this.key} @compositionstart=${() => { this.composing = true; }} @compositionend=${(event: CompositionEvent) => { const text = (event.target as HTMLInputElement).value; if (end)
+            return html `<input data-krds-component="date-input" data-krds-part=${this.dateMode === 'single' ? 'control' : end ? 'end-input' : 'start-input'} part=${this.dateMode === 'single' ? 'control' : end ? 'end-input' : 'start-input'} data-krds-state=${fieldState} id=${end ? 'end' : 'control'} type="text" inputmode="numeric" autocomplete=${this.autocomplete} placeholder="YYYY-MM-DD" .value=${live(end ? this.draftEnd : this.draftStart)} ?disabled=${this.formControl.disabled} ?required=${this.required} aria-invalid=${ifDefined(fieldInvalid ? 'true' : undefined)} aria-describedby=${error ? 'hint error' : 'hint'} @input=${(event: InputEvent) => this.input(event, end)} @keydown=${this.key} @compositionstart=${() => { this.composing = true; }} @compositionend=${(event: CompositionEvent) => { const text = (event.target as HTMLInputElement).value; if (end)
             this.draftEnd = text;
         else
             this.draftStart = text; this.composing = false; }}>`;
         };
-        const range = this.mode === 'range';
+        const range = this.dateMode === 'range';
         const contents = html `${range ? html `<label data-krds-component="date-input" data-krds-part="label" part="label" data-krds-state="" for="control">${t.startLabel}</label>${field()}<label data-krds-component="date-input" data-krds-part="label" part="label" data-krds-state="" for="end">${t.endLabel}</label>${field(true)}` : field()}
   ${this.withCalendar ? html `<button data-krds-component="date-input" data-krds-part="trigger" part="trigger" data-krds-state=${this.popup ? 'open' : 'closed'} id="calendar-trigger" type="button" ?disabled=${this.formControl.disabled} aria-label=${ifDefined(range ? undefined : t.openCalendar)} aria-labelledby=${ifDefined(range ? 'label trigger-label' : undefined)} aria-haspopup="dialog" aria-expanded=${String(this.popup)} aria-controls="popup" @click=${(event: Event) => { (event.currentTarget as HTMLButtonElement).focus(); this.popup = true; }}><span id="trigger-label">${t.openCalendar}</span></button>` : ''}
   <span data-krds-component="date-input" data-krds-part="hint" part="hint" data-krds-state="" id="hint">${t.formatHint}</span><span data-krds-component="date-input" data-krds-part="error" part="error" data-krds-state="" id="error" role="status" aria-live="polite" aria-atomic="true">${error}</span>
-  ${this.popup ? html `<krds-modal part="popup" id="popup" .open=${true} .title=${t.calendarTitle} .locale=${this.locale} .body=${html `<krds-calendar .mode=${this.mode} .value=${this.committedValue} .required=${this.required} .disabled=${this.formControl.disabled} .min=${this.min} .max=${this.max} .referenceDate=${this.referenceDate} .today=${this.today} .locale=${this.locale} .label=${t.calendarTitle} @value-change=${(event: Event) => event.stopPropagation()} @confirm=${this.accept} @cancel=${() => { this.popup = false; }}></krds-calendar>`} @open-change=${(event: CustomEvent<{
+  ${this.popup ? html `<krds-modal part="popup" id="popup" .open=${true} .title=${t.calendarTitle} .locale=${this.locale} .body=${html `<krds-calendar .mode=${this.dateMode} .value=${this.committedValue} .required=${this.required} .disabled=${this.formControl.disabled} .min=${this.min} .max=${this.max} .referenceDate=${this.referenceDate} .today=${this.today} .locale=${this.locale} .label=${t.calendarTitle} @value-change=${(event: Event) => event.stopPropagation()} @confirm=${this.accept} @cancel=${() => { this.popup = false; }}></krds-calendar>`} @open-change=${(event: CustomEvent<{
             open: boolean;
         }>) => { event.stopPropagation(); if (!event.detail.open)
             this.popup = false; }}></krds-modal>` : ''}`;
