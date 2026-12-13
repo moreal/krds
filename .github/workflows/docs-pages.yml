@@ -40,10 +40,10 @@ jobs:
           key: yarn-${{ runner.os }}-node24.18.0-yarn4.14.1-${{ hashFiles('yarn.lock', '.yarnrc.yml') }}
       - name: Install immutable workspace dependencies
         run: node tools/yarn.mjs install --immutable
-      - name: Check workspace and installed toolchain
-        run: |
-          node tools/yarn.mjs exec node tools/ci/check-toolchain.mjs --installed
-          node tools/yarn.mjs verify:workspace
+      # The build job verifies the workspace once for this revision; the seven preview jobs only
+      # need the installed toolchain check.
+      - name: Check installed toolchain
+        run: node tools/yarn.mjs exec node tools/ci/check-toolchain.mjs --installed
       - name: Build package prerequisites and the native preview
         run: node tools/yarn.mjs exec nx run fixture-${{ matrix.framework }}:docs-preview --skip-nx-cache
       - name: Validate and stage the manifest-allowlisted artifact
@@ -65,8 +65,6 @@ jobs:
       NX_DAEMON: 'false'
       NX_TUI: 'false'
     steps:
-      - name: Set portable browser cache
-        run: echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/krds-playwright-1.64.1" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -114,28 +112,80 @@ jobs:
           node tools/yarn.mjs verify:licenses
       - name: Verify reproducible deployment bytes
         run: node tools/yarn.mjs workspace @unofficial-krds/docs test:reproducibility
-      - name: Install selected Chromium and WebKit builds
-        run: node tools/yarn.mjs workspace @unofficial-krds/docs exec playwright install --with-deps chromium webkit
-      - name: Check prefixed site and native previews in both browsers
-        run: |
-          node tools/yarn.mjs workspace @unofficial-krds/docs test:browser
-          node tools/yarn.mjs workspace @unofficial-krds/docs test:previews:browser
-          node tools/yarn.mjs workspace @unofficial-krds/docs test:previews:browser:webkit
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: docs-pages-checks
+          path: test-results/docs-pages
+          if-no-files-found: ignore
+          retention-days: 7
+      # Uploaded before the browser checks so they run in parallel against these exact bytes.
+      # Nothing is deployed until every browser check has passed.
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: apps/docs/dist
+
+  browser-checks:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - check: site
+            browsers: chromium webkit
+            command: node tools/yarn.mjs workspace @unofficial-krds/docs test:browser
+          - check: previews-chromium
+            browsers: chromium
+            command: node tools/yarn.mjs workspace @unofficial-krds/docs test:previews:browser
+          - check: previews-webkit
+            browsers: webkit
+            command: node tools/yarn.mjs workspace @unofficial-krds/docs test:previews:browser:webkit
+    steps:
+      - name: Set portable browser cache
+        run: echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/krds-playwright-1.64.1" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.18.0'
+      - name: Check exact Node and vendored Yarn
+        run: node tools/ci/check-toolchain.mjs
+      - uses: actions/cache@v4
+        with:
+          path: .yarn/cache
+          key: yarn-${{ runner.os }}-node24.18.0-yarn4.14.1-${{ hashFiles('yarn.lock', '.yarnrc.yml') }}
+      - name: Install immutable workspace dependencies
+        run: node tools/yarn.mjs install --immutable
+      - name: Check installed toolchain
+        run: node tools/yarn.mjs exec node tools/ci/check-toolchain.mjs --installed
+      - name: Download the Pages artifact that will be deployed
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: test-results/pages-artifact
+      - name: Unpack the deployment bytes as the site under test
+        run: |
+          mkdir -p apps/docs/dist
+          tar -xf test-results/pages-artifact/artifact.tar -C apps/docs/dist
+      - name: Install the browser builds this check uses
+        run: node tools/yarn.mjs workspace @unofficial-krds/docs exec playwright install --with-deps ${{ matrix.browsers }}
+      - name: Check the prefixed site or native previews
+        run: ${{ matrix.command }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: docs-pages-checks-${{ matrix.check }}
           path: |
             test-results/docs-pages
             apps/docs/test-results/native-previews
           if-no-files-found: ignore
           retention-days: 7
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: apps/docs/dist
 
   deploy:
-    needs: build
+    needs: [build, browser-checks]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

@@ -158,12 +158,12 @@ test('local docs server serves the assembled /krds/ tree with no fixture redirec
  assert.doesNotMatch(source, /fixture-\$\{|apps\/\$\{key\}|'fixture'/, 'serve.mjs never maps fixture outputs');
 });
 
-test('Pages workflow builds exact-toolchain preview artifacts in parallel and assembles them in a separate job', () => {
+test('Pages workflow builds preview artifacts in parallel, assembles them in a separate job and checks the deployed bytes in parallel browser jobs', () => {
  const workflow = readFileSync(join(root, '.github/workflows/docs-pages.yml'), 'utf8');
  const job = name => { const match = workflow.match(new RegExp(`\\n  ${name}:\\n([\\s\\S]*?)(?=\\n  [a-z-]+:\\n|$)`)); assert.ok(match, `job ${name}`); return match[1]; };
- const preview = job('native-preview'), build = job('build'), deploy = job('deploy');
+ const preview = job('native-preview'), build = job('build'), browser = job('browser-checks'), deploy = job('deploy');
  assert.match(preview, /strategy:\n\s+fail-fast: false\n\s+matrix:\n\s+framework: \[react, solid, svelte, vue, angular, lit, qwik\]/);
- for (const section of [preview, build]) {
+ for (const section of [preview, build, browser]) {
   assert.match(section, /node-version: '24\.18\.0'/);
   assert.match(section, /node tools\/ci\/check-toolchain\.mjs\n/);
   assert.match(section, /node tools\/yarn\.mjs install --immutable/);
@@ -181,9 +181,22 @@ test('Pages workflow builds exact-toolchain preview artifacts in parallel and as
  // rebuild each consumed native package, not only the docs site's own Solid dependency.
  assert.match(build, /nx run-many -t build --projects=krds-contracts,krds-tokens,krds-styles,krds-fonts,krds-react,krds-solid,krds-svelte,krds-vue,krds-angular,krds-lit,krds-qwik\n/);
  assert.match(build, /nx run krds-docs:build --exclude-task-dependencies/);
- for (const command of ['docs typecheck', 'docs test', 'docs test:content', 'docs test:pipeline', 'docs test:previews', 'docs test:previews:browser', 'docs test:previews:browser:webkit', 'docs test:previews:integration', 'docs test:reproducibility', 'docs test:browser', 'verify:licenses']) assert.ok(build.includes(command), command);
+ for (const command of ['docs typecheck', 'docs test', 'docs test:content', 'docs test:pipeline', 'docs test:previews', 'docs test:previews:integration', 'docs test:reproducibility', 'verify:licenses']) assert.ok(build.includes(command), command);
  assert.match(build, /path: apps\/docs\/dist/);
- assert.match(deploy, /needs: build/);
+ // The browser checks are the slow part: each runs in its own job, against the Pages artifact
+ // the deploy job publishes, and with only the browser builds it uses.
+ assert.doesNotMatch(build, /playwright install|test:browser|test:previews:browser/);
+ assert.match(browser, /needs: build/);
+ assert.match(browser, /fail-fast: false/);
+ for (const [check, browsers, script] of [['site', 'chromium webkit', 'test:browser'], ['previews-chromium', 'chromium', 'test:previews:browser'], ['previews-webkit', 'webkit', 'test:previews:browser:webkit']]) {
+  assert.ok(browser.includes(`- check: ${check}\n            browsers: ${browsers}\n            command: node tools/yarn.mjs workspace @unofficial-krds/docs ${script}\n`), check);
+ }
+ assert.match(browser, /name: github-pages\n\s+path: test-results\/pages-artifact/);
+ assert.match(browser, /tar -xf test-results\/pages-artifact\/artifact\.tar -C apps\/docs\/dist/);
+ assert.match(browser, /playwright install --with-deps \$\{\{ matrix\.browsers \}\}/);
+ assert.match(browser, /run: \$\{\{ matrix\.command \}\}/);
+ assert.doesNotMatch(browser, /nx run|upload-pages-artifact|deploy-pages/);
+ assert.match(deploy, /needs: \[build, browser-checks\]/);
  assert.doesNotMatch(workflow, /nx-cloud|NX_CLOUD_ACCESS_TOKEN|nxCloud/i);
  assert.match(workflow, /NX_NO_CLOUD: 'true'/);
  assert.doesNotMatch(preview, /upload-pages-artifact|deploy-pages/);
