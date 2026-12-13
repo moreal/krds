@@ -28,8 +28,11 @@ test('Tooltip with touchToggle stays open when a mouse clicks its trigger, and a
   const { host, root } = mount();
   await act(async () => root.render(<Tooltip touchToggle text="신청 도움말을 엽니다" triggerLabel="신청 도움말" triggerId="help-trigger" textId="help-tooltip"/>));
   const trigger = host.querySelector('button')!, popup = host.querySelector<HTMLElement>('[role="tooltip"]')!;
-  const tap = () => act(async () => { trigger.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', bubbles: true, composed: true })); trigger.click(); });
-  await userEvent.click(trigger); await act(async () => {});
+  const press = (pointerType: 'mouse' | 'touch') => act(async () => { trigger.dispatchEvent(new PointerEvent('pointerdown', { pointerType, bubbles: true, composed: true })); trigger.click(); });
+  const tap = () => press('touch');
+  await userEvent.hover(trigger); await act(async () => {});
+  expect(popup.hidden, 'hovering').toBe(false);
+  await press('mouse');
   expect(popup.hidden, 'a mouse click after hovering').toBe(false);
   await tap();
   expect(popup.hidden, 'a touch tap').toBe(true);
