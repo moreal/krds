@@ -1,5 +1,4 @@
 import { afterEach, expect, test } from 'vitest';
-import { userEvent } from 'vitest/browser';
 import { createRoot } from 'react-dom/client';
 import { act } from 'react';
 import { Tooltip } from '../src/index';
@@ -30,8 +29,8 @@ test('Tooltip with touchToggle stays open when a mouse clicks its trigger, and a
   const trigger = host.querySelector('button')!, popup = host.querySelector<HTMLElement>('[role="tooltip"]')!;
   const press = (pointerType: 'mouse' | 'touch') => act(async () => { trigger.dispatchEvent(new PointerEvent('pointerdown', { pointerType, bubbles: true, composed: true })); trigger.click(); });
   const tap = () => press('touch');
-  await userEvent.hover(trigger); await act(async () => {});
-  expect(popup.hidden, 'hovering').toBe(false);
+  await act(async () => trigger.focus());
+  expect(popup.hidden, 'focused').toBe(false);
   await press('mouse');
   expect(popup.hidden, 'a mouse click after hovering').toBe(false);
   await tap();
