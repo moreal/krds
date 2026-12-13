@@ -8,13 +8,12 @@
 .docs-code pre {
  --docs-code-surface: var(--krds-light-color-surface-gray-subtler);
  --docs-code-shadow: rgb(0 0 0 / .22);
+ --docs-code-left-cover-scrolling-with-content: linear-gradient(to right, var(--docs-code-surface) 2.4rem, transparent) left / 4.8rem 100% no-repeat local;
+ --docs-code-right-cover-scrolling-with-content: linear-gradient(to left, var(--docs-code-surface) 2.4rem, transparent) right / 4.8rem 100% no-repeat local;
+ --docs-code-left-shadow-fixed-at-edge: linear-gradient(to right, var(--docs-code-shadow), transparent) left / 1.6rem 100% no-repeat scroll;
+ --docs-code-right-shadow-fixed-at-edge: linear-gradient(to left, var(--docs-code-shadow), transparent) right / 1.6rem 100% no-repeat scroll;
  max-inline-size: 100%; overflow: auto; overscroll-behavior-inline: contain; padding: var(--krds-padding-6);
- background:
-  linear-gradient(to right, var(--docs-code-surface) 2.4rem, transparent) left / 4.8rem 100% no-repeat local,
-  linear-gradient(to left, var(--docs-code-surface) 2.4rem, transparent) right / 4.8rem 100% no-repeat local,
-  linear-gradient(to right, var(--docs-code-shadow), transparent) left / 1.6rem 100% no-repeat scroll,
-  linear-gradient(to left, var(--docs-code-shadow), transparent) right / 1.6rem 100% no-repeat scroll,
-  var(--docs-code-surface);
+ background: var(--docs-code-left-cover-scrolling-with-content), var(--docs-code-right-cover-scrolling-with-content), var(--docs-code-left-shadow-fixed-at-edge), var(--docs-code-right-shadow-fixed-at-edge), var(--docs-code-surface);
  scrollbar-width: thin; scrollbar-color: var(--krds-light-color-border-gray) transparent;
 }
 .docs-code pre:focus-visible { outline: var(--krds-number-2) solid var(--krds-light-color-border-primary); outline-offset: var(--krds-number-1); }

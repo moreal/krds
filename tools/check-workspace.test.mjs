@@ -37,6 +37,16 @@ test('workspace configuration and source boundaries', async (t) => {
       const project = JSON.parse(await readFile(path)); project.tags = [];
       await writeFile(path, JSON.stringify(project));
     }, /required Nx tag/],
+    ['app implicit dependency on another app', async (dir) => {
+      const path = `${dir}/apps/fixture-react/project.json`;
+      const project = JSON.parse(await readFile(path)); project.implicitDependencies.push('fixture-vue');
+      await writeFile(path, JSON.stringify(project));
+    }, /fixture-react: implicit dependency boundary -> apps\/fixture-vue/],
+    ['docs implicit dependency on a non-fixture app', async (dir) => {
+      const path = `${dir}/apps/docs/project.json`;
+      const project = JSON.parse(await readFile(path)); project.implicitDependencies.push('storybook-react');
+      await writeFile(path, JSON.stringify(project));
+    }, /apps\/docs: implicit dependency boundary -> apps\/storybook-react/],
     ['upward relative import', async (dir) => writeFile(`${dir}/packages/contracts/src/illegal.ts`, 'export * from "../../react/src/index";'), /boundary/],
     ['multiline import', async (dir) => writeFile(`${dir}/packages/contracts/src/illegal.ts`, 'import {\n WorkspaceProbe,\n} from "../../react/src/index";'), /boundary/],
     ['foreign renderer', async (dir) => writeFile(`${dir}/packages/solid/src/illegal.ts`, 'import React from "react";'), /foreign runtime/],

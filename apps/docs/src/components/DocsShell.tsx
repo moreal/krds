@@ -18,7 +18,8 @@ export default function DocsShell(props:{page:DocPage;navigation:NavigationItem[
  const [ready,setReady]=createSignal(false),[active,setActive]=createSignal<Panel>(null);
  const section=()=>props.navigation.find(item=>item.id===props.page.currentId||item.children?.some(child=>child.id===props.page.currentId));
  const sectionNav=()=>{const current=section();if(current&&!current.children?.length)return undefined;return {title:current?.label??'문서 안내',items:current?.children??props.navigation.map(({children,...item})=>item)};};
- const topItems=()=>props.navigation.map(item=>{if(!item.children?.length)return item;const {href,...group}=item;return group;});
+ const withoutLandingLink=({href,...group}:NavigationItem)=>group;
+ const mainNavigation=()=>props.navigation.map(item=>item.children?.length?withoutLandingLink(item):item);
  const sections=()=>props.page.headings.filter(heading=>heading.level===2||heading.level===3).map(heading=>({id:heading.id,label:heading.title}));
  function request(panel:Panel){if(panel===active())return;setActive(null);if(panel)queueMicrotask(()=>{if(panel==='search')document.getElementById('docs-search-trigger')?.focus({preventScroll:true});setActive(panel);});}
  onSettled(()=>{
@@ -30,7 +31,7 @@ export default function DocsShell(props:{page:DocPage;navigation:NavigationItem[
  });
  return <div class="docs-shell" data-docs-ready={ready()?'true':'false'}>
   <SkipLink links={[{id:'main',label:'본문 바로가기',targetId:'docs-main'}]} />
-  <div class="docs-header"><Header home={{href:'/krds/',label:'Unofficial KRDS 홈',logo:{src:branding.wordmark,alt:branding.alt}}} utilityItems={[]} mainNavigation={topItems()} currentId={props.page.currentId} search={ready()?{label:'문서 검색',onRequest:()=>request('search')}:undefined} searchTriggerId="docs-search-trigger" mobileTriggerId="docs-header-mobile-trigger" mobileTriggerLabel="주 메뉴" navigationLabel="주 탐색" mobileOpen={active()==='header'} onMobileOpenChange={({open})=>request(open?'header':null)} /></div>
+  <div class="docs-header"><Header home={{href:'/krds/',label:'Unofficial KRDS 홈',logo:{src:branding.wordmark,alt:branding.alt}}} utilityItems={[]} mainNavigation={mainNavigation()} currentId={props.page.currentId} search={ready()?{label:'문서 검색',onRequest:()=>request('search')}:undefined} searchTriggerId="docs-search-trigger" mobileTriggerId="docs-header-mobile-trigger" mobileTriggerLabel="주 메뉴" navigationLabel="주 탐색" mobileOpen={active()==='header'} onMobileOpenChange={({open})=>request(open?'header':null)} /></div>
   <aside class="docs-project-note" aria-label="프로젝트 안내">독립적으로 구현한 비공식 프로젝트입니다. 공식 KRDS 또는 정부 서비스가 아닙니다.</aside>
   <noscript><aside class="docs-project-note" aria-label="JavaScript 안내">문서 링크와 다운로드를 사용할 수 있습니다. 검색·코드 복사·상태 예시에는 JavaScript가 필요합니다.</aside></noscript>
   <div class="docs-frame"><div class="docs-layout" data-docs-section-nav={sectionNav()?'present':'absent'}>

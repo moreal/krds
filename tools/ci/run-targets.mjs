@@ -8,6 +8,7 @@ import {targets} from './selection.mjs';
 import {runCommand} from './process-runner.mjs';
 
 const minute = 60_000;
+export const workerReserveMs = minute;
 export function targetCommands(worker) {
   const commands = [];
   for (const target of targets) {
@@ -32,7 +33,7 @@ export async function runWorker(manifest, workerId, {sourceSha, resultPath = res
     const worker = manifest.workers.find(w => w.id === workerId); assert.ok(worker, `Unknown worker ${workerId}`);
     budgetMs ??= (workerId === 'shared' ? 32 : 52) * minute;
     assert.ok(Number.isFinite(budgetMs) && budgetMs > 0, 'Worker budget must be positive');
-    const remaining = () => budgetMs - (Date.now() - started) - 60_000;
+    const remaining = () => budgetMs - (Date.now() - started) - workerReserveMs;
     result.budgetMs = budgetMs;
     result.pairs = worker.pairs.map(p => ({...p, status: 'incomplete'}));
     result.cache = {status: worker.cacheProjects.length ? 'incomplete' : 'not-selected', projects: worker.cacheProjects.map(project => ({project, status: 'incomplete'}))};

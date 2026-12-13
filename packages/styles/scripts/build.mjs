@@ -6,6 +6,9 @@ import { pathToFileURL } from 'node:url';
 const dir = resolve(import.meta.dirname, '..');
 const contract = JSON.parse(readFileSync(resolve(dir, 'src/parts.json'), 'utf8'));
 const components = Object.keys(contract.components);
+const componentCompounds = (selector) => [...selector.matchAll(/\[data-krds-component="([^"]+)"\]([\s\S]*?)(?=\[data-krds-component="|$)/gu)].map(([, identity, compound]) => ({ identity, compound }));
+const attributeOperatorMatches = { '^': (item, value) => item.startsWith(value), '$': (item, value) => item.endsWith(value) };
+const exactMatch = (item, value) => item === value;
 export function validateCss(css, file, tokenNames) {
   const ast = postcss.parse(css, { from: file });
   ast.walkAtRules((rule) => {
@@ -19,25 +22,22 @@ export function validateCss(css, file, tokenNames) {
     if (/https?:|url\(/iu.test(decl.value)) throw new Error(`${file}: assets require a separately audited opt-in entry`);
   });
   ast.walkRules((rule) => {
-    const owned = [...rule.selector.matchAll(/\[data-krds-component="([^"]+)"\]([\s\S]*?)(?=\[data-krds-component="|$)/gu)];
-    for (const [, identity, selector] of owned) {
+    for (const { identity, compound } of componentCompounds(rule.selector)) {
       const spec = contract.components[identity];
       if (!spec) throw new Error(`${file}: unknown component ${identity}`);
-      const parts = [...selector.matchAll(/\[data-krds-part="([^"]+)"\]/gu)].map((match) => match[1]);
+      const parts = [...compound.matchAll(/\[data-krds-part="([^"]+)"\]/gu)].map((match) => match[1]);
       for (const part of parts) if (!spec.parts.includes(part)) throw new Error(`${file}: ${identity} unknown public part ${part}`);
-      for (const state of selector.matchAll(/\[data-krds-state~="([^"]+)"\]/gu)) {
+      for (const state of compound.matchAll(/\[data-krds-state~="([^"]+)"\]/gu)) {
         if (!Object.values(spec.states).flat().includes(state[1])) throw new Error(`${file}: ${identity} unknown state ${state[1]}`);
         for (const part of parts) if (!(spec.states[part] ?? []).includes(state[1])) throw new Error(`${file}: ${identity} part ${part} does not support state ${state[1]}`);
       }
       const presentation = { variant: spec.variants, size: spec.sizes, orientation: spec.orientations, ...spec.presentation };
-      for (const match of selector.matchAll(/\[data-krds-([\w-]+)(?:[~^$*|])?="([^"]+)"\]/gu)) {
-        const [, attribute, value] = match;
+      for (const [, attribute, operator, value] of compound.matchAll(/\[data-krds-([\w-]+)([~^$*|])?="([^"]+)"\]/gu)) {
         if (attribute === 'part' || attribute === 'state' || attribute === 'component' || attribute === 'internal') continue;
         const allowed = presentation[attribute];
         if (!allowed) throw new Error(`${file}: ${identity} unknown presentation axis ${attribute}`);
-        const operator = match[0].match(/([~^$*|])=/u)?.[1];
-        const valid = operator === '^' ? allowed.some((item) => item.startsWith(value)) : operator === '$' ? allowed.some((item) => item.endsWith(value)) : allowed.includes(value);
-        if (!valid) throw new Error(`${file}: ${identity} unknown ${attribute} ${value}`);
+        const matches = attributeOperatorMatches[operator] ?? exactMatch;
+        if (!allowed.some((item) => matches(item, value))) throw new Error(`${file}: ${identity} unknown ${attribute} ${value}`);
       }
     }
     if (/\[data-krds-state=/u.test(rule.selector)) throw new Error(`${file}: state selectors must use token membership (~=)`);
@@ -48,8 +48,11 @@ export function validateCss(css, file, tokenNames) {
  * every one of those rules only swaps a light semantic color for its high-contrast twin, so the same result
  * comes from re-pointing the light semantic tokens inside the mode scope. `theme` follows the OS preference,
  * as upstream does. Custom properties inherit into shadow trees, so one ancestor attribute covers Lit too. */
+function highContrastTwins(tokenNames) {
+  return [...tokenNames].filter((name) => name.startsWith('--krds-light-color-')).map((light) => [light, light.replace('--krds-light-color-', '--krds-high-contrast-color-')]).filter(([, contrast]) => tokenNames.has(contrast));
+}
 export function modeCss(tokenNames) {
-  const pairs = [...tokenNames].filter((name) => name.startsWith('--krds-light-color-')).map((light) => [light, light.replace('--krds-light-color-', '--krds-high-contrast-color-')]).filter(([, contrast]) => tokenNames.has(contrast));
+  const pairs = highContrastTwins(tokenNames);
   if (!pairs.length) throw new Error('modes: no light/high-contrast semantic color pairs found');
   const body = (indent) => [`${indent}color-scheme: dark;`, ...pairs.map(([light, contrast]) => `${indent}${light}: var(${contrast});`)].join('\n');
   return `/* KRDS-derived mode switch generated from the token graph; see scripts/build.mjs. */\n[data-krds-mode="high-contrast"] {\n${body('  ')}\n}\n@media (prefers-color-scheme: dark) {\n  [data-krds-mode="theme"] {\n${body('    ')}\n  }\n}\n`;

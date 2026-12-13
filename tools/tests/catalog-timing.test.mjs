@@ -27,3 +27,20 @@ test('a paused fixture clock drives actual animation-frame UI after native activ
   await page.getByRole('button').click();await visibleAfterClockAction(page,{catalogClockManaged:true},page.getByText('실제 프레임 결과'));assert.equal(await page.evaluate(()=>window.__requests),1);
  }finally{await browser.close();}
 });
+
+test('catalog fixture setup pauses a fake clock, tracks notification exposure and manages the driver only when the fixture asks',async()=>{
+ const {prepareCatalogFixture}=await import('../testing/catalog-timing.mjs');
+ const {chromium}=await import('playwright');const browser=await chromium.launch();
+ try{
+  const driver={open:async()=>{},readEvents:async()=>[],setState:async()=>{}};
+  const timed=await browser.newPage();
+  const managed=await prepareCatalogFixture(timed,{componentId:'toast',host:{fakeClock:true}},driver);
+  assert.equal(managed.catalogClockManaged,true);assert.notEqual(managed,driver);
+  const paused=await timed.evaluate(()=>Date.now());assert.ok(paused-Date.parse('2024-02-29T12:00:00.000Z')<1000);
+  await new Promise(resolve=>setTimeout(resolve,50));assert.equal(await timed.evaluate(()=>Date.now()),paused,'the fake clock stays paused');
+  assert.equal(await timed.evaluate(()=>typeof window.__catalogExposureTracking),'object');
+  const plain=await browser.newPage();
+  assert.equal(await prepareCatalogFixture(plain,{componentId:'button',host:{}},driver),driver);
+  assert.equal(await plain.evaluate(()=>typeof window.__catalogExposureTracking),'undefined');
+ }finally{await browser.close();}
+});

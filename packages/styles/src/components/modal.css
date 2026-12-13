@@ -9,6 +9,7 @@
  * control stay clear of the sticky actions. The block-start scroll padding keeps a focus ring inside the scrollport. */
 [data-krds-component="modal"][data-krds-part="content"] {
   --krds-modal-actions-clearance: calc(var(--krds-padding-10) + var(--krds-padding-6) + var(--krds-size-height-7) + var(--krds-number-12));
+  --krds-modal-surface: var(--krds-light-color-surface-white-subtler);
   position: fixed;
   inset: 50% auto auto 50%;
   transform: translate(-50%, -50%);
@@ -21,7 +22,7 @@
   padding-block-start: calc(var(--krds-gap-7) + var(--krds-size-height-7) + var(--krds-gap-3));
   border: var(--krds-number-1) solid var(--krds-light-color-border-gray);
   border-radius: var(--krds-radius-xlarge1);
-  background: var(--krds-light-color-surface-white-subtler);
+  background: var(--krds-modal-surface);
   color: var(--krds-light-color-text-basic);
   box-shadow: 0 0 .2rem 0 var(--krds-light-color-alpha-shadow2), 0 1.6rem 2.4rem 0 var(--krds-light-color-alpha-shadow3);
   font-size: var(--krds-pc-font-size-body-medium);
@@ -43,8 +44,8 @@
   justify-content: flex-end;
   gap: var(--krds-gap-3);
   padding-block-start: var(--krds-padding-6);
-  background: var(--krds-light-color-surface-white-subtler);
-  box-shadow: 0 var(--krds-padding-10) 0 0 var(--krds-light-color-surface-white-subtler);
+  background: var(--krds-modal-surface);
+  box-shadow: 0 var(--krds-padding-10) 0 0 var(--krds-modal-surface);
 }
 /* Guide L997-1000: a fade at the bottom of the scrolling content cues more to read; the frozen kit has none. It sits above the actions, follows the
  * content's scroll position and clears at the end. With no overflow the scroll timeline is inactive and the fade stays hidden; a browser without
@@ -55,7 +56,7 @@
   inset-inline: 0;
   inset-block-end: 100%;
   block-size: var(--krds-number-12);
-  background: linear-gradient(transparent, var(--krds-light-color-surface-white-subtler));
+  background: linear-gradient(transparent, var(--krds-modal-surface));
   pointer-events: none;
   opacity: 0;
   animation: krds-modal-scroll-cue linear both;
@@ -96,10 +97,9 @@
   [data-krds-component="modal"][data-krds-part="close"] { inset-block-start: var(--krds-gap-6); inset-inline-end: var(--krds-gap-6); }
 }
 @media (forced-colors: active) {
-  [data-krds-component="modal"][data-krds-part="content"] { background: Canvas; color: CanvasText; }
+  [data-krds-component="modal"][data-krds-part="content"] { --krds-modal-surface: Canvas; color: CanvasText; }
   [data-krds-component="modal"][data-krds-part="close"] { border-color: ButtonText; }
   /* Forced colours drop box shadows; this one only covers the content padding under the actions, so keep it in Canvas. */
-  [data-krds-component="modal"][data-krds-part="actions"] { forced-color-adjust: none; background: Canvas; box-shadow: 0 var(--krds-padding-10) 0 0 Canvas; }
+  [data-krds-component="modal"][data-krds-part="actions"] { forced-color-adjust: none; }
   [data-krds-component="modal"][data-krds-part="actions"] > * { forced-color-adjust: auto; }
-  [data-krds-component="modal"][data-krds-part="actions"]::before { background: linear-gradient(transparent, Canvas); }
 }

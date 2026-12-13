@@ -9,6 +9,8 @@ const stable = ['solid', 'react', 'svelte', 'vue', 'lit', 'qwik', 'angular'];
 const forms = new Set(['native-select','date-input','radio-group','checkbox','switch','textarea','text-input','file-upload','range-slider','quantity-toggle']);
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const safePath = value => nonempty(value) && !isAbsolute(value) && !value.includes('\\') && !value.includes(':') && !value.split('/').some(part => ['', '.', '..'].includes(part));
+const unreadableHealth = { healthy: false };
+const readNativeHealth = bytes => { try { return JSON.parse(bytes.toString()); } catch { return unreadableHealth; } };
 const equalMembers = (actual, expected) => Array.isArray(actual) && new Set(actual).size === actual.length && actual.length === expected.length && expected.every(value => actual.includes(value));
 export function inspectCoverage(root) {
   root = realpathSync(root);
@@ -249,11 +251,8 @@ export function inspectCoverage(root) {
               const bytes = boundFile(path,proof,`${at} native attachment ${item.name}`);
               if (bytes) external.set(item,bytes);
             }
-            let health;
-            try {
-              if (attachment?.body) health = JSON.parse(Buffer.from(attachment.body,'base64').toString());
-              else if (attachment?.path && external.has(attachment)) health = JSON.parse(external.get(attachment).toString());
-            } catch {}
+            const healthBytes = attachment?.body ? Buffer.from(attachment.body,'base64') : attachment?.path ? external.get(attachment) : undefined;
+            const health = healthBytes && readNativeHealth(healthBytes);
             if (health?.healthy !== true || health.framework !== framework || health.fixture?.componentId !== component.id || health.fixture?.caseId !== caseId) fail(`${at}: raw native health does not bind framework/component/case ${caseId}`);
           }
         }

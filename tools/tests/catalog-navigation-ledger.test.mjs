@@ -45,3 +45,12 @@ test('real modified navigation binds a new actual server200 HTML byte receipt an
     await rm(directory,{recursive:true,force:true});
   }
 });
+
+test('a ledger read during a concurrent append returns only the complete records',async()=>{
+  const directory=await mkdtemp(join(tmpdir(),'krds-navigation-ledger-'));
+  try{
+    const path=join(directory,'ledger.jsonl');
+    await writeFile(path,'{"sequence":1}\n{"sequence":2}\n{"sequence":3,"url":"http://127.0');
+    assert.deepEqual(await readNavigationLedger(path),[{sequence:1},{sequence:2}]);
+  }finally{await rm(directory,{recursive:true,force:true});}
+});

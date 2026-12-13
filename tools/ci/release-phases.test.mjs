@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {tmpdir} from 'node:os';
+import {dirname, join} from 'node:path';
 import {readYamlFile} from 'nx/src/utils/fileutils.js';
 import {root} from './common.mjs';
 import {releaseSteps} from './collect-release-evidence.mjs';
@@ -17,6 +21,15 @@ test('release phase must be explicit and one of the two supported choices', () =
   assert.equal(typeof phases.parsePhase, 'function');
   for (const phase of ['prepare-versions', 'verify-candidate']) assert.equal(phases.parsePhase(['--phase', phase]), phase);
   for (const args of [[], ['--phase'], ['--phase', 'auto'], ['--phase', 'verify-candidate', '--apply']]) assert.throws(() => phases.parsePhase(args), /phase/i);
+});
+
+test('a version preview reads HEAD when there is one and runs without one', () => {
+  assert.match(phases.optionalHeadSha(), /^[a-f0-9]{40}$/);
+  const empty = mkdtempSync(join(tmpdir(), 'krds-no-head-'));
+  try {
+    spawnSync('git', ['init', '-q', empty]);
+    assert.equal(phases.optionalHeadSha({cwd: empty}), null);
+  } finally { rmSync(empty, {recursive: true, force: true}); }
 });
 
 test('candidate verification requires the real requested HEAD and unchanged source', () => {
@@ -80,4 +93,23 @@ test('ordinary CI requires version plans for PRs while retaining all validation 
     assert.equal(ci.jobs[name].if, undefined, 'Native validation remains required on every event');
   }
   assert.ok(job('version-preview').includes('node tools/ci/check-plans.mjs'));
+});
+
+test('restoring a candidate leaves exactly the candidate version plans', () => {
+  const repo = mkdtempSync(join(tmpdir(), 'krds-restore-'));
+  const run = (binary, args) => { const result = spawnSync(binary, args, {cwd: repo, encoding: 'utf8'}); assert.equal(result.status, 0, result.stderr); return result.stdout.trim(); };
+  const put = (path, text) => { mkdirSync(dirname(join(repo, path)), {recursive: true}); writeFileSync(join(repo, path), text); };
+  const sha256 = path => createHash('sha256').update(readFileSync(join(repo, path))).digest('hex');
+  try {
+    for (const path of ['tools/ci/common.mjs', 'tools/ci/restore-candidate.mjs', 'compatibility/toolchain.json']) put(path, readFileSync(join(root, path)));
+    run('git', ['init', '-q']);
+    run('git', ['-c', 'user.name=test', '-c', 'user.email=test@example.invalid', 'commit', '-q', '--allow-empty', '-m', 'source']);
+    put('yarn.lock', 'candidate lock\n'); put('artifacts/manifest.json', '{}\n'); put('.nx/version-plans/kept.md', 'candidate plan\n');
+    run('tar', ['-czf', 'candidate.tgz', 'yarn.lock', 'artifacts/manifest.json', '.nx/version-plans/kept.md']);
+    put('test-results/ci/candidate.tgz', readFileSync(join(repo, 'candidate.tgz')));
+    put('test-results/ci/candidate.json', JSON.stringify({sourceSha: run('git', ['rev-parse', 'HEAD']), archiveSha256: sha256('test-results/ci/candidate.tgz'), lockfileSha256: sha256('yarn.lock'), artifactManifestSha256: sha256('artifacts/manifest.json')}));
+    put('.nx/version-plans/dropped.md', 'plan the candidate no longer has\n');
+    run(process.execPath, ['tools/ci/restore-candidate.mjs']);
+    assert.deepEqual(readdirSync(join(repo, '.nx/version-plans')), ['kept.md']);
+  } finally { rmSync(repo, {recursive: true, force: true}); }
 });

@@ -20,6 +20,8 @@ env:
   NX_TUI: 'false'
   NX_INTERACTIVE: 'false'
   NG_BUILD_MAX_WORKERS: '2'
+  CI_COLLECTION_RESERVE_MS: '180000'
+  CI_WORKER_RESERVE_MS: '60000'
 
 jobs:
   select-and-check:
@@ -184,8 +186,8 @@ jobs:
         timeout-minutes: 57
         run: |
           elapsed_ms=$(( $(date +%s) * 1000 - CI_JOB_STARTED_MS ))
-          budget_ms=$(( 60 * 60000 - elapsed_ms - 180000 ))
-          test "$budget_ms" -gt 60000
+          budget_ms=$(( 60 * 60000 - elapsed_ms - CI_COLLECTION_RESERVE_MS ))
+          test "$budget_ms" -gt "$CI_WORKER_RESERVE_MS"
           node tools/yarn.mjs exec node tools/ci/run-targets.mjs --manifest test-results/ci/manifest.json --worker "$CI_WORKER_ID" --budget-ms "$budget_ms"
       - name: Collect diagnostic fallback
         timeout-minutes: 1
@@ -260,8 +262,8 @@ jobs:
         timeout-minutes: 37
         run: |
           elapsed_ms=$(( $(date +%s) * 1000 - CI_JOB_STARTED_MS ))
-          budget_ms=$(( 40 * 60000 - elapsed_ms - 180000 ))
-          test "$budget_ms" -gt 60000
+          budget_ms=$(( 40 * 60000 - elapsed_ms - CI_COLLECTION_RESERVE_MS ))
+          test "$budget_ms" -gt "$CI_WORKER_RESERVE_MS"
           node tools/yarn.mjs exec node tools/ci/run-targets.mjs --manifest test-results/ci/manifest.json --worker "$CI_WORKER_ID" --budget-ms "$budget_ms"
       - name: Collect diagnostic fallback
         timeout-minutes: 1
@@ -336,8 +338,8 @@ jobs:
         timeout-minutes: 57
         run: |
           elapsed_ms=$(( $(date +%s) * 1000 - CI_JOB_STARTED_MS ))
-          budget_ms=$(( 60 * 60000 - elapsed_ms - 180000 ))
-          test "$budget_ms" -gt 60000
+          budget_ms=$(( 60 * 60000 - elapsed_ms - CI_COLLECTION_RESERVE_MS ))
+          test "$budget_ms" -gt "$CI_WORKER_RESERVE_MS"
           node tools/yarn.mjs exec node tools/ci/run-targets.mjs --manifest test-results/ci/manifest.json --worker "$CI_WORKER_ID" --budget-ms "$budget_ms"
       - name: Collect diagnostic fallback
         timeout-minutes: 1

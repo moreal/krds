@@ -12,8 +12,9 @@ function loadIndex() {
  return cached??=(fetch('/krds/search-index.json').then(response=>{if(!response.ok)throw Error('검색 색인 응답 오류');return response.json() as Promise<SearchRecord[]>;}).catch(error=>{cached=undefined;throw error;}));
 }
 const everySection='';
-const [section,setSection]=createSignal(everySection),[order,setOrder]=createSignal<SearchOrder>('relevance');
+const conditionsKeptAcrossOpenings={section:createSignal(everySection),order:createSignal<SearchOrder>('relevance')};
 export function SearchDialog(props:{sections:string[];onClose:()=>void}) {
+ const [section,setSection]=conditionsKeptAcrossOpenings.section,[order,setOrder]=conditionsKeptAcrossOpenings.order;
  const [query,setQuery]=createSignal(''),[records,setRecords]=createSignal<SearchRecord[]>([]),[state,setState]=createSignal<'loading'|'ready'|'error'>('loading');
  async function load(){setState('loading');try{setRecords(await loadIndex());setState('ready');}catch{setState('error');}}
  onSettled(()=>{void load();});

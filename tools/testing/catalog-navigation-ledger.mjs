@@ -1,8 +1,8 @@
 import {readFile} from 'node:fs/promises';
 
+const newlineTerminatedLines=text=>text.split('\n').slice(0,-1);
 export async function readNavigationLedger(path){
-  const text=await readFile(path,'utf8');
-  return text.split('\n').slice(0,-1).filter(Boolean).map(line=>JSON.parse(line));
+  return newlineTerminatedLines(await readFile(path,'utf8')).filter(Boolean).map(line=>JSON.parse(line));
 }
 export function requireNavigationReceipt(records,{afterSequence,actionStartedAt,expectedUrl,snapshot}){
   const url=new URL(expectedUrl);

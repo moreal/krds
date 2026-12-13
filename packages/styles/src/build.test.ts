@@ -33,9 +33,9 @@ test('modal close is a sized themed control without a base reset dependency', ()
   const narrowText = narrow.toString();
   assert.match(narrowText, /\[data-krds-part="close"\]\s*\{[^}]*inset-block-start: var\(--krds-gap-6\)[^}]*inset-inline-end: var\(--krds-gap-6\)/u);
   assert.match(narrowText, /\[data-krds-part="content"\]\s*\{[^}]*padding-block-start: calc\(var\(--krds-gap-6\)[^}]*size-height-7/u);
-  const sheet = postcss.parse(read('./components/bottom-sheet.css')).nodes.find(node => node.type === 'rule' && node.selector.startsWith('[data-krds-component="modal"][data-krds-part="content"]:has('));
-  assert.ok(sheet && sheet.type === 'rule');
-  assert.ok(sheet.nodes.some(node => node.type === 'decl' && node.prop === 'padding'));
+  const contentHostingBottomSheet = postcss.parse(read('./components/bottom-sheet.css')).nodes.find(node => node.type === 'rule' && node.selector.startsWith('[data-krds-component="modal"][data-krds-part="content"]:has('));
+  assert.ok(contentHostingBottomSheet && contentHostingBottomSheet.type === 'rule');
+  assert.ok(contentHostingBottomSheet.nodes.some(node => node.type === 'decl' && node.prop === 'padding'), 'a hosted bottom sheet renders no close, so it resets the close-row padding');
   assert.doesNotMatch(css, /font-size:\s*0|text-indent|overflow:\s*hidden/u);
   assert.ok(rules.nodes.some(node => node.type === 'rule' && node.selector === `${selector}:not(:disabled):hover`));
   assert.ok(rules.nodes.some(node => node.type === 'rule' && node.selector === `${selector}:not(:disabled):active`));
@@ -64,20 +64,18 @@ test('calendar actions and date input trigger have themed native control states'
 });
 test('tutorial panel close, back and stop share the themed secondary button look', () => {
   const css = read('./components/tutorial-panel.css');
-  const rule = postcss.parse(css).nodes.find(node => node.type === 'rule' && ['close', 'back', 'stop'].every(part => node.selector.includes(`[data-krds-part="${part}"]`)));
-  assert.ok(rule && rule.type === 'rule');
-  const declarations = Object.fromEntries(rule.nodes.filter(node => node.type === 'decl').map(node => [node.prop, node.value]));
+  const ast = postcss.parse(css);
+  const parts = ['close', 'back', 'stop'];
+  const ruleNamingEveryPart = (state = '') => ast.nodes.find(node => node.type === 'rule' && parts.every(part => node.selector.includes(`[data-krds-part="${part}"]${state}`)));
+  const declarationsOf = node => Object.fromEntries(node.nodes.filter(child => child.type === 'decl').map(child => [child.prop, child.value]));
+  const declarations = declarationsOf(ruleNamingEveryPart());
   assert.equal(declarations.background, 'var(--krds-light-color-button-secondary-fill)');
   assert.equal(declarations.color, 'var(--krds-light-color-text-primary)');
   assert.equal(declarations['min-block-size'], 'var(--krds-size-height-6)');
   assert.ok(declarations.border && declarations['border-radius'] && declarations.font);
-  const ast = postcss.parse(css);
-  const parts = ['close', 'back', 'stop'];
-  const stateRule = suffix => ast.nodes.find(node => node.type === 'rule' && parts.every(part => node.selector.includes(`[data-krds-part="${part}"]${suffix}`)));
-  const declarationsOf = node => Object.fromEntries(node.nodes.filter(child => child.type === 'decl').map(child => [child.prop, child.value]));
-  assert.equal(declarationsOf(stateRule(':not(:disabled):hover')).background, 'var(--krds-light-color-button-secondary-fill-hover)');
-  assert.equal(declarationsOf(stateRule(':not(:disabled):active')).background, 'var(--krds-light-color-button-secondary-fill-pressed)');
-  assert.equal(declarationsOf(stateRule(':disabled')).background, 'var(--krds-light-color-button-disabled-fill)');
+  assert.equal(declarationsOf(ruleNamingEveryPart(':not(:disabled):hover')).background, 'var(--krds-light-color-button-secondary-fill-hover)');
+  assert.equal(declarationsOf(ruleNamingEveryPart(':not(:disabled):active')).background, 'var(--krds-light-color-button-secondary-fill-pressed)');
+  assert.equal(declarationsOf(ruleNamingEveryPart(':disabled')).background, 'var(--krds-light-color-button-disabled-fill)');
   const forced = ast.nodes.find(node => node.type === 'atrule' && node.params === '(forced-colors: active)' && node.nodes.some(child => child.type === 'rule' && parts.every(part => child.selector.includes(`[data-krds-part="${part}"]`)) && child.toString().includes('ButtonText')));
   assert.ok(forced, 'forced colors give close, back and stop a ButtonText border');
 });
@@ -125,7 +123,7 @@ test('pilot parts and all 48 accepted shared contracts stay in sync', () => {
       assert.deepEqual(spec.presentation, presentation[name] ?? {}, name);
     } else {
       const text = read(`../../../specs/components/${name}.md`);
-      const line = text.match(/(?:Parts|파트): ([^\n]+)/u)?.[1]?.split(/[.;]/u)[0];
+      const line = text.match(/파트: ([^\n]+)/u)?.[1]?.split(/[.;]/u)[0];
       const expected = [...(line ?? '').matchAll(/`([^`]+)`/gu)].map((match) => match[1]);
       assert.deepEqual(spec.parts, expected, name);
     }
@@ -202,7 +200,9 @@ test('tutorial panel root is viewport-bounded with an inner scrolling region and
   assert.equal(region['overflow-y'], 'auto');
   assert.equal(region['overscroll-behavior'], 'contain');
   assert.match(region.flex, /^1 1 /u);
-  assert.match(region.background ?? '', /local/u, 'scroll shadows show that more content is available');
+  assert.equal(region.background, 'var(--krds-tutorial-panel-scroll-covers), var(--krds-tutorial-panel-scroll-shadows)', 'scroll shadows show that more content is available');
+  assert.match(region['--krds-tutorial-panel-scroll-covers'] ?? '', /^(?=.*local)(?!.*scroll)/u);
+  assert.match(region['--krds-tutorial-panel-scroll-shadows'] ?? '', /^(?=.*scroll)(?!.*local)/u);
   const fixedRows = decls(`${rootSel} > :is([data-krds-part="header"], [data-krds-part="tabs"], [data-krds-part="stop"])`);
   assert.equal(fixedRows.flex, 'none');
   assert.match(css, /@media \(max-height: 36rem\)\s*\{[^@]*\[data-krds-part="stop"\]\s*\{[^}]*position: sticky; inset-block-end: 0/u, 'short viewports keep the stop control reachable');
@@ -234,4 +234,13 @@ test('a selected tag shows a decorative leading check, not colour alone (KRDS co
   const forcedCheck = forced?.nodes.find(node => node.type === 'rule' && checks.every(selector => node.selectors.includes(selector)));
   assert.ok(forcedCheck, 'forced colors keep the check visible');
   assert.equal(decls(forcedCheck)['background-color'], 'CanvasText');
+});
+test('prefix and suffix presentation selectors must match a supported value', () => {
+  const placement = (selector: string) => validateCss(`[data-krds-component="tooltip"][data-krds-part="root"]${selector} { color: red; }`, 'tooltip.css', new Set());
+  assert.doesNotThrow(() => placement('[data-krds-placement^="top"]'));
+  assert.doesNotThrow(() => placement('[data-krds-placement$="end"]'));
+  assert.throws(() => placement('[data-krds-placement^="end"]'), /unknown placement end/u);
+  assert.throws(() => placement('[data-krds-placement$="top-"]'), /unknown placement top-/u);
+  assert.throws(() => placement('[data-krds-placement="top-"]'), /unknown placement top-/u);
+  assert.throws(() => placement('[data-krds-placement*="op"]'), /unknown placement op/u);
 });

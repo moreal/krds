@@ -1,4 +1,7 @@
 import { parsePreviewInit, parsePreviewMessage, type FrameworkId, type PreviewIdentity, type PreviewMessage } from './protocol';
+const viewportEdgeTolerancePx = 1;
+const maxScannedElements = 2000;
+const minimumBottomSpacingPx = 16;
 /** Native renderers own mount/dispose. This helper only owns frame transport and its final exit control. */
 export function createPreviewHost(options: { framework: FrameworkId; root: HTMLElement; componentId?: string; exampleId?: string }) {
  const query = new URLSearchParams(window.location.search);
@@ -6,13 +9,12 @@ export function createPreviewHost(options: { framework: FrameworkId; root: HTMLE
  const exampleId = options.exampleId ?? query.get('example') ?? '';
  const token = query.get('token') ?? '';
  const candidate = { version: 1 as const, framework: options.framework, componentId, exampleId, token };
- // Full-page entries intentionally work without a parent session; they do not emit messages.
  const embedded = window.parent !== window;
  if (!/^[a-z][a-z0-9-]*$/.test(componentId) || componentId === 'splash-screen' || !/^[a-z][a-z0-9-]*$/.test(exampleId) || (embedded && !parsePreviewMessage({ ...candidate, type: 'ready' }))) throw new Error('Invalid native preview identity');
  const identity: PreviewIdentity = candidate;
  let disposed = false;
  let scheduled = 0;
- let largest = 0;
+ let sessionMaxHeight = 0;
  let observer: ResizeObserver;
  let mutations: MutationObserver | undefined;
  const send = (message: PreviewMessage) => { if (!disposed && embedded) window.parent.postMessage(message, window.location.origin); };
@@ -20,59 +22,50 @@ export function createPreviewHost(options: { framework: FrameworkId; root: HTMLE
   scheduled = 0;
   if (disposed) return;
   const rect = options.root.getBoundingClientRect();
-  const spacing = bottomSpacing();
-  const flow = Math.max(rect.height, options.root.scrollHeight) + Math.max(0, rect.top) + spacing;
-  // Monotonic within a frame session: viewport-clamped overlays must not make the size oscillate.
-  largest = Math.max(largest, Math.ceil(Math.max(flow, positionedBottom() + spacing)));
-  const height = largest;
-  send({ ...identity, type: 'size', height });
+  const spacing = pageBottomSpacing();
+  const flowBottom = Math.max(rect.height, options.root.scrollHeight) + Math.max(0, rect.top);
+  sessionMaxHeight = Math.max(sessionMaxHeight, Math.ceil(Math.max(flowBottom, overlayBottom()) + spacing));
+  send({ ...identity, type: 'size', height: sessionMaxHeight });
  };
- // Fixed/absolute overlays (side panels, popups) sit outside the root's flow; union their visible bottom edges.
- // Popup helpers portal overlays to document.body, so scan the whole document (root included), not just the root.
- const scanScope = (): ParentNode | null => {
+ const overlayScanScope = (): ParentNode | null => {
   const body = document.body as ParentNode | null;
   if (body && typeof body.querySelectorAll === 'function') return body;
   return typeof options.root.querySelectorAll === 'function' ? options.root : null;
  };
- const observedPositioned = new Set<Element>();
- const positionedBottom = () => {
-  const scope = scanScope();
+ const observedOverlays = new Set<Element>();
+ const watchOverlay = (element: Element) => { if (!observedOverlays.has(element)) { observedOverlays.add(element); observer.observe(element); } };
+ const anchoredToViewportBottom = (box: DOMRect) => Math.abs(box.bottom - window.innerHeight) <= viewportEdgeTolerancePx;
+ const fixedOverlayBottom = (element: HTMLElement, box: DOMRect) => anchoredToViewportBottom(box) ? 0 : box.top + Math.max(element.scrollHeight || 0, element.offsetHeight || 0);
+ const absoluteOverlayBottom = (box: DOMRect) => box.bottom + (window.scrollY || 0);
+ const overlayBottom = () => {
+  const scope = overlayScanScope();
   if (!scope || typeof getComputedStyle !== 'function') return 0;
-  const scrollY = window.scrollY || 0;
   let bottom = 0;
-  for (const element of Array.from(scope.querySelectorAll('*')).slice(0, 2000)) {
+  for (const element of Array.from(scope.querySelectorAll('*')).slice(0, maxScannedElements)) {
    const style = getComputedStyle(element);
    if (style.position !== 'fixed' && style.position !== 'absolute') continue;
-   if (!observedPositioned.has(element)) { observedPositioned.add(element); observer.observe(element); }
+   watchOverlay(element);
    if (style.display === 'none' || style.visibility === 'hidden') continue;
    const box = element.getBoundingClientRect();
    if (!(box.width > 0 && box.height > 0)) continue;
-   // Fixed boxes track the viewport (and therefore the frame): use their content need, never their bounding bottom.
-   // Computed insets resolve to px, so classify fixed boxes by geometry: a box whose bottom meets the viewport bottom
-   // (bottom sheets, full-height panels) tracks the frame and contributes nothing; any other fixed box extends from its top.
-   if (style.position === 'fixed') { if (!(Math.abs(box.bottom - window.innerHeight) <= 1)) bottom = Math.max(bottom, box.top + Math.max((element as HTMLElement).scrollHeight || 0, (element as HTMLElement).offsetHeight || 0)); }
-   else bottom = Math.max(bottom, box.bottom + scrollY);
+   bottom = Math.max(bottom, style.position === 'fixed' ? fixedOverlayBottom(element as HTMLElement, box) : absoluteOverlayBottom(box));
   }
   return bottom;
  };
- // Each native entry owns its page padding; measure the real html/body bottom spacing below the root, never a fixed allowance.
- const bottomSpacing = () => {
+ const pageBottomSpacing = () => {
   const elements = [document.documentElement, document.body];
   const total = elements.reduce((sum, element) => {
    if (!element || typeof getComputedStyle !== 'function') return sum;
    const style = getComputedStyle(element);
    return sum + (parseFloat(style.paddingBottom) || 0) + (parseFloat(style.marginBottom) || 0) + (parseFloat(style.borderBottomWidth) || 0);
   }, 0);
-  return Math.max(16, total);
+  return Math.max(minimumBottomSpacingPx, total);
  };
  const schedule = () => { if (!scheduled && !disposed) scheduled = window.requestAnimationFrame(measure); };
- // The host owns the transport control and its separation from the example: it lives in its own block-level row,
- // so inline example roots (e.g. a lone trigger button) never sit flush against it.
  const exitRow = document.createElement('div');
  exitRow.dataset.previewReturnRow = ''; exitRow.style.marginBlockStart = '16px';
  const exit = document.createElement('button');
  exit.type = 'button'; exit.dataset.previewReturn = '';
- // Apply the shared button CSS anatomy to this transport action; no renderer is mounted here.
  exit.dataset.krdsComponent = 'button'; exit.dataset.krdsPart = 'root';
  exit.dataset.krdsVariant = 'tertiary'; exit.dataset.krdsSize = 'small';
  const exitLabel = document.createElement('span');
@@ -87,7 +80,7 @@ export function createPreviewHost(options: { framework: FrameworkId; root: HTMLE
   if (disposed || event.origin !== window.location.origin || event.source !== window.parent) return;
   const init = parsePreviewInit(event.data);
   if (!init || (['version','framework','componentId','exampleId','token'] as const).some(key => init[key] !== identity[key])) return;
-  largest = 0;
+  sessionMaxHeight = 0;
   document.documentElement.dataset.previewColorMode = init.presentation.colorMode;
   document.documentElement.dataset.previewReducedMotion = String(init.presentation.reducedMotion);
   schedule();
@@ -95,7 +88,7 @@ export function createPreviewHost(options: { framework: FrameworkId; root: HTMLE
  window.addEventListener('message', onMessage);
  observer = new ResizeObserver(schedule);
  observer.observe(options.root);
- // Positioned overlays do not change the root's box; watch the subtree so their appearance or change re-measures.
+ // Overlays appearing outside the root's box do not trigger its ResizeObserver.
  if (typeof MutationObserver === 'function') {
   mutations = new MutationObserver(schedule);
   mutations.observe(typeof document.body?.querySelectorAll === 'function' ? document.body : options.root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open', 'aria-expanded', 'data-krds-state'] });
@@ -106,14 +99,14 @@ export function createPreviewHost(options: { framework: FrameworkId; root: HTMLE
   identity,
   ready() {
    if (disposed) return;
-   largest = 0;
+   sessionMaxHeight = 0;
    options.root.append(exitRow);
-   // Web fonts change line boxes after first paint; announce and measure once they settle so the first size is final.
+   // Web fonts change line boxes after first paint.
    const announce = () => { if (disposed) return; send({ ...identity, type: 'ready' }); schedule(); };
    const fonts = document.fonts?.ready;
    if (fonts) fonts.then(announce, announce); else announce();
   },
   error(message: string) { send({ ...identity, type: 'error', message: message.slice(0, 2000) }); },
-  dispose() { if (disposed) return; disposed = true; observer.disconnect(); mutations?.disconnect(); observedPositioned.clear(); window.removeEventListener('message', onMessage); options.root.removeEventListener('load', onLoad, true); if (scheduled) window.cancelAnimationFrame(scheduled); exitRow.remove(); },
+  dispose() { if (disposed) return; disposed = true; observer.disconnect(); mutations?.disconnect(); observedOverlays.clear(); window.removeEventListener('message', onMessage); options.root.removeEventListener('load', onLoad, true); if (scheduled) window.cancelAnimationFrame(scheduled); exitRow.remove(); },
  };
 }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, writeFile, mkdir, mkdtemp, rm, symlink } from 'node:fs/promises';
+import { cp, readFile, writeFile, mkdir, mkdtemp, rm, symlink } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, resolve } from 'node:path';
@@ -48,7 +48,7 @@ async function fixture() {
   })) await write(directory, path, bytes);
   await mkdir(resolve(directory, 'docs/getting-started'), { recursive: true });
   await mkdir(resolve(directory, 'docs/legal'), { recursive: true });
-  await write(directory, 'apps/docs/scripts/generate.mjs', await readFile(resolve(root, 'apps/docs/scripts/generate.mjs')));
+  await cp(resolve(root, 'apps/docs/scripts'), resolve(directory, 'apps/docs/scripts'), { recursive: true });
   const checkpoint = resolve(root, 'apps/docs/artifact-checkpoint.json');
   if (existsSync(checkpoint)) await write(directory, 'apps/docs/artifact-checkpoint.json', await readFile(checkpoint));
   await symlink(resolve(root, 'apps/docs/node_modules'), resolve(directory, 'apps/docs/node_modules'), 'dir');
@@ -120,10 +120,7 @@ test('checkpoint rejects current-candidate or publication-authorized scope', asy
   t.after(() => rm(directory, { recursive: true, force: true }));
   const path = 'apps/docs/artifact-checkpoint.json';
   const original = JSON.parse(await readFile(resolve(directory, path), 'utf8'));
-  const declarationPath = 'apps/docs/public/sources/packages/fixture/dist/index.d.ts.txt';
-  const frozenDeclaration = await readFile(resolve(directory, declarationPath));
   for (const field of ['currentCandidate', 'publicationAuthorized']) {
-    await write(directory, declarationPath, frozenDeclaration);
     await write(directory, path, JSON.stringify({ ...original, [field]: true }));
     const result = generate(directory);
     assert.notEqual(result.status, 0);

@@ -176,7 +176,8 @@ test('Pages workflow builds preview artifacts in parallel, assembles them in a s
  assert.match(build, /needs: native-preview/);
  assert.match(build, /pattern: docs-preview-\*/);
  assert.match(build, /ci-artifact\.mjs restore --framework "\$framework" --from "test-results\/docs-previews\/docs-preview-\$framework" --revision "\$GITHUB_SHA"/);
- assert.match(build, /nx run-many -t build --projects=krds-contracts,krds-tokens,krds-styles,krds-fonts,krds-react,krds-solid,krds-svelte,krds-vue,krds-angular,krds-lit,krds-qwik\n/);
+ assert.match(build, /projects=\$\(node tools\/yarn\.mjs exec node tools\/docs-previews\/package-prerequisites\.mjs\)\n\s+node tools\/yarn\.mjs exec nx run-many -t build --projects="\$projects"\n/);
+ assert.ok(build.indexOf('ci-artifact.mjs restore') < build.indexOf('package-prerequisites.mjs'), 'prerequisites are read from the restored manifests');
  assert.match(build, /nx run krds-docs:build --exclude-task-dependencies/);
  for (const command of ['docs typecheck', 'docs test', 'docs test:content', 'docs test:pipeline', 'docs test:previews', 'docs test:previews:integration', 'docs test:reproducibility', 'verify:licenses']) assert.ok(build.includes(command), command);
  assert.match(build, /path: apps\/docs\/dist/);
@@ -203,4 +204,21 @@ test('Pages workflow builds preview artifacts in parallel, assembles them in a s
  assert.match(workflow, /NX_NO_CLOUD: 'true'/);
  assert.doesNotMatch(preview, /upload-pages-artifact|deploy-pages/);
  assert.doesNotMatch(workflow, /\$\{\{\s*runner\.temp/);
+});
+
+test('the Pages build rebuilds every package the restored previews re-hash plus the packages the docs site consumes', async () => {
+ const { docsPackagePrerequisites } = await import('./package-prerequisites.mjs');
+ const temp = mkdtempSync(join(tmpdir(), 'krds-prerequisites-'));
+ try {
+  const put = (path, value) => { mkdirSync(join(temp, path, '..'), { recursive: true }); writeFileSync(join(temp, path), JSON.stringify(value)); };
+  for (const dir of ['contracts', 'tokens', 'styles', 'fonts', 'assets', 'test-contracts', ...frameworks]) {
+   put(`packages/${dir}/package.json`, read(`packages/${dir}/package.json`));
+   put(`packages/${dir}/project.json`, read(`packages/${dir}/project.json`));
+  }
+  put('apps/docs/package.json', docsPackage);
+  for (const framework of frameworks) put(`apps/fixture-${framework}/dist/docs-preview/artifact-manifest.json`, { modules: [{ originals: [
+   { path: `packages/${framework}/dist/index.js` }, { path: 'packages/styles/dist/krds.css' }, { path: 'packages/test-contracts/src/driver.ts' }, { path: `apps/fixture-${framework}/src/main.ts` },
+  ] }] });
+  assert.deepEqual(docsPackagePrerequisites(temp), ['krds-angular', 'krds-contracts', 'krds-fonts', 'krds-lit', 'krds-qwik', 'krds-react', 'krds-solid', 'krds-styles', 'krds-svelte', 'krds-tokens', 'krds-vue']);
+ } finally { rmSync(temp, { recursive: true, force: true }); }
 });

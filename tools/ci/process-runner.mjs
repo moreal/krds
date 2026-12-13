@@ -20,6 +20,22 @@ function processSnapshot() {
     } catch (error) { unavailable(error.message); }
   });
 }
+function addDescendantsAndGroupMembers(rows, selected, knownGroups) {
+  const reached = row => selected.has(row.pid) || selected.has(row.parent) || knownGroups.has(row.group);
+  const leadsGroup = row => row.pid === row.group;
+  for (let changed = true; changed;) {
+    changed = false;
+    for (const row of rows.filter(reached)) {
+      if (!selected.has(row.pid)) { selected.add(row.pid); changed = true; }
+      if (leadsGroup(row) && !knownGroups.has(row.group)) { knownGroups.add(row.group); changed = true; }
+    }
+  }
+}
+function groupsWithoutForeignMembers(rows, tracked) {
+  const trackedIds = new Set(tracked.map(row => row.pid));
+  const onlyTracked = group => rows.filter(row => row.group === group).every(row => trackedIds.has(row.pid));
+  return [...new Set(tracked.map(row => row.group))].filter(group => group > 0 && onlyTracked(group));
+}
 export async function runCommand({command, args = [], cwd, env = process.env, timeoutMs, logPath, label, graceMs = 5000}) {
   if (!Number.isFinite(timeoutMs) || timeoutMs <= 0 || !Number.isFinite(graceMs) || graceMs < 0) throw new Error('A positive command timeout and bounded grace are required');
   graceMs = Math.min(graceMs, 5000);
@@ -53,13 +69,7 @@ export async function runCommand({command, args = [], cwd, env = process.env, ti
       if (phase === 'before-TERM' && !latest.rows.some(row => row.pid === child.pid)) ancestryMissing = true;
       const selected = new Set(latest.rows.filter(row => tracked.get(row.pid)?.identity === row.identity).map(row => row.pid));
       selected.add(child.pid); knownGroups.add(child.pid);
-      for (let changed = true; changed;) {
-        changed = false;
-        for (const row of latest.rows) if (selected.has(row.parent) || knownGroups.has(row.group) || selected.has(row.pid)) {
-          if (!selected.has(row.pid)) { selected.add(row.pid); changed = true; }
-          if (row.pid === row.group && !knownGroups.has(row.group)) { knownGroups.add(row.group); changed = true; }
-        }
-      }
+      addDescendantsAndGroupMembers(latest.rows, selected, knownGroups);
       for (const row of latest.rows) if (selected.has(row.pid)) tracked.set(row.pid, row);
       diagnostics.trackedProcesses = [...tracked.values()].map(({pid, parent, group, identity}) => ({pid, parent, group, identity}));
       const tree = [latest.header, ...latest.rows.filter(row => selected.has(row.pid)).map(row => row.line)].join('\n');
@@ -73,8 +83,7 @@ export async function runCommand({command, args = [], cwd, env = process.env, ti
         return;
       }
       const alive = latest.rows.filter(row => tracked.get(row.pid)?.identity === row.identity);
-      const ids = new Set(alive.map(row => row.pid));
-      const groups = [...new Set(alive.map(row => row.group))].filter(group => group > 0 && latest.rows.filter(row => row.group === group).every(row => ids.has(row.pid)));
+      const groups = groupsWithoutForeignMembers(latest.rows, alive);
       for (const group of groups.sort((a, b) => Number(a === child.pid) - Number(b === child.pid))) signal(name, 'group', group);
       for (const row of alive) signal(name, 'pid', row.pid);
     };

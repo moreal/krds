@@ -147,6 +147,20 @@ test('native host classifies fixed boxes by geometry: popup extends, sheet and f
  assert.ok(sent.at(-1).height>=555+16,'popup top 92/bottom 555 extends the frame');
  delete globalThis.getComputedStyle;host.dispose();
 });
+test('native host treats a fixed box within one pixel of the viewport bottom as viewport-anchored',()=>{
+ const sent=[]; let frame;
+ globalThis.window={scrollY:0,innerHeight:600,parent:{postMessage:data=>sent.push(data)},location:{search:'?component=button&example=default&token=0123456789abcdef',origin:'https://local'},addEventListener(){},removeEventListener(){},requestAnimationFrame:fn=>{frame=fn;return 1},cancelAnimationFrame(){}};
+ let list=[];
+ globalThis.document={documentElement:{dataset:{}},body:{querySelectorAll:()=>list},createElement:()=>({dataset:{},style:{},append(){},addEventListener(){},remove(){}})};
+ globalThis.ResizeObserver=class{observe(){}disconnect(){}};
+ const fixed=(top,bottom,content)=>({style:{position:'fixed',display:'block',visibility:'visible'},getBoundingClientRect:()=>({width:100,height:bottom-top,top,bottom}),scrollHeight:content,offsetHeight:bottom-top});
+ globalThis.getComputedStyle=e=>e.style??{paddingBottom:'0px',marginBottom:'0px',borderBottomWidth:'0px',position:'static'};
+ const root={scrollHeight:100,getBoundingClientRect:()=>({height:100,top:0}),append(){},addEventListener(){},removeEventListener(){}};
+ const host=createPreviewHost({framework:'react',root});
+ host.ready();list=[fixed(300,599,700)];frame();assert.equal(sent.at(-1).height,116,'one pixel short of the viewport bottom still tracks the viewport');
+ host.ready();list=[fixed(300,598,700)];frame();assert.equal(sent.at(-1).height,300+700+16,'two pixels short extends from its top by its content');
+ delete globalThis.getComputedStyle;host.dispose();
+});
 test('full-page return navigates to the preserved .html component route (astro build.format preserve)',()=>{
  const assigned=[]; const controls=[];
  const win={location:{search:'?component=tabs&example=default',origin:'https://local',assign:url=>assigned.push(url)},addEventListener(){},removeEventListener(){},requestAnimationFrame:()=>1,cancelAnimationFrame(){}};

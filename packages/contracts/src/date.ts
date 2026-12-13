@@ -15,8 +15,13 @@ export function parseIsoDate(input: string): DateParts | null {
 }
 
 /** @throws RangeError for noninteger, out-of-range, or impossible date parts. */
-export function formatIsoDate(input: DateParts): string {
+export function assertValidDate(input: DateParts): void {
   if (!validDate(input)) throw new RangeError('Expected a valid Gregorian date in years 1–9999.');
+}
+
+/** @throws RangeError for noninteger, out-of-range, or impossible date parts. */
+export function formatIsoDate(input: DateParts): string {
+  assertValidDate(input);
   return `${String(input.year).padStart(4, '0')}-${String(input.month).padStart(2, '0')}-${String(input.day).padStart(2, '0')}`;
 }
 

@@ -1,7 +1,7 @@
 import {catalogBrowserRuntime,requiresNativeVisibility} from './catalog-browser-runtime.mjs';
 import {createComponentEventEvidence} from './catalog-event-evidence.mjs';
 import {attachComponentEventEvidence} from './catalog-evidence-attachment.mjs';
-import {installCatalogExposureTracking,pauseClockNow,clockManagedDriver} from './catalog-timing.mjs';
+import {prepareCatalogFixture} from './catalog-timing.mjs';
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import {createFixtureDriver} from '../../packages/test-contracts/dist/driver.js';
@@ -22,9 +22,7 @@ for(const fixture of cases) test.describe(fixture.expectedOutcome,()=>{
   await info.attach('actual-browser-runtime.json',{body:JSON.stringify(runtime.evidence),contentType:'application/json'});
   if(fixture.environment?.viewport) await page.setViewportSize(fixture.environment.viewport);
   if(fixture.environment) await page.emulateMedia({colorScheme:fixture.environment.colorMode,reducedMotion:fixture.environment.reducedMotion});
-  if(fixture.host?.fakeClock){await page.clock.install({time:new Date('2024-02-29T12:00:00.000Z')});await pauseClockNow(page);}
-  if(['toast','snackbar'].includes(fixture.componentId)) await installCatalogExposureTracking(page);
-  const original=createFixtureDriver(page,origin);const driver=fixture.host?.fakeClock?clockManagedDriver(page,original):original;
+  const driver=await prepareCatalogFixture(page,fixture,createFixtureDriver(page,origin));
   await test.step('native server and control channel health',async()=>{
     await driver.open({...fixture,framework});
     if(!fixture.host?.fakeClock)await expect(page.getByRole('status',{name:'Fixture health',exact:true})).toHaveText('ready');

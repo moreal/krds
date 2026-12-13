@@ -50,6 +50,10 @@ export async function duplicateIds(target) {
   await ensureDeep(target);
   return target.evaluate(() => { const dup = new Set(); for (const root of window.__krdsDeep.roots()) { const seen = new Set(); for (const n of root.querySelectorAll('[id]')) { if (seen.has(n.id)) dup.add(n.id); seen.add(n.id); } } return [...dup]; });
 }
+const pascal = id => id.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join('');
+const bounded = (name, flags = '') => new RegExp(`(^|[/#_-])${name}([./_-]|$)`, flags);
+const namesFamily = (id, family) => bounded(family).test(id) || bounded(pascal(family), 'i').test(id);
+const longestFamilyNamedIn = (id, families) => families.filter(family => namesFamily(id, family)).sort((a, b) => b.length - a.length)[0];
 export function moduleIdentity(entry, manifest, families) {
   assert.equal(manifest.framework, entry.framework, 'manifest framework');
   assert.equal(manifest.identity.package, entry.package, 'native package');
@@ -61,9 +65,7 @@ export function moduleIdentity(entry, manifest, families) {
   const inPackage = id => new RegExp(`(^|[#/])(\\.\\./)*packages/${dir}/`).test(id);
   const own = ids.filter(inPackage);
   assert.ok(own.length, `no ${entry.package} module compiled into ${entry.framework} artifact`);
-  const pascal = id => id.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join('');
-  const bounded = (name, flags = '') => new RegExp(`(^|[/#_-])${name}([./_-]|$)`, flags);
-  const familyOf = id => (families ?? [entry.componentId]).filter(f => bounded(f).test(id) || bounded(pascal(f), 'i').test(id)).sort((a, b) => b.length - a.length)[0];
+  const familyOf = id => longestFamilyNamedIn(id, families ?? [entry.componentId]);
   const perComponent = own.filter(id => familyOf(id) === entry.componentId);
   const bundle = own.filter(id => /(^|\/)(index(\.qwik)?\.m?js|fesm2022\/unofficial-krds-[a-z-]+\.mjs)$/.test(id) && !familyOf(id));
   assert.ok(perComponent.length || bundle.length, `no ${entry.package} module for ${entry.componentId}`);
@@ -174,12 +176,7 @@ export async function runRow({ browser, browserName, origin, entry, manifest, re
     await shot('reset');
     assert.equal(stable(row.reset), stable(row.initial), 'reset returns to initial baseline');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no page overflow');
-    if (example.excerpts?.length) {
-      await demo.getByRole('tab', { name: '코드', exact: true }).click();
-      await source.getByRole('button', { name: '전체 파일 보기' }).click();
-      await expect.poll(() => source.locator('pre code').count(), { message: 'full file opens on demand' }).toBe(display.length + 1);
-      assert.equal(await source.locator('pre code').last().textContent(), fullBytes.toString(), 'full file equals downloaded bytes');
-    }
+    if (example.excerpts?.length) await openFullFileAfterFrameChecks(demo, source, display.length, fullBytes);
     const files = new Set(manifest.files.map(f => f.path));
     const absent = entry.absentReferences ?? [];
     const network = unexpectedNetwork(log, { origin, framework: entry.framework, files, absent });
@@ -201,4 +198,10 @@ export async function runRow({ browser, browserName, origin, entry, manifest, re
     await context.close();
   }
   return row;
+}
+async function openFullFileAfterFrameChecks(demo, source, excerptCount, fullBytes) {
+  await demo.getByRole('tab', { name: '코드', exact: true }).click();
+  await source.getByRole('button', { name: '전체 파일 보기' }).click();
+  await expect.poll(() => source.locator('pre code').count(), { message: 'full file opens on demand' }).toBe(excerptCount + 1);
+  assert.equal(await source.locator('pre code').last().textContent(), fullBytes.toString(), 'full file equals downloaded bytes');
 }

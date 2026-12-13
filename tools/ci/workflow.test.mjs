@@ -7,6 +7,7 @@ import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {createManifest} from './partition.mjs';
 import {requiredJobs} from './aggregate.mjs';
+import {workerReserveMs} from './run-targets.mjs';
 import {dirname, join} from 'node:path';
 
 const workflow = readYamlFile(join(root, '.github/workflows/ci.yml'));
@@ -59,6 +60,11 @@ test('common checks explicitly cover new suites and preserve release, catalog, p
   assert.equal(artifact.if, 'always()');
 });
 
+test('job budgets keep collection time and never start a worker that cannot cover its own reserve', () => {
+  assert.equal(workflow.env.CI_COLLECTION_RESERVE_MS, String(3 * 60_000));
+  assert.equal(workflow.env.CI_WORKER_RESERVE_MS, String(workerReserveMs));
+});
+
 test('workers have independent fresh exact-SHA checkout, immutable setup and unique always artifacts', () => {
   const matrix = workflow.jobs['native-stable'].strategy;
   assert.deepEqual(matrix, {'fail-fast': false, 'max-parallel': 7, matrix: {framework: stable}});
@@ -74,8 +80,8 @@ test('workers have independent fresh exact-SHA checkout, immutable setup and uni
     const command = steps(id).find(s => s.run?.includes('tools/ci/run-targets.mjs'));
     assert.ok(command.run.includes('--manifest test-results/ci/manifest.json --worker "$CI_WORKER_ID" --budget-ms "$budget_ms"'));
     assert.match(command.run, /CI_JOB_STARTED_MS/);
-    assert.match(command.run, /180000/);
-    assert.match(command.run, /budget_ms.*-gt 60000/);
+    assert.match(command.run, /budget_ms=\$\(\( \d+ \* 60000 - elapsed_ms - CI_COLLECTION_RESERVE_MS \)\)/);
+    assert.match(command.run, /test "\$budget_ms" -gt "\$CI_WORKER_RESERVE_MS"/);
     assert.ok(command['timeout-minutes'] > 0 && command['timeout-minutes'] < timeouts[id]);
     assert.ok(!runs(id).includes('selection.mjs'));
     const browsers = steps(id).find(s => s.run?.includes('playwright install'));

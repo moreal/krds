@@ -54,6 +54,7 @@ export async function inspectWorkspace(root) {
     if (fromLayer === 'layer:app') return toLayer !== 'layer:app';
     return true;
   };
+  const docsLinksFixtureOutput = (from, to) => from.dir === 'apps/docs' && to.dir.startsWith('apps/fixture-');
   for (const entry of entries) {
     const { dir, pkg: manifest, project } = entry;
     const pathId = dir.replace(/^packages\//, '').replace(/^apps\/(?:fixture|storybook)-/, '');
@@ -78,7 +79,7 @@ export async function inspectWorkspace(root) {
     }
     for (const name of project.implicitDependencies ?? []) {
       const dependency = byProject.get(name);
-      if (dependency && dir !== 'apps/docs' && !permits(entry, dependency)) fail(`${dir}: implicit dependency boundary -> ${dependency.dir}`);
+      if (dependency && !permits(entry, dependency) && !docsLinksFixtureOutput(entry, dependency)) fail(`${dir}: implicit dependency boundary -> ${dependency.dir}`);
     }
     const framework = frameworks.get(frameworkId);
     if (dir.startsWith('apps/fixture-')) {

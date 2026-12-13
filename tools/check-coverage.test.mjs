@@ -74,6 +74,10 @@ test('rejects mismatched framework health even under a passing aggregate',()=>{
  const path='evidence/solid/raw.json',raw=read(path),changed=structuredClone(raw);const attachment=changed.suites[0].specs.find(spec=>spec.title==='solid masthead/outcome-01').tests[0].results[0].attachments[0];attachment.body=Buffer.from(JSON.stringify({healthy:true,framework:'react',fixture:{componentId:'masthead',caseId:'outcome-01'}})).toString('base64');write(path,changed);
  try{assert.ok(mutateCoverage(()=>{}).errors.some(error=>/raw native health/.test(error)));}finally{write(path,raw);}
 });
+test('rejects unreadable framework health evidence as unhealthy',()=>{
+ const path='evidence/solid/raw.json',raw=read(path),changed=structuredClone(raw);changed.suites[0].specs.find(spec=>spec.title==='solid masthead/outcome-01').tests[0].results[0].attachments[0].body=Buffer.from('{"healthy":true,').toString('base64');write(path,changed);
+ try{assert.ok(mutateCoverage(()=>{}).errors.some(error=>/raw native health/.test(error)));}finally{write(path,raw);}
+});
 test('rejects zero raw tests despite successful summary',()=>{
  const path='evidence/solid/raw.json',raw=read(path);write(path,{suites:[]});try{assert.ok(mutateCoverage(()=>{}).errors.some(error=>/zero raw executed/.test(error)));}finally{write(path,raw);}
 });

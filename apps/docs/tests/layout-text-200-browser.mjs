@@ -39,7 +39,7 @@ async function measure(page) {
       main: box('#docs-main')?.width ?? 0, selector: select?.getBoundingClientRect().width ?? 0,
       code: code && { scrollWidth: code.scrollWidth, clientWidth: code.clientWidth, overflowX: codeStyle.overflowX, tabIndex: code.tabIndex, label: code.getAttribute('aria-label') ?? '', backgroundImage: codeStyle.backgroundImage, backgroundAttachment: codeStyle.backgroundAttachment, top: code.getBoundingClientRect().top },
       frameBottom: frame?.bottom ?? null,
-      copyLines: (() => { const button = [...document.querySelectorAll('.native-demo-source .docs-code-actions button')].find(node => node.textContent.trim() === '코드 복사'); if (!button) return -1; const walker = document.createTreeWalker(button, NodeFilter.SHOW_TEXT); let node, worst = 0; while ((node = walker.nextNode())) for (const match of node.textContent.matchAll(/\S+/g)) { const lines = new Set(); for (let i = match.index; i < match.index + match[0].length; i++) { const range = document.createRange(); range.setStart(node, i); range.setEnd(node, i + 1); const rect = range.getBoundingClientRect(); if (rect.width) lines.add(Math.round(rect.top)); } worst = Math.max(worst, lines.size); } return worst; })(),
+      linesSpannedByCopyLabelWord: (() => { const button = [...document.querySelectorAll('.native-demo-source .docs-code-actions button')].find(node => node.textContent.trim() === '코드 복사'); if (!button) return -1; const walker = document.createTreeWalker(button, NodeFilter.SHOW_TEXT); let node, worst = 0; while ((node = walker.nextNode())) for (const match of node.textContent.matchAll(/\S+/g)) { const lines = new Set(); for (let i = match.index; i < match.index + match[0].length; i++) { const range = document.createRange(); range.setStart(node, i); range.setEnd(node, i + 1); const rect = range.getBoundingClientRect(); if (rect.width) lines.add(Math.round(rect.top)); } worst = Math.max(worst, lines.size); } return worst; })(),
       source: (() => { const section = document.querySelector('.native-demo-source'), link = section?.querySelector('.native-demo-download a'); return section && { section: section.getBoundingClientRect().width, link: link ? link.getBoundingClientRect().right <= innerWidth + 1 && link.getBoundingClientRect().width > 0 : false }; })(),
       offenders: offenders.filter(node => !offenders.includes(node.parentElement)).slice(0, 6).map(node => `${node.tagName.toLowerCase()}.${String(node.className).split(' ')[0]}[${node.getAttribute('data-krds-part') ?? ''}]`),
     };
@@ -99,7 +99,7 @@ try {
             check(`${label} overflowing code scrolls itself (${code.overflowX})`, () => assert.ok(['auto', 'scroll'].includes(code.overflowX)));
             check(`${label} overflowing code shows a scroll cue`, () => { assert.match(code.backgroundImage, /gradient/); assert.match(code.backgroundAttachment, /local/); });
           }
-          check(`${label} copy label word broken across ${state.copyLines} lines`, () => assert.equal(state.copyLines, 1));
+          check(`${label} copy label word broken across ${state.linesSpannedByCopyLabelWord} lines`, () => assert.equal(state.linesSpannedByCopyLabelWord, 1));
           check(`${label} source download reachable`, () => { assert.ok(state.source); assert.ok(state.source.link); });
         }
         if (text === '200' && (width === 1280 || width === 320)) await interact(page, label, name);

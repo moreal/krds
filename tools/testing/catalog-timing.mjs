@@ -1,5 +1,11 @@
 import {expect} from '@playwright/test';
 
+const frameMs=16;
+const twoFrameAcknowledgementMs=34;
+const stateUpdateFrameLimit=12;
+const fixtureOpenFrameLimit=1200;
+const catalogClockStart='2024-02-29T12:00:00.000Z';
+
 function initializeExposureTracking(){
   if(window.__catalogExposureTracking)return;
   const records={};let bridge;const observed=new WeakSet();
@@ -47,7 +53,7 @@ export async function beforeExposureDeadline(page,component,duration,margin=1){
   const shownAt=await page.evaluate(component=>window.__catalogExposureTracking.records[component].shownAt,component);
   await page.clock.pauseAt(new Date(shownAt+duration-margin));
 }
-export async function crossExposureDeadline(page){await page.clock.runFor(34);}
+export async function crossExposureDeadline(page){await page.clock.runFor(twoFrameAcknowledgementMs);}
 export async function pauseClockNow(page){
   // setFixedTime holds wall time long enough to pause at that exact public clock
   // value, without jumping forward across an old generation's pending deadline.
@@ -61,7 +67,7 @@ export async function updateTimedState(page,driver,patch){
   await pauseClockNow(page);
   let settled=false,failure;
   const pending=driver.setState(patch).then(()=>{settled=true;},error=>{failure=error;settled=true;});
-  for(let frame=0;frame<12&&!settled;frame++)await page.clock.runFor(16);
+  for(let frame=0;frame<stateUpdateFrameLimit&&!settled;frame++)await page.clock.runFor(frameMs);
   await pending;
   if(failure)throw failure;
 }
@@ -69,14 +75,20 @@ export function clockManagedDriver(page,driver){
   if(driver.catalogClockManaged)return driver;
   return {catalogClockManaged:true,open:async fixture=>{
     let settled=false,failure;const pending=driver.open(fixture).then(()=>{settled=true;},error=>{failure=error;settled=true;});
-    for(let frame=0;frame<1200&&!settled;frame++){
-      try{await page.clock.runFor(16);}catch(error){if(settled)break;if(!/context|navigation|frame/i.test(String(error)))throw error;}
+    for(let frame=0;frame<fixtureOpenFrameLimit&&!settled;frame++){
+      try{await page.clock.runFor(frameMs);}catch(error){if(settled)break;if(!/context|navigation|frame/i.test(String(error)))throw error;}
     }
     await pending;if(failure)throw failure;
   },readEvents:()=>driver.readEvents(),setState:patch=>updateTimedState(page,driver,patch)};
 }
 
 export async function visibleAfterClockAction(page,driver,locator){
-  if(driver.catalogClockManaged)await expect.poll(async()=>{await page.clock.runFor(16);return locator.isVisible();}).toBe(true);
+  if(driver.catalogClockManaged)await expect.poll(async()=>{await page.clock.runFor(frameMs);return locator.isVisible();}).toBe(true);
   else await expect(locator).toBeVisible();
+}
+
+export async function prepareCatalogFixture(page,fixture,driver){
+  if(fixture.host?.fakeClock){await page.clock.install({time:new Date(catalogClockStart)});await pauseClockNow(page);}
+  if(['toast','snackbar'].includes(fixture.componentId))await installCatalogExposureTracking(page);
+  return fixture.host?.fakeClock?clockManagedDriver(page,driver):driver;
 }

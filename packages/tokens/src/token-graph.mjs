@@ -40,3 +40,15 @@ export function normalizeTokens(source) {
 export function tokensCss(tokens) {
   return `/* Derived from KRDS kit 1.1.0; see package provenance and notices. */\n:root, :host {\n${Object.values(tokens).map((token) => `  ${token.cssName}: ${token.value.replace(/\{([^{}]+)\}/gu, (_, ref) => `var(${tokens[ref].cssName})`)};`).join('\n')}\n}\n`;
 }
+const figmaGroups = { primitive: 'primitive/value-set', 'mode-light': 'mode/light', 'mode-high-contrast': 'mode/high-contrast', 'responsive-pc': 'responsive/pc', 'responsive-mobile': 'responsive/mobile', semantic: 'semantic/value-set' };
+const isLiteral = (token) => token.references.length === 0;
+export function figmaMappings(tokens, figma) {
+  return Object.entries(tokens).map(([key, token]) => {
+    const [group, ...parts] = key.split('.');
+    const figmaKey = `${figmaGroups[group]}.${parts.join('.')}`;
+    const original = figma[figmaKey];
+    if (!original || original.type !== token.type) throw new Error(`Figma mapping mismatch: ${key}`);
+    if (isLiteral(token) && original.value !== token.value) throw new Error(`Original value drift: ${key}`);
+    return { sourceKey: key, sourceValue: token.value, sourceType: token.type, figmaKey, figmaValue: original.value, cssName: token.cssName };
+  });
+}

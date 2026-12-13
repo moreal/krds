@@ -1,4 +1,4 @@
-import { daysInMonth, formatIsoDate, parseIsoDate } from './date.js';
+import { assertValidDate, daysInMonth, formatIsoDate, parseIsoDate } from './date.js';
 import type { DateParts } from './types.js';
 
 type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
@@ -9,7 +9,7 @@ function dateParts(input: string | DateParts): DateParts {
     if (parts === null) throw new RangeError('Expected a strict Gregorian YYYY-MM-DD date.');
     return parts;
   }
-  formatIsoDate(input);
+  assertValidDate(input);
   return input;
 }
 
@@ -25,6 +25,11 @@ function ordinal(parts: DateParts): number {
 }
 
 const lastOrdinal = daysBeforeYear(10000) - 1;
+const weekdayOfFirstOrdinal: Weekday = 1;
+
+function weekdayOfOrdinal(value: number): Weekday {
+  return ((value + weekdayOfFirstOrdinal) % 7) as Weekday;
+}
 const lastMonthIndex = 9999 * 12 - 1;
 
 function fromOrdinal(value: number): string {
@@ -50,7 +55,7 @@ function assertDelta(delta: number): void {
 
 /** Sunday=0 through Saturday=6; no Date, timestamp, locale or timezone conversion. */
 export function weekday(input: string | DateParts): Weekday {
-  return ((ordinal(dateParts(input)) + 1) % 7) as Weekday;
+  return weekdayOfOrdinal(ordinal(dateParts(input)));
 }
 
 /** Return null for valid arithmetic outside years 1–9999; invalid arguments throw RangeError. */
@@ -79,7 +84,7 @@ export function calendarMonthGrid(referenceDate: string): ReadonlyArray<string |
   const reference = dateParts(referenceDate);
   const first = { year: reference.year, month: reference.month, day: 1 };
   const firstOrdinal = ordinal(first);
-  const start = firstOrdinal - (firstOrdinal + 1) % 7;
+  const start = firstOrdinal - weekdayOfOrdinal(firstOrdinal);
   return Array.from({ length: 42 }, (_, index) => {
     const value = start + index;
     return value < 0 || value > lastOrdinal ? null : fromOrdinal(value);

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeTokens } from './token-graph.mjs';
+import { figmaMappings, normalizeTokens } from './token-graph.mjs';
 const token = (value: string, type = 'color') => ({ value, type });
 test('rejects alias cycles with the complete reference chain', () => {
   assert.throws(() => normalizeTokens({ a: token('{b}'), b: token('{a}') }), /cycle: a -> b -> a/i);
@@ -19,4 +19,11 @@ test('preserves source values and aliases while resolving chained references', (
 });
 test('rejects CSS output name collisions rather than overwriting tokens', () => {
   assert.throws(() => normalizeTokens({ primitive: { a: token('#fff') }, semantic: { a: token('#000') } }), /CSS name collision/i);
+});
+test('requires literal tokens to equal the Figma value, and lets aliases keep Figma\'s own key spelling', () => {
+  const tokens = normalizeTokens({ primitive: { gray: token('#eee') }, 'mode-light': { surface: token('{primitive.gray}') } });
+  const figma = { 'primitive/value-set.gray': token('#eee'), 'mode/light.surface': token('{gray}') };
+  assert.deepEqual(figmaMappings(tokens, figma).map((mapping) => mapping.figmaValue), ['#eee', '{gray}']);
+  assert.throws(() => figmaMappings(tokens, { ...figma, 'primitive/value-set.gray': token('#fff') }), /Original value drift: primitive.gray/u);
+  assert.throws(() => figmaMappings(tokens, { ...figma, 'mode/light.surface': token('1rem', 'dimension') }), /Figma mapping mismatch: mode-light.surface/u);
 });

@@ -1,6 +1,6 @@
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { normalizeTokens, flattenTokens, tokensCss } from '../src/token-graph.mjs';
+import { normalizeTokens, flattenTokens, tokensCss, figmaMappings } from '../src/token-graph.mjs';
 const root = resolve(import.meta.dirname, '../../..');
 const dir = resolve(import.meta.dirname, '..');
 const read = async (path) => JSON.parse(await readFile(resolve(root, path), 'utf8'));
@@ -8,15 +8,7 @@ const sourcePath = 'upstream/krds/raw/kit/tokens/transformed_tokens.json';
 const figmaPath = 'upstream/krds/raw/kit/tokens/figma_token.json';
 const tokens = normalizeTokens(await read(sourcePath));
 const figma = flattenTokens(await read(figmaPath));
-const groups = { primitive: 'primitive/value-set', 'mode-light': 'mode/light', 'mode-high-contrast': 'mode/high-contrast', 'responsive-pc': 'responsive/pc', 'responsive-mobile': 'responsive/mobile', semantic: 'semantic/value-set' };
-const mappings = Object.entries(tokens).map(([key, token]) => {
-  const [group, ...parts] = key.split('.');
-  const figmaKey = `${groups[group]}.${parts.join('.')}`;
-  const original = figma[figmaKey];
-  if (!original || original.type !== token.type) throw new Error(`Figma mapping mismatch: ${key}`);
-  if (!token.references.length && original.value !== token.value) throw new Error(`Original value drift: ${key}`);
-  return { sourceKey: key, sourceValue: token.value, sourceType: token.type, figmaKey, figmaValue: original.value, cssName: token.cssName };
-});
+const mappings = figmaMappings(tokens, figma);
 const mapping = { sourcePath, figmaPath, baseline: 'krds-web-2026-10-30-kit-1.1.0-d6bb184c823e', mappings };
 await rm(resolve(dir, 'dist'), { recursive: true, force: true });
 await mkdir(resolve(dir, 'dist'), { recursive: true });

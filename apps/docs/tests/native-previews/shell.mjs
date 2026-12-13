@@ -7,8 +7,8 @@ import { exercise } from './scenarios.mjs';
 import { paintedScreenshot } from './png.mjs';
 
 export async function shellProof({ browser, browserName, origin, framework, registry, evidence, unit }) {
-  const legacy = framework === 'react' && browserName === 'chromium';
-  const dir = legacy ? evidence : resolve(evidence, 'shell', browserName, framework);
+  const keepsHistoricalEvidencePaths = framework === 'react' && browserName === 'chromium';
+  const dir = keepsHistoricalEvidencePaths ? evidence : resolve(evidence, 'shell', browserName, framework);
   await mkdir(dir, { recursive: true });
   const lines = [];
   const clipboard = browserName === 'chromium';

@@ -113,7 +113,7 @@ test('frame size messages clamp to the registry minHeight, then layout floors, a
 test('NativeDemo applies the shared clamp to the server height, each load and every size message',async()=>{
  const source=await readFile(new URL('../src/components/NativeDemo.tsx',import.meta.url),'utf8');
  assert.equal((source.match(/clampFrameHeight\(/g)??[]).length,3);
- assert.match(source,/key===sized\?value:record\.minHeight/,'a reset keeps the height on screen');
+ assert.match(source,/sameExample=example===sizedExample;setHeight\(value=>clampFrameHeight\(record,sameExample\?value:record\.minHeight\)\);sizedExample=example/,'a reset keeps the height on screen');
  assert.doesNotMatch(source,/overlay'\?640:240/);
 });
 import {excerptLabel} from '../src/demo-source-view.ts';
@@ -171,6 +171,7 @@ test('shell 320 px + 200% capture is a painted, preview-in-view gate',async()=>{
 test('runner order and hooks: full-file toggle after baselines, registry floor in shell, acceptance in visual (run 7)',async()=>{
  const row=await readFile(new URL('./native-previews/row.mjs',import.meta.url),'utf8'),shell=await readFile(new URL('./native-previews/shell.mjs',import.meta.url),'utf8'),visual=await readFile(new URL('./native-previews/visual.mjs',import.meta.url),'utf8'),scenarios=await readFile(new URL('./native-previews/scenarios.mjs',import.meta.url),'utf8');
  assert.ok(row.indexOf("'전체 파일 보기'")>row.indexOf("'reset returns to initial baseline'"),'shell control activation must follow the initial/reset baselines');
+ assert.ok(row.indexOf('openFullFileAfterFrameChecks(')>row.indexOf("'reset returns to initial baseline'"),'the full-file step runs after the frame baselines');
  assert.doesNotMatch(shell,/=== '240px'/);assert.match(shell,/frameFloor\(/);
  assert.match(visual,/acceptance: acceptance\?\.get\(entry\.acceptanceId\)/);
  assert.doesNotMatch(scenarios,/endsWith\(state\.src\)/,'no fixed loaded-image path');
@@ -235,3 +236,13 @@ test('the preview server attributes every request, served or missing, to the uni
 });
 import { createHash as createHashNode } from 'node:crypto';
 function createHashReuse(text){return createHashNode('sha256').update(text).digest('hex');}
+import { moduleIdentity } from './native-previews/row.mjs';
+test('a compiled module belongs to the longest component family its path names, so back-button is not Button',()=>{
+ const entry=component=>({framework:'react',package:'@unofficial-krds/react',packageVersion:'1.0.0',componentId:component});
+ const manifest=ids=>({framework:'react',identity:{package:'@unofficial-krds/react',version:'1.0.0',renderer:'react-dom',compiler:'vite'},modules:ids.map(id=>({id}))});
+ const modules=['packages/react/dist/components/back-button/index.js','packages/react/dist/components/button/index.js','packages/react/dist/index.js'];
+ const families=['button','back-button'];
+ assert.deepEqual(moduleIdentity(entry('button'),manifest(modules),families).componentModules,['packages/react/dist/components/button/index.js']);
+ assert.deepEqual(moduleIdentity(entry('back-button'),manifest(modules),families).componentModules,['packages/react/dist/components/back-button/index.js']);
+ assert.deepEqual(moduleIdentity(entry('button'),manifest(['packages/react/dist/components/back-button/index.js','packages/react/dist/index.js']),families).componentModules,['packages/react/dist/index.js (bundle)']);
+});

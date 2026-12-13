@@ -16,21 +16,24 @@ export function assertVerifySource({head, expectedSha, trackedChanges, untracked
   if (changedSource.length) throw new Error(`verify-candidate source differs from reviewed HEAD: ${changedSource.slice(0, 8).join(', ')}`);
 }
 
+const readHeadSha = options => git(['rev-parse', '--verify', 'HEAD^{commit}'], options);
+
+export function optionalHeadSha(options) {
+  try { return readHeadSha(options); }
+  catch { return null; }
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   assertNode();
   const phase = parsePhase(process.argv.slice(2));
-  let sourceSha;
+  const sourceSha = phase === 'verify-candidate' ? readHeadSha() : optionalHeadSha();
   if (phase === 'verify-candidate') {
-    sourceSha = git(['rev-parse', '--verify', 'HEAD^{commit}']);
     assertVerifySource({
       head: sourceSha,
       expectedSha: process.env.KRDS_RELEASE_SOURCE_SHA,
       trackedChanges: git(['diff', '--name-only', '--no-ext-diff', '-z', sourceSha]).split('\0').filter(Boolean),
       untrackedFiles: git(['ls-files', '--others', '--exclude-standard', '-z']).split('\0').filter(Boolean),
     });
-  } else {
-    try { sourceSha = git(['rev-parse', '--verify', 'HEAD^{commit}']); }
-    catch { sourceSha = null; }
   }
   command(process.execPath, ['tools/ci/check-release-config.mjs', phase === 'verify-candidate' ? '--expect-initial-candidate' : '--expect-initial-source'], {stdio: 'inherit'});
   writeJson('test-results/ci/release-phase.json', {phase, status: 'phase-entry-checked', sourceSha, candidateAcceptanceRequested: phase === 'verify-candidate', publicationAuthorized: false});

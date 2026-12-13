@@ -98,7 +98,9 @@ jobs:
             node tools/yarn.mjs exec node tools/docs-previews/ci-artifact.mjs restore --framework "$framework" --from "test-results/docs-previews/docs-preview-$framework" --revision "$GITHUB_SHA"
           done
       - name: Build documentation and native package prerequisites
-        run: node tools/yarn.mjs exec nx run-many -t build --projects=krds-contracts,krds-tokens,krds-styles,krds-fonts,krds-react,krds-solid,krds-svelte,krds-vue,krds-angular,krds-lit,krds-qwik
+        run: |
+          projects=$(node tools/yarn.mjs exec node tools/docs-previews/package-prerequisites.mjs)
+          node tools/yarn.mjs exec nx run-many -t build --projects="$projects"
       - name: Assemble previews and build documentation (no native rebuild)
         run: node tools/yarn.mjs exec nx run krds-docs:build --exclude-task-dependencies
       - name: Validate Astro and Solid types, references, previews, downloads and rights

@@ -12,7 +12,7 @@ export function command(binary, args, options = {}) {
   return result.stdout?.trim() ?? '';
 }
 export const yarn = (args, options) => command(process.execPath, ['tools/yarn.mjs', ...args], options);
-export const git = args => command('git', ['-c', 'core.fsmonitor=false', ...args]);
+export const git = (args, options) => command('git', ['-c', 'core.fsmonitor=false', ...args], options);
 export function writeJson(path, value) {
   const destination = resolve(root, path);
   mkdirSync(resolve(destination, '..'), {recursive: true});

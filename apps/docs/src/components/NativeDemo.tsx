@@ -15,7 +15,7 @@ export function NativeDemo(props:{componentId:string;demos:NativeDemoRecord[]}) 
  const [selection,setSelection]=createSignal(untrack(()=>resolveDemoSelection({records:props.demos})));
  const [mounted,setMounted]=createSignal(false),[generation,setGeneration]=createSignal(0),[status,setStatus]=createSignal('미리보기를 준비하고 있습니다.');
  const [nearViewport,setNearViewport]=createSignal(false),[view,setView]=createSignal('preview');
- const first=untrack(selection);let sized='';
+ const first=untrack(selection);let sizedExample='';
  const [height,setHeight]=createSignal(clampFrameHeight(first,first.minHeight)),[url,setUrl]=createSignal('');
  let region:HTMLElement|undefined;let frame:HTMLIFrameElement|undefined;let exit:HTMLDivElement|undefined;
  let current:PreviewIdentity|undefined;let timer:ReturnType<typeof setTimeout>|undefined;
@@ -41,7 +41,7 @@ export function NativeDemo(props:{componentId:string;demos:NativeDemoRecord[]}) 
   if(!ready)return;
   current={version:1,framework:record.framework,componentId:record.componentId,exampleId:record.exampleId,token:crypto.randomUUID().replaceAll('-','')};
   const target=new URL(record.entryUrl,location.origin);for(const [key,value]of Object.entries(current))target.searchParams.set(key,String(value));
-  const key=`${record.framework}/${record.exampleId}`;setHeight(value=>clampFrameHeight(record,key===sized?value:record.minHeight));sized=key;setStatus('미리보기를 불러오는 중입니다.');setUrl(target.href);
+  const example=`${record.framework}/${record.exampleId}`,sameExample=example===sizedExample;setHeight(value=>clampFrameHeight(record,sameExample?value:record.minHeight));sizedExample=example;setStatus('미리보기를 불러오는 중입니다.');setUrl(target.href);
   timer=setTimeout(()=>setStatus('15초 안에 응답하지 않았습니다. 다시 시도해 주세요.'),15000);
  });
  onCleanup(()=>{clearTimeout(timer);current=undefined;});

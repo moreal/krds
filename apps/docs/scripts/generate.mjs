@@ -4,26 +4,35 @@ import { dirname, resolve, relative, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import ts from 'typescript';
+import { slugify } from './slugify.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const site = resolve(root, 'apps/docs');
 const read = path => readFile(resolve(root, path), 'utf8');
 const json = async path => JSON.parse(await read(path));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
-const write = async (path, text) => { await mkdir(dirname(path), { recursive: true }); await writeFile(path, text); };
+const outputs = new Map();
+const staleOutputs = [];
+const emit = (path, text) => outputs.set(path, text);
 const sourceLinks = new Set();
 const referenceOnlySources = new Map();
-const link = (path, label = path) => {
+const hashesThisSite = new Map([['upstream/krds/manifest.json', { download: 'catalog/components.json', label: '컴포넌트 출처 기록' }]]);
+const linkTarget = path => {
   const file = path.replace(/:\d+$/, '');
-  if (file === 'upstream/krds/manifest.json') {
-    sourceLinks.add('catalog/components.json');
-    return '[컴포넌트 출처 기록](/sources/catalog/components.json.txt)';
-  }
-  if (referenceOnlySources.has(file)) return `[${label}](${referenceOnlySources.get(file)})`;
+  if (hashesThisSite.has(file)) return hashesThisSite.get(file);
+  if (referenceOnlySources.has(file)) return { href: referenceOnlySources.get(file) };
   if (file.endsWith('.html') && !file.startsWith('LICENSES/')) throw new Error(`Raw HTML requires a reference-only URL mapping: ${file}`);
-  sourceLinks.add(file);
-  return `[${label}](/sources/${file}.txt)`;
+  return { download: file };
 };
+const publish = path => { const { download } = linkTarget(path); if (download) sourceLinks.add(download); };
+const link = (path, label = path) => {
+  const target = linkTarget(path);
+  publish(path);
+  return `[${target.label ?? label}](${target.href ?? `/sources/${target.download}.txt`})`;
+};
+const markdownLink = /\[([^\]]+)\]\(([^)]+)\)/g;
+const isWebOrAnchor = target => /^(?:https?:|#)/.test(target);
+const localLinkTargets = text => [...text.matchAll(markdownLink)].map(([, , target]) => target).filter(target => !isWebOrAnchor(target));
 const code = (text, language = 'ts') => `\n\`\`\`${language}\n${text.trim()}\n\`\`\`\n`;
 const safeProse = text => text.split(/(`[^`]*`)/g).map((part, index) => index % 2 ? part : part.replaceAll('<', '&lt;')).join('');
 const sourceInputs = new Map();
@@ -106,7 +115,7 @@ const partVocabulary = (await trackedJson('packages/styles/src/parts.json')).com
 const manifests = new Map();
 for (const framework of frameworks) manifests.set(framework.id, await trackedJson(`packages/${framework.id}/package.json`));
 const prettyPeers = manifest => Object.entries(manifest.peerDependencies ?? {}).map(([name, version]) => `\`${name}@${version}\``).join('<br>') || '선언된 런타임 피어 없음';
-const selectedSpecAnchors = new Set([
+const specSectionsVitePressPagesRepublished = new Set([
   'asset-integration-and-composition-completion', 'calendar-integration', 'dismissal-and-focus-policy',
   'editing-commits-and-notifications', 'focus-and-activation-policy', 'form-states-and-acceptance',
   'form-structure-and-acceptance', 'forms-reset-and-composition', 'keyboard-and-accessibility',
@@ -114,7 +123,6 @@ const selectedSpecAnchors = new Set([
   'official-requirements', 'plain-semantic-api', 'project-api-and-defaults', 'responsive-mobile-requirements',
   'stable-parts-and-states', 'structure-and-acceptance', 'translation-and-accessible-feedback', 'view-and-date-interaction',
 ]);
-const slugify = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[\u0000-\u001f]/g, '').replace(/[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'“”‘’<>,.?/]+/g, '-').replace(/-{2,}/g, '-').replace(/^-+|-+$/g, '').replace(/^(\d)/, '_$1').toLowerCase();
 const anchorPattern = /^[A-Za-z0-9_][A-Za-z0-9_\-.]*$/;
 const specSections = (spec, path) => spec.split(/^## /m).slice(1).map(section => {
   const line = section.split('\n')[0].trimEnd();
@@ -125,28 +133,33 @@ const specSections = (spec, path) => spec.split(/^## /m).slice(1).map(section =>
 const docPages = [];
 for (const group of ['getting-started', 'legal']) {
   const directory = resolve(root, 'docs', group);
-  await rm(resolve(site, group), { recursive: true, force: true });
+  staleOutputs.push(resolve(site, group));
   for (const name of (await readdir(directory)).sort()) if (name.endsWith('.md')) {
     const path = `docs/${group}/${name}`;
     const content = (await trackedRead(path)).replaceAll(/\[([^\]]+)\]\(https:\/\/github\.com\/moreal\/krds\/blob\/main\/([^)]+)\)/g, (all, label, sourcePath) => link(sourcePath, label));
-    await write(resolve(site, group, name), content);
+    emit(resolve(site, group, name), content);
     docPages.push(path);
   }
 }
 for (const name of ['README.md', 'native-handoff.md', 'sources.md']) {
   const path = `docs/patterns/${name}`;
   if (!existsSync(resolve(root, path))) continue;
-  let content = await trackedRead(path);
-  content = safeProse(content.replaceAll(/\[([^\]]+)\]\(([^)]+)\)/g, (all, label, target) => {
-    if (/^(?:https?:|#)/.test(target)) return all;
-    const destination = relative(root, resolve(root, dirname(path), target));
-    if (/^docs\/patterns\/[^/]+\.md$/.test(destination)) return `[${label}](/patterns/${destination.endsWith('/README.md') ? '' : destination.split('/').at(-1).replace(/\.md$/, '')})`;
-    return link(destination, label);
+  const markdown = await trackedRead(path);
+  const destinationOf = target => relative(root, resolve(root, dirname(path), target));
+  const patternPage = destination => /^docs\/patterns\/[^/]+\.md$/.test(destination) ? `/patterns/${destination.endsWith('/README.md') ? '' : destination.split('/').at(-1).replace(/\.md$/, '')}` : undefined;
+  if (name === 'native-handoff.md') {
+    for (const destination of localLinkTargets(markdown).map(destinationOf)) if (!patternPage(destination)) publish(destination);
+    staleOutputs.push(resolve(site, 'patterns', name));
+    continue;
+  }
+  const content = safeProse(markdown.replaceAll(markdownLink, (all, label, target) => {
+    if (isWebOrAnchor(target)) return all;
+    const destination = destinationOf(target);
+    const page = patternPage(destination);
+    return page === undefined ? link(destination, label) : `[${label}](${page})`;
   }));
-  if (name === 'native-handoff.md') { await rm(resolve(site, 'patterns', name), { force: true }); continue; }
-  await write(resolve(site, 'patterns', name === 'README.md' ? 'index.md' : name), name === 'sources.md' ? content + '\n\n> 보존된 공식 원본 HTML은 이 사이트로 배포하지 않습니다. 위 공식 링크가 1차 출처입니다.\n' : content);
+  emit(resolve(site, 'patterns', name === 'README.md' ? 'index.md' : name), name === 'sources.md' ? content + '\n\n> 보존된 공식 원본 HTML은 이 사이트로 배포하지 않습니다. 위 공식 링크가 1차 출처입니다.\n' : content);
 }
-await mkdir(resolve(site, 'components'), { recursive: true });
 let index = '# 컴포넌트 목록 {#component-catalog}\n\nKRDS 웹 컴포넌트 54개입니다. 검색(Ctrl/Cmd+K)으로 영문 이름, 한국어 이름, API, 키보드 안내를 찾을 수 있습니다. 스플래시 화면(Splash screen)은 플랫폼 전용이라 제외합니다.\n\n컴포넌트 페이지마다 React, SolidJS, Svelte, Vue, Angular, Lit, Qwik 예제를 직접 실행하고 코드를 볼 수 있습니다.\n\n| 컴포넌트 | 한국어 이름 |\n| --- | --- |\n';
 const exampleRegistryPath = 'apps/docs/example-evidence.json';
 const exampleRegistry = existsSync(resolve(root, exampleRegistryPath)) ? await trackedJson(exampleRegistryPath) : { examples: [] };
@@ -172,13 +185,12 @@ for (const framework of coverage.stableFrameworks) {
   const mapped = new Set(exampleEvidence.filter(example => example.framework === framework).flatMap(example => example.componentIds));
   if (mapped.size !== web.length || web.some(component => !mapped.has(component.id))) throw new Error(`Incomplete ${framework} public compiler checkpoint mapping`);
 }
-await rm(resolve(site, 'compatibility'), { recursive: true, force: true });
-for (const directory of ['components', 'examples', 'public/sources']) await rm(resolve(site, directory), { recursive: true, force: true });
+for (const directory of ['compatibility', 'components', 'examples', 'public/sources']) staleOutputs.push(resolve(site, directory));
 for (const component of web) {
   const officialSource = await trackedRead(component.source.localPath);
   if (hash(officialSource) !== component.source.sha256) throw new Error(`Frozen KRDS source changed: ${component.source.localPath}`);
   const spec = await trackedRead(component.specPath);
-  const selected = specSections(spec, component.specPath).filter(section => selectedSpecAnchors.has(section.anchor));
+  const republished = specSections(spec, component.specPath).filter(section => specSectionsVitePressPagesRepublished.has(section.anchor));
   const contract = semanticContract(component.exportName);
   index += `| [${component.nameEn}](./${component.id}) | ${component.nameKo} |\n`;
   const titleAnchor = slugify(component.nameEn);
@@ -211,14 +223,14 @@ for (const component of web) {
   const vocabulary = partVocabulary[component.id];
   if (vocabulary?.parts.length) page += `\n## 스타일링 {#styling}\n\n\`@unofficial-krds/styles/${component.id}.css\`를 가져옵니다. 각 부분에는 \`data-krds-part\` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 \`data-krds-state\`에 공백으로 구분해 담깁니다.\n\n| 파트 | 상태 값 |\n| --- | --- |\n${vocabulary.parts.map(part => `| \`${part}\` | ${(vocabulary.states[part] ?? []).map(state => `\`${state}\``).join(', ') || '없음'} |\n`).join('')}\n\`\`\`css\n[data-krds-component="${component.id}"][data-krds-part="${vocabulary.parts[0]}"] { /* ... */ }\n\`\`\`\n`;
   page += `\n## 참고 {#references}\n\n- [KRDS 공식 안내](${component.canonicalUrl})\n- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/)를 따릅니다.\n`;
-  link(component.specPath);
-  for (const section of selected) section.body.replaceAll(/\[([^\]]+)\]\(([^)]+)\)/g, (all, label, path) => /^(?:https?:|#)/.test(path) ? all : link(relative(root, resolve(root, 'specs/components', path)), label));
-  for (const path of ['packages/contracts/src/types.ts', 'catalog/components.json']) sourceLinks.add(path);
-  await write(resolve(site, 'components', `${component.id}.md`), page);
-  await write(resolve(root, 'docs/components', `${component.id}.md`), page.replaceAll('../compatibility/', '../compatibility/README.md').replaceAll('../legal/', '../legal/index.md'));
+  publish(component.specPath);
+  for (const section of republished) for (const target of localLinkTargets(section.body)) publish(relative(root, resolve(root, 'specs/components', target)));
+  for (const path of ['packages/contracts/src/types.ts', 'catalog/components.json']) publish(path);
+  emit(resolve(site, 'components', `${component.id}.md`), page);
+  emit(resolve(root, 'docs/components', `${component.id}.md`), page.replaceAll('../compatibility/', '../compatibility/README.md').replaceAll('../legal/', '../legal/index.md'));
 }
-await write(resolve(site, 'components/index.md'), index);
-await write(resolve(root, 'docs/components/README.md'), index);
+emit(resolve(site, 'components/index.md'), index);
+emit(resolve(root, 'docs/components/README.md'), index);
 let matrix = '# 프레임워크 호환성 {#framework-compatibility}\n\n프레임워크마다 패키지가 따로 있습니다. 앱에는 피어 의존성 범위 안의 프레임워크가 있어야 합니다. 패키지는 아직 npm에 게시하지 않았으므로 [설치하기](../getting-started/installation)를 따라 설치합니다.\n\n| 프레임워크 | 패키지 | 피어 의존성 | 테스트한 버전 |\n| --- | --- | --- | --- |\n';
 for (const framework of frameworks) {
   const manifest = manifests.get(framework.id);
@@ -226,25 +238,27 @@ for (const framework of frameworks) {
   matrix += `| ${frameworkLabel[framework.id]} | \`${manifest.name}@${manifest.version}\` | ${prettyPeers(manifest)} | ${tested || '—'} |\n`;
 }
 matrix += `\n${await trackedRead('docs/compatibility/framework-usage.md')}`;
-await write(resolve(site, 'compatibility/index.md'), matrix);
-await write(resolve(root, 'docs/compatibility/README.md'), matrix);
+emit(resolve(site, 'compatibility/index.md'), matrix);
+emit(resolve(root, 'docs/compatibility/README.md'), matrix);
 for (const framework of frameworks) {
   const compatibilityPath = `docs/compatibility/${framework.id}.md`;
   const registered = exampleEvidence.filter(example => example.framework === framework.id);
-  link(`packages/${framework.id}/package.json`); if (existsSync(resolve(root, compatibilityPath))) link(compatibilityPath);
-  for (const example of registered) link(example.sourcePath);
-  for (const name of ['CatalogExample.tsx','catalog-examples.tsx','examples.tsx','DocsConsumer.svelte','CatalogExamples.vue','ConsumerExample.vue','full-catalog.ts','fixture-app.ts','main.tsx']) { const path = `apps/fixture-${framework.id}/src/${name}`; if (existsSync(resolve(root, path))) link(path); }
+  publish(`packages/${framework.id}/package.json`); if (existsSync(resolve(root, compatibilityPath))) publish(compatibilityPath);
+  for (const example of registered) publish(example.sourcePath);
+  for (const name of ['CatalogExample.tsx','catalog-examples.tsx','examples.tsx','DocsConsumer.svelte','CatalogExamples.vue','ConsumerExample.vue','full-catalog.ts','fixture-app.ts','main.tsx']) { const path = `apps/fixture-${framework.id}/src/${name}`; if (existsSync(resolve(root, path))) publish(path); }
 }
 const artifactCheckpointPath = 'apps/docs/artifact-checkpoint.json';
 const artifactCheckpoint = await trackedJson(artifactCheckpointPath);
 if (artifactCheckpoint.schemaVersion !== 1 || artifactCheckpoint.kind !== 'historical-artifact-checkpoint' || artifactCheckpoint.currentCandidate !== false || artifactCheckpoint.publicationAuthorized !== false || !Array.isArray(artifactCheckpoint.inventories)) throw new Error('Invalid historical artifact checkpoint scope');
 const artifactEvidence = artifactCheckpoint.inventories;
-for (const path of frozenDeclarations.keys()) sourceLinks.add(path);
+for (const path of frozenDeclarations.keys()) publish(path);
 const distributedSources = [];
 for (const path of sourceLinks) {
   const source = frozenDeclarations.get(path) ?? await trackedRead(path);
-  await write(resolve(site, 'public/sources', `${path}.txt`), source);
+  emit(resolve(site, 'public/sources', `${path}.txt`), source);
   distributedSources.push({ sourcePath: path, outputPath: `sources/${path}.txt`, bytes: Buffer.byteLength(source), sha256: hash(source) });
 }
-await write(resolve(site, 'public/docs-metadata.json'), JSON.stringify({ schemaVersion: 1, runKind: 'local-documentation-checkpoint', globalCandidate: false, baseline: catalog.krdsBaselineId, webEntryCount: web.length, stableFrameworks: coverage.stableFrameworks, examples: exampleEvidence, artifactEvidence, distributedSources, referenceOnlySources: [...referenceOnlySources].map(([sourcePath, url]) => ({ sourcePath, url })), sourceInputs: [...sourceInputs.values()] }, null, 2) + '\n');
+emit(resolve(site, 'public/docs-metadata.json'), JSON.stringify({ schemaVersion: 1, runKind: 'local-documentation-checkpoint', globalCandidate: false, baseline: catalog.krdsBaselineId, webEntryCount: web.length, stableFrameworks: coverage.stableFrameworks, examples: exampleEvidence, artifactEvidence, distributedSources, referenceOnlySources: [...referenceOnlySources].map(([sourcePath, url]) => ({ sourcePath, url })), sourceInputs: [...sourceInputs.values()] }, null, 2) + '\n');
+for (const path of staleOutputs) await rm(path, { recursive: true, force: true });
+for (const [path, text] of outputs) { await mkdir(dirname(path), { recursive: true }); await writeFile(path, text); }
 console.log(`Generated ${web.length} component pages, ${frameworks.length} native profiles, ${exampleEvidence.length} registered compiler examples.`);

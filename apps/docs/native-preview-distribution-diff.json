@@ -1,57 +1,8 @@
 {
   "schemaVersion": 1,
-  "added": [
-    {
-      "destination": "apps/docs/dist/previews/lit/assets/index-BCU63XVC.js",
-      "framework": "lit",
-      "path": "assets/index-BCU63XVC.js",
-      "sha256": "a56b11fc2dfd9775d01d8135df5bc29e691262ba137afa6fe25ecd0428c48a56",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/public/previews/lit/assets/index-BCU63XVC.js",
-      "framework": "lit",
-      "path": "assets/index-BCU63XVC.js",
-      "sha256": "a56b11fc2dfd9775d01d8135df5bc29e691262ba137afa6fe25ecd0428c48a56",
-      "rights": "compiled-code"
-    }
-  ],
-  "removed": [
-    {
-      "destination": "apps/docs/dist/previews/lit/assets/index-Blb9wxcT.js",
-      "framework": "lit",
-      "path": "assets/index-Blb9wxcT.js",
-      "sha256": "180a6e816eccc517c16328dd48e0a4f4f4f2cbb0596875fc6ab67f80c59b8e5e",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/public/previews/lit/assets/index-Blb9wxcT.js",
-      "framework": "lit",
-      "path": "assets/index-Blb9wxcT.js",
-      "sha256": "180a6e816eccc517c16328dd48e0a4f4f4f2cbb0596875fc6ab67f80c59b8e5e",
-      "rights": "compiled-code"
-    }
-  ],
-  "changed": [
-    {
-      "destination": "apps/docs/dist/previews/lit/index.html",
-      "framework": "lit",
-      "path": "index.html",
-      "before": "d274765c22b24b54b5758654f3d02b3e4407603a6f9a214a4322fd1292264726",
-      "after": "7b259b83546e21d879823afe2bccf24ac65dade2e66c1305fea6a71d2e1365a8",
-      "rightsBefore": "compiled-code",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/public/previews/lit/index.html",
-      "framework": "lit",
-      "path": "index.html",
-      "before": "d274765c22b24b54b5758654f3d02b3e4407603a6f9a214a4322fd1292264726",
-      "after": "7b259b83546e21d879823afe2bccf24ac65dade2e66c1305fea6a71d2e1365a8",
-      "rightsBefore": "compiled-code",
-      "rights": "compiled-code"
-    }
-  ],
+  "added": [],
+  "removed": [],
+  "changed": [],
   "dependencies": {
     "added": [],
     "removed": []

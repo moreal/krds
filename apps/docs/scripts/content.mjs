@@ -1,16 +1,14 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { resolve, relative } from 'node:path';
 import { marked } from 'marked';
-/** @typedef {import('../src/content.ts').DocInline} DocInline */
-/** @typedef {import('../src/content.ts').DocBlock} DocBlock */
 /** @typedef {import('../src/content.ts').DocPage} DocPage */
 const excluded = new Set(['node_modules', 'dist', 'src', 'public', '.astro', '.vitepress', 'tests', 'compiler-checkpoints']);
 import { docUrl, decodeEntities as decode } from '../src/urls.ts';
 import { highlight } from './highlight.mjs';
+import { slugify } from './slugify.mjs';
 import { unsectioned } from '../src/search.ts';
 export { docUrl } from '../src/urls.ts';
-/** Exact VitePress 1.6.4 default slug algorithm, without a runtime VitePress dependency. */
-export const slugify = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[\u0000-\u001f]/g, '').replace(/[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'“”‘’<>,.?/]+/g, '-').replace(/-{2,}/g, '-').replace(/^-+|-+$/g, '').replace(/^(\d)/, '_$1').toLowerCase();
+export { slugify };
 export const inlineText = nodes => nodes.map(node => node.type === 'break' ? '\n' : 'value' in node ? node.value : inlineText(node.children)).join('');
 const blockText = blocks => blocks.map(block => block.type === 'paragraph' || block.type === 'heading' ? inlineText(block.children) : block.type === 'code' ? block.value : block.type === 'list' ? block.items.map(item => blockText(item.blocks)).join('\n') : block.type === 'table' ? [...block.headers, ...block.rows.flat()].map(inlineText).join(' ') : block.type === 'quote' ? blockText(block.blocks) : block.type === 'cards' ? block.items.map(item => `${item.title} ${item.subtitle} ${item.description}`).join('\n') : '').join('\n');
 /** @returns {DocPage} */
@@ -101,8 +99,10 @@ export async function buildPages(root) {
  for(const page of pages){const group=navigation.find(item=>item.children?.some(child=>child.id===page.currentId));const siblings=group?.children??[];const index=siblings.findIndex(child=>child.id===page.currentId);const nav=p=>p;page.breadcrumbs=[{id:'home',label:'홈',href:'/krds/'},...(group?[{id:group.id,label:group.label,href:group.href}]:[])];if(index>0)page.previous=nav(siblings[index-1]);if(index>=0&&index<siblings.length-1)page.next=nav(siblings[index+1]);}
  return pages;
 }
-/** @returns {import('../src/content.ts').SearchRecord[]} */
-/** @param {Map<string,string[]>} aliases */
+/**
+ * @param {Map<string,string[]>} aliases
+ * @returns {import('../src/content.ts').SearchRecord[]}
+ */
 export function buildSearchRecords(pages,aliases=new Map()) {
  return pages.flatMap(page=>{
   const common={title:page.title,aliases:aliases.get(page.sourcePath)??[],section:sections.find(([id])=>page.sourcePath?.startsWith(id+'/'))?.[1]??unsectioned,lang:page.lang};

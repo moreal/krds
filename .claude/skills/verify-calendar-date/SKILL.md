@@ -41,8 +41,8 @@ Not covered:
 
 | File | Functions |
 | --- | --- |
-| `packages/contracts/src/date.ts` | `parseIsoDate`, `formatIsoDate`, `daysInMonth`, and the private `validDate` |
-| `packages/contracts/src/calendar-date.ts` | `weekday`, `addDays`, `addMonths`, `calendarMonthGrid`, and the private `ordinal`, `fromOrdinal`, `daysBeforeYear`, `dateParts` |
+| `packages/contracts/src/date.ts` | `parseIsoDate`, `formatIsoDate`, `assertValidDate`, `daysInMonth`, and the private `validDate` |
+| `packages/contracts/src/calendar-date.ts` | `weekday`, `addDays`, `addMonths`, `calendarMonthGrid`, and the private `ordinal`, `fromOrdinal`, `daysBeforeYear`, `dateParts`, `weekdayOfOrdinal` |
 
 Last confirmed in step with the code at commit `7a3ef4aeac8d74d8c7d28b2090574179b5f98faa`.
 
