@@ -2,17 +2,17 @@ import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { dirname, relative, resolve } from 'node:path';
 import { exercise } from './scenarios.mjs';
-import { READY, scenarioKey } from './row.mjs';
+import { READY, scenarioKey, traced } from './row.mjs';
 
 /**
  * Audit captures at 1440×1000 and 390×1000: page top, preview area (initial) and preview
  * area at the changed state. Automated assertions here only guard against obviously broken
  * captures; the screenshots still require human/agent visual inspection.
  */
-export async function captureVisual({ browser, browserName, origin, entry, evidence, site, acceptance }) {
+export async function captureVisual({ browser, browserName, origin, entry, evidence, site, acceptance, unit }) {
   const out = { framework: entry.framework, componentId: entry.componentId, exampleId: entry.exampleId, browser: browserName, screenshots: {}, status: 'failed' };
   for (const width of [1440, 390]) {
-    const context = await browser.newContext({ viewport: { width, height: 1000 } });
+    const context = await browser.newContext({ viewport: { width, height: 1000 }, ...traced(unit) });
     const page = await context.newPage();
     page.setDefaultTimeout(10000);
     const errors = [];
@@ -59,8 +59,8 @@ export async function captureVisual({ browser, browserName, origin, entry, evide
 }
 
 /** Docs page at 200 % text and 1280×1000: top and preview area (the earlier page-overflow finding). */
-export async function captureText200({ browser, browserName, origin, framework, componentId, evidence, site }) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
+export async function captureText200({ browser, browserName, origin, framework, componentId, evidence, site, unit }) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 1000 }, ...traced(unit) });
   const page = await context.newPage();
   const out = { framework, componentId, browser: browserName, screenshots: {} };
   try {

@@ -188,9 +188,19 @@ test('Pages workflow builds preview artifacts in parallel, assembles them in a s
  assert.doesNotMatch(build, /playwright install|test:browser|test:previews:browser/);
  assert.match(browser, /needs: build/);
  assert.match(browser, /fail-fast: false/);
- for (const [check, browsers, script] of [['site', 'chromium webkit', 'test:browser'], ['previews-chromium', 'chromium', 'test:previews:browser'], ['previews-webkit', 'webkit', 'test:previews:browser:webkit']]) {
+ for (const [check, browsers, script] of [['site', 'chromium webkit', 'test:browser'], ['previews-chromium', 'chromium', 'test:previews:browser --reuse test-results/native-previews-ledger/chromium.json\n            ledger: true'], ['previews-webkit', 'webkit', 'test:previews:browser:webkit --reuse test-results/native-previews-ledger/webkit.json\n            ledger: true']]) {
   assert.ok(browser.includes(`- check: ${check}\n            browsers: ${browsers}\n            command: node tools/yarn.mjs workspace @unofficial-krds/docs ${script}\n`), check);
  }
+ // Preview checks reuse earlier passing results from a ledger kept in the Actions cache: restored
+ // from the newest one, saved under this run's own key even when the check fails, and skipped
+ // entirely for a requested full run. The site check has no ledger.
+ const ledgerKey = 'key: docs-preview-results-${{ matrix.check }}-${{ github.run_id }}-${{ github.run_attempt }}\n';
+ assert.equal(browser.split(ledgerKey).length, 3, 'restore and save share one run-specific key');
+ assert.match(browser, /if: \$\{\{ matrix\.ledger && !inputs\.full-browser-checks \}\}\n\s+uses: actions\/cache\/restore@v4/);
+ assert.match(browser, /restore-keys: docs-preview-results-\$\{\{ matrix\.check \}\}-\n/);
+ assert.match(browser, /if: \$\{\{ always\(\) && matrix\.ledger && hashFiles\('apps\/docs\/test-results\/native-previews-ledger\/\*\.json'\) != '' \}\}\n\s+uses: actions\/cache\/save@v4/);
+ assert.ok(browser.indexOf('actions/cache/restore@v4') < browser.indexOf('run: ${{ matrix.command }}') && browser.indexOf('run: ${{ matrix.command }}') < browser.indexOf('actions/cache/save@v4'));
+ assert.match(workflow, /full-browser-checks:\n\s+description: [^\n]+\n\s+type: boolean\n\s+default: false/);
  assert.match(browser, /name: github-pages\n\s+path: test-results\/pages-artifact/);
  assert.match(browser, /tar -xf test-results\/pages-artifact\/artifact\.tar -C apps\/docs\/dist/);
  assert.match(browser, /playwright install --with-deps \$\{\{ matrix\.browsers \}\}/);

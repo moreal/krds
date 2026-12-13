@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      full-browser-checks:
+        description: Run every native preview check again instead of reusing earlier passing results
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -138,10 +143,12 @@ jobs:
             command: node tools/yarn.mjs workspace @unofficial-krds/docs test:browser
           - check: previews-chromium
             browsers: chromium
-            command: node tools/yarn.mjs workspace @unofficial-krds/docs test:previews:browser
+            command: node tools/yarn.mjs workspace @unofficial-krds/docs test:previews:browser --reuse test-results/native-previews-ledger/chromium.json
+            ledger: true
           - check: previews-webkit
             browsers: webkit
-            command: node tools/yarn.mjs workspace @unofficial-krds/docs test:previews:browser:webkit
+            command: node tools/yarn.mjs workspace @unofficial-krds/docs test:previews:browser:webkit --reuse test-results/native-previews-ledger/webkit.json
+            ledger: true
     steps:
       - name: Set portable browser cache
         run: echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/krds-playwright-1.64.1" >> "$GITHUB_ENV"
@@ -172,8 +179,24 @@ jobs:
           tar -xf test-results/pages-artifact/artifact.tar -C apps/docs/dist
       - name: Install the browser builds this check uses
         run: node tools/yarn.mjs workspace @unofficial-krds/docs exec playwright install --with-deps ${{ matrix.browsers }}
+      # A preview check that passed is not run again while everything it read is byte-identical
+      # (apps/docs/tests/native-previews/reuse.mjs). The ledger of passing results travels between
+      # runs in the Actions cache; without one, or when a full run is requested, every check runs.
+      - name: Restore earlier passing preview results
+        if: ${{ matrix.ledger && !inputs.full-browser-checks }}
+        uses: actions/cache/restore@v4
+        with:
+          path: apps/docs/test-results/native-previews-ledger
+          key: docs-preview-results-${{ matrix.check }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: docs-preview-results-${{ matrix.check }}-
       - name: Check the prefixed site or native previews
         run: ${{ matrix.command }}
+      - name: Keep this run's passing preview results
+        if: ${{ always() && matrix.ledger && hashFiles('apps/docs/test-results/native-previews-ledger/*.json') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: apps/docs/test-results/native-previews-ledger
+          key: docs-preview-results-${{ matrix.check }}-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

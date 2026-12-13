@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
-import { READY, expectedSourceDisplay, frameFloor } from './row.mjs';
+import { READY, expectedSourceDisplay, frameFloor, traced } from './row.mjs';
 import { exercise } from './scenarios.mjs';
 import { paintedScreenshot } from './png.mjs';
 
@@ -12,13 +12,13 @@ import { paintedScreenshot } from './png.mjs';
  * focus, copy/download fidelity, 1440/390/320 widths, 200% text and the no-JS source.
  * React in Chromium keeps the historical evidence filenames.
  */
-export async function shellProof({ browser, browserName, origin, framework, registry, evidence }) {
+export async function shellProof({ browser, browserName, origin, framework, registry, evidence, unit }) {
   const legacy = framework === 'react' && browserName === 'chromium';
   const dir = legacy ? evidence : resolve(evidence, 'shell', browserName, framework);
   await mkdir(dir, { recursive: true });
   const lines = [];
   const clipboard = browserName === 'chromium';
-  const context = await browser.newContext(clipboard ? { permissions: ['clipboard-read', 'clipboard-write'] } : {});
+  const context = await browser.newContext({ ...traced(unit), ...(clipboard ? { permissions: ['clipboard-read', 'clipboard-write'] } : {}) });
   try {
     const page = await context.newPage(); const errors = []; page.on('pageerror', error => errors.push(error.message));
     const ready = p => p.locator('.native-demo-status').filter({ hasText: READY }).waitFor({ timeout: 20000 });
@@ -124,7 +124,7 @@ export async function shellProof({ browser, browserName, origin, framework, regi
       lines.push(`${component}: native result, bounded resize, stale/wrong token rejected, reset token, return focus, ${clipboard ? 'copy/' : ''}download SHA ${createHash('sha256').update(bytes).digest('hex')}`);
     }
     assert.deepEqual(errors, []);
-    const nojs = await browser.newContext({ javaScriptEnabled: false }); const staticPage = await nojs.newPage(); await staticPage.goto(`${origin}/krds/components/button.html?framework=${framework}`); assert.ok(await staticPage.locator('.native-demo pre code').first().textContent()); assert.ok(await staticPage.getByRole('link', { name: '전체 화면에서 열기' }).count()); await nojs.close();
+    const nojs = await browser.newContext({ javaScriptEnabled: false, ...traced(unit) }); const staticPage = await nojs.newPage(); await staticPage.goto(`${origin}/krds/components/button.html?framework=${framework}`); assert.ok(await staticPage.locator('.native-demo pre code').first().textContent()); assert.ok(await staticPage.getByRole('link', { name: '전체 화면에서 열기' }).count()); await nojs.close();
     lines.push('no-JS: source and full-page link present');
     return { framework, browser: browserName, status: 'passed', lines };
   } catch (error) {

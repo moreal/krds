@@ -5,6 +5,9 @@ import { mkdir } from 'node:fs/promises';
 import { dirname, relative, resolve } from 'node:path';
 import { exercise, observe, needsClock } from './scenarios.mjs';
 import { ensureDeep } from './deep.mjs';
+import { TRACE_HEADER } from './server.mjs';
+/** Context options that mark every request of a unit, so the preview server can trace what the unit read. */
+export const traced = unit => unit ? { extraHTTPHeaders: { [TRACE_HEADER]: unit } } : {};
 export const scenarioKey = entry => entry.exampleId === 'default' ? entry.componentId : `${entry.componentId}/${entry.exampleId}`;
 
 export const READY = '미리보기가 준비되었습니다.';
@@ -96,9 +99,9 @@ const stable = obs => JSON.stringify(obs);
  * One result row. Every assertion failure becomes a failed row with its error; a passing row
  * carries its observations, hashes, identity and screenshot paths.
  */
-export async function runRow({ browser, browserName, origin, entry, manifest, registryHash, acceptance, evidence, site, reasons, clipboard }) {
+export async function runRow({ browser, browserName, origin, entry, manifest, registryHash, acceptance, evidence, site, reasons, clipboard, unit }) {
   const row = { framework: entry.framework, componentId: entry.componentId, exampleId: entry.exampleId, status: 'failed', browser: browserName, reasons, registrySha256: registryHash, entryStatus: entry.status };
-  const context = await browser.newContext({ viewport: { width: 1280, height: 1000 }, ...(clipboard ? { permissions: ['clipboard-read', 'clipboard-write'] } : {}) });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 1000 }, ...traced(unit), ...(clipboard ? { permissions: ['clipboard-read', 'clipboard-write'] } : {}) });
   const page = await context.newPage();
   page.setDefaultTimeout(10000);
   if (needsClock.has(entry.componentId)) await page.clock.install();

@@ -15,13 +15,16 @@ export const FAMILIES = 54, DEFAULTS = frameworks.length * FAMILIES;
 const pair = d => `${d.framework}/${d.componentId}/${d.exampleId}`;
 
 export function parseArgs(argv) {
-  const out = { frameworks: [], slice: null, browser: 'chromium', filtered: false };
+  const out = { frameworks: [], slice: null, browser: 'chromium', filtered: false, reuse: null };
   for (let i = 0; i < argv.length; i++) {
     const [flag, inline] = argv[i].split(/=(.*)/s);
     const value = () => { const v = inline ?? argv[++i]; if (!v || v.startsWith('--')) throw new Error(`${flag} needs a value`); return v; };
     if (flag === '--framework') { for (const f of value().split(',')) { if (!frameworks.includes(f)) throw new Error(`Unknown framework ${f}`); out.frameworks.push(f); } }
     else if (flag === '--slice') out.slice = parseSlice(value());
     else if (flag === '--browser') { out.browser = value(); if (!browsers.includes(out.browser)) throw new Error(`Unknown browser ${out.browser}`); }
+    // Not a filter: the whole plan still has to pass, but units whose inputs are unchanged since
+    // they last passed (see reuse.mjs) are taken from this ledger instead of being run again.
+    else if (flag === '--reuse') out.reuse = value();
     else if (flag === '--') continue;
     else throw new Error(`Unknown argument ${argv[i]}`);
   }

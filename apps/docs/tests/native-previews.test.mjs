@@ -45,7 +45,7 @@ const playableRow=(framework,componentId,exampleId='default')=>({framework,compo
 const completeRegistry=[...frameworks.flatMap(f=>families.map(id=>playableRow(f,id))),playableRow('react','button','secondary')];
 const definitionsOf=registry=>({schemaVersion:1,demos:registry.map(({framework,componentId,exampleId,status})=>({framework,componentId,exampleId,status}))});
 test('runner flags filter development runs only',()=>{
- assert.deepEqual(parseArgs([]),{frameworks:[],slice:null,browser:'chromium',filtered:false});
+ assert.deepEqual(parseArgs([]),{frameworks:[],slice:null,browser:'chromium',filtered:false,reuse:null});
  const o=parseArgs(['--framework','react','--slice=2/4','--browser','webkit']);assert.deepEqual([o.frameworks,o.slice,o.browser,o.filtered],[['react'],{kind:'shard',index:2,total:4},'webkit',true]);
  assert.deepEqual(parseArgs(['--slice','button,modal']).slice,{kind:'components',components:['button','modal']});
  for(const bad of [['--framework','preact'],['--browser','firefox'],['--slice','5/4'],['--bogus']])assert.throws(()=>parseArgs(bad));
@@ -169,3 +169,64 @@ test('runner order and hooks: full-file toggle after baselines, registry floor i
  assert.match(visual,/acceptance: acceptance\?\.get\(entry\.acceptanceId\)/);
  assert.doesNotMatch(scenarios,/endsWith\(state\.src\)/,'no fixed loaded-image path');
 });
+// Result reuse: a passed unit is reused only while everything it read is byte-identical.
+import { fingerprint, openLedger, reusable, remember, closeLedger } from './native-previews/reuse.mjs';
+import { serve, TRACE_HEADER } from './native-previews/server.mjs';
+import { mkdtemp, mkdir, writeFile as writeFileReuse, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join as joinReuse } from 'node:path';
+test('reuse flag keeps the run unfiltered and needs a ledger path',()=>{
+ const o=parseArgs(['--reuse','ledger.json','--browser','webkit']);assert.deepEqual([o.reuse,o.filtered,o.browser],['ledger.json',false,'webkit']);
+ assert.throws(()=>parseArgs(['--reuse']));assert.throws(()=>parseArgs(['--reuse','--browser']));
+});
+test('fingerprints are canonical: key order does not matter, values do',()=>{
+ assert.equal(fingerprint({a:1,b:[2,{c:3,d:4}]}),fingerprint({b:[2,{d:4,c:3}],a:1}));
+ assert.notEqual(fingerprint({a:1}),fingerprint({a:2}));assert.match(fingerprint(null),/^[0-9a-f]{64}$/);
+});
+test('a ledger from another environment, browser or schema is not trusted',()=>{
+ const stored=JSON.stringify({schemaVersion:1,browser:'chromium',environment:'e1',units:{'row:react/button/default':{inputs:'i',trace:{'a.html':'h'},result:{status:'passed'},provenance:{sourceSha:'s'}}}});
+ assert.equal(Object.keys(openLedger(stored,{browser:'chromium',environment:'e1'}).prior).length,1);
+ for(const [text,identity] of [[stored,{browser:'webkit',environment:'e1'}],[stored,{browser:'chromium',environment:'e2'}],[stored.replace('"schemaVersion":1','"schemaVersion":0'),{browser:'chromium',environment:'e1'}],['not json',{browser:'chromium',environment:'e1'}],[undefined,{browser:'chromium',environment:'e1'}]])assert.deepEqual(openLedger(text,identity).prior,{});
+});
+test('a unit is reused only when its inputs and every traced file, present or absent, are unchanged',()=>{
+ const record={inputs:'i',trace:{'components/button.html':'h1','previews/react/missing.png':null},result:{status:'passed'},provenance:{sourceSha:'s'}};
+ const files={'components/button.html':'h1'},hashOf=path=>files[path]??null;
+ assert.deepEqual(reusable(record,{inputs:'i',hashOf}),{ok:true});
+ assert.match(reusable(record,{inputs:'other',hashOf}).reason,/inputs/);
+ assert.match(reusable(record,{inputs:'i',hashOf:path=>path==='components/button.html'?'h2':null}).reason,/components\/button\.html changed/);
+ assert.match(reusable(record,{inputs:'i',hashOf:path=>path.endsWith('.png')?'now-present':'h1'}).reason,/missing\.png changed/);
+ assert.match(reusable(undefined,{inputs:'i',hashOf}).reason,/no earlier result/);
+ assert.match(reusable({...record,trace:{}},{inputs:'i',hashOf}).reason,/empty trace/);
+ assert.match(reusable({...record,result:{status:'failed'}},{inputs:'i',hashOf}).reason,/not a pass/);
+});
+test('the next ledger keeps reused records, adds traced passes and drops failures, untraced runs and unplanned units',()=>{
+ const ledger=openLedger(JSON.stringify({schemaVersion:1,browser:'chromium',environment:'e',units:{kept:{inputs:'i',trace:{a:'1'},result:{status:'passed'},provenance:{sourceSha:'old'}},stale:{inputs:'i',trace:{a:'1'},result:{status:'passed'},provenance:{sourceSha:'old'}}}}),{browser:'chromium',environment:'e'});
+ remember(ledger,'kept',{reused:true});
+ remember(ledger,'fresh',{inputs:'j',result:{status:'passed',n:1}});
+ remember(ledger,'failed',{inputs:'j',result:{status:'failed'}});
+ remember(ledger,'untraced',{inputs:'j',result:{status:'passed'}});
+ const traces={fresh:{b:'2'},failed:{b:'2'},untraced:{}};
+ const next=JSON.parse(closeLedger(ledger,{traceOf:unit=>traces[unit]??{},unattributed:{shared:'9'},provenance:{sourceSha:'new'}}));
+ assert.deepEqual(Object.keys(next.units).sort(),['fresh','kept']);
+ assert.deepEqual(next.units.kept.provenance,{sourceSha:'old'});
+ assert.deepEqual(next.units.fresh,{inputs:'j',trace:{b:'2',shared:'9'},result:{status:'passed',n:1},provenance:{sourceSha:'new'}});
+ assert.deepEqual([next.schemaVersion,next.browser,next.environment],[1,'chromium','e']);
+});
+test('the preview server attributes every request, served or missing, to the unit named in its header',async()=>{
+ const dist=await mkdtemp(joinReuse(tmpdir(),'krds-preview-trace-'));
+ try{
+  await mkdir(joinReuse(dist,'components'));await writeFileReuse(joinReuse(dist,'components/button.html'),'button');await writeFileReuse(joinReuse(dist,'index.html'),'home');
+  const server=await serve(dist);
+  try{
+   const get=(path,unit)=>fetch(server.origin+path,unit?{headers:{[TRACE_HEADER]:unit}}:{}).then(r=>r.status);
+   assert.deepEqual([await get('/krds/components/button.html?framework=react','row:a'),await get('/krds/components/none.html','row:a'),await get('/krds/','row:b'),await get('/krds/index.html'),await get('/elsewhere','row:b')],[200,404,200,200,404]);
+   assert.deepEqual(server.traceOf('row:a'),{'components/button.html':createHashReuse('button'),'components/none.html':null});
+   assert.deepEqual(server.traceOf('row:b'),{'index.html':createHashReuse('home')});
+   assert.deepEqual(server.unattributed(),{'index.html':createHashReuse('home')});
+   assert.deepEqual(server.traceOf('row:never'),{});
+   assert.equal(server.hashOf('components/button.html'),createHashReuse('button'));assert.equal(server.hashOf('components/none.html'),null);assert.equal(server.hashOf('components'),null);
+  }finally{await server.close();}
+ }finally{await rm(dist,{recursive:true,force:true});}
+});
+import { createHash as createHashNode } from 'node:crypto';
+function createHashReuse(text){return createHashNode('sha256').update(text).digest('hex');}
