@@ -58,7 +58,7 @@ If that prints anything, run both commands in this skill and read the next two s
 
 A failure names the property and gives one call with what the code returned and what the calendar says:
 
-```
+```text
 FAIL days: Adding days lands on the real date that many days away, or null outside years 1 to 9999.
      counterexample: addDays("0001-12-31", 1) threw RangeError: ...
 ```
