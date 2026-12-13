@@ -92,7 +92,6 @@ export function validateDefinitions(definitions, catalog = catalogIds, { complet
     }
     return { complete, defaultCount: definitions.demos.filter(x => x.exampleId === 'default' && x.status === 'playable').length };
 }
-/** The web-applicable catalog: every framework promises one playable default per id. */
 export const catalogIds = JSON.parse(readFileSync(new URL('../../catalog/components.json', import.meta.url))).components.filter(x => x.webApplicable).map(x => x.id);
 const text = value => typeof value === 'string' && value.length > 0;
 const digest = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
@@ -109,7 +108,6 @@ function rangeSchema(ranges, path) {
             fail(path, 'invalid range schema');
     }
 }
-/** Registry excerpts are index-aligned with `ranges`: one published extract per range, never without ranges. */
 function excerptSchema(source, pair) {
     if (source.ranges === undefined) {
         if (source.excerpts !== undefined)
@@ -185,8 +183,6 @@ export function validateArtifact(m, definitions, { root = process.cwd(), outputD
         if (!text(mod.id) || !text(mod.package) || !text(mod.version) || !digest(mod.sha256) || !Array.isArray(mod.originals) || moduleIds.has(mod.id))
             fail('module', 'invalid/duplicate captured module');
         moduleIds.add(mod.id);
-        // id is the normalized native graph identity; virtual/transformed modules are legal.
-        // sha256 hashes the module bytes at compile time; original inputs retain authoritative filesystem bytes.
         for (const input of mod.originals) {
             keys(input, ['path', 'sha256'], 'original input');
             safePath(input.path);
@@ -233,12 +229,6 @@ export function validateArtifact(m, definitions, { root = process.cwd(), outputD
             fail(key, 'missing binding');
     return m;
 }
-/**
- * Intentionally absent local references, derived only from the acceptance inventory: an item whose
- * `initialState.failureSpecimen.src` names an `intentional-missing-*` local asset allows exactly
- * /krds/previews/<framework>/local-assets/<basename> for that component. The loaded `initialState.src`
- * (and every other initial value) is a required, deployed reference and is never tolerated as absent.
- */
 export function intentionalAbsentReferences(acceptance, framework) {
     const result = new Map();
     for (const item of acceptance?.items ?? []) {
@@ -257,11 +247,6 @@ export function loadAcceptance(root = fileURLToPath(new URL('../..', import.meta
         return { items: [] };
     }
 }
-/**
- * `readSource(downloadUrl) -> Buffer`, when given, re-reads each published full-file download and
- * excerpt: the full bytes must hash to `sha256`, the ranges must validate against them, and each
- * excerpt must be exactly the bytes of its range.
- */
 export function validateRegistry(entries, definitions, { acceptance = loadAcceptance(), readSource } = {}) {
     if (!Array.isArray(entries))
         fail('registry', 'expected array');

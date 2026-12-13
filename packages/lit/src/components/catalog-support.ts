@@ -25,7 +25,6 @@ export function focusTarget(element: HTMLElement | null) {
     element.scrollIntoView({ block: 'nearest' });
     return true;
 }
-/** New-window links always carry noopener/noreferrer alongside the host rel. */
 export function safeRel(target?: string, rel?: string): string | undefined { return target === '_blank' ? [...new Set(`${rel ?? ''} noopener noreferrer`.trim().split(/\s+/))].join(' ') : rel || undefined; }
 export function integer(value: number, min: number, max: number, name: string) {
     if (!Number.isInteger(value) || value < min || value > max)
@@ -35,7 +34,6 @@ export function bounded(value: number, min: number, max: number, step: number) {
     if (![value, min, max, step].every(Number.isFinite) || max < min || step <= 0 || value < min || value > max || Math.abs((value - min) / step - Math.round((value - min) / step)) > 1e-7)
         throw new RangeError('Value must lie on the bounded step');
 }
-/** Shared FACE plumbing; each field owns its native template and state transitions. */
 export abstract class FormElement extends KrdsElement {
     static override properties: PropertyDeclarations = { name: { type: String, reflect: true }, disabled: { type: Boolean, reflect: true }, required: { type: Boolean }, invalid: { type: Boolean }, hint: { type: String }, error: { type: String }, helpId: { type: String, attribute: 'help-id' }, errorId: { type: String, attribute: 'error-id' } };
     declare name: string;

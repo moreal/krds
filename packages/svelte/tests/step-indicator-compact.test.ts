@@ -8,7 +8,6 @@ afterEach(async () => { for (const callback of cleanup.splice(0)) await callback
 const steps = [{ id: 'a', label: '약관 확인', status: 'complete', href: '#a' }, { id: 'b', label: '정보 입력', status: 'current' }, { id: 'c', label: '신청 완료', status: 'pending', href: '#c' }] as const;
 async function show() { const host = document.createElement('div'); document.body.append(host); const app = mount(StepIndicator, { target: host, props: { steps, mode: 'adaptive' } }); cleanup.push(async () => { await unmount(app); host.remove(); }); await tick(); return host; }
 // KRDS component_07_01 L889: a small display keeps the current step and the step count ("4단계 중 1단계");
-// specs/components/step-indicator.md: the compact view leaves no hidden focusable step.
 const facts = (root: ParentNode) => {
   const shown = (node: Element) => { const box = node.getBoundingClientRect(); return node.checkVisibility() && box.width >= 8 && box.height >= 8; };
   const summary = [...root.querySelectorAll('*')].find(node => !node.childElementCount && node.textContent === '3단계 중 2단계');

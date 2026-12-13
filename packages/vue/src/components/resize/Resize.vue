@@ -22,7 +22,6 @@ const levels = computed(() => p.levels ?? defaults);
 const state = useOwned(() => p.value, () => p.defaultValue, '100', value => emit('valueChange', { value }));
 const open = useOwned(() => p.open, () => p.defaultOpen, false, value => emit('openChange', { open: value }));
 const root = ref<HTMLElement>(), trigger = ref<HTMLButtonElement>(), list = ref<HTMLElement>(), id = useId();
-// Viewport-clamped placement (as React's floating box): the list stays reachable when the trigger sits near either inline edge.
 const { style: listStyle } = usePopupPosition(computed(() => open.value.value), trigger, list, () => 'bottom-end');
 function choose(value: string) { state.request(value); open.request(false); void nextTick(() => trigger.value?.focus()); }
 function key(e: KeyboardEvent) {

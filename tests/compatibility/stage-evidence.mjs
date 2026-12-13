@@ -19,7 +19,6 @@ export async function collectStageEvidence(framework,name,directory,sourceSha256
  const mandatory=name==='native-server-hydration'?['client/client.js','server/server.js','server.html']:framework==='angular'?['linked-consumer/input/angular.tgz','linked-consumer/dist/browser/index.html','linked-consumer/dist/server/main.server.mjs']:['production-inputs/server.mjs','production-inputs/dist/server/entry.ssr.js','production-inputs/dist/q-manifest.json'];
  for(const path of mandatory)assert.ok(files.has(relative(root,join(directory,path))),`Missing actual served stage artifact: ${path}`);
  if(framework==='qwik'&&name!=='production-build')assert.ok(evidence.servedDocuments?.fileCount>0,'Actual Qwik SSR response HTML was not retained');
- // Re-read retained bytes at collection time; manifests alone are insufficient.
  const actual=await snapshotArtifacts([...files.keys()]);assert.deepEqual(actual.files,[...files.values()].sort((a,b)=>a.path.localeCompare(b.path)),'Retained artifact bytes no longer match consumed evidence');
  return {sourceSha256,metadata,artifactInventories:references,files:actual.files};
 }

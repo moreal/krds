@@ -1,38 +1,26 @@
-/* Page composition and document typography. All controls retain public KRDS CSS. */
 html { color-scheme: light; }
-/* KRDS body text: body-medium (17px), words kept whole in Korean (common.css keep-all). */
 body { font-family: 'Pretendard GOV', sans-serif; font-size: var(--krds-pc-font-size-body-medium); line-height: 1.5; word-break: keep-all; overflow-wrap: break-word; color: var(--krds-light-color-text-basic); background: var(--krds-light-color-background-white); }
-/* Bands (header, project note, footer) span the viewport like KRDS; only their content is held to the
- * 144rem reading frame. A percentage inside the custom property resolves against each band's own width. */
 .docs-shell { --docs-gutter: max(var(--krds-padding-8), calc((100% - 144rem) / 2 + var(--krds-padding-8))); }
 .docs-header { padding-inline: var(--docs-gutter); border-block-end: var(--krds-number-1) solid var(--krds-light-color-border-gray-light); }
 .docs-shell > [data-krds-component="footer"][data-krds-part="root"] { padding-inline: var(--docs-gutter); }
-/* The Header host owns its responsive layout and when its mobile trigger is exposed. */
 .docs-header > header { border-block-end: 0; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; }
 .docs-header [data-krds-part="identity"] { inline-size: 18rem; min-block-size: 4.4rem; }
-/* Reserve the outlined SVG's exact ratio before it loads. */
 .docs-header [data-krds-part="identity"] img, .docs-shell [data-krds-component="footer"][data-krds-part="logo"] { inline-size: 18rem; block-size: auto; aspect-ratio: 338 / 40; max-inline-size: 100%; }
 .docs-header [data-krds-part="utilities"] { display: none; }
 .docs-header [data-krds-part="identity"] { grid-column: 1; grid-row: 1; }
 .docs-header [data-krds-part="actions"] { grid-column: 2; grid-row: 1; }
-/* The search trigger mounts after hydration; hold its row height so the page below does not move. */
 .docs-header [data-krds-part="actions"] { box-sizing: border-box; min-block-size: calc(var(--krds-size-height-6) + 2 * var(--krds-padding-4)); }
-/* The status line changes between one and two lines; a centred dialog would re-centre each time. */
 #docs-search-status { min-block-size: 3em; }
 .docs-header [data-krds-part="navigation"] { grid-column: 1 / -1; grid-row: 2; min-inline-size: 0; }
 .docs-header [data-krds-part="mobile-trigger"] { display: none; }
 .docs-project-note { margin: 0; padding: var(--krds-padding-4) var(--docs-gutter); background: var(--krds-light-color-surface-gray-subtler); font-size: var(--krds-pc-font-size-body-small); }
 .docs-layout { display: grid; grid-template-columns: 24rem minmax(0,1fr); gap: var(--krds-gap-8); padding: var(--krds-padding-8) var(--docs-gutter); align-items: start; }
-/* A single-page section has no section navigation; its text keeps the same reading column as every other page. */
 .docs-layout[data-docs-section-nav="absent"] > .docs-body { grid-column: 2; }
 .docs-sidebar, .docs-body, .docs-reading, #docs-main { min-inline-size: 0; }
-/* Keep the public Breadcrumb's complete route labels readable at narrow widths
- * and enlarged text, after its semantic ancestor reduction has run. */
 .docs-body > [data-krds-component="breadcrumb"] [data-krds-part="list"] { flex-wrap: wrap; white-space: normal; }
 .docs-body > [data-krds-component="breadcrumb"] [data-krds-part="item"] { max-inline-size: 100%; }
 .docs-body > [data-krds-component="breadcrumb"] [data-krds-part="link"] { white-space: normal; overflow-wrap: anywhere; }
 .docs-body > [data-krds-component="breadcrumb"] [data-krds-part="item"]:last-child [data-krds-part="link"] { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
-/* The public current-item rule (0,5,0) resets overflow-wrap, so the docs override must restate it there. */
 .docs-sidebar { max-block-size: calc(100dvh - var(--krds-gap-8)); overflow: auto; position: sticky; inset-block-start: var(--krds-gap-5); }
 .docs-reading { display: grid; grid-template-columns: minmax(0,1fr) 16rem; gap: var(--krds-gap-8); margin-block-start: var(--krds-gap-8); align-items: start; }
 .docs-toc { position: sticky; inset-block-start: var(--krds-gap-5); max-block-size: calc(100dvh - var(--krds-gap-8)); overflow: auto; }
@@ -48,7 +36,6 @@ body { font-family: 'Pretendard GOV', sans-serif; font-size: var(--krds-pc-font-
  .docs-header { padding-inline: var(--krds-padding-5); }
  .docs-header [data-krds-part="identity"] { inline-size: min(12rem, 100%); }
  .docs-header [data-krds-part="identity"] img { inline-size: 100%; }
- /* Full-width native actions retain readable labels when root text is enlarged. */
  .docs-header > header { grid-template-columns: minmax(0,1fr); }
  .docs-header [data-krds-part="actions"] { grid-column: 1; grid-row: 2; }
  .docs-header [data-krds-part="navigation"] { grid-column: 1; grid-row: 3; }
@@ -57,13 +44,6 @@ body { font-family: 'Pretendard GOV', sans-serif; font-size: var(--krds-pc-font-
  .docs-project-note { padding-inline: var(--krds-padding-5); }
  .docs-shell > [data-krds-component="footer"][data-krds-part="root"] { padding-inline: var(--krds-padding-5); }
 }
-/* Reading layout breakpoints are container queries in rem. Viewport media
- * queries ignore the root font size, so at 200 % text the fixed 24rem sidebar
- * and 16rem table of contents (768 px + 512 px at a 32 px rem) consumed a
- * 1280 px viewport and squeezed the main column to zero. In rem, the same
- * thresholds equal 767/1199 px at default text and scale with enlarged text,
- * so the side columns collapse before the content does. The frame is a
- * separate wrapper because size containment also contains fixed overlays. */
 .docs-frame { container: docs-frame / inline-size; min-inline-size: 0; }
 @container docs-frame (max-width: 119.9rem) {
  .docs-reading { grid-template-columns: minmax(0,1fr); }
@@ -83,10 +63,8 @@ body { font-family: 'Pretendard GOV', sans-serif; font-size: var(--krds-pc-font-
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media (forced-colors: active) { body { background: Canvas; color: CanvasText; } }
-/* Result-first native playground, independent of runtime styling inside its frame. */
 .native-demo { margin-block: 1.6rem 3.2rem; min-inline-size: 0; }
 .native-demo-actions { display: flex; flex-wrap: wrap; gap: 1.2rem; }
-/* Framework tabs: logo beside the name; the panel sits close under the tab row. */
 .native-demo-frameworks > [data-krds-part="list"] { gap: 0; border-block-end: 1px solid var(--krds-light-color-border-gray-light); }
 .native-demo-frameworks > [data-krds-part="list"] > [data-krds-part="trigger"] { padding-inline: var(--krds-padding-5); }
 .native-demo-frameworks > [data-krds-part="panel"] { margin-block-start: 1.2rem; }
@@ -96,15 +74,12 @@ body { font-family: 'Pretendard GOV', sans-serif; font-size: var(--krds-pc-font-
 @media (forced-colors: active) { .native-demo-framework > svg { fill: CanvasText; } }
 .native-demo-package { font-size: 1.4rem; overflow-wrap: anywhere; margin: 0; }
 .native-demo-actions { margin-block: 0 1.2rem; align-items: center; }
-/* The status shares the action row, so its text changing never moves the frame. */
 .native-demo-status { font-size: 1.4rem; margin: 0 0 0 auto; color: var(--krds-light-color-text-subtle); }
-/* Preview / code views: a lighter second tab row inside the framework panel. */
 .native-demo-views { margin-block-start: 1.2rem; }
 .native-demo-views > [data-krds-part="list"] { gap: 0; }
 .native-demo-views > [data-krds-part="list"] > [data-krds-part="trigger"] { min-inline-size: 0; block-size: var(--krds-size-height-5); padding-inline: var(--krds-padding-5); font-size: 1.5rem; background: transparent; border-color: transparent; }
 .native-demo-views > [data-krds-part="panel"] { margin-block-start: 1.2rem; }
 .native-demo-views .native-demo-source { margin-block-start: 0; }
-/* Keyboard helpers appear only while focused. */
 .native-demo-skip:not(:focus-within), .native-demo-exit:not(:focus) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .native-demo iframe { width: 100%; display: block; border: 1px solid var(--krds-light-color-border-gray-light); border-radius: .8rem; background: white; }
 .native-demo-source { margin-block-start: 1.6rem; min-inline-size: 0; }

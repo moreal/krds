@@ -1,7 +1,6 @@
 import type { FileRecord } from '@unofficial-krds/contracts';
 interface Entry { input: HTMLInputElement; read: () => {name:string;disabled?:boolean;files:readonly FileRecord[]}; }
 const owners = new WeakMap<HTMLFormElement, {entries:Set<Entry>; listener:(event:FormDataEvent)=>void}>();
-/** One native submission owner per form. Pickers are unnamed; committed records append without deleting other controls. */
 export function registerFileField(input:HTMLInputElement,read:Entry['read']) {
     const form=input.form;if(!form)return()=>{};
     let owner=owners.get(form);

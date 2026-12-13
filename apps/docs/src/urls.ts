@@ -1,7 +1,5 @@
 const entities: Record<string,string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0', copy: '©', reg: '®', ndash: '–', mdash: '—', hellip: '…' };
-/** Markdown text entities are decoded once; code spans/fences retain literal source. */
 export const decodeEntities = (value: string): string => value.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (raw: string, entity: string) => entity[0] === '#' ? String.fromCodePoint(Number.parseInt(entity.slice(entity[1]!.toLowerCase() === 'x' ? 2 : 1), entity[1]!.toLowerCase() === 'x' ? 16 : 10)) : entities[entity] ?? raw);
-/** One base-once helper for build content and the Solid shell. Canonical routes include /krds/. */
 export function docUrl(href: string, sourcePath = 'index.md'): string {
  const value=decodeEntities(href);
  if(/^(https?:|mailto:|tel:)/i.test(value)||value.startsWith('//')||value.startsWith('#'))return value;

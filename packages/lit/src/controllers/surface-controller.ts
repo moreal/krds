@@ -20,7 +20,6 @@ export function restoreModalAware(host: LitElement, candidates: readonly (HTMLEl
     }
     focusTarget(host.ownerDocument.body);
 }
-/** Native dialog isolation/trap lifecycle shared by native compositions, never a renderer. */
 export class SurfaceController implements ReactiveController {
     private dialog: HTMLDialogElement | null = null;
     private active = false;
@@ -33,7 +32,6 @@ export class SurfaceController implements ReactiveController {
         onClose: () => void;
         preferredReturn?: () => HTMLElement | null;
         fallback?: () => HTMLElement | null;
-        /** Tried only when the element that opened the surface can no longer take focus. */
         openerFallback?: () => HTMLElement | null; initialFocus?: () => HTMLElement | null | undefined; suppressEntryFocus?: () => boolean;
     }) { host.addController(this); }
     hostUpdated() {
@@ -44,7 +42,6 @@ export class SurfaceController implements ReactiveController {
             this.close(!open);
         this.dialog = dialog;
         if (open && dialog && !this.active) {
-            // With nothing focused the active element is the body: no control opened the surface, so the fallbacks decide.
             const active = deepActive(this.host.ownerDocument);
             this.opener = active instanceof HTMLElement && active !== this.host.ownerDocument.body ? active : null;
             this.modal = modal;

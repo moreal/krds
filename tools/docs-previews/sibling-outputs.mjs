@@ -1,9 +1,4 @@
 #!/usr/bin/env node
-/**
- * Prove a fixture's docs-preview build and its ordinary build never delete or
- * rewrite each other's dist outputs (including Nx cache restores). The runner
- * is injected so unit tests can model destructive builders without building.
- */
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -33,7 +28,6 @@ function compare(before, after, label) {
  if (lost.length) throw new Error(`${label} deleted or rewrote sibling output: ${lost.slice(0, 10).join(', ')}`);
 }
 const isPreview = path => path === 'docs-preview' || path.startsWith('docs-preview/');
-/** run(target) builds `docs-preview` or `build` for the fixture; it may be async. */
 export async function verifySiblingPreservation({ root, framework, run, rounds = ['fresh'] }) {
  if (!frameworks.includes(framework)) throw new Error(`Unknown framework: ${framework}`);
  const dist = resolve(root, `apps/fixture-${framework}/dist`);
@@ -60,7 +54,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
  if (!selected.length) throw new Error('Usage: sibling-outputs.mjs --framework <id> | --all');
  const env = { ...process.env, NX_DAEMON: 'false', NX_NO_CLOUD: 'true', NX_TUI: 'false' };
  for (const framework of selected) {
-  // fresh: real builders; cached: Nx restores both outputs from its local cache.
   await verifySiblingPreservation({ root, framework, rounds: ['fresh', 'cached'], run: (target, round) => {
    const result = spawnSync(process.execPath, ['tools/yarn.mjs', 'exec', 'nx', 'run', `fixture-${framework}:${target}`, '--exclude-task-dependencies', ...(round === 'fresh' ? ['--skip-nx-cache'] : [])], { cwd: root, env, stdio: 'inherit' });
    if (result.status !== 0) throw new Error(`fixture-${framework}:${target} failed (${round})`);

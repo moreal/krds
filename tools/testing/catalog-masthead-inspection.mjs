@@ -11,7 +11,6 @@ export async function assertMastheadPolicy(page,fixture){
     await expect(page.getByText(officialMastheadSentence,{exact:true})).toHaveCount(0);
     return component;
   }
-  // A local simulation never verifies that this actual host is a government site.
   expect(host.authorizedGovernmentHost).toBe(false);
   await expect(component).toHaveCount(1);await expect(component).toBeVisible();await expect(component).toBeInViewport();await expect(component).toContainText(officialMastheadSentence);
   const text=component.getByText(officialMastheadSentence,{exact:true}).or(component.and(page.getByText(officialMastheadSentence,{exact:true})));await expect(text.filter({visible:true})).not.toHaveCount(0);

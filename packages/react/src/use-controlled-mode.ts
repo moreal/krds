@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 
-/** Defined values include false, null and empty strings; ownership cannot switch. */
 export function useControlledMode(value: unknown, defaultValue: unknown, component: string): boolean {
   const controlled = value !== undefined;
   const initial = useRef(controlled);

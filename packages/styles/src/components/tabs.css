@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen component.css lines 1139–1358 (.tab.line, the non-full line type); semantic guidance: specs/components/tabs.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen component.css lines 1139–1358 (.tab.line, the non-full line type). */
 [data-krds-component="tabs"][data-krds-part="list"] { display: flex; align-items: center; gap: var(--krds-gap-3); overflow-x: auto; }
 [data-krds-component="tabs"][data-krds-part="list"][data-krds-orientation="vertical"] { flex-direction: column; align-items: stretch; }
 /* Frozen .btn-tab (1204–1234) with .tab.line (1293–1314): size-height-7, min 6.4rem, bold subtle heading-xsmall text; the selected tab is secondary text over a 0.4rem bar. */

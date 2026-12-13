@@ -6,7 +6,6 @@ export function selectOptions(args, kind) {
     const arg=args[index];
     if (arg==='--probe') options.probe=true;
     else if (arg==='--catalog' && ['contract','story'].includes(kind)) options.catalog=true;
-    // Everyday CI: scenarios that need a person's eyes are reported but do not fail the run. Release evidence never passes this.
     else if (arg==='--automated' && kind==='contract') options.automated=true;
     else if (arg==='--case' && ['contract','story'].includes(kind)) {
       const value=args[++index]; if (!value || value.startsWith('--')) throw new Error('Missing value for --case'); options.caseId=value;

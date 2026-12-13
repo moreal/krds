@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-/** Assemble real captured receipts and explicitly authored review/session records. */
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve,join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';

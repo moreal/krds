@@ -1,4 +1,3 @@
-/** Actual sixteen presentation frames; never constructs a local service driver or plays integration flows. */
 import {createRequire} from 'node:module';import {createServer} from 'node:http';import {readFile,mkdir,writeFile,stat} from 'node:fs/promises';import {resolve,join,extname,relative} from 'node:path';import assert from 'node:assert/strict';
 process.env.PLAYWRIGHT_BROWSERS_PATH='/private/tmp/krds-playwright-1.64.1';const root=resolve(import.meta.dirname,'..'),require=createRequire(join(root,'apps/storybook-angular/package.json'));const {chromium}=require('playwright'),AxeBuilder=require('@axe-core/playwright').default;
 const args=process.argv.slice(2);assert.ok(args.includes('--dist'));const directory=resolve(args[args.indexOf('--dist')+1]),output=resolve(args.includes('--output')?args[args.indexOf('--output')+1]:join(root,'.superpowers/sdd/PLAN/t11-angular-logs/story-frames'));await mkdir(output,{recursive:true});

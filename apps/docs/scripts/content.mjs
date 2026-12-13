@@ -4,7 +4,6 @@ import { marked } from 'marked';
 /** @typedef {import('../src/content.ts').DocInline} DocInline */
 /** @typedef {import('../src/content.ts').DocBlock} DocBlock */
 /** @typedef {import('../src/content.ts').DocPage} DocPage */
-// compiler-checkpoints holds build evidence (logs, proofs) with a repository README; it is not site content.
 const excluded = new Set(['node_modules', 'dist', 'src', 'public', '.astro', '.vitepress', 'tests', 'compiler-checkpoints']);
 import { docUrl, decodeEntities as decode } from '../src/urls.ts';
 import { highlight } from './highlight.mjs';
@@ -20,7 +19,6 @@ export function parseDocument(markdown, sourcePath) {
  const body = frontmatter ? markdown.slice(frontmatter[0].length) : markdown;
  const metadata = Object.fromEntries((frontmatter?.[1] ?? '').split('\n').filter(line => /^\w+:/.test(line)).map(line => { const i=line.indexOf(':');return [line.slice(0,i),line.slice(i+1).trim().replace(/^(['"])(.*)\1$/, '$2')]; }));
  const headings = []; const slugs = new Set(); const captions = new Map(); let itemNumber = 0;
- // A table is named after its section; a second table in the same section gets a number.
  const tableCaption = title => { const n=(captions.get(title)??0)+1; captions.set(title,n); return n===1?title:`${title} (${n})`; };
  const fail = (raw, reason) => { const offset = markdown.indexOf(raw); const line=markdown.slice(0,Math.max(0,offset)).split('\n').length; throw new Error(`${sourcePath}:${line}: Unsupported ${reason}`); };
  const inline = tokens => {
@@ -46,7 +44,6 @@ export function parseDocument(markdown, sourcePath) {
      if(tag==='a'&&(!attrs.href||attrs.target&&!['_self','_blank'].includes(attrs.target)))fail(token.raw,'anchor attributes');
      const type={a:'link',b:'strong',i:'em',s:'del',code:'code'}[tag]??tag;
      const node=type==='link'?{type,href:docUrl(attrs.href,sourcePath),...(attrs.target?{target:attrs.target}:{}),...(attrs.rel?{rel:attrs.rel}:{}),...(attrs.title?{title:attrs.title}:{}),children:[]}:{type,...(attrs.title?{title:attrs.title}:{}),children:[]};
-     // Raw inline <code> is represented as code text after matching its closing tag.
      target().push(node); stack.push({tag,children:node.children,node});break;
     }
     default: fail(token.raw,`inline node ${token.type}`);
@@ -60,8 +57,6 @@ export function parseDocument(markdown, sourcePath) {
   switch(token.type){
    case 'space': case 'def': return [];
    case 'heading': {
-    // VitePress-style explicit anchor: `## 제목 {#stable-id}`. Anchors are stable identifiers,
-    // independent of the display wording, so localized headings keep their URLs.
     const explicit=token.text.match(/^(.*?)\s*\{#([^\s{}]+)\}\s*$/s);
     const children=inline(explicit?marked.Lexer.lexInline(explicit[1]):token.tokens);const title=inlineText(children);
     let id;
@@ -84,14 +79,12 @@ export function parseDocument(markdown, sourcePath) {
  return {sourcePath,outputPath,route,title,lang:'ko-KR',blocks:parsed,headings,breadcrumbs:[],currentId:sourcePath};
 }
 const readingOrder={'getting-started':['getting-started/installation.md','getting-started/styling.md','getting-started/forms.md','getting-started/locale-dates.md','getting-started/ssr-portals.md']};
-/** Explicit section destinations, with historical checkpoints retained as children. */
 const sections=[['getting-started','빠른 시작','getting-started/installation.md'],['components','컴포넌트','components/index.md'],['patterns','패턴','patterns/index.md'],['compatibility','호환성','compatibility/index.md'],['legal','출처와 권리','legal/index.md']];
 export function buildNavigation(pages) {
  return sections.map(([section,label,landing])=>{
   const members=pages.filter(page=>page.sourcePath?.startsWith(section+'/'));
   const first=members.find(page=>page.sourcePath===landing);
   if(!first)throw new Error(`Missing navigation landing page: ${landing}`);
-  // Reading order: the landing page, then a deliberate order where one is set, otherwise by the title the reader sees.
   const rank=page=>{const index=(readingOrder[section]??[]).indexOf(page.sourcePath);return index<0?Infinity:index;};
   const ordered=[first,...members.filter(page=>page!==first).sort((x,y)=>rank(x)-rank(y)||x.title.localeCompare(y.title,'en'))];
   if(ordered.length===1)return {id:first.currentId,label,href:first.route};
@@ -109,7 +102,7 @@ export async function buildPages(root) {
  return pages;
 }
 /** @returns {import('../src/content.ts').SearchRecord[]} */
-/** @param {Map<string,string[]>} aliases other names a page is known by, keyed by source path */
+/** @param {Map<string,string[]>} aliases */
 export function buildSearchRecords(pages,aliases=new Map()) {
  return pages.flatMap(page=>{
   const common={title:page.title,aliases:aliases.get(page.sourcePath)??[],section:sections.find(([id])=>page.sourcePath?.startsWith(id+'/'))?.[1]??unsectioned,lang:page.lang};

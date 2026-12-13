@@ -16,8 +16,6 @@ const referenceOnlySources = new Map();
 const link = (path, label = path) => {
   const file = path.replace(/:\d+$/, '');
   if (file === 'upstream/krds/manifest.json') {
-    // The full manifest receives this site's distribution hashes. Serving a
-    // snapshot of it would make current-byte validation recursively self-referential.
     sourceLinks.add('catalog/components.json');
     return '[컴포넌트 출처 기록](/sources/catalog/components.json.txt)';
   }
@@ -37,8 +35,6 @@ const trackedRead = async path => {
   return bytes;
 };
 const trackedJson = async path => JSON.parse(await trackedRead(path));
-// Declaration snapshots are explicit historical inputs, independent of a local
-// package's optional dist. Read before recreating public/sources below.
 const declarationCheckpoint = await trackedJson('apps/docs/declaration-checkpoint.json');
 if (declarationCheckpoint.kind !== 'historical-declaration-checkpoint' || declarationCheckpoint.currentCandidate !== false) throw new Error('Invalid declaration checkpoint scope');
 const frozenDeclarations = new Map();
@@ -53,7 +49,6 @@ const catalog = await trackedJson('catalog/components.json');
 const coverage = await trackedJson('catalog/coverage.json');
 const stories = await trackedJson('catalog/full-catalog-stories.json');
 const web = catalog.components.filter(component => component.webApplicable);
-// Reader-facing one-sentence summaries, written for this site (not KRDS text).
 const summaries = (await trackedJson('catalog/component-summaries.json')).summaries;
 for (const component of web) if (!summaries[component.id]?.trim()) throw new Error(`Missing component summary: ${component.id}`);
 for (const component of catalog.components) referenceOnlySources.set(component.source.localPath, component.canonicalUrl);
@@ -68,7 +63,6 @@ for (const path of ['packages/contracts/src/full-catalog.ts', 'packages/contract
   for (const node of file.statements) if (node.name && (ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node))) declarations.set(node.name.text, { node, file, path });
 }
 const semanticContract = name => {
-  // The table already lists the component's own properties and the ones it inherits, so only the types those rows name are printed.
   const seen = new Set();
   const flattened = new Set();
   const collect = (key, inherited = false) => {
@@ -107,15 +101,11 @@ const semanticProperties = name => {
   collect(`${name}Contract`);
   return [...properties.entries()];
 };
-// Reader-facing names. The ids stay the package and URL identifiers.
 const frameworkLabel = { react: 'React', solid: 'SolidJS', svelte: 'Svelte', vue: 'Vue', lit: 'Lit', qwik: 'Qwik', angular: 'Angular' };
 const partVocabulary = (await trackedJson('packages/styles/src/parts.json')).components;
 const manifests = new Map();
 for (const framework of frameworks) manifests.set(framework.id, await trackedJson(`packages/${framework.id}/package.json`));
 const prettyPeers = manifest => Object.entries(manifest.peerDependencies ?? {}).map(([name, version]) => `\`${name}@${version}\``).join('<br>') || '선언된 런타임 피어 없음';
-// Spec `## 제목 {#anchor}` sections republished on component pages, selected by stable anchor.
-// Derived once from apps/docs/tests/fixtures/vitepress-baseline.json: the h3 ids of every
-// components/*.html page minus its h1 and the six fixed generator anchors. Not read at runtime.
 const selectedSpecAnchors = new Set([
   'asset-integration-and-composition-completion', 'calendar-integration', 'dismissal-and-focus-policy',
   'editing-commits-and-notifications', 'focus-and-activation-policy', 'form-states-and-acceptance',
@@ -124,8 +114,6 @@ const selectedSpecAnchors = new Set([
   'official-requirements', 'plain-semantic-api', 'project-api-and-defaults', 'responsive-mobile-requirements',
   'stable-parts-and-states', 'structure-and-acceptance', 'translation-and-accessible-feedback', 'view-and-date-interaction',
 ]);
-// Same pure slug algorithm as `slugify` in ./content.mjs (VitePress 1.6.4). Inlined because this
-// generator runs standalone (artifact-checkpoint.test.mjs copies only this file).
 const slugify = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[\u0000-\u001f]/g, '').replace(/[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'“”‘’<>,.?/]+/g, '-').replace(/-{2,}/g, '-').replace(/^-+|-+$/g, '').replace(/^(\d)/, '_$1').toLowerCase();
 const anchorPattern = /^[A-Za-z0-9_][A-Za-z0-9_\-.]*$/;
 const specSections = (spec, path) => spec.split(/^## /m).slice(1).map(section => {
@@ -137,7 +125,6 @@ const specSections = (spec, path) => spec.split(/^## /m).slice(1).map(section =>
 const docPages = [];
 for (const group of ['getting-started', 'legal']) {
   const directory = resolve(root, 'docs', group);
-  // A page removed from docs/ must not survive as a stale copy.
   await rm(resolve(site, group), { recursive: true, force: true });
   for (const name of (await readdir(directory)).sort()) if (name.endsWith('.md')) {
     const path = `docs/${group}/${name}`;
@@ -156,7 +143,6 @@ for (const name of ['README.md', 'native-handoff.md', 'sources.md']) {
     if (/^docs\/patterns\/[^/]+\.md$/.test(destination)) return `[${label}](/patterns/${destination.endsWith('/README.md') ? '' : destination.split('/').at(-1).replace(/\.md$/, '')})`;
     return link(destination, label);
   }));
-  // The handoff note is for contributors wiring fixtures; it is not a site page. Its downloads stay published.
   if (name === 'native-handoff.md') { await rm(resolve(site, 'patterns', name), { force: true }); continue; }
   await write(resolve(site, 'patterns', name === 'README.md' ? 'index.md' : name), name === 'sources.md' ? content + '\n\n> 보존된 공식 원본 HTML은 이 사이트로 배포하지 않습니다. 위 공식 링크가 1차 출처입니다.\n' : content);
 }
@@ -186,7 +172,6 @@ for (const framework of coverage.stableFrameworks) {
   const mapped = new Set(exampleEvidence.filter(example => example.framework === framework).flatMap(example => example.componentIds));
   if (mapped.size !== web.length || web.some(component => !mapped.has(component.id))) throw new Error(`Incomplete ${framework} public compiler checkpoint mapping`);
 }
-// The compatibility section is regenerated whole, so a removed page never survives as a stale copy.
 await rm(resolve(site, 'compatibility'), { recursive: true, force: true });
 for (const directory of ['components', 'examples', 'public/sources']) await rm(resolve(site, directory), { recursive: true, force: true });
 for (const component of web) {
@@ -196,11 +181,9 @@ for (const component of web) {
   const selected = specSections(spec, component.specPath).filter(section => selectedSpecAnchors.has(section.anchor));
   const contract = semanticContract(component.exportName);
   index += `| [${component.nameEn}](./${component.id}) | ${component.nameKo} |\n`;
-  // The h1 anchor keeps the English-name slug the published URLs already use (e.g. `critical-alerts`).
   const titleAnchor = slugify(component.nameEn);
   if (!anchorPattern.test(titleAnchor)) throw new Error(`Component title anchor is not a valid explicit anchor: ${component.id}: ${titleAnchor}`);
   const properties = semanticProperties(component.exportName);
-  // Reader-facing guide, written for this site. The spec stays an internal contract and is only linked.
   const guide = await trackedJson(`catalog/component-guides/${component.id}.json`);
   const at = `catalog/component-guides/${component.id}.json`;
   const prose = (value, where) => { if (typeof value !== 'string' || !value.trim() || /[|\n]/.test(value)) throw new Error(`${at}: ${where} must be one line of prose without "|"`); return safeProse(value.trim()); };
@@ -228,9 +211,7 @@ for (const component of web) {
   const vocabulary = partVocabulary[component.id];
   if (vocabulary?.parts.length) page += `\n## 스타일링 {#styling}\n\n\`@unofficial-krds/styles/${component.id}.css\`를 가져옵니다. 각 부분에는 \`data-krds-part\` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 \`data-krds-state\`에 공백으로 구분해 담깁니다.\n\n| 파트 | 상태 값 |\n| --- | --- |\n${vocabulary.parts.map(part => `| \`${part}\` | ${(vocabulary.states[part] ?? []).map(state => `\`${state}\``).join(', ') || '없음'} |\n`).join('')}\n\`\`\`css\n[data-krds-component="${component.id}"][data-krds-part="${vocabulary.parts[0]}"] { /* ... */ }\n\`\`\`\n`;
   page += `\n## 참고 {#references}\n\n- [KRDS 공식 안내](${component.canonicalUrl})\n- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/)를 따릅니다.\n`;
-  // The spec is an internal contract, so no page links it. It stays a published download so existing URLs keep working.
   link(component.specPath);
-  // Downloads the spec sections used to link stay published, so existing URLs keep working.
   for (const section of selected) section.body.replaceAll(/\[([^\]]+)\]\(([^)]+)\)/g, (all, label, path) => /^(?:https?:|#)/.test(path) ? all : link(relative(root, resolve(root, 'specs/components', path)), label));
   for (const path of ['packages/contracts/src/types.ts', 'catalog/components.json']) sourceLinks.add(path);
   await write(resolve(site, 'components', `${component.id}.md`), page);
@@ -241,15 +222,12 @@ await write(resolve(root, 'docs/components/README.md'), index);
 let matrix = '# 프레임워크 호환성 {#framework-compatibility}\n\n프레임워크마다 패키지가 따로 있습니다. 앱에는 피어 의존성 범위 안의 프레임워크가 있어야 합니다. 패키지는 아직 npm에 게시하지 않았으므로 [설치하기](../getting-started/installation)를 따라 설치합니다.\n\n| 프레임워크 | 패키지 | 피어 의존성 | 테스트한 버전 |\n| --- | --- | --- | --- |\n';
 for (const framework of frameworks) {
   const manifest = manifests.get(framework.id);
-  // Readers need the runtime they install, not this repository's compilers and build plugins.
   const tested = Object.keys(manifest.peerDependencies ?? {}).filter(name => name in framework.pins).map(name => `\`${name}@${framework.pins[name]}\``).join('<br>');
   matrix += `| ${frameworkLabel[framework.id]} | \`${manifest.name}@${manifest.version}\` | ${prettyPeers(manifest)} | ${tested || '—'} |\n`;
 }
-// The usage sections are prose with import examples, so they live in markdown rather than in this script.
 matrix += `\n${await trackedRead('docs/compatibility/framework-usage.md')}`;
 await write(resolve(site, 'compatibility/index.md'), matrix);
 await write(resolve(root, 'docs/compatibility/README.md'), matrix);
-// These stay published downloads although no page lists them.
 for (const framework of frameworks) {
   const compatibilityPath = `docs/compatibility/${framework.id}.md`;
   const registered = exampleEvidence.filter(example => example.framework === framework.id);
@@ -257,13 +235,10 @@ for (const framework of frameworks) {
   for (const example of registered) link(example.sourcePath);
   for (const name of ['CatalogExample.tsx','catalog-examples.tsx','examples.tsx','DocsConsumer.svelte','CatalogExamples.vue','ConsumerExample.vue','full-catalog.ts','fixture-app.ts','main.tsx']) { const path = `apps/fixture-${framework.id}/src/${name}`; if (existsSync(resolve(root, path))) link(path); }
 }
-// Release manifests and tarballs are mutable ignored producer outputs. Only this
-// reviewed historical checkpoint is an input to protected documentation source.
 const artifactCheckpointPath = 'apps/docs/artifact-checkpoint.json';
 const artifactCheckpoint = await trackedJson(artifactCheckpointPath);
 if (artifactCheckpoint.schemaVersion !== 1 || artifactCheckpoint.kind !== 'historical-artifact-checkpoint' || artifactCheckpoint.currentCandidate !== false || artifactCheckpoint.publicationAuthorized !== false || !Array.isArray(artifactCheckpoint.inventories)) throw new Error('Invalid historical artifact checkpoint scope');
 const artifactEvidence = artifactCheckpoint.inventories;
-// Keep every reviewed historical declaration download, even if current exports change.
 for (const path of frozenDeclarations.keys()) sourceLinks.add(path);
 const distributedSources = [];
 for (const path of sourceLinks) {

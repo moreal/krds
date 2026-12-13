@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen component.css lines 2319–2488; semantic guidance: specs/components/accordion.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities.
+/* KRDS-derived: frozen component.css lines 2319–2488.
  * The trigger draws the frozen ::after angle icon itself (clip-path, no asset), so renderers with and without an
  * icon part look the same; the renderer-provided text glyph is hidden. */
 [data-krds-component="accordion"][data-krds-part="root"] { --krds-accordion-padding: var(--krds-padding-8); --krds-accordion-line-padding: var(--krds-padding-7); --krds-accordion-icon-size: var(--krds-size-height-4); padding-block: var(--krds-padding-2); border-block: var(--krds-number-1) solid var(--krds-light-color-divider-gray-light); }

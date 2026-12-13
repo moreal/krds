@@ -84,7 +84,6 @@ export class MainMenu extends KrdsElement {
         }
         this.requestUpdate();
     };
-    /** One li[item] per entry: optional link, then the branch trigger and its ul[submenu] headed by an unparted li with the submenu title. */
     private entries(items: readonly NavigationItem[]): TemplateResult[] {
         unique(items.map(item => item.id));
         return items.filter(item => !this.committedQuery || item.children?.length || item.label.includes(this.committedQuery)).map(item => {

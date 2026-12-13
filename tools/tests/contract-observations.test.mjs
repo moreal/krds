@@ -8,7 +8,6 @@ import {createFixtureDriver} from '../../packages/test-contracts/dist/driver.js'
 const observations=await import('../testing/observations.mjs').catch(()=>({}));
 process.env.PLAYWRIGHT_BROWSERS_PATH??=browserPath;
 
-// Deliberate plain-DOM inspection fixtures, never native adapter/KRDS coverage.
 const html=`<!doctype html><html lang="ko"><meta charset="utf-8"><title>Contract observation inspection only</title><body>
 <div role="status" aria-label="Fixture health">ready</div><main></main>
 <script type="module">

@@ -1,7 +1,6 @@
 import {afterEveryRender,ChangeDetectionStrategy,Component,ElementRef,inject,type OnDestroy} from '@angular/core';
 import {TabBar} from '@unofficial-krds/angular';
 
-/** Local application chrome for the notification specimens, with real native navigation. */
 @Component({selector:'krds-notification-host',standalone:true,imports:[TabBar],changeDetection:ChangeDetectionStrategy.OnPush,styles:':host{display:block;min-inline-size:0}',template:`<div data-krds-host="notification-frame"><ng-content/><krds-tab-bar currentId="home" [items]="items"/></div>`})
 export class NotificationHost implements OnDestroy{
  readonly items=[{id:'home',label:'홈',href:'/local/home',icon:'⌂'},{id:'apply',label:'신청',href:'/local/apply',icon:'▣'},{id:'support',label:'지원',href:'/local/support',icon:'?'}];

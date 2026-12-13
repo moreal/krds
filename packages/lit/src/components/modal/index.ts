@@ -28,7 +28,6 @@ export class Modal extends KrdsElement {
     requestOpen(open: boolean) { if (open === this.isOpen)
         return; this.state.set(open); this.emit('open-change', { open }); this.requestUpdate(); }
     override connectedCallback() { super.connectedCallback(); this.ownerDocument.addEventListener('click', this.rememberOpeningControl, true); }
-    // Composed path reaches openers in light DOM or any open shadow root; the gesture expires after its own task.
     private rememberOpeningControl = (event: Event) => {
         if (this.isOpen) return;
         const target = event.composedPath().find((node): node is HTMLElement => node instanceof HTMLElement && node.matches(focusable)) ?? null;

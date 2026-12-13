@@ -14,18 +14,13 @@ export function CoachMark(props:CoachMarkProps){
  const target=createMemo(()=>{revision();return mounted()&&typeof document!=='undefined'&&current()?document.getElementById(current()!.targetId):null;});
  const boundary=createMemo(()=>{revision();if(!mounted()||typeof document==='undefined')return null;const record=props.boundaries.find(record=>record.targetId===current()?.targetId);if(!record)return null;const insertion=document.getElementById(record.insertionBoundaryId),actualTarget=target();if(!insertion||!actualTarget||insertion.getRootNode()!==actualTarget.getRootNode())return null;let cursor:Element|null=actualTarget;while(cursor&&cursor!==document.body){if(cursor.nextElementSibling)return cursor.nextElementSibling===insertion?insertion:null;cursor=cursor.parentElement;}return null;});
  const ready=()=>Boolean(target()&&boundary());
- // One-time snapshot of the open state this coach mark was created with.
  let pendingStop=false,previous=untrack(open.read),generation=0;let heading:HTMLHeadingElement|undefined;
  const requireActionDriver=()=>{if(props.steps.some(item=>item.requiresAction)&&!props.onTargetAction)throw new TypeError('Action-gated CoachMark requires a verified host target-action driver');};
- // Configuration errors throw from render() with their own type; the effect keeps checking later changes.
  validateConfiguration(requireActionDriver);
  const stop=(reason:'stop'|'finish'|'target-removed'|'route-change')=>{pendingStop=true;if(coordinator){coordinator.requestStop(reason);return;}if(props.onStop)props.onStop({reason,running:false,returnTo:{panel:'tutorial',open:true,startActionId:props.startActionId}});else open.request(false);};
  const move=(reason:'previous'|'next'|'target-action')=>{const index=props.steps.findIndex(item=>item.id===step.read());const next=props.steps[index+(reason==='previous'?-1:1)];if(next){step.request(next.id);props.onStepChange?.({id:next.id,reason});}else if(reason!=='previous')stop('finish');};
  onSettled(()=>{setMounted(true);setRevision(value=>value+1);const observer=new MutationObserver(()=>setRevision(value=>value+1));observer.observe(document.body,{childList:true,subtree:true});return()=>observer.disconnect();});
- // The open step and its live target. Compared by value: a host re-render that leaves all four unchanged must not
- // re-run the placement below, which moves focus to the popover heading (an edited instruction keeps the user's focus).
  const placement=createMemo(()=>({isOpen:open.read(),actualTarget:target(),actualBoundary:boundary(),stepId:step.read()}),{equals:(previous,next)=>previous.isOpen===next.isOpen&&previous.actualTarget===next.actualTarget&&previous.actualBoundary===next.actualBoundary&&previous.stepId===next.stepId});
- // The step record itself is read without tracking, as before.
  createEffect(()=>({...placement(),item:untrack(current)}),({isOpen,actualTarget,actualBoundary,stepId,item})=>{
   const token=++generation;setPendingAction(false);
   if(!isOpen||!actualTarget||!actualBoundary||!item)return;
@@ -35,7 +30,7 @@ export function CoachMark(props:CoachMarkProps){
   const action=()=>{
    if(!item.requiresAction||pendingAction())return;setPendingAction(true);
    // Wait until native/delegated target handlers have committed their host result.
-   task=setTimeout(async()=>{try{const verified=await props.onTargetAction!({stepId,targetId:actualTarget.id});if(verified&&token===generation&&open.read()&&step.read()===stepId&&target()===actualTarget&&actualTarget.isConnected)move('target-action');}catch{/* A failed host verifier is not a completed task. */}finally{if(token===generation)setPendingAction(false);}},0);
+   task=setTimeout(async()=>{try{const verified=await props.onTargetAction!({stepId,targetId:actualTarget.id});if(verified&&token===generation&&open.read()&&step.read()===stepId&&target()===actualTarget&&actualTarget.isConnected)move('target-action');}catch{}finally{if(token===generation)setPendingAction(false);}},0);
   };
   actualTarget.addEventListener('click',action);
   return()=>{generation++;clearTimeout(task);observer.disconnect();document.removeEventListener('scroll',measure,true);window.removeEventListener('resize',measure);actualTarget.removeEventListener('click',action);};

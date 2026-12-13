@@ -19,7 +19,6 @@ function scenario(patternId: PatternId, caseId: string, steps: PatternScenario['
   return { id: `pattern-${patternId}-${caseId}`, patternId, caseId, route: `/examples/${patternId}?case=${caseId}`, seed: options.seed ?? 'success', initialActions: options.initialActions ?? [], steps };
 }
 
-/** Future native integration obligations. These descriptors are not coverage. */
 export const patternScenarios: readonly PatternScenario[] = [
   scenario('form-errors', 'error-summary-focus', [
     { action: 'Open 작성 도움말 before the fields', expected: ['Native Disclosure example-form-help reveals the title, type and detail rules and a real 키보드 이용 안내 link.', 'Every field stays visible; the help is not inside Tabs or Accordion.'] },

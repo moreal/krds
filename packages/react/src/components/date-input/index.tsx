@@ -47,7 +47,6 @@ export function DateInput(props: DateInputProps) {
   useLayoutEffect(() => { if (key !== previous.current) { previous.current = key; replace(committed); } });
   useLayoutEffect(() => { validity(raw.current); });
   useLayoutEffect(() => { if (props.disabled) setOpen(false); }, [props.disabled]);
-  // The calendar popup is a native modal dialog: the platform owns the top layer, isolation and the focus trap.
   const popup = useRef<HTMLDialogElement>(null); const popupShown = useRef(false);
   useLayoutEffect(() => {
     const dialog = popup.current; const shownNow = open && !props.disabled;
@@ -71,8 +70,6 @@ export function DateInput(props: DateInputProps) {
         notify(props, next);
       }
       const unresolved = pending.current !== null && !equal(pending.current.value, current.current);
-      // Restore parent-truth display without losing the intent rejected during blur.
-      // A following submit must evaluate that request, not the restored old text.
       replace(current.current, unresolved);
       return !unresolved;
     }
@@ -91,7 +88,6 @@ export function DateInput(props: DateInputProps) {
     const form = inputs.current[0]?.form; if (!form) return;
     const reset = (event: Event) => queueMicrotask(() => { if (!event.defaultPrevented) latest.current.reset(); });
     const submit = (event: Event) => {
-      // Disabled fields are omitted successful controls, never form-wide barriers.
       if (props.disabled) return;
       const result = validation(raw.current);
       const desired = pending.current ? pending.current.value : result.value;
@@ -128,15 +124,12 @@ export function DateInput(props: DateInputProps) {
     <input type="hidden" name={props.name ? range ? `${props.name}.start` : props.name : undefined} value={pair(committed)[0] ?? ''} disabled={props.disabled} form={props.form} />
     {range && <input type="hidden" name={props.name ? `${props.name}.end` : undefined} value={pair(committed)[1] ?? ''} disabled={props.disabled} form={props.form} />}
     {shown && <dialog {...attrs('popup', 'open')} ref={popup} id={`${id}-popup`} aria-modal="true" aria-labelledby={`${id}-popup-title`} tabIndex={-1} onCancel={event => { event.preventDefault(); if (!composing.current) setOpen(false); }} onClose={() => setOpen(false)} onKeyDown={event => {
-      // The native popup owns Escape; an enclosing layer must not also process it.
       if (event.key !== 'Escape' || event.defaultPrevented) return;
       event.preventDefault(); event.stopPropagation();
       if (!composing.current && !event.nativeEvent.isComposing && event.keyCode !== 229) setOpen(false);
     }}>
       <h2 id={`${id}-popup-title`}>{t.calendarTitle}</h2>
       <Calendar {...dateMode} label={t.calendarTitle} min={props.min} max={props.max} referenceDate={props.referenceDate} today={props.today} locale={locale} translations={{ ...props.calendarTranslations, startLabel: t.startLabel, endLabel: t.endLabel }} required={props.required} onConfirm={({ value }) => {
-        // Confirm is a new deliberate action, unlike a following blur/submit phase.
-        // It supersedes an earlier rejected intent, including a retry of that value.
         pending.current = null;
         commitValue(value);
         setOpen(false);

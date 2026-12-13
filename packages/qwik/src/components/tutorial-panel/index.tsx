@@ -15,7 +15,6 @@ export const TutorialPanel = component$<TutorialPanelProps>((props) => { const u
     taskId: string;
     stepId: string;
 } | null>(null); const presentation=useComputed$(()=>running.value.value&&(!pendingStart.value||(props.activeTaskId===pendingStart.value.taskId&&props.activeStepId===pendingStart.value.stepId))); useTask$(({ track }) => { const pending = track(() => pendingStart.value), committed = track(() => running.value.value), taskId = track(() => props.activeTaskId), stepId = track(() => props.activeStepId);
-    // The start gate only covers the window before the host commits the started pair; once committed, later step moves keep presenting.
     if (pending && committed && taskId === pending.taskId && stepId === pending.stepId) pendingStart.value = null; }); const requestOpen = $(async (next: boolean) => { if(!next&&pendingStop.value){pendingStop.value=false;stopOwnsReturn.value=false;}await open.request(next, () => props.onOpenChange$?.({ open: next })); }); const tab = $(async (value: 'help' | 'tutorial') => { await activePanel.request(value, () => props.onActivePanelChange$?.({ value })); }); const stop = $(async (reason: 'stop' | 'finish' | 'target-removed' | 'route-change') => { if (!running.value.value)
     return; pendingStart.value = null; pendingStop.value = true;stopOwnsReturn.value=true; if (!running.controlled.value) {
     await running.request(false);

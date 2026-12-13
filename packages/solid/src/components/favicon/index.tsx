@@ -4,7 +4,6 @@ import type { FaviconContract } from '@unofficial-krds/contracts';
 export type FaviconProps = FaviconContract;
 /** Owned head nodes, not a body placeholder. Host must supply cleared local assets. */
 export function Favicon(props: FaviconProps) { const environment=useKrdsEnvironment(); createEffect(() => {
-    // Track every asset field; the apply phase only touches the document.
     const document=environment.getDocument();
     if(!document)return undefined;
     const links: { rel: string; href: string; type: string; sizes: string; media?: string }[] = [];

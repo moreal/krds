@@ -5,11 +5,9 @@ import { Modal } from '../modal';
 export type BackButtonProps = NativeContract<BackButtonContract>;
 export const BackButton = component$<BackButtonProps>((props) => {
   const pending = useSignal(false), confirm = useSignal(false);
-  // Shared by the history button and the fallback link: unsaved input is always confirmed before leaving.
   const activate$ = $(async (fallback: boolean) => {
     if (pending.value) return;
     if (!props.dirty) {
-      // A clean fallback link navigates natively; only the button asks the host to go back.
       if (!fallback) await props.onBackRequest$({ reason: 'activate' });
       return;
     }

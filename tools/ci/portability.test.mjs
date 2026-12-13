@@ -23,7 +23,6 @@ const json = async path => JSON.parse(await readFile(join(root, path), 'utf8'));
 for (const entry of ['fixture', 'canonical package']) test(`${entry} APF consumer launches the selected current executable despite foreign installedBinary metadata`, async () => {
   const directory = await mkdtemp(join(tmpdir(), 'krds-apf-portability-'));
   try {
-    // The package test runs its direct vitest suite first, then the canonical APF/SSR consumer.
     const packageTest = (await json('packages/angular/package.json')).scripts.test;
     assert.equal(packageTest, 'vitest run --config vitest.config.ts && node ../../tests/ssr/angular/verify.mjs');
     const consumer = packageTest.split(' && ').at(-1);
@@ -40,8 +39,6 @@ for (const entry of ['fixture', 'canonical package']) test(`${entry} APF consume
     await writeFile(join(directory, 'compatibility/toolchain.json'), JSON.stringify({node: {...selected.node, installedBinary: '/foreign-workstation/node'}}));
     await mkdir(join(directory, dirname(script), 'consumer'));
     const receipt = join(directory, 'node-receipt.json');
-    // The first real Node child records its executable and deliberately stops
-    // before packing/building. An ENOENT from the foreign path cannot pass.
     await writeFile(join(directory, 'tools/yarn.mjs'), `import {writeFileSync} from 'node:fs'; writeFileSync(${JSON.stringify(receipt)}, JSON.stringify({executable:process.execPath,version:process.versions.node})); process.exit(51);`);
     const childEnv = {...process.env, TMPDIR: directory, KRDS_SSR_OUTPUT: join(directory, 'evidence'), KRDS_SSR_SOURCE_SHA256: 'controlled-first-child-boundary'};
     delete childEnv.KRDS_ANGULAR_SSR_TARBALL;

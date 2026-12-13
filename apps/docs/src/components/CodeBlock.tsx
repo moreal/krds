@@ -1,7 +1,6 @@
 import { createSignal, onSettled, For, Show } from 'solid-js';
 import { Button } from '@unofficial-krds/solid/button';
 import type { CodeToken } from '../content';
-/** Code sample with copy action. `lines` carries build-time highlight tokens whose colors are CSS variables mapped in content.css; without them the text renders plain. */
 export function CodeBlock(props: { value: string; language: string; lines?: CodeToken[][] }) {
  const [ready,setReady]=createSignal(false); const [status,setStatus]=createSignal('');
  onSettled(()=>{setReady(true);});

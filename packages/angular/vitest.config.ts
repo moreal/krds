@@ -6,7 +6,6 @@ const reservation = createServer();
 await new Promise<void>((resolve, reject) => { reservation.once('error', reject); reservation.listen(0, '127.0.0.1', resolve); });
 const browserPort = (reservation.address() as AddressInfo).port;
 await new Promise<void>((resolve, reject) => reservation.close(error => error ? reject(error) : resolve()));
-// Test-only JIT transform; production output is still built by ng-packagr (partial APF).
 export default defineConfig({
   resolve: { dedupe: ['@angular/core', '@angular/common', '@angular/compiler', '@angular/platform-browser'] },
   optimizeDeps: { include: ['@angular/core', '@angular/common', '@angular/compiler', '@angular/core/testing', '@angular/platform-browser', '@angular/platform-browser-dynamic/testing'] },

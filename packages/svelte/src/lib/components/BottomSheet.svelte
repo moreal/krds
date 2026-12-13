@@ -8,8 +8,6 @@ import Modal from './Modal.svelte';
 let p: BottomSheetContract & { children?:Snippet; actions?:Snippet } = $props();
 const id = $props.id();
 const titleId=`${id}-title`,descriptionId=`${id}-description`;
-// Shared sheet anatomy: the sheet composes the public Modal (which owns the native modal dialog, backdrop, focus and dismissal)
-// and yields the Modal heading to its own header: handle, then header with title and close, then body.
 setContext(modalOwnedHeadingKey,titleId);
 let requestedReason:'close'|'escape'|'outside'|'drag'='close';
 const open=control(()=>p.open,untrack(()=>p.defaultOpen),false,value=>p.onOpenChange?.({open:value,reason:requestedReason}));

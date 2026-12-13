@@ -6,7 +6,6 @@ export type SnackbarProps = SnackbarContract;
 export function Snackbar(props: SnackbarProps) { const [hover, setHover] = createSignal(false), [focused, setFocused] = createSignal(false); let root: HTMLDivElement | undefined; let initiator: HTMLElement | undefined; let lastId: string | undefined; let focusOwned = false; let focusedControl:HTMLElement|undefined;let ancestors:HTMLElement[]=[]; const generation = notificationLifetime(() => props.message ? JSON.stringify([props.message.id,props.message.title,props.message.text,props.message.error,props.message.icon,props.action,props.durationMs??null]) : null, () => props.durationMs ?? null, () => hover() || focused() || Boolean(props.message?.actionPending), generation => { if (props.message)
     props.onDismiss({ id: props.message.id, reason: 'timeout', generation }); });
   const linkAction = () => { const action = props.action; return action?.kind === 'link' ? action : undefined; };
-  // Compute names the host inputs that start a new focus generation; apply owns the focus bookkeeping.
   createEffect(() => { const id=props.message?.id;props.action;props.action?.kind;props.action?.id;props.message; return id; }, id => {
     if(id&&!lastId){initiator=usable(document.activeElement)?document.activeElement:undefined;ancestors=savedFocusAncestors(initiator);}
     if(!id){setHover(false);setFocused(false);}

@@ -66,7 +66,6 @@ test('cache verification scopes to named dist entries and leaves a sibling docs-
   const {mkdirSync, writeFileSync, existsSync} = await import('node:fs');
   const {verifyCache} = await import('./verify-cache.mjs');
   const dir = temp(t); const reportPath = join(dir, 'cache-restoration.json');
-  // Fixture builds name their own dist entries because dist/docs-preview belongs to another target.
   const graph = {nodes: {'fixture-x': {data: {root: 'apps/fixture-x', targets: {build: {cache: true, outputs: ['{projectRoot}/dist/index.html', '{projectRoot}/dist/assets']}}}}}};
   mkdirSync(join(dir, 'apps/fixture-x/dist/docs-preview'), {recursive: true});
   writeFileSync(join(dir, 'apps/fixture-x/dist/docs-preview/artifact-manifest.json'), '{}');
@@ -97,7 +96,6 @@ test('cache verification scopes to named dist entries and leaves a sibling docs-
 test('cache semantics accept hosted ANSI headers while preserving raw logs and exact project/byte/mode guards', async t => {
   const {mkdirSync, writeFileSync, chmodSync} = await import('node:fs');
   const {verifyCache} = await import('./verify-cache.mjs');
-  // Exact target-header shape from hosted run 41188558471, shared worker.
   const header = project => `2026-10-31T09:29:19.557Z [cache:second] ::group::🔁 \x1b[2m> \x1b[22m\x1b[2mnx run\x1b[22m ${project}:build  \x1b[2m[local cache]\x1b[22m\n`;
   for (const scenario of ['hosted', 'wrong-project', 'project-suffix', 'cold-local', 'cold-remote', 'bytes', 'mode']) {
     await t.test(scenario, async t => {

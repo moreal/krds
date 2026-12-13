@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen component.css lines 1496–1619; semantic guidance: specs/components/text-list.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities.
+/* KRDS-derived: frozen component.css lines 1496–1619.
  * Bullets are the frozen absolutely positioned li::before shapes. An ordered list has no .num element here, so the
  * same top-left slot shows the native list-item counter (which honours start). Ordered wins over a marker value. */
 [data-krds-component="text-list"][data-krds-part="root"], [data-krds-component="text-list"][data-krds-part="nested-list"] { display: flex; flex-direction: column; gap: var(--krds-gap-4); margin: 0; padding: 0; list-style: none; }
@@ -19,4 +18,3 @@
 [data-krds-component="text-list"][data-krds-part="marker"] { position: absolute; inset-block-start: 0; inset-inline-start: 0; font-variant-numeric: tabular-nums; }
 [data-krds-component="text-list"][data-krds-part="item"]:has(> [data-krds-component="text-list"][data-krds-part="marker"])::before { display: none; }
 @media (max-width: 767px) { [data-krds-component="text-list"][data-krds-part="item"] { font-size: var(--krds-mobile-font-size-body-medium); } [data-krds-component="text-list"][data-krds-part="nested-list"] [data-krds-component="text-list"][data-krds-part="nested-list"] > [data-krds-component="text-list"][data-krds-part="item"] { font-size: var(--krds-mobile-font-size-body-small); } }
-/* Actual ol/ul and li semantics remain in native markup; no listbox selection. */

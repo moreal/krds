@@ -9,7 +9,7 @@ function dateParts(input: string | DateParts): DateParts {
     if (parts === null) throw new RangeError('Expected a strict Gregorian YYYY-MM-DD date.');
     return parts;
   }
-  formatIsoDate(input); // Reuse the public parts validation, including malformed JavaScript inputs.
+  formatIsoDate(input);
   return input;
 }
 
@@ -18,7 +18,6 @@ function daysBeforeYear(year: number): number {
   return previous * 365 + Math.floor(previous / 4) - Math.floor(previous / 100) + Math.floor(previous / 400);
 }
 
-/** Zero-based day count: Gregorian 0001-01-01 is day 0 (Monday). */
 function ordinal(parts: DateParts): number {
   let result = daysBeforeYear(parts.year) + parts.day - 1;
   for (let month = 1; month < parts.month; month++) result += daysInMonth(parts.year, month);
@@ -28,7 +27,6 @@ function ordinal(parts: DateParts): number {
 const lastOrdinal = daysBeforeYear(10000) - 1;
 const lastMonthIndex = 9999 * 12 - 1;
 
-/** Internal input is already bounded; binary search avoids iteration proportional to the delta. */
 function fromOrdinal(value: number): string {
   let low = 1;
   let high = 10000;
@@ -59,7 +57,6 @@ export function weekday(input: string | DateParts): Weekday {
 export function addDays(input: string | DateParts, delta: number): string | null {
   const current = ordinal(dateParts(input));
   assertDelta(delta);
-  // Bound before adding so even a maximal safe delta never loses precision.
   if (delta < -current || delta > lastOrdinal - current) return null;
   return fromOrdinal(current + delta);
 }

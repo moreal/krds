@@ -1,4 +1,3 @@
-/** Native, presentation-only Lit composition. No private model, driver or browser routing. */
 import { LitElement, html, type PropertyValues } from 'lit';
 import { registerKrdsElements } from '@unofficial-krds/lit';
 import type { PatternView, PatternContent, PresentationAction, LayoutId } from './types.js';
@@ -54,7 +53,6 @@ export class PatternPresentation extends LitElement {
     };
     private formSubmit = (event: SubmitEvent) => {
         event.preventDefault();
-        // Preserve the browser's real submitter and FACE data for host observability.
         const form = event.currentTarget as HTMLFormElement;
         const data = new FormData(form, event.submitter as HTMLButtonElement | null);
         this.dispatchEvent(new CustomEvent('pattern-form-submit', { bubbles: true, composed: true, detail: { entries: [...data.entries()], submitter: event.submitter?.getAttribute('name') ?? null } }));
@@ -63,7 +61,6 @@ export class PatternPresentation extends LitElement {
     private reset = (event: Event) => { queueMicrotask(() => { if (!event.defaultPrevented && this.isConnected)
         this.action({ type: 'reset' }); }); };
     private review = (event: Event) => { const button = (event.currentTarget as HTMLElement).shadowRoot?.querySelector('button'); button?.focus({ preventScroll: true }); this.scrollPosition = { x: window.scrollX, y: window.scrollY }; this.action({ type: 'review' }); };
-    /** Wait for actual nested native commits, then resolve semantic IDs to real controls. */
     async settled() {
         await this.updateComplete;
         const visit = async (root: ParentNode): Promise<void> => { for (const element of root.querySelectorAll('*')) {

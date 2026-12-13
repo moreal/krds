@@ -4,7 +4,6 @@ import{SourceSlotControl}from './source-slot-control';
 import{SourceCoachContracts,SourceCoachMultiple}from './source-coach-contracts';
 import {$,component$,useSignal}from '@builder.io/qwik';
 import * as K from '@unofficial-krds/qwik';
-/** Independent public-consumer probes; ownership is passed exactly, never bridged. */
 export const SourceContracts=component$<{caseId:string}>(props=>{
  const observed=useSignal(''),settled=useSignal(0),calls=useSignal(0),controlledPage=useSignal(1),accept=useSignal(true),formatter=useSignal(false),modalOpen=useSignal(false),probeMounted=useSignal(true),probeMetadata=useSignal(false),probeStep=useSignal('a'),branches=useSignal<readonly string[]>(['a']),otherBranch=useSignal<string|null>('b'),firstBranch=useSignal<string|null>('a'),tutorialRunning=useSignal(true);
  const record=$(async(name:string,detail:unknown)=>{calls.value++;observed.value=JSON.stringify({value:new FormData(document.getElementById('source-form')as HTMLFormElement).get(name),detail});await new Promise<void>(resolve=>setTimeout(resolve,120));settled.value++;});

@@ -132,8 +132,6 @@ async function removedTriggerState(page,story){
   expect(story.host.fallbackFocusId).toBe(id);
   expect(typeof story.host.fallbackLabel).toBe('string');
   expect(story.expected).toContainEqual({role:'button',name:story.host.fallbackLabel});
-  // This is an initial post-removal specimen. Never activate an original trigger
-  // or accept a placeholder root as a substitute for the declared absent UI.
   await expect(page.locator(`[data-krds-component="${story.componentId}"]`)).toHaveCount(0);
   await expect(page.getByRole('button',{name:story.state.triggerLabel,exact:true,includeHidden:true})).toHaveCount(0);
   const popup=story.componentId==='tooltip'?page.getByRole('tooltip',{includeHidden:true}):page.getByRole('dialog',{name:story.state.title,exact:true,includeHidden:true});
@@ -180,8 +178,6 @@ async function expectedStoryElements(page,story){
     if(tags[expected.role])for(const control of await visible.all())expect(tags[expected.role]).toContain(await control.evaluate(node=>node.tagName));
   }
 }
-/** A story state audit is actual browser/axe/request/PNG evidence, independent of
- * the 315 user-outcome suite. It never promotes staged source to native coverage. */
 export async function verifyCatalogStory(browser,server,story,directory,{framework,sourceEntry}={}){
   const context=await browser.newContext({viewport:story.environment.viewport,locale:story.environment.locale,timezoneId:'Asia/Seoul',colorScheme:story.environment.colorMode,reducedMotion:story.environment.reducedMotion??'reduce',serviceWorkers:'block',hasTouch:story.componentId==='tooltip'&&story.caseId==='touch-toggle'});
   const network=await guardStoryNetwork(context,server.origin,server.assets);
@@ -199,8 +195,6 @@ export async function verifyCatalogStory(browser,server,story,directory,{framewo
     await committedStoryState(page,story);
     await page.evaluate(()=>document.fonts.ready);
   }catch(error){failures.push(String(error));}
-  // Keep evidence even when semantic expectations fail, rather than dropping the
-  // raw accessibility result that explains a genuine native failure.
   try{
     result.screenshot=`${story.id}.png`;
     await page.screenshot({path:join(directory,result.screenshot),animations:'disabled',caret:'hide',scale:'css',timeout:10000});

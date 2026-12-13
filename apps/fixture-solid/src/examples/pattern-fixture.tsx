@@ -4,7 +4,6 @@ import { createFixtureBridge } from '@unofficial-krds/test-contracts/driver';
 import { createLocalDriver, createPatternState,searchResources,resourceCategories,resourceSorts,transition, patternScenarios, layoutSections, type PatternId, type PatternAction, type PatternFixtureCommand, type PatternEffect,type PatternState,type Category,type SearchSort } from '@unofficial-krds/test-contracts/patterns';
 import { PatternPresentation, patternHref } from './presentation';
 
-/** Local-only integration host. Presentation stories never instantiate this driver/bridge. */
 export function PatternFixture(props:{patternId:string;caseId:string}) {
  const scenario=patternScenarios.find(item=>item.patternId===props.patternId&&item.caseId===props.caseId);
  if(!scenario) return <main><h1>예제 경로를 찾을 수 없습니다</h1></main>;

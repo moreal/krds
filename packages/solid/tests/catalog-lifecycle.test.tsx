@@ -38,7 +38,6 @@ test('A later invalid Badge or QuantityToggle configuration reaches the Errored 
   setMax(12); flush();
   expect(host.querySelector('[data-testid="quantity-error"]')?.textContent).toMatch(/^RangeError: /);
 });
-// A controlled host answers inside onValueChange; the field must not write a stale value back over the edit (that moves the caret to the end).
 test('Controlled TextInput keeps the caret where the user typed when the host accepts the value', () => {
   const [value, setValue] = createSignal('가나다');
   const host = mount(() => <K.TextInput label="Name" value={value()} onValueChange={detail => setValue(detail.value)}/>);
@@ -46,7 +45,6 @@ test('Controlled TextInput keeps the caret where the user typed when the host ac
   input.value = '가X다'; input.setSelectionRange(2, 2); input.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: 'X' })); flush();
   expect(input.value).toBe('가X다'); expect(input.selectionStart).toBe(2);
 });
-// A host re-render that leaves the open step, its target and boundary unchanged must not pull focus to the popover heading.
 test('CoachMark keeps focus in its target while the host edits the open step instruction', async () => {
   const target = document.createElement('input'); target.id = 'edit-target'; const boundary = document.createElement('span'); boundary.id = 'edit-boundary'; document.body.append(target, boundary); cleanup.push(() => { target.remove(); boundary.remove(); });
   const steps = (instruction: string) => [{ id: 'a', targetId: target.id, title: 'First', instruction }, { id: 'b', targetId: target.id, title: 'Second', instruction: 'Next' }];

@@ -1,4 +1,3 @@
-/** Structural presentation data. No fixture model, action, request, URL or bridge dependency. */
 export interface Identity {
     name: string;
     notice: string;

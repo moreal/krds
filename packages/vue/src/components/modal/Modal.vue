@@ -109,7 +109,6 @@ onUnmounted(() => {
   cleanup();
 });
 let pointer = false;
-// The backdrop is a sibling of the dialog: any press that starts elsewhere cancels a pending backdrop gesture.
 function resetPointer() { pointer = false; }
 function down(e: PointerEvent) { pointer = e.target === e.currentTarget && e.button === 0 && e.isPrimary; }
 function up(e: PointerEvent) { const dismiss = pointer && e.target === e.currentTarget && e.button === 0 && e.isPrimary; pointer = false; if (dismiss && p.closeOnOutsideClick)

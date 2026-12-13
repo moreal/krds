@@ -69,8 +69,6 @@ export const DateInput = component$<DateInputProps>((props) => {
         const value = track(() => committed.value);
         const acknowledged = inFlight.value.filter(operation => sameValue(operation.value, value)).at(-1);
         const currentRaw = isServer ? draft.value : readDraft(id);
-        // A parent may accept an older request after the user has already edited again.
-        // Update the canonical prop, while preserving that newer local draft.
         if (acknowledged && (acknowledged.revision !== editRevision.value || !sameDraft(currentRaw, acknowledged.raw)
             || !isServer && (composing.value || dateFields(id).some(input => input.dataset.krdsComposing === 'true')))) return;
         if (!acknowledged && inFlight.value.length) requestSequence.value++;
@@ -86,7 +84,6 @@ export const DateInput = component$<DateInputProps>((props) => {
             || !sameDraft(readDraft(id), operation.raw) || composing.value
             || dateFields(id).some(input => input.dataset.krdsComposing === 'true'))) return false;
         if (!operation) {
-            // Reset invalidates completions of requests that were already running.
             requestSequence.value++;
             inFlight.value = [];
         }
@@ -113,20 +110,16 @@ export const DateInput = component$<DateInputProps>((props) => {
         const raw = sourceRaw ?? readDraft(id), revision = sourceRevision ?? editRevision.value;
         if (inFlight.value.some(operation => operation.revision === revision && sameDraft(operation.raw, raw) && sameValue(operation.value, value))) return false;
         if (sameValue(value, committed.value)) {
-            // An unchanged value needs no parent acknowledgement or blocking work.
-            // Keep reconciliation guarded, so a later raw edit still wins.
             await replace(committed.value, { id: requestSequence.value, revision, raw, value: copyValue(value) });
             return sameValue(value, controlled ? props.value! : internal.value);
         }
         const operation: CommitOperation = { id: ++requestSequence.value, revision, raw, value: copyValue(value) };
-        // Only plain operation metadata is serialized; no Promise or DOM reference is stored.
         inFlight.value = [...inFlight.value, operation];
         try {
             if (!sameValue(value, committed.value)) {
                 if (!controlled) internal.value = copyValue(value);
                 await props.onValueChange$?.({ value: copyValue(value) });
             }
-            // Parent props become authoritative after its QRL and the ensuing render.
             await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
             const current = controlled ? props.value! : internal.value;
             await replace(current, operation);
@@ -150,8 +143,6 @@ export const DateInput = component$<DateInputProps>((props) => {
         return commitValue(result.value!, raw, editRevision.value);
     });
     const close = $(async () => { open.value = false; });
-    // The native modal dialog owns the top layer, focus containment and Escape; the shared layer stack keeps an
-    // ancestor Modal from handling the same keys and restores the opener once the popup has left the document.
     useVisibleTask$(({ track, cleanup }) => {
         if (!track(() => open.value))
             return;
@@ -171,12 +162,9 @@ export const DateInput = component$<DateInputProps>((props) => {
             layer.dispose();
             if (dialog.isConnected && dialog.open)
                 dialog.close();
-            // The calendar trigger is the popup's only opener; returnFocusId is the host fallback when it is unavailable.
             queueMicrotask(() => restore(`${id}-trigger`, fallbackId));
         });
     }, { strategy: 'document-ready' });
-    // Native form events need synchronous validity/default handling. This task installs only
-    // form listeners; text commits, popup actions and parent callbacks remain QRLs.
     useVisibleTask$(({ track, cleanup }) => {
         track(() => props.form);
         track(() => props.disabled);
@@ -196,7 +184,6 @@ export const DateInput = component$<DateInputProps>((props) => {
             if (composing.value || dateFields(id).some(input => input.dataset.krdsComposing === 'true')) { event.preventDefault(); return; }
             const result = currentValidation();
             mirrorValidity(id, result, false);
-            // An uncommitted differing draft cannot submit the previous hidden semantic value.
             if (inFlight.value.length || result.message || !sameValue(result.value!, committed.value)) {
                 event.preventDefault();
                 void commit();

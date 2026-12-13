@@ -1,4 +1,3 @@
-/** Required semantic observations. Native renderer behavior belongs to app implementations. */
 export interface PilotScenario { componentId: string; caseId: string; description: string; }
 export const pilotScenarios: readonly PilotScenario[] = [
   {

@@ -91,7 +91,6 @@ export class Modal implements OnInit, OnChanges, OnDestroy {
         else if (!this.isOpen()) { this.requestedOpener = null; this.requestedAncestors = []; }
         this.initialEntry = false;
     }
-    /** The actions part exists only while actions are projected, like every other renderer's optional actions. */
     private reconcileActions(): void {
         const actions = this.actions?.nativeElement, content = this.content?.nativeElement;
         if (!actions || !content) return;
@@ -108,7 +107,6 @@ export class Modal implements OnInit, OnChanges, OnDestroy {
         const content = this.content!.nativeElement;
         const portal = this.root!.nativeElement;
         const active = document.activeElement as HTMLElement | null;
-        // Keep the opening action's ancestry even if Angular removes its trigger before rendering the dialog.
         if (this.requestedOpener) {
             this.opener = this.requestedOpener;
             this.ancestors = this.requestedAncestors;

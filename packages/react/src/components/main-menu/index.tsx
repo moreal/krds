@@ -62,7 +62,6 @@ export function MainMenu({ items, currentId, expandedId, defaultExpandedId, onEx
     const ownMatch = (item: NavigationItem) => item.label.toLocaleLowerCase().includes(normalizedQuery);
     const matches = (item: NavigationItem): boolean => !query || ownMatch(item) || !!item.children?.some(matches);
     const containsCurrent = (item: NavigationItem): boolean => item.id === currentId || !!item.children?.some(containsCurrent);
-    // Three levels are exposed; a parent keeps its own link (when it has one) beside the disclosure trigger.
     const rowsOf = (rows: readonly NavigationItem[], depth = 0, ancestorMatches = false): ReactNode => rows.filter(item => ancestorMatches || matches(item)).map(item => {
         const parent = !!item.children?.length;
         const open = parent && depth < 2 && path.includes(item.id);

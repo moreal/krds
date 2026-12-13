@@ -1,6 +1,5 @@
-/* KRDS-derived: frozen component.css lines 6772–6971; semantic guidance: specs/components/in-page-navigation.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
-/* Frozen .krds-in-page-navigation-area (6797–6812): 16rem column with gap-5. Fixed page placement stays a host decision. */
+/* KRDS-derived: frozen component.css lines 6772–6971. */
+/* Frozen .krds-in-page-navigation-area (6797–6812): 16rem column with gap-5. */
 [data-krds-component="in-page-navigation"][data-krds-part="root"] { display: flex; flex-direction: column; gap: var(--krds-gap-5); inline-size: 16rem; max-inline-size: 100%; }
 [data-krds-component="in-page-navigation"][data-krds-part="header"] { display: flex; flex-direction: column; gap: var(--krds-gap-2); }
 [data-krds-component="in-page-navigation"][data-krds-part="title"] { margin: 0; color: var(--krds-light-color-text-bolder); font-size: var(--krds-pc-font-size-heading-xsmall); font-weight: 700; }

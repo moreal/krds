@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen component.css lines 11666–11755 plus common.css 838–1011 dropdown; semantic guidance: specs/components/resize.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen component.css lines 11666–11755 plus common.css 838–1011 dropdown. */
 /* common.css 838–858 .krds-drop-wrap. */
 [data-krds-component="resize"][data-krds-part="root"] { position: relative; display: inline-flex; align-items: center; gap: var(--krds-gap-2); }
 /* Frozen 365–405 .krds-btn.medium.text trigger: transparent fill, 0.2rem padding, label-medium text. */
@@ -18,5 +17,4 @@
 /* Frozen 11675–11680: 15rem minimum menu width, unwrapped rows. The per-level sample icon (11681–11710) is an image asset and is not drawn. */
 [data-krds-component="resize"][data-krds-part="current"] { font-weight: inherit; font-variant-numeric: tabular-nums; }
 [data-krds-component="resize"][data-krds-part="scale-icon"] { flex: none; inline-size: var(--krds-size-height-4); block-size: var(--krds-size-height-4); }
-/* Scaling is explicitly applied by the host. CSS never changes browser/device zoom. */
 [data-krds-component="resize"][data-krds-part="list"][data-krds-state~="closed"] { display: none; }

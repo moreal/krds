@@ -87,7 +87,6 @@ test('invalid presentation options and missing accessible action names are confi
   expect(() => withThrownErrorsHandled(() => render(() => <Button />))).toThrow(TypeError);
 });
 
-// A decorative glyph must never silently become the action's accessible name.
 test('decorative icons require an explicit accessible action name', () => {
   expect(() => withThrownErrorsHandled(() => render(() => <Button icon={<span>×</span>} />))).toThrow(TypeError);
   expect(() => withThrownErrorsHandled(() => render(() => <Button><span aria-hidden="true">×</span></Button>))).toThrow(TypeError);

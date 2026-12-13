@@ -2,9 +2,7 @@
  * Svelte compiles `<svelte:head>` to `$.head(hash(filename), …)` using the component's absolute
  * filename, which no compiler option controls and vite-plugin-svelte always passes absolute. The
  * token is only a hydration marker matched against SSR output of the same build, so the preview
- * (client rendered) may use any stable id. This Vite plugin swaps the absolute-path hash for the
- * hash of the repository-relative path so the deployed bundle does not depend on the checkout
- * location. Owned by the preview tooling; consumed by apps/fixture-svelte/vite.docs-preview.config.ts.
+ * (client rendered) may use any stable id.
  */
 import { relative } from 'node:path';
 /** Svelte `hash` (src/utils.js): djb2 variant, base 36. */

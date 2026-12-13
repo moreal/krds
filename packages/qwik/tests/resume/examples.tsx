@@ -16,7 +16,6 @@ import { Tooltip } from '../../src/components/tooltip';
 import { MainMenu } from '../../src/components/main-menu';
 import { LanguageSwitcher } from '../../src/components/language-switcher';
 
-/** Local-only resumability fixtures: SSR-rendered, paused, then resumed by qwikloader in a real browser. */
 const items = [{ id: 'a', label: '신청 안내', content: '첫 번째 신청 안내' }, { id: 'b', label: '서류 안내', content: '두 번째 서류 안내' }, { id: 'c', label: '문의 안내', content: '세 번째 문의 안내' }];
 export const CarouselResume = component$(() => {
   const requests = useSignal(0);
@@ -38,13 +37,11 @@ export const TutorialPanelResume = component$(() => {
   </>;
 });
 
-/** A failing source whose `error` fires while the container is still paused (the harness stalls the HTML stream after the figure). */
 export const ImageResume = component$(() => <>
   <Image src="/missing-image.png" alt="불러오지 못한 안내 이미지" width={320} height={180} loading="eager"/>
   <Image src={"data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><rect width="40" height="20" fill="#888"/></svg>')} alt="불러온 안내 이미지" width={40} height={20} loading="eager"/>
 </>);
 
-/** Uncontrolled fields typed/toggled immediately after load, before the lazily imported handlers resolve. */
 export const FieldsResume = component$(() => <form id="fields-form" preventdefault:submit>
   <TextInput label="이름"/>
   <Textarea label="내용"/>
@@ -54,7 +51,6 @@ export const FieldsResume = component$(() => <form id="fields-form" preventdefau
   <button id="fields-reset" type="reset">초기화</button>
 </form>);
 
-/** Controlled fields whose host rejects some requests: the committed value must be restored. */
 export const ControlledFieldsResume = component$(() => {
   const text = useSignal('가'), agreed = useSignal(false), notify = useSignal(false);
   return <>
@@ -65,7 +61,6 @@ export const ControlledFieldsResume = component$(() => {
   </>;
 });
 
-/** Derived text inside spread-prop elements whose host re-renders repeatedly after resume (latent signal-text freeze check). */
 const toastTexts = ['첫 번째 알림', '두 번째 알림', '세 번째 알림', '네 번째 알림'];
 export const LatentTextResume = component$(() => {
   const toast = useSignal<{ id: string; text: string; tone: 'information' | 'warning'; persistentResultId: string } | null>({ id: 'notice', text: toastTexts[0], tone: 'information', persistentResultId: 'toast-result' }), step = useSignal(0);
@@ -93,7 +88,6 @@ export const LatentMenuResume = component$(() => <MainMenu items={[{ id: 'apply'
 const languages = [{ locale: 'ko', nativeLabel: '한국어', translatedLabel: '한국어', href: '#ko' }, { locale: 'en', nativeLabel: 'English', translatedLabel: '영어', href: '#en' }];
 export const LanguageResume = component$(() => <><LanguageSwitcher currentLocale="ko" options={languages}/><LanguageSwitcher currentLocale="ko" options={[...languages, { locale: 'ja', nativeLabel: '日本語', translatedLabel: '일본어', href: '#ja' }]}/></>);
 
-/** Controlled fields whose host also writes values from outside, and can lock (reject every request). */
 export const HostDrivenResume = component$(() => {
   const text = useSignal('처음'), note = useSignal('메모'), level = useSignal(20), agreed = useSignal(false), notify = useSignal(false), locked = useSignal(false);
   return <>
@@ -109,7 +103,6 @@ export const HostDrivenResume = component$(() => {
   </>;
 });
 
-/** Controlled fields whose host handler throws (treated as a rejection that must not strand later requests). */
 export const ThrowingResume = component$(() => {
   const agreed = useSignal(false), notify = useSignal(false), level = useSignal(0), name = useSignal('원래'), memo = useSignal('원래 메모');
   return <>
@@ -122,7 +115,6 @@ export const ThrowingResume = component$(() => {
   </>;
 });
 
-/** Inline object literal message, the idiomatic host form. */
 const inlineTexts = ['첫 번째 안내', '두 번째 안내', '세 번째 안내'];
 export const ToastInlineResume = component$(() => {
   const step = useSignal(0);
@@ -133,7 +125,6 @@ export const ToastInlineResume = component$(() => {
   </>;
 });
 
-/** A field the host unmounts and remounts after resume (boundary listeners must follow the component lifetime). */
 export const MountedFieldResume = component$(() => {
   const shown = useSignal(true);
   return <>
@@ -142,7 +133,6 @@ export const MountedFieldResume = component$(() => {
   </>;
 });
 
-/** Inline object literal Snackbar message (same hazard class as Toast). */
 export const SnackbarInlineResume = component$(() => {
   const step = useSignal(0);
   return <>
@@ -151,7 +141,6 @@ export const SnackbarInlineResume = component$(() => {
   </>;
 });
 
-/** Timed Toast and Snackbar whose host sets a non-finite duration after resume (NaN cannot cross serialization). */
 export const NotificationDurationResume = component$(() => {
   const duration = useSignal(600000), toasts = useSignal(0), snackbars = useSignal(0);
   return <>
@@ -164,14 +153,12 @@ export const NotificationDurationResume = component$(() => {
   </>;
 });
 
-/** Tooltip between two focus stops, for keyboard departure and re-entry after an Escape dismissal. */
 export const TooltipResume = component$(() => <>
   <button id="tooltip-before" type="button">앞</button>
   <Tooltip text="신청 도움말을 엽니다" relationship="description" triggerLabel="신청 도움말" triggerId="help-trigger" textId="help-tooltip" defaultOpen={false} placement="bottom-start"/>
   <button id="tooltip-after" type="button">뒤</button>
 </>);
 
-/** Touch-toggle tooltip: hover and focus still open it; the tap toggle is added on top. */
 export const TooltipTouchResume = component$(() => <>
   <button id="tooltip-before" type="button">앞</button>
   <Tooltip text="신청 도움말을 엽니다" relationship="description" triggerLabel="신청 도움말" triggerId="help-trigger" textId="help-tooltip" defaultOpen={false} placement="bottom-start" touchToggle/>

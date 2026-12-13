@@ -1,4 +1,3 @@
-/** Enumerated T11 producers and lossless same-invocation native output bindings. */
 import {mkdir,stat} from 'node:fs/promises';
 import {resolve,join,relative,dirname} from 'node:path';
 import {blocked,bytes,ref,readRef,inventory,validateInventory,parsePatterns,hash} from './producers.mjs';

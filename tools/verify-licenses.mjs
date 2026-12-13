@@ -4,8 +4,6 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { loadCompliance, expectedArtifacts, noticeFiles, commandRoot, safePath } from './generate-notices.mjs';
-// Readiness requires a completed independent-code grant, not just confirmed identity.
-// Normalize line wrapping only; permission, condition and disclaimer wording stays exact.
 const mitTerms = `Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
@@ -82,7 +80,6 @@ export async function verify(root, { release = false } = {}) {
     const actual = await readFile(path);
     if (!actual.equals(Buffer.from(expected))) throw new Error(`Stale generated notice: ${path}`);
   }
-  // A stale license copied in an earlier generation must not masquerade as used material.
   async function checkDirectory(path) {
     for (const entry of await readdir(path, { withFileTypes: true })) {
       const file = join(path, entry.name);

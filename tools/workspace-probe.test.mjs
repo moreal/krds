@@ -5,7 +5,6 @@ import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import './check-node.mjs';
 
-// Bootstrap dependency test; behavioral/catalog coverage belongs to later tasks.
 const root = process.cwd();
 const pkg = JSON.parse(readFileSync(resolve(root, 'package.json')));
 const require = createRequire(resolve(root, 'package.json'));

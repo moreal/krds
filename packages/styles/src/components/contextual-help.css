@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen component.css lines 2565–2752; semantic guidance: specs/components/contextual-help.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen component.css lines 2565–2752. */
 [data-krds-component="contextual-help"][data-krds-part="root"] { position: relative; display: inline-flex; align-items: center; gap: var(--krds-gap-2); }
 /* Frozen lines 2593-2617 (.tooltip-txt body-small text; .tooltip-btn radius small2, action-secondary fill with hover/pressed; information icon colour). The 3.2rem minimum target and inline padding for a text label are independent. */
 [data-krds-component="contextual-help"][data-krds-part="trigger"] { display: inline-flex; align-items: center; justify-content: center; gap: var(--krds-gap-2); min-inline-size: var(--krds-size-height-5); min-block-size: var(--krds-size-height-5); padding: 0 var(--krds-padding-2); border: 0; border-radius: var(--krds-radius-small2); background: var(--krds-light-color-action-secondary); color: var(--krds-light-color-text-basic); font: inherit; font-size: var(--krds-pc-font-size-body-small); cursor: pointer; }
@@ -17,5 +16,4 @@
 [data-krds-component="contextual-help"][data-krds-part="popover"][data-krds-placement$="end"] { inset-inline-start: auto; inset-inline-end: 0; }
 [data-krds-component="contextual-help"][data-krds-part="popover"]:is([data-krds-placement="top"],[data-krds-placement="bottom"]) { inset-inline-start: 50%; transform: translateX(-50%); }
 @media (max-width: 767px) { [data-krds-component="contextual-help"][data-krds-part="trigger"], [data-krds-component="contextual-help"][data-krds-part="close"] { font-size: var(--krds-mobile-font-size-body-small); } [data-krds-component="contextual-help"][data-krds-part="title"] { font-size: var(--krds-mobile-font-size-heading-xsmall); } [data-krds-component="contextual-help"][data-krds-part="body"] { font-size: var(--krds-mobile-font-size-body-small); } }
-/* Renderer collision positioning may override coordinates; placement never changes focus semantics. */
 [data-krds-component="contextual-help"][data-krds-part="popover"][data-krds-state~="closed"] { display: none; }

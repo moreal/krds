@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-/** Invoke the actual root T11 producers, changing only Qwik root/output literals. */
 import {spawnSync} from 'node:child_process';
 import {readFile,writeFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';

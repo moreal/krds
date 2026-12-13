@@ -5,14 +5,8 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve, relative, extname } from 'node:path';
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.txt': 'text/plain', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.webm': 'video/webm', '.vtt': 'text/vtt', '.woff2': 'font/woff2', '.woff': 'font/woff', '.webmanifest': 'application/manifest+json' };
-/** Header naming the unit (matrix row, shell proof, visual capture) a request belongs to. */
 export const TRACE_HEADER = 'x-krds-preview-unit';
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
-/**
- * Serves the final assembled tree at /krds/ only; anything else is a 404. Supports byte ranges for media.
- * Every request for a file under the tree is recorded per unit with the hash of the file, or
- * null when it is missing, so a later run can tell whether what a unit read has changed.
- */
 export async function serve(dist) {
   const root = resolve(dist);
   const traces = new Map(), hashes = new Map();

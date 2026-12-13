@@ -44,8 +44,6 @@ test('R5 stdout checks consume actual Lit and three status-producer formats, rej
  assert.equal(typeof api.validatePatternStdout,'function');
  const cases=[['lit','.superpowers/sdd/PLAN/t11-lit-logs/browser-accepted.log'],['svelte','.superpowers/sdd/PLAN/t11-svelte-logs/55-full-producer10-final-browser.log'],['qwik','.superpowers/sdd/PLAN/t11-qwik-logs/browser-v3.log']];
  for(const [framework,path]of cases){const raw=await load(retained[framework]),stdout=await readFile(join(root,path),'utf8');api.validatePatternStdout(stdout,raw,framework);assert.throws(()=>api.validatePatternStdout('unrelated successful command',raw,framework));assert.throws(()=>api.validatePatternStdout(stdout+'\nFAIL actual-native-case\n',raw,framework));}
- // The retained Angular owner packet has raw results, but no original browser stdout.
- // This literal is a unit fixture for that actual CLI's printed summary, not execution evidence.
  const angular=await load(retained.angular);api.validatePatternStdout('{"passed":21,"failed":0,"errors":[],"externalRequests":[]}',angular,'angular');
  assert.throws(()=>api.validatePatternStdout('{"passed":20,"failed":0,"errors":[],"externalRequests":[]}',angular,'angular'));
 });

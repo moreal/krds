@@ -51,7 +51,6 @@ export function TutorialPanel({ tasks, activeTaskId, activeStepId, running, defa
         previousVisibility.current = visible.current;
     }, [progress.current, visible.current, tab.current, narrow]);
     useLayoutEffect(() => {
-        // Hydrated wide markup on a narrow screen: fold the implicit default before paint, without reporting a user open change.
         if (open === undefined && defaultOpen === undefined && visible.initial && narrowAtMount()) { previousVisibility.current = false; visible.commit(false); }
     }, []);
     useLayoutEffect(() => {

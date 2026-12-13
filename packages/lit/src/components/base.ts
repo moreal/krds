@@ -11,7 +11,6 @@ export class KrdsElement extends LitElement {
     private namedSemantics = new WeakSet<Element>();
     constructor() { super(); this.locale = 'ko-KR'; this.direction = 'ltr'; this.label = ''; this.labelReferences = {}; }
     static override get observedAttributes() { return [...new Set([...super.observedAttributes, 'aria-label', 'aria-labelledby', ...this.forwardedAria])]; }
-    /** Host ARIA that interactive-control components forward to their inner native control. */
     static readonly forwardedAria: readonly string[] = [];
     override attributeChangedCallback(name: string, old: string | null, value: string | null) {
         super.attributeChangedCallback(name, old, value);
@@ -24,7 +23,6 @@ export class KrdsElement extends LitElement {
         const root = this.getRootNode?.() as Document | ShadowRoot | undefined;
         return this.namingIds.map(id => root?.getElementById?.(id)).filter((element): element is HTMLElement => !!element);
     }
-    /** Plain labels are a fallback; native element-reference ARIA computes browser names. */
     protected get explicitName(): string | undefined {
         const ids = this.namingIds;
         if (this.hasAttribute('aria-labelledby')) {
@@ -58,7 +56,6 @@ export class KrdsElement extends LitElement {
             this.namedSemantics.delete(element);
         }
     }
-    /** Forward host description/state ARIA; IDs resolve from the host's root node via element references. */
     protected forwardHostAria(control: Element): void {
         const root = this.getRootNode?.() as Document | ShadowRoot | undefined;
         const refs = (attr: string) => (this.getAttribute(attr)?.trim().split(/\s+/).filter(Boolean) ?? []).map(id => root?.getElementById?.(id)).filter((e): e is HTMLElement => !!e);
@@ -118,7 +115,6 @@ export function unique(values: readonly string[], allowEmpty = false) { if (new 
 export function deepActive(document: Document): Element | null { let active = document.activeElement; while (active?.shadowRoot?.activeElement)
     active = active.shadowRoot.activeElement; return active; }
 export const focusable = 'button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),a[href],[tabindex]:not([tabindex="-1"])';
-/** Logical focus order includes nested open shadow roots and assigned slots. */
 export function shadowFocusables(root: ParentNode): HTMLElement[] {
     const result: HTMLElement[] = [];
     const visited = new Set<Element>();
@@ -140,7 +136,6 @@ export function shadowFocusables(root: ParentNode): HTMLElement[] {
     return result;
 }
 
-/** Follow composed logical order after inner widgets have had the opportunity to handle Tab. */
 export function trapComposedTab(event: KeyboardEvent, document: Document, container: HTMLElement): void {
     const elements = shadowFocusables(container);
     const active = deepActive(document);
@@ -153,7 +148,6 @@ export function trapComposedTab(event: KeyboardEvent, document: Document, contai
     elements[nextIndex]!.focus();
 }
 
-/** Composed ancestry includes slot assignment and enclosing shadow hosts. */
 export function composedParent(element: Element): Element | null {
     if (element.assignedSlot) return element.assignedSlot;
     if (element.parentElement) return element.parentElement;

@@ -2,11 +2,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-/** Isolate Firefox's application data as well as its Playwright profile.
- * macOS 27 protects the installed user's Firefox data (Playwright #42768).
- * No browser binary, permission, HOME, profile, or version is changed.
- * Explicit caller overrides are preserved. The caller owns cleanup after close.
- */
+// macOS 27 protects the installed user's Firefox data (Playwright #42768).
 export async function createBrowserEnvironment(browserName, base = process.env, platform = process.platform) {
   const env = { ...base };
   const directories = [];

@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-/** Run the actual T12 browser producer while recording exact delivered response bytes. */
 import {createRequire} from 'node:module';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve,dirname,relative} from 'node:path';

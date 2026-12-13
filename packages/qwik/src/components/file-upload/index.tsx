@@ -57,7 +57,6 @@ export const FileUpload = component$<FileUploadProps>(props => {
         const filters = (props.accept ?? '').split(',').map(value => value.trim().toLowerCase()).filter(Boolean);
         const ids = new Set(props.files.map(record => record.id));
         for (const file of files) {
-            // File identity is intentional: matching metadata on another File is still a new selection.
             if ((props.multiple || files.length === 1) && (props.files.some(record => record.file === file) || accepted.some(record => record.file === file))) continue;
             const match = !filters.length || filters.some(filter => filter.startsWith('.') ? file.name.toLowerCase().endsWith(filter) : filter.endsWith('/*') ? file.type.startsWith(filter.slice(0, -1)) : file.type === filter);
             const code = !props.multiple && files.length > 1 ? 'max-files' : !match ? 'accept' : props.maxBytes !== undefined && file.size > props.maxBytes ? 'max-bytes' : props.multiple && props.maxFiles !== undefined && props.files.length + accepted.length >= props.maxFiles ? 'max-files' : null;
@@ -69,7 +68,6 @@ export const FileUpload = component$<FileUploadProps>(props => {
                 accepted.push({ id, file, status: 'staged' });
             }
         }
-        // An exact-object duplicate has no transient or committed effect.
         if (!rejected.length && !accepted.length) continue;
         errors.value = rejected.map(record => ({ name: record.file.name, message: record.message }));
         if (rejected.length) await props.onFilesRejected$?.({ rejected });

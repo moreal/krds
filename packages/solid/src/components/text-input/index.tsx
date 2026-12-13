@@ -4,7 +4,6 @@ import type { TextInputContract } from '@unofficial-krds/contracts';
 import { owned, stateValue, resetField } from '../../internal/catalog';
 export type TextInputProps = TextInputContract;
 export function TextInput(props: TextInputProps) { const uid = createUniqueId(); const value = stateValue(() => props.value, () => props.defaultValue, () => '', value => props.onValueChange?.({ value }));
-  // The native control starts from a one-time snapshot; later values are written imperatively by sync().
   const initialValue=untrack(value.read); const invalid=()=>Boolean(props.invalid||props.status==='error');let input!: HTMLInputElement; let composing = false; let lastComposition: string | undefined; const show = (next: string) => { if (input && !composing)
     input.value = next; }; const sync = () => show(value.read()); createEffect(value.read, show); resetField(() => input, () => { composing = false; value.reset(); sync(); }); const commit = () => { const next = input.value; if (next !== value.read())
     value.request(next); sync(); };

@@ -1,4 +1,3 @@
-/** Browser resources are constructed only after resume, never included in q:json. */
 const selector = 'a[href],area[href],button,input:not([type="hidden"]),select,textarea,[tabindex],[contenteditable="true"]';
 export function usable(element: Element | null | undefined): element is HTMLElement {
     if (!element || !('focus' in element) || !element.isConnected || element.closest('[hidden],[inert]') || element.matches(':disabled,[aria-disabled="true"]'))
@@ -20,7 +19,6 @@ interface DocumentState {
 }
 const documents = new WeakMap<Document, DocumentState>();
 const disposalCallbacks=new WeakMap<HTMLElement,Set<()=>void>>();
-/** Notify composition return owners only after this shell releases actual isolation. */
 export function afterLayerDisposal(root:HTMLElement|undefined,callback:()=>void,descendants=false){const state=root?documents.get(root.ownerDocument):undefined,owner=state?.entries.find(entry=>entry.root===root||!!root?.id&&entry.root.id===root.id),anchor=owner?.root??root,active=descendants?[...state?.entries??[]].reverse().find(entry=>entry.root===anchor||!!anchor?.contains(entry.root)):owner;if(!active){callback();return;}const actual=active.root;let callbacks=disposalCallbacks.get(actual);if(!callbacks){callbacks=new Set();disposalCallbacks.set(actual,callbacks);}callbacks.add(descendants?()=>afterLayerDisposal(anchor,callback,true):callback);}
 
 function isolate(doc: Document, state: DocumentState) {
@@ -32,8 +30,6 @@ function isolate(doc: Document, state: DocumentState) {
     }
     state.inert.clear();
     let branch: HTMLElement | null = state.entries.at(-1)?.root ?? null;
-    // A previously closed nested dialog may have been isolated while its own inert bit was true.
-    // The actual active top layer must not inherit that stale closed-state snapshot.
     if(branch)branch.inert=false;
     while (branch?.parentElement) {
         for (const sibling of branch.parentElement.children) {
@@ -48,7 +44,6 @@ function isolate(doc: Document, state: DocumentState) {
         branch = branch.parentElement;
     }
 }
-/** Shared activation-order stack. Compositions own their distinct return policy. */
 export function topModal(doc:Document):HTMLElement|undefined { return documents.get(doc)?.entries.at(-1)?.content; }
 export function registerModalLayer(root:HTMLElement,content:HTMLElement){
  const doc=root.ownerDocument;let state=documents.get(doc);
@@ -109,8 +104,6 @@ export function startModal(root: HTMLElement, options: {
         if (top() && !content.contains(event.target as Node))
             content.focus({ preventScroll: true });
     };
-    // Disabling/removing the active descendant can blur to body without a focusin event.
-    // Observe only this owned dialog and recover only while it remains the top open modal.
     const focusObserver = new MutationObserver(() => {
         const active = doc.activeElement;
         if (top() && usable(content) && (!content.contains(active) || !usable(active)))

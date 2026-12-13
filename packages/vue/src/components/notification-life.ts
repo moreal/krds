@@ -1,5 +1,4 @@
 import { nextTick, onMounted, onUnmounted, ref, watch, type Ref } from 'vue';
-/** Generation-aware lifetime. Dismissal is a request; message ownership stays with host. */
 export function useNotificationLife(signature: () => string | null, duration: () => number | null, inhibited: () => boolean, request: (generation: number) => void) {
     const generation = ref(0), hidden = ref(false);
     let timer: ReturnType<typeof setTimeout> | undefined, remaining = 0, started = 0, consumed = false, alive = false, revision = 0;

@@ -23,7 +23,6 @@ test('accessible media links audio and video to the transcript region via aria-d
     expect(root.ownerDocument.getElementById(id!)).toBe(transcript);
     expect(transcript.hasAttribute('aria-label')).toBe(false);
     expect(transcript.textContent).toContain('대본 내용');
-    // Computed accessible description is the transcript text, not the labelled region's name.
     await expect.element(page.elementLocator(element)).toHaveAccessibleDescription(/대본 내용/);
     if (media.kind === 'video') expect(root.querySelector('track[kind="captions"]')).not.toBeNull();
     fixture.destroy();

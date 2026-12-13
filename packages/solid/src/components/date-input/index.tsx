@@ -25,10 +25,8 @@ interface DateInputBaseProps {
 export type DateInputProps = DateInputBaseProps & DateModeProps;
 interface Validation { message:string; fields:readonly number[]; value?:DateValue }
 
-/** Text drafts are separate from strict, canonical date-only form values. */
 export function DateInput(props: DateInputProps): JSX.Element {
   const environment = useKrdsEnvironment();
-  // The date mode, the controlled mode, the id and the initial value are fixed at creation, by contract.
   const { range, controlled, explicitId } = untrack(() => {
     const range = props.mode === 'range', controlled = props.value !== undefined;
     if (props.mode !== undefined && props.mode !== 'single' && props.mode !== 'range') throw new TypeError('Invalid date mode.');
@@ -36,7 +34,6 @@ export function DateInput(props: DateInputProps): JSX.Element {
     if (props.label === undefined || props.label === null || props.label === '') throw new TypeError('DateInput requires a task label.');
     return { range, controlled, explicitId: props.id };
   });
-  // Configuration errors throw from render() with their own type; a memo read would wrap them.
   const validConfig = () => dateConfig(props);
   const config = createMemo(validConfig);
   const initial = untrack(() => { const bounds = validConfig(); return copyValue(validateValue(props.value !== undefined ? props.value : props.defaultValue ?? emptyValue(range),range,bounds.min,bounds.max)); });
@@ -48,7 +45,6 @@ export function DateInput(props: DateInputProps): JSX.Element {
   const textFor = (value:DateValue): [string,string] => { const [start,end]=endpoints(value); return [start ?? '',end ?? '']; };
   const [draft,setDraft] = createSignal<[string,string]>(textFor(initial));
   const [error,setError] = createSignal<Validation|null>(null);
-  // Composition is event-local state that nothing renders; handlers in one task must see it at once.
   let composing = false;
   const [open,setOpen] = createSignal(false);
   const validTranslations = () => {
@@ -67,7 +63,6 @@ export function DateInput(props: DateInputProps): JSX.Element {
   function validate(text:readonly [string,string]=draft()):Validation {
     const [start,end]=text, t=translations();
     const failure=(message:string,indices:readonly number[]):Validation => ({message,fields:indices});
-    // Format failures take precedence over incomplete/bounds/order failures.
     if (start && !parseIsoDate(start)) return failure(t.formatError,[0]);
     if (range && end && !parseIsoDate(end)) return failure(t.formatError,[1]);
     if (!start && (!range || !end)) return props.required ? failure(t.requiredError,range ? [0,1] : [0]) : {message:'',fields:[],value:emptyValue(range)};
@@ -83,21 +78,16 @@ export function DateInput(props: DateInputProps): JSX.Element {
     fields().forEach((input,index) => input.setCustomValidity(!props.disabled && validation.fields.includes(index) ? validation.message : ''));
   }
   function replaceDraft(value:DateValue) {
-    // Validity is mirrored from the replacement text itself: the draft signal settles at the next flush.
     const text=textFor(value);
     setDraft(text); setError(null); mirrorValidity(validate(text));
-    // Always restore DOM too: a controlled parent may reject a same-prop request.
     fields().forEach((input,index) => { input.value=text[index]; });
   }
-  // Only a committed change replaces the draft; the replacement reads the current settings once.
   createEffect(committed,value => untrack(() => replaceDraft(value)),{defer:true});
   createEffect(() => ({ validation:validate(), disabled:props.disabled }),({ validation }) => untrack(() => { if (!composing) mirrorValidity(validation); }));
   function commitValue(value:DateValue):boolean {
     if (!sameValue(value,committed())) {
-      // Settle the accepted local value before the host hears about it, as Solid 1 did synchronously.
       if (!controlled) { setInternal(copyValue(value)); flush(); }
       notifyValue(props,value);
-      // Apply the host's answer before judging it: a declined request keeps the committed value.
       flush();
     }
     const accepted=sameValue(value,committed());
@@ -113,7 +103,6 @@ export function DateInput(props: DateInputProps): JSX.Element {
   function updateDraft(index:number,event:InputEvent & {currentTarget:HTMLInputElement}) {
     if (props.disabled) return;
     const next:[string,string]=[...draft()]; next[index]=event.currentTarget.value; setDraft(next);
-    // Later handlers in the same task (Enter, submit, focusout) read the new draft.
     flush();
     if (!composing && !event.isComposing) mirrorValidity();
   }
@@ -147,8 +136,6 @@ export function DateInput(props: DateInputProps): JSX.Element {
     });
   }
   createEffect(() => !!props.disabled && open(),close => { if (close) untrack(closePopup); });
-  // Listen on the associated form, including the native external `form` relationship.
-  // The form is resolved after the DOM reflects the `form` attribute.
   createEffect(() => props.form,() => {
     const form=first?.form;
     if (!form) return;
@@ -169,7 +156,6 @@ export function DateInput(props: DateInputProps): JSX.Element {
   const describedBy=() => [`${id}-hint`,invalid() ? `${id}-error` : ''].filter(Boolean).join(' ');
   const input=(index:number) => <input ref={element => { if (index===0) first=element; else second=element; }} id={index===0 ? id : `${id}-end`} type="text" inputmode="numeric" autocomplete={props.autocomplete} placeholder="YYYY-MM-DD" form={props.form} required={props.required} disabled={props.disabled} value={draft()[index]} aria-describedby={describedBy()} aria-invalid={fieldInvalid(index) ? 'true' : undefined} {...attr(range ? index===0 ? 'start-input' : 'end-input' : 'control',fieldState(index))} onInput={event => updateDraft(index,event)} onKeyDown={keydown} onCompositionStart={() => { composing=true; }} onCompositionEnd={event => { const next:[string,string]=[...draft()]; next[index]=event.currentTarget.value; setDraft(next); flush(); composing=false; }} onInvalid={() => { if (!composing) setError(validate()); }} />;
   const popup=() => <Show when={open()}><dialog ref={element => { dialog=element; /* Solid 2 types reject a dialog tabindex; the fallback focus target keeps it. */ element.tabIndex=-1; }} id={`${id}-popup`} aria-modal="true" aria-labelledby={`${id}-popup-title`} {...attr('popup','open')} onCancel={event => { const handled=event.defaultPrevented; event.preventDefault(); if (!handled && !composing) closePopup(); }} onKeyDown={event => {
-      // The native popup owns these keys; an ancestor Modal must not process them.
       if (event.key==='Tab') { event.stopPropagation(); return; }
       if (event.key!=='Escape') return;
       event.stopPropagation();

@@ -9,11 +9,7 @@ const wholeFileTokensForExcerpt = (fileLines, excerpt, value) => {
  const same = slice && slice.map(line => line.map(token => token.t).join('')).join('\n') + (trailing ? '\n' : '') === value;
  return same ? (trailing ? [...slice, []] : slice) : undefined;
 };
-/**
- * Page-scoped source join. A ranged source inlines only its hash-checked excerpts (the full file
- * stays a download and is fetched on demand); an unranged source inlines its full, hash-checked file.
- * `read(downloadUrl)` returns the published bytes.
- */
+export const withoutArtifactHash = ({ artifactSha256, ...record }) => record;
 export async function demoFiles(record, read, publishTokenFile) {
  const text = async (url, expected, path) => { const bytes = await read(url); if (!bytes || sha256(bytes)!==expected) throw new Error(`Stale preview source: ${path} (${url})`); return Buffer.from(bytes).toString('utf8'); };
  const shown = shownSource(record.sources ?? []);

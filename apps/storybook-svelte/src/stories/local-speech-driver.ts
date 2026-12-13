@@ -1,4 +1,3 @@
-/** Cancellable local mock; does not synthesize speech or contact a service. */
 export class LocalSpeechDriver {
   private operation?: AbortController;
   private status: 'idle'|'playing'|'paused' = 'idle';

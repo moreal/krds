@@ -34,7 +34,6 @@ export function Tabs(props: TabsProps) {
   const hasVisibleLabel = () => props.label != null && typeof props.label !== 'boolean' && (typeof props.label !== 'string' || !!props.label.trim());
   const ariaLabel = () => (props['aria-label'] || '').trim() || undefined;
   const ariaLabelledby = () => (props['aria-labelledby'] || '').trim() || undefined;
-  // The controlled mode is fixed at creation and defaultValue is read once, by contract.
   const { controlled, initial } = untrack(() => {
     const controlled = props.value !== undefined;
     if (controlled && props.defaultValue !== undefined) throw new TypeError('Tabs cannot combine value and defaultValue');
@@ -67,7 +66,6 @@ export function Tabs(props: TabsProps) {
     if (enabled.length ? !enabled.some(item => item.value === value) : value !== '') throw new TypeError('Tabs selection must identify an enabled item');
     return value;
   };
-  // Configuration errors throw from render() with their own type; a memo read would wrap them.
   untrack(validSelection);
   const selected = createMemo(validSelection);
   let list!: HTMLDivElement;
@@ -79,7 +77,6 @@ export function Tabs(props: TabsProps) {
     const doc = list.ownerDocument;
     const endPointer = (event: PointerEvent) => {
       if (pointerId !== event.pointerId || !pointerTarget?.contains(event.target as Node) || event.button !== 0 || !event.isPrimary) clearPointer();
-      // A completed gesture on its originating tab may still produce its paired click.
       pointerId = undefined;
     };
     doc.addEventListener('pointerdown', clearPointer, true); doc.addEventListener('pointerup', endPointer, true);
@@ -94,7 +91,6 @@ export function Tabs(props: TabsProps) {
   });
   const request = (item: TabItem) => {
     if (item.disabled || item.value === selected()) return;
-    // Settle the accepted local selection before the host hears about it, as Solid 1 did synchronously.
     if (!controlled) { setInternal(item.value); flush(); }
     props.onValueChange?.({ value: item.value });
   };
@@ -113,7 +109,6 @@ export function Tabs(props: TabsProps) {
     event.preventDefault();
     Array.from(list.querySelectorAll<HTMLButtonElement>('[role="tab"]')).find(tab => tab.id === tabId(target!))?.focus();
   };
-  // Keep validation active even when there are no children to read selected().
   createEffect(selected, { effect: () => {}, error: rethrowToBoundary });
   return <div {...rest} id={rootId()} dir={rest.dir ?? environment.direction()} data-krds-component="tabs" data-krds-part="root" data-krds-state="">
     {hasVisibleLabel() && <div id={`${rootId()}-label`}>{props.label}</div>}
@@ -129,14 +124,12 @@ export function Tabs(props: TabsProps) {
       let panel!: HTMLDivElement;
       const [hasFocusable, setHasFocusable] = createSignal(false);
       const inspect = () => {
-        // Leading text or a nonfocusable wrapper is context, even when a later descendant is interactive.
         const first = Array.from(panel.childNodes).find(node => node.nodeType === 1 || (node.nodeType === 3 && !!node.textContent?.trim()));
         const element = first?.nodeType === 1 ? first as HTMLElement : undefined;
         const style = element?.ownerDocument.defaultView?.getComputedStyle(element);
         setHasFocusable(!!element && element.matches(focusableSelector) && element.tabIndex >= 0 && !element.closest('[hidden],[inert]') && !element.matches(':disabled') && style?.visibility !== 'hidden' && element.getClientRects().length > 0);
       };
       onSettled(() => { inspect(); const observer = new MutationObserver(inspect); observer.observe(panel, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled', 'tabindex', 'hidden', 'href', 'style', 'class'] }); return () => observer.disconnect(); });
-      // The panel remains mounted; selection never recreates its local controls.
       return <div ref={panel} role="tabpanel" id={`${tabId(item)}-panel`} aria-labelledby={tabId(item)} hidden={selected() !== item.value} tabindex={hasFocusable() ? undefined : 0} data-krds-component="tabs" data-krds-part="panel" data-krds-state={selected() === item.value ? 'active' : 'inactive'}>{item.content}</div>;
     }}</For>
   </div>;

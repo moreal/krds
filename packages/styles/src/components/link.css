@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen component.css lines 2–1133 link branches; semantic guidance: specs/components/link.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen component.css lines 2–1133 link branches. */
 /* Frozen 426–449 .krds-btn.link: transparent fill, 0.2rem inline padding; common.css 1327–1330 underline offset 0.3rem.
  * The medium size inherits the surrounding text size so a link can sit inside running prose. */
 [data-krds-component="link"][data-krds-part="root"] { display: inline-flex; align-items: baseline; gap: var(--krds-gap-1); padding: 0 var(--krds-padding-1); border-radius: var(--krds-radius-small2); background: var(--krds-light-color-button-text-fill); color: var(--krds-light-color-link-default); text-align: start; text-decoration: underline; text-underline-offset: .3rem; }

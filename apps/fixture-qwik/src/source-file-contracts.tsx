@@ -1,7 +1,6 @@
 import { $, component$, noSerialize, useSignal, useVisibleTask$ } from '@builder.io/qwik';
 import * as K from '@unofficial-krds/qwik';
 
-/** Narrow public consumer: native File handles remain browser resources. */
 export const SourceFileContracts = component$<{ caseId: string }>(props => {
     const files = useSignal<K.FileUploadProps['files']>([]);
     const other = useSignal<K.FileUploadProps['files']>([]);

@@ -153,7 +153,6 @@ test('absent reference derives from initialState.failureSpecimen.src; the loaded
     assert.deepEqual(derived.get('image'), ['/krds/previews/react/local-assets/intentional-missing-image.svg']);
     assert.ok(![...derived.values()].flat().some(url => url.endsWith('/example-landscape.svg')), 'loaded image must be deployed');
     assert.deepEqual([...derived.keys()], ['image']);
-    // A loaded src that is (wrongly) named intentional-missing is never tolerated: only failure specimens are.
     const forged = { items: [{ componentId: 'image', initialState: { src: '/local-assets/intentional-missing-image.svg' } }] };
     assert.equal(intentionalAbsentReferences(forged, 'react').size, 0);
 });

@@ -37,7 +37,6 @@ async function drop(page, keys, index = 0) {
 }
 async function calls(page, count) { await expect(page.locator('#file-calls')).toHaveText(String(count)); }
 async function submit(page) {
-    // Establish an actual successful sibling control value before native FormData collection.
     await page.getByRole('textbox', { name: 'Sibling field', exact: true }).fill('sibling');
     const committed = await page.locator('#file-contract-form').evaluate(form => new FormData(form).getAll('shared').map(value => typeof value === 'string' ? value : { name: value.name, size: value.size, type: value.type }));
     await page.getByRole('button', { name: 'Submit files', exact: true }).click();

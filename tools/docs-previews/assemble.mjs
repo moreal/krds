@@ -4,7 +4,6 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { catalogIds, frameworks as allowedFrameworks, intentionalAbsentReferences, loadAcceptance, readContained, sha256, validateArtifact, validateDefinitions, validateRegistry } from './contract.mjs';
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
-// Assembly is a docs build operation; use its directly declared parser dependencies.
 const requireDocs = createRequire(new URL('../../apps/docs/package.json', import.meta.url));
 const ts = requireDocs('typescript');
 const postcss = requireDocs('postcss');
@@ -30,8 +29,6 @@ function javascriptReferences(text, file) {
 function cssReferences(text, file) {
  const refs = [];
  const urls = value => {
-  // This bounded CSS URL grammar accepts quoted/unquoted URLs. Escaped URLs are
-  // rejected rather than interpreted incompletely; emitted builders need none.
   for (const match of value.matchAll(/url\(\s*(?:"([^"\\]*(?:\\.[^"\\]*)*)"|'([^'\\]*(?:\\.[^'\\]*)*)'|([^)]*))\s*\)/gi)) {
    const url=(match[1] ?? match[2] ?? match[3]).trim();
    if (url.includes('\\')) throw new Error(`${file}: unsupported escaped artifact reference`);
@@ -40,8 +37,6 @@ function cssReferences(text, file) {
  };
  const tree = postcss.parse(text, { from: file });
  tree.walkDecls(decl=>{
-  // Backslashes are plain string/identifier escapes (content, quotes, font-family) unless the
-  // value is read for references: src, anything with a function that takes a URL, or escaped property names.
   if (decl.prop.includes('\\') || (decl.value.includes('\\') && (decl.prop.toLowerCase()==='src' || /url\(|image-set\(|src\(/i.test(decl.value)))) throw new Error(`${file}: unsupported escaped artifact reference CSS value`);
   urls(decl.value);
  });
@@ -60,8 +55,6 @@ function cssReferences(text, file) {
 function htmlReferences(text, file, prefix) {
  const refs=[];
  const decode=value=>value.replace(/&(?:#(x[0-9a-f]+|[0-9]+)|(amp|quot|apos|lt|gt));/gi,(_,number,name)=>number?String.fromCodePoint(parseInt(number.replace(/^x/i,''),/^x/i.test(number)?16:10)):({amp:'&',quot:'"',apos:"'",lt:'<',gt:'>'})[name.toLowerCase()]);
- // Bounded emitted HTML grammar: comments, start/end tags and quoted/unquoted attributes.
- // Text inside script/style is parsed by its own language parser below.
  const stripped=text.replace(/<!--[\s\S]*?-->/g,'');
  const tags=stripped.replace(/<(script|style)\b([^>]*)>([\s\S]*?)<\/\1\s*>/gi,(_,kind,attrs,body)=>{
   if(kind.toLowerCase()==='style')refs.push(...cssReferences(body,file));
@@ -90,7 +83,6 @@ function htmlReferences(text, file, prefix) {
  }
  return refs;
 }
-/** `absent`: Map componentId -> allowed absent URLs. Returns Map componentId -> tolerated URLs actually referenced. */
 export function validateReferences(manifest, outputDir, absent = new Map(), playableComponents = new Set(absent.keys())) {
  const tolerated = new Map();
  const paths = new Set(manifest.files.map(file => file.path));
@@ -115,20 +107,12 @@ export function validateReferences(manifest, outputDir, absent = new Map(), play
  }
  return tolerated;
 }
-/**
- * The one reference policy for a framework artifact, shared by the assembler and the CI stage
- * validator: references must resolve inside the manifest, except the acceptance-derived
- * intentionally absent URLs of that framework's playable components (e.g. the image failure
- * specimen). Validating with a narrower policy in one place and a wider one in the other
- * makes an artifact pass locally and fail in CI.
- */
 export function validateFrameworkReferences(manifest, outputDir, { framework = manifest.framework, definitions, acceptance } = {}) {
  if (!definitions || !Array.isArray(definitions.demos)) throw new Error(`${framework}: reference validation needs the demo definitions`);
  const playable = new Set(definitions.demos.filter(d => d.framework === framework && d.status === 'playable').map(d => d.componentId));
  return validateReferences(manifest, outputDir, intentionalAbsentReferences(acceptance, framework), playable);
 }
 const labels = { react:'React', solid:'SolidJS', svelte:'Svelte', vue:'Vue', angular:'Angular', lit:'Lit', qwik:'Qwik' };
-/** Each native fixture owns its framework's definitions; every framework must provide one. */
 export function loadDefinitions({ root = process.cwd(), frameworks = allowedFrameworks } = {}) {
  const base={schemaVersion:1,demos:[]};
  for(const framework of frameworks) {
@@ -140,7 +124,6 @@ export function loadDefinitions({ root = process.cwd(), frameworks = allowedFram
  }
  return base;
 }
-/** All validation and input reads finish before generated destinations are removed. */
 export function assemble({root=process.cwd(),frameworks=allowedFrameworks,complete=false}={}) {
  root=resolve(root);
  if(!Array.isArray(frameworks)||!frameworks.length||new Set(frameworks).size!==frameworks.length||frameworks.some(f=>!allowedFrameworks.includes(f)))throw new Error('Invalid framework selection');
@@ -164,7 +147,6 @@ export function assemble({root=process.cwd(),frameworks=allowedFrameworks,comple
   const packageMetadata=manifest.identity;
   for(const d of rows) {
    const base={framework,componentId:d.componentId,exampleId:d.exampleId,label:labels[framework],package:packageMetadata.package,packageVersion:packageMetadata.version,status:d.status};
-   // Derived from the acceptance inventory for every framework row of the component; detection (above) only validates.
    const derivedAbsent=intentionalAbsentReferences(acceptance,framework);
    const bindings=manifest.bindings.filter(b=>b.componentId===d.componentId&&b.exampleId===d.exampleId);
    const urls=new Set(bindings.map(b=>b.entryUrl));
@@ -175,8 +157,6 @@ export function assemble({root=process.cwd(),frameworks=allowedFrameworks,comple
     if(sha256(bytes)!==binding.sha256)throw new Error(`${source.path}: stale source`);
     if(sources.has(target)&&!sources.get(target).equals(bytes))throw new Error(`${source.path}: inconsistent source bytes`);
     sources.set(target,bytes);
-    // Each range also ships as its exact bytes beside the full-file download, so pages show the
-    // example symbol without inlining an all-components file.
     const excerpts=source.ranges?.map(range=>{
      const excerptTarget=`demo-sources/${source.path}.excerpt-${range.start}-${range.end}.txt`, excerptBytes=bytes.subarray(range.start,range.end);
      if(sources.has(excerptTarget)&&!sources.get(excerptTarget).equals(excerptBytes))throw new Error(`${source.path}: inconsistent excerpt bytes`);

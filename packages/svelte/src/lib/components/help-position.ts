@@ -1,6 +1,5 @@
 import type { HelpPlacement } from '@unofficial-krds/contracts';
 interface AnchorBox { left: number; top: number; right: number; bottom: number; width: number; height: number; }
-/** Pure geometry only; the owning Svelte component measures its actual native nodes. */
 export function fitHelpPlacement(anchor: AnchorBox, popup: {width:number;height:number}, viewport: {width:number;height:number}, requested: HelpPlacement) {
     if (!['top-start','top','top-end','bottom-start','bottom','bottom-end'].includes(requested)) throw new TypeError('Unsupported help placement');
     const gap = 8;

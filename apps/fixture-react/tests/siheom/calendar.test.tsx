@@ -167,7 +167,6 @@ test('unmounting an open nested modal tree restores document isolation and scrol
   expect(document.body.style.overflow).toBe('clip'); expect(document.querySelector('[data-krds-component="modal"][data-krds-part="root"]')).toBeNull(); document.body.style.overflow = overflow;
 });
 
-// Independent review regressions: preserve the real native event sequence.
 test.each([false, true])('review1 disabled DateInput does not intercept valid form submit (external=%s)', async external => {
   const changes: unknown[] = [];
   render(<>
@@ -390,7 +389,6 @@ test.each(['single', 'range'] as const)('review2 confirming authoritative %s par
   }
   await userEvent.click(screen.getByRole('button', { name: '확인' }));
   expect(changes).toEqual([{ value: requested }]);
-  // Reopening initializes the popup from authoritative A, not rejected B.
   await userEvent.click(screen.getByRole('button', { name: /달력 열기$/ }));
   await userEvent.click(screen.getByRole('button', { name: '확인' }));
   expect(screen.queryByRole('dialog')).toBeNull();

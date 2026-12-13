@@ -2,8 +2,6 @@ import {readFile} from 'node:fs/promises';
 
 export async function readNavigationLedger(path){
   const text=await readFile(path,'utf8');
-  // A reader can race one append. Only complete newline-terminated records
-  // count; a malformed completed record still fails rather than being ignored.
   return text.split('\n').slice(0,-1).filter(Boolean).map(line=>JSON.parse(line));
 }
 export function requireNavigationReceipt(records,{afterSequence,actionStartedAt,expectedUrl,snapshot}){

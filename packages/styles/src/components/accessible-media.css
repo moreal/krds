@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen HTML accessible-media guidance; native media controls retained; semantic guidance: specs/components/accessible-media.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen HTML accessible-media guidance; native media controls retained. */
 [data-krds-component="accessible-media"][data-krds-part="root"] { display: grid; gap: var(--krds-gap-5); }
 [data-krds-component="accessible-media"][data-krds-part="media"] { display: block; inline-size: 100%; max-inline-size: 100%; }
 [data-krds-component="accessible-media"][data-krds-part="alternatives"] { display: flex; flex-wrap: wrap; gap: var(--krds-gap-4); }

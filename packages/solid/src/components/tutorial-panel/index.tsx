@@ -11,13 +11,10 @@ export function TutorialPanel(props:TutorialPanelProps){
  const running=stateValue(()=>props.running,()=>props.defaultRunning,()=>false);
  const [pendingStart,setPendingStart]=createSignal<{taskId:string;stepId:string}|null>(null);
  const presentRunning=()=>running.read()&&(!pendingStart()||(props.activeTaskId===pendingStart()!.taskId&&props.activeStepId===pendingStart()!.stepId));
- // The host has committed the requested start; the pending marker is no longer needed.
  createEffect(()=>Boolean(pendingStart()&&running.read()&&props.activeTaskId===pendingStart()!.taskId&&props.activeStepId===pendingStart()!.stepId),committed=>{if(committed)setPendingStart(null);});
  const activePanel=stateValue(()=>props.activePanel,()=>props.defaultActivePanel,()=>'tutorial' as const,value=>props.onActivePanelChange?.({value}));
  let opener!:HTMLButtonElement;const [panel,setPanel]=createSignal<HTMLElement>();let stopPending=false,restoringStop=false,wasOpen=untrack(open.read);
- // One-time snapshots: the created open state above, and whether a hydrated default still needs the client viewport.
  const hydratedDefault=typeof window!=='undefined'&&isHydrating()&&untrack(()=>props.open===undefined&&props.defaultOpen===undefined);
- // Registered unconditionally so client and server consume the same hydration ids.
  onSettled(()=>{if(!hydratedDefault)return;const initial=!matchMedia('(max-width: 767px)').matches;wasOpen=initial;open.initializeDefault(initial);});
  panelLifecycle(open.read,narrow,panel,()=>open.request(false),()=>restoringStop||(stopPending&&!running.read()));
  createEffect(()=>({actualRunning:running.read(),actualOpen:open.read()}),({actualRunning,actualOpen})=>{if(stopPending&&!actualRunning){restoringStop=true;stopPending=false;queueMicrotask(()=>{if(!restoringStop)return;restoringStop=false;restore(document.getElementById(props.startActionId)??opener,props.fallbackFocusId);});}else if(wasOpen&&!actualOpen&&!stopPending)queueMicrotask(()=>restore(opener,props.fallbackFocusId));wasOpen=actualOpen;});

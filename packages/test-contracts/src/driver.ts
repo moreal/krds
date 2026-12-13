@@ -31,7 +31,6 @@ export function createFixtureBridge(framework: FrameworkId, initialState: Record
   };
   window.__KRDS_FIXTURE__?.dispose(); window.__KRDS_FIXTURE__ = bridge; return bridge;
 }
-/** Structural Page interface keeps Playwright types out of the browser fixture bundle. */
 export interface FixturePage {
   goto(url: string): Promise<unknown>;
   waitForFunction(fn: () => unknown): Promise<unknown>;

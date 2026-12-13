@@ -13,7 +13,6 @@ export function SideNavigation(props: SideNavigationProps) {
     }
     return [];
   }
-  // The current path only seeds the default expansion and the initial context, once by contract.
   const currentPath = untrack(() => pathTo(props.currentId));
   const expanded = stateValue(() => props.expandedIds, () => props.defaultExpandedIds, () => currentPath.slice(0, -1).map(item => item.id), ids => props.onExpandedChange?.({ ids }));
   const { initialContext, initialIds } = untrack(() => {
@@ -24,7 +23,6 @@ export function SideNavigation(props: SideNavigationProps) {
   const context = () => pathTo(contextId()).at(-1);
   let root!: HTMLElement, heading!: HTMLHeadingElement;
   let previous: readonly string[] = initialIds;
-  // The compute reads the reactive path as plain ids; the apply only compares them and moves the context.
   createEffect(() => ({ ids: [...expanded.read()], path: pathTo(contextId()).map(item => item.id) }), ({ ids, path }) => {
     const index = path.findIndex(id => previous.includes(id) && !ids.includes(id));
     previous = ids;
@@ -32,7 +30,6 @@ export function SideNavigation(props: SideNavigationProps) {
       const collapsed = path[index];
       const active = root?.ownerDocument.activeElement;
       const affected = active && root?.contains(active) ? active as HTMLElement : undefined;
-      // The collapsed branch's parent is its predecessor on the context path.
       setContextId(path[index - 1]);
       queueMicrotask(() => { if(affected&&!usable(affected)&&!usable(root.ownerDocument.activeElement)) (root.ownerDocument.getElementById(`${uid}-trigger-${collapsed}`) as HTMLButtonElement|null)?.focus(); });
     }
@@ -45,7 +42,6 @@ export function SideNavigation(props: SideNavigationProps) {
     function toggle() {
       if (p.depth === 2) {
         if (!committed()) expanded.request([...expanded.read(), p.item.id]);
-        // Settle the new context so its heading exists before focus moves to it.
         if (expanded.read().includes(p.item.id)) { setContextId(p.item.id); flush(); queueMicrotask(() => heading?.focus()); }
       } else expanded.request(committed() ? expanded.read().filter(id => id !== p.item.id) : [...expanded.read(), p.item.id]);
     }

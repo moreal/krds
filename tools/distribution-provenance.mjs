@@ -7,9 +7,6 @@ const termsDestination = (path) => path.endsWith('.html') ? `${path}.txt` : path
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const json = async (path) => JSON.parse(await readFile(path, 'utf8'));
 const exists = async (path) => { try { await lstat(path); return true; } catch (error) { if (error.code === 'ENOENT') return false; throw error; } };
-// A fixture's dist also hosts its docs-preview artifact (tools/docs-previews owns that subtree and
-// may restore it alone, as the Pages build job does). Only the ordinary build's own outputs prove
-// that built asset copies must exist, so the preview subtree never counts as "built".
 const ordinaryBuildPresent = async (buildRoot) => {
   if (!await exists(buildRoot)) return false;
   return (await readdir(buildRoot)).some((name) => name !== 'docs-preview');
@@ -35,7 +32,7 @@ export async function loadDistribution(root, { independentCopyright, sourceEntri
   const path = join(root, 'compliance/distribution-provenance.json');
   if (!await exists(path)) {
     if (await exists(join(root, 'apps'))) throw new Error('Missing web distribution provenance inventory');
-    return null; // Small package-only verifier fixtures have no web distribution.
+    return null;
   }
   const inventory = await json(path);
   if (inventory.schemaVersion !== 1 || !Array.isArray(inventory.assets) || !Array.isArray(inventory.applications)) throw new Error('Invalid web distribution provenance inventory');
@@ -57,8 +54,6 @@ export async function loadDistribution(root, { independentCopyright, sourceEntri
     const source = sourceEntries?.find((entry) => entry.id === condition.sourceId);
     if (sourceEntries && (!source || source.sha256 !== condition.sourceSha256 || source.licenseIdOrRef !== condition.licenseIdOrRef || source.licenseTextPath !== condition.licenseTextPath || source.rightsStatus !== condition.rightsStatus || source.rightsStatus !== 'verified')) throw new Error(`Distribution source condition drift: ${condition.sourceId}`);
   }
-  // The selection cannot weaken authoritative source obligations. Related full
-  // documents are a transitive condition, not optional supplemental notices.
   const termClosure = (roots) => {
     const result = new Set();
     const visit = (path) => {
@@ -107,8 +102,6 @@ export async function loadDistribution(root, { independentCopyright, sourceEntri
       for (const terms of record.licenseDocuments) if (hash(await readFile(safePath(root, terms.localPath))) !== terms.sha256) throw new Error(`Bundled dependency license drift: ${record.name}`);
     }
   }
-  // Bundlers emit original font bytes into hashed build destinations. Keep their
-  // original rights separate from independent specimen assets and text snapshots.
   const fontDestinations = new Set();
   for (const record of inventory.fontAssets ?? []) {
     const original = sourceEntries.find(entry => entry.id === record.sourceId);
@@ -121,7 +114,6 @@ export async function loadDistribution(root, { independentCopyright, sourceEntri
     }
   }
   for (const path of await files(root, 'apps/docs/dist/_astro')) if (/\.(?:woff2?|ttf|otf)$/iu.test(path) && !fontDestinations.has(path)) throw new Error(`Untracked built font: ${path}`);
-  // Discover roots independently: a new framework asset root cannot escape registration.
   for (const app of await readdir(join(root, 'apps'), { withFileTypes: true })) {
     if (!app.isDirectory()) continue;
     for (const path of [...await files(root, `apps/${app.name}/public/local-assets`), ...await files(root, `apps/${app.name}/public/local`)]) if (!declared.has(path)) throw new Error(`Untracked web asset: ${path}`);
@@ -150,7 +142,6 @@ export async function loadDistribution(root, { independentCopyright, sourceEntri
   for (const path of await files(root, docs.publicRoot)) if (!declared.has(path)) throw new Error(`Untracked docs snapshot: ${path}`);
   for (const path of await files(root, docs.buildRoot)) if (!declared.has(path.replace(docs.buildRoot, docs.publicRoot))) throw new Error(`Untracked built docs snapshot: ${path}`);
   for (const record of inventory.exclusions) if (record.rightsStatus !== 'unresolved' || record.distributedIn.length) throw new Error('Excluded voice material must remain unresolved and undistributed');
-  // Native preview bytes keep their own inventory; re-check rights evidence, not only destination hashes.
   if (inventory.nativePreviews) {
     if (!policy.dependencyInventoryPath) throw new Error('Native preview runtime notices require the dependency inventory');
     verifyNativeInventory(root, inventory.nativePreviews, { sourceEntries: sourceEntries ?? [], dependencies: await json(join(root, policy.dependencyInventoryPath)), distribution: inventory });

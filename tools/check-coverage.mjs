@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-/** T10 release gate. Tracking integrity alone never awards coverage. */
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { dirname, isAbsolute, relative, resolve } from 'node:path';
@@ -254,7 +253,7 @@ export function inspectCoverage(root) {
             try {
               if (attachment?.body) health = JSON.parse(Buffer.from(attachment.body,'base64').toString());
               else if (attachment?.path && external.has(attachment)) health = JSON.parse(external.get(attachment).toString());
-            } catch { /* Hash binding precedes parsing; a filename alone is never healthy evidence. */ }
+            } catch {}
             if (health?.healthy !== true || health.framework !== framework || health.fixture?.componentId !== component.id || health.fixture?.caseId !== caseId) fail(`${at}: raw native health does not bind framework/component/case ${caseId}`);
           }
         }

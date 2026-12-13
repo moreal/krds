@@ -13,14 +13,12 @@ import {CatalogIds} from '../../internal/catalog-ids';
 export class MainMenu implements OnInit,OnChanges,OnDestroy{
  @Input({transform:booleanAttribute}) showMobileTrigger=true;@Input() label='메인 메뉴';@Input() items:readonly NavigationItem[]=[];@Input() currentId='';@Input() expandedId:string|null|undefined;@Input() defaultExpandedId:string|null|undefined;@Input() mobileOpen:boolean|undefined;@Input() defaultMobileOpen:boolean|undefined;@Input() query='';@Input() mobileTriggerLabel='전체 메뉴';@Input() mobileCloseLabel='메뉴 닫기';@Input() searchLabel='';@Input() mobileTriggerId=inject(CatalogIds).allocate('menu');
  @Output() readonly expandedChange=new EventEmitter<{id:string|null}>();@Output() readonly mobileOpenChange=new EventEmitter<{open:boolean}>();@Output() readonly queryChange=new EventEmitter<{value:string}>();@ViewChild(NativeLayer) layer?:NativeLayer;
- /** Only three levels are exposed in a frame; a third-level branch opens a drill-down context. */
  readonly narrow=signal(false);readonly childrenOpen=signal<readonly string[]>([]);readonly contextId=signal<string|null>(null);
  private readonly expandedState=new OwnedState<string|null>();private readonly mobileState=new OwnedState<boolean>();private readonly element=inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;private readonly document=inject(KRDS_ENVIRONMENT).document;
  private frames:{contextId:string|null;triggerId:string}[]=[];private contextRoot:string|null=null;private pendingFocusId:string|null=null;private pendingParent:string|null=null;private pendingCollapse=false;private priorExpanded:string|null=null;private focused:HTMLElement|null=null;
  private media:MediaQueryList|undefined;private readonly resize=()=>this.narrow.set(this.media?.matches??false);
  constructor(){this.media=this.document.defaultView?.matchMedia?.('(max-width: 767px)');this.resize();this.media?.addEventListener('change',this.resize);afterEveryRender(()=>{
   const expanded=this.expanded();
-  // Leaving a drill-down context re-renders the first-level list; first-level focus waits for that render.
   const leavingContext=this.contextId()!==null&&expanded!==this.contextRoot;
   if(leavingContext)this.resetLevels();
   if(this.pendingFocusId){const target=this.document.getElementById(this.pendingFocusId);this.pendingFocusId=null;if(usable(target))target.focus();}
@@ -52,7 +50,6 @@ export class MainMenu implements OnInit,OnChanges,OnDestroy{
   else{this.pendingParent=this.expanded();this.expandedState.request(this.expandedId,null,id=>this.expandedChange.emit({id}));}
  }
  private resetLevels():void{this.frames=[];this.contextRoot=null;this.contextId.set(null);this.childrenOpen.set([]);}
- /** Escape collapses every expanded level at once and returns focus to the first-level trigger. */
  private closeAll():void{
   const root=this.expanded();
   if(root===null){this.resetLevels();return;}

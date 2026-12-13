@@ -15,7 +15,6 @@ test('bounded real headed default-context visibility executes the required timer
    try{
     assert.equal(runtime.evidence.nativeVisibilityContext,true);assert.equal(runtime.evidence.actualBrowser,'chromium');
     await page.clock.install({time:new Date('2024-02-29T12:00:00.000Z')});await pauseClockNow(page);
-    // A real navigation preserves the runtime init-script evidence hook.
     // document.open(), used by setContent(), removes Window event listeners.
     await page.goto('data:text/html;charset=utf-8,'+encodeURIComponent('<!doctype html><html lang="ko"><meta charset="utf-8"><body><div data-krds-component="toast" data-krds-part="root"><div role="status"></div></div></body></html>'));
     await page.evaluate(({fixture,mode})=>{

@@ -11,7 +11,6 @@ export function Carousel(props: CarouselProps) {
     let root!: HTMLDivElement; const [compact,setCompact]=createSignal(typeof window!=='undefined'&&matchMedia('(max-width: 1022px)').matches);
     // KRDS L951: the multiple layout shows two whole slides from the current one, clamped so the last slide still has a partner.
     const shownCount=()=>props.layout==='multiple'&&!compact()?Math.min(2,props.items.length):1; const firstShown=()=>Math.min(index.read(),props.items.length-shownCount()); const shown=(i:number)=>i>=firstShown()&&i<firstShown()+shownCount();
-    // Runs before the slide bindings hide the slides, so focus still sits in the slide that is leaving.
     createRenderEffect(()=>({from:firstShown(),count:shownCount()}),({from,count})=>{if(!root)return;const focused=[...root.querySelectorAll<HTMLElement>('[data-krds-part="slide"]')].findIndex(slide=>slide.contains(document.activeElement));if(focused>=0&&(focused<from||focused>=from+count))root.querySelector<HTMLButtonElement>('[data-krds-part="play-pause"]')?.focus();}); onSettled(()=>{const media=matchMedia('(max-width: 1022px)');const update=()=>{setCompact(media.matches);const indicators=root.querySelector('[data-krds-part="indicators"]');if(media.matches&&indicators?.contains(document.activeElement))root.querySelector<HTMLButtonElement>('[data-krds-part="play-pause"]')?.focus();};update();media.addEventListener('change',update);return ()=>media.removeEventListener('change',update);});
     let start: {
         x: number;

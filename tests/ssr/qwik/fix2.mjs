@@ -33,8 +33,6 @@ const prepare = async range => {
             event.preventDefault();
         });
     }, formId);
-    // Warm the lazy commit handler with a genuine unchanged Enter, then let that
-    // completed gesture settle before testing a distinct blur/submit overlap.
     await field.focus();
     await field.press('Enter');
     await page.waitForLoadState('networkidle');

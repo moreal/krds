@@ -38,7 +38,6 @@ export async function inspectWorkspace(root) {
   if (!/^nodeLinker:\s*pnpm\s*$/m.test(await readFile(`${root}/.yarnrc.yml`, 'utf8'))) fail('nodeLinker must be pnpm');
   for (const filename of toolchain.packageManager.prohibitedFiles) if (await exists(`${root}/${filename}`)) fail(`prohibited lock/config: ${filename}`);
   if (!await exists(`${root}/yarn.lock`)) fail('missing canonical yarn.lock');
-  // Root overrides defeat generation isolation, even if today's value happens to match.
   if (Object.keys(pkg.resolutions ?? {}).length) fail('root resolutions are prohibited; declare exact workspace tools instead');
   if (pkg.devDependencies?.nx !== toolchain.orchestration.nx || pkg.devDependencies?.['@nx/js'] !== toolchain.orchestration['@nx/js']) fail('Nx versions differ from selected interface');
   const entries = await workspaces(root);
@@ -79,7 +78,6 @@ export async function inspectWorkspace(root) {
     }
     for (const name of project.implicitDependencies ?? []) {
       const dependency = byProject.get(name);
-      // Docs links to fixture output, without importing an app into library code.
       if (dependency && dir !== 'apps/docs' && !permits(entry, dependency)) fail(`${dir}: implicit dependency boundary -> ${dependency.dir}`);
     }
     const framework = frameworks.get(frameworkId);
@@ -104,8 +102,6 @@ export async function inspectWorkspace(root) {
     const declared = { ...manifest.dependencies, ...manifest.devDependencies, ...manifest.peerDependencies };
     for (const file of await sourceFiles(`${root}/${dir}`)) {
       const source = await readFile(file, 'utf8');
-      // Scan the complete file so CSS imports inside Vue/Svelte style blocks and
-      // Lit/Angular inline styles use the same policy as standalone stylesheets.
       const pattern = /(?:\b(?:import|export)\s+(?:[^;]*?\s+from\s*)?|\b(?:import|require)\s*\(\s*|@import\s*)["']([^"']+)["']/g;
       const cssUrlPattern = /@import\s+url\(\s*(?:"([^"]*)"|'([^']*)'|([^\s"'()]+))\s*\)/gi;
       const specifiers = [
@@ -114,7 +110,6 @@ export async function inspectWorkspace(root) {
       ];
       for (const specifier of specifiers.filter(Boolean)) {
         // Qwik's optimizer declares and supplies this exact SSR virtual module.
-        // It is not an npm package, and must not exempt other imports or runtimes.
         if (specifier === '@qwik-client-manifest') {
           const optimizerVersion = frameworks.get('qwik')?.pins?.['@builder.io/qwik'];
           if (expectedFramework !== 'qwik' || frameworkId !== 'qwik' || !optimizerVersion || manifest.devDependencies?.['@builder.io/qwik'] !== optimizerVersion) {

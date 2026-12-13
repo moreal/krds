@@ -25,7 +25,7 @@ test('real pre-navigation callback evidence survives a bridge-free static destin
         try{for(const mode of ['stay','correct','missing','prior200','stale','lost']){
           const page=await browser.newPage();
           try{
-            await page.goto(server.origin+'/local/done'); // A genuine prior200 may never prove this action.
+            await page.goto(server.origin+'/local/done');
             await page.goto(server.origin+'/?mode='+mode);await page.waitForFunction(()=>window.__KRDS_FIXTURE__?.protocol===1);
             const evidence=await createComponentEventEvidence(page);
             await page.getByRole('button',{name:'이동'}).click();

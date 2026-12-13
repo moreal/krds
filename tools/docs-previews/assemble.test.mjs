@@ -163,8 +163,6 @@ test('unranged sources stay full-file only, with no excerpt',()=>{
 });
 
 test('CI stage validation shares the assembler policy: acceptance-derived absent HTML reference tolerated, others rejected',()=>{
- // Regression: the CI validator once called validateReferences without the acceptance
- // tolerance, so the qwik SSR image failure specimen passed locally and failed in CI.
  const read=root=>({manifest:JSON.parse(readFileSync(join(root,'apps/fixture-react/dist/docs-preview/artifact-manifest.json'),'utf8')),outputDir:join(root,'apps/fixture-react/dist/docs-preview'),definitions:JSON.parse(readFileSync(join(root,'apps/fixture-react/src/docs-preview/definitions.json'),'utf8')),acceptance:JSON.parse(readFileSync(join(root,'apps/docs/demo-acceptance.json'),'utf8'))});
  const ok=read(absentFixture('image','image/default/index.html',`<img src="${missing}">`).root);
  assert.deepEqual([...validateFrameworkReferences(ok.manifest,ok.outputDir,{framework:'react',definitions:ok.definitions,acceptance:ok.acceptance}).get('image')],[missing]);

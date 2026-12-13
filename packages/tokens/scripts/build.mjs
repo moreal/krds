@@ -14,7 +14,6 @@ const mappings = Object.entries(tokens).map(([key, token]) => {
   const figmaKey = `${groups[group]}.${parts.join('.')}`;
   const original = figma[figmaKey];
   if (!original || original.type !== token.type) throw new Error(`Figma mapping mismatch: ${key}`);
-  // Transformed aliases intentionally add group identity; literal values must match exactly.
   if (!token.references.length && original.value !== token.value) throw new Error(`Original value drift: ${key}`);
   return { sourceKey: key, sourceValue: token.value, sourceType: token.type, figmaKey, figmaValue: original.value, cssName: token.cssName };
 });

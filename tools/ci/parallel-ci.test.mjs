@@ -114,7 +114,7 @@ test('worker streams bounded Nx groups, isolates complete Lit test, continues fa
     assert.ok(lit); assert.equal(lit.timeoutMs, 600_000);
     assert.ok(calls.filter(c => c.args.includes('run-many')).every(c => c.args.includes('--parallel=2') && c.args.includes('--outputStyle=stream')));
     assert.equal(calls.at(-1).args.includes('tools/ci/verify-cache.mjs'), true);
-    assert.equal(out.cache.status, 'failed'); // no cache report: process exit alone is insufficient evidence
+    assert.equal(out.cache.status, 'failed');
   } finally { rmSync(temp, {recursive: true, force: true}); }
 });
 

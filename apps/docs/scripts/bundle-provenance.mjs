@@ -3,8 +3,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {dirname,resolve,relative} from 'node:path';
 import {createRequire} from 'node:module';
 
-// Audit real client chunks without emitting another deployed asset. Astro also
-// injects its own island runtime inline, so preserve its original notice too.
+// Astro injects its own island runtime inline, so preserve its original notice too.
 export function bundleProvenance() {
  return {name:'krds-docs-bundle-provenance',applyToEnvironment:environment=>environment.name==='client',async generateBundle(_options,bundle) {
   if(this.environment.name!=='client')return;

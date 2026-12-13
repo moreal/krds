@@ -1,5 +1,4 @@
 import { sync$ } from '@builder.io/qwik';
-/** Sync QRLs are embedded in SSR. They own only default behavior, never semantic state. */
 export const preventDateEnter = sync$((event: KeyboardEvent, element: HTMLInputElement) => {
     if (element.dataset.krdsComposing === 'true')
         return;
@@ -30,12 +29,8 @@ export const markTabFocus = sync$((_: FocusEvent, element: HTMLElement) => {
         element.dataset.krdsSkipClick = 'true';
     delete element.dataset.krdsPointer;
 });
-/**
- * Install the small browser-default boundary before Qwik restores listener contexts.
- * Qwik 1.20.3's first deserialized SyncQRL resolve is a Promise; a native listener
- * keeps cancellation synchronous even in that interval. Semantic actions stay QRLs.
- * The listener belongs to its DOM node and is collected when that node unmounts.
- */
+// Qwik 1.20.3's first deserialized SyncQRL resolve is a Promise; a native listener
+// keeps cancellation synchronous even in that interval.
 export const initializeKeyboardBoundary = sync$((_: Event, root: HTMLElement) => {
     if (root.dataset.krdsKeyboardBoundary === 'ready')
         return;
@@ -58,7 +53,6 @@ export const initializeKeyboardBoundary = sync$((_: Event, root: HTMLElement) =>
             event.preventDefault();
     });
 });
-/** Transient initiating element belongs to the document, never Qwik serialized state. */
 export const captureModalPointer = sync$((event: PointerEvent) => {
     if (event.button !== 0 || !event.isPrimary)
         return;

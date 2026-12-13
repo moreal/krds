@@ -8,7 +8,6 @@ const source=(id,n)=>all.find(item=>item.componentId===id&&item.caseId===`outcom
 let browser;
 before(async()=>{const {chromium}=await import('playwright');browser=await chromium.launch();});
 after(async()=>{await browser?.close();});
-// All specimens are deliberately plain DOM, inspect observers only, and award no native coverage.
 async function inspect(id,n,markup,setup,mode='correct'){
  const f=source(id,n),context=await browser.newContext({hasTouch:id==='tooltip'&&n===5}),p=await context.newPage();if(f.host.fakeClock){await p.clock.install({time:new Date('2024-02-29T12:00:00.000Z')});await pauseClockNow(p);}
  if(f.host.fakeClock)await installCatalogExposureTracking(p);

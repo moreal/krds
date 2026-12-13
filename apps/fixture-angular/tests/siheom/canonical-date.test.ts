@@ -4,7 +4,6 @@ import { render } from '@testing-library/angular';
 import { expect, test } from 'vitest';
 import { Calendar, DateInput, type DateValue } from '@unofficial-krds/angular';
 
-// Empty display text is editable, but empty strings cannot cross the canonical API boundary.
 const invalidValues: { label: string; mode: 'single' | 'range'; value: DateValue }[] = [
     { label: 'single empty string', mode: 'single', value: '' },
     { label: 'two empty endpoints', mode: 'range', value: { start: '', end: '' } },

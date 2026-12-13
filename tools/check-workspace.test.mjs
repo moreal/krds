@@ -15,7 +15,6 @@ async function withWorkspaceCopy(root, run) {
   } finally { await rm(dir, { recursive: true, force: true }); }
 }
 
-// Exercise policy failures against a disposable copy, never mutate the live tree.
 test('workspace configuration and source boundaries', async (t) => {
   const root = resolve(import.meta.dirname, '..');
   assert.deepEqual(await inspectWorkspace(root), []);
@@ -116,7 +115,6 @@ test('official Qwik client-manifest virtual module policy', async (t) => {
   });
 });
 
-// Authored Astro files remain boundary-checked; only the root generated cache is ignored.
 test('Astro authored imports are checked and only root generated cache is ignored', async () => {
   const root = resolve(import.meta.dirname, '..');
   await withWorkspaceCopy(root, async dir => {

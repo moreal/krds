@@ -41,7 +41,6 @@ test('Modal returns focus to a real pointer-clicked opener (WebKit leaves it unf
   await userEvent.keyboard('{Escape}');
   await modal.updateComplete; await frame();
   expect(deepActive()).toBe(opener);
-  // Leave no pointer resting where later fixtures mount (hover legitimately pauses Carousel).
   await userEvent.unhover(opener);
 });
 
@@ -68,7 +67,6 @@ test('Modal still returns focus to a keyboard opener and ignores stale clicks fr
   expect(deepActive()).toBe(opener);
 });
 
-// Docs-matrix lit/carousel: autoplay must advance after connect with real timers and no interaction.
 test('Carousel autoplay advances after connect under real timers without any interaction', async () => {
   const carousel = document.createElement('krds-carousel') as Host;
   Object.assign(carousel, { autoplay: true, intervalMs: 150, items: [{ id: 'a', label: '첫째', content: '1' }, { id: 'b', label: '둘째', content: '2' }, { id: 'c', label: '셋째', content: '3' }] });

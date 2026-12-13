@@ -11,7 +11,6 @@ export function parsePhase(args) {
 export function assertVerifySource({head, expectedSha, trackedChanges, untrackedFiles}) {
   if (!/^[a-f0-9]{40}$/i.test(head ?? '')) throw new Error('verify-candidate requires a real HEAD commit');
   if (!/^[a-f0-9]{40}$/i.test(expectedSha ?? '') || head !== expectedSha) throw new Error('verify-candidate requires the exact requested source SHA');
-  // Match the existing T16 generated-evidence exceptions; source/version/license/changelog files remain strict.
   const generated = path => /^(?:docs\/releases\/|artifacts\/|test-results\/|\.nx\/|\.superpowers\/|\.agents\/|\.codex\/|\.aws\/)/u.test(path);
   const changedSource = [...trackedChanges, ...untrackedFiles].filter(path => !generated(path));
   if (changedSource.length) throw new Error(`verify-candidate source differs from reviewed HEAD: ${changedSource.slice(0, 8).join(', ')}`);
@@ -31,7 +30,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     });
   } else {
     try { sourceSha = git(['rev-parse', '--verify', 'HEAD^{commit}']); }
-    catch { sourceSha = null; } // A source preview is never accepted as a candidate; the real changelog dry-run still needs HEAD.
+    catch { sourceSha = null; }
   }
   command(process.execPath, ['tools/ci/check-release-config.mjs', phase === 'verify-candidate' ? '--expect-initial-candidate' : '--expect-initial-source'], {stdio: 'inherit'});
   writeJson('test-results/ci/release-phase.json', {phase, status: 'phase-entry-checked', sourceSha, candidateAcceptanceRequested: phase === 'verify-candidate', publicationAuthorized: false});

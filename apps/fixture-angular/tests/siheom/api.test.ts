@@ -8,7 +8,6 @@ import { Button, NativeSelect, DateInput, Calendar } from '@unofficial-krds/angu
 class BooleanAttributeHarness {
     readonly options = [{ value: '', label: '지역 선택' }, { value: 'seoul', label: '서울' }];
 }
-// Detects Angular attribute inputs accidentally treating the empty HTML attribute as false.
 test('native boolean attributes disable controls and connect required validity', async () => {
     await render(BooleanAttributeHarness);
     expect(screen.getByRole('button', { name: '비활성 작업' })).toBeDisabled();
@@ -31,7 +30,6 @@ test('range default cannot use the single-date null shape', async () => {
   await expect(render(DateInput, { inputs: { id: 'bad-range', label: '기간', mode: 'range', defaultValue: null } })).rejects.toThrow(TypeError);
 });
 
-// Untyped consumers must receive configuration errors instead of silently different behavior.
 test('malformed native component enumerations are rejected', async () => {
   await expect(render(Button, { componentInputs: { type: 'navigate' } })).rejects.toThrow(TypeError);
 });

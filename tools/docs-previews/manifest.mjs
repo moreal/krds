@@ -1,7 +1,6 @@
 import { readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { sha256, readContained, validateArtifact } from './contract.mjs';
-/** modules is {identity, inputs:[{id,package,version,sha256,originals:[{path,sha256}]}]}; inputs MUST come from the native bundler's module graph, never a source glob. */
 export function writeArtifactManifest({ framework, outputDir, bindings, modules, definitions, root = process.cwd() }) {
     const files = [];
     function walk(dir = '') {

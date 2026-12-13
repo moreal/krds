@@ -8,7 +8,6 @@ await new Promise<void>((resolve, reject) => { reservation.once('error', reject)
 const browserPort = (reservation.address() as AddressInfo).port;
 await new Promise<void>((resolve, reject) => reservation.close(error => error ? reject(error) : resolve()));
 // Official TestBed JIT needs legacy Angular decorators transformed by the selected TypeScript compiler.
-// This test-only transform never replaces the production Angular CLI application builder.
 export default defineConfig({
   resolve: { dedupe: ['@angular/core', '@angular/common', '@angular/forms', '@angular/compiler', '@angular/platform-browser'] },
   optimizeDeps: { include: ['@angular/core', '@angular/common', '@angular/forms', '@angular/compiler', '@angular/core/testing', '@angular/platform-browser', '@angular/platform-browser-dynamic/testing', '@testing-library/angular', '@testing-library/dom', '@testing-library/user-event', '@siheom/angular'] },

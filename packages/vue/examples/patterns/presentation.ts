@@ -1,6 +1,5 @@
 import type { NavigationItem, LogoData } from '@unofficial-krds/contracts';
 
-/** UI-only data: no request IDs, reducer actions, drivers or test-contract dependency. */
 export interface Identity { name: string; notice: string; dataNotice: string; copyrightText: string }
 export interface Option { value: string; label: string }
 export interface FormView {

@@ -23,7 +23,6 @@ export function FileUpload(props: FileUploadProps) {
     } | undefined;
     const validFiles = () => { const files = props.files; if (!Array.isArray(files) || new Set(files.map(file => file.id)).size !== files.length || files.some(record => !(record.file instanceof File)))
         throw new TypeError('FileUpload requires unique actual committed Files'); return files; };
-    // Configuration errors throw from render() with their own type; the effect re-checks later changes.
     validateConfiguration(() => validFiles().map(file => file.id), ids => { if (removing && !ids.includes(removing.id)) {
         const index = removing.index;
         removing = undefined;

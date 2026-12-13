@@ -5,10 +5,8 @@ import {spawn} from 'node:child_process';
 import {createRequire} from 'node:module';
 const require=createRequire(new URL('../../package.json',import.meta.url));
 const {chromium}=require('playwright');
-/** A fresh selected browser, never the user's profile. The public noDefaults
- * attachment leaves actual page visibility/focus under the native browser.
- * New browser contexts would re-enable Playwright focus emulation: use context.
- */
+// The noDefaults attachment leaves actual page visibility/focus under the native browser.
+// New browser contexts would re-enable Playwright focus emulation: use context.
 export async function launchSelectedHeadedChromium({backgroundingDefaults=true}={}){
  const profile=await mkdtemp(join(tmpdir(),'krds-native-visibility-'));
  const backgroundArgs=['--disable-background-timer-throttling','--disable-backgrounding-occluded-windows','--disable-renderer-backgrounding'];

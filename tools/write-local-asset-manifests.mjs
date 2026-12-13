@@ -1,19 +1,9 @@
 #!/usr/bin/env node
-/**
- * Derive an app's local-assets/provenance.json from the manifest it was copied
- * from, so every entry names that app's own served specimen path. Entry bytes,
- * hashes, original `source` and rights are kept; a copied specimen whose bytes
- * differ from the recorded entry fails. --check only reports mislabels.
- * Write mode also rebinds compliance/distribution-provenance.json: the derived
- * manifest becomes its own verified independent record instead of a copy
- * destination of the original manifest.
- */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
-// Owner-reported scope: Angular fixture/Storybook copies of the Vue manifests.
 export const defaultApps = ['fixture-angular', 'storybook-angular'];
 const manifestOf = app => `apps/${app}/public/local-assets/provenance.json`;
 const serialize = value => `${JSON.stringify(value, null, 2)}\n`;

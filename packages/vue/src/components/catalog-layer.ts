@@ -1,7 +1,6 @@
 import { nextTick, onMounted, onUnmounted, watch, ref, type Ref } from 'vue';
 import { enter, leave, top, focusables, canFocus, type ModalEntry } from './modal/stack';
 
-/** Native isolation/trapping; the composition remains the sole return owner. */
 export function useLayer(
     open: Ref<boolean>, portal: Ref<HTMLElement | undefined>, dialog: Ref<HTMLElement | undefined>,
     close: () => void, returned: () => void, forceModal = false,

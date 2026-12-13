@@ -1,6 +1,5 @@
 import { watchEffect } from 'vue';
 
-/** Retain the initial ownership boundary; defaults are initialization, not a second writer. */
 export function controlContract(read: () => { value: unknown; modelValue: unknown; defaultValue: unknown }) {
   const initial = read();
   const controlled = initial.value !== undefined || initial.modelValue !== undefined;

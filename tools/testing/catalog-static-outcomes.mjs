@@ -18,8 +18,6 @@ export const staticOutcomes={
     5:async(p,d)=>{
       await p.evaluate(()=>scrollTo(0,700));const search=part(p,'header','search');
       await search.focus();await insideViewport(p,search);
-      // This independent Header case declares no government-service Masthead.
-      // A false/absent Masthead is valid, but an official claim is not invented.
       await expect(p.getByText(officialMastheadSentence,{exact:true})).toHaveCount(0);
       for(const masthead of await root(p,'masthead').all()){
         expect(await masthead.evaluate(node=>{

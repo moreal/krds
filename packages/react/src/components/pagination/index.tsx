@@ -77,7 +77,6 @@ export function Pagination({ page, defaultPage, pageCount, hrefForPage, onPageCh
     const request = (next: number) => { if (next === state.current || next < 1 || next > pageCount)
         return; state.commit(next); onPageChange?.({ page: next }); };
     const narrow = useNarrow();
-    // Page window shared by every renderer: first and last stay visible, each gap is its own list item.
     const numbers: (number | 'start-gap' | 'end-gap')[] = (() => {
         const budget = narrow ? 7 : 11;
         if (pageCount <= budget) return Array.from({ length: pageCount }, (_, index) => index + 1);

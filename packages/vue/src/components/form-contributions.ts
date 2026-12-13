@@ -3,10 +3,6 @@ import { onMounted, onUnmounted, type Ref } from 'vue';
 type Contribution = { element: Ref<HTMLInputElement | undefined>; read: () => readonly File[] };
 const documents = new WeakMap<Document, { records: Set<Contribution>; handle: (event: Event) => void }>();
 
-/** File entries have native control ownership distinct from all string entries,
- * including a same-name submitter. Snapshot every native file position once,
- * then replace only the managed chooser's File sequence in successful-control
- * order. No value equality, whole-name deletion, or scalar-control guessing. */
 export function useFileFormContribution(element: Ref<HTMLInputElement | undefined>, read: () => readonly File[]) {
     const record = { element, read };
     let owner: Document | undefined;

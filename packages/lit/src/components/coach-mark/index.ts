@@ -32,7 +32,6 @@ export class CoachMark extends KrdsElement {
     private observer?: MutationObserver;
     private generation = 0;
     private pendingStop = false;
-    /** The popover renders in the host document, so its title reference must be document-unique. */
     private readonly uid = `krds-coach-mark-${++serial}`;
     constructor() { super(); this.steps = []; this.boundaries = []; this.startActionId = ''; this.fallbackFocusId = ''; this.waiting = false; this.missing = false; this.linked = false; this.verificationFailed = false; }
     get committedOpen() { return this.openState.read(this.open, this.defaultOpen, () => false); }
@@ -145,7 +144,6 @@ export class CoachMark extends KrdsElement {
         }
     }
     private recovery() { return html`<style>${shadowStyles.all}</style><div data-krds-component="coach-mark" data-krds-part="root" data-krds-state="open missing-target" part="root">${this.surface(this.committedStep, false, true)}</div>`; }
-    /** Shared popover anatomy: spotlight, then title, instruction, position and one actions row. */
     private surface(step: CoachMarkStep, ready: boolean, inline = false) {
         const index = this.steps.findIndex(item => item.id === step.id);
         const titleId = `${this.uid}-title`;

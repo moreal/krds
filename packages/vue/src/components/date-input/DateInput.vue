@@ -61,7 +61,6 @@ const raw = ref<[
     string
 ]>(['', '']);
 const error = ref('');
-// Field index the current draft error belongs to; undefined marks every field.
 const errorField = ref<number | undefined>();
 const composing = ref(false);
 const popup = ref(false);
@@ -162,7 +161,6 @@ let ownerDocument: Document | null = null;
 onMounted(() => {
   display();
   ownerDocument = fields.value[0]?.ownerDocument ?? null;
-  // Filter each native event against the current owner, including external form reassociation.
   ownerDocument?.addEventListener('reset', reset, true);
   ownerDocument?.addEventListener('submit', submit, true);
 });

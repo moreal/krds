@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen component.css lines 2866–3154; semantic guidance: specs/components/file-upload.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen component.css lines 2866–3154. */
 [data-krds-component="file-upload"][data-krds-part="root"] { display: flex; flex-direction: column; align-items: flex-start; gap: var(--krds-gap-7); inline-size: 100%; }
 /* Frozen 2912–2921 (.file-head .tit). */
 [data-krds-component="file-upload"][data-krds-part="label"] { margin: 0; font-weight: 700; font-size: var(--krds-pc-font-size-heading-small); }

@@ -4,9 +4,6 @@ import { existsSync } from 'node:fs';
 import { dirname, resolve, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Serves exactly the final static tree that Pages publishes, beneath /krds/.
-// Native previews are the assembled same-origin files in dist/previews; no
-// fixture, Storybook or other-origin redirect is mapped here.
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const host = '127.0.0.1';
 const base = '/krds/';

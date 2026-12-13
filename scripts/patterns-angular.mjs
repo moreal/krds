@@ -1,4 +1,3 @@
-/** Runs native pattern behavior against one explicitly granted immutable official-CLI artifact. */
 import {createRequire} from 'node:module';
 import {createServer} from 'node:http';
 import {readFile,mkdir,writeFile,stat} from 'node:fs/promises';

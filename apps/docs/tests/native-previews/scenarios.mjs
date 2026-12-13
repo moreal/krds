@@ -1,14 +1,7 @@
 import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
 import { ensureDeep } from './deep.mjs';
-// Shared semantic acceptance scenarios, one per acceptance ID (`<component>-default`), run inside the
-// mounted native frame (a Playwright Frame). They rely on roles, accessible names/states, shared
-// `data-krds-*` anatomy and observable state changes, never on renderer-specific hooks or one owner's
-// exact copy (owners word labels/results differently). Every interactive branch calls `changed()` at
-// the moment its real outcome is visible, so the runner records the changed state even when the
-// scenario then restores baseline. Unknown components fail closed.
 export const needsClock = new Set(['carousel']);
-// All reads below are shadow-inclusive (window.__krdsDeep): Lit renders into open shadow roots.
 const LOADING = '__krds_loading__';
 // Retry reads across a same-frame navigation: the context may be destroyed, the new document may
 // not have the helper yet, or its body may not exist. Every read function returns LOADING then.
@@ -27,11 +20,8 @@ const snapshotOnce = p => settledRead(p, () => p.evaluate(() => {
   const state = D.all('input,select,textarea,[aria-expanded],[aria-selected],[aria-pressed],[aria-checked],[aria-current],[aria-valuenow],[data-krds-state]').map(n => [n.value, n.checked, n.getAttribute('aria-expanded'), n.getAttribute('aria-selected'), n.getAttribute('aria-pressed'), n.getAttribute('aria-current'), n.getAttribute('aria-valuenow'), n.dataset.krdsState].join(','));
   const a = D.active(); return JSON.stringify({ text: D.text(document.body), live, state, focus: a && a !== document.body ? a.outerHTML.slice(0, 80) : null, url: location.href });
 }));
-/** Shadow-inclusive rendered text of the whole frame document or of one element. */
 export const deepText = (p, locator) => settledRead(p, () => locator ? locator.evaluate(n => window.__krdsDeep ? window.__krdsDeep.text(n) : '__krds_loading__') : p.evaluate(() => window.__krdsDeep && document.body ? window.__krdsDeep.text(document.body) : '__krds_loading__'));
-// A same-frame navigation (local link destinations) destroys the context mid-read: wait for the new document and read again.
 const snapshot = p => snapshotOnce(p);
-// Deep focus (shadow roots included) and focus within the element.
 const isFocused = locator => locator.evaluate(n => { let a = document.activeElement; while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement; return n === a || n.contains(a) || !!n.shadowRoot?.activeElement || (a && n.shadowRoot?.contains(a)); });
 export async function exercise(p, id, hooks = {}) {
   const page = p.page?.() ?? p;
@@ -42,20 +32,14 @@ export async function exercise(p, id, hooks = {}) {
   const button = (name, exact = false) => p.getByRole('button', { name, exact }).and(p.locator(':not([data-preview-return])')).first();
   const part = (component, name) => p.locator(`[data-krds-component="${component}"][data-krds-part="${name}"]`);
   const tabKey = page.context().browser()?.browserType().name() === 'webkit' ? 'Alt+Tab' : 'Tab';
-  // Move keyboard focus into the frame document so Tab starts at its first stop.
   const focusFrame = async () => { if (p.frameElement) await (await p.frameElement()).focus(); await p.evaluate(() => { document.activeElement?.blur?.(); document.body.tabIndex = -1; document.body.focus(); document.body.removeAttribute('tabindex'); }); };
-  // Responsive navigation collapses inside a narrow frame; open its own mobile trigger first.
   const openMobile = async () => {
     const t = p.locator('[data-krds-part="mobile-trigger"], [data-krds-part="menu-trigger"]').or(p.getByRole('button', { name: /^(전체 메뉴|메뉴)$/ })).first();
     if (await t.isVisible().catch(() => false) && (await t.getAttribute('aria-expanded')) !== 'true') await t.click();
   };
-  // Resolve a state-dependent selector once, then keep addressing the same element by index.
   const pin = async (selector, candidates) => { const all = p.locator(candidates); const i = await all.evaluateAll((ns, sel) => ns.findIndex(n => n.matches(sel)), selector); assert.ok(i >= 0, `${id}: no element matching ${selector}`); return all.nth(i); };
-  /** Perform an action and require the observable frame state to change. */
   const expectChange = async (action, label) => { const before = await snapshot(p); await action(); await expect.poll(() => snapshot(p), { message: `${id}: ${label} changes observable state` }).not.toBe(before); };
   const visibleText = async (text, root = body) => expect(root.getByText(text).first()).toBeVisible();
-  // Optional owner-local form result/reset: submit proves the value reached the local result;
-  // reset proves the form returns to its baseline. Missing buttons are not invented.
   const formResult = async expected => {
     const submit = button('입력 확인', true);
     if (await submit.count()) { await submit.click(); await expect(p.getByLabel('입력 결과').first(), `${id}: local form result`).toContainText(expected); }
@@ -124,7 +108,6 @@ export async function exercise(p, id, hooks = {}) {
     case 'resize': {
       const size = async () => { await ensureDeep(p); return p.evaluate(() => window.__krdsDeep.all('body *:not(script):not(style), :host *').filter(n => n.tagName !== 'SCRIPT' && n.tagName !== 'STYLE').reduce((sum, n) => sum + (parseFloat(getComputedStyle(n).fontSize) || 0), 0)); };
       const before = await size(); const t = part(id, 'trigger').or(button(/화면 크기/)).first(); await t.click(); await expect(t).toHaveAttribute('aria-expanded', 'true'); await hooks.shot?.('expanded');
-      // Pick the largest offered size: the last option of the expanded list.
       const controls = await t.getAttribute('aria-controls');
       const options = controls ? p.locator(`[id="${controls}"]`).locator('button, [role=menuitemradio], [role=option]') : p.getByRole('listitem').getByRole('button');
       await options.last().click();
@@ -137,12 +120,10 @@ export async function exercise(p, id, hooks = {}) {
     }
     case 'tooltip': {
       const c = part(id, 'trigger').or(example('button')).first(); const popup = p.locator('[role=tooltip], [data-krds-component="tooltip"][data-krds-part="popup"]').first();
-      // Open state: the native state attribute when present, otherwise visibility.
       const open = () => popup.evaluate(n => n.dataset.krdsState !== undefined ? /\bopen\b/.test(n.dataset.krdsState) : n.checkVisibility());
       const tip = { toBe: async v => expect.poll(open, { message: `tooltip ${v ? 'open' : 'closed'}` }).toBe(v) };
       await c.hover(); await tip.toBe(true);
       await focusFrame(); await keyboard.press('Escape'); await tip.toBe(false); await page.mouse.move(1, 1); await tip.toBe(false);
-      // "Leave and re-enter by keyboard": reach the trigger by Tab, leave with Tab, re-enter with Shift+Tab.
       const focused = () => c.evaluate(n => { let a = document.activeElement; while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement; return n === a || n.contains(a) || !!n.shadowRoot?.activeElement; });
       if (!(await focused())) { await focusFrame(); for (let i = 0; i < 5 && !(await focused()); i++) await keyboard.press(tabKey); }
       await keyboard.press(tabKey); await keyboard.press(`Shift+${tabKey}`);
@@ -156,14 +137,12 @@ export async function exercise(p, id, hooks = {}) {
       const dialog = p.getByRole('dialog').first();
       if (!(await dialog.isVisible())) { await button(/열기|선택/).click(); await expect(dialog).toBeVisible(); }
       const radios = dialog.locator('input[type=radio]'); const ri = await radios.evaluateAll(ns => ns.findIndex(n => !n.checked)); const r = radios.nth(ri); const label = (await r.evaluate(n => n.labels?.[0]?.textContent ?? n.getAttribute('aria-label') ?? n.value)).trim();
-      // Native radio click first; owners whose visual radio is driven through its label get the label click (recorded).
       try { await r.check({ timeout: 3000 }); } catch { hooks.note?.({ radioInputClickIgnored: true }); await dialog.getByText(label, { exact: true }).first().click(); }
       await expect(r).toBeChecked(); await changed();
       await dialog.getByRole('button', { name: '닫기', exact: true }).click(); await expect(dialog).toBeHidden();
       await expect(p.locator('[role=status], output').filter({ hasText: label }).first()).toBeVisible(); break;
     }
     case 'help-panel': {
-      // Starts open (wide: side panel; narrow frame: modal). Activate a topic inside it, then close it.
       const root = part(id, 'root').first();
       if (!(await root.isVisible())) await part(id, 'opener').or(button(/도움말.*열기/)).first().click();
       await expect(root).toBeVisible();
@@ -186,7 +165,6 @@ export async function exercise(p, id, hooks = {}) {
     }
     case 'spinner': await expect(p.getByRole('progressbar').first()).toBeVisible(); await expectChange(() => button(/완료/).click(), 'spinner completion'); await changed(); break;
     case 'file-upload': {
-      // Local File only; the runner separately fails any network request.
       await p.locator('input[type=file]').first().setInputFiles({ name: 'proof.txt', mimeType: 'text/plain', buffer: Buffer.from('independent local example') });
       await visibleText('proof.txt'); await changed();
       await p.getByRole('button', { name: /삭제|제거/ }).first().click(); await expect(p.getByText('proof.txt')).toHaveCount(0); break;
@@ -199,7 +177,6 @@ export async function exercise(p, id, hooks = {}) {
     }
     case 'language-switcher': { const en = p.getByRole('link', { name: /English/ }).first(); await en.focus(); await expectChange(() => keyboard.press('Enter'), 'locale request'); await expect(p.locator('[lang=en]').first()).toBeVisible(); await changed(); break; }
     case 'carousel': {
-      // Position: the current slide's accessible label (shadow-inclusive), falling back to the "n / 3" indicator text.
       const position = async () => { await ensureDeep(p); return p.evaluate(() => { const D = window.__krdsDeep; const slide = D.all('[data-krds-part="slide"][aria-current="true"], [data-krds-part="slide"][aria-current="page"]')[0]; return slide?.getAttribute('aria-label') ?? /(\d+) \/ \d+/.exec(D.text(document.body))?.[1] ?? null; }); };
       assert.ok(await position(), 'carousel exposes a current position');
       const before = await position(); await page.clock.fastForward(6100); if ((await position()) === before) await page.clock.fastForward(6100); await expect.poll(position, { message: 'carousel advances' }).not.toBe(before); await changed(); break;
@@ -214,7 +191,6 @@ export async function exercise(p, id, hooks = {}) {
       await expectChange(async () => { await first.focus(); await first.press('Enter'); }, 'section navigation'); await changed(); break;
     }
     case 'header': {
-      // Outcome: DOM/read/focus order identity → utilities → navigation, after the SkipLink; scrolling changes nothing.
       const header = p.locator('header, [role=banner]').first(); await expect(header).toBeVisible();
       await ensureDeep(p);
       const order = await header.evaluate(h => {
@@ -239,15 +215,12 @@ export async function exercise(p, id, hooks = {}) {
       const href = new URL(await link.getAttribute('href'), p.url()); assert.equal(href.origin, new URL(p.url()).origin, 'local destination'); assert.match(href.pathname, /^\/krds\/previews\/[a-z-]+\//);
       await link.focus(); await expectChange(() => link.press('Enter'), 'link activation'); await changed(); break;
     }
-    // Static semantics: meaningful content/relationships/assets, no artificial handlers.
     case 'critical-alert': assert.ok((await deepText(p, part(id, 'root').first())).length > 5, 'critical alert has content'); assert.equal(await part(id, 'root').first().locator('button').count(), 0, 'critical alert cannot be dismissed'); break;
     case 'accessible-media': {
       const media = p.locator('audio, video').first(); await expect(media).toHaveAttribute('controls', '');
       await expect.poll(() => media.evaluate(e => e.readyState > 0 && e.duration > 0 && !e.error)).toBe(true);
-      // Assert against the actual local asset, not the inventory's "약 1초" wording (asset is ~2.0 s; mismatch is reported).
       const duration = await media.evaluate(e => e.duration); assert.ok(duration > 0.5 && duration < 10, `local audio duration ${duration}`);
       hooks.note?.({ audioDurationSeconds: duration });
-      // Transcript: the inventory's text when supplied (shadow-inclusive), else a non-empty alternative.
       const transcript = hooks.acceptance?.initialState?.transcript?.content;
       if (transcript) await expect.poll(() => deepText(p), { message: 'transcript matches the acceptance inventory' }).toContain(transcript); else await expect(body).toContainText('신호음');
       break;
@@ -258,15 +231,12 @@ export async function exercise(p, id, hooks = {}) {
       assert.ok((await deepText(p)).replace('문서로 돌아가기', '').trim().length > 10, 'favicon visible explanation'); break;
     }
     case 'image': {
-      // Inventory outcome: the local image renders (complete, naturalWidth > 0) with its alt, and the
-      // failure specimen (intentionally absent, registry absentReferences) keeps its informative alternative.
       const state = hooks.acceptance?.initialState ?? {};
       assert.ok(state.alt && state.failureSpecimen?.alt, 'image acceptance names both the loaded image and the failure specimen');
       await ensureDeep(p);
       const img = p.getByRole('img', { name: state.alt, exact: true }).first(); await expect(img).toBeAttached();
       await expect.poll(() => img.evaluate(e => e.complete && e.naturalWidth > 0), { message: 'local image loaded' }).toBe(true);
       assert.equal(await img.getAttribute('alt'), state.alt, 'loaded image alt');
-      // Any same-origin file the native artifact serves (bundlers may hash/rename it), never a fixed path or data: URL.
       const loadedUrl = new URL(await img.evaluate(e => e.currentSrc || e.src)), frameUrl = new URL(p.url());
       assert.equal(loadedUrl.origin, frameUrl.origin, 'loaded image is a same-origin served file');
       const framework = /^\/krds\/previews\/([^/]+)\//.exec(frameUrl.pathname)?.[1];
@@ -299,13 +269,11 @@ export async function exercise(p, id, hooks = {}) {
     default: throw new Error(`No semantic acceptance scenario for ${id}`);
   }
 }
-/** Observable state: visible text plus control values/ARIA state inside the native frame. */
 export async function observe(p) {
   return settledRead(p, () => p.evaluate(() => {
     if (!window.__krdsDeep || !document.body) return '__krds_loading__';
     const D = window.__krdsDeep, a = D.active();
     return {
-      // Runtime tokens/identity echoed into local routes are normalized; they differ per session by design.
       text: D.text(document.body).replace(/token=[0-9a-f]{32}/g, 'token=<runtime>'),
       focus: a && a !== document.body ? `${a.tagName}#${a.id}|${(a.getAttribute('aria-label') ?? a.textContent ?? '').trim().slice(0, 40)}` : null,
       controls: D.all('input,textarea,select,[aria-expanded],[aria-selected],[aria-pressed],[aria-checked],[aria-current],[aria-valuenow]').map(n => ({ tag: n.tagName, value: n.value, checked: n.checked, expanded: n.getAttribute('aria-expanded'), selected: n.getAttribute('aria-selected'), pressed: n.getAttribute('aria-pressed'), ariaChecked: n.getAttribute('aria-checked'), current: n.getAttribute('aria-current'), valuenow: n.getAttribute('aria-valuenow'), label: n.matches('input,textarea,select') ? null : D.text(n).slice(0, 30) })),

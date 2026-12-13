@@ -3,13 +3,10 @@ import { createPortal } from 'react-dom';
 import { focusSafe, focusSelector, usable } from './catalog-utils.js';
 import { acquireDocumentLayer, offerDocumentEscape } from './document-layer.js';
 export function useNarrow() { const [narrow, setNarrow] = useState(false); useEffect(() => { const media = window.matchMedia('(max-width: 767px)'); const update = () => setNarrow(media.matches); update(); media.addEventListener('change', update); return () => media.removeEventListener('change', update); }, []); return narrow; }
-/** Native isolation/trapping primitive. Composition owns return focus after release. */
 export function NativeLayer({ open, titleId, label, descriptionId, children, onEscape, onOutside, onReleased, initialFocusId, surface = 'bare' }: {
-    /** 'bare' adds dialog semantics to the one hosted native element; 'modal' emits the public Modal root, backdrop and content around the children. */
     surface?: 'bare' | 'modal';
     open: boolean;
     titleId?: string;
-    /** Names the dialog directly when no visible title element labels it. */
     label?: string;
     descriptionId?: string;
     children: ReactNode;
@@ -78,7 +75,6 @@ export function NativeLayer({ open, titleId, label, descriptionId, children, onE
         original.current = node; };
     const semantics = { role: 'dialog', 'aria-modal': true as const, 'aria-label': label, 'aria-labelledby': label === undefined ? titleId : undefined, 'aria-describedby': descriptionId, tabIndex: -1, ref: attach };
     if (!open || !portal) return null;
-    // The shared stylesheet owns every surface; the layer adds dialog semantics only.
     if (surface === 'modal') return createPortal(<><div data-krds-component="modal" data-krds-part="backdrop" data-krds-state="open" onClick={() => current.current.onOutside?.()}/><div {...semantics} data-krds-component="modal" data-krds-part="content" data-krds-state="open">{children}</div></>, portal);
     if (!isValidElement(children) || typeof children.type !== 'string') throw new TypeError('NativeLayer hosts one native element.');
     return createPortal(cloneElement(children as ReactElement<Record<string, unknown>>, semantics), portal);

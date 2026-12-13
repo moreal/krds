@@ -7,8 +7,6 @@ import { hashCode, instanceId, normalizeClientManifest } from './qwik-manifest.m
 import { portableSvelteHeadIds, svelteHash } from './svelte-head.mjs';
 const root = join(import.meta.dirname, '../..');
 
-// Pages CI builds each preview on Linux and re-hashes it against the inventory refreshed from a
-// macOS checkout, so no deployable byte may depend on the build host or the checkout path.
 test('qwik client manifest normalization removes host-dependent order, OS name and recomputes the optimizer hash', () => {
  const linux = { version: '1', options: {}, bundles: { 'q-a.js': {} }, assets: { 'assets/b.svg': { size: 1 }, 'assets/a.svg': { size: 2 } }, symbols: {}, manifestHash: 'x', platform: { qwik: '1.20.3', env: 'node', os: 'linux', node: '24.18.0' } };
  const darwin = { ...linux, assets: { 'assets/a.svg': { size: 2 }, 'assets/b.svg': { size: 1 } }, manifestHash: 'y', platform: { ...linux.platform, os: 'darwin' } };

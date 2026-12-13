@@ -9,8 +9,6 @@ import {createManifest} from './partition.mjs';
 import {requiredJobs} from './aggregate.mjs';
 import {dirname, join} from 'node:path';
 
-// Nx is a direct, exactly pinned root dependency; use its installed YAML reader
-// rather than importing an undeclared transitive parser or approximating YAML.
 const workflow = readYamlFile(join(root, '.github/workflows/ci.yml'));
 const stable = ['react', 'solid', 'svelte', 'vue', 'lit', 'qwik', 'angular'];
 const families = ['native-stable', 'native-shared', 'native-docs'];

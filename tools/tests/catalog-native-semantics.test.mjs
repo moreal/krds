@@ -4,7 +4,6 @@ import {form,ownedList,tag,ownedNative,relation,focusableInside,usableFocus,moda
 let browser;
 before(async()=>{const {chromium}=await import('playwright');browser=await chromium.launch();});
 after(async()=>{await browser?.close();});
-// These actual-browser DOM specimens inspect observers and award zero native coverage.
 test('native outer lists preserve three real levels and reject unrelated or role-only substitutes',async()=>{
  const page=await browser.newPage();
  try{

@@ -1,5 +1,4 @@
 import {topModalContent} from './modal-stack';
-/** Inner popup events bubble before document modal handlers; background owners abstain. */
 export function ownsPopupEscape(document:Document,root:HTMLElement,event:KeyboardEvent):boolean{
  const ownedRoot=root.matches('[data-krds-part="root"]')?root:root.querySelector<HTMLElement>('[data-krds-part="root"]')??root;
  const modal=topModalContent(document);if(modal&&!modal.contains(root))return false;

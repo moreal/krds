@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen component.css lines 7269–7495; semantic guidance: specs/components/pagination.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen component.css lines 7269–7495. */
 /* Frozen .krds-pagination (7291–7300): centred row, gap-3, subtle text. */
 [data-krds-component="pagination"][data-krds-part="root"] { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--krds-gap-3); inline-size: 100%; margin-block-start: var(--krds-pc-gap-layout-h2-h3); color: var(--krds-light-color-text-subtle); }
 [data-krds-component="pagination"][data-krds-part="list"] { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--krds-gap-3); margin: 0; padding: 0; list-style: none; }
@@ -40,6 +39,5 @@
     scroll-padding-inline: var(--krds-number-4);
   }
   [data-krds-component="pagination"][data-krds-part="list"] > li { flex: none; }
-  /* Direct-page input, total, go and error follow the number row, matching the DOM order. */
   [data-krds-component="pagination"][data-krds-part="root"]:not([data-krds-variant="load-more"]) > :not([data-krds-part="previous"], [data-krds-part="next"], [data-krds-part="list"]) { order: 3; }
 }

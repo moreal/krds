@@ -25,12 +25,12 @@ test('docs-preview cache inputs name real files and cover every preview input fa
  assert.deepEqual(target.dependsOn, ['^build']);
  for (const input of target.inputs.filter(value => typeof value === 'string' && value.startsWith('{workspaceRoot}/') && !value.includes('*'))) assert.ok(existsSync(join(root, input.slice('{workspaceRoot}/'.length))), `${input} must exist`);
  for (const required of [
-  'default', '^default', // native demos, host maps, reused consumers and dependency sources
-  '{workspaceRoot}/apps/docs/demo-acceptance.json', // acceptance (definitions are each fixture's own default input)
-  '{workspaceRoot}/catalog/**/*', // catalog IDs
-  '{workspaceRoot}/tools/docs-previews/**/*', // host/protocol/manifest/provenance scripts
-  '{workspaceRoot}/yarn.lock', '{workspaceRoot}/.yarnrc.yml', '{workspaceRoot}/compatibility/**/*', // lock/toolchain/framework settings
-  '{workspaceRoot}/compliance/**/*', '{workspaceRoot}/upstream/krds/manifest.json', // asset/provenance bytes
+  'default', '^default',
+  '{workspaceRoot}/apps/docs/demo-acceptance.json',
+  '{workspaceRoot}/catalog/**/*',
+  '{workspaceRoot}/tools/docs-previews/**/*',
+  '{workspaceRoot}/yarn.lock', '{workspaceRoot}/.yarnrc.yml', '{workspaceRoot}/compatibility/**/*',
+  '{workspaceRoot}/compliance/**/*', '{workspaceRoot}/upstream/krds/manifest.json',
   '{workspaceRoot}/packages/styles/**/*', '{workspaceRoot}/packages/fonts/**/*', '{workspaceRoot}/packages/assets/**/*',
  ]) assert.ok(target.inputs.includes(required), `docs-preview input ${required}`);
  assert.ok(nx.namedInputs.default.includes('!{projectRoot}/dist/**/*'), 'outputs never feed their own hash');
@@ -125,7 +125,6 @@ test('direct docs build:local assembles validated fresh artifacts first and fail
  try {
   mkdirSync(join(temp, 'apps/docs/public'), { recursive: true });
   writeFileSync(join(temp, 'apps/docs/public/previews-sentinel'), 'keep');
-  // Real definitions and their sources, but no built artifacts at all.
   const copy = path => { mkdirSync(join(temp, path, '..'), { recursive: true }); writeFileSync(join(temp, path), readFileSync(join(root, path))); };
   for (const framework of frameworks) {
    const fragment = `apps/fixture-${framework}/src/docs-preview/definitions.json`;
@@ -177,23 +176,16 @@ test('Pages workflow builds preview artifacts in parallel, assembles them in a s
  assert.match(build, /needs: native-preview/);
  assert.match(build, /pattern: docs-preview-\*/);
  assert.match(build, /ci-artifact\.mjs restore --framework "\$framework" --from "test-results\/docs-previews\/docs-preview-\$framework" --revision "\$GITHUB_SHA"/);
- // The assembler re-hashes every manifest original under packages/*/dist, so the build job must
- // rebuild each consumed native package, not only the docs site's own Solid dependency.
  assert.match(build, /nx run-many -t build --projects=krds-contracts,krds-tokens,krds-styles,krds-fonts,krds-react,krds-solid,krds-svelte,krds-vue,krds-angular,krds-lit,krds-qwik\n/);
  assert.match(build, /nx run krds-docs:build --exclude-task-dependencies/);
  for (const command of ['docs typecheck', 'docs test', 'docs test:content', 'docs test:pipeline', 'docs test:previews', 'docs test:previews:integration', 'docs test:reproducibility', 'verify:licenses']) assert.ok(build.includes(command), command);
  assert.match(build, /path: apps\/docs\/dist/);
- // The browser checks are the slow part: each runs in its own job, against the Pages artifact
- // the deploy job publishes, and with only the browser builds it uses.
  assert.doesNotMatch(build, /playwright install|test:browser|test:previews:browser/);
  assert.match(browser, /needs: build/);
  assert.match(browser, /fail-fast: false/);
  for (const [check, browsers, script] of [['site', 'chromium webkit', 'test:browser'], ['previews-chromium', 'chromium', 'test:previews:browser --reuse test-results/native-previews-ledger/chromium.json\n            ledger: true'], ['previews-webkit', 'webkit', 'test:previews:browser:webkit --reuse test-results/native-previews-ledger/webkit.json\n            ledger: true']]) {
   assert.ok(browser.includes(`- check: ${check}\n            browsers: ${browsers}\n            command: node tools/yarn.mjs workspace @unofficial-krds/docs ${script}\n`), check);
  }
- // Preview checks reuse earlier passing results from a ledger kept in the Actions cache: restored
- // from the newest one, saved under this run's own key even when the check fails, and skipped
- // entirely for a requested full run. The site check has no ledger.
  const ledgerKey = 'key: docs-preview-results-${{ matrix.check }}-${{ github.run_id }}-${{ github.run_attempt }}\n';
  assert.equal(browser.split(ledgerKey).length, 3, 'restore and save share one run-specific key');
  assert.match(browser, /if: \$\{\{ matrix\.ledger && !inputs\.full-browser-checks \}\}\n\s+uses: actions\/cache\/restore@v4/);

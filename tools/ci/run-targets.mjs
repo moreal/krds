@@ -23,7 +23,6 @@ export function targetCommands(worker) {
   return commands;
 }
 export async function runWorker(manifest, workerId, {sourceSha, resultPath = resolve(root, 'test-results/ci/worker-result.json'), budgetMs, runner = runCommand} = {}) {
-  // Initialize before validation or any child process so malformed input still leaves evidence.
   const started = Date.now();
   const result = {schemaVersion: 1, sourceSha, selectionDigest: manifest?.selectionDigest, workerId, status: 'running', startedAt: new Date().toISOString(), pairs: [], cache: {status: 'incomplete', projects: []}, unsupported: manifest?.unsupported ?? []};
   const persist = () => writeJson(resultPath, result);
@@ -73,7 +72,6 @@ export async function runWorker(manifest, workerId, {sourceSha, resultPath = res
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   assertNode();
-  // A provisional diagnostic also covers malformed CLI, missing manifest, or unavailable Git.
   const diagnostic = {schemaVersion: 1, status: 'failed', workerId: process.env.CI_WORKER_ID, sourceSha: process.env.GITHUB_SHA, pairs: [], cache: {status: 'incomplete', projects: []}, error: 'Worker initialization did not complete'};
   writeJson('test-results/ci/worker-result.json', diagnostic);
   try {

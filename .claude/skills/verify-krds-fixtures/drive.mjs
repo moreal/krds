@@ -1,9 +1,4 @@
 #!/usr/bin/env node
-// Drive one KRDS component in a built native fixture app the way a user would, headless, and keep the evidence.
-//   node .claude/skills/verify-krds-fixtures/drive.mjs doctor [--framework <id>]
-//   node .claude/skills/verify-krds-fixtures/drive.mjs cases [--component <id>]
-//   node .claude/skills/verify-krds-fixtures/drive.mjs run --framework <id> --component <id> --case <id> --name <label> [actions]
-// Each run serves its own snapshot of the fixture build on a free port and closes it when it ends.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
@@ -48,8 +43,6 @@ function fixtureIndex(framework) {
   return existsSync(join(base, 'browser/index.html')) ? join(base, 'browser/index.html') : join(base, 'index.html');
 }
 
-// Nx hashes every input of the fixture and its packages, so its build is the only reliable freshness test.
-// An unchanged fixture is a cache hit of about two seconds.
 function build(framework, log) {
   const result = spawnSync(process.execPath, [join(root, 'tools/yarn.mjs'), 'nx', 'run', `fixture-${framework}:build`, '--output-style=static'], { cwd: root, encoding: 'utf8' });
   writeFileSync(log, `${result.stdout}${result.stderr}`);

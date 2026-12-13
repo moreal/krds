@@ -3,7 +3,6 @@ import type { TextareaContract } from '@unofficial-krds/contracts';
 import { owned, stateValue, resetField } from '../../internal/catalog';
 export type TextareaProps = TextareaContract;
 export function Textarea(props: TextareaProps) { const uid = createUniqueId(); const value = stateValue(() => props.value, () => props.defaultValue, () => '', value => props.onValueChange?.({ value }));
-  // The native control starts from a one-time snapshot; later values are written imperatively by sync().
   const initialValue=untrack(value.read); let input!: HTMLTextAreaElement; let composing = false; let lastComposition: string | undefined; const show = (next: string) => { if (input && !composing)
     input.value = next; }; const sync = () => show(value.read()); createEffect(value.read, show); resetField(() => input, () => { composing = false; value.reset(); sync(); }); const commit = () => { const next = input.value; if (next !== value.read())
     value.request(next); sync(); };

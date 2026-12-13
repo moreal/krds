@@ -3,7 +3,6 @@ import type { TTSContract } from '@unofficial-krds/contracts';
 import { owned, type NativeContract } from '../../internal/catalog';
 export type TTSProps = NativeContract<TTSContract>;
 export const TTS = component$<TTSProps>((props) => {
-  // The host owns the speech engine; teardown only requests that host to stop.
   useVisibleTask$(({ cleanup }) => {
     cleanup(() => {
       if (props.state === 'playing' || props.state === 'paused')

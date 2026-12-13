@@ -1,4 +1,3 @@
-/** Compile-only public contract consumer in an existing dependent workspace. No runtime renderer or coverage. */
 import type { HeaderContract, MainMenuContract, RadioGroupContract, RadioGroupOption, SelectOption, OpenChangeDetails } from '@unofficial-krds/contracts';
 type Assert<T extends true> = T;
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;

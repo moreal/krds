@@ -23,7 +23,6 @@ const min = computed(() => p.min ?? 0), max = computed(() => p.max ?? 10), step 
 const state = useOwned(() => p.modelValue ?? p.value, () => p.defaultValue, min.value, value => { emit('update:modelValue', value); emit('valueChange', { value }); });
 const control = ref<HTMLInputElement>();
 const root = ref<HTMLElement>();
-// Without a name there is no hidden input; reset is still observed through the owning form of the root.
 const resetAnchor = computed(() => control.value ?? (root.value ? { get form() { return root.value?.closest('form') ?? null; }, ownerDocument: root.value.ownerDocument } as unknown as HTMLInputElement : undefined));
 const id = p.id ?? useId();
 watchEffect(() => validateQuantityConfiguration({ min: min.value, max: max.value, step: step.value, value: state.value.value }));

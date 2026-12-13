@@ -65,7 +65,6 @@ test('desktop Escape outside the nav requests close and returns focus only after
   expect(requests).toEqual([null]); expect(trigger.getAttribute('aria-expanded')).toBe('true'); expect(document.activeElement).toBe(outside);
   setExpanded(null); await flush(); expect(document.activeElement).toBe(outside);
   setExpanded('legal'); trigger.focus();
-  // A synchronous accepting host follows the existing controlled request path.
   const accepting = mount(() => <MainMenu items={items} expandedId={expanded()} onExpandedChange={({ id }) => setExpanded(id)}/>);
   const acceptedTrigger = accepting.host.querySelector<HTMLButtonElement>('button[aria-label="Legal"]')!;
   acceptedTrigger.focus(); acceptedTrigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await flush();
@@ -112,8 +111,6 @@ test('a rejected desktop menu yields document Escape to a separate active public
   await userEvent.click(page.getByRole('button', { name: 'Open separate modal', exact: true })); await flush(); requests.length = 0;
   await userEvent.keyboard('{Escape}'); await flush();
   expect(document.querySelector('[role="dialog"]')).toBeNull();
-  // Restoring the opener after the modal closes is an ordinary outside focus;
-  // the menu must not handle the Escape while the modal still owns the layer.
   expect(requests.filter(request => request.modalOpen)).toEqual([]);
 });
 
@@ -163,7 +160,6 @@ test('Escape collapses every expanded level at once and focuses the first-level 
   const button = (label: string) => host.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`)!;
   button('Services').click(); await flush();
   button('Civil').click(); await flush();
-  // The third level opens a drill-down context two steps below the first-level trigger.
   button('Issue').click(); await flush();
   const leaf = host.querySelector<HTMLAnchorElement>('a[href="#copy"]')!;
   expect(leaf.closest('[hidden]')).toBeNull(); leaf.focus(); requests.length = 0;
@@ -172,7 +168,6 @@ test('Escape collapses every expanded level at once and focuses the first-level 
   expect(host.querySelector(`${part('trigger')}[aria-expanded="true"]`)).toBeNull();
   expect(button('Services').getAttribute('aria-expanded')).toBe('false');
   expect(document.activeElement).toBe(button('Services'));
-  // Reopening starts from the first level again; the lower levels did not stay expanded.
   button('Services').click(); await flush();
   expect(button('Civil').getAttribute('aria-expanded')).toBe('false');
 });

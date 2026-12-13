@@ -30,7 +30,6 @@ export function usable(node: Element | null): node is HTMLElement {
 export function focusables(root: HTMLElement) {
     return Array.from(root.querySelectorAll<HTMLElement>('button,input,select,textarea,a[href],[tabindex]')).filter(node => usable(node) && node.tabIndex >= 0);
 }
-/** Sequential Tab eligibility differs from restoration: aria-disabled controls can remain deliberate native tab stops. */
 export function sequentialFocusables(root: HTMLElement) {
     return Array.from(root.querySelectorAll<HTMLElement>('button,input,select,textarea,a[href],[tabindex]')).filter(node => {
         const view = node.ownerDocument.defaultView;
@@ -74,8 +73,6 @@ export function ancestorChain(node: HTMLElement | null): HTMLElement[] {
 }
 export function currentModal(doc?:Document):HTMLDialogElement|undefined{return [...stack].reverse().find(dialog=>dialog.isConnected&&dialog.open&&(!doc||dialog.ownerDocument===doc));}
 export function restoreInContext(doc:Document,preferred:HTMLElement|null,fallback?:string,ancestors:HTMLElement[]=[]){const modal=currentModal(doc);if(!modal){restoreFocus(doc,preferred,fallback,ancestors);return;}const named=fallback?doc.getElementById(fallback):null;const target=usable(preferred)&&preferred.ownerDocument===doc&&modal.contains(preferred)?preferred:usable(named)&&modal.contains(named)?named:focusables(modal)[0]??modal;const before=target.getAttribute('tabindex');if(target===modal&&!target.hasAttribute('tabindex'))target.tabIndex=-1;target.focus();if(before===null&&target===modal)target.removeAttribute('tabindex');}
-/** Shared native modal <dialog> lifecycle for Modal and BottomSheet: modal stack + scroll lock, showModal (inert background),
- * initial-focus validation, and close/focus return. Returns the teardown; throws RangeError after restoring on invalid setup. */
 export function openModalDialog(node: HTMLDialogElement, options: { doc: Document; opener: HTMLElement | null; initialFocusId?: string; returnFocusId: () => string | undefined; requireCloseAction?: boolean }): () => void {
     const { doc, opener } = options;
     const ancestors = ancestorChain(opener);
@@ -99,7 +96,6 @@ export function openModalDialog(node: HTMLDialogElement, options: { doc: Documen
     target!.focus();
     return teardown;
 }
-/** Shared modal dialog keyboard handling: Escape requests dismissal, Tab/Shift+Tab cycle within the top-most dialog. */
 export function modalDialogKeydown(dialog: HTMLDialogElement | undefined, event: KeyboardEvent, onEscape: () => void) {
     if (!dialog || !topModal(dialog) || event.defaultPrevented || event.isComposing || event.keyCode === 229)
         return;
@@ -119,7 +115,6 @@ export function modalDialogKeydown(dialog: HTMLDialogElement | undefined, event:
         nodes[event.shiftKey ? (index <= 0 ? nodes.length - 1 : index - 1) : (index + 1) % nodes.length].focus();
     }
 }
-/** Shared outside-press tracking on a modal dialog's ::backdrop: a primary press must start and end outside the dialog box. */
 export function modalOutsidePress(dialog: () => HTMLDialogElement | undefined, enabled: () => boolean | undefined, onOutside: () => void) {
     let started = false;
     const outside = (event: PointerEvent) => {

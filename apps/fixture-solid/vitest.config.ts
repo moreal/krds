@@ -5,7 +5,6 @@ import solid from '@solidjs/vite-plugin';
 export default defineConfig({
   plugins: [solid()],
   test: {
-    // Execution is real browser mode below; the node environment is never used for these files.
     environment: 'node',
     include: process.env.KRDS_TEST_MODE === 'probe' ? ['tests/siheom/native-probe.test.tsx'] : ['tests/siheom/*.test.tsx'],
     exclude: process.env.KRDS_TEST_MODE === 'probe' ? [] : ['tests/siheom/native-probe.test.tsx'],

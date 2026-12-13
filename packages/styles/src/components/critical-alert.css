@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen component.css lines 6574–6771; semantic guidance: specs/components/critical-alert.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen component.css lines 6574–6771. */
 /* Frozen 6606–6617 .critical-ban: 1.6rem gap and padding, 1.0rem radius, light border and the two-layer shadow. */
 [data-krds-component="critical-alert"][data-krds-part="root"] { display: flex; align-items: center; gap: var(--krds-gap-5); padding: var(--krds-pc-padding-card-xsmall); background: var(--krds-light-color-surface-white-subtle); border: var(--krds-light-border-width-variable-regular) solid var(--krds-light-color-border-gray-light); border-radius: var(--krds-radius-large2); box-shadow: 0 0 .2rem 0 var(--krds-light-color-alpha-shadow1), 0 .4rem .8rem 0 var(--krds-light-color-alpha-shadow2); }
 /* The official badge icon is an image asset inside the badge; the renderer's stand-alone text glyph is not shown. */

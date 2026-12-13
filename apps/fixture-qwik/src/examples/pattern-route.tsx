@@ -55,7 +55,6 @@ export const PatternInstance=component$<{patternId:string;caseId?:string;search?
  return <><PatternView state={state.value} content={patternContent} caseId={caseId} highlightTerms={highlightTerms.value} onAction$={dispatch} onLayoutSearch$={()=>{location.assign('/examples/'+layoutSearch.patternId+'?'+new URLSearchParams({case:layoutSearch.caseId}));}}/><aside aria-label="로컬 테스트 제어"><button type="button" onClick$={()=>settle(true)}>로컬 성공 완료</button><button type="button" onClick$={()=>settle(false)}>로컬 실패 완료</button></aside></>;
 });
 
-/** Native parent lifecycle harness: this test control is outside the service view. */
 export const PatternRoute=component$<{patternId:string;caseId?:string;search?:string}>(props=>{
  const visible=useSignal(true),generation=useSignal(0);
  return <>{visible.value&&<PatternInstance key={generation.value} {...props}/>}<aside aria-label="수명주기 테스트 제어"><button type="button" onClick$={()=>{visible.value=!visible.value;if(visible.value)generation.value++;}}>패턴 마운트 전환</button><output aria-label="패턴 마운트 상태">{visible.value?'mounted':'unmounted'}</output></aside></>;

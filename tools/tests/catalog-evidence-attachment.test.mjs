@@ -19,7 +19,7 @@ test('a genuinely closed page cannot mask an already failed native action, while
     assert.equal(caught,original);assert.match(caught.stack,/Actual native action failed/);
     const incomplete=artifacts.find(item=>item.name==='component-event-ledger-error.json').value;
     assert.equal(incomplete.complete,false);assert.deepEqual(incomplete.observedSnapshots.slice(0,actualPrefix.length),actualPrefix);
-    assert.equal(incomplete.observedSnapshots[0].events.length,2); // Never filter duplicates from diagnostic evidence.
+    assert.equal(incomplete.observedSnapshots[0].events.length,2);
     await assert.rejects(attachComponentEventEvidence(info,evidence,{behaviorFailed:false}),/closed/i);
   }finally{await browser.close();}
 });

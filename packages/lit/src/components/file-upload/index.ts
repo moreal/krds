@@ -37,7 +37,6 @@ export class FileUpload extends FormElement {
             return;
         const rejected: FileValidationFailure[] = [];
         const limit = this.multiple ? this.maxFiles ?? Infinity : 1;
-        // A single-file drop containing several files is wholly rejected, preserving the existing file.
         if (!this.multiple && candidates.length > 1)
             rejected.push(...candidates.map(file => ({ file, code: 'max-files' as const, message: '파일 한 개만 선택하세요' })));
         const accepted: FileRecord[] = [];

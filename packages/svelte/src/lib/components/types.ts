@@ -37,7 +37,6 @@ export interface ModalContentContext {
     close: () => void;
 }
 export interface ModalProps {
-    /** Native composition transport; public open requests retain their existing shape. */
     onDismissReason?: (reason:'close'|'escape'|'outside')=>void;
     trigger?: Snippet<[
         ModalTriggerContext

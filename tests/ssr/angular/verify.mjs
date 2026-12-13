@@ -11,7 +11,6 @@ const root = resolve(import.meta.dirname, '../../..');
 const require = createRequire(join(root, 'packages/angular/package.json'));
 const node = process.execPath;
 const directory = await mkdtemp(join(tmpdir(), 'krds-angular-apf-consumer-'));
-// Standalone evidence must never reuse a retained consumer or pollute aggregate SSR matrices.
 const standaloneEvidence = join(root, 'test-results/standalone-angular-ssr');
 if (process.env.KRDS_SSR_OUTPUT === undefined) await mkdir(standaloneEvidence, { recursive: true });
 const evidence = process.env.KRDS_SSR_OUTPUT === undefined

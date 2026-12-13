@@ -1,5 +1,4 @@
 import {createPatternState,resourceSorts,searchResources,type Category,type SearchSort} from '@unofficial-krds/test-contracts/patterns';
-/** Browser-location normalization belongs to the fixture, never the pure model. */
 export function searchLocation(search:string,caseId:string) {
  const base=createPatternState('search-results',caseId);
  const params=new URLSearchParams(search);

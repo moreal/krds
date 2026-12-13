@@ -11,7 +11,6 @@ assert.equal(candidate.sourceSha, git(['rev-parse', 'HEAD']), 'Candidate archive
 assert.equal(hash(archive), candidate.archiveSha256, 'Candidate archive hash mismatch');
 const entries = command('tar', ['-tzf', archive]).split('\n');
 assert.ok(entries.every(path => !path.startsWith('/') && !path.split('/').includes('..') && !path.split('/').includes('.git')), 'Candidate archive contains an invalid path');
-// Reflect consumed version plan deletions instead of accidentally restoring the source checkout plans.
 rmSync(join(root, '.nx/version-plans'), {recursive: true, force: true});
 command('tar', ['-xzf', archive, '-C', root]);
 assert.equal(hash(join(root, 'yarn.lock')), candidate.lockfileSha256);

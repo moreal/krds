@@ -45,8 +45,6 @@ jobs:
           key: yarn-${{ runner.os }}-node24.18.0-yarn4.14.1-${{ hashFiles('yarn.lock', '.yarnrc.yml') }}
       - name: Install immutable workspace dependencies
         run: node tools/yarn.mjs install --immutable
-      # The build job verifies the workspace once for this revision; the seven preview jobs only
-      # need the installed toolchain check.
       - name: Check installed toolchain
         run: node tools/yarn.mjs exec node tools/ci/check-toolchain.mjs --installed
       - name: Build package prerequisites and the native preview
@@ -99,9 +97,6 @@ jobs:
           for framework in react solid svelte vue angular lit qwik; do
             node tools/yarn.mjs exec node tools/docs-previews/ci-artifact.mjs restore --framework "$framework" --from "test-results/docs-previews/docs-preview-$framework" --revision "$GITHUB_SHA"
           done
-      # Every restored artifact manifest records its compiled inputs under packages/*/dist and the
-      # assembler re-hashes them, so each native package the previews consume must be rebuilt here
-      # at the same revision. Only the docs-preview bundles themselves are never rebuilt.
       - name: Build documentation and native package prerequisites
         run: node tools/yarn.mjs exec nx run-many -t build --projects=krds-contracts,krds-tokens,krds-styles,krds-fonts,krds-react,krds-solid,krds-svelte,krds-vue,krds-angular,krds-lit,krds-qwik
       - name: Assemble previews and build documentation (no native rebuild)
@@ -124,8 +119,6 @@ jobs:
           path: test-results/docs-pages
           if-no-files-found: ignore
           retention-days: 7
-      # Uploaded before the browser checks so they run in parallel against these exact bytes.
-      # Nothing is deployed until every browser check has passed.
       - uses: actions/upload-pages-artifact@v4
         with:
           path: apps/docs/dist
@@ -179,9 +172,6 @@ jobs:
           tar -xf test-results/pages-artifact/artifact.tar -C apps/docs/dist
       - name: Install the browser builds this check uses
         run: node tools/yarn.mjs workspace @unofficial-krds/docs exec playwright install --with-deps ${{ matrix.browsers }}
-      # A preview check that passed is not run again while everything it read is byte-identical
-      # (apps/docs/tests/native-previews/reuse.mjs). The ledger of passing results travels between
-      # runs in the Actions cache; without one, or when a full run is requested, every check runs.
       - name: Restore earlier passing preview results
         if: ${{ matrix.ledger && !inputs.full-browser-checks }}
         uses: actions/cache/restore@v4

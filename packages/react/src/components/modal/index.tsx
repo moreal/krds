@@ -51,7 +51,6 @@ export function Modal(props: ModalProps) {
     const ancestors: HTMLElement[] = []; for (let node = opener?.parentElement; node; node = node.parentElement) ancestors.push(node);
     const registration = acquireDocumentLayer(doc, dialog, portal);
     portal.style.position = 'fixed'; portal.style.inset = '0'; portal.style.zIndex = String(1000 + registration.depth); portal.dataset.krdsComponent = 'modal'; portal.dataset.krdsPart = 'root'; portal.dataset.krdsState = 'open';
-    // A closed Modal owns no public part: the root exists only while the layer is open.
     const releaseSurface = () => { portal.style.removeProperty('position'); portal.style.removeProperty('inset'); portal.style.removeProperty('z-index'); delete portal.dataset.krdsComponent; delete portal.dataset.krdsPart; delete portal.dataset.krdsState; };
     try {
     const first = focusables(dialog)[0];

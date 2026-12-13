@@ -3,20 +3,17 @@ import { readFileSync } from 'node:fs';
 import { resolve, relative, dirname } from 'node:path';
 import { validateRegistry } from '../../../tools/docs-previews/contract.mjs';
 import { buildPages, buildSearchRecords, buildNavigation } from './content.mjs';
-import { demoFiles } from './demo-files.mjs';
+import { demoFiles, withoutArtifactHash } from './demo-files.mjs';
 const site=resolve(import.meta.dirname,'..');
 const routesDirectory=resolve(site,'src/pages'); const generatedDirectory=resolve(site,'src/generated');
 const pages=await buildPages(site);
-// Explicit catalog page identity; prose/headings never determine demo insertion.
 const registryPath=resolve(site,'public/demo-registry.json');
 let registry=[];try{registry=JSON.parse(await readFile(registryPath,'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}
-// Every published full-file download and range excerpt is re-hashed against the registry.
 const publicSource=url=>resolve(site,'public',url.replace(/^\/krds\//,''));
 const readSource=url=>readFileSync(publicSource(url));
 validateRegistry(registry,undefined,{readSource});
 const catalog=JSON.parse(await readFile(resolve(site,'../../catalog/components.json'),'utf8'));
 const componentPages=new Map(catalog.components.filter(component=>component.id!=='splash-screen').map(component=>[`components/${component.id}.md`,component.id]));
-// KRDS groups components by the second part of the canonical ID (component_05_02 is in 액션).
 const componentGroups={'02':'아이덴티티','03':'탐색','04':'레이아웃 및 표현','05':'액션','06':'선택','07':'피드백','08':'도움','09':'입력','10':'설정','11':'콘텐츠','12':'모바일'};
 const componentGroup=component=>{const group=componentGroups[component.canonicalId.split('_')[1]];if(!group)throw new Error(`${component.id}: unknown KRDS component group ${component.canonicalId}`);return group;};
 const summaries=JSON.parse(await readFile(resolve(site,'../../catalog/component-summaries.json'),'utf8')).summaries;
@@ -32,7 +29,7 @@ for(const page of pages){
  const componentId=componentPages.get(page.sourcePath);
  const records=registry.filter(record=>record.componentId===componentId);
  if(!componentId||!records.length)continue;
- page.demos=await Promise.all(records.map(async record=>({...record,files:await demoFiles(record,url=>readFile(publicSource(url)),publishTokenFile)})));
+ page.demos=await Promise.all(records.map(async record=>({...withoutArtifactHash(record),files:await demoFiles(record,url=>readFile(publicSource(url)),publishTokenFile)})));
  const title=page.blocks.findIndex(block=>block.type==='heading'&&block.level===1);
  const summary=page.blocks[title+1]?.type==='paragraph'?1:0;
  page.blocks.splice(title+1+summary,0,{type:'demo',componentId});

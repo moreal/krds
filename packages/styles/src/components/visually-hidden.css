@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen common.css accessibility clipping and accepted overlay geometry contract; semantic guidance: specs/components/visually-hidden.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen common.css accessibility clipping and accepted overlay geometry contract. */
 [data-krds-component="visually-hidden"][data-krds-part="root"]:not([data-krds-variant="interactive-overlay"]):not([data-krds-variant="aria-association"]) { position: absolute !important; inline-size: 1px !important; block-size: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; }
 [data-krds-component="visually-hidden"][data-krds-part="root"][data-krds-variant="interactive-overlay"] { position: relative; display: inline-block; }
 [data-krds-component="visually-hidden"][data-krds-part="overlay-control"] { position: absolute; inset: 0; z-index: 1; inline-size: 100%; block-size: 100%; margin: 0; opacity: 0; cursor: pointer; }

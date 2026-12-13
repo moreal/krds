@@ -14,7 +14,6 @@ export interface HeaderProps extends HeaderContract {
 export function Header({ home, utilityItems, search, mainNavigation, actionLayout = 'horizontal', sticky = false, governmentService = false, specimen = false, mainContentId = 'main-content', utilityContent, navigationContent, currentId, mobileOpen, defaultMobileOpen, onMobileOpenChange, mobileTriggerId, mobileTriggerLabel = '메뉴', navigationLabel }: HeaderProps) {
     const id = useId();
     const [expanded, setExpanded] = useState(false);
-    // The Header owns the visible mobile trigger; the composed MainMenu keeps the layer and returns focus to it.
     const mobile = useValue(mobileOpen, defaultMobileOpen, false, 'Header.mobile');
     const mobileTrigger = useRef<HTMLButtonElement>(null);
     const requestMobile = (next: boolean) => { if (next === mobile.current) return; mobile.commit(next); onMobileOpenChange?.({ open: next }); };

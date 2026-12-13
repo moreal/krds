@@ -1,7 +1,5 @@
 import {expect} from '@playwright/test';
 
-// Return actual native nodes in rendered tree order. This is browser inspection,
-// including slots and open native Shadow roots, with no UI renderer or wrappers.
 export function composedElements(node){
   const result=[];
   function visit(current){

@@ -38,8 +38,6 @@ export async function fingerprint(options = {}) {
  const {sourceSnapshot}=await import('./scopes.mjs');return (await sourceSnapshot(options)).sha256;
 }
 export function internalRange(version, range) {
- // The project emits canonical exact, caret and tilde internal ranges. Unsupported
- // range syntax fails closed; the candidate override never widens these ranges.
  const parse=value=>{const match=/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z.-]+))?$/u.exec(value);if(!match)return null;const pre=match[4]?.split('.')??[];if(pre.some(part=>!part||/^0\d+$/u.test(part)))return null;return {tuple:match.slice(1,4).map(Number),pre};};
  const actual=parse(version);if(!actual)return false;
  const exact=range.startsWith('=')?range.slice(1):range;if(parse(exact))return exact===version;

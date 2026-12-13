@@ -21,7 +21,6 @@ for(const fixture of cases) test.describe(fixture.expectedOutcome,()=>{
   await info.attach('actual-browser-runtime.json',{body:JSON.stringify(runtime.evidence),contentType:'application/json'});
   if(fixture.environment?.viewport) await page.setViewportSize(fixture.environment.viewport);
   if(fixture.environment) await page.emulateMedia({colorScheme:fixture.environment.colorMode,reducedMotion:fixture.environment.reducedMotion});
-  // Install the fixture clock before mount so every native timer belongs to it.
   if(fixture.host?.fakeClock){await page.clock.install({time:new Date('2024-02-29T12:00:00.000Z')});await pauseClockNow(page);}
   if(['toast','snackbar'].includes(fixture.componentId)) await installCatalogExposureTracking(page);
   const original=createFixtureDriver(page,origin);const driver=fixture.host?.fakeClock?clockManagedDriver(page,original):original;
@@ -37,7 +36,6 @@ for(const fixture of cases) test.describe(fixture.expectedOutcome,()=>{
   await test.step('required observable catalog behavior',async()=>{
     assertCatalogCaseSupported(fixture);
     await expect(page.getByRole('note').filter({hasText:`Component not implemented: ${fixture.componentId}/${fixture.caseId}`})).toHaveCount(0);
-    // A fixture initializes this exact case before mount. Injecting initial state here would conceal mount/autoplay failures.
     await info.attach('catalog-observation-scope.json',{body:JSON.stringify(catalogCaseMetadata(fixture)),contentType:'application/json'});
     let behaviorFailed=false;
     try { await observeCatalogCase(page,driver,fixture); }

@@ -1,7 +1,6 @@
 import type { PatternId, PatternState, PatternStateMap } from './types.js';
 export interface PresentationEnvironment { locale: string; direction: 'ltr' | 'rtl'; colorMode: 'light' | 'dark'; nowIso: string; viewport: { width: number; height: number } }
 export interface PresentationCase<S = PatternState> { id: string; patternId: PatternId; variant: string; environment: PresentationEnvironment; state: S }
-// Pure local snapshots. No requests, timers, driver, DOM or source JavaScript.
 const cases: PresentationCase[] = [
   {
     "id": "krds-pattern-form-errors--editing",

@@ -9,7 +9,6 @@ const records = [{ id: 'default' }, { id: 'secondary' }];
 test('controlled NativeSelect keeps its value when a host effect replaces option objects', () => {
   function Host() {
     const [selected, setSelected] = createSignal('default');
-    // Mirrors a host that derives fresh option objects from the same selection signal and commits the real selection in an effect.
     const options = () => records.filter(() => selected() !== undefined).map(record => ({ value: record.id, label: record.id }));
     onSettled(() => { setSelected('secondary'); });
     return <K.NativeSelect label="예시" value={selected()} options={options()} onValueChange={({ value }) => setSelected(value)}/>;

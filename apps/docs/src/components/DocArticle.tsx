@@ -1,7 +1,6 @@
 import { Show } from 'solid-js';
 import type { DocBlock, DocPage } from '../content';
 import { DocBlocks } from './DocBlocks';
-/** The paragraphs right under the page title say what the page is about; they are set apart as its summary. */
 function summarized(blocks: DocBlock[]) {
  const title=blocks.findIndex(block=>block.type==='heading'&&block.level===1);
  if(title<0)return {lead:[] as DocBlock[],summary:[] as DocBlock[],rest:blocks};

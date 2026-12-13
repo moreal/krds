@@ -25,7 +25,6 @@ export function BackButton(props: BackButtonProps) {
       const accepted = await props.requestConfirmation();
       if (accepted && alive && token === generation) props.onBackRequest({ reason: 'confirmed' });
     } catch {
-      // A failed confirmation preserves the draft and current route.
     } finally {
       if (alive && token === generation) setPending(false);
     }
@@ -34,6 +33,6 @@ export function BackButton(props: BackButtonProps) {
     <Show when={!props.canGoBack && props.fallbackHref} fallback={<button type="button" {...owned('back-button', 'root', pending() ? 'pending-confirmation' : '')} disabled={!props.canGoBack && !props.fallbackHref} aria-busy={pending() ? 'true' : undefined} onClick={event => void activate(event)}><span {...owned('back-button', 'icon')} aria-hidden="true">←</span><span {...owned('back-button', 'label')}>{props.label ?? '뒤로가기'}</span></button>}>
       <a {...owned('back-button', 'root', pending() ? 'pending-confirmation' : '')} href={props.fallbackHref} aria-busy={pending() ? 'true' : undefined} onClick={event => void activate(event, true)}>{props.label ?? '뒤로가기'}</a>
     </Show>
-    <Modal title="변경사항을 버리시겠습니까?" open={confirm()} onOpenChange={({ open }) => setConfirm(open)} actions={<><button type="button" onClick={() => setConfirm(false)}>취소</button><button type="button" onClick={() => { /* The dialog closes before the host navigates. */ if (!confirm()) return; setConfirm(false); flush(); props.onBackRequest({ reason: 'confirmed' }); }}>나가기</button></>}>입력한 내용이 저장되지 않았습니다.</Modal>
+    <Modal title="변경사항을 버리시겠습니까?" open={confirm()} onOpenChange={({ open }) => setConfirm(open)} actions={<><button type="button" onClick={() => setConfirm(false)}>취소</button><button type="button" onClick={() => { if (!confirm()) return; setConfirm(false); flush(); props.onBackRequest({ reason: 'confirmed' }); }}>나가기</button></>}>입력한 내용이 저장되지 않았습니다.</Modal>
   </>;
 }

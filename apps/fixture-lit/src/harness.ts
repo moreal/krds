@@ -1,4 +1,3 @@
-/** Browser-only native behavior harness, separate from public library code and stories. */
 import '@unofficial-krds/tokens/tokens.css';
 import { LitElement, html } from 'lit';
 import { registerKrdsElements, machineProps } from '@unofficial-krds/lit';

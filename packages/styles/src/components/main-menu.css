@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen component.css lines 3854–5185; semantic guidance: specs/components/main-menu.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen component.css lines 3854–5185. */
 /* Frozen .krds-main-menu (3911–3916): white band with light dividers above and below. */
 [data-krds-component="main-menu"][data-krds-part="root"] { --krds-main-menu-available-height: 70vh; position: relative; background: var(--krds-light-color-surface-white); color: var(--krds-light-color-text-basic); }
 [data-krds-component="main-menu"][data-krds-part="root"]:not([data-krds-layout="mobile"]) { border-block: var(--krds-number-1) solid var(--krds-light-color-divider-gray-light); }
@@ -20,7 +19,6 @@
 [data-krds-component="main-menu"][data-krds-part="submenu"] ul { margin: 0; padding: 0; list-style: none; }
 [data-krds-component="main-menu"][data-krds-part="submenu"] > ul:not([data-krds-component]) { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--krds-gap-7); }
 [data-krds-component="main-menu"][data-krds-part="submenu"] > [data-krds-component="main-menu"][data-krds-part="submenu-title"], [data-krds-component="main-menu"][data-krds-part="submenu"] > [data-krds-component="main-menu"][data-krds-part="description"], [data-krds-component="main-menu"][data-krds-part="submenu"] > li:has(> [data-krds-component="main-menu"][data-krds-part="submenu-title"]) { grid-column: 1 / -1; }
-/* Deeper branches stay in the flow of their own column. */
 [data-krds-component="main-menu"][data-krds-part="submenu"] [data-krds-component="main-menu"][data-krds-part="submenu"] { grid-template-columns: minmax(0, 1fr); padding: 0 0 0 var(--krds-padding-6); background: none; border-block-end: 0; }
 /* Frozen .sub-title (4141–4151): size-height-8 row, bold navigation-title-medium text. */
 [data-krds-component="main-menu"][data-krds-part="submenu-title"] { display: flex; align-items: center; gap: var(--krds-gap-5); min-block-size: var(--krds-size-height-8); margin: 0; padding: 0 var(--krds-padding-2); color: var(--krds-light-color-text-basic); font-size: var(--krds-pc-font-size-navigation-title-medium); font-weight: 700; }
@@ -38,8 +36,6 @@
 [data-krds-component="main-menu"][data-krds-part="mobile-trigger"]:active, [data-krds-component="main-menu"][data-krds-part="back"]:active, [data-krds-component="main-menu"][data-krds-part="close"]:active { background: var(--krds-light-color-action-secondary-pressed); }
 /* Frozen .krds-main-menu-mobile .gnb-wrap (4547–4558): full-height white surface. */
 [data-krds-component="main-menu"][data-krds-part="mobile-content"] { position: fixed; inset: 0; z-index: 70; overflow: auto; padding: var(--krds-padding-6); background: var(--krds-light-color-surface-white); color: var(--krds-light-color-text-basic); }
-/* A public Modal already owns the layer and scroll boundary. Its menu body
- * must contribute normal flow height instead of covering the dialog controls. */
 [data-krds-component="modal"][data-krds-part="body"] > [data-krds-component="main-menu"][data-krds-part="mobile-content"] {
   position: static;
   inset: auto;
@@ -61,9 +57,6 @@
 @media (max-width: 767px) { [data-krds-component="main-menu"][data-krds-part="submenu"] { grid-template-columns: minmax(0, 1fr); padding: var(--krds-padding-6); } [data-krds-component="main-menu"][data-krds-part="submenu"] > ul:not([data-krds-component]) { grid-template-columns: minmax(0, 1fr); } [data-krds-component="main-menu"][data-krds-part="trigger"], [data-krds-component="main-menu"][data-krds-part="link"] { font-size: var(--krds-mobile-font-size-navigation-depth-medium-bold); } [data-krds-component="main-menu"][data-krds-part="submenu"] [data-krds-component="main-menu"][data-krds-part="link"], [data-krds-component="main-menu"][data-krds-part="submenu"] [data-krds-component="main-menu"][data-krds-part="trigger"] { font-size: var(--krds-mobile-font-size-navigation-depth-medium); } [data-krds-component="main-menu"][data-krds-part="submenu-title"] { font-size: var(--krds-mobile-font-size-navigation-title-small); } [data-krds-component="main-menu"][data-krds-part="description"] { font-size: var(--krds-mobile-font-size-navigation-depth-medium); } [data-krds-component="main-menu"][data-krds-part="mobile-trigger"], [data-krds-component="main-menu"][data-krds-part="back"], [data-krds-component="main-menu"][data-krds-part="close"] { font-size: var(--krds-mobile-font-size-navigation-depth-small-bold); } }
 [data-krds-component="main-menu"][data-krds-part="submenu"][data-krds-state~="collapsed"] { display: none; }
 
-/* Only the first displayed branch overlays the page, relative to the nav.
- * Native renderers place the list directly in the nav or in a desktop wrapper;
- * some wrap the submenu list in a visibility div. Nested branches stay in flow. */
 @media (min-width: 768px) {
   :where(
     [data-krds-component="main-menu"][data-krds-part="root"]:not([data-krds-layout="mobile"]) > [data-krds-component="main-menu"][data-krds-part="list"],
@@ -85,9 +78,6 @@
   }
 }
 
-/* Mobile branches already expose their context through headings and controls.
- * Browser list indentation and repeated panel gutters must not consume the
- * reading width again at every nested level, especially with enlarged text. */
 [data-krds-component="main-menu"][data-krds-part="mobile-content"] ul {
   margin: 0;
   padding: 0;

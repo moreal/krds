@@ -1,4 +1,3 @@
-/** Native Vue story-only infrastructure; no KRDS component coverage. */
 import { defineComponent, h } from 'vue';
 import { Button } from '@unofficial-krds/vue';
 export const NativeProbe = defineComponent({

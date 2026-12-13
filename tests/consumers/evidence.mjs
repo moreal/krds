@@ -52,8 +52,6 @@ export async function inspectConsumers(report,{scope='all',manifest,baseRoot=roo
   return {scope,paths:[...new Set(paths)],rows:expectedRows.length,artifactSetSha256:binding.artifactSetSha256};
  }catch(error){if(error.code==='EVIDENCE_BLOCKED'||error.code==='EVIDENCE_FAILED')throw error;throw blocked(`Consumer evidence unavailable/stale: ${error.message}`);}
 }
-// Receipt-only inspection is useful for diagnostics; it does not accept source,
-// build, artifacts or execution milestones. inspectConsumers is the release gate.
 export const inspectResolutionReceipt=validateReceipt;
 
 export async function inspectConsumerOutputs(directory,id,closure,context){if(!closure)throw blocked('Missing exact client/server/minified legal output closure');try{await validateOutputSnapshot(directory,closure.snapshot);const actual=await auditOutputs(directory,id);await validateLegalOutput(directory,closure.legal,{...context,id,bundleAudit:actual});if(!equal(actual,closure.bundleAudit))throw blocked('Compiler bundle output audit changed');const path=join(directory,id==='angular'?'ssr-check.mjs':'ssr-run.mjs');if((await readFile(path,'utf8'))!==ssrDriver(id,closure.ssrEntry))throw blocked('Generated SSR driver differs from canonical producer');if(id!=='angular'&&!closure.snapshot.records.some(record=>record.path===`dist/server/${closure.ssrEntry}`))throw blocked('Canonical SSR entry missing from output inventory');}catch(error){if(error.code==='EVIDENCE_BLOCKED')throw error;throw blocked(`Invalid consumer output closure: ${error.message}`);}}

@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-/** Read-only subject capture; never asserts that review or manual work happened. */
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
 import {inventory,sourceRoots,stable} from './producers.mjs';

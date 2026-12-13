@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen HTML image guidance; component.css has no image-specific component section; semantic guidance: specs/components/image.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen HTML image guidance; component.css has no image-specific component section. */
 [data-krds-component="image"][data-krds-part="root"] { display: block; max-inline-size: 100%; block-size: auto; }
 [data-krds-component="image"][data-krds-part="figure"] { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--krds-gap-3); margin: 0; }
 [data-krds-component="image"][data-krds-part="caption"] { color: var(--krds-light-color-text-subtle); font-size: var(--krds-pc-font-size-body-small); }

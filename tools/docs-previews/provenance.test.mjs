@@ -84,7 +84,6 @@ withFixture('records a separate nativePreviews inventory with every additional d
   assert.deepEqual(artifact.bundledDependencies.map(record => record.name), ['runtime']);
   assert.equal(artifact.artifactSha256, sha256(readFileSync(join(f.root, `apps/fixture-${artifact.framework}/dist/docs-preview/artifact-manifest.json`))));
  }
- // One recorded font may now have several preview destinations; each is explicit.
  assert.deepEqual(inventory.fontAssets, [{ sourceId: 'font-recorded', sourcePath: 'packages/fonts/fonts/Recorded.woff2', sha256: sha256(fontBytes), bytes: fontBytes.length, modified: false, destinations: ['react', 'vue'].flatMap(framework => [`apps/docs/public/previews/${framework}/assets/Recorded.woff2`, `apps/docs/dist/previews/${framework}/assets/Recorded.woff2`]) }]);
  assert.ok(!('documentation' in inventory) && !('records' in inventory), 'legacy 537-source inventory is never extended');
 });
@@ -135,7 +134,6 @@ withFixture('rejects an emitted font absent from recorded font sources', f => {
 });
 
 withFixture('rejects modified recorded font bytes', f => {
- // Source changed on disk and the manifest was rebuilt from it: provenance no longer matches.
  const changed = Buffer.from('wOF2 subset or altered');
  f.put('packages/fonts/fonts/Recorded.woff2', changed);
  f.manifests.react.modules[0].originals[1].sha256 = sha256(changed); f.rewrite('react');

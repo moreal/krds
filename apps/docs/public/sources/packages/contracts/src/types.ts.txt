@@ -1,4 +1,3 @@
-/** Semantic data only. Native adapter props and callback wiring extend these types. */
 export type FrameworkId =
   | "solid" | "react" | "svelte" | "vue" | "lit"
   | "qwik" | "angular";
@@ -17,7 +16,6 @@ export interface ComponentCoverage {
   verification?: StableNativeVerification;
 }
 
-/** Acceptance metadata is written only after actual controller-owned independent review. */
 export type NativeCheckKind = 'typecheck' | 'build' | 'visual' | 'shadow-dom' | 'lazy-first-event' | 'partial-apf' | 'cva-form-reset' | 'manual-accessibility' | 'local-assets-provenance';
 export interface NativeCheckReport {
   kind: NativeCheckKind; componentId: string; framework: FrameworkId;
@@ -37,7 +35,6 @@ export interface StableNativeVerification {
   checks: readonly {kind: NativeCheckKind; reportPath: string}[];
 }
 
-/** Published-shape availability inside an existing same-framework workspace; T14 is separate. */
 export interface PublicApiVerification {
   packageName: string; exportName: string; packageJsonPath: string;
   entryPoint: string; importSpecifier: string;

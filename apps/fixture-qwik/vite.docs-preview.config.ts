@@ -16,7 +16,6 @@ function sourceFile(id: string) {
   const segment = /^(.*?\.(?:tsx|ts|jsx|js|mjs))_[\w$]+\.(?:js|jsx|tsx|ts|mjs)$/.exec(file)?.[1];
   return segment && existsSync(segment) ? segment : undefined;
 }
-/** Package identity from the owning package.json; virtual modules are attributed only to the plugin that provides them. */
 function packageOf(id: string, file?: string) {
   if (!file) {
     if (/^\0?(@builder\.io\/qwik\/build|@qwik-client-manifest)$/.test(id) || id.includes('qwik')) return { name: '@builder.io/qwik', version: versionOf('@builder.io/qwik') };
@@ -31,11 +30,6 @@ function packageOf(id: string, file?: string) {
 }
 const normalize = (id: string) => id.replace(/^\0/, 'virtual:').split(root + '/').join('');
 
-/**
- * Deployed-module inventory from the native bundler's emitted chunk membership (not transform inputs).
- * JS: modules with rendered code in an emitted chunk, hashed by that rendered code. CSS: modules extracted into an emitted
- * stylesheet, hashed by the processed CSS. Tree-shaken modules are excluded. Original file hashes are kept for freshness.
- */
 function deployedInventory(): Plugin {
   const css = new Map<string, string>();
   return {

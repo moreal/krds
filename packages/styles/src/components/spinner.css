@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen component.css lines 2489–2564 with stable reduced-motion alternative; semantic guidance: specs/components/spinner.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen component.css lines 2489–2564 with stable reduced-motion alternative. */
 /* Frozen 2490–2519: centred row, 0.8rem gap, subtle body-small text. */
 [data-krds-component="spinner"][data-krds-part="root"] { position: relative; display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--krds-number-5); color: var(--krds-light-color-text-subtle); font-size: var(--krds-pc-font-size-body-small); }
 /* A track, where a renderer emits one, only holds the ring; the indicator draws it (frozen 2520–2529 ::before):
@@ -16,12 +15,10 @@
 @media (prefers-reduced-motion: reduce) { [data-krds-component="spinner"][data-krds-part="indicator"][data-krds-state~="indeterminate"] { animation: none; border-style: dashed; } }
 @media (forced-colors: active) { [data-krds-component="spinner"][data-krds-part="indicator"]:not(circle, path) { border-color: GrayText; border-block-start-color: CanvasText; } [data-krds-component="spinner"][data-krds-part="indicator"] { stroke: CanvasText; } }
 @media (max-width: 767px) { [data-krds-component="spinner"][data-krds-part="root"], [data-krds-component="spinner"][data-krds-part="label"], [data-krds-component="spinner"][data-krds-part="status"] { font-size: var(--krds-mobile-font-size-body-small); } }
-/* Determinate native SVG/path/progress geometry receives the host's actual numeric value. */
 [data-krds-component="spinner"][data-krds-part="track"]:is(svg) { overflow: visible; }
 [data-krds-component="spinner"][data-krds-part="indicator"]:is(circle,path) { stroke: var(--krds-light-color-element-primary); stroke-width: 2; fill: none; transform-origin: center; }
 @media (forced-colors: active) { [data-krds-component="spinner"][data-krds-part="indicator"]:is(circle,path) { stroke: CanvasText; } }
 
-/* A native progress element is drawn as a ring in both states: its inner bar is cleared and it keeps its progressbar semantics. */
 progress[data-krds-component="spinner"][data-krds-part="indicator"]::-webkit-progress-bar { background: transparent; }
 progress[data-krds-component="spinner"][data-krds-part="indicator"]::-webkit-progress-value { background: transparent; }
 progress[data-krds-component="spinner"][data-krds-part="indicator"]::-moz-progress-bar { background: transparent; }

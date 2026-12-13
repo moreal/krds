@@ -1,4 +1,3 @@
-/** Real Angular production-page checks. Run only against an owner-frozen artifact. */
 import assert from 'node:assert/strict';
 export async function exerciseAngular(page, origin, { capture, axe }) {
     const results = [];

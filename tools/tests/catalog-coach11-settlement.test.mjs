@@ -5,7 +5,6 @@ import {helpOutcomes} from '../testing/catalog-help-outcomes.mjs';
 
 const fixture=JSON.parse(await readFile(new URL('../../catalog/full-catalog-scenarios.json',import.meta.url),'utf8')).cases.find(item=>item.componentId==='coach-mark'&&item.caseId==='outcome-11');
 
-// Plain DOM specimens inspect the observer only; they award zero native/catalog coverage.
 test('Coach11 observes the actual delayed close request and committed rejection before teardown, rejecting accepted/no-op/stale/duplicate/linked/focus failures',async()=>{
   const {chromium}=await import('playwright');const browser=await chromium.launch();
   try{

@@ -1,5 +1,4 @@
 import type { ReactiveController, LitElement } from 'lit';
-/** Position native same-root popup without moving/cloning its trigger. */
 export class AnchoredController implements ReactiveController {
     constructor(private host: LitElement, private selectors: {
         trigger: string;

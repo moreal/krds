@@ -1,10 +1,6 @@
 import { sync$ } from '@builder.io/qwik';
 
-/**
- * Install native default cancellation through Qwik's synchronous SSR qinit transport.
- * A SubmitEvent has no initiating key's composition state. These transient listeners
- * belong to each form DOM node; no Event, WeakSet or listener is serialized as state.
- */
+// A SubmitEvent has no initiating key's composition state.
 export const initializePatternFormBoundary = sync$((_: unknown, root: HTMLElement) => {
  for (const form of root.querySelectorAll<HTMLFormElement>('form[data-krds-pattern-form]')) {
   if (form.dataset.krdsPatternBoundary === 'ready') continue;

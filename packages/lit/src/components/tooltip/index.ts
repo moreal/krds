@@ -26,14 +26,12 @@ export class Tooltip extends KrdsElement {
     private blurGeneration = 0;
     private keyboardDeparture = false;
     private tabDeparturePending = false;
-    /** A touch contact on the trigger: its focus is left to the click that toggles. */
     private touching = false;
     private handleFocus() {
         if (this.suppressed && this.keyboardDeparture) {
             this.suppressed = false;
             this.keyboardDeparture = false;
         }
-        // Focus always opens; touchToggle only adds the tap toggle.
         if (!(this.touchToggle && this.touching)) this.show(true);
     }
     private handleBlur(event: FocusEvent) {

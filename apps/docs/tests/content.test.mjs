@@ -67,7 +67,6 @@ test('navigation exposes deliberate landing pages, unique real page IDs and a di
  const links=navigation.flatMap(item=>item.children??[item]);assert.equal(new Set(links.map(item=>item.id)).size,links.length);
  for(const page of pages.filter(page=>page.sourcePath&&page.sourcePath!=='index.md')) assert.equal(links.filter(item=>item.id===page.currentId).length,1,page.currentId);
  assert.deepEqual(pages.find(page=>page.sourcePath==='getting-started/forms.md').breadcrumbs,[{id:'home',label:'홈',href:'/krds/'},{id:'getting-started',label:'빠른 시작',href:'/krds/getting-started/installation.html'}]);
- // A single-page section is a direct leaf, like the legal page: no group crumb and no previous/next links.
  for(const leaf of [compatibility,legal]){const page=pages.find(page=>page.currentId===leaf.id);assert.deepEqual(page.breadcrumbs,[{id:'home',label:'홈',href:'/krds/'}]);assert.equal(page.previous,undefined);assert.equal(page.next,undefined);}
 });
 test('browser-recognized encoded dots and backslashes stay beneath the base',async()=>{

@@ -14,8 +14,6 @@ export function safePath(root, path) {
   if (relative(root, result).startsWith('..')) throw new Error(`Path escapes root: ${path}`);
   return result;
 }
-// Only the vocabulary used by provenance.schema.json is accepted. Unknown schema keywords
-// fail closed so a future policy change cannot silently bypass validation.
 export function validateSchema(value, schema, document = schema, at = '$') {
   const known = new Set(['$schema', '$id', '$defs', '$ref', 'title', 'description', 'type', 'enum', 'const', 'anyOf', 'allOf', 'if', 'then', 'properties', 'required', 'additionalProperties', 'items', 'minItems', 'maxItems', 'uniqueItems', 'minLength', 'pattern', 'format']);
   for (const key of Object.keys(schema)) if (!known.has(key)) throw new Error(`Unsupported schema keyword: ${key}`);
@@ -69,7 +67,6 @@ async function walk(path) {
 export async function loadCompliance(root) {
   const entries = await json(join(root, 'compliance/provenance.json'));
   const policy = await json(join(root, 'compliance/license-policy.json'));
-  // Fixture roots use the same authoritative schema; callers cannot substitute weaker schemas.
   const schema = await json(resolve(import.meta.dirname, '../compliance/provenance.schema.json'));
   validateSchema(entries, schema);
   const ids = new Set();
@@ -146,8 +143,6 @@ export async function expectedArtifacts(state) {
     outputs.set(join(folder, 'ATTRIBUTION.md'), selected.some((entry) => entry.licenseIdOrRef === 'LicenseRef-KRDS-KOGL-Type-1') ? attribution : `# Attribution: ${pkg.name}\n\n${selected.length ? 'Included materials are attributed in THIRD-PARTY-NOTICES.md.\n' : 'No KRDS originals or third-party assets are distributed in this package at this snapshot.\n'}\nThis independent project does not imply government affiliation, sponsorship, certification or endorsement.\n`);
     outputs.set(join(folder, 'THIRD-PARTY-NOTICES.md'), `# Third-party notices: ${pkg.name}\n\n${body}`);
     outputs.set(join(folder, 'provenance.json'), `${JSON.stringify(selected, null, 2)}\n`);
-    // Preserve the declared independent-code grant separately from upstream terms.
-    // Holder evidence and publication authorization remain distinct metadata.
     const independentTerms = state.policy.independentCode?.termsPath ?? 'LICENSES/MIT-intended.txt';
     try { outputs.set(safePath(folder, independentTerms), await readFile(safePath(root, independentTerms))); } catch (error) { if (error.code !== 'ENOENT') throw error; }
     if (!texts.length) outputs.set(join(folder, 'LICENSES/README.md'), 'No upstream code/assets copied or bundled at this snapshot. See LICENSE.md and the declared independent-code grant for its terms.\n');

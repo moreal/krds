@@ -3,7 +3,6 @@ import { initializePatternFormBoundary } from './form-boundary';
 import { component$, useOnDocument, useSignal, useVisibleTask$, type QRL } from '@builder.io/qwik';
 import { Button, TextInput, NativeSelect, Textarea, Spinner, StructuredList, Pagination, RadioGroup, Modal, Header, SideNavigation, Footer, SkipLink, Link, Disclosure } from '@unofficial-krds/qwik';
 
-/** Structural, serializable presentation contract. No fixture model/driver imports. */
 type ViewPhase='editing'|'invalid'|'confirming'|'loading'|'success'|'error';
 interface ViewBase {phase:ViewPhase;error:string|null}
 interface FormValues {title:string;category:string;detail:string}
@@ -37,8 +36,7 @@ export interface PatternViewProps {
 export const PatternView = component$<PatternViewProps>(p => {
  useOnDocument('qinit', initializePatternFormBoundary);
  const formRoot=useSignal<HTMLElement>();
- // CSR remounts occur after the document's one qinit event. Install only the
- // same idempotent DOM boundary; semantic state and native rendering stay QRLs.
+ // CSR remounts occur after the document's one qinit event.
  useVisibleTask$(async({track})=>{const root=track(()=>formRoot.value);if(root)await initializePatternFormBoundary(undefined,root);},{strategy:'document-ready'});
  const s=p.state, c=p.content, action=p.onAction$;
  const notice=<aside aria-label="예제 안내"><p>{c.identity.notice}</p><p>{c.identity.dataNotice}</p></aside>;

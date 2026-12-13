@@ -8,7 +8,6 @@ export interface NativeProbeProps {
   errorMessage?: string;
 }
 
-/** Test infrastructure only; it contributes no KRDS component coverage. */
 export function NativeProbe(props: NativeProbeProps) {
   const [increment, setIncrement] = createSignal(0);
   return (

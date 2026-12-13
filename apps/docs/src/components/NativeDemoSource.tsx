@@ -7,7 +7,6 @@ import type { CodeToken } from '../content';
 export type { DemoSourceFile } from '../demo-source-view';
 const publishedTokensOrNothing=(url?:string):Promise<unknown>=>url?fetch(url).then(response=>response.ok?response.json():undefined).catch(()=>undefined):Promise.resolve(undefined);
 async function digest(text:string){const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(bytes)].map(byte=>byte.toString(16).padStart(2,'0')).join('');}
-/** A ranged source shows its excerpts; the full file is fetched only when the visitor opens it, so pages never inline monoliths. */
 function FullFile(props:{file:DemoSourceFile}) {
  const [value,setValue]=createSignal<string>(),[lines,setLines]=createSignal<CodeToken[][]>(),[status,setStatus]=createSignal('');
  async function load(){
@@ -19,7 +18,6 @@ function FullFile(props:{file:DemoSourceFile}) {
   <Show when={value()!==undefined} fallback={<p role="status">{status()}</p>}><CodeBlock value={value()!} language={props.file.language} lines={lines()}/></Show>
  </Disclosure>;
 }
-/** Shows the example's own source; host and style files stay reachable through the full-file view and the download. */
 export function NativeDemoSource(props:{files:DemoSourceFile[]}) {
  const selected=()=>shownSource(props.files);
  return <section class="native-demo-source" aria-label="예시 소스"><Show when={selected()} keyed>{file=><>

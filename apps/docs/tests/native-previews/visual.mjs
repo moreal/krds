@@ -4,11 +4,6 @@ import { dirname, relative, resolve } from 'node:path';
 import { exercise } from './scenarios.mjs';
 import { READY, scenarioKey, traced } from './row.mjs';
 
-/**
- * Audit captures at 1440×1000 and 390×1000: page top, preview area (initial) and preview
- * area at the changed state. Automated assertions here only guard against obviously broken
- * captures; the screenshots still require human/agent visual inspection.
- */
 export async function captureVisual({ browser, browserName, origin, entry, evidence, site, acceptance, unit }) {
   const out = { framework: entry.framework, componentId: entry.componentId, exampleId: entry.exampleId, browser: browserName, screenshots: {}, status: 'failed' };
   for (const width of [1440, 390]) {
@@ -36,15 +31,12 @@ export async function captureVisual({ browser, browserName, origin, entry, evide
       const preview = async () => { await page.locator('.native-demo').evaluate(n => n.scrollIntoView({ block: 'start' })); await page.waitForTimeout(100); };
       await preview();
       await shot('preview', path => page.screenshot({ path }));
-      // The preview is the default view; the source waits behind the code tab.
       assert.ok(await page.locator('.native-demo-frame').boundingBox(), 'preview is shown first');
       assert.equal(await page.locator('.native-demo-source').isVisible(), false, 'source stays behind the code tab');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `no horizontal overflow at ${width}`);
       let captured = false;
-      // Same acceptance hooks as the matrix row: inventory-driven scenarios (Image) need the item.
       await exercise(frame, scenarioKey(entry), { acceptance: acceptance?.get(entry.acceptanceId), shot: async name => { await preview(); await shot(`preview-${name}`, path => page.screenshot({ path })); }, changed: async () => { await preview(); await shot('preview-changed', path => page.screenshot({ path })); captured = true; } });
       if (!captured) { await preview(); await shot('preview-changed', path => page.screenshot({ path })); }
-      // End state of the scenario (Modal closed with focus returned, FileUpload removed, …).
       await preview(); await shot('preview-after', path => page.screenshot({ path }));
       assert.deepEqual(errors, [], 'page errors');
     } catch (error) {
@@ -58,7 +50,6 @@ export async function captureVisual({ browser, browserName, origin, entry, evide
   return out;
 }
 
-/** Docs page at 200 % text and 1280×1000: top and preview area (the earlier page-overflow finding). */
 export async function captureText200({ browser, browserName, origin, framework, componentId, evidence, site, unit }) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 1000 }, ...traced(unit) });
   const page = await context.newPage();

@@ -8,7 +8,6 @@ import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
 import { chromium } from 'playwright';
 
-// Native Qwik SSR of AccessibleMedia: the media element's computed accessible description is the transcript text (Chromium AX tree).
 const config = resolve(import.meta.dirname, 'description/vite.config.mjs');
 let out, render, browser;
 before(async () => {

@@ -203,7 +203,6 @@ test('Tooltip with touchToggle still opens on mouse hover and on keyboard focus,
   expect(popup.hidden).toBe(false);
   trigger.blur();
   expect(popup.hidden).toBe(true);
-  // A touch contact leaves opening to the click, so the tap toggles instead of opening and closing at once.
   root.dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'touch' }));
   expect(popup.hidden).toBe(true);
   trigger.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', bubbles: true }));

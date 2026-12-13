@@ -1,4 +1,3 @@
-/** One consumed timeout per meaningful, actually rendered notification generation. */
 export class Exposure {
  generation=0;private key='';private timer:ReturnType<typeof setTimeout>|undefined;private remaining:number|null=null;private started=0;private paused=false;private consumed=false;
  update(key:string,duration:number|null):boolean{if(key===this.key)return false;this.cancel();this.key=key;this.generation++;this.remaining=duration;this.consumed=false;return true;}

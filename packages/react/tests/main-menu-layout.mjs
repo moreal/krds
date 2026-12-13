@@ -5,8 +5,6 @@ import { chromium, webkit } from 'playwright';
 import { MainMenu } from '@unofficial-krds/react/main-menu';
 import { styles } from '@unofficial-krds/styles';
 
-// The React renderer's visibility div is also used by Svelte and Lit. Exercise
-// the actual public React output, not a hand-built approximation of that shape.
 const items = [{ id: 'catalog', label: 'Catalog', children: [{ id: 'nested', label: 'Nested', children: [{ id: 'deep', label: 'Deep link', href: '#deep' }] }, ...Array.from({ length: 55 }, (_, i) => ({ id: `c${i}`, label: `Component ${i + 1}`, href: `#c${i}` }))] }, { id: 'legal', label: 'Legal', href: '#legal' }];
 for (const [name, engine] of [['chromium', chromium], ['webkit', webkit]]) {
  const browser = await engine.launch({ headless: true });

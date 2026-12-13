@@ -1,4 +1,3 @@
-/** Deliberate local mock: one abortable request lifetime; this never invokes a speech engine. */
 export class LocalSpeechDriver{
  private session:AbortController|null=null;private status:'idle'|'playing'|'paused'|'disposed'='idle';
  get state(){return this.status;}get active(){return this.session!==null&&!this.session.signal.aborted;}

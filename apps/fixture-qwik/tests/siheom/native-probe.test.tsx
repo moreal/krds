@@ -3,7 +3,6 @@ import { cleanup, screen, waitFor } from '@noma.to/qwik-testing-library';
 import { actions, assertions, given, query, runSiheom } from '@siheom/qwik';
 import { expect, test } from 'vitest';
 
-// Test-only native component; JSX is passed to the published @siheom/qwik given.
 const NativeProbe = component$(() => {
   const state = useStore({ count: 0, value: 'initial' });
   return <section>

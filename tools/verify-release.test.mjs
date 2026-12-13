@@ -54,7 +54,6 @@ test('native browser acceptance requires all nine real engine/timezone outcomes'
  assert.deepEqual(validate(rows),[]);
  for(const invalid of [[],rows.slice(1),[...rows.slice(1),rows[1]],rows.map((row,i)=>i?row:{...row,status:'skipped'}),rows.map((row,i)=>i?row:{...row,checks:[]})])assert.ok(validate(invalid).length);
 });
-// Review regressions exercise the same acceptance functions used by the CLI.
 test('F1 self-asserted indexed rows and empty hashed logs cannot award acceptance',async()=>{
  const inspect=module.inspectIndexedEvidence;assert.equal(typeof inspect,'function');
  const root=mkdtempSync(join(tmpdir(),'krds-release-index-'));try{

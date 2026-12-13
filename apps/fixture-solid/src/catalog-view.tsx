@@ -50,7 +50,6 @@ export interface CatalogViewProps {
     emit: (name: string, detail: any, patch?: Record<string, any>) => void;
     patch: (patch: Record<string, any>) => void;
 }
-/** Explicit native compositions for each frozen semantic kind. No descriptor renderer. */
 export function CatalogView(props: CatalogViewProps) {
     const s = ()=>({...props.state(),...(props.state().__host?.testConfiguration??{})}), h = () => s().__host ?? {};
     const [configurationError,setConfigurationError]=createSignal('');
@@ -83,7 +82,6 @@ export function CatalogView(props: CatalogViewProps) {
     const [menuOpen,setMenuOpen]=createSignal(false);let layout!:HTMLDivElement;onSettled(()=>{const bar=layout.querySelector<HTMLElement>('[data-krds-component="tab-bar"][data-krds-part="root"]');if(!bar)return;const previousScrollPadding=document.documentElement.style.scrollPaddingBottom;const measure=()=>{const height=bar.getBoundingClientRect().height;layout.style.setProperty('--krds-host-navigation-height',`${height}px`);if(props.componentId==='tab-bar'){layout.style.paddingBottom=`${height+16}px`;document.documentElement.style.scrollPaddingBottom=`${height+16}px`;}};const observer=new ResizeObserver(measure);observer.observe(bar);measure();return ()=>{observer.disconnect();document.documentElement.style.scrollPaddingBottom=previousScrollPadding;};});
     const outlineSections=createMemo(()=>{const removed=props.state().__host?.removeSectionId;const filter=(items:any[]):any[]=>items.filter(item=>item.id!==removed).map(item=>({...item,children:item.children?filter(item.children):undefined}));return filter(props.state().sections??[]);});
     function OutlineBody(p:{items:any[];depth:number}){return <For each={p.items}>{item=><section id={item.id} tabindex={-1}><Show when={p.depth===0} fallback={<h3>{item.label}</h3>}><h2>{item.label}</h2></Show><p>독립 예제 {item.label}</p><button type="button">{item.label} 작업</button><div style={{height:'30rem'}}/><Show when={item.children?.length}><OutlineBody items={item.children} depth={p.depth+1}/></Show></section>}</For>;}
-    // One-time seeds from the initial host state (later host changes do not reset local drafts).
     const [draft, setDraft] = createSignal<string>(untrack(() => h().selection ?? 'seoul'));
     const [children,setChildren]=createSignal(untrack(() => (h().children??[]).map((child:any)=>({...child,checked:child.defaultChecked}))));
     const reset=(event:Event)=>{if(h().cancelReset){event.preventDefault();return;}setTimeout(()=>{if(event.defaultPrevented)return;setChildren((h().children??[]).map((child:any)=>({...child,checked:child.defaultChecked})));if(Object.keys(s().__defaults??{}).length)props.patch(s().__defaults);},0);};

@@ -3,7 +3,6 @@ export interface LocalSpeechCommand {
     summary: string;
     locale: string;
 }
-/** Independent local mock: explicit commands own a cancellable playback session. */
 export class LocalSpeechDriver {
     private controller: AbortController | null = null;
     private timer: ReturnType<typeof setInterval> | undefined;

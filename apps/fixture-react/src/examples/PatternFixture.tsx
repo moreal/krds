@@ -7,7 +7,6 @@ import {patternContent} from './content';
 import {searchLocation} from './search-location';
 interface Runtime {driver:LocalDriver<PatternId>;bridge:FixtureBridge;}
 function href(pattern:PatternId,caseId:string,values:Record<string,string|number>) {const params=new URLSearchParams({case:caseId});for(const [key,value] of Object.entries(values)) params.set(key,String(value));return `/examples/${pattern}?${params}`;}
-/** Own every mutable resource inside the mounted route, including StrictMode re-mounts. */
 export function PatternFixture() {
  const patternId=decodeURIComponent(location.pathname.split('/')[2]??'') as PatternId;
  const caseId=new URLSearchParams(location.search).get('case')??'';

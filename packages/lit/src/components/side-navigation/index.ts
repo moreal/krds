@@ -11,7 +11,6 @@ export class SideNavigation extends KrdsElement {
     declare defaultExpandedIds: readonly string[] | undefined;
     declare parentLink: LinkData | undefined;
     private state = new ValueState<readonly string[]>();
-    /** The branch the list is drilled into; undefined shows the first level. */
     private contextId: string | undefined;
     private contextReady = false;
     private previousIds: readonly string[] = [];
@@ -28,10 +27,7 @@ export class SideNavigation extends KrdsElement {
     }
     private initial(items = this.items): string[] { return items.flatMap(item => { const child = item.children ? this.initial(item.children) : []; return child.length || item.children?.some(child => child.id === this.currentId) ? [item.id, ...child] : []; }); }
     get committedIds() { return this.state.read(this.expandedIds, this.defaultExpandedIds ? [...new Set([...this.defaultExpandedIds, ...this.initial()])] : undefined, () => this.initial()); }
-    /**
-     * KRDS shows at most two levels at once; deeper levels are disclosed progressively under a header naming the branch.
-     * Keeps the drilled-in branch consistent with the committed expansion before each render.
-     */
+    /** KRDS shows at most two levels at once; deeper levels are disclosed progressively under a header naming the branch. */
     private syncContext() {
         const ids = this.committedIds;
         if (!this.contextReady) {
@@ -40,10 +36,8 @@ export class SideNavigation extends KrdsElement {
             const deepest = ids.map(id => this.pathTo(id)).sort((a, b) => b.length - a.length)[0] ?? [];
             this.contextId = current.length > 2 ? current.at(-3)?.id : deepest.length > 1 ? deepest.at(-2)?.id : undefined;
         } else if (this.pendingDrill !== undefined && ids.includes(this.pendingDrill)) {
-            // A requested drill-down takes effect once its branch is actually expanded (a controlled owner may refuse).
             this.contextId = this.pendingDrill; this.pendingDrill = undefined; this.pendingFocus = { target: 'header' };
         } else {
-            // Collapsing a branch on the drilled-in path steps the view back out to that branch's level.
             const collapsed = this.pathTo(this.contextId).find(item => this.previousIds.includes(item.id) && !ids.includes(item.id));
             if (collapsed) {
                 if ((this.renderRoot as ShadowRoot).activeElement) this.pendingFocus = { target: 'trigger', id: collapsed.id, onlyIfLost: true };
@@ -58,13 +52,11 @@ export class SideNavigation extends KrdsElement {
         const active = (this.renderRoot as ShadowRoot).activeElement;
         if (focus?.target === 'header') { this.renderRoot.querySelector<HTMLElement>('[data-krds-part="header"]')?.focus(); return; }
         if (focus && !(focus.onlyIfLost && active && !active.closest('[hidden]'))) { this.triggerFor(focus.id)?.focus(); return; }
-        // Focus left inside a branch that was just collapsed returns to that branch's trigger.
         const panel = active?.closest<HTMLElement>('[data-krds-part="submenu"][hidden]');
         if (panel) this.triggerFor(panel.id.replace(/^submenu-/, ''))?.focus();
     }
     private toggle(item: NavigationItem, depth: number) {
         const committed = this.committedIds.includes(item.id);
-        // Second-level parents never open inline: their trigger enters the branch instead.
         if (depth === 2 && committed) { this.contextId = item.id; this.pendingFocus = { target: 'header' }; this.requestUpdate(); return; }
         if (depth === 2) this.pendingDrill = item.id;
         const ids = committed ? this.committedIds.filter(value => value !== item.id) : [...this.committedIds, item.id];

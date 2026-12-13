@@ -41,8 +41,6 @@ onMounted(() => {
         state.commit(!matchMedia('(max-width: 767px)').matches);
 });
 const layer = useLayer(state.value, portal, dialog, () => state.request(false), returned);
-// The surface is an aside on wide layouts and a div dialog on narrow ones;
-// keep the focused descendant across that element replacement.
 watch(layer.narrow, () => {
     const previous = dialog.value, active = document.activeElement;
     if (!previous || !active || active === previous || !previous.contains(active))

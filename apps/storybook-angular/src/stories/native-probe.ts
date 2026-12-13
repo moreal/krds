@@ -1,4 +1,3 @@
-/** Native Storybook infrastructure only; this is not a KRDS widget. */
 import { Component, Input } from '@angular/core';
 @Component({
     selector: 'krds-story-native-probe', standalone: true,

@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen component.css lines 2753–2865; semantic guidance: specs/components/tooltip.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen component.css lines 2753–2865. */
 [data-krds-component="tooltip"][data-krds-part="root"] { display: inline; }
 [data-krds-component="tooltip"][data-krds-part="trigger"] { border-radius: var(--krds-radius-small2); }
 [data-krds-component="tooltip"][data-krds-part="icon"] { inline-size: 1em; block-size: 1em; }
@@ -8,5 +7,4 @@
 [data-krds-component="tooltip"][data-krds-part="popup"][data-krds-state~="suppressed"] { display: none; }
 @media (max-width: 767px) { [data-krds-component="tooltip"][data-krds-part="popup"] { font-size: var(--krds-mobile-font-size-body-small); } }
 @media (forced-colors: active) { [data-krds-component="tooltip"][data-krds-part="popup"] { color: CanvasText; background: Canvas; border: var(--krds-number-1) solid CanvasText; } }
-/* The renderer supplies collision-aware coordinates for each declared placement. */
 [data-krds-component="tooltip"][data-krds-part="popup"][data-krds-state~="closed"] { display: none; }

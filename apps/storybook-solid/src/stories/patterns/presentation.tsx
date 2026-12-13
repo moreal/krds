@@ -4,7 +4,6 @@ import { FormPresentation,SearchPresentation,ConsentPresentation,LayoutPresentat
 import { demoIdentity,formCategories,formHelp,resourceCategories,resourceSorts,consentContent,consentStopNotice,layoutNavigation,layoutSections,layoutSearch,queryTerms,type PatternState,type FormState,type SearchState,type ConsentState,type LayoutState } from '@unofficial-krds/test-contracts/patterns';
 import mark from '../../../../../packages/solid/examples/patterns/independent-mark.svg';
 const noop=()=>{};
-/** Snapshots are local story inputs. No fixture host, driver, request, settle or play. */
 export function StoryPresentation(props:{state:PatternState}) {
  const layout=()=>props.state as LayoutState,form=()=>props.state as FormState, search=()=>props.state as SearchState, consent=()=>props.state as ConsentState;
  return <KrdsProvider locale="ko-KR"><Switch>

@@ -9,7 +9,6 @@ import { build } from 'vite';
 import { pathToFileURL } from 'node:url';
 import { chromium, webkit } from 'playwright';
 
-// Resumed-SSR behaviour of package sources: production optimizer client + SSR builds, paused HTML, qwikloader resume.
 const config = resolve(import.meta.dirname, 'resume/vite.config.mjs');
 let out, server, origin, browser;
 before(async () => {
@@ -24,7 +23,6 @@ before(async () => {
       if (path.endsWith('.html')) {
         const html = (await render(path.slice(1, -5))).html, split = new URL(request.url, 'http://127.0.0.1').searchParams.has('stall') ? html.indexOf('</figure>') + 9 : -1;
         response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-        // `?stall` holds the rest of the document (including qwikloader) so resources above it settle while the container is still paused.
         if (split > 8) { response.write(html.slice(0, split)); await new Promise(done => setTimeout(done, 700)); }
         response.end(split > 8 ? html.slice(split) : html); return;
       }
@@ -111,7 +109,6 @@ test('TutorialPanel: the stop action stays available after the running tutorial 
   } finally { await close(); }
 });
 
-/** Paused page whose QRL chunks arrive late: interaction starts before any lazily imported handler can run. */
 async function openDelayed(id, delay = 300) {
   const context = await browser.newContext({ locale: 'ko-KR', reducedMotion: 'reduce', viewport: { width: 1000, height: 800 } }), page = await context.newPage(), errors = [];
   page.on('pageerror', error => errors.push(String(error))); page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
@@ -136,7 +133,6 @@ test('Image: an error that fires before resumption is still recorded, keeping al
     await poll(() => figure.getAttribute('data-krds-state'), '', 'the figure wrapper carries no state token (shared DOM contract): the image part records the error');
     assert.equal(await image.getAttribute('alt'), '불러오지 못한 안내 이미지');
     assert.deepEqual([await image.getAttribute('width'), await image.getAttribute('height')], ['320', '180']);
-    // KRDS error alternative (same description part and text as the React, Vue and Angular adapters); a loaded image has none.
     await poll(() => figure.locator('[data-krds-component="image"][data-krds-part="description"]').textContent(), '이미지를 불러올 수 없습니다.', 'error alternative shown');
     const loaded = page.locator('figure[data-krds-component="image"]').nth(1);
     await poll(() => loaded.locator('img').getAttribute('data-krds-state'), 'loaded', 'second image loaded');
@@ -263,7 +259,6 @@ test('text-input: IME composition started before handlers load commits the compo
   }
 });
 
-// Latent signal-text freeze check: each scenario forces at least two host re-renders after resume before and while asserting.
 const part = (page, component, name) => page.locator(`[data-krds-component="${component}"][data-krds-part="${name}"]`);
 test('latent: Disclosure icon follows every toggle after resume', async () => {
   const { page, errors, close } = await open('latent-text');
@@ -350,11 +345,9 @@ test('latent: MainMenu drill title follows every drill after resume', async () =
   const { page, errors, close } = await openNarrow('latent-menu');
   try {
     const menu = page.locator('[data-krds-component="main-menu"][data-krds-part="mobile-content"]'), title = menu.locator('h3[data-krds-part="submenu-title"][tabindex="-1"]');
-    // Each drill round trip = four host re-renders with a changing title; afterwards the menu must be quiescent (no re-render loop).
     const mutations = () => page.evaluate(() => new Promise(done => { let count = 0; const observer = new MutationObserver(records => count += records.length); observer.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true }); setTimeout(() => { observer.disconnect(); done(count); }, 1000); }));
     const top = menu.locator('[data-krds-part="trigger"]').filter({ hasText: /^신청/ });
     for (let round = 1; round <= 2; round++) {
-      // A drill round trip leaves the top-level branch expanded (drill state is separate from the expanded branch).
       if (await top.getAttribute('aria-expanded') !== 'true') await top.click();
       await poll(() => top.getAttribute('aria-expanded'), 'true', `round ${round}: top level expanded`);
       await poll(() => menu.getByRole('button', { name: /^새 신청/ }).count(), 1, `round ${round}: first level expanded`);
@@ -430,7 +423,6 @@ test('controlled fields: a host change made while early native edits are still p
       await page.locator('#host-set').click();
       assert.equal(await text.evaluate(node => node[Symbol.for('unofficial-krds.native-field-processed')] ?? 0), 0, `run ${run}: host change issued while edits are pending`);
       await settled(page);
-      // Lazy dispatch may deliver the host click before or after the pending edits; either way DOM and host state must agree.
       const [hostText, , hostLevel, hostAgreed] = (await hostState(page)).split('|');
       assert.ok(['외부 값', '처음xy'].includes(hostText), `run ${run}: host text ${hostText}`);
       assert.equal(await text.inputValue(), hostText, `run ${run}: text DOM matches host`);
@@ -563,7 +555,6 @@ for (const [engine, launcher, tab, back] of [['chromium', null, 'Tab', 'Shift+Ta
     try {
       await page.goto(`${origin}/tooltip.html`); await page.waitForLoadState('networkidle');
       const root = page.locator('[data-krds-component="tooltip"][data-krds-part="root"]'), trigger = page.locator('#help-trigger'), active = () => page.evaluate(() => document.activeElement?.id);
-      // Pointer path (the docs matrix scenario): hover opens, Escape dismisses and suppresses pointer reopen, pointer leaves.
       await trigger.hover(); await poll(() => root.getAttribute('data-krds-state'), 'open', 'hover opens');
       await trigger.focus(); await page.keyboard.press('Escape');
       await poll(() => root.getAttribute('data-krds-state'), 'suppressed', 'Escape suppresses');
@@ -574,7 +565,6 @@ for (const [engine, launcher, tab, back] of [['chromium', null, 'Tab', 'Shift+Ta
       await page.keyboard.press(tab); await poll(active, 'tooltip-after', 'keyboard departure');
       await page.keyboard.press(back); await poll(active, 'help-trigger', 'keyboard re-entry');
       await poll(() => root.getAttribute('data-krds-state'), 'open', 'keyboard re-entry reopens');
-      // Keyboard-only repetition.
       await page.keyboard.press('Escape'); await poll(() => root.getAttribute('data-krds-state'), 'suppressed', 'second Escape suppresses');
       await page.keyboard.press(back); await poll(active, 'tooltip-before', 'departure backwards');
       await page.keyboard.press(tab); await poll(active, 'help-trigger', 're-entry forwards');

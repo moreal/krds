@@ -8616,7 +8616,7 @@
       "artifacts": [
         {
           "framework": "react",
-          "artifactSha256": "71dff14500245313cb29c374e700c48c865c89b3eb80ed38f4383216aa7cc0ed",
+          "artifactSha256": "82dc6f514899b59dcaca738fc55aee018e180abaf58d257f4385ece8abd5b737",
           "identity": {
             "package": "@unofficial-krds/react",
             "version": "0.1.0",
@@ -8769,7 +8769,7 @@
             },
             {
               "path": "packages/contracts/dist/calendar-date.js",
-              "sha256": "8cfc07addafbf60d5d675e9309905592ed75635193f355f0ccb8370ebbbf8e81",
+              "sha256": "66347b162e5362401f587ad39358deb29a0fd2aba49cda315676e255c5153dcb",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -8787,7 +8787,7 @@
             },
             {
               "path": "packages/contracts/dist/full-catalog.js",
-              "sha256": "5154cce11b7f193a6a780f2a4b35da7e23469900bbf880af23ce42a03b9a78d6",
+              "sha256": "f348ace34da04b03b76a848ed48c23c7cc5abfbfb661961b89cd6a5df3c17e76",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -9171,7 +9171,7 @@
             },
             {
               "path": "packages/styles/dist/all.css",
-              "sha256": "8a8e2532f2ea6888b5cdffcc580d322f14a4b2871b84e4baf5e6c8885c66d1b3",
+              "sha256": "a3a26715841d35a2e6977ad6738128d9d59b48b75a6710baa1ee7815f247bad2",
               "rights": "krds-reference-adaptation",
               "sourceId": "krds-resource-resources-css-common-common.css",
               "licenseTextPath": "LICENSES/KRDS-copyright-en.html",
@@ -9323,7 +9323,7 @@
         },
         {
           "framework": "solid",
-          "artifactSha256": "755af92ab420cf56cc375d713ef9fab0dafc5a9c6d360be443b1b17c4b054611",
+          "artifactSha256": "073a4939d7ed59c5404d0e34e516a923a0b4001800dc46e02912932e0e90635c",
           "identity": {
             "package": "@unofficial-krds/solid",
             "version": "0.1.0",
@@ -9507,7 +9507,7 @@
             },
             {
               "path": "packages/contracts/dist/calendar-date.js",
-              "sha256": "8cfc07addafbf60d5d675e9309905592ed75635193f355f0ccb8370ebbbf8e81",
+              "sha256": "66347b162e5362401f587ad39358deb29a0fd2aba49cda315676e255c5153dcb",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -9525,7 +9525,7 @@
             },
             {
               "path": "packages/contracts/dist/full-catalog.js",
-              "sha256": "5154cce11b7f193a6a780f2a4b35da7e23469900bbf880af23ce42a03b9a78d6",
+              "sha256": "f348ace34da04b03b76a848ed48c23c7cc5abfbfb661961b89cd6a5df3c17e76",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -9915,7 +9915,7 @@
             },
             {
               "path": "packages/styles/dist/all.css",
-              "sha256": "8a8e2532f2ea6888b5cdffcc580d322f14a4b2871b84e4baf5e6c8885c66d1b3",
+              "sha256": "a3a26715841d35a2e6977ad6738128d9d59b48b75a6710baa1ee7815f247bad2",
               "rights": "krds-reference-adaptation",
               "sourceId": "krds-resource-resources-css-common-common.css",
               "licenseTextPath": "LICENSES/KRDS-copyright-en.html",
@@ -10207,7 +10207,7 @@
         },
         {
           "framework": "svelte",
-          "artifactSha256": "34bb37f8fc2eacf609eec26783adc29f32727e9cb625a1de148e8013ef394b82",
+          "artifactSha256": "da65196267b041998179201b899a06c4a7e402ff4924794bc3f6c28c4cfa0852",
           "identity": {
             "package": "@unofficial-krds/svelte",
             "version": "0.1.0",
@@ -10810,7 +10810,7 @@
             },
             {
               "path": "packages/contracts/dist/calendar-date.js",
-              "sha256": "8cfc07addafbf60d5d675e9309905592ed75635193f355f0ccb8370ebbbf8e81",
+              "sha256": "66347b162e5362401f587ad39358deb29a0fd2aba49cda315676e255c5153dcb",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -10828,7 +10828,7 @@
             },
             {
               "path": "packages/contracts/dist/full-catalog.js",
-              "sha256": "5154cce11b7f193a6a780f2a4b35da7e23469900bbf880af23ce42a03b9a78d6",
+              "sha256": "f348ace34da04b03b76a848ed48c23c7cc5abfbfb661961b89cd6a5df3c17e76",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -10846,7 +10846,7 @@
             },
             {
               "path": "packages/styles/dist/all.css",
-              "sha256": "8a8e2532f2ea6888b5cdffcc580d322f14a4b2871b84e4baf5e6c8885c66d1b3",
+              "sha256": "a3a26715841d35a2e6977ad6738128d9d59b48b75a6710baa1ee7815f247bad2",
               "rights": "krds-reference-adaptation",
               "sourceId": "krds-resource-resources-css-common-common.css",
               "licenseTextPath": "LICENSES/KRDS-copyright-en.html",
@@ -10902,7 +10902,7 @@
             },
             {
               "path": "packages/svelte/dist/components/BottomSheet.svelte",
-              "sha256": "60e638d902f701c995ebc22893678ccee06691023651c4bf330d5c46e30d2ae1",
+              "sha256": "f53dd16983d2daaa78f9ac43f8ff39b5b9cf6b1f8c7830652a40eeb54877c298",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -10950,7 +10950,7 @@
             },
             {
               "path": "packages/svelte/dist/components/CoachMark.svelte",
-              "sha256": "c2869b9d122af7c78832cd593e0ac131e1c98c559208d6631d756b949252ccbe",
+              "sha256": "0ae6d8a122d6c18ab9edb63933b94ce0d01fb01cd09dce54b25353714b38482c",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -10962,7 +10962,7 @@
             },
             {
               "path": "packages/svelte/dist/components/context.js",
-              "sha256": "b9ec3d82031c3703936e65e5aafcb7f5749e8111f95e3d0f1899853b8b8b6036",
+              "sha256": "69418636fff923f59d8cc81c5a36debb2774f64e50748e8fd94c1f6f40a63be0",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -11016,7 +11016,7 @@
             },
             {
               "path": "packages/svelte/dist/components/file-form.js",
-              "sha256": "190ee0903501e4e9ae7959544f31f23ee54f987f2d04a5a0696acc0395f0bf4b",
+              "sha256": "5b2fb4ef7990fdaad246d2fdce1158403efe4df1db4a14520c50a4de57ecbfc2",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -11040,7 +11040,7 @@
             },
             {
               "path": "packages/svelte/dist/components/help-position.js",
-              "sha256": "0deff32b674a137a82280a9da549277b2052ecd768428c23c6e9a687163ad73d",
+              "sha256": "1cb20edc8761f4e5a08799b726883453f90604e006eee8624ddd30f795cc4d76",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -11082,7 +11082,7 @@
             },
             {
               "path": "packages/svelte/dist/components/MainMenu.svelte",
-              "sha256": "9c290b6f49c41d336ff93208d18b86bb399676c0b2cdbf833b2ea6e1ea59d171",
+              "sha256": "b7e210e1b7698e15c27a50a6712bc70398bf685ca7af7342d39b95004cb0b5ce",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -11094,13 +11094,13 @@
             },
             {
               "path": "packages/svelte/dist/components/modal-state.js",
-              "sha256": "81f5a42d0027b4048e76206cfaa57653ae8815b63a39f0f42d100daeef90ed85",
+              "sha256": "366fd0c9ce1d697cd7d49e66dd38f62931387ee2ea0de1f3d5bb1009e0729fd3",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
             {
               "path": "packages/svelte/dist/components/Modal.svelte",
-              "sha256": "1968923383768944915bec83a6883b338c171dee965277916e97d4ab6cc9adff",
+              "sha256": "96b468a1f87afb7ad7d9280a1d745b2064be4248108e484a09329f3adf15e61f",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -11262,7 +11262,7 @@
             },
             {
               "path": "packages/svelte/dist/components/TutorialPanel.svelte",
-              "sha256": "391f7409f1dc8edd79b50431fbdd4b1ee9cbf1ecd7e549dccf580c5f96500a47",
+              "sha256": "5e1fd430da930b96bb75263c36e4fefe14dac230f265e40d1ff72ac5e7715d6f",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -11774,7 +11774,7 @@
         },
         {
           "framework": "vue",
-          "artifactSha256": "bf35852920ebc9b0a40530987bac8d13c428d4c2a11f7b16b829d0601caf4244",
+          "artifactSha256": "e7c7c9c6eab1743a40d60f3e4e1692818a91524519f3ec755bab489fc1108728",
           "identity": {
             "package": "@unofficial-krds/vue",
             "version": "0.1.0",
@@ -12224,7 +12224,7 @@
             },
             {
               "path": "packages/contracts/dist/calendar-date.js",
-              "sha256": "8cfc07addafbf60d5d675e9309905592ed75635193f355f0ccb8370ebbbf8e81",
+              "sha256": "66347b162e5362401f587ad39358deb29a0fd2aba49cda315676e255c5153dcb",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -12242,7 +12242,7 @@
             },
             {
               "path": "packages/contracts/dist/full-catalog.js",
-              "sha256": "5154cce11b7f193a6a780f2a4b35da7e23469900bbf880af23ce42a03b9a78d6",
+              "sha256": "f348ace34da04b03b76a848ed48c23c7cc5abfbfb661961b89cd6a5df3c17e76",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -12260,7 +12260,7 @@
             },
             {
               "path": "packages/styles/dist/all.css",
-              "sha256": "8a8e2532f2ea6888b5cdffcc580d322f14a4b2871b84e4baf5e6c8885c66d1b3",
+              "sha256": "a3a26715841d35a2e6977ad6738128d9d59b48b75a6710baa1ee7815f247bad2",
               "rights": "krds-reference-adaptation",
               "sourceId": "krds-resource-resources-css-common-common.css",
               "licenseTextPath": "LICENSES/KRDS-copyright-en.html",
@@ -12784,7 +12784,7 @@
         },
         {
           "framework": "angular",
-          "artifactSha256": "aa998610b937cbbad2ba8357151b7eda5e1170ce010254ade32bbcc69d8532ff",
+          "artifactSha256": "aefc0aef954dd7fe55f92011db5028bc8eb582b2362066659ef77c5b0ae299b0",
           "identity": {
             "package": "@unofficial-krds/angular",
             "version": "0.1.0",
@@ -13586,7 +13586,7 @@
             },
             {
               "path": "packages/contracts/dist/calendar-date.js",
-              "sha256": "8cfc07addafbf60d5d675e9309905592ed75635193f355f0ccb8370ebbbf8e81",
+              "sha256": "66347b162e5362401f587ad39358deb29a0fd2aba49cda315676e255c5153dcb",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -13610,7 +13610,7 @@
             },
             {
               "path": "packages/styles/dist/all.css",
-              "sha256": "8a8e2532f2ea6888b5cdffcc580d322f14a4b2871b84e4baf5e6c8885c66d1b3",
+              "sha256": "a3a26715841d35a2e6977ad6738128d9d59b48b75a6710baa1ee7815f247bad2",
               "rights": "krds-reference-adaptation",
               "sourceId": "krds-resource-resources-css-common-common.css",
               "licenseTextPath": "LICENSES/KRDS-copyright-en.html",
@@ -14014,7 +14014,7 @@
         },
         {
           "framework": "lit",
-          "artifactSha256": "d8852f77d64e929549b88ec4f9144cfe11cee4c265d1134f1cc79cb8a4709b4f",
+          "artifactSha256": "9355ba7108b03a4c6a7ecc582083d9b2f8532cccc606d6c8a419922c64228c23",
           "identity": {
             "package": "@unofficial-krds/lit",
             "version": "0.1.0",
@@ -14033,13 +14033,13 @@
               ]
             },
             {
-              "path": "assets/index-Blb9wxcT.js",
-              "sha256": "180a6e816eccc517c16328dd48e0a4f4f4f2cbb0596875fc6ab67f80c59b8e5e",
-              "size": 873300,
+              "path": "assets/index-BCU63XVC.js",
+              "sha256": "a56b11fc2dfd9775d01d8135df5bc29e691262ba137afa6fe25ecd0428c48a56",
+              "size": 849044,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/lit/assets/index-Blb9wxcT.js",
-                "apps/docs/dist/previews/lit/assets/index-Blb9wxcT.js"
+                "apps/docs/public/previews/lit/assets/index-BCU63XVC.js",
+                "apps/docs/dist/previews/lit/assets/index-BCU63XVC.js"
               ]
             },
             {
@@ -14055,7 +14055,7 @@
             },
             {
               "path": "index.html",
-              "sha256": "d274765c22b24b54b5758654f3d02b3e4407603a6f9a214a4322fd1292264726",
+              "sha256": "7b259b83546e21d879823afe2bccf24ac65dade2e66c1305fea6a71d2e1365a8",
               "size": 402,
               "rights": "compiled-code",
               "destinations": [
@@ -14157,7 +14157,7 @@
             },
             {
               "path": "packages/contracts/dist/calendar-date.js",
-              "sha256": "8cfc07addafbf60d5d675e9309905592ed75635193f355f0ccb8370ebbbf8e81",
+              "sha256": "66347b162e5362401f587ad39358deb29a0fd2aba49cda315676e255c5153dcb",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -14175,7 +14175,7 @@
             },
             {
               "path": "packages/contracts/dist/full-catalog.js",
-              "sha256": "5154cce11b7f193a6a780f2a4b35da7e23469900bbf880af23ce42a03b9a78d6",
+              "sha256": "f348ace34da04b03b76a848ed48c23c7cc5abfbfb661961b89cd6a5df3c17e76",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -14595,7 +14595,7 @@
             },
             {
               "path": "packages/styles/dist/lit.js",
-              "sha256": "eb11e875ebff7a91dd882b82df8baec6b4014caea53ca5a90a9a7ab357eac70d",
+              "sha256": "449bd3293d06a962d5b85a405f6d17ad823295ef370b66dcdedca7fea2f86293",
               "rights": "krds-reference-adaptation",
               "sourceId": "krds-resource-resources-css-common-common.css",
               "licenseTextPath": "LICENSES/KRDS-copyright-en.html",
@@ -15235,7 +15235,7 @@
         },
         {
           "framework": "qwik",
-          "artifactSha256": "1b42a86121fb90fd4b3280203f1e740e49932729a8e054cb9a8824eab617f844",
+          "artifactSha256": "cc3490601c7220ec13b21af152babe2a97d20bc4993d513cc470d35ee7d23112",
           "identity": {
             "package": "@unofficial-krds/qwik",
             "version": "0.1.0",
@@ -17785,7 +17785,7 @@
             },
             {
               "path": "packages/styles/dist/all.css",
-              "sha256": "8a8e2532f2ea6888b5cdffcc580d322f14a4b2871b84e4baf5e6c8885c66d1b3",
+              "sha256": "a3a26715841d35a2e6977ad6738128d9d59b48b75a6710baa1ee7815f247bad2",
               "rights": "krds-reference-adaptation",
               "sourceId": "krds-resource-resources-css-common-common.css",
               "licenseTextPath": "LICENSES/KRDS-copyright-en.html",

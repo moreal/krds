@@ -3,7 +3,6 @@ import { DateInput, Tabs, type DateValue } from '@unofficial-krds/qwik';
 import '@unofficial-krds/styles/reset.css';
 import '@unofficial-krds/styles/all.css';
 
-/** Local state for focused review regressions; no app startup task or external state. */
 export default component$(() => {
     const value = useSignal<DateValue>('2024-02-29');
     const requests = useSignal(0);

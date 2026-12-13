@@ -1,4 +1,3 @@
-/** Docs metadata is evidence, not a declaration of native component support. */
 export interface CompilerExampleEvidence {
   framework: string;
   sourcePath: string;

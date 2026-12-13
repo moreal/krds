@@ -1,10 +1,8 @@
-/** Separate rights inventory for native preview bytes; never extends legacy downloads. */
 import { existsSync, readdirSync, lstatSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { frameworks as allFrameworks, readContained, sha256 } from './contract.mjs';
 const json = (root, path) => JSON.parse(readContained(root, path));
 const fontFile = /\.(?:woff2?|ttf|otf|eot)$/i;
-// Builder-emitted code/markup. Everything else must be classified to an original.
 const compiled = /\.(?:[cm]?js|css|html|map|json)$/i;
 const previewDestination = /^apps\/docs\/(?:public|dist)\/previews\/(react|solid|svelte|vue|angular|lit|qwik)\/[^]+$/u;
 const scope = 'Additional native previews only; 537 legacy downloads and three legacy font records remain separate.';
@@ -46,7 +44,6 @@ function publicCopies(root, framework) {
  return found;
 }
 const destinationsOf = (framework, path) => [`apps/docs/public/previews/${framework}/${path}`, `apps/docs/dist/previews/${framework}/${path}`];
-/** Inventory one validated native artifact without reading any other framework. */
 export function inventoryArtifact(framework, manifest, context) {
  const { root, distribution } = context;
  const output = `apps/fixture-${framework}/dist/docs-preview`;
@@ -100,7 +97,6 @@ export function nativePreviewInventory({ root = process.cwd(), frameworks = allF
  const artifacts = frameworks.map(framework => inventoryArtifact(framework, manifests?.[framework] ?? json(root, `apps/fixture-${framework}/dist/docs-preview/artifact-manifest.json`), context));
  return { schemaVersion: 1, scope, artifacts, fontAssets: fontAssetsOf(artifacts, sources) };
 }
-/** Re-check a committed inventory against current rights evidence and any deployed bytes. */
 export function verifyNativeInventory(root, inventory, { sourceEntries, dependencies, distribution }) {
  if (inventory.schemaVersion !== 1 || inventory.scope !== scope || !Array.isArray(inventory.artifacts)) throw new Error('Invalid native preview inventory');
  const fontDestinations = new Map();
@@ -159,7 +155,6 @@ export function validateNativeDestinations(root, inventory) {
   if (existsSync(resolve(root, tree)) && (!existsSync(resolve(root, path)) || lstatSync(resolve(root, path)).isSymbolicLink() || sha256(readContained(root, path)) !== record.sha256)) throw new Error(`Missing/modified native destination: ${path}`);
  }
 }
-/** Reviewable destination-level change set between two committed native inventories. */
 export function nativeDistributionDiff(previous, next) {
  const index = inventory => {
   const files = new Map(), dependencies = new Set();

@@ -33,7 +33,6 @@ for(const fixture of cases) test(`${framework} ${fixture.componentId}/${fixture.
       expect(await driver.readEvents()).toHaveLength(2);
       await page.evaluate(()=>document.fonts.ready); await page.screenshot({path:info.outputPath('native-probe.png'),animations:'disabled',caret:'hide',scale:'css'});return;
     }
-    // Fail at the feature boundary immediately once healthy native control has been established.
     const missing=page.getByRole('note').filter({hasText:`Component not implemented: ${fixture.componentId}/${fixture.caseId}`});
     expect(await missing.count(),`Required KRDS feature not implemented: ${fixture.componentId}/${fixture.caseId}; native health passed`).toBe(0);
     if(fixture.componentId==='button') {

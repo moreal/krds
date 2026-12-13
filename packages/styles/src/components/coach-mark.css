@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen component.css lines 3155–3299; semantic guidance: specs/components/coach-mark.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen component.css lines 3155–3299. */
 [data-krds-component="coach-mark"][data-krds-part="root"] { position: relative; }
 /* Frozen lines 3178-3182 (target ring: 0.1rem border-primary border and a 1rem border-primary-light outline). */
 [data-krds-component="coach-mark"][data-krds-part="spotlight"] { pointer-events: none; position: fixed; border: var(--krds-number-1) solid var(--krds-light-color-border-primary); outline: 1rem solid var(--krds-light-color-border-primary-light); border-radius: var(--krds-radius-medium2); }
@@ -21,5 +20,4 @@
 [data-krds-component="coach-mark"]:is([data-krds-part="stop"], [data-krds-part="previous"]):not(:disabled):active { background: var(--krds-light-color-button-text-fill-pressed); }
 [data-krds-component="coach-mark"][data-krds-part="stop"]:disabled, [data-krds-component="coach-mark"][data-krds-part="previous"]:disabled, [data-krds-component="coach-mark"][data-krds-part="next"]:disabled { border-color: var(--krds-light-color-button-disabled-border); background: var(--krds-light-color-button-disabled-fill); color: var(--krds-light-color-text-disabled-on); }
 @media (max-width: 767px) { [data-krds-component="coach-mark"][data-krds-part="title"] { font-size: var(--krds-mobile-font-size-label-xsmall); } [data-krds-component="coach-mark"][data-krds-part="instruction"], [data-krds-component="coach-mark"][data-krds-part="position"] { font-size: var(--krds-mobile-font-size-body-medium); } [data-krds-component="coach-mark"][data-krds-part="stop"], [data-krds-component="coach-mark"][data-krds-part="previous"], [data-krds-component="coach-mark"][data-krds-part="next"] { font-size: var(--krds-mobile-font-size-label-small); } }
-/* Spotlight geometry is measured from the actual target; no fake target or CSS focus trap. */
 [data-krds-component="coach-mark"][data-krds-part="root"][data-krds-state~="closed"] { display: none; }

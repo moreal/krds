@@ -4,7 +4,6 @@ import { fullCatalogStoryCases, type FullCatalogStoryCase } from '@unofficial-kr
 import { registerKrdsElements } from '@unofficial-krds/lit';
 import { LocalState } from '../support/local-state.js';
 registerKrdsElements(customElements);
-/** Native Link story host: local data, native slots and observable local results. */
 class LinkStory extends LitElement {
     static override properties = { recipe: { attribute: false } };
     declare recipe: FullCatalogStoryCase;

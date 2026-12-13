@@ -1,4 +1,3 @@
-/** Native infrastructure only; this does not assert KRDS component coverage. */
 import { Component, getDebugNode, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';

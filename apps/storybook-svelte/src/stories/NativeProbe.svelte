@@ -1,5 +1,4 @@
 <script lang="ts">
-// Infrastructure only; no KRDS component coverage.
 let { count = 0, label = 'Probe increment', disabled = false, loading = false, errorMessage = '' }: {
     count?: number;
     label?: string;

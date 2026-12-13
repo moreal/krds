@@ -1,9 +1,6 @@
 import {assertMastheadPolicy} from './catalog-masthead-inspection.mjs';
 import {expect,root,part,role,tag,ownedNative,ownedList} from './catalog-outcome-helpers.mjs';
 
-/** Native semantic preconditions supplement each distinct outcome action. They
- * prevent empty part-marked shells or role-only replacements from passing a
- * narrow state assertion. They never render UI or replace the outcome itself. */
 export async function assertCatalogBoundary(page,fixture) {
   const {componentId:id,initialState:s,host:h}=fixture;
   switch(id) {

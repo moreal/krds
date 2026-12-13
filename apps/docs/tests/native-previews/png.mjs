@@ -1,9 +1,4 @@
 import { inflateSync } from 'node:zlib';
-/**
- * Minimal decoder for the 8-bit RGB/RGBA PNGs Playwright writes. Returns the number of distinct
- * colours (capped) and the share of pixels that differ from the most common colour, so a capture
- * that is a single flat colour (an unpainted compositor frame) can be rejected.
- */
 export function pngStats(buffer, { cap = 4096 } = {}) {
   if (buffer.readUInt32BE(0) !== 0x89504e47) throw new Error('not a PNG');
   let offset = 8, width = 0, height = 0, depth = 0, type = 0; const data = [];
@@ -31,7 +26,6 @@ export function pngStats(buffer, { cap = 4096 } = {}) {
   const dominant = Math.max(...counts.values());
   return { width, height, colors: counts.size, varied: 1 - dominant / (width * height) };
 }
-/** A painted docs/preview capture has text and controls: many colours and a non-trivial share of non-background pixels. */
 export const isBlank = stats => stats.colors < 16 || stats.varied < 0.005;
 /**
  * Screenshot once layout is stable across animation frames, and re-capture (bounded) while Chromium

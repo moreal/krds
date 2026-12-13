@@ -8,7 +8,6 @@ export interface LocalSpeechSnapshot {
   locale: string;
 }
 
-/** Local non-network speech operation; its pending work is owned by a real abort signal. */
 export class LocalSpeechDriver {
   private operation?: AbortController;
   private completion: Promise<void> = Promise.resolve();

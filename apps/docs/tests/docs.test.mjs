@@ -32,7 +32,6 @@ test('54 distinct web entries retain exact source identity, states and native pr
     assert.ok(text.includes(item.canonicalUrl), `${item.id}: official source`);
     assert.ok(text.includes(`# ${item.nameEn} {#`), `${item.id}: English component title`);
     assert.ok(text.includes(item.nameKo), `${item.id}: Korean search name`);
-    // Pages are user guides: no verification states, fixtures or contract vocabulary.
     assert.ok(!/planned|검증 전|픽스처|파일럿|체크포인트|인수 기준|독립 정책/.test(text), `${item.id}: no process vocabulary`);
     assert.ok(text.includes('## 사용법 {#usage}') && text.includes('## 접근성 {#accessibility}') && text.includes('## 참고 {#references}'), `${item.id}: guide sections`);
     assert.ok(!/\bas any\b/.test(text), `${item.id}: no example escape hatch`);
@@ -152,7 +151,6 @@ test('docs compose public Solid widgets and unmodified registered fonts globally
   const imports = new Set();
   for (const entry of await readdir(components)) {
     const source = await readFile(resolve(components, entry), 'utf8');
-    // Semantic prose and host layout are native; catalog widgets must come from public subpaths.
     assert.doesNotMatch(source, /<(?:button|input|select|textarea|a|ul|ol|li|table|thead|tbody|tr|th|td)\b/, entry);
     assert.doesNotMatch(source, /data-krds-(?:component|part)\s*=/, `${entry}: no identity decoration`);
     assert.doesNotMatch(source, /(?:@unofficial-krds\/(?:vue|react|lit|svelte|qwik|angular)|packages\/solid\/src)/, entry);

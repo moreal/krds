@@ -1,4 +1,3 @@
-/** Presentation-only inputs: no request IDs, driver, URL reader, or settlement API. */
 export type LayoutId = 'overview' | 'form' | 'search' | 'consent' | 'accessibility' | 'privacy';
 type FormField = 'title' | 'category' | 'detail';
 type Category = 'all' | 'guide' | 'example' | 'reference';

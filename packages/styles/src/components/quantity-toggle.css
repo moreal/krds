@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen HTML quantity-toggle structure/boundary guidance; semantic guidance: specs/components/quantity-toggle.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen HTML quantity-toggle structure/boundary guidance. */
 /* The kit ships no quantity-toggle CSS; the steppers follow the frozen .krds-btn.medium.tertiary look (component.css 34–260) and the label the .form-group label (8743–8747).
  * Guide (component_12_04.html L955–956): the decrement and increment buttons always sit apart with the value field between them, so the row keeps that order at every width. */
 [data-krds-component="quantity-toggle"][data-krds-part="root"] { display: grid; grid-template-columns: auto minmax(3em, auto) auto; align-items: center; gap: var(--krds-gap-3); inline-size: fit-content; }

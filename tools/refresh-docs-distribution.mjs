@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-/** Rebind current docs snapshots and bundler-emitted original fonts, never historical inputs. */
 import assert from 'node:assert/strict';
 import { nativePreviewInventory, verifyNativeInventory, nativeDistributionDiff } from './docs-previews/provenance.mjs';
 import {readFile,writeFile,readdir} from 'node:fs/promises';
@@ -51,14 +50,12 @@ for(const source of fonts){
 }
 const metadataSha256=hash(metadataBytes);
 const documentation={...inventory.documentation,records,referenceOnlySources:metadata.referenceOnlySources,metadataSha256};
-// Stable rebinding: no wall-clock timestamp may perturb identical builds.
 const dependencyInventory=await json('compliance/provenance-dependencies.json');
 const bundledDependencies=(await json('apps/docs/.astro/client-dependencies.json')).map(record=>{
  const original=dependencyInventory.packages[`${record.name}@${record.version}`];assert.ok(original?.licenseDocuments?.length,`Original bundled dependency notice required: ${record.name}`);
  return {...record,manifestPath:original.manifestPath,manifestSha256:original.manifestSha256,licenseDocuments:original.licenseDocuments};
 });
 assert.ok(bundledDependencies.some(record=>record.name==='solid-js'));
-// Native previews: separate current inventory; legacy downloads/fonts above stay exact.
 const nativePreviews=nativePreviewInventory({root,distribution:inventory,sources,dependencies:dependencyInventory});
 verifyNativeInventory(root,nativePreviews,{sourceEntries:sources,dependencies:dependencyInventory,distribution:inventory});
 const nativeDiff=nativeDistributionDiff(inventory.nativePreviews,nativePreviews);

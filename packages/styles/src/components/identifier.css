@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen component.css lines 5695–5754; semantic guidance: specs/components/identifier.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen component.css lines 5695–5754. */
 /* Frozen 5695–5714: white 4.0rem row, 0.8rem gap, 0.8/1.6rem padding, 0.6rem radius. */
 [data-krds-component="identifier"][data-krds-part="root"] { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--krds-gap-3); inline-size: 100%; min-block-size: var(--krds-size-height-6); padding: var(--krds-padding-3) var(--krds-padding-6); border-radius: var(--krds-radius-medium1); background: var(--krds-light-color-surface-white); color: var(--krds-light-color-text-basic); }
 /* Frozen 5715–5728 .logo. */

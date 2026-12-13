@@ -2,8 +2,6 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fullCatalogScenarios, fullCatalogStoryCases } from '@unofficial-krds/test-contracts';
 
-// Independently authored documents make frozen native destinations inspectable.
-// These are local navigation mocks, with no external service or router interception.
 const destinations = new Set(['/local/notice', '/local/application', '/local/apply']);
 function collect(value) {
   if (typeof value === 'string' && value.startsWith('/local/')) {

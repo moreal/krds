@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen component.css lines 1848–1906 plus accepted detailed bottom-sheet guidance; semantic guidance: specs/components/bottom-sheet.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen component.css lines 1848–1906 plus accepted detailed bottom-sheet guidance. */
 [data-krds-component="bottom-sheet"][data-krds-part="root"] { position: fixed; inset: 0; z-index: 80; }
 /* Independent composition rule: when a renderer composes the sheet inside the public Modal (Solid, Qwik), the Modal content already owns the fixed layer, backdrop stacking and scrolling.
  * The sheet root then stays in normal flow, so it sizes the Modal content and paints above the Modal backdrop instead of escaping the content box as an out-of-flow fixed layer. */

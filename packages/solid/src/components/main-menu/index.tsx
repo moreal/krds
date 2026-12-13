@@ -7,9 +7,7 @@ import { activeModalContent } from '../../internal/modal-layer';
 
 export interface MainMenuProps extends MainMenuContract { mobileTriggerRef?: () => HTMLButtonElement | undefined; }
 export function MainMenu(props: MainMenuProps) {
-  // Input may contain deeper drilldown data; only three levels are exposed in a frame.
   const validate = () => assertTreeDepth(props.items, Number.MAX_SAFE_INTEGER);
-  // Configuration errors throw from render() before anything mounts; the effect below re-checks later changes.
   validateConfiguration(validate);
   const items = keyedItems(() => props.items), uid = createUniqueId(), narrow = narrowViewport();
   const expanded = stateValue(() => props.expandedId, () => props.defaultExpandedId, () => null, id => props.onExpandedChange?.({ id }));
@@ -28,7 +26,6 @@ export function MainMenu(props: MainMenuProps) {
     for (const item of nodes) { if (item.id === id) return item; const child = find(id, item.children ?? []); if (child) return child; }
   }
   const context = () => find(contextId());
-  // A committed root change drops a drill-down context opened under another root.
   createEffect(() => ({ committedRoot: expanded.read(), context: contextId(), surface: panel() }), ({ committedRoot, context, surface }) => {
     if (!context || committedRoot === contextRoot) return;
     const previousRoot = contextRoot;
@@ -55,7 +52,6 @@ export function MainMenu(props: MainMenuProps) {
   panelLifecycle(() => narrow() && mobile.read(), () => true, panel, () => mobile.request(false));
   createEffect(() => narrow() && mobile.read(), actual => { if (wasMobile && !actual) queueMicrotask(() => restore(props.mobileTriggerRef?.() ?? trigger)); wasMobile = actual; });
   const resetLevels = () => { frames.length = 0; contextRoot = null; setContextId(undefined); setChildrenOpen([]); flush(); };
-  // Escape collapses every expanded level at once and returns to the first-level trigger.
   function closeAll() {
     const id = expanded.read();
     if (!id) { resetLevels(); return; }
@@ -67,9 +63,6 @@ export function MainMenu(props: MainMenuProps) {
     if (contextId() || expanded.read()) { event.preventDefault(); event.stopPropagation(); closeAll(); }
     else if (mobile.read()) { event.preventDefault(); mobile.request(false); }
   }
-  // Desktop disclosure dismissal is independent of the mobile modal lifecycle.
-  // Requests never optimistically hide a controlled panel or move outside focus.
-  // Keyed by the committed id, so the listeners restart for each newly expanded root, as before.
   createEffect(() => narrow() ? null : expanded.read(), id => {
     if (!id) return;
     const document = root.ownerDocument;
@@ -140,7 +133,6 @@ export function MainMenu(props: MainMenuProps) {
     let composing = false;
     const initialValue = untrack(query.read);
     createEffect(query.read, committed => { if (input && !composing && input.value !== committed) input.value = committed; });
-    // A synchronously accepting host's value is applied before the field reads the committed query back.
     const commit = () => { query.request(input.value); flush(); input.value = query.read(); };
     return <label>메뉴 검색<input ref={input} {...owned('main-menu', 'search')} type="search" value={initialValue} onCompositionStart={() => composing = true} onCompositionEnd={() => { composing = false; commit(); }} onInput={event => { if (!composing && !event.isComposing) commit(); }}/></label>;
   }
@@ -174,7 +166,6 @@ export function MainMenu(props: MainMenuProps) {
     return <><Show when={context()}>{item => <><h3 id={`${uid}-context-title`} tabindex={-1} {...owned('main-menu', 'submenu-title')}>{item().label}</h3><Show when={item().description}><p {...owned('main-menu', 'description')}>{item().description}</p></Show></>}</Show><ul {...owned('main-menu', 'list')}><For each={context()?.children ?? items()}>{item => <Branch item={item} depth={0}/>}</For></ul></>;
   }
   function BackControl() { return <button type="button" {...owned('main-menu', 'back')} hidden={!contextId() && !expanded.read()} onClick={back}>이전 메뉴</button>; }
-  // Native nodes and local child state survive responsive movement into the portal.
   const searchField = <Show when={props.query !== undefined || props.onQueryChange}><SearchField/></Show>;
   const menuList = <MenuList/>;
   return <nav ref={root} {...owned('main-menu')} aria-label={props.label ?? '메인 메뉴'} data-krds-layout={narrow() ? 'mobile' : 'desktop'} onKeyDown={escape}>

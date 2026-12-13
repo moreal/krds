@@ -1,5 +1,4 @@
 import { nextTick, onMounted, onUnmounted, ref, watch, type Ref } from 'vue';
-/** Geometry only: each native component owns its popup DOM and interaction. */
 export function usePopupPosition(open: Ref<boolean>, trigger: Ref<HTMLElement | undefined>, popup: Ref<HTMLElement | undefined>, requested: () => string) {
     const placement = ref(requested());
     const style = ref<Record<string, string>>({

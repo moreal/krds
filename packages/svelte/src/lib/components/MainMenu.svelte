@@ -9,7 +9,6 @@ function pathTo(items:typeof p.items,id:string|null):string[]{for(const item of 
 const path=$derived(pathTo(p.items,expanded.value));
 function active(id:string){return path.includes(id);}
 function containsCurrent(item:typeof p.items[number]):boolean{return item.id===p.currentId||(item.children??[]).some(containsCurrent);}
-// The narrow menu owns a native modal dialog as its mobile-content part (shared modal stack, scroll lock, focus return).
 let dialog=$state<HTMLDialogElement>();let trigger=$state<HTMLButtonElement>();
 $effect(()=>{const node=dialog;if(!node)return;const doc=node.ownerDocument;const active=doc.activeElement instanceof HTMLElement&&doc.activeElement!==doc.body?doc.activeElement:null;return openModalDialog(node,{doc,opener:active??untrack(()=>trigger)??null,returnFocusId:()=>p.mobileTriggerId});});
 function focusTrigger(id:string|undefined){[...root?.querySelectorAll<HTMLButtonElement>('[aria-controls]')??[]].find(node=>node.getAttribute('aria-controls')===`${uid}-${id}`)?.focus();}

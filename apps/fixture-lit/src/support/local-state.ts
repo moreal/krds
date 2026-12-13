@@ -1,7 +1,6 @@
 import { restoreModalAware } from '@unofficial-krds/lit';
 import type { LitElement, ReactiveController } from 'lit';
 import type { FullCatalogStoryCase } from '@unofficial-krds/test-contracts';
-/** Plain local fixture state, never a component renderer or a remote integration. */
 export class LocalState implements ReactiveController {
     confirmationPending = false; private confirmationResolver?: (accepted: boolean) => void; private confirmationShell: HTMLDialogElement | null = null; private savedOverflow = ''; private history: string[] = [];
     running = false; panelOpen = true; panelActive: 'help' | 'tutorial' = 'tutorial'; coachStepId = ''; stopCoordinating = false;
@@ -29,7 +28,6 @@ export class LocalState implements ReactiveController {
     speechLifecycle: 'idle' | 'playing' | 'paused' | 'disposed' = 'idle';
     speechElapsedMs = 0;
     get speechDriverActive() { return !!this.speechSession && !this.speechSession.signal.aborted && this.speechLifecycle === 'playing'; }
-    /** Local deterministic speech-driver mock: a real abortable playback clock, no remote speech service. */
     private runSpeech() {
         if (!this.speechSession || this.speechSession.signal.aborted) {
             this.speechSession = new AbortController();

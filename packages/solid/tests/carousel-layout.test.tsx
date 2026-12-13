@@ -12,7 +12,6 @@ function mount(props: { layout: 'single' | 'multiple'; defaultIndex?: number }) 
   return host;
 }
 const flush = () => new Promise(resolve => setTimeout(resolve, 0));
-// 'on' = rendered and reachable; 'off' = hidden and inert; anything else leaks a half-hidden slide.
 const exposure = (host: ParentNode) => [...host.querySelectorAll<HTMLElement>('[data-krds-component="carousel"][data-krds-part="slide"]')].map(slide => !slide.hidden && !slide.inert && slide.getClientRects().length > 0 ? 'on' : slide.hidden && slide.inert ? 'off' : 'partial');
 
 // KRDS component_04_09 L951: the multiple layout shows two or more whole items; L1232-1234: the rest stay out of reach.

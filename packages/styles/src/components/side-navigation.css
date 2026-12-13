@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen component.css lines 5755–6042; semantic guidance: specs/components/side-navigation.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen component.css lines 5755–6042. */
 /* Frozen .krds-side-navigation (5789–5792) and .lnb-tit (5793–5798). */
 [data-krds-component="side-navigation"][data-krds-part="root"] { position: relative; padding-block: var(--krds-padding-10); color: var(--krds-light-color-text-basic); }
 [data-krds-component="side-navigation"][data-krds-part="header"] { margin: 0; padding: 0 var(--krds-padding-3) var(--krds-padding-6); border-block-end: var(--krds-number-1) solid var(--krds-light-color-divider-gray); font-size: var(--krds-pc-font-size-navigation-title-medium); font-weight: 700; }

@@ -1,6 +1,3 @@
-// Docs shell layout at enlarged text: the reading column, the native demo
-// selector and long code samples stay usable without page-level horizontal
-// overflow. Root text 200 % matches the Task 7 visual gate (rem = 32 px).
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile, mkdir } from 'node:fs/promises';
@@ -23,10 +20,8 @@ await new Promise(done => server.listen(0, '127.0.0.1', done));
 const origin = `http://127.0.0.1:${server.address().port}`;
 await mkdir(evidence, { recursive: true });
 
-// Pages with a native demo, a long reference table and long source lines.
 const pages = ['components/button.html?framework=react', 'components/accordion.html?framework=react'];
 const widths = [1280, 1024, 768, 390, 320];
-// 150 % exercises the container thresholds between default and 200 % text.
 const texts = ['100', '150', '200'];
 const failures = [];
 const check = (label, fn) => { try { fn(); } catch (error) { failures.push(`${label}: ${error.message.split('\n')[0]}`); } };
@@ -44,7 +39,6 @@ async function measure(page) {
       main: box('#docs-main')?.width ?? 0, selector: select?.getBoundingClientRect().width ?? 0,
       code: code && { scrollWidth: code.scrollWidth, clientWidth: code.clientWidth, overflowX: codeStyle.overflowX, tabIndex: code.tabIndex, label: code.getAttribute('aria-label') ?? '', backgroundImage: codeStyle.backgroundImage, backgroundAttachment: codeStyle.backgroundAttachment, top: code.getBoundingClientRect().top },
       frameBottom: frame?.bottom ?? null,
-      // Lines spanned by the widest word of "코드 복사": 1 means no word is broken.
       copyLines: (() => { const button = [...document.querySelectorAll('.native-demo-source .docs-code-actions button')].find(node => node.textContent.trim() === '코드 복사'); if (!button) return -1; const walker = document.createTreeWalker(button, NodeFilter.SHOW_TEXT); let node, worst = 0; while ((node = walker.nextNode())) for (const match of node.textContent.matchAll(/\S+/g)) { const lines = new Set(); for (let i = match.index; i < match.index + match[0].length; i++) { const range = document.createRange(); range.setStart(node, i); range.setEnd(node, i + 1); const rect = range.getBoundingClientRect(); if (rect.width) lines.add(Math.round(rect.top)); } worst = Math.max(worst, lines.size); } return worst; })(),
       source: (() => { const section = document.querySelector('.native-demo-source'), link = section?.querySelector('.native-demo-download a'); return section && { section: section.getBoundingClientRect().width, link: link ? link.getBoundingClientRect().right <= innerWidth + 1 && link.getBoundingClientRect().width > 0 : false }; })(),
       offenders: offenders.filter(node => !offenders.includes(node.parentElement)).slice(0, 6).map(node => `${node.tagName.toLowerCase()}.${String(node.className).split(' ')[0]}[${node.getAttribute('data-krds-part') ?? ''}]`),
@@ -53,7 +47,6 @@ async function measure(page) {
 }
 
 async function interact(page, label, name) {
-  // Collapsed sidebar is reachable through the section control, which opens and closes.
   const trigger = page.locator('#docs-section-trigger');
   await page.evaluate(() => scrollTo(0, 0));
   if (!(await trigger.isVisible())) { failures.push(`${label}: 문서 메뉴 control not visible`); return; }
@@ -66,12 +59,10 @@ async function interact(page, label, name) {
   check(`${label} focus returns to 문서 메뉴 (${returned})`, () => assert.equal(returned, 'docs-section-trigger'));
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   check(`${label} no overflow after section dialog ${overflow}px`, () => assert.ok(overflow <= 1));
-  // Real keyboard: Tab from the copy button reaches the scrollable code region with a visible outline.
   const copy = page.locator('.native-demo-source .docs-code-actions button').first();
   await copy.focus(); await page.keyboard.press('Tab');
   const focus = await page.evaluate(() => { const node = document.activeElement; return { tag: node?.tagName, inSource: !!node?.closest('.native-demo-source'), outline: node ? getComputedStyle(node).outlineStyle : 'none' }; });
   check(`${label} Tab reaches code region ${JSON.stringify(focus)}`, () => { assert.equal(focus.tag, 'PRE'); assert.ok(focus.inSource); assert.notEqual(focus.outline, 'none'); });
-  // Forced colors: system Canvas background and a CanvasText edge on the clipped side.
   await page.emulateMedia({ forcedColors: 'active' });
   const forced = await page.evaluate(async () => { const pre = document.querySelector('.native-demo-source .docs-code pre'); pre.scrollLeft = 0; await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))); const style = getComputedStyle(pre); return { timeline: CSS.supports('animation-timeline: scroll()'), active: matchMedia('(forced-colors: active)').matches, overflow: pre.scrollWidth > pre.clientWidth, image: style.backgroundImage, start: parseFloat(style.borderInlineStartWidth), end: parseFloat(style.borderInlineEndWidth), endColor: style.borderInlineEndColor, endStyle: style.borderInlineEndStyle }; });
   if (forced.active && forced.overflow) check(`${label} forced-colors edge cue ${JSON.stringify(forced)}`, () => { assert.match(forced.image, /^none(, none)*$/); assert.ok(forced.end > 0); assert.equal(forced.endStyle, 'solid'); if (forced.timeline) assert.equal(forced.start, 0, 'unclipped start edge has no cue'); });
@@ -92,7 +83,6 @@ try {
         await page.waitForFunction(() => document.querySelector('[data-docs-ready]')?.dataset.docsReady === 'true');
         if (text !== '100') await page.addStyleTag({ content: `html{font-size:${text}% !important}` });
         await page.waitForTimeout(100);
-        // The source sits behind the code tab; open it so both the tab rows and the code are measured.
         const view = tab => page.locator('.native-demo').getByRole('tab', { name: tab, exact: true }).click();
         await view('코드');
         const state = await measure(page), label = `${name} ${path} text-${text} ${width}`;

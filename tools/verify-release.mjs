@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-/** Read-only acceptance of real executions. Never builds, publishes, pushes, tags or signs. */
 import {createHash} from 'node:crypto';
 import {existsSync,readFileSync,readdirSync,realpathSync,statSync,mkdirSync,writeFileSync} from 'node:fs';
 import {resolve,relative,dirname,isAbsolute,join} from 'node:path';
@@ -231,8 +230,6 @@ export async function verifyRelease(root,{write=true}={}){
  }
  await gate('M1-compatibility-types-build','M1',()=>matrix('compatibility',stable));
  await gate('M1-ssr-hydration-browser-timezones','M1',()=>matrix('ssr',stable));
- // Additional acceptance is indexed and hash-bound only when actual producers finish.
- // An index alone never awards a gate: every referenced report needs actual outcomes/logs.
  let index;
  try{index=read(`${releaseDir}/acceptance-evidence.json`);}catch{}
  async function indexed(name){

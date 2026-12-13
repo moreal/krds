@@ -1,5 +1,4 @@
 import { createEffect, createMemo, createSignal, onSettled, untrack, type Accessor } from 'solid-js';
-/** One timer per semantic generation; host message presence remains authoritative. */
 export function notificationLifetime(signature: Accessor<string | null>, duration: Accessor<number | null>, paused: Accessor<boolean>, timeout: (generation: number) => void) {
     type Lifetime = {
         generation: number;
@@ -14,7 +13,6 @@ export function notificationLifetime(signature: Accessor<string | null>, duratio
     // solid-js only logs a throw inside an effect, so the first duration is checked while the owner is created and reaches the caller.
     untrack(() => { if (!paused() && invalid(signature(), duration()))
         throw new RangeError('Notification duration must be positive'); });
-    // A new semantic signature starts a new generation; its duration is read once, when that generation starts.
     const record = createMemo<Lifetime>(current => { const next = signature(); if (next === previous)
         return current ?? { generation: 0, remaining: 0, consumed: false }; previous = next; return { generation: ++serial, remaining: untrack(duration) ?? 0, consumed: false }; });
     createEffect(() => { const current = record(); const key = signature(); const delay = duration(); if (!key || delay === null || current.consumed || !visible() || paused())

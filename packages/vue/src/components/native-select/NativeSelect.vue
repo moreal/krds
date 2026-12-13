@@ -66,7 +66,6 @@ let ownerDocument: Document | null = null;
 onMounted(() => {
   sync();
   ownerDocument = control.value?.ownerDocument ?? null;
-  // Native form ownership can change independently of Vue props or component mounting.
   ownerDocument?.addEventListener('reset', reset, true);
 });
 onUnmounted(() => {

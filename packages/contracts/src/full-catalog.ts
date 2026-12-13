@@ -1,5 +1,3 @@
-/** Independent semantic contracts. Native content, refs and event transport belong to each adapter.
- * These types are not renderers. See the complete source-backed specs/components contracts. */
 import type { OpenChangeDetails, SelectOption, ValueChangeDetails } from './types.js';
 export interface ControlledValue<T> { value?: T; defaultValue?: T; onValueChange?: (detail: ValueChangeDetails<T>) => void; }
 export interface ControlledOpen { open?: boolean; defaultOpen?: boolean; onOpenChange?: (detail: OpenChangeDetails) => void; }
@@ -60,7 +58,6 @@ export interface TooltipContract extends ControlledOpen { text: string; relation
 export interface TTSContract { summary: string; locale: string; state: 'idle' | 'playing' | 'paused' | 'error' | 'unsupported'; onRequest: (detail: {action: 'play' | 'pause' | 'resume' | 'stop'; summary: string; locale: string}) => void; label: string; size?: 'xsmall' | 'small' | 'medium'; iconOnly?: boolean; }
 export interface TextareaContract extends ControlledValue<string>, FieldContract { rows?: number; readOnly?: boolean; maxLength?: number; }
 export interface TextInputContract extends ControlledValue<string>, FieldContract { type?: 'text' | 'email' | 'tel' | 'url' | 'password' | 'search'; autocomplete?: string; inputMode?: string; readOnly?: boolean; minLength?: number; maxLength?: number; pattern?: string; status?: 'default' | 'error' | 'success'; size?: Size; iconAction?: {label: string; onAction: () => void}; }
-/** File is browser-native data; no Event, renderer or machine crosses the contract. */
 export interface FileRecord { id: string; file: File; status: 'staged' | 'uploading' | 'success' | 'error'; progress?: number; error?: string; }
 export interface FileValidationFailure { file: File; code: 'accept' | 'max-files' | 'max-bytes'; message: string; }
 export interface FileUploadContract { files: readonly FileRecord[]; name: string; label: string; multiple?: boolean; accept?: string; maxFiles?: number; maxBytes?: number; disabled?: boolean; onFilesChange: (detail: {value: readonly FileRecord[]; reason: 'picker' | 'drop' | 'remove'; addedIds: readonly string[]; removedIds: readonly string[]}) => void; onFilesRejected?: (detail: {rejected: readonly FileValidationFailure[]}) => void; }
@@ -131,7 +128,6 @@ export interface FullCatalogContractMap {
   'tab-bar': TabBarContract;
 }
 export type FullCatalogComponentId = keyof FullCatalogContractMap;
-/** Supported cases are independent axes, not a claim that KRDS names each as a variant. */
 export const fullCatalogDefinitions = {
   "masthead": {
     "exportName": "Masthead",

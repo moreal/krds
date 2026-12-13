@@ -2,7 +2,6 @@ import {randomUUID} from 'node:crypto';
 import {expect} from '@playwright/test';
 import {navigationLedgerState,readNavigationLedger,requireNavigationReceipt} from './catalog-navigation-ledger.mjs';
 
-/** Private observation transport, not an application bridge or event producer. */
 export async function createComponentEventEvidence(page){
   const initialUrl=page.url(),startedAt=Date.now(),token=randomUUID();
   const name='__krdsObservedEvents_'+token.replaceAll('-','');

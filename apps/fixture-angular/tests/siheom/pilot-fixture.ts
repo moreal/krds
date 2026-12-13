@@ -1,7 +1,6 @@
 import { actions, assertions, given, query, runSiheom } from '@siheom/angular';
 import { expect } from 'vitest';
 import { FixtureApplication } from '../../src/fixture-app';
-/** Verify the native route and bridge before exercising the pilot. */
 export async function openPilot(componentId: string, caseId: string) {
     history.replaceState(null, '', `/fixtures/${componentId}?case=${caseId}`);
     await runSiheom(given.render(FixtureApplication), assertions.textContent(query.status('Fixture health'), 'ready'));

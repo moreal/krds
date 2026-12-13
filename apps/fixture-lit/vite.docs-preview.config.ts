@@ -42,7 +42,6 @@ const capture: Plugin = {
       modules: { identity: { package: '@unofficial-krds/lit', version: '0.1.0', renderer: 'lit@3.3.3', compiler: 'vite@8.3.5' }, inputs } });
   },
 };
-/** The independent example image is deployed as a real file at local-assets/example-landscape.svg (never inlined). */
 const deployLocalImage: Plugin = {
   name: 'lit-docs-local-image',
   generateBundle() {

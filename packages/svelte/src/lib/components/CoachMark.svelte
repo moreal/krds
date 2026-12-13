@@ -30,7 +30,6 @@ $effect(()=>{
  if(!actual)return;
  const selected=untrack(()=>p.steps.find(item=>item.id===stepId));
  if(!selected)return;
- // Validate before taking a document owner. Every later acquisition also has exception-safe cleanup.
  untrack(()=>{for(const item of p.steps)if(item.requiresAction&&!p.onTargetAction)throw new TypeError('Action-gated coach requires host verifier');});
  const release=claimCoach(document,owner);
  const resources:(()=>void)[]=[release,()=>{pendingAction=false;}];let active=true,pending=false;pendingAction=false;
@@ -67,7 +66,7 @@ $effect(()=>{
      if(!active||!open.value||step.value!==stepId||missing)return;
      const valid=await p.onTargetAction?.({stepId,targetId});
      if(active&&open.value&&step.value===stepId&&valid&&!missing&&target?.isConnected&&document.getElementById(targetId)===target)advance(1,'target-action');
-    }catch{/* A declined or rejected host verifier never advances. */}finally{pending=false;if(active)pendingAction=false;}
+    }catch{}finally{pending=false;if(active)pendingAction=false;}
    },0);
   };
   const observer=new MutationObserver(()=>{if(active&&(!boundary.isConnected||target&&!target.isConnected)){missing=true;if(!boundary.isConnected)positioned=false;}});

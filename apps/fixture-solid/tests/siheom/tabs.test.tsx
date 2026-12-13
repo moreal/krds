@@ -121,7 +121,6 @@ test('touch capture release after pointerup preserves only its corresponding foc
   pointer('pointerup', 11); pointer('lostpointercapture', 11);
   second.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1, button: 0 }));
   expect(events).toEqual([{ value: 'second' }]);
-  // A later deliberate gesture still requests selection after the controlled rejection.
   pointer('pointerdown', 12); pointer('pointerup', 12); pointer('lostpointercapture', 12);
   second.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1, button: 0 }));
   expect(events).toEqual([{ value: 'second' }, { value: 'second' }]);

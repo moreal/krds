@@ -6,7 +6,6 @@ import { expect, test } from 'vitest';
 import { screen } from '@testing-library/dom';
 import userEvent from '@testing-library/user-event';
 import { openPilot, assertions, query, runSiheom } from './pilot-fixture';
-// Detects CVAs that replay writes, lose touched/disabled/reset, or do not update Reactive Forms.
 test('native Reactive Forms writes emit zero user events while edits, touched, disabled and reset stay connected', async () => {
     await openPilot('forms', 'reactive');
     const user = userEvent.setup();
@@ -55,7 +54,6 @@ class SelectionCountHarness {
     readonly requests: string[] = [];
     readonly options = [{ value: '', label: '선택' }, { value: 'seoul', label: '서울' }, { value: 'busan', label: '부산' }];
 }
-// A CVA user change already causes Angular to validate; a second validator callback must not replay it.
 test('NativeSelect commits one Reactive Forms notification per native selection', async () => {
     const view = await render(SelectionCountHarness);
     const instance = view.fixture.componentInstance;

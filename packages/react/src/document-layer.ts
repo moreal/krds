@@ -23,7 +23,6 @@ function refreshIsolation(doc: Document, state: DocumentLayers) {
     }
 }
 
-/** One isolation/keyboard-order registry for public modals and native compositions. */
 export function acquireDocumentLayer(doc: Document, dialog: HTMLElement, portal: HTMLElement) {
     let state = documents.get(doc);
     if (!state) {
@@ -60,8 +59,6 @@ export function acquireDocumentLayer(doc: Document, dialog: HTMLElement, portal:
     };
 }
 
-// Offered from the modal's document bubble handler, after focused widgets have
-// received their native/React key handlers and can claim Escape themselves.
 const escapeOwners = new WeakMap<Document, Set<(event: KeyboardEvent) => void>>();
 export function registerDocumentEscapeOwner(doc: Document, handle: (event: KeyboardEvent) => void) {
     let owners = escapeOwners.get(doc);

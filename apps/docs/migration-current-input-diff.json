@@ -94,7 +94,7 @@
     {
       "sourcePath": "packages/contracts/src/types.ts",
       "before": "6687a5fb1abd38d220ab226d63aaa3707ef32ace9ff24fef6de0022787165d05",
-      "after": "7f301ae62793a81344d927e8b8079f1904a56e1764785d402ab86abcfd4e0f9c",
+      "after": "bc487d766387c001ff8c78738f514f06de4a9e9a659c8516b5b46ec8c0bd9895",
       "reason": "Single SolidJS adapter (2026-12-06): FrameworkId no longer includes the removed second Solid adapter id, so the separate stable-framework alias and preview flag are gone; component contracts are unchanged."
     },
     {

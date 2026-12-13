@@ -103,7 +103,6 @@ test('rejects a stale supply-chain inventory after the lockfile changes', async 
   bad(run('verify-licenses.mjs', f.dir), /lockfile|inventory|hash/i);
 });
 async function prepareReleaseFixture(f, { completedGrant = false, confirmedPolicy = completedGrant, staleNotice = false } = {}) {
-  // Synthetic identity exists only in this isolated test fixture, never in project metadata.
   const identity = { scopeOwnership: { status: 'confirmed', publishAuthorized: true }, copyright: { status: 'confirmed', independentCodeHolder: 'Fixture Rights Holder', independentCodeYear: 2026 }, repository: { ownershipVerified: true, releaseMetadataRepositoryUrl: 'https://example.org/fixture-repository' } };
   await writeFile(join(f.dir, 'compliance/project-identity.json'), JSON.stringify(identity));
   const currentGrant = await readFile(join(root, 'LICENSES/MIT.txt'), 'utf8');

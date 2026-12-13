@@ -1,8 +1,4 @@
 #!/usr/bin/env node
-/**
- * First step of docs build:local. Assembles the seven fresh, validated native
- * preview artifacts into public/ or fails; it never builds a native preview.
- */
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assemble } from '../../../tools/docs-previews/assemble.mjs';

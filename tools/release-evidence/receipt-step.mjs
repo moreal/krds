@@ -1,4 +1,3 @@
-/** Built-ins-only lossless selected-Node receipts; usable before immutable install. */
 import {readFile,writeFile,mkdir,realpath} from 'node:fs/promises';
 import {join,resolve,relative} from 'node:path';
 import {root,hash,run,node} from '../../tests/consumers/lib.mjs';

@@ -60,7 +60,6 @@ test('native host unions absolute descendants and measures fixed ones by content
  globalThis.window={scrollY:0,innerHeight:1200,parent:{postMessage:data=>sent.push(data)},location:{search:'?component=button&example=default&token=0123456789abcdef',origin:'https://local'},addEventListener(){},removeEventListener(){},requestAnimationFrame:fn=>{frame=fn;return 1},cancelAnimationFrame(){}};
  globalThis.document={documentElement:{dataset:{}},body:{},createElement:()=>({dataset:{},style:{},append(){},addEventListener(){},remove(){}})};
  const child=(position,bottom,extra={},dims={})=>{const c={style:{position,display:'block',visibility:'visible',...extra},rect:{width:100,height:50,bottom},scrollHeight:0,offsetHeight:0,clientHeight:0,...dims};c.getBoundingClientRect=()=>c.rect;return c};
- // The fixed sheet's rect bottom equals the viewport; its content need is only 300.
  const sheet=child('fixed',1200,{bottom:'0px'},{scrollHeight:300,offsetHeight:300,clientHeight:300});
  let children=[child('static',900),sheet,child('absolute',700,{visibility:'hidden'}),child('absolute',800,{display:'none'}),child('fixed',950,{},{scrollHeight:900,offsetHeight:900,clientHeight:900,})];
  children[4].rect={width:0,height:0,bottom:950};

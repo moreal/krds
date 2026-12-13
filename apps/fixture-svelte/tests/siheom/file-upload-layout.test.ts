@@ -12,13 +12,11 @@ test('FileUpload: native file input is visually hidden but stays labelled, focus
  cleanup.push(async()=>{await unmount(app);host.remove();form.remove();});await tick();
  const input=host.querySelector<HTMLInputElement>('[data-krds-component="file-upload"][data-krds-part="file-input"]')!;
  const picker=host.querySelector<HTMLButtonElement>('[data-krds-component="file-upload"][data-krds-part="picker"]')!;
- // Exactly one visible file-choosing control: the KRDS picker.
  const inputBox=input.getBoundingClientRect();
  expect(inputBox.width*inputBox.height,'native file input renders no visible control').toBeLessThanOrEqual(1);
  expect(getComputedStyle(input).clipPath).not.toBe('none');
  const pickerBox=picker.getBoundingClientRect();expect(pickerBox.width).toBeGreaterThan(1);expect(pickerBox.height).toBeGreaterThan(1);
  expect(document.elementFromPoint(pickerBox.left+pickerBox.width/2,pickerBox.top+pickerBox.height/2)).toBe(picker);
- // Accessibility and form participation are preserved.
  const group=picker.closest<HTMLElement>('[data-krds-component="file-upload"][data-krds-part="root"]')!;expect(group.getAttribute('role')).toBe('group');expect(document.getElementById(group.getAttribute('aria-labelledby')!)?.textContent?.trim()).toBe('첨부 파일');expect(picker.hasAttribute('aria-labelledby')).toBe(false);expect(picker.textContent?.trim()).toBe('파일 선택');expect(input.form).toBe(form);
  expect(getComputedStyle(input).display).not.toBe('none');expect(getComputedStyle(input).visibility).toBe('visible');
  input.focus();expect(document.activeElement).toBe(input);

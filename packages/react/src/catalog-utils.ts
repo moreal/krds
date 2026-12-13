@@ -30,12 +30,10 @@ export function useFormReset<T extends HTMLElement>(ref: RefObject<T | null>, re
 }
 export function unique(ids: readonly string[], name: string) { if (new Set(ids).size !== ids.length)
     throw new TypeError(`${name} IDs must be unique.`); }
-/** New-window links never expose their opener. */
 export function safeRel(target?: string, rel?: string) { return target === '_blank' ? [...new Set(`${rel ?? ''} noopener noreferrer`.trim().split(/\s+/))].join(' ') : rel; }
 export function described(help?: string, error?: string) { return [help, error].filter(Boolean).join(' ') || undefined; }
 export const focusSelector = 'button:not(:disabled),input:not(:disabled):not([type="hidden"]),textarea:not(:disabled),select:not(:disabled),a[href],[tabindex]';
 export function usable(node: Element | null | undefined): node is HTMLElement { return !!node && 'focus' in node && node.isConnected && !node.closest('[hidden],[inert]') && !node.matches(':disabled,[aria-disabled="true"]') && node.getClientRects().length > 0 && node.ownerDocument.defaultView?.getComputedStyle(node).visibility !== 'hidden'; }
-/** Candidates are tried in order: preferred (an id, or the element itself), fallback id, saved element. */
 export function focusSafe(doc: Document, preferred?: string | HTMLElement | null, fallback?: string, saved?: HTMLElement | null) {
     const modal = [...doc.querySelectorAll<HTMLElement>('[role="dialog"][aria-modal="true"]')].filter(usable).at(-1);
     const candidates = [typeof preferred === 'string' ? doc.getElementById(preferred) : preferred, fallback ? doc.getElementById(fallback) : null, saved];
@@ -67,7 +65,6 @@ export function numberBounds(min: number, max: number, step: number, value: numb
         throw new RangeError('Bounds and value must fit the declared decimal step lattice.');
     }
 }
-/** Convert finite decimal Number spellings to an exact integer lattice. */
 function decimalParts(value: number) {
     const [mantissa, exponentText] = String(value).split('e');
     const exponent = Number(exponentText ?? 0);
@@ -93,7 +90,6 @@ export function stepped(value: number, min: number, max: number, step: number) {
     return Number(`${lower! + index * interval!}e-${scale}`);
 }
 
-/** Native anchored layers stay inside the live viewport as their content reflows. */
 export function useFloatingBox(open:boolean,anchor:RefObject<HTMLElement|null>,popup:RefObject<HTMLElement|null>){
   const [position,setPosition]=useState({left:0,top:0});
   useLayoutEffect(()=>{

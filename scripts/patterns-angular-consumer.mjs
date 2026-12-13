@@ -1,4 +1,3 @@
-/** Isolated official Angular CLI APF consumer and SSR, with copied/fingerprinted input packages. */
 import {createRequire} from 'node:module';
 import {mkdtemp,mkdir,cp,readdir,realpath,symlink,readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';

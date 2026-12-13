@@ -1,5 +1,3 @@
-/** Staged component-specific local data. This export never alters active pilot selection.
- * Asset descriptors and expected outcomes require native implementation and actual evidence. */
 import type { StoryStateCase } from './story-types.js';
 export interface FullCatalogStoryCase extends StoryStateCase {
   environment: StoryStateCase['environment'] & {reducedMotion: 'reduce' | 'no-preference'};

@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen component.css lines 6043–6573; semantic guidance: specs/components/structured-list.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities.
+/* KRDS-derived: frozen component.css lines 6043–6573.
  * list = .krds-structured-list card grid, item = its li, content = .in/.card-body/.c-text, cta = .c-tit,
  * metadata = .c-date, tags/actions = .card-btm, badges = .card-top; variant "table" = the full-width type. */
 [data-krds-component="structured-list"][data-krds-part="root"] { --krds-structured-list-gap: var(--krds-gap-5); --krds-structured-list-padding: var(--krds-padding-9); display: grid; gap: var(--krds-gap-7); }

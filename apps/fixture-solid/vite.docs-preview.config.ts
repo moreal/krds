@@ -43,7 +43,6 @@ const capture: Plugin = {
       modules: { identity: { package: '@unofficial-krds/solid', version: '0.1.0', renderer: '@solidjs/web@2.0.4', compiler: '@solidjs/vite-plugin@3.0.1' }, inputs } });
   },
 };
-// The landscape example is a served local asset (not an inlined data URI), like the absent failure specimen reference.
 const servedAssets: Plugin = {
   name: 'solid-docs-served-assets',
   generateBundle() {

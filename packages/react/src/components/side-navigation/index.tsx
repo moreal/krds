@@ -38,11 +38,9 @@ export function SideNavigation({ items, currentId, expandedIds, defaultExpandedI
     const ids = state.current, before = previous.current;
     previous.current = ids;
     const focused = root.current?.ownerDocument.activeElement;
-    // A requested drill-down takes effect once its branch is actually expanded (a controlled owner may refuse).
     const drill = pendingDrill.current;
     pendingDrill.current = undefined;
     if (drill !== undefined && ids.includes(drill)) { pendingFocus.current = { target: 'header' }; setContextId(drill); return; }
-    // Collapsing a branch on the drilled-in path steps the view back out to that branch's level.
     const collapsed = pathTo(contextId, items).find(item => before.includes(item.id) && !ids.includes(item.id));
     if (collapsed) {
       if (focused && root.current?.contains(focused)) pendingFocus.current = { target: 'trigger', id: collapsed.id, onlyIfLost: true };
@@ -66,7 +64,6 @@ export function SideNavigation({ items, currentId, expandedIds, defaultExpandedI
   const rowsOf = (rows: readonly NavigationItem[], depth: 1 | 2): ReactNode => rows.map(item => {
     const parent = !!item.children?.length;
     const committed = state.current.includes(item.id);
-    // Second-level parents never open inline: their trigger enters the branch instead.
     const open = parent && depth < 2 && committed;
     const toggle = () => {
       if (depth === 2) {

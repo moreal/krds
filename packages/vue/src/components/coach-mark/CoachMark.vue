@@ -115,7 +115,7 @@ async function action(e: Event) {
         if (accepted === true)
             advance('target-action');
     }
-    catch { /* A declined or failed host verifier does not advance. */ }
+    catch { }
     finally {
         if (token === generation)
             pending.value = false;

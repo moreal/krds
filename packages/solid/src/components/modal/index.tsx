@@ -39,7 +39,6 @@ function restoreFocus(doc: Document, opener: HTMLElement | undefined, ancestors:
         target.focus({ preventScroll: true });
         return;
     }
-    // A parent modal still owns focus if an open child was removed with its opener.
     const parent = activeModalContent(doc);
     if (parent) {
         parent.focus({ preventScroll: true });
@@ -53,21 +52,17 @@ function restoreFocus(doc: Document, opener: HTMLElement | undefined, ancestors:
     else
         doc.body.setAttribute('tabindex', previous);
 }
-/** A Solid-owned portal and actual-open lifecycle; rejected controlled requests retain isolation. */
 export function Modal(props: ModalProps) {
     const rest = omit(props, 'title', 'titleId', 'description', 'descriptionId', 'children', 'actions', 'open', 'defaultOpen', 'onOpenChange', 'closeOnOutsideClick', 'showCloseButton', 'initialFocusId', 'returnFocusId', 'closeLabel', 'locale', 'id', 'ref');
     const environment = useKrdsEnvironment();
     const ownedTitle = useContext(ModalOwnedHeading);
     const dismissTransport = useContext(ModalDismissCause);
-    // One-time snapshots, as in the contract: the composing surface fixes its title id at creation,
-    // the controlled mode cannot change, and defaultOpen is a seed.
     const { ownedHeading, reportDismissCause, controlled, initial } = untrack(() => {
         const titleId = props.titleId;
         const controlled = props.open !== undefined;
         if (controlled && props.defaultOpen !== undefined)
             throw new TypeError('Modal cannot combine open and defaultOpen');
         return {
-            // Only the Modal composed by the surface that owns this exact title id yields its visible heading.
             ownedHeading: titleId != null && ownedTitle === titleId,
             reportDismissCause: titleId != null && dismissTransport?.titleId === titleId ? dismissTransport.report : undefined,
             controlled,
@@ -89,7 +84,6 @@ export function Modal(props: ModalProps) {
             throw new TypeError('Invalid Modal locale');
         return controlled ? props.open! : internal();
     };
-    // Configuration errors throw from render() with their own type; a memo read would wrap them.
     const initiallyOpen = untrack(validOpen);
     const isOpen = createMemo(validOpen);
     const requestClose = (reason: 'close' | 'escape' | 'outside' = 'close') => {
@@ -98,7 +92,6 @@ export function Modal(props: ModalProps) {
         reportDismissCause?.(reason);
         if (!controlled) {
             setInternal(false);
-            // The modal closes (and restores focus) before the host hears about it, as Solid 1 applied writes synchronously.
             flush();
         }
         props.onOpenChange?.({ open: false });
@@ -129,7 +122,6 @@ export function Modal(props: ModalProps) {
             return null;
         const doc: Document = ownerDocument;
         const active = doc.activeElement;
-        // Initial mount is not an opening action, even when an unrelated control was focused.
         const withoutOpeningAction = firstOpening && initiallyOpen;
         firstOpening = false;
         const opener = withoutOpeningAction ? undefined : usable(openingGesture) ? openingGesture : active !== doc.body && active && 'focus' in active ? active as HTMLElement : undefined;
@@ -195,12 +187,10 @@ export function Modal(props: ModalProps) {
             // Effects apply in creation order once the surface is attached. Created before the content they wrap,
             // these apply before any nested component's effects start listening, so entry focus is not an outside
             // focus for them (as with onMount in Solid 1); onSettled would run after them.
-            // Layer and listeners first, so their teardown is owned even when the checks below throw.
             createEffect(() => true, () => {
                 controller = registerModalLayer(doc, { root, content });
                 doc.addEventListener('keydown', keydown);
                 doc.addEventListener('focusin', focusin);
-                // Observe the complete gesture, including ends outside the backdrop or a stopped bubble.
                 doc.addEventListener('pointerdown', pointerDown, true);
                 doc.addEventListener('pointerup', pointerUp, true);
                 doc.addEventListener('pointercancel', clearPointer, true);
@@ -230,8 +220,6 @@ export function Modal(props: ModalProps) {
                     });
                 };
             });
-            // Configuration errors remain catchable by an Errored boundary.
-            // Entry focus is a one-time action when the surface opens, so its configuration is a deliberate snapshot.
             createEffect(() => true, () => untrack(() => {
                 if (props.showCloseButton === false && !focusables(content).some(element => element.matches('button,[role="button"]')))
                     throw new TypeError('Modal without its icon close button requires an enabled explicit close action');

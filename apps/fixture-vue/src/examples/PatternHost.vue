@@ -72,7 +72,6 @@ async function effects(list: PatternEffect[], token: number) {
         return;
     for (const effect of list)
         if (effect.type === 'focus') {
-            // Modal owns its saved opener. A fallback must never override that usable opener.
             if (effect.targetId === 'example-consent-review')
                 continue;
             document.getElementById(effect.targetId)?.focus();
@@ -169,7 +168,6 @@ function popstate() {
         void nextTick(() => document.getElementById('example-main-heading')?.focus());
 }
 window.addEventListener('popstate', popstate);
-// MainMenu's native mobile Modal teleports to body, outside the presentation root.
 document.addEventListener('click', navigate);
 onUnmounted(() => { disposed = true; generation++; window.removeEventListener('popstate', popstate); document.removeEventListener('click', navigate); unsubscribe(); unsubscribeBridge(); driver.dispose(); bridge.dispose(); });
 </script>

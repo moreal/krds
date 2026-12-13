@@ -16,7 +16,6 @@ export async function assetPaths(directory) {
     const path=join(current,item.name); if (item.isDirectory()) await walk(path); else paths.add('/'+relative(directory,path).split(sep).join('/'));
   }}
   await walk(directory); if(paths.has('/index.html')) paths.add('/');
-  // These aliases exist only for actual, allowlisted local fixture documents.
   for(const path of [...paths]) if(path.startsWith('/local/') && path.endsWith('/index.html')) {
     paths.add(path.slice(0,-'/index.html'.length));paths.add(path.slice(0,-'index.html'.length));
   }
@@ -46,8 +45,6 @@ async function productionSnapshot(directory){
 }
 export async function serveProduction(directory,{fixture=false,responseLedger}={}) {
   directory=resolve(directory);
-  // Capture real production bytes, then independently reread/hash the source.
-  // Once listening, no request reads a mutable producer directory again.
   const {assets,bytes,snapshot}=await productionSnapshot(directory);
   let sequence=0,ledgerWrites=Promise.resolve(),ledgerError;
   if(responseLedger)await writeFile(responseLedger,'');

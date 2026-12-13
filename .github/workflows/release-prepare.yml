@@ -1,7 +1,5 @@
 name: Release preparation (mandatory gates; no publication)
 
-# Preparing: T13/T14/T16 must provide every real command checked by required-gates.mjs.
-# Missing gates fail; this workflow does not declare a candidate ready before they exist and pass.
 on:
   workflow_dispatch:
     inputs:
@@ -104,8 +102,6 @@ jobs:
       - name: Prepare the browser cache path required by the native pattern producers
         run: sudo install -d -o "$(id -un)" -g "$(id -gn)" "$PLAYWRIGHT_BROWSERS_PATH"
       - name: Capture every accepted producer against this reviewed HEAD
-        # The helper checks source before install and again via check-release-phase.mjs --phase verify-candidate.
-        # Missing authored reviews/sessions remain failing assembly gates; no synthetic extras are created.
         env:
           KRDS_RELEASE_PATTERN_REVIEW_EXTRAS: ${{ inputs.pattern-review-extras }}
           KRDS_RELEASE_DOCS_REVIEW_EXTRAS: ${{ inputs.docs-review-extras }}

@@ -13,7 +13,6 @@ function localArgs(id: string) {
   return fixture.state;
 }
 
-// Canonical states remain distinct from infrastructure and have no fabricated stories.
 void storyStateCases;
 export const Default: Story = { args: localArgs('default') };
 export const Loading: Story = { args: localArgs('loading') };

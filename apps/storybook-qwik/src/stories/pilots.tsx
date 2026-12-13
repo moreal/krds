@@ -13,7 +13,6 @@ export interface PilotStoryProps {
     referenceDate?: string;
     today?: string;
 }
-/** Story state only. Behaviors are exercised in separate siheom and production tests. */
 export const PilotStory = component$<PilotStoryProps>((props) => {
     const region = useSignal(typeof props.value === 'string' ? props.value : 'seoul'), tab = useSignal('first'), open = useSignal(props.open ?? false), date = useSignal<DateValue>(props.value ?? null);
     return <div style={{ padding: '1.5rem', maxWidth: '56rem' }}>

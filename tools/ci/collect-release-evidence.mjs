@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-/** Serial release producer wiring. Missing human/host facts are never manufactured. */
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import {resolve, join} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -39,7 +38,6 @@ export function releaseSteps({directory,ssrDirectory,extras={}}){
   command('consumers',['tools/yarn.mjs','test:consumers']);
   command('final-output-check',[],{action:'final-output-check'});
   for(const kind of kinds)command(`assemble-${kind}`,['tools/release-evidence/assemble.mjs','--kind',kind,'--candidate',candidate,'--manifest',manifest,...records[kind].flatMap(path=>['--record',path]),...(extras[kind]?['--extras',extras[kind]]:[]),'--output',`${directory}/assembled-${kind}`],{kind});
-  // Ordering alone is not a dependency: acceptance failures must not suppress other producers.
   const dependencies={
     'ci:targets':['ci:selection'],'ci:cache':['ci:selection'],
     'ssr-stable':['browsers'],

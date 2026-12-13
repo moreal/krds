@@ -19,8 +19,6 @@ export function validateCss(css, file, tokenNames) {
     if (/https?:|url\(/iu.test(decl.value)) throw new Error(`${file}: assets require a separately audited opt-in entry`);
   });
   ast.walkRules((rule) => {
-    // Check each owned compound independently. An ancestor root's state does not
-    // become a descendant icon's state; repeated component identities delimit ownership.
     const owned = [...rule.selector.matchAll(/\[data-krds-component="([^"]+)"\]([\s\S]*?)(?=\[data-krds-component="|$)/gu)];
     for (const [, identity, selector] of owned) {
       const spec = contract.components[identity];
@@ -37,7 +35,6 @@ export function validateCss(css, file, tokenNames) {
         if (attribute === 'part' || attribute === 'state' || attribute === 'component' || attribute === 'internal') continue;
         const allowed = presentation[attribute];
         if (!allowed) throw new Error(`${file}: ${identity} unknown presentation axis ${attribute}`);
-        // Prefix/suffix placement selectors are permitted only if they match a supported value.
         const operator = match[0].match(/([~^$*|])=/u)?.[1];
         const valid = operator === '^' ? allowed.some((item) => item.startsWith(value)) : operator === '$' ? allowed.some((item) => item.endsWith(value)) : allowed.includes(value);
         if (!valid) throw new Error(`${file}: ${identity} unknown ${attribute} ${value}`);
@@ -67,7 +64,6 @@ export async function build() {
     raw[name] = await readFile(path, 'utf8');
     validateCss(raw[name], path, tokenNames);
   }
-  // A component entry is independently importable with tokens and the scoped foundation.
   const modes = modeCss(tokenNames);
   validateCss(modes, 'modes.css', tokenNames);
   const result = { base: raw.base, reset: raw.reset, fonts: raw.fonts, modes };

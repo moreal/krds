@@ -44,7 +44,6 @@ test('SideNavigation shows two levels and enters a deeper branch under a header 
   const back = parts(host, 'parent-link')[0]!;
   expect([back.tagName, back.textContent]).toEqual(['BUTTON', '상위 메뉴']);
 
-  // Inside the branch the first shown level expands inline, so two levels are visible again.
   await click(host, trigger(host, '서식'));
   expect(shown(host)).toEqual(['서식 가', '작성 안내']);
 

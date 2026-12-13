@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen HTML range-slider structure and native control guidance; semantic guidance: specs/components/range-slider.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen HTML range-slider structure and native control guidance. */
 [data-krds-component="range-slider"][data-krds-part="root"] { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--krds-gap-4); }
 [data-krds-component="range-slider"][data-krds-part="label"] { font-weight: 700; }
 /* Guide (component_12_01.html L942–943): the selected value sits above the handle or at the slider's end, never below the track.
@@ -12,4 +11,3 @@
 [data-krds-component="range-slider"][data-krds-part="maximum"] { grid-column: 2; justify-self: end; }
 [data-krds-component="range-slider"][data-krds-part="minimum"], [data-krds-component="range-slider"][data-krds-part="maximum"] { font-variant-numeric: tabular-nums; color: var(--krds-light-color-text-subtle); }
 @media (forced-colors: active) { [data-krds-component="range-slider"][data-krds-part="control"] { accent-color: auto; } }
-/* Native range owns the actual thumb/track and touch scrolling; no duplicate fake slider. */

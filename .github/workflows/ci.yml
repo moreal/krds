@@ -184,7 +184,6 @@ jobs:
         timeout-minutes: 57
         run: |
           elapsed_ms=$(( $(date +%s) * 1000 - CI_JOB_STARTED_MS ))
-          # Leave three minutes for collection/upload; the worker reserves another minute.
           budget_ms=$(( 60 * 60000 - elapsed_ms - 180000 ))
           test "$budget_ms" -gt 60000
           node tools/yarn.mjs exec node tools/ci/run-targets.mjs --manifest test-results/ci/manifest.json --worker "$CI_WORKER_ID" --budget-ms "$budget_ms"
@@ -261,7 +260,6 @@ jobs:
         timeout-minutes: 37
         run: |
           elapsed_ms=$(( $(date +%s) * 1000 - CI_JOB_STARTED_MS ))
-          # Leave three minutes for collection/upload; the worker reserves another minute.
           budget_ms=$(( 40 * 60000 - elapsed_ms - 180000 ))
           test "$budget_ms" -gt 60000
           node tools/yarn.mjs exec node tools/ci/run-targets.mjs --manifest test-results/ci/manifest.json --worker "$CI_WORKER_ID" --budget-ms "$budget_ms"
@@ -338,7 +336,6 @@ jobs:
         timeout-minutes: 57
         run: |
           elapsed_ms=$(( $(date +%s) * 1000 - CI_JOB_STARTED_MS ))
-          # Leave three minutes for collection/upload; the worker reserves another minute.
           budget_ms=$(( 60 * 60000 - elapsed_ms - 180000 ))
           test "$budget_ms" -gt 60000
           node tools/yarn.mjs exec node tools/ci/run-targets.mjs --manifest test-results/ci/manifest.json --worker "$CI_WORKER_ID" --budget-ms "$budget_ms"

@@ -11,7 +11,6 @@ function state(id: string): Story['args'] {
         throw new globalThis.Error(`Missing infrastructure story state: ${id}`);
     return fixture.state;
 }
-// Canonical states remain separate until the owning KRDS implementation tasks supply their stories.
 export const canonicalPilotStates: readonly StoryStateCase[] = storyStateCases;
 export const Default: Story = { args: state('infrastructure-native-probe--default') };
 export const Loading: Story = { args: state('infrastructure-native-probe--loading') };

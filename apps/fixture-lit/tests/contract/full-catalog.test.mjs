@@ -4,7 +4,6 @@ import { browserPath, serveProduction } from '../../../../tools/testing/support.
 process.env.PLAYWRIGHT_BROWSERS_PATH ??= browserPath;
 const { chromium, webkit } = await import('playwright');
 
-// Each recipe asserts an actual native semantic outcome, followed by component-specific actions.
 import { recipes } from './catalog-recipes.mjs';
 
 for (const engine of ['chromium', 'webkit']) {

@@ -4,7 +4,6 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
 import { chromium, webkit } from '@playwright/test';
 
-// Built public-package consumption: no replacement nav, injected layout or KRDS JS.
 const root = resolve(import.meta.dirname, '../../..'), site = resolve(root, 'apps/docs');
 const evidence = resolve(process.env.KRDS_HEADER_EVIDENCE ?? resolve(root, 'test-results/unofficial-docs/header-fix/browser'));
 await mkdir(evidence, { recursive: true });
@@ -90,7 +89,6 @@ try {
      results.push({ engine: name, width, doubled, before });
     }
    }
-   // Real navigation IDs, landing destinations and semantic paths survive hydration.
    await resize(page, 1440); await page.goto(origin + '/krds/components/badge.html', { waitUntil: 'networkidle' }); await settle(page);
    const currentRoot = page.locator('.docs-header button[aria-label="컴포넌트"]'); assert.equal(await currentRoot.getAttribute('aria-current'), 'true'); await currentRoot.click();
    assert.equal(await page.locator('.docs-header a[aria-current="page"]').getAttribute('href'), '/krds/components/badge.html');

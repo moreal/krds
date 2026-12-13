@@ -7,7 +7,6 @@ import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {root,snapshot} from './evidence.mjs';
 
-// These are isolated infrastructure regressions, never renderer/browser evidence.
 test('R1 explicitly retained served bundles, HTML and packed inputs enter the artifact inventory',async()=>{
  const directory=await mkdtemp(join(root,'test-results/t13-review-'));
  try{for(const name of ['client/client.js','server/server.js','server.html','angular/input.tgz','angular/dist/browser/index.html','angular/dist/server/main.mjs']){await mkdir(join(directory,name,'..'),{recursive:true});await writeFile(join(directory,name),name);}
@@ -20,12 +19,9 @@ async function isolatedVerifier(matrix){
  const directory=await mkdtemp(join(tmpdir(),'krds-matrix-regression-'));
  const fakeEvidence=join(directory,'evidence.mjs'),matrixFile=join(directory,'matrix.json');
  await writeFile(matrixFile,JSON.stringify(matrix));
- // Stabilize only the unrelated source-drift input; real matrix and installed
- // dependency metadata checks still execute. No production source/config edit.
  await writeFile(fakeEvidence,`export {sha256,root} from ${JSON.stringify(pathToFileURL(join(root,'tests/compatibility/evidence.mjs')).href)};export async function snapshot(){return {sha256:'controlled-unchanged-input',files:[]};}`);
  let source=await readFile(join(root,'tests/compatibility/verify.mjs'),'utf8');
  source=source.replace("'../../tools/check-node.mjs'",JSON.stringify(pathToFileURL(join(root,'tools/check-node.mjs')).href)).replace("'./evidence.mjs'",JSON.stringify(pathToFileURL(fakeEvidence).href)).replace("readFile(join(root,'compatibility/frameworks.json'),'utf8')",`readFile(${JSON.stringify(matrixFile)},'utf8')`);
- // Other sibling production helpers retain their real implementation.
  source=source.replaceAll(/from '(\.\/[^']+)'/g,(_,path)=>`from ${JSON.stringify(pathToFileURL(join(root,'tests/compatibility',path)).href)}`);
  const script=join(directory,'verify.mjs');await writeFile(script,source);
  try{return spawnSync(process.execPath,[script,'--metadata-only'],{env:{...process.env,KRDS_COMPAT_OUTPUT:join(directory,'reports')},encoding:'utf8',timeout:30000});}finally{await rm(directory,{recursive:true,force:true});}

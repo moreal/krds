@@ -6,7 +6,6 @@ const manifest = load('upstream/krds/manifest.json');
 const catalog = load('catalog/components.json');
 const coverage = load('catalog/coverage.json');
 const copy = <T>(value: T): T => structuredClone(value);
-// Planned-state fixtures remain valid as live native implementation tracking advances.
 const plannedCoverage = copy(coverage);
 for (const entry of plannedCoverage.coverage) {
   entry.status = 'planned';

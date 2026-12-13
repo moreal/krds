@@ -2,7 +2,6 @@ import { defineConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
 import react from '@vitejs/plugin-react';
 
-// Package-local native React behavior tests (real Chromium); cross-adapter siheom suites remain in apps/fixture-react.
 export default defineConfig({
   plugins: [react()],
   test: {

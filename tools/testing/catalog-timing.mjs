@@ -1,8 +1,5 @@
 import {expect} from '@playwright/test';
 
-/** Observe the live rendered generation, independently of adapter internals.
- * The fixture bridge acknowledges two animation frames; relative sleeps begun
- * after that acknowledgement must not silently count those frames twice. */
 function initializeExposureTracking(){
   if(window.__catalogExposureTracking)return;
   const records={};let bridge;const observed=new WeakSet();
@@ -35,8 +32,7 @@ function initializeExposureTracking(){
     if(current&&current!==bridge){bridge=current;current.subscribe?.(()=>sample());}
   };
   const observer=new MutationObserver(sample);
-  // Shadow-root creation is not a light-DOM mutation. Observe the actual new
-  // open root immediately, without changing its contents, owner or return value.
+  // Shadow-root creation is not a light-DOM mutation.
   const attachShadow=Element.prototype.attachShadow;
   Element.prototype.attachShadow=function(init){
     const shadow=attachShadow.call(this,init);
@@ -51,8 +47,6 @@ export async function beforeExposureDeadline(page,component,duration,margin=1){
   const shownAt=await page.evaluate(component=>window.__catalogExposureTracking.records[component].shownAt,component);
   await page.clock.pauseAt(new Date(shownAt+duration-margin));
 }
-/** Preserve a full minimum exposure and allow only the native bridge's two-frame
- * render acknowledgement when checking the first eligible timeout callback. */
 export async function crossExposureDeadline(page){await page.clock.runFor(34);}
 export async function pauseClockNow(page){
   // setFixedTime holds wall time long enough to pause at that exact public clock
@@ -67,8 +61,6 @@ export async function updateTimedState(page,driver,patch){
   await pauseClockNow(page);
   let settled=false,failure;
   const pending=driver.setState(patch).then(()=>{settled=true;},error=>{failure=error;settled=true;});
-  // Drive the actual bridge acknowledgement; do not bypass its promise or move
-  // component exposure time outside the controlled clock.
   for(let frame=0;frame<12&&!settled;frame++)await page.clock.runFor(16);
   await pending;
   if(failure)throw failure;

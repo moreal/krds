@@ -1,4 +1,3 @@
-/** Typed acceptance of native producer data; historical parsers never award a candidate. */
 import {readFile,readdir,realpath,stat} from 'node:fs/promises';
 import {resolve,join,relative,dirname} from 'node:path';
 import {createHash} from 'node:crypto';

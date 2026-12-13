@@ -25,7 +25,6 @@ path = root / 'compliance/provenance-dependencies.json'
 previous = json.loads(path.read_text())
 records = {key: value for key, value in previous['packages'].items() if value['name'] + '@npm:' + value['version'] in resolutions}
 needed = resolutions - {value['name'] + '@npm:' + value['version'] for value in records.values()}
-# Read unmodified originals directly from Yarn's checksum-protected cache.
 for cache in sorted((root / '.yarn/cache').glob('*.zip')):
     with zipfile.ZipFile(cache) as archive:
         manifests = [name for name in archive.namelist() if re.fullmatch(r'node_modules/(?:@[^/]+/)?[^/]+/package.json', name)]

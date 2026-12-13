@@ -1,6 +1,5 @@
 import {summarizeContract} from './results.mjs';
 
-/** Catalog blockers remain required failures and never become skips or passes. */
 export function summarizeCatalogContract(document) {
   const summary=summarizeContract(document);
   const results=[];

@@ -47,7 +47,6 @@ test('FileUpload routes a host aria-label (no visible label) to the group name, 
   expect(input.ariaLabelledByElements ?? null).toBeNull();
 });
 
-// Each record as [element, enclosing list, error text, remove name, elements after an HTML parse of the record].
 const fileRecords = (root: ParentNode) => [...root.querySelectorAll<HTMLElement>('[data-krds-component="file-upload"][data-krds-part="item"]')].map(item => { const parsed = document.createElement('div'); parsed.innerHTML = item.outerHTML; return [item.tagName, item.closest('ul, ol')?.tagName ?? null, item.querySelector('[data-krds-part="error"]')?.textContent ?? null, item.querySelector('[data-krds-part="remove"]')?.getAttribute('aria-label'), parsed.childElementCount]; });
 const a = new File(['a'], 'a.txt', { type: 'text/plain' }), b = new File(['b'], 'b.txt', { type: 'text/plain' });
 test('FileUpload groups a single file record in a paragraph and multiple records in a list (component_09_04 L1150-1151)', async () => {

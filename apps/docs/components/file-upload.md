@@ -62,7 +62,6 @@ title: 'File upload'
 표에 나온 타입입니다.
 
 ```ts
-/** File is browser-native data; no Event, renderer or machine crosses the contract. */
 export interface FileRecord {
     id: string;
     file: File;

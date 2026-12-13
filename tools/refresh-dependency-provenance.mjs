@@ -1,11 +1,4 @@
 #!/usr/bin/env node
-/**
- * Rebind compliance/provenance-dependencies.json to the current yarn.lock when the
- * lockfile bytes changed without changing the exact npm resolution set (for example a
- * workspace declaring a package the lock already resolved). Every resolution must
- * already be recorded; a new package needs its original manifest and license bytes
- * captured first, which this script refuses to invent.
- */
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';

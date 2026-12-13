@@ -1,4 +1,3 @@
-/** Test infrastructure only; never KRDS component coverage. */
 export interface NativeProbeProps {
   count: number;
   label: string;

@@ -23,7 +23,6 @@ export class Pagination extends KrdsElement {
     private resize = () => { this.narrow = this.media?.matches ?? false; };
     override connectedCallback() { super.connectedCallback(); this.media = this.ownerDocument.defaultView?.matchMedia?.('(max-width: 767px)'); this.resize(); this.media?.addEventListener('change', this.resize); }
     override disconnectedCallback() { this.media?.removeEventListener('change', this.resize); super.disconnectedCallback(); }
-    /** Page window shared by every renderer: first and last stay visible, each gap is its own list item. */
     private numbers(page: number): (number | 'start-gap' | 'end-gap')[] {
         const total = this.pageCount, budget = this.narrow ? 7 : 11;
         if (total <= budget) return Array.from({ length: total }, (_, index) => index + 1);

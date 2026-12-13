@@ -5,7 +5,6 @@ import { narrowViewport } from '../../internal/panel';
 export type BreadcrumbProps=BreadcrumbContract;
 export function Breadcrumb(props:BreadcrumbProps){
  const validate=()=>{if(props.omitCurrent===false&&!props.currentItem)throw new TypeError('Breadcrumb currentItem is required when omitCurrent is false');};
- // Configuration errors throw from render() with their own type; the effect re-checks later changes.
  validateConfiguration(validate);
  const items=keyedItems(()=>props.items);const narrow=narrowViewport();
  const limit=()=>Math.max(2,Math.min(props.maxVisible??4,narrow()?2:Infinity));

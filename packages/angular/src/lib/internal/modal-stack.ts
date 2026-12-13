@@ -1,7 +1,6 @@
 import {composing,focusables} from './behavior';
 interface ModalOptions {handleKeys?:boolean;focusGuard?:boolean;onEscape?:()=>void;}
 const stacks=new WeakMap<Document,ModalLayer[]>();
-/** Shared native DOM ownership for public Modal and modal compositions. */
 export class ModalLayer {
  private isolated:[HTMLElement,boolean][]=[];private overflow='';private originalInert=false;private originalZ='';private observer:MutationObserver|null=null;private entered=false;
  private readonly key=(event:KeyboardEvent)=>this.keydown(event);

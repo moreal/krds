@@ -57,7 +57,6 @@ export class Tabs implements OnInit, OnChanges {
                 const firstContent = Array.from(panel.childNodes).find(node => node.nodeType === 1 || node.nodeType === 3 && !!node.textContent?.trim());
                 if (firstContent?.nodeType === 1 && focusables(panel).includes(firstContent as HTMLElement)) panel.removeAttribute('tabindex'); else panel.tabIndex = 0;
             }
-            // Keep the focused label visible after Angular has finished rendering the focus gesture.
             const focused = this.pendingVisibility;
             this.pendingVisibility = null;
             if (focused?.isConnected && root.ownerDocument.activeElement === focused) focused.scrollIntoView({ block: 'nearest', inline: 'nearest' });

@@ -10,13 +10,11 @@ import { resolveDemoSelection } from '../demo-selection';
 import { clampFrameHeight } from '../demo-frame';
 import { NativeDemoSource, type DemoSourceFile } from './NativeDemoSource';
 import { frameworkMark } from '../framework-marks';
-export type NativeDemoRecord=DemoRegistryEntry & {files:DemoSourceFile[]};
+export type NativeDemoRecord=Omit<DemoRegistryEntry,'artifactSha256'> & {files:DemoSourceFile[]};
 export function NativeDemo(props:{componentId:string;demos:NativeDemoRecord[]}) {
- // The registry rows are build-time page data: the first selection is a one-time seed.
  const [selection,setSelection]=createSignal(untrack(()=>resolveDemoSelection({records:props.demos})));
  const [mounted,setMounted]=createSignal(false),[generation,setGeneration]=createSignal(0),[status,setStatus]=createSignal('미리보기를 준비하고 있습니다.');
  const [nearViewport,setNearViewport]=createSignal(false),[view,setView]=createSignal('preview');
- // Server markup already reserves the selected example's recorded height.
  const first=untrack(selection);let sized='';
  const [height,setHeight]=createSignal(clampFrameHeight(first,first.minHeight)),[url,setUrl]=createSignal('');
  let region:HTMLElement|undefined;let frame:HTMLIFrameElement|undefined;let exit:HTMLDivElement|undefined;
@@ -38,21 +36,17 @@ export function NativeDemo(props:{componentId:string;demos:NativeDemoRecord[]}) 
   window.addEventListener('message',receive);
   return ()=>{observer.disconnect();window.removeEventListener('message',receive);};
  });
- // Compute tracks the selection, reset generation and visibility; apply loads the frame.
  createEffect(()=>({record:selected(),generation:generation(),ready:mounted()&&nearViewport()}),({record,ready})=>{
   clearTimeout(timer);current=undefined;setUrl('');
   if(!ready)return;
   current={version:1,framework:record.framework,componentId:record.componentId,exampleId:record.exampleId,token:crypto.randomUUID().replaceAll('-','')};
   const target=new URL(record.entryUrl,location.origin);for(const [key,value]of Object.entries(current))target.searchParams.set(key,String(value));
-  // A reset keeps the height already on screen, so the content below does not drop and grow again;
-  // another framework or example starts from its own recorded height.
   const key=`${record.framework}/${record.exampleId}`;setHeight(value=>clampFrameHeight(record,key===sized?value:record.minHeight));sized=key;setStatus('미리보기를 불러오는 중입니다.');setUrl(target.href);
   timer=setTimeout(()=>setStatus('15초 안에 응답하지 않았습니다. 다시 시도해 주세요.'),15000);
  });
  onCleanup(()=>{clearTimeout(timer);current=undefined;});
  function initialize(){if(!current||!frame?.contentWindow)return;frame.contentWindow.postMessage({...current,type:'init',presentation:{colorMode:matchMedia('(forced-colors: active)').matches?'forced-colors':'light',reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches}},location.origin);}
  function change(framework:string,exampleId=selected().exampleId){const next=resolveDemoSelection({records:props.demos,query:`?framework=${encodeURIComponent(framework)}&example=${encodeURIComponent(exampleId)}`});setSelection(next);try{sessionStorage.setItem('krds-demo-framework',next.framework);}catch{}const target=new URL(location.href);target.searchParams.set('framework',next.framework);target.searchParams.set('example',next.exampleId);history.replaceState(null,'',target);}
- // Label and content are accessors so each is created where Tabs inserts it, on the server and during hydration alike.
  const lazy=(render:()=>JSX.Element)=>render as unknown as JSX.Element;
  const Preview=()=><>
  <div class="native-demo-actions"><Button size="small" variant="tertiary" disabled={!mounted()} onClick={()=>setGeneration(value=>value+1)}>초기화</Button><Link href={selected().entryUrl} label="전체 화면에서 열기"/><span class="native-demo-skip"><Button size="small" variant="text" onClick={()=>exit?.focus()}>미리보기 건너뛰기</Button></span><p class="native-demo-status" role="status" aria-live="polite">{status()}</p></div>
@@ -60,7 +54,6 @@ export function NativeDemo(props:{componentId:string;demos:NativeDemoRecord[]}) 
  <noscript><p>미리보기 실행에는 JavaScript가 필요합니다. 아래 코드를 읽거나 전체 화면 링크를 여세요.</p><style>{'.native-demo-views > [role="tabpanel"] { display: block !important; }'}</style></noscript>
  <div id={`demo-exit-${props.componentId}`} ref={exit} tabindex={-1} class="native-demo-exit">미리보기 끝</div>
  </>;
- // The same body sits in whichever framework tab is selected; only that panel mounts it. The chosen view survives a framework change.
  const Body=()=><>
  <p class="native-demo-package">{selected().package} <code>{selected().packageVersion}</code></p>
  <Show when={props.demos.filter(record=>record.framework===selected().framework).length>1}><NativeSelect label="예시" size="small" value={selected().exampleId} options={props.demos.filter(record=>record.framework===selected().framework).map(record=>({value:record.exampleId,label:record.exampleId}))} onValueChange={({value})=>change(selected().framework,value)} /></Show>

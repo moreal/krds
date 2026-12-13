@@ -3,7 +3,6 @@ import {PatternPresentation} from '../../../../packages/angular/examples/pattern
 import type {Destination,Interaction,PatternContent} from '../../../../packages/angular/examples/patterns/view';
 import {createFixtureBridge} from '@unofficial-krds/test-contracts/driver';
 import {createLocalDriver,createPatternState,transition,searchResources,queryTerms,patternScenarios,demoIdentity,formCategories,formHelp,resourceCategories,resourceSorts,consentContent,consentStopNotice,layoutNavigation,layoutSections,layoutSearch,type PatternId,type PatternState,type PatternAction,type PatternEffect,type PatternFixtureCommand,type LocalDriver,type Category,type SearchSort,type SearchState} from '@unofficial-krds/test-contracts/patterns';
-/** Private, route-scoped integration host. Only this host owns model, URL and local completion. */
 @Component({selector:'krds-fixture-app',standalone:true,imports:[PatternPresentation],changeDetection:ChangeDetectionStrategy.OnPush,host:{'(document:click)':'routeClick($event)'},
  template:`@if(mounted()){<krds-pattern-presentation [view]="state()" [content]="content" [caseId]="caseId" [urls]="urls()" [highlightTerms]="highlightTerms()" (interaction)="dispatch($event)" (opening)="saveOpening($event)" (searchRequest)="searchRequest()"/>}`})
 export class PatternFixtureHost implements OnDestroy{

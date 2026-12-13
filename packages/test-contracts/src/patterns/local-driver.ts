@@ -33,7 +33,6 @@ function validateInitialState(patternId: PatternId, state: PatternState): void {
   }
 }
 
-/** Fixture-only local completion driver. No timers, fetch, storage or DOM. */
 export function createLocalDriver<P extends PatternId>(patternId: P, { caseId = '', seed = 'success', initialState }: { caseId?: string; seed?: LocalSeed; initialState?: PatternStateMap[NoInfer<P>] } = {}): LocalDriver<P> {
   if (!['success', 'error-once', 'error', 'loading'].includes(seed)) throw new RangeError('Unknown local seed.');
   let state = initialState === undefined ? createPatternState(patternId, caseId) : structuredClone(initialState);

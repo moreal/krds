@@ -20,8 +20,6 @@ async function readOwner(directory){
 }
 async function reclaimExitedOwner(directory){
   if(!exited(await readOwner(directory)))return;
-  // Only one contender can inspect/remove a dead owner's directory. A contender
-  // arriving after removal must re-read the new owner, never trust an old PID.
   let guard;let removed=false;
   try{
     guard=await open(join(directory,'reclaim'),'wx',0o600);
@@ -30,9 +28,6 @@ async function reclaimExitedOwner(directory){
   finally{await guard?.close();if(guard&&!removed)await unlink(join(directory,'reclaim')).catch(error=>{if(error.code!=='ENOENT')throw error;});}
 }
 
-/** Serializes only genuine headed visibility observations across Node workers.
- * Unknown/malformed ownership is never guessed stale, and a live owner is never
- * evicted by elapsed time. Normal browser tests do not acquire this lease. */
 export async function acquireNativeVisibilityLease({directory=join(tmpdir(),'krds-catalog-native-visibility-lease'),timeoutMs=15000,pollMs=50}={}){
   if(!Number.isSafeInteger(timeoutMs)||timeoutMs<=0||timeoutMs>120000)throw new TypeError('Invalid visibility lease timeout');
   if(!Number.isSafeInteger(pollMs)||pollMs<=0)throw new TypeError('Invalid visibility lease polling interval');

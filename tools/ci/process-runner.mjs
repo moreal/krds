@@ -20,7 +20,6 @@ function processSnapshot() {
     } catch (error) { unavailable(error.message); }
   });
 }
-// Timeout cleanup discovers separate browser groups before signalling their owner.
 export async function runCommand({command, args = [], cwd, env = process.env, timeoutMs, logPath, label, graceMs = 5000}) {
   if (!Number.isFinite(timeoutMs) || timeoutMs <= 0 || !Number.isFinite(graceMs) || graceMs < 0) throw new Error('A positive command timeout and bounded grace are required');
   graceMs = Math.min(graceMs, 5000);
@@ -52,8 +51,6 @@ export async function runCommand({command, args = [], cwd, env = process.env, ti
       }
       if (diagnostics.discovery.status !== 'unavailable') diagnostics.discovery.status = 'available';
       if (phase === 'before-TERM' && !latest.rows.some(row => row.pid === child.pid)) ancestryMissing = true;
-      // Retain identity matches after parents exit, then grow via ancestry and known
-      // owned groups. A detached child's group is added only when its leader is ours.
       const selected = new Set(latest.rows.filter(row => tracked.get(row.pid)?.identity === row.identity).map(row => row.pid));
       selected.add(child.pid); knownGroups.add(child.pid);
       for (let changed = true; changed;) {
@@ -70,8 +67,6 @@ export async function runCommand({command, args = [], cwd, env = process.env, ti
     };
     const signalTracked = name => {
       if (!latest?.available) {
-        // Root PGID is always known. Previously captured groups/PIDs remain useful,
-        // but unavailable discovery cannot establish detached-descendant coverage.
         for (const group of knownGroups) signal(name, 'group', group);
         if (!knownGroups.has(child.pid)) signal(name, 'group', child.pid);
         for (const pid of tracked.keys()) signal(name, 'pid', pid);
@@ -79,7 +74,6 @@ export async function runCommand({command, args = [], cwd, env = process.env, ti
       }
       const alive = latest.rows.filter(row => tracked.get(row.pid)?.identity === row.identity);
       const ids = new Set(alive.map(row => row.pid));
-      // Do not signal a foreign group containing unrelated processes; use owned PIDs.
       const groups = [...new Set(alive.map(row => row.group))].filter(group => group > 0 && latest.rows.filter(row => row.group === group).every(row => ids.has(row.pid)));
       for (const group of groups.sort((a, b) => Number(a === child.pid) - Number(b === child.pid))) signal(name, 'group', group);
       for (const row of alive) signal(name, 'pid', row.pid);
@@ -94,8 +88,7 @@ export async function runCommand({command, args = [], cwd, env = process.env, ti
     };
     const cleanup = async immediate => {
       if (shuttingDown) return; shuttingDown = true; clearTimeout(deadlineTimer);
-      // Three snapshots are individually capped at one second / 2 MiB. Collect
-      // before TERM so an exiting owner cannot erase detached-child ancestry.
+      // Collect before TERM so an exiting owner cannot erase detached-child ancestry.
       await discover('before-TERM');
       signalTracked(immediate ? 'SIGKILL' : 'SIGTERM');
       if (!immediate) {
@@ -119,8 +112,6 @@ export async function runCommand({command, args = [], cwd, env = process.env, ti
     };
     const interrupted = name => {
       error = new Error(`Interrupted by ${name}`); emit(error.message);
-      // Also clean independently detached descendants if a bounded verifier itself
-      // is interrupted by the outer worker's timeout.
       void cleanup(true);
     };
     const onTerm = () => interrupted('SIGTERM'); const onInt = () => interrupted('SIGINT');

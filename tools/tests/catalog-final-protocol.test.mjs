@@ -5,7 +5,6 @@ import {observeCatalogCase} from '../testing/catalog-observations.mjs';
 const cases=JSON.parse(await readFile(new URL('../../catalog/full-catalog-scenarios.json',import.meta.url),'utf8')).cases;
 const fixture=(id,n)=>cases.find(item=>item.componentId===id&&item.caseId===`outcome-${String(n).padStart(2,'0')}`);
 
-// Observer inspections only: these native DOM specimens award zero catalog coverage.
 async function run(browser,f,markup,setup,mode){
   const page=await browser.newPage();
   await page.setContent('<!doctype html><html lang="ko"><meta charset="utf-8"><body>'+markup+'</body></html>');

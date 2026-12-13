@@ -26,7 +26,6 @@ function assertCounts(label: string) {
 function assertClean(label: string, narrow: boolean) {
   assertCounts(label);
   expect(q('[role="dialog"][data-krds-part=root]').length, `${label}: dialogs`).toBe(narrow ? 2 : 0);
-  // Active task/step survive the layout swap.
   expect(document.querySelector('[data-krds-part="step"][aria-current="step"]'), `${label}: active step`).not.toBeNull();
   if (!narrow) {
     expect(q('[data-krds-native-layer]').length, `${label}: wrapper`).toBe(0);
@@ -45,7 +44,6 @@ afterEach(async () => { await page.viewport(414, 800); });
 
 test('tutorial and help panels keep exactly one clean layout across repeated breakpoint flips', async () => {
   await page.viewport(1000, 800);
-  // The stall runs inside the media-query change dispatch, ahead of the components' own listeners.
   const media = window.matchMedia(MEDIA); const stall = () => busy(120); media.addEventListener('change', stall);
   try {
     const fixture: ComponentFixture<Host> = TestBed.createComponent(Host);
@@ -75,7 +73,6 @@ test('main menu mobile dialog opens and closes repeatedly without orphans or lef
     expect(comments().length).toBe(0);
     expect(document.body.style.overflow).not.toBe('hidden');
   }
-  // Destroying the owner while its dialog is open releases the layer and leaves no wrapper, placeholder or scroll lock.
   trigger().click(); await vi.waitFor(() => { fixture.detectChanges(); expect(document.querySelector('[data-krds-native-layer]')).not.toBeNull(); });
   fixture.destroy();
   expect(document.querySelector('[data-krds-native-layer]')).toBeNull();

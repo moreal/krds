@@ -2,7 +2,6 @@ import {afterEveryRender,ChangeDetectionStrategy,Component,ElementRef,EventEmitt
 import {FormControl,FormGroup,ReactiveFormsModule} from '@angular/forms';
 import {Button,TextInput,Textarea,NativeSelect,RadioGroup,Modal,Spinner,StructuredList,Pagination,Header,SideNavigation,Footer,SkipLink,Link,Disclosure} from '@unofficial-krds/angular';
 import type {PatternView,PatternContent,Interaction,FormView,SearchView,ConsentView,LayoutView,Field,Destination,Category,SearchSort,NavigationEntry} from './view';
-/** Plain presentation composition, shared by the running fixture and sixteen local stories. */
 @Component({selector:'krds-pattern-presentation',standalone:true,changeDetection:ChangeDetectionStrategy.OnPush,
  imports:[ReactiveFormsModule,Button,TextInput,Textarea,NativeSelect,RadioGroup,Modal,Spinner,StructuredList,Pagination,Header,SideNavigation,Footer,SkipLink,Link,Disclosure],
  styles:[`

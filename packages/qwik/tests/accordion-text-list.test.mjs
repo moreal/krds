@@ -8,7 +8,6 @@ import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
 import { chromium } from 'playwright';
 
-// Native Qwik SSR of Accordion heading levels and TextList list roles.
 const config = resolve(import.meta.dirname, 'accordion-text-list/vite.config.mjs');
 let out, render, browser;
 before(async () => {

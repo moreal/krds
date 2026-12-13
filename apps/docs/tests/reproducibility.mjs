@@ -23,14 +23,10 @@ function run(script) {
   const result = spawnSync(process.execPath, script, { cwd: site, stdio: 'inherit', env: process.env });
   assert.equal(result.status, 0, `Documentation producer failed: ${script.join(' ')}`);
 }
-// Both compared deployments are clean, complete builds (build:local assembles all seven native
-// preview artifacts with complete=true) from these same current inputs.
 const cleanBuild = async () => { await rm(resolve(site, 'dist'), { recursive: true, force: true }); run([resolve(root, 'tools/yarn.mjs'), 'workspace', '@unofficial-krds/docs', 'build:local']); };
 await cleanBuild();
 const before = await inventory(resolve(site, 'dist'));
 const metadata = await readFile(resolve(site, 'public/docs-metadata.json'));
-// Public generation must work with every optional adapter declaration and
-// Storybook build absent. Keep those local outputs intact and restore on failure.
 const hidden = [];
 try {
   for (const framework of ['react', 'solid', 'svelte', 'vue', 'lit', 'qwik', 'angular']) {
@@ -51,8 +47,6 @@ await cleanBuild();
 const after = await inventory(resolve(site, 'dist'));
 const differences = [...new Set([...Object.keys(before), ...Object.keys(after)])].filter(path => before[path] !== after[path]);
 assert.deepEqual(differences, [], 'Same explicit inputs produce the same deployment filenames and bytes');
-// Complete assembled bytes: registry, every native artifact file and every source download are
-// deployed exactly as the validated fixture outputs/sources, and the matrix is complete.
 const registry = JSON.parse(await readFile(resolve(site, 'dist/demo-registry.json')));
 assert.deepEqual(await readFile(resolve(site, 'dist/demo-registry.json')), await readFile(resolve(site, 'public/demo-registry.json')), 'deployed registry equals assembled registry');
 const playableDefaults = registry.filter(r => r.status === 'playable' && r.exampleId === 'default');
@@ -77,7 +71,6 @@ for (const row of registry.filter(r => r.status === 'playable')) for (const sour
   assert.equal(after[source.downloadUrl.replace(/^\/krds\//, '')], source.sha256, `${source.path}: deployed source download`);
   assert.equal(hash(await readFile(resolve(root, source.path))), source.sha256, `${source.path}: current source bytes`);
 }
-// Runtime tokens are minted per session in the browser; none may be baked into any deployed byte.
 const tokenLeaks = [];
 for (const path of Object.keys(after)) {
   if (!/\.(html|js|mjs|css|json|txt|svg|xml|map)$/.test(path)) continue;

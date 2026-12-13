@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen component.css lines 3300–3408; semantic guidance: specs/components/disclosure.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities.
+/* KRDS-derived: frozen component.css lines 3300–3408.
  * The trigger draws the leading medium icon itself (clip-path chevron, no asset) for every renderer; the
  * renderer-provided text glyph is hidden. */
 [data-krds-component="disclosure"][data-krds-part="root"] { display: block; inline-size: 100%; }

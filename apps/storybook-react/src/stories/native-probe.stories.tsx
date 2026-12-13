@@ -1,4 +1,3 @@
-/** Infrastructure states only; these do not contribute KRDS catalog coverage. */
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { StoryStateCase } from '@unofficial-krds/test-contracts';
@@ -24,7 +23,6 @@ function argsFor(id: string): ProbeArgs {
         throw new globalThis.Error(`Missing infrastructure state: ${id}`);
     return { count: 0, label: 'Probe increment', disabled: false, ...entry.state };
 }
-// The real component story states stay separate; absent implementations receive no canonical story IDs.
 const meta = {
     title: 'Infrastructure/Native probe',
     component: NativeStoryProbe,

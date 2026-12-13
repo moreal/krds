@@ -1,7 +1,4 @@
-/* KRDS-derived: frozen component.css lines 9937–10976; semantic guidance: specs/components/checkbox.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities.
- * The native control stays in the accessibility tree and draws the KRDS box itself (appearance: none), so the
- * same look holds whether a renderer puts the control beside its label or inside it. */
+/* KRDS-derived: frozen component.css lines 9937–10976. */
 [data-krds-component="checkbox"][data-krds-part="root"] { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--krds-gap-3); position: relative; color: var(--krds-light-color-text-bolder); font-size: var(--krds-pc-font-size-label-medium); }
 [data-krds-component="checkbox"][data-krds-part="control"] { appearance: none; display: inline-grid; place-content: center; flex: none; box-sizing: border-box; inline-size: var(--krds-size-height-3); block-size: var(--krds-size-height-3); margin: .3rem 0 0; border: var(--krds-number-1) solid var(--krds-light-color-element-gray-dark); border-radius: var(--krds-radius-small1); background: var(--krds-light-color-element-inverse); color: var(--krds-light-color-element-inverse-static); cursor: pointer; transition: background-color .4s cubic-bezier(.4, 0, .23, 1), border-color .4s cubic-bezier(.4, 0, .23, 1); }
 [data-krds-component="checkbox"][data-krds-part="control"]::before { content: ""; inline-size: 1.2rem; block-size: 1.2rem; background: currentColor; clip-path: polygon(14% 47%, 0 62%, 39% 100%, 100% 22%, 85% 8%, 37% 70%); transform: scale(0); }
@@ -10,10 +7,8 @@
 [data-krds-component="checkbox"][data-krds-part="control"]:indeterminate::before { clip-path: inset(40% 5%); transform: none; }
 [data-krds-component="checkbox"][data-krds-part="control"]:disabled { background: var(--krds-light-color-element-disabled-light); border-color: var(--krds-light-color-element-disabled-dark); color: var(--krds-light-color-element-disabled-dark); cursor: not-allowed; }
 [data-krds-component="checkbox"][data-krds-part="legend"] { font-weight: 700; }
-/* The control is the visible box; a renderer-provided indicator would draw it twice. */
 [data-krds-component="checkbox"][data-krds-part="indicator"] { display: none; }
 [data-krds-component="checkbox"][data-krds-part="label"] { min-inline-size: 0; cursor: pointer; }
-/* Label-wraps-control renderers: the label becomes the two-column row. */
 [data-krds-component="checkbox"][data-krds-part="label"]:has(> [data-krds-component="checkbox"][data-krds-part="control"]) { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--krds-gap-3); }
 [data-krds-component="checkbox"][data-krds-part="control"]:disabled ~ [data-krds-component="checkbox"][data-krds-part="label"], [data-krds-component="checkbox"][data-krds-part="label"]:has(> [data-krds-component="checkbox"][data-krds-part="control"]:disabled) { color: var(--krds-light-color-text-disabled); cursor: not-allowed; }
 [data-krds-component="checkbox"][data-krds-part="control"][aria-invalid="true"] { border-color: var(--krds-light-color-input-border-error); }

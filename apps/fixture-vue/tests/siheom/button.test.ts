@@ -1,4 +1,3 @@
-/** Canonical pilot behavior remains RED until the owning component task ships. */
 import { expect, test } from 'vitest';
 import { actions, assertions, given, query, runSiheom } from '@siheom/vue';
 import { FixtureApp } from '../../src/FixtureApp';

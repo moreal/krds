@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen HTML TTS control/placement guidance plus native button foundation; semantic guidance: specs/components/tts.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen HTML TTS control/placement guidance plus native button foundation. */
 [data-krds-component="tts"][data-krds-part="root"] { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--krds-gap-3); }
 [data-krds-component="tts"][data-krds-part="play"], [data-krds-component="tts"][data-krds-part="pause"], [data-krds-component="tts"][data-krds-part="stop"] { display: inline-flex; align-items: center; justify-content: center; gap: var(--krds-gap-2); min-block-size: var(--krds-size-height-6); padding: var(--krds-padding-3) var(--krds-padding-5); border: var(--krds-number-1) solid var(--krds-light-color-border-gray); border-radius: var(--krds-radius-medium1); background: var(--krds-light-color-action-secondary); color: var(--krds-light-color-text-basic); font: inherit; cursor: pointer; }
 [data-krds-component="tts"][data-krds-part="play"]:not(:disabled):hover, [data-krds-component="tts"][data-krds-part="pause"]:not(:disabled):hover, [data-krds-component="tts"][data-krds-part="stop"]:not(:disabled):hover { background: var(--krds-light-color-action-secondary-hover); }
@@ -8,4 +7,3 @@
 [data-krds-component="tts"][data-krds-part="status"] { color: var(--krds-light-color-text-subtle); }
 [data-krds-component="tts"][data-krds-part="root"][data-krds-size="xsmall"] :is([data-krds-component="tts"][data-krds-part="play"],[data-krds-component="tts"][data-krds-part="pause"],[data-krds-component="tts"][data-krds-part="stop"]) { min-block-size: var(--krds-size-height-5); padding: var(--krds-padding-2) var(--krds-padding-3); }
 [data-krds-component="tts"][data-krds-part="root"][data-krds-size="medium"] :is([data-krds-component="tts"][data-krds-part="play"],[data-krds-component="tts"][data-krds-part="pause"],[data-krds-component="tts"][data-krds-part="stop"]) { min-block-size: var(--krds-size-height-7); }
-/* Host state determines speech, error and support status; no audio starts through CSS. */

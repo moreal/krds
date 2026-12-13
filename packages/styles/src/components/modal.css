@@ -62,7 +62,6 @@
   animation-timeline: scroll(nearest block);
 }
 @keyframes krds-modal-scroll-cue { from, 90% { opacity: 1; } to { opacity: 0; } }
-/* A control in the sticky actions is always in view: its negative scroll margin cancels the clearance, so focusing it never scrolls the content. */
 [data-krds-component="modal"][data-krds-part="actions"] * { scroll-margin-block-end: calc(-1 * var(--krds-modal-actions-clearance)); }
 [data-krds-component="modal"][data-krds-part="actions"] > * { min-inline-size: 7.8rem; }
 /* KRDS frozen component.css lines 1818-1823 (.btn-close absolute at top/right --krds-modal--btn-close-position gap-7, z-index above the content) and 1934-1937 (mobile gap-6):

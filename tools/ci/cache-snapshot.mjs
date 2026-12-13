@@ -28,7 +28,6 @@ try {
   inventory(destination);
   const snapshotSourceSha256 = createHash('sha256').update(JSON.stringify(snapshotInputs)).digest('hex');
   writeJson('test-results/ci/cache-snapshot-inputs.json', snapshotInputs);
-  // Copy source bytes, but reuse read-only installed dependencies; this is not an independent consumer test.
   for (const file of ['package.json', 'nx.json', 'yarn.lock', 'packages/tokens/project.json', 'packages/tokens/package.json', 'packages/tokens/scripts/build.mjs']) {
     inputs.push({path: relative(root, join(root, file)), sha256: createHash('sha256').update(readFileSync(join(destination, file))).digest('hex')});
   }

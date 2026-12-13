@@ -1,7 +1,6 @@
 import { createEffect, createMemo, createSignal, isHydrating, onSettled, type Accessor } from 'solid-js';
 import { registerModalLayer, activeModalContent } from './modal-layer';
 import { focusSelector, usable, ignoredKey } from './catalog';
-/** Composition-owned entry/isolation only; the composing panel owns every return. */
 export function narrowViewport() { const [narrow, setNarrow] = createSignal(!isHydrating() && typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches); onSettled(() => { const media = matchMedia('(max-width: 767px)'); const update = () => setNarrow(media.matches); update(); media.addEventListener('change', update); return () => media.removeEventListener('change', update); }); return narrow; }
 export function panelLifecycle(open: Accessor<boolean>, narrow: Accessor<boolean>, root: Accessor<HTMLElement | undefined>, close: () => void, delegateFocus?:()=>boolean) { const actualOpen=createMemo(open),actualNarrow=createMemo(narrow),actualRoot=createMemo(root); createEffect(() => { if (!actualOpen())
     return undefined; const panel = actualRoot(); if (!panel)

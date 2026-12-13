@@ -30,8 +30,6 @@ for(const {framework,profile} of rows){
  let receiptContext;
  try{
   const source=template(id), pins={...framework.pins};
-  // Both support bounds are the exact versions frozen in official registry evidence.
-  // Equal bounds are recorded explicitly; current is never resolved via an unstable dist-tag.
   const officialEvidence=[];
   for(const [name,version] of Object.entries(pins)){
    const path=join(root,'upstream/krds/raw/npm',`${name.replaceAll('/','__')}.json`);
@@ -95,7 +93,5 @@ for(const {framework,profile} of rows){
 }
 const scopes={};for(const channel of scope==='all'?['stable','all']:[scope]){const binding=manifest.scopes?.[channel];if(binding)scopes[channel]={artifactSetSha256:binding.artifactSetSha256,sourceFingerprint:binding.sourceFingerprint};}
 async function saveReport(channel,selectedRows){const binding=scopes[channel];const current=debug?false:binding?.sourceFingerprint===(await sourceSnapshot({scope:channel})).sha256;const required=scopeFrameworkIds(channel).length*2;const report={schemaVersion:2,executionMode:'native-consumers',createdAt:new Date().toISOString(),finishedAt:new Date().toISOString(),harnessSnapshot:producerSnapshot,requiredRowCount:required,executedRowCount:selectedRows.length,scope:channel,debugOnly:debug,status:debug?'debug-only-source-not-accepted':selectedRows.length===required&&selectedRows.every(row=>row.status==='passed-development-snapshot')&&current?'passed-development-snapshot':'failed',releaseAuthorized:false,artifactManifestSha256:manifestSha256,scopes,sourceFingerprintCurrent:current,rows:selectedRows};const filename=debug?(filter?`debug-consumer-results-${filter}${caseLabel?'-'+caseLabel:''}.json`:`debug-consumer-results${channel==='all'?'':'-'+channel}.json`):filter?`consumer-results-${filter}.json`:`consumer-results${channel==='all'?'':'-'+channel}.json`;await writeFile(join(root,'artifacts',filename),JSON.stringify(report,null,2)+'\n');return report;}
-// Refresh every executed channel, including failed rows, so an older scoped pass
-// cannot mask a newer relevant all-run failure on the same candidate.
 if(scope==='all'&&!filter)for(const channel of ['stable'])await saveReport(channel,records.filter(row=>scopeFrameworkIds(channel).includes(row.id)));
 const report=await saveReport(scope,records);if(report.status==='failed'||records.some(row=>row.status==='failed'))process.exitCode=1;

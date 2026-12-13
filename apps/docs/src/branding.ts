@@ -1,6 +1,5 @@
 import { docUrl } from './urls';
 
-/** Public assets share the same deployment base as document routes. */
 export const branding = {
   name: 'Unofficial KRDS',
   alt: 'Unofficial KRDS',

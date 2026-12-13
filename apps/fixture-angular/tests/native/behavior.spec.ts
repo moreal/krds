@@ -302,7 +302,6 @@ test('Calendar confirmation rejects a tentative date made unavailable by a bound
   expect(await events(page)).toEqual([{ name: 'valueChange', detail: { value: '2024-02-21' } }]);
 });
 
-// Review S2: an initial open mount has no invocation, even when an unrelated control was focused.
 for (const alternate of [true, false]) {
     test(`initially open modal returns to ${alternate ? 'alternate' : 'body'} without inventing an opener`, async ({ page }) => {
         await route(page, 'initial-modal');
@@ -325,7 +324,6 @@ test('later programmatic modal opening still captures the focused invocation con
     expect(await events(page)).toEqual([]);
 });
 
-// Review S3: added body roots must inherit isolation and recover their own prior inert states.
 for (const unmount of [false, true]) {
     test(`late background roots are isolated and restored on ${unmount ? 'unmount' : 'close'}`, async ({ page }) => {
         await route(page, 'nested'); await page.getByRole('button', { name: '열기', exact: true }).click();

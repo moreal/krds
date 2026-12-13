@@ -1,4 +1,3 @@
-/** Serializable build-only Markdown output; route/hrefs include /krds/ exactly once. */
 export type DocInline =
  | { type: 'text' | 'code'; value: string }
  | { type: 'break' }

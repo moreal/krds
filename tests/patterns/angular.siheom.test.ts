@@ -1,4 +1,3 @@
-/** Supported upstream Angular siheom path. Integration browser scenarios are separate. */
 import {actions,assertions,given,query,runSiheom} from '@siheom/angular';
 import {expect,test} from 'vitest';
 import {PatternFixtureHost} from '../../apps/fixture-angular/src/examples/pattern-fixture-host';

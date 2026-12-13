@@ -3,7 +3,6 @@ import { Button, Calendar, DateInput, Modal, NativeSelect, Tabs, type DateValue 
 import '@unofficial-krds/styles/reset.css';
 import '@unofficial-krds/styles/all.css';
 import './fixture.css';
-/** No app startup/visible task and no client render call: this tree is paused on the server. */
 export default component$(() => {
     const count = useSignal(0), region = useSignal('seoul'), open = useSignal(false), tab = useSignal('first'), date = useSignal<DateValue>('2024-02-29'), events = useSignal(0), reject = useSignal(false), mounted = useSignal(true);
     return <main><h1>Qwik production SSR resume</h1>

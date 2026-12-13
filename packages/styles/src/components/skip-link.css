@@ -1,8 +1,6 @@
-/* KRDS-derived: frozen component.css lines 3409–3465; semantic guidance: specs/components/skip-link.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen component.css lines 3409–3465. */
 /* Frozen 3410–3422: fixed full-width inverse bar; it has no height until one of its links is focused. */
 [data-krds-component="skip-link"][data-krds-part="root"] { position: fixed; inset-block-start: 0; inset-inline-start: 0; z-index: 10000; inline-size: 100%; background: var(--krds-light-color-background-inverse); text-align: center; }
-/* An always-visible skip link stays in the page flow instead of covering content. */
 [data-krds-component="skip-link"][data-krds-part="root"][data-krds-visibility="visible"] { position: relative; }
 [data-krds-component="skip-link"][data-krds-part="list"] { margin: 0; padding: 0; list-style: none; }
 [data-krds-component="skip-link"][data-krds-part="item"] { margin: 0; }

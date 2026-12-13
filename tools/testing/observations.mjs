@@ -10,13 +10,11 @@ const supportedFixtureCases=new Set([
   'calendar/selection-confirm',
 ]);
 
-/** Unknown case IDs must never select a different known observation. */
 export function assertFixtureCaseSupported({componentId,caseId}) {
   const key=`${componentId}/${caseId}`;
   if(!supportedFixtureCases.has(key))throw new Error(`No common observer for fixture: ${key}`);
 }
 
-/** Browser pointer input preserves the native disabled activation boundary. */
 export async function assertDisabledButton(page,driver) {
   const button=page.getByRole('button',{name:'저장',exact:true});
   await expect(button).toBeDisabled();
@@ -27,7 +25,6 @@ export async function assertDisabledButton(page,driver) {
   expect(await driver.readEvents()).toEqual([]);
 }
 
-/** Exact focus outcomes after closing a dialog, including a removed trigger. */
 export async function assertModalFocus(page,driver,{triggerRemoved=false}={}) {
   const trigger=page.getByRole('button',{name:'열기',exact:true});
   await trigger.click();
@@ -47,7 +44,6 @@ export async function assertModalFocus(page,driver,{triggerRemoved=false}={}) {
   await expect(target).toBeFocused();
 }
 
-/** A semantic date must survive independently healthy mounts across UTC offsets. */
 export async function assertTimezoneInvariant(browser,origin,fixture,onHealth=()=>{}) {
   const observations=[];
   for(const timezoneId of ['Pacific/Kiritimati','America/Los_Angeles']) {
@@ -73,7 +69,6 @@ export async function assertTimezoneInvariant(browser,origin,fixture,onHealth=()
   return observations;
 }
 
-/** Controlled prop updates are distinct from one committed native user change. */
 export async function assertNativeSelectControlled(page,driver) {
   const select=page.getByRole('combobox',{name:'지역',exact:true});
   expect(await driver.readEvents()).toEqual([]);
@@ -85,7 +80,6 @@ export async function assertNativeSelectControlled(page,driver) {
   expect(await driver.readEvents()).toEqual([{name:'valueChange',detail:{value:'seoul'}}]);
 }
 
-/** Form reset follows real user input on an uncontrolled native baseline. */
 export async function assertNativeSelectReset(page,driver) {
   const select=page.getByRole('combobox',{name:'지역',exact:true});
   await expect(select).toHaveValue('seoul');
@@ -99,7 +93,6 @@ export async function assertNativeSelectReset(page,driver) {
   expect(await driver.readEvents(),'Native reset must not add a change notification').toEqual(userEvents);
 }
 
-/** Standalone Calendar exposes native table structure and tentative selection. */
 export async function assertCalendarSelectionConfirm(page,driver) {
   await expect(page.getByRole('heading',{name:'2024년 2월',exact:true})).toBeVisible();
   const table=page.getByRole('table');

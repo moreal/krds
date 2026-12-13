@@ -44,9 +44,6 @@ export const additionalCatalogObservationCases = Object.freeze([...additionalCas
 }));
 
 
-/** Executable observations are opt-in and keyed by the complete frozen pair.
- * A source obligation is not automatically executable merely because it has prose/data.
- * Plain DOM inspection of this module never awards native implementation coverage. */
 const firstCaseComponents = [
   'masthead','identifier','header','footer','skip-link','main-menu','breadcrumb','side-navigation',
   'in-page-navigation','pagination','structured-list','critical-alert','disclosure','badge','accordion',
@@ -162,7 +159,6 @@ const observers={
     await expect(root.locator('[data-krds-part="item"]')).toHaveCount(s.items.length);
     expect(await root.evaluate(node => node.matches('ul,ol,table') || Boolean(node.querySelector('ul,ol,table')))).toBe(true);
     for(const item of s.items){const link=root.getByRole('link',{name:item.title,exact:true});await anchor(link,item.href);for(const metadata of item.metadata)await expect(root).toContainText(metadata.value??'—');}
-    // The configured first case has no trailing actions. If present, they must follow each item's content.
     expect(await root.evaluate(node=>[...node.querySelectorAll('[data-krds-part="item"]')].every(item=>{const content=item.querySelector('[data-krds-part="content"]');return [...item.querySelectorAll('[data-krds-part="actions"]')].every(actions=>content&&(content.compareDocumentPosition(actions)&4));}))).toBe(true);await quiet(driver);
   },
   async 'critical-alert'(page,driver,{initialState:s}) {
@@ -183,7 +179,6 @@ const observers={
   },
   async image(page,driver,{initialState:s}) {
     const image=role(page,'img',s.alt);await native(image,'img');await expect(image).toHaveAttribute('alt',s.alt);await expect(image).toHaveAttribute('src',s.src);
-    // Force a real failed load; the informative alternative must survive it.
     await driver.setState({src:'/local-assets/intentional-missing-image.svg'});await expect(image).toHaveAttribute('src','/local-assets/intentional-missing-image.svg');await expect.poll(()=>image.evaluate(node=>node.complete&&node.naturalWidth===0)).toBe(true);await expect(image).toHaveAccessibleName(s.alt);await quiet(driver);
   },
   async carousel(page,driver,{initialState:s}) {
@@ -279,14 +274,12 @@ const observers={
     await expect(part(page,'file-upload','list')).toContainText(material.name);
     const selected=await driver.readEvents();expect(selected).toHaveLength(1);expect(selected[0].name).toBe('filesChange');expect(selected[0].detail).toMatchObject({reason:'picker',addedIds:[expect.any(String)],removedIds:[]});expect(selected[0].detail.value).toHaveLength(1);
     await expect(page.locator('[data-krds-host="upload-receipt"]')).toBeEmpty();
-    // Chooser is ephemeral; cancel must preserve the committed File store and callbacks.
     await expect(input).toHaveValue('');await input.dispatchEvent('cancel');await expect(part(page,'file-upload','list')).toContainText(material.name);await eventList(driver,selected);
     await formValue(input,s.name,[{name:material.name,size:bytes.length,type:material.type}]);
     const submittedContents = (await readAssociatedForm(input,s.name)).map(value=>typeof value==='string'?value:value.text);
     expect(submittedContents, 'Committed FormData contains the selected File bytes, not a metadata substitute').toEqual([material.contents]);
     await role(page,'button','제출').click();await expect(page.locator('[data-krds-host="upload-receipt"]')).toContainText(material.name);await expect(page.locator('[data-krds-host="upload-receipt"]')).toContainText(String(bytes.length));
     await input.setInputFiles({name:material.name,mimeType:material.type,buffer:bytes});await expect(part(page,'file-upload','list')).toContainText(material.name);const reselected=await driver.readEvents();expect(reselected.filter(event=>event.name==='filesChange')).toHaveLength(2);
-    // Controlled reset retains accepted files until host explicitly clears them.
     await role(page,'button','초기화').click();await formValue(input,s.name,[{name:material.name,size:bytes.length,type:material.type}]);expect((await driver.readEvents()).filter(event=>event.name==='filesChange')).toHaveLength(2);
   },
   async 'language-switcher'(page,driver,{initialState:s}) {
@@ -310,7 +303,6 @@ const observers={
     expect(await media.evaluate(node=>Number.isFinite(node.duration)&&node.duration>0)).toBe(true);
     if(s.transcript.content)await expect(root).toContainText(s.transcript.content);else await anchor(root.getByRole('link',{name:'대본',exact:true}),s.transcript.href);
     for(const track of s.captionTracks){const element=media.locator(`track[srclang="${track.lang}"]`);await expect(element).toHaveAttribute('kind','captions');await expect(element).toHaveAttribute('src',track.src);await expect(element).toHaveAttribute('label',track.label);const response=await page.request.get(new URL(track.src,page.url()).href);expect(response.ok()).toBe(true);expect(await response.text()).toMatch(/^WEBVTT[\s\S]*\d\d:\d\d[\s\S]*-->/);}
-    // Timing/content equivalence and manual native media controls remain separate review obligations.
     await quiet(driver);
   },
   async 'visually-hidden'(page,driver,{initialState:s}) {

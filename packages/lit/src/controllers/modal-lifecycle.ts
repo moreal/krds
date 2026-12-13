@@ -4,7 +4,6 @@ type SavedDeclaration = { value: string; priority: string };
 type ModalDocument = { overflowX: SavedDeclaration; overflowY: SavedDeclaration; active: HTMLDialogElement[] };
 const documents = new WeakMap<Document, ModalDocument>();
 
-/** One activation and scroll-lock owner for public Modal and native composition shells. */
 export function activateModal(dialog: HTMLDialogElement): void {
     const document = dialog.ownerDocument;
     let state = documents.get(document);
@@ -45,7 +44,6 @@ export function deactivateModal(dialog: HTMLDialogElement): void {
 }
 
 export function topModal(document: Document): HTMLDialogElement | null {
-    // Native focus also identifies an application-owned dialog outside this coordinator.
     for (let element = deepActive(document); element; element = composedParent(element)) {
         if (element instanceof HTMLDialogElement && element.isConnected && element.matches(':modal')) return element;
     }

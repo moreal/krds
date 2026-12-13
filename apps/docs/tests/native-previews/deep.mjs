@@ -28,7 +28,6 @@ export const DEEP_INSTALL = `window.__krdsDeep = (() => {
   const byId = (from, id) => from.getRootNode().getElementById?.(id) ?? document.getElementById(id);
   return { roots, all, text, active, byId };
 })();`;
-/** Install the helper into the frame's current document (again after any navigation). */
 export async function ensureDeep(frame) {
   if (!(await frame.evaluate(() => !!window.__krdsDeep))) await frame.evaluate(DEEP_INSTALL);
 }

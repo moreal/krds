@@ -1,4 +1,3 @@
-/** Evidence failure must never replace an already observed native failure. */
 export async function attachComponentEventEvidence(info,evidence,{behaviorFailed=false,extraArtifacts=[]}={}){
   try{
     const result=await evidence.finalize();

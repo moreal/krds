@@ -1,4 +1,3 @@
-/** Compile-only consumer of the public package; no renderer or coverage claim. */
 import type { FABContract } from '@unofficial-krds/contracts';
 
 type Assert<T extends true> = T;

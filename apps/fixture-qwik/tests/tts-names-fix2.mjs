@@ -6,7 +6,6 @@ import {chromium} from 'playwright';
 import {expect} from '@playwright/test';
 import {startProductionSsr} from '../server.mjs';
 
-// Public native names and host receipts; no renderer/source snapshots or matcher waivers.
 const dist=new URL('../dist/',import.meta.url),results=[],errors=[];
 async function artifactIdentity(){
   const files=[];

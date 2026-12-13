@@ -7,7 +7,6 @@ export type FABProps = FABContract;
 export function FAB(props: FABProps) {
   const uid = createUniqueId();
   const validate = () => { if ((props.actions?.length ?? 0) > 3) throw new TypeError('FAB supports at most three actions'); assertSemanticIds(props.actions ?? []); };
-  // Configuration errors throw from render() before anything mounts; the effect below re-checks later changes.
   validateConfiguration(validate);
   const expanded = stateValue(
     () => props.expanded, () => props.defaultExpanded, () => false,

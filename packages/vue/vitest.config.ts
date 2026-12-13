@@ -2,7 +2,6 @@ import { defineConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
 import vue from '@vitejs/plugin-vue';
 
-// Package-local native Vue behavior tests (real Chromium); cross-adapter siheom suites remain in apps/fixture-vue.
 export default defineConfig({
   plugins: [vue()],
   test: {

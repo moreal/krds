@@ -15,13 +15,11 @@ export interface NativeSelectProps extends Omit<JSX.SelectHTMLAttributes<HTMLSel
   onValueChange?: (details: ValueChangeDetails<string>) => void;
 }
 
-/** Platform single-select with authoritative Solid state and native form participation. */
 export function NativeSelect(props: NativeSelectProps): JSX.Element {
   const native = omit(props, 'options', 'value', 'defaultValue', 'label', 'hint', 'error', 'invalid', 'size', 'id', 'disabled', 'onValueChange', 'onChange', 'ref', 'aria-describedby');
   const generatedId = `krds-select-${createUniqueId()}`;
   // `false` is Solid 2's attribute-removal value; like `undefined` it selects the generated id.
   const id = () => props.id === undefined || props.id === false ? generatedId : props.id;
-  // The controlled mode is fixed at creation and the uncontrolled default is captured once, by contract.
   const { controlled, initialValue } = untrack(() => {
     const controlled = props.value !== undefined;
     if (controlled && props.defaultValue !== undefined) throw new TypeError('NativeSelect value and defaultValue are mutually exclusive');
@@ -46,13 +44,9 @@ export function NativeSelect(props: NativeSelectProps): JSX.Element {
     if (typeof value() !== 'string' || (value() !== '' && !values.has(value()))) throw new TypeError('NativeSelect value must exist in options');
     if (props.label == null && !(props['aria-label'] || '').trim() && !(props['aria-labelledby'] || '').trim()) throw new TypeError('NativeSelect requires an accessible name');
   }
-  // Configuration errors throw from render() with their own type, before anything mounts.
   untrack(validate);
 
   function requireAccessibleName(hasLabel: boolean, ariaLabel: string | false | undefined, ariaLabelledby: string | false | undefined) {
-    // Conservative presence guard, not a complete accessible-name computation.
-    // Preserve visually hidden text and native image text alternatives; ignore
-    // decorative descendants without rejecting fields in inactive ancestors.
     const accessibleLabel = hasLabel ? labelElement?.cloneNode(true) as HTMLLabelElement | undefined : undefined;
     accessibleLabel?.querySelectorAll('[aria-hidden="true"], [hidden]').forEach(element => element.remove());
     const hasImageAlternative = [...accessibleLabel?.querySelectorAll('img[alt], [role="img"][aria-label]') ?? []]
@@ -72,7 +66,6 @@ export function NativeSelect(props: NativeSelectProps): JSX.Element {
     const option = props.options.find(option => option.value === next);
     try {
       if (!props.disabled && option && !option.disabled && next !== value()) {
-        // Settle the accepted local value before the host hears about it, as Solid 1 did synchronously.
         if (!controlled) { setUncontrolledValue(next); flush(); }
         props.onValueChange?.({ value: next });
       }
@@ -99,12 +92,9 @@ export function NativeSelect(props: NativeSelectProps): JSX.Element {
     <Show when={props.error != null}><div id={`${id()}-error`} data-krds-component="native-select" data-krds-part="error" data-krds-state="">{props.error}</div></Show>
   </div>;
 
-  // The label content is rendered synchronously above, so a missing accessible name also throws from render().
-  // The server renders strings, not DOM, so the name is checked where the DOM exists.
   if (!isServer) untrack(() => requireAccessibleName(props.label != null, props['aria-label'], props['aria-labelledby']));
   createEffect(() => {
     validate();
-    // A fresh record on every run: option objects or the value changing must reapply the native selection.
     return { hasLabel: props.label != null, label: props.label, ariaLabel: props['aria-label'], ariaLabelledby: props['aria-labelledby'], value: value(), options: props.options };
   }, { effect: ({ hasLabel, ariaLabel, ariaLabelledby, value, options }) => {
     requireAccessibleName(hasLabel, ariaLabel, ariaLabelledby);
@@ -121,7 +111,6 @@ export function NativeSelect(props: NativeSelectProps): JSX.Element {
       });
     };
     ownerDocument.addEventListener('reset', reset, true);
-    // A one-time reapplication once the options are in the document; the effect above follows later changes.
     untrack(restoreSelection);
     return () => { disposed = true; ownerDocument.removeEventListener('reset', reset, true); };
   });

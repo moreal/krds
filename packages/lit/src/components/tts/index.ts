@@ -12,7 +12,6 @@ export class TTS extends KrdsElement {
         return; this.emit('request', { action, summary: this.summary, locale: this.locale }); }
     override disconnectedCallback() { if (this.state === 'playing' || this.state === 'paused')
         this.emit('request', { action: 'stop', summary: this.summary, locale: this.locale }); this.emit('dispose', {}); super.disconnectedCallback(); }
-    /** Pause and Stop exist only while playing or paused; keep keyboard focus in the control when they leave. */
     private controlFocused = false;
     override willUpdate() { const active = this.shadowRoot?.activeElement; this.controlFocused = !!active && ['pause', 'stop'].includes(active.getAttribute('part') ?? ''); }
     override updated() { if (this.controlFocused && !this.shadowRoot?.activeElement) this.renderRoot.querySelector<HTMLButtonElement>('[part="play"]:not(:disabled)')?.focus(); this.controlFocused = false; }

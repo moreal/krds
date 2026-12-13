@@ -11,7 +11,6 @@ try {
   const catalog = readJson('catalog/components.json');
   const coverage = readJson('catalog/coverage.json');
   const errors = [...validateCatalog(catalog, manifest), ...validateCoverage(coverage, catalog)];
-  // Only follow source paths after validating the frozen manifest link and local path schema.
   if (errors.length === 0) {
     for (const item of catalog.components) {
       const path = resolve(root, item.source.localPath);

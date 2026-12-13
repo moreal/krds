@@ -6,7 +6,6 @@ import { narrowViewport } from '../../internal/panel';
 export type PaginationProps = PaginationContract;
 export function Pagination(props: PaginationProps) {
   const page = stateValue(() => props.page, () => props.defaultPage, () => 1, page => props.onPageChange?.({ page }));
-  // The draft is seeded once here; the effect below resets it whenever the committed page changes.
   const [draft, setDraft] = createSignal(untrack(() => String(page.read())));
   const [submitted, setSubmitted] = createSignal(false);
   const narrow = narrowViewport();
@@ -16,7 +15,6 @@ export function Pagination(props: PaginationProps) {
   const [appendRequest,setAppendRequest]=createSignal<AppendRequest>();
   let appendObserver:MutationObserver|undefined;
   const cancelAppend=()=>{appendObserver?.disconnect();appendObserver=undefined;setAppendRequest(undefined);};
-  // A disposed pagination drops its pending append request; queued focus work checks this flag.
   let disposed=false;
   onSettled(()=>()=>{disposed=true;appendObserver?.disconnect();appendObserver=undefined;});
   createEffect(()=>{const ticket=appendRequest(),more=props.loadMore;return {ticket,more:more&&{total:more.total,shown:more.shown,pending:more.pending}};},({ticket,more})=>{
@@ -31,7 +29,6 @@ export function Pagination(props: PaginationProps) {
   const invalid = () => !/^\d+$/.test(draft()) || !Number.isSafeInteger(Number(draft())) || Number(draft()) < 1 || Number(draft()) > props.pageCount;
   createEffect(page.read, value => { setDraft(String(value)); setSubmitted(false); });
   resetField(() => root, () => { setDraft(String(page.read())); setSubmitted(false); });
-  // Local writes settle before the host hears about the request, as Solid 1 applied them synchronously.
   const go = () => { setSubmitted(true); flush(); if (!invalid()) page.request(Number(draft())); };
   const request = (number: number, event: MouseEvent) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;

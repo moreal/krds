@@ -26,7 +26,6 @@ const input = () => page.getByRole('textbox', { name: 'Delayed date', exact: tru
 const canonical = () => page.locator('input[type="hidden"][name="visit"]');
 const open = async accept => {
     await page.goto(`${server.origin}/fix1.html`, { waitUntil: 'networkidle' });
-    // A native listener after the adapter observes real cancellation and prevents navigation.
     await page.evaluate(() => {
         window.__fix1Submissions = [];
         document.getElementById('delayed-date-form').addEventListener('submit', event => {

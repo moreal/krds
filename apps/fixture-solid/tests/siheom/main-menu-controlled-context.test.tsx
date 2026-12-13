@@ -18,7 +18,6 @@ for (const nextRoot of [null, 'x']) for (const outsideFocus of [false, true]) te
   const outside = host.querySelector<HTMLInputElement>('input')!;
   (outsideFocus ? outside : route).focus(); await flush();
   expect(events).toEqual(outsideFocus ? [{ id: null }] : []);
-  // A rejected outside-focus request retains the committed deep context.
   expect(route.getClientRects().length).toBeGreaterThan(0);
   events.length = 0;
   setExpanded(nextRoot); await flush();
@@ -26,7 +25,6 @@ for (const nextRoot of [null, 'x']) for (const outsideFocus of [false, true]) te
   expect(document.activeElement).toBe(outsideFocus ? outside : trigger('Root A'));
   expect(events).toEqual([]);
   if (nextRoot === 'x') expect(host.querySelector('a[href="#sibling"]')!.getClientRects().length).toBeGreaterThan(0);
-  // Returning to the old root must not resurrect its stale deep frame.
   setExpanded('a'); await flush();
   expect(host.querySelector('a[href="#deep"]')?.getClientRects().length ?? 0).toBe(0);
   expect(events).toEqual([]);

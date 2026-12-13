@@ -4,7 +4,6 @@ import { createSignal, Match, onCleanup, onSettled, Show, Switch } from 'solid-j
 import { Button, Calendar, DateInput, KrdsProvider, Modal, NativeSelect, Tabs } from '@unofficial-krds/solid';
 import type { ButtonProps, NativeSelectProps } from '@unofficial-krds/solid';
 import { createFixtureBridge } from '@unofficial-krds/test-contracts/driver';
-/** Production native Solid fixture; bridge data stays outside the public adapter. */
 export function FixtureApp(props: {
     componentId: string;
     caseId: string;

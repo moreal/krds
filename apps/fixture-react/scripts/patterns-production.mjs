@@ -1,7 +1,6 @@
 import {mkdtemp,cp,readdir,readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {join,relative} from 'node:path';
-/** Freeze before serving: other native owners may rebuild the normal output. */
 export async function freezeProduction(source,out,kind) {
  const directory=await mkdtemp(`/private/tmp/krds-t11-react-${kind}-`);
  await cp(source,directory,{recursive:true});

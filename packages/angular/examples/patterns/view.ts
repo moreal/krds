@@ -1,4 +1,3 @@
-/** Structural example inputs. No model, local driver, router or fixture protocol dependency. */
 export type Destination = 'overview'|'form'|'search'|'consent'|'accessibility'|'privacy';
 export type Field = 'title'|'category'|'detail';
 export type Category = 'all'|'guide'|'example'|'reference';

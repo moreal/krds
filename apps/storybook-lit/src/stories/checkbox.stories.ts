@@ -5,7 +5,6 @@ import { fullCatalogStoryCases, type FullCatalogStoryCase } from '@unofficial-kr
 import { registerKrdsElements } from '@unofficial-krds/lit';
 import { LocalState } from '../support/local-state.js';
 registerKrdsElements(customElements);
-/** Native Checkbox story host: local data, native slots and observable local results. */
 class CheckboxStory extends LitElement {
     static override properties = { recipe: { attribute: false } };
     declare recipe: FullCatalogStoryCase;

@@ -1,4 +1,3 @@
-/** Canonical missing-component RED gates, separate from infrastructure probes and stories. */
 import { expect, test } from 'vitest';
 import { assertions, createReactSiheom, given, query } from '@siheom/react';
 import { FixtureApp } from '../../src/FixtureApp';

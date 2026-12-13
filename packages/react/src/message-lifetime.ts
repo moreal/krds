@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-/** Visibility remains host owned. Each meaningful generation requests one timeout. */
 export function useMessageLifetime(signature: string | null, duration: number | null, onTimeout: (generation: number) => void) {
   const sequence = useRef(0);
   const previous = useRef<string | null>(null);

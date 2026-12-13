@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-/** Explicit recorder. Never imports historical logs as a new execution. */
 import {readFile,writeFile,mkdir,cp} from 'node:fs/promises';
 import {resolve,join,relative,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -17,7 +16,6 @@ export async function record({recipeName,framework,candidate,scopes,output,resul
  if(kind==='patterns'&&framework==='qwik'&&!artifactPath)throw new Error('Qwik requires --artifact for the owner-leased production root with server.mjs and dist/');
  let binding=kind==='ci'?null:candidateBinding(kind,candidate,scopes);await mkdir(dirname(destination),{recursive:true});await mkdir(destination);let artifact;if(artifactPath){artifact=relative(root,join(destination,'inputs/fixture'));await cp(resolve(root,artifactPath),resolve(root,artifact),{recursive:true});}
  const before=await inventory(root,sourceRoots(kind));if(kind==='ci')binding={bindingMode:'source-before/outputs-after',sourceCommit:candidate?.sourceCommit,lockfileSha256:candidate?.lockfileSha256,sourceInventorySha256:before.sha256};const artifactRoots=kind==='patterns'?patternArtifactRoots(framework,artifact):kind==='documentation'?['apps/docs/dist','apps/docs/public']:[];const artifactsBefore=artifactRoots.length?await inventory(root,artifactRoots,{outputs:true}):null;
- // The command is an enumerated native recipe, never shell text from an evidence file.
  const environment={...(kind==='patterns'?patternEnvironment(root,framework,destination,artifact):producerEnvironment(root,recipeName,framework)),...(recipeName==='docs-browser'?{KRDS_RELEASE_DOCS_SERVED:join(destination,'served-docs.json'),KRDS_RELEASE_DOCS_OUTPUT:join(destination,'native-output')}:{})};
  const producerState=kind==='ci'?await prepareCIOutputs(root,recipeName,destination):kind==='patterns'?await preparePatternOutputs(root,framework,destination,artifact):null;
  const ci=process.env.GITHUB_ACTIONS==='true'?{provider:'github-actions',runId:process.env.GITHUB_RUN_ID,attempt:process.env.GITHUB_RUN_ATTEMPT,workflow:process.env.GITHUB_WORKFLOW,sourceSha:process.env.GITHUB_SHA}:null;

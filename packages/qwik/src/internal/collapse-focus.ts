@@ -1,4 +1,3 @@
-/** Remember the real focused descendant before the browser blurs a hidden branch. */
 export function observeCollapseFocus(root:HTMLElement,part:'panel'|'submenu'){
  const doc=root.ownerDocument;let focused:HTMLElement|undefined;
  const focus=(event:FocusEvent)=>{const target=event.target as HTMLElement;if(root.contains(target))focused=target;else if(target!==doc.body)focused=undefined;};

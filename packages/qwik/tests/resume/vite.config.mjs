@@ -2,7 +2,6 @@ import { defineConfig } from 'vite';
 import { qwikVite } from '@builder.io/qwik/optimizer';
 import { resolve } from 'node:path';
 
-// Package-local production SSR + client build of the resumability fixtures (outputs go to a caller-provided temporary directory).
 const out = process.env.KRDS_QWIK_RESUME_OUT;
 if (!out) throw new Error('KRDS_QWIK_RESUME_OUT is required');
 export default defineConfig({

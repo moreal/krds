@@ -6,8 +6,6 @@ import {selectOptions} from '../testing/selection.mjs';
 import {pauseClockNow} from '../testing/catalog-timing.mjs';
 import {catalogObservationCases,assertCatalogCaseSupported,observeCatalogCase} from '../testing/catalog-observations.mjs';
 
-// These intentionally plain DOM specimens inspect observer strength only.
-// They are not native implementations and award zero catalog/native coverage.
 process.env.PLAYWRIGHT_BROWSERS_PATH??=browserPath;
 const manifest=JSON.parse(await readFile(new URL('../../catalog/full-catalog-scenarios.json',import.meta.url),'utf8'));
 const fixture=id=>manifest.cases.find(item=>item.componentId===id&&item.caseId==='outcome-01');

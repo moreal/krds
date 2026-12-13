@@ -33,5 +33,4 @@ export type PatternAction =
   | { type: 'resolve'; requestId: number; ok: boolean };
 export type PatternEffect = { type: 'focus'; targetId: string } | { type: 'request'; operation: 'submit-form' | 'search' | 'confirm-consent'; requestId: number; payload: RequestPayload };
 export interface TransitionResult<S extends PatternState = PatternState> { state: S; effects: PatternEffect[] }
-/** Existing FixtureBridge.setState envelope; consumed only by native example hosts. */
 export interface PatternFixtureCommand { sequence: number; command: 'settle'; ok?: boolean }

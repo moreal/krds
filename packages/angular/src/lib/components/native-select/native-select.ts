@@ -108,7 +108,6 @@ export class NativeSelect implements OnInit, OnChanges, OnDestroy, ControlValueA
         if (this.forms || this.value === undefined) { this.absent.set(false); this.local.set(next); }
         this.onChange(next);
         this.valueChange.emit({ value: next });
-        // Controlled owners re-render next; afterEveryRender reconciles.
         if (this.forms || this.value === undefined)
             this.sync();
     }

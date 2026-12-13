@@ -1,5 +1,4 @@
 import type {HelpPlacement} from '@unofficial-krds/contracts';
-/** Browser-only resources; no timers or observers enter paused serialization. */
 const leaves=new WeakMap<HTMLElement,ReturnType<typeof setTimeout>>();
 export function cancelPopupLeave(root:HTMLElement|undefined){if(!root)return;const timer=leaves.get(root);if(timer!==undefined)clearTimeout(timer);leaves.delete(root);}
 export function schedulePopupLeave(root:HTMLElement|undefined,close:()=>unknown){if(!root)return;cancelPopupLeave(root);const timer=setTimeout(()=>{if(leaves.get(root)!==timer)return;leaves.delete(root);if(root.isConnected)void close();},100);leaves.set(root,timer);}

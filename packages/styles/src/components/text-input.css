@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen component.css lines 9203–9419; semantic guidance: specs/components/text-input.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen component.css lines 9203–9419. */
 /* Frozen 8725–8747 (.form-group): column, gap-3, subtle regular-weight label. */
 [data-krds-component="text-input"][data-krds-part="root"] { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--krds-gap-3); inline-size: 100%; }
 [data-krds-component="text-input"][data-krds-part="label"] { inline-size: 100%; color: var(--krds-light-color-text-subtle); font-weight: 400; }

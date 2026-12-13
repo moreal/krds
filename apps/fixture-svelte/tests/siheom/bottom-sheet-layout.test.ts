@@ -8,7 +8,6 @@ test('BottomSheet: open sheet anchors to the viewport bottom with a clickable cl
  const changed=vi.fn(),host=document.createElement('div');document.body.append(host);
  const app=mount(BottomSheet,{target:host,props:{title:'지역 선택',description:'예제 지역을 선택하세요',defaultOpen:true,onOpenChange:changed}});
  cleanup.push(async()=>{await unmount(app);host.remove();});await tick();
- // The sheet composes the public Modal: the Modal content is the fixed bottom-anchored surface.
  const content=host.querySelector<HTMLElement>('[data-krds-component="modal"][data-krds-part="content"]:has([data-krds-component="bottom-sheet"][data-krds-part="root"])')!;
  const close=host.querySelector<HTMLButtonElement>('[data-krds-component="bottom-sheet"][data-krds-part="close"]')!;
  expect(content).not.toBeNull();expect(close).not.toBeNull();

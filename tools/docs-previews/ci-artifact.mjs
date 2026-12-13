@@ -1,11 +1,4 @@
 #!/usr/bin/env node
-/**
- * CI hand-off for one native preview artifact.
- * stage:   validate the fresh dist/docs-preview, copy only manifest-allowlisted files
- *          plus the manifest into an empty directory, and record its revision.
- * restore: in the assembly job, accept only an exact same-revision artifact and
- *          replace solely apps/fixture-<framework>/dist/docs-preview.
- */
 import { existsSync, lstatSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,7 +21,6 @@ function listFiles(directory) {
 }
 function checkFramework(framework) { if (!frameworks.includes(framework)) throw new Error(`Unknown framework: ${framework}`); }
 function checkRevision(revision) { if (!/^[0-9a-f]{40}$/.test(revision ?? '')) throw new Error('A full 40-hex source revision is required'); }
-/** Exact allowlisted copy; validator receives (manifest, outputDir, framework). */
 export async function stage({ root = process.cwd(), framework, out, revision, validate = defaultValidate }) {
  checkFramework(framework); checkRevision(revision);
  const outputDir = resolve(root, outputOf(framework));
@@ -72,7 +64,6 @@ export function restore({ root = process.cwd(), framework, from, revision }) {
  });
  const destination = resolve(root, outputOf(framework));
  if (existsSync(destination) && lstatSync(destination).isSymbolicLink()) throw new Error(`${framework}: docs-preview destination is a symlink`);
- // Only this framework's preview subtree is replaced; ordinary fixture dist output is untouched.
  rmSync(destination, { recursive: true, force: true });
  for (const [path, bytes] of [...copies, ['artifact-manifest.json', manifestBytes]]) {
   mkdirSync(dirname(resolve(destination, path)), { recursive: true });
@@ -88,9 +79,7 @@ async function defaultValidate(manifest, outputDir, framework, root) {
  const loaded = loadDefinitions({ root });
  const definitions = { schemaVersion: 1, demos: loaded.demos.filter(demo => demo.framework === framework) };
  validateArtifact(manifest, definitions, { root, outputDir });
- // Same reference policy as assemble(): acceptance-derived intentionally absent URLs are tolerated.
  validateFrameworkReferences(manifest, outputDir, { framework, definitions, acceptance: loadAcceptance(root) });
- // Rights failures surface in the matrix job instead of after every worker finishes.
  nativePreviewInventory({ root, frameworks: [framework], manifests: { [framework]: manifest } });
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

@@ -6,7 +6,6 @@ export type TagProps = TagContract;
 export function Tag(props: TagProps) {
   const items = keyedItems(() => props.items);
   const uid = createUniqueId();
-  // One-time seed: the effect below keeps the roving stop on an eligible item afterwards.
   const [active, setActive] = createSignal(untrack(() => props.items.find(item => !item.disabled)?.id));
   let list!: HTMLUListElement; onSettled(()=>{const entry=(event:KeyboardEvent)=>{if(event.key==='Tab'&&!list.contains(event.target as Node))setActive(props.items.find(item=>!item.disabled)?.id);};document.addEventListener('keydown',entry,true);return ()=>document.removeEventListener('keydown',entry,true);});
   let pending: { id: string; order: string[] } | undefined;

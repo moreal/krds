@@ -18,8 +18,6 @@ const write = async (directory, path, bytes) => {
 
 async function fixture() {
   const directory = await mkdtemp(resolve(tmpdir(), 'krds-docs-artifacts-'));
-  // Synthetic generator inputs isolate this regression from all native producers.
-  // They are test data, never native compiler/coverage acceptance evidence.
   const source = 'export const example = 1;\n';
   const declaration = 'export declare const example: 1;\n';
   const official = '<p>Synthetic reference-only test source</p>';
@@ -125,8 +123,6 @@ test('checkpoint rejects current-candidate or publication-authorized scope', asy
   const declarationPath = 'apps/docs/public/sources/packages/fixture/dist/index.d.ts.txt';
   const frozenDeclaration = await readFile(resolve(directory, declarationPath));
   for (const field of ['currentCandidate', 'publicationAuthorized']) {
-    // Each negative generation may recreate public/sources before rejecting its
-    // artifact scope, so restore this independent case's immutable fixture input.
     await write(directory, declarationPath, frozenDeclaration);
     await write(directory, path, JSON.stringify({ ...original, [field]: true }));
     const result = generate(directory);

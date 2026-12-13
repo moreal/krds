@@ -20,7 +20,6 @@ test('Escape collapses every expanded level at once and focuses the first-level 
   };
   await vi.waitFor(() => { fixture.detectChanges(); expect(root.querySelector('nav')?.getAttribute('data-krds-layout')).toBe('desktop'); });
   await open('Services'); await open('Civil');
-  // The third level opens a drill-down context two steps below the first-level trigger.
   await open('Issue');
   let leaf!: HTMLAnchorElement;
   await vi.waitFor(() => { fixture.detectChanges(); leaf = root.querySelector<HTMLAnchorElement>('a[href="#copy"]')!; expect(leaf).not.toBeNull(); expect(leaf.closest('[hidden]')).toBeNull(); });
@@ -32,7 +31,6 @@ test('Escape collapses every expanded level at once and focuses the first-level 
     expect(document.activeElement).toBe(button('Services'));
   });
   expect(requests).toEqual([null]);
-  // Reopening starts from the first level again; the lower levels did not stay expanded.
   await open('Services');
   await vi.waitFor(() => { fixture.detectChanges(); expect(button('Civil')?.getAttribute('aria-expanded')).toBe('false'); });
 });

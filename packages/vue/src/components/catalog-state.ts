@@ -1,6 +1,5 @@
 import { computed, ref, watchEffect, onMounted, onUnmounted, nextTick, type Ref } from 'vue';
 import { canFocus, focusables, restore } from './modal/stack';
-/** State ownership only. Rendering remains in each native SFC. */
 export function useOwned<T>(read: () => T | undefined, defaultRead: () => T | undefined, fallback: T, notify: (value: T) => void) {
     const controlled = read() !== undefined;
     const initial = defaultRead() ?? fallback;
@@ -61,7 +60,6 @@ export function focusDestination(id: string) { const target = document.getElemen
     target.removeAttribute('tabindex');
 else
     target.setAttribute('tabindex', old); }
-/** A Stop transaction resolves the actual remaining modal before an outside destination. */
 export function restoreStop(startId: string, fallbackId?: string, opener?: HTMLElement | null) {
     const dialogs = Array.from(document.querySelectorAll<HTMLElement>('[role="dialog"][aria-modal="true"]')).filter(el => el.isConnected && !el.closest('[inert],[hidden]') && el.getClientRects().length);
     const modal = dialogs.at(-1);

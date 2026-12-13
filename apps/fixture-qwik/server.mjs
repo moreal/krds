@@ -3,7 +3,6 @@ import {readFile,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {extname,join,relative,resolve,sep} from 'node:path';
 
-/** Request-time SSR of the production optimizer output, using the built library. */
 export async function startProductionSsr() {
  const directory=resolve(import.meta.dirname,'dist');
  const {render,patternRouteForUrl}=await import('./dist/server/entry.ssr.js');

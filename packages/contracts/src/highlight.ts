@@ -1,4 +1,3 @@
-/** Plain-text match splitting for highlighted list text. No RegExp is built from terms. */
 export interface HighlightSegment { text: string; match: boolean; }
 const clusters = (text: string): string[] => typeof Intl.Segmenter === 'function' ? Array.from(new Intl.Segmenter(undefined, {granularity: 'grapheme'}).segment(text), part => part.segment) : Array.from(text);
 export function highlightSegments(text: string, terms?: readonly string[] | null, locale = 'ko-KR'): HighlightSegment[] {

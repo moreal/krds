@@ -1,5 +1,4 @@
 import type { ReactiveController, LitElement } from 'lit';
-/** One rendered host-owned generation, with pauseable remaining exposure. No internal queue. */
 export class ExposureController implements ReactiveController {
     generation = 0;
     private key = '';

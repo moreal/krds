@@ -27,6 +27,13 @@ test('typed demo block and page-scoped validated source join are explicit',async
  assert.deepEqual(page.headings.map(heading=>heading.id),page.blocks.filter(block=>block.type==='heading').map(block=>block.id));
  assert.equal(page.blocks[2].type,'demo');assert.equal(new Set(page.headings.map(heading=>heading.id)).size,page.headings.length);
 });
+test('pages carry what the demo shell uses, not the build identity of every framework',async()=>{
+ const pages=JSON.parse(await readFile(new URL('../src/generated/pages.json',import.meta.url))).filter(page=>page.demos?.length);
+ assert.ok(pages.length>=54);
+ for(const page of pages)for(const demo of page.demos){assert.equal(Object.hasOwn(demo,'artifactSha256'),false,`${page.sourcePath} ${demo.framework}`);for(const key of ['framework','componentId','exampleId','entryUrl','sources','files'])assert.ok(Object.hasOwn(demo,key),key);}
+ const registry=JSON.parse(await readFile(new URL('../public/demo-registry.json',import.meta.url)));
+ assert.ok(registry.length&&registry.every(row=>/^[0-9a-f]{64}$/.test(row.artifactSha256)));
+});
 test('both selectors share allowlisted URL updates and retain fragments',async()=>{
  const source=await readFile(new URL('../src/components/NativeDemo.tsx',import.meta.url),'utf8');
  assert.match(source,/change\(selected\(\)\.framework,value\)/);
@@ -36,7 +43,6 @@ test('both selectors share allowlisted URL updates and retain fragments',async()
  url.searchParams.set('framework',next.framework);url.searchParams.set('example',next.exampleId);
  assert.equal(url.hash,'#api');assert.equal(resolveDemoSelection({records,query:url.search}).exampleId,'secondary');
 });
-// Task 7 runner planning: coverage is enforced without filters and no empty/missing suite passes.
 import { parseArgs, coverage, planRows, verdict, frameworks, FORMS, OVERLAY, QWIK_QRL } from './native-previews/plan.mjs';
 const acceptanceDoc=JSON.parse(await readFile(new URL('../demo-acceptance.json',import.meta.url)));
 const families=acceptanceDoc.items.map(i=>i.componentId);
@@ -169,7 +175,6 @@ test('runner order and hooks: full-file toggle after baselines, registry floor i
  assert.match(visual,/acceptance: acceptance\?\.get\(entry\.acceptanceId\)/);
  assert.doesNotMatch(scenarios,/endsWith\(state\.src\)/,'no fixed loaded-image path');
 });
-// Result reuse: a passed unit is reused only while everything it read is byte-identical.
 import { fingerprint, openLedger, reusable, remember, closeLedger } from './native-previews/reuse.mjs';
 import { serve, TRACE_HEADER } from './native-previews/server.mjs';
 import { mkdtemp, mkdir, writeFile as writeFileReuse, rm } from 'node:fs/promises';

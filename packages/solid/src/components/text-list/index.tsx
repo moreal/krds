@@ -15,7 +15,6 @@ export function TextList(props: TextListProps) {
     };
     visit(props.items, 1);
   };
-  // Configuration errors throw from render(); the effect keeps checking later changes.
   validateConfiguration(validate);
   function Items(p: { items: readonly TextListItem[]; level: number }) {
     const contents = () => <For each={p.items}>{item => <li role="listitem" {...owned('text-list', 'item', `level-${p.level}`)}>

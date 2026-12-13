@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen component.css lines 5186–5694; semantic guidance: specs/components/footer.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen component.css lines 5186–5694. */
 /* Frozen 5275–5298: column stack, 4.0rem gap and 4.0/2.4rem block padding on PC; 2.4rem gap and 2.4/1.6rem padding below 1024px.
  * The renderers emit the parts flat, so a two-column grid stands in for the official .f-cnt and .f-btm-text rows. */
 [data-krds-component="footer"][data-krds-part="root"] { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto); align-items: start; row-gap: var(--krds-gap-9); column-gap: 0; padding: var(--krds-padding-10) var(--krds-padding-8) var(--krds-padding-8); background: var(--krds-light-color-surface-gray-subtler); color: var(--krds-light-color-text-basic); }
@@ -13,7 +12,6 @@
 /* Frozen 5510–5560 .f-btm, .f-btm-text and .f-menu: divider, then policy links and the copyright on one row. */
 [data-krds-component="footer"][data-krds-part="policies"] { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--krds-gap-3); margin: 0; padding: var(--krds-padding-6) 0 0; list-style: none; border-block-start: var(--krds-number-1) solid var(--krds-light-color-divider-gray-light); }
 [data-krds-component="footer"][data-krds-part="copyright"] { grid-column: 2; align-self: stretch; display: flex; align-items: center; justify-content: flex-end; margin: 0; padding-block-start: var(--krds-padding-6); border-block-start: var(--krds-number-1) solid var(--krds-light-color-divider-gray-light); color: var(--krds-light-color-text-subtle); font-size: var(--krds-pc-font-size-body-small); }
-/* Renderers that emit the privacy link beside the policy list keep it on its own full row. */
 [data-krds-component="footer"][data-krds-part="root"] > [data-krds-component="footer"][data-krds-part="privacy-link"] { grid-column: 1 / -1; justify-self: start; }
 [data-krds-component="footer"][data-krds-part="identifier"] { grid-column: 1 / -1; }
 /* Frozen 365–405 .krds-btn.text.medium, as used by the footer link and menu anchors. */
@@ -21,7 +19,6 @@
 [data-krds-component="footer"][data-krds-part="utilities"] a:hover, [data-krds-component="footer"][data-krds-part="policies"] a:hover, [data-krds-component="footer"][data-krds-part="privacy-link"]:hover { background: var(--krds-light-color-button-text-fill-hover); }
 [data-krds-component="footer"][data-krds-part="utilities"] a:active, [data-krds-component="footer"][data-krds-part="policies"] a:active, [data-krds-component="footer"][data-krds-part="privacy-link"]:active { background: var(--krds-light-color-button-text-fill-pressed); }
 [data-krds-component="footer"][data-krds-part="privacy-link"] { color: var(--krds-light-color-text-primary); font-weight: 700; }
-/* Contact links read as footer text. */
 [data-krds-component="footer"][data-krds-part="root"] a:not([data-krds-part="privacy-link"]) { color: inherit; }
 @media (max-width: 1023px) { [data-krds-component="footer"][data-krds-part="root"] { row-gap: var(--krds-gap-7); padding: var(--krds-padding-8) var(--krds-padding-6); } [data-krds-component="footer"][data-krds-part="utilities"] { margin-inline-start: var(--krds-gap-5); } }
 @media (max-width: 767px) {

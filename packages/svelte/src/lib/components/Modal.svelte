@@ -8,7 +8,6 @@ import { openModalDialog, modalDialogKeydown, modalOutsidePress } from './modal-
 const provider = context();
 let { open, defaultOpen, onOpenChange, onDismissReason, title, titleId, descriptionId, trigger, id = generatedId, description, children, actions, closeOnOutsideClick = false, showCloseButton = true, closeLabel, initialFocusId, returnFocusId, locale }: ModalProps = $props();
 const ownership=controlOwnership(()=>open,untrack(()=>defaultOpen),'Modal');
-// Only the Modal composed by the surface that owns this exact title id yields its visible heading (BottomSheet).
 const ownedHeading=untrack(()=>titleId!=null&&getContext<string|undefined>(modalOwnedHeadingKey)===titleId);
 let local = $state(untrack(() => defaultOpen ?? false));
 let actual = $derived(ownership.read() === undefined ? local : open!);

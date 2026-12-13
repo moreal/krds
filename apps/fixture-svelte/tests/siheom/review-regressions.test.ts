@@ -62,7 +62,7 @@ test('R1 unchanged reordered range permits native submit without a value request
     const submissions: { blocked: boolean; values: [string, FormDataEntryValue][] }[] = [];
     form.addEventListener('submit', event => {
         submissions.push({ blocked: event.defaultPrevented, values: Array.from(new FormData(form).entries()) });
-        event.preventDefault(); // Stop test navigation after observing the adapter's decision.
+        event.preventDefault();
     });
     await userEvent.click(submit);
     expect(submissions).toEqual([{ blocked: false, values: [

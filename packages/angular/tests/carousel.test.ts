@@ -22,7 +22,6 @@ async function mount(inputs: Record<string, unknown>) {
   return { host, changes, settle };
 }
 const slides = (host: ParentNode) => [...host.querySelectorAll<HTMLElement>('[data-krds-component="carousel"][data-krds-part="slide"]')];
-// 'on' = rendered and reachable; 'off' = hidden and inert; anything else leaks a half-hidden slide.
 const exposure = (host: ParentNode) => slides(host).map(slide => !slide.hidden && !slide.inert && slide.getClientRects().length > 0 ? 'on' : slide.hidden && slide.inert ? 'off' : 'partial');
 const position = (host: ParentNode) => host.querySelector('[data-krds-part="indicator"][aria-current="true"]')?.textContent;
 

@@ -66,7 +66,6 @@ export function CoachMark({ steps, boundaries, stepId, defaultStepId, onStepChan
                     const accepted=await latest.current.onTargetAction?.({stepId:step.id,targetId:step.targetId});
                     if(accepted&&validSession(token)&&target?.isConnected){const next=steps[index+1];if(next)requestStep(next.id,'target-action');else stop('finish');}
                 }catch{
-                    // A rejected host verification never completes a task.
                 }finally{if(validSession(token)){pending.current=false;setWaiting(false);}}
             },0);
         };

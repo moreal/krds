@@ -27,7 +27,6 @@ export type CalendarProps = CalendarBaseProps & (DateModeProps extends infer P ?
 export function Calendar(props: CalendarProps): JSX.Element {
   const environment = useKrdsEnvironment();
   const native = omit(props, 'mode','value','defaultValue','onValueChange','onConfirm','onCancel','label','min','max','disabled','required','locale','translations','referenceDate','today','id','class','style','dir','aria-label','aria-labelledby','ref');
-  // The date mode, the controlled mode, the explicit id and the initial value are fixed at creation, by contract.
   const { range, controlled, explicitId } = untrack(() => {
     if (!props.label && !props['aria-label'] && !props['aria-labelledby']) throw new TypeError('Calendar requires an accessible label.');
     const range = props.mode === 'range';
@@ -36,7 +35,6 @@ export function Calendar(props: CalendarProps): JSX.Element {
     if (controlled && props.defaultValue !== undefined) throw new TypeError('value and defaultValue are mutually exclusive.');
     return { range, controlled, explicitId: props.id };
   });
-  // Configuration errors throw from render() with their own type; a memo read would wrap them.
   const validConfig = () => dateConfig(props);
   const config = createMemo(validConfig);
   const initial = untrack(() => { const bounds = validConfig(); return copyValue(validateValue(props.value !== undefined ? props.value : props.defaultValue ?? emptyValue(range), range, bounds.min, bounds.max)); });
@@ -51,7 +49,6 @@ export function Calendar(props: CalendarProps): JSX.Element {
     return `${(target < config().min ? config().min : target > config().max ? config().max : target).slice(0,7)}-01`;
   };
   const [month, setMonth] = createSignal(untrack(() => initialMonth(initial)));
-  // Only a committed change resets the draft; the month is derived once from the current bounds.
   createEffect(committed, value => { setDraft(copyValue(value)); setMonth(untrack(() => initialMonth(value))); }, { defer: true });
   const validTranslations = () => {
     const locale = props.locale ?? environment.locale();
@@ -97,7 +94,6 @@ export function Calendar(props: CalendarProps): JSX.Element {
   const labelledby = () => props['aria-labelledby'] === undefined || props['aria-labelledby'] === false ? (props.label ? `${id}-label` : undefined) : props['aria-labelledby'];
   function focusDate(date: string) {
     setMonth(`${date.slice(0,7)}-01`);
-    // Render the target month before the focus request runs.
     flush();
     queueMicrotask(() => root?.querySelector<HTMLButtonElement>(`[data-date="${date}"]`)?.focus());
   }
@@ -143,12 +139,10 @@ export function Calendar(props: CalendarProps): JSX.Element {
     if (!canConfirm()) return;
     const value = copyValue(draft());
     if (!sameValue(value,committed())) {
-      // Settle the accepted local value before the host hears about it, as Solid 1 did synchronously.
       if (!controlled) { setInternal(copyValue(value)); flush(); }
       notifyValue(props,value);
     }
     (props.onConfirm as ((detail:ValueChangeDetails<DateValue>)=>void)|undefined)?.({ value:copyValue(value) });
-    // Apply the host's answer first: a declined request restores the committed selection.
     if (controlled) { flush(); setDraft(copyValue(committed())); setMonth(initialMonth(committed())); }
   }
   const attr = (part:string, state='') => ({ 'data-krds-component':'calendar', 'data-krds-part':part, 'data-krds-state':state });

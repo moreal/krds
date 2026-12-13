@@ -1,4 +1,3 @@
-/** Actual @siheom/vue rendering; default adapter input is synthetic user-event. */
 import { expect, test } from 'vitest';
 import { page } from 'vitest/browser';
 import { cleanup } from '@testing-library/vue';

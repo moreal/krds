@@ -6,21 +6,17 @@ import { dirname, relative, resolve } from 'node:path';
 import { exercise, observe, needsClock } from './scenarios.mjs';
 import { ensureDeep } from './deep.mjs';
 import { TRACE_HEADER } from './server.mjs';
-/** Context options that mark every request of a unit, so the preview server can trace what the unit read. */
 export const traced = unit => unit ? { extraHTTPHeaders: { [TRACE_HEADER]: unit } } : {};
 export const scenarioKey = entry => entry.exampleId === 'default' ? entry.componentId : `${entry.componentId}/${entry.exampleId}`;
 
 export const READY = '미리보기가 준비되었습니다.';
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const RESET = '초기화';
-// Acceptance outcomes that are invariants: critical-alert cannot be dismissed; header keeps its order while scrolling.
 const invariant = new Set(['critical-alert', 'header']);
 const benignFailure = text => /ERR_ABORTED|cancelled|Load request cancelled|interrupted/i.test(text ?? '');
-// Stable renderer markers inside normalized module IDs; a preview carrying another family's renderer fails.
 const renderers = { react: /node_modules\/\.store\/react-dom-/, svelte: /node_modules\/\.store\/svelte-(npm|virtual)-/, vue: /node_modules\/\.store\/@vue-runtime-dom-/, angular: /node_modules\/\.store\/@angular-core-/, lit: /node_modules\/\.store\/lit-html-/, qwik: /node_modules\/\.store\/(@qwik\.dev-core|@builder\.io-qwik)-/, solid: /node_modules\/\.store\/solid-js-npm-/ };
 const packageDirs = ['react', 'solid', 'svelte', 'vue', 'angular', 'lit', 'qwik'];
 
-/** Attach collectors to a page: console/page errors and every request with its final state. */
 export function instrument(page) {
   const log = { console: [], pageErrors: [], requests: [] };
   page.on('console', m => { if (m.type() === 'error') log.console.push({ text: m.text(), url: m.location()?.url ?? '' }); });
@@ -30,10 +26,7 @@ export function instrument(page) {
   page.on('requestfailed', r => { const x = log.requests.findLast(q => q.request === r); if (x) x.failure = r.failure()?.errorText ?? 'failed'; });
   return log;
 }
-/** Unexpected network: anything leaving /krds/ on the test origin, HTTP errors, failures, foreign previews, undeclared preview files. */
-/** The frame never sits below the registry minimum or the layout floor. */
 export const frameFloor = entry => Math.max(entry.minHeight ?? 0, entry.layout === 'overlay' ? 640 : 240);
-/** Expected source panel blocks: one per excerpt (exact range bytes, labelled) or the full file. */
 export function expectedSourceDisplay(source, bytes) {
   if (!source.excerpts?.length) return [{ text: bytes.toString() }];
   return source.excerpts.map((excerpt, index) => ({ label: `발췌 · 줄 ${excerpt.startLine}–${excerpt.endLine} · ${source.symbolOrBranch}`, text: bytes.subarray(source.ranges[index].start, source.ranges[index].end).toString() }));
@@ -44,7 +37,6 @@ export function unexpectedNetwork(log, { origin, framework, files, absent = [] }
     if (/^(data|blob|about):/.test(r.url)) continue;
     const u = new URL(r.url);
     if (u.origin !== origin || !u.pathname.startsWith('/krds/')) { bad.push(`external ${r.url}`); continue; }
-    // Registry-declared intentional absences (e.g. Qwik image's error-state specimen) may 404, and only those.
     if (absent.includes(u.pathname)) { if (r.status !== null && r.status !== 404) bad.push(`absent reference served ${r.status} ${r.url}`); continue; }
     if (r.status !== null && r.status >= 400) bad.push(`HTTP ${r.status} ${r.url}`);
     if (r.failure && !benignFailure(r.failure)) bad.push(`failed ${r.failure} ${r.url}`);
@@ -54,12 +46,10 @@ export function unexpectedNetwork(log, { origin, framework, files, absent = [] }
   }
   return bad;
 }
-/** Duplicate IDs per ID scope: the document and each open shadow root (IDs are scoped per tree). */
 export async function duplicateIds(target) {
   await ensureDeep(target);
   return target.evaluate(() => { const dup = new Set(); for (const root of window.__krdsDeep.roots()) { const seen = new Set(); for (const n of root.querySelectorAll('[id]')) { if (seen.has(n.id)) dup.add(n.id); seen.add(n.id); } } return [...dup]; });
 }
-/** Exact native identity: package/version agree with the manifest; the package and component modules are compiled in; no foreign renderer. */
 export function moduleIdentity(entry, manifest, families) {
   assert.equal(manifest.framework, entry.framework, 'manifest framework');
   assert.equal(manifest.identity.package, entry.package, 'native package');
@@ -71,8 +61,6 @@ export function moduleIdentity(entry, manifest, families) {
   const inPackage = id => new RegExp(`(^|[#/])(\\.\\./)*packages/${dir}/`).test(id);
   const own = ids.filter(inPackage);
   assert.ok(own.length, `no ${entry.package} module compiled into ${entry.framework} artifact`);
-  // A module belongs to the family whose kebab/Pascal name is the longest bounded match in its path
-  // (so `back-button.js` is not Button). Single-bundle packages (Qwik index, static parts) fall back to the bundle.
   const pascal = id => id.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join('');
   const bounded = (name, flags = '') => new RegExp(`(^|[/#_-])${name}([./_-]|$)`, flags);
   const familyOf = id => (families ?? [entry.componentId]).filter(f => bounded(f).test(id) || bounded(pascal(f), 'i').test(id)).sort((a, b) => b.length - a.length)[0];
@@ -95,10 +83,6 @@ async function waitReady(page, timeout = 20000) {
 }
 const stable = obs => JSON.stringify(obs);
 
-/**
- * One result row. Every assertion failure becomes a failed row with its error; a passing row
- * carries its observations, hashes, identity and screenshot paths.
- */
 export async function runRow({ browser, browserName, origin, entry, manifest, registryHash, acceptance, evidence, site, reasons, clipboard, unit }) {
   const row = { framework: entry.framework, componentId: entry.componentId, exampleId: entry.exampleId, status: 'failed', browser: browserName, reasons, registrySha256: registryHash, entryStatus: entry.status };
   const context = await browser.newContext({ viewport: { width: 1280, height: 1000 }, ...traced(unit), ...(clipboard ? { permissions: ['clipboard-read', 'clipboard-write'] } : {}) });
@@ -142,7 +126,6 @@ export async function runRow({ browser, browserName, origin, entry, manifest, re
     assert.match(token ?? '', /^[0-9a-f]{32}$/, 'runtime token');
     const height = parseFloat(await iframe.evaluate(n => n.style.height));
     assert.ok(height >= frameFloor(entry) && height <= 1200, `frame height ${height} (registry minHeight ${entry.minHeight})`);
-    // Selected source binding: registry ↔ manifest binding ↔ displayed bytes ↔ downloadable bytes.
     const example = entry.sources.find(s => s.role === 'example') ?? entry.sources[0];
     const bindings = manifest.bindings.filter(b => b.componentId === entry.componentId && b.exampleId === entry.exampleId);
     for (const s of entry.sources) {
@@ -157,7 +140,6 @@ export async function runRow({ browser, browserName, origin, entry, manifest, re
       if (s === example) row.sourceBytes = bytes;
     }
     assert.equal(await demo.locator('.native-demo-download a').getAttribute('href'), example.downloadUrl, 'shown source is the example file');
-    // Ranged example: excerpts (exact range bytes) by default, full file only behind "전체 파일 보기".
     const display = expectedSourceDisplay(example, row.sourceBytes);
     const source = demo.locator('.native-demo-source');
     assert.deepEqual(await source.locator('pre code').allTextContents(), display.map(d => d.text), 'displayed source equals selected bytes/excerpts');
@@ -171,7 +153,6 @@ export async function runRow({ browser, browserName, origin, entry, manifest, re
     const frameDup = await duplicateIds(frame), shellDup = await duplicateIds(page);
     assert.deepEqual(frameDup, [], 'duplicate IDs in preview'); assert.deepEqual(shellDup, [], 'duplicate IDs in shell');
     const media = await frame.evaluate(absent => window.__krdsDeep.all('img').filter(i => !absent.includes(new URL(i.src, location.href).pathname)).filter(i => !/error/.test(i.dataset.krdsState ?? '')).filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src), entry.absentReferences ?? []);
-    // Images the native component itself marks as its error state (Image's load-failure specimen) are exempt; their requests still face the network rules.
     assert.deepEqual(media, [], 'every preview image resolved');
     const beforeAction = Date.now();
     let changed = null;
@@ -179,12 +160,9 @@ export async function runRow({ browser, browserName, origin, entry, manifest, re
     if (!changed) { changed = await observe(frame); if (entry.classification === 'interactive') await shot('changed'); }
     row.action = changed;
     row.actionChanged = stable(changed) !== stable(row.initial);
-    // critical-alert's acceptance outcome is that the notice cannot be dismissed: its action proves invariance.
     if (entry.classification === 'interactive' && !invariant.has(entry.componentId)) assert.ok(row.actionChanged, 'interactive action must change observable state');
     if (entry.framework === 'qwik') row.qrlRequestsAfterAction = log.requests.filter(r => r.at >= beforeAction && r.url.includes('/krds/previews/qwik/')).map(r => new URL(r.url).pathname);
-    // Escape inside a native overlay is not hijacked by the shell.
     if (['modal', 'bottom-sheet'].includes(entry.componentId)) assert.equal(new URL(page.url()).searchParams.get('framework'), entry.framework);
-    // Reset: fresh token, same deterministic baseline.
     await demo.getByRole('button', { name: RESET }).click();
     await page.waitForFunction(old => { const f = document.querySelector('.native-demo iframe'); return f && f.getAttribute('src') !== old; }, src.href);
     await waitReady(page);
@@ -196,8 +174,6 @@ export async function runRow({ browser, browserName, origin, entry, manifest, re
     await shot('reset');
     assert.equal(stable(row.reset), stable(row.initial), 'reset returns to initial baseline');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no page overflow');
-    // The on-demand full file is checked last: activating a shell control moves page focus (and
-    // scroll) out of the frame, which must not precede the initial/reset baselines or scenarios.
     if (example.excerpts?.length) {
       await demo.getByRole('tab', { name: '코드', exact: true }).click();
       await source.getByRole('button', { name: '전체 파일 보기' }).click();

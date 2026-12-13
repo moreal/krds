@@ -33,7 +33,6 @@ test('modal close is a sized themed control without a base reset dependency', ()
   const narrowText = narrow.toString();
   assert.match(narrowText, /\[data-krds-part="close"\]\s*\{[^}]*inset-block-start: var\(--krds-gap-6\)[^}]*inset-inline-end: var\(--krds-gap-6\)/u);
   assert.match(narrowText, /\[data-krds-part="content"\]\s*\{[^}]*padding-block-start: calc\(var\(--krds-gap-6\)[^}]*size-height-7/u);
-  // The Modal-hosted BottomSheet surface resets the whole padding (it renders no Modal close), so the close-row reservation never applies to the sheet.
   const sheet = postcss.parse(read('./components/bottom-sheet.css')).nodes.find(node => node.type === 'rule' && node.selector.startsWith('[data-krds-component="modal"][data-krds-part="content"]:has('));
   assert.ok(sheet && sheet.type === 'rule');
   assert.ok(sheet.nodes.some(node => node.type === 'decl' && node.prop === 'padding'));
@@ -72,7 +71,6 @@ test('tutorial panel close, back and stop share the themed secondary button look
   assert.equal(declarations.color, 'var(--krds-light-color-text-primary)');
   assert.equal(declarations['min-block-size'], 'var(--krds-size-height-6)');
   assert.ok(declarations.border && declarations['border-radius'] && declarations.font);
-  // Each state rule must name all three parts itself; the tab/start/task-toggle rules already use these tokens, so a file-wide match would not prove the new rules.
   const ast = postcss.parse(css);
   const parts = ['close', 'back', 'stop'];
   const stateRule = suffix => ast.nodes.find(node => node.type === 'rule' && parts.every(part => node.selector.includes(`[data-krds-part="${part}"]${suffix}`)));
@@ -127,7 +125,6 @@ test('pilot parts and all 48 accepted shared contracts stay in sync', () => {
       assert.deepEqual(spec.presentation, presentation[name] ?? {}, name);
     } else {
       const text = read(`../../../specs/components/${name}.md`);
-      // Specs are written in Korean (파트:) since 2026-11-07; the English label is kept for historical snapshots.
       const line = text.match(/(?:Parts|파트): ([^\n]+)/u)?.[1]?.split(/[.;]/u)[0];
       const expected = [...(line ?? '').matchAll(/`([^`]+)`/gu)].map((match) => match[1]);
       assert.deepEqual(spec.parts, expected, name);
@@ -222,7 +219,6 @@ test('a selected tag shows a decorative leading check, not colour alone (KRDS co
   const decls = node => Object.fromEntries(node.nodes.filter(child => child.type === 'decl').map(child => [child.prop, child.value]));
   const coloured = rules.find(node => decls(node)['border-color'] === 'var(--krds-light-color-border-primary)');
   assert.ok(coloured, 'the selected item rule recolours the border');
-  // Every selector that draws the selected colours also draws the check, so no selected tag relies on colour alone.
   const checks = coloured.selectors.map(selector => `${selector}::before`);
   const check = rules.find(node => checks.every(selector => node.selectors.includes(selector)));
   assert.ok(check, `one rule draws ${checks.join(', ')}`);

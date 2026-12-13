@@ -55,7 +55,6 @@ import { Tag as SubpathTag } from '@unofficial-krds/solid/tag';
 import { StepIndicator as SubpathStepIndicator } from '@unofficial-krds/solid/step-indicator';
 import { TextInput as SubpathTextInput } from '@unofficial-krds/solid/text-input';
 
-// Explicit public bindings: real compiled package root and every native subpath.
 test('public root and button share the native Button export', () => { expect(typeof SubpathButton).toBe('function'); expect(Root.Button).toBe(SubpathButton); });
 test('public root and native-select share the native NativeSelect export', () => { expect(typeof SubpathNativeSelect).toBe('function'); expect(Root.NativeSelect).toBe(SubpathNativeSelect); });
 test('public root and modal share the native Modal export', () => { expect(typeof SubpathModal).toBe('function'); expect(Root.Modal).toBe(SubpathModal); });

@@ -62,7 +62,6 @@ class LitFixture extends LitElement {
 customElements.define('krds-lit-fixture', LitFixture);
 const componentId = decodeURIComponent(location.pathname.split('/')[2] ?? '');
 if (mountPatternFixture(location.pathname, new URLSearchParams(location.search).get('case'))) {
-    // This route is rendered by the explicit native service composition.
 }
 else if (componentId && !['button', 'native-select', 'modal', 'tabs', 'calendar', 'date-input'].includes(componentId))
     mountFullCatalog(componentId, new URLSearchParams(location.search).get('case') ?? '');

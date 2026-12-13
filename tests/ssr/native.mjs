@@ -22,8 +22,6 @@ if(framework==='vue')plugins.push((await import(pathToFileURL(require.resolve('@
 if(framework==='svelte')plugins.push((await import(pathToFileURL(require.resolve('@sveltejs/vite-plugin-svelte')))).svelte({configFile:false}));
 const directory=resolve(process.env.KRDS_SSR_OUTPUT??join(root,'test-results/t13/ssr',framework));await mkdir(directory,{recursive:true});
 const entries=join(import.meta.dirname,framework);
-// Test entries are owned centrally, while dependency resolution is owned by the
-// fixture workspace declaring the runtime/compiler. No renderer source alias.
 const resolveFixture={name:'krds-ssr-test-dependencies',enforce:'pre',async resolveId(source,importer,options){if(importer?.startsWith(entries)&&!source.startsWith('.')&&!source.startsWith('/')&&!source.startsWith('\0'))return this.resolve(source,join(workspace,'src','__t13_entry.ts'),{...options,skipSelf:true});}};
 for(const target of ['client','server']){
  const extension=['react','solid'].includes(framework)?'tsx':'ts';

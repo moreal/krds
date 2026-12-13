@@ -31,7 +31,6 @@ export const Modal = component$<ModalProps>((props) => {
     controlMode(props.open, props.defaultOpen, controlled);
     if (props.title == null || props.title === '')
         throw new TypeError('Modal requires a visible title');
-    // Only the Modal composed by the surface that owns this exact title id yields its visible heading.
     const ownedTitleId = useContext(ModalOwnedHeading, { titleId: undefined } as { titleId?: string }).titleId, ownedHeading = props.titleId != null && ownedTitleId === props.titleId;
     const initialOpen = props.open ?? props.defaultOpen ?? false;
     const internal = useSignal(props.defaultOpen ?? false), opened = useSignal(false);
@@ -44,8 +43,6 @@ export const Modal = component$<ModalProps>((props) => {
             internal.value = false;
         await props.onOpenChange$?.({ open: false });
     });
-    // Modal is the only widget that must eagerly establish document isolation while open.
-    // The noSerialize resource is reconstructed after SSR; semantic open state remains plain.
     useVisibleTask$(({ track, cleanup }) => {
         const open = track(() => isOpen.value);
         if (!open)

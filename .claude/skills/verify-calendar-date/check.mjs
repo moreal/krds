@@ -1,8 +1,4 @@
 #!/usr/bin/env node
-// Exhaustive check of packages/contracts/src/{date,calendar-date}.ts against the JavaScript engine's own
-// proleptic Gregorian calendar (Date in UTC). Runs the TypeScript source directly; no build output is read.
-//   node .claude/skills/verify-calendar-date/check.mjs            every property
-//   node .claude/skills/verify-calendar-date/check.mjs --mutants  prove each property can fail
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -24,7 +20,6 @@ const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : u
 const sourceFiles = ['date.ts', 'calendar-date.ts', 'types.ts'];
 const defaultSrc = `${root}/packages/contracts/src`;
 
-// Each mutant breaks one line of the real source. `caughtBy` is the property that must fail on it.
 const mutants = [
   { name: 'century years stay leap years', file: 'date.ts', caughtBy: 'strings',
     find: 'year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0)', replace: 'year % 4 === 0' },
@@ -55,7 +50,6 @@ if (args.includes('--mutants')) process.exit(runMutants());
 const src = resolve(option('--src') ?? defaultSrc);
 const only = option('--only');
 
-// The source imports './date.js' the way tsc expects. Map that to the .ts file next to it.
 registerHooks({
   resolve(specifier, context, next) {
     if (specifier.startsWith('.') && specifier.endsWith('.js') && context.parentURL?.endsWith('.ts')) {
@@ -69,7 +63,6 @@ process.removeAllListeners('warning');
 const { parseIsoDate, formatIsoDate, daysInMonth } = await import(pathToFileURL(`${src}/date.ts`).href);
 const { weekday, addDays, addMonths, calendarMonthGrid } = await import(pathToFileURL(`${src}/calendar-date.ts`).href);
 
-// Oracle: every day from 0001-01-01 through 9999-12-31 as the engine's Date sees it in UTC.
 const dayMs = 86400000;
 const epoch = new Date(0);
 epoch.setUTCFullYear(1, 0, 1);
@@ -77,7 +70,7 @@ const firstMs = epoch.getTime();
 epoch.setUTCFullYear(9999, 11, 31);
 const total = (epoch.getTime() - firstMs) / dayMs + 1;
 const years = new Uint16Array(total), monthsOf = new Uint8Array(total), daysOf = new Uint8Array(total), weekdays = new Uint8Array(total);
-const monthStart = new Int32Array(9999 * 12 + 1); // day index of the first day of each month, plus an end sentinel
+const monthStart = new Int32Array(9999 * 12 + 1);
 for (let index = 0; index < total; index++) {
   const date = new Date(firstMs + index * dayMs);
   years[index] = date.getUTCFullYear(); monthsOf[index] = date.getUTCMonth() + 1; daysOf[index] = date.getUTCDate(); weekdays[index] = date.getUTCDay();

@@ -1,4 +1,3 @@
-/** Test-only native renderer probe, never KRDS catalog coverage. */
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 @Component({
     selector: 'krds-native-probe', standalone: true,

@@ -20,7 +20,6 @@ before(()=>{
  for(const name of ['story-coverage','full-catalog-story-coverage']){const tracker=load(`catalog/${name}.json`);for(const row of tracker.entries){row.status='verified';row.evidencePaths=[`evidence/${row.framework}/stories.json`];}write(`catalog/${name}.json`,tracker);}
  const stories=[...load('catalog/story-cases.json').cases,...load('catalog/full-catalog-stories.json').cases];
  const cases=[...load('catalog/fixture-cases.json').cases,...load('catalog/full-catalog-scenarios.json').cases];
- // Synthetic complete evidence exists only in the disposable unit fixture, never in repository coverage.
  for(const item of catalog.components){
   const content=`Synthetic frozen test source ${item.id}`;const sha=createHash('sha256').update(content).digest('hex');
   item.source={...item.source,bytes:Buffer.byteLength(content),sha256:sha};

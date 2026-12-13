@@ -39,8 +39,6 @@ function findPath(items: readonly import('@unofficial-krds/contracts').Navigatio
     return [];
 }
 const path = computed(() => findPath(p.items, expanded.value.value));
-// Deeper data remains reachable through progressive context. Each displayed
-// tree contains at most the parent, its children and their children.
 const context = computed(() => {
     let items = p.items;
     let label: string | undefined;

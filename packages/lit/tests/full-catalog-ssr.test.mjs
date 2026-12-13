@@ -9,13 +9,12 @@ import * as library from '../dist/index.js';
 const manifest = JSON.parse(await readFile(new URL('../package.json', import.meta.url)));
 library.registerKrdsElements(customElements);
 for (const [id, props, text] of recipes) test(`native ${id} emits meaningful standalone declarative Shadow DOM`, () => {
-  // These are test-only native static templates. No generic renderer is exported from the package.
   const attributes = Object.keys(props).map(name => `.${name}=`);
   const opening = `<krds-${id} ${attributes.map((attribute, index) => `${attribute}__BIND_${index}__`).join(' ')}>`;
   const chunks = opening.split(/__BIND_\d+__/); chunks[chunks.length - 1] += `</krds-${id}>`;
   const strings = Object.assign(chunks, { raw: [...chunks] });
   const values = Object.values(props);
-  if (id === 'pagination') { strings[0] = strings[0].replace('>', ''); /* separate required host href mapping below */ }
+  if (id === 'pagination') { strings[0] = strings[0].replace('>', ''); }
   let output;
   if (id === 'pagination') output = [...render(html`<krds-pagination .pageCount=${3} .hrefForPage=${page => `#page-${page}`}></krds-pagination>`)].join('');
   else output = [...render({ _$litType$: 1, strings, values })].join('');

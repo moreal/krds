@@ -1,7 +1,6 @@
 import{$,component$,useSignal,Fragment}from'@builder.io/qwik';
 import*as K from'@unofficial-krds/qwik';
 const ReceivingBoundary=component$<{targetId:string;boundaryId:string}>(props=>{const visible=useSignal(true);return <>{visible.value&&<span id={props.boundaryId}><K.CoachMarkOutlet targetId={props.targetId}/></span>}<button type="button" onClick$={()=>visible.value=!visible.value}>수신 경계 전환</button></>;});
-/** Public native composition; controls intentionally exercise receiving-parent lifetimes. */
 export const SourceCoachContracts=component$<{caseId:string}>(props=>{
  const mounted=useSignal(true),open=useSignal(true),boundary=useSignal(true),target=useSignal(true),revision=useSignal(0),step=useSignal('a'),calls=useSignal('[]'),settled=useSignal(0),accept=useSignal(true),scheduled=useSignal(false);
  const change=$((detail:{id:string})=>{calls.value=JSON.stringify([...JSON.parse(calls.value),detail]);if(accept.value)step.value=detail.id;});

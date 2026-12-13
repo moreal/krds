@@ -1,5 +1,4 @@
-/* KRDS-derived: frozen HTML tab-bar navigation guidance; no tablist/panel semantics; semantic guidance: specs/components/tab-bar.md.
- * Native state, visibility, focus management and host effects remain renderer responsibilities. */
+/* KRDS-derived: frozen HTML tab-bar navigation guidance; no tablist/panel semantics. */
 [data-krds-component="tab-bar"][data-krds-part="root"] { position: fixed; inset-block-end: 0; inset-inline: 0; z-index: 50; background: var(--krds-light-color-background-white); border-block-start: var(--krds-number-1) solid var(--krds-light-color-divider-gray); padding-block-end: env(safe-area-inset-bottom, 0px); }
 [data-krds-component="tab-bar"][data-krds-part="list"] { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: stretch; margin: 0; padding: 0; list-style: none; }
 [data-krds-component="tab-bar"][data-krds-part="item"] { min-inline-size: 0; position: relative; }
@@ -13,6 +12,5 @@
  * adding a flex row. Full icon/label content and the independent focus ring stay visible. */
 
 @media (forced-colors: active) {
-  /* Reserve geometry without painting every noncurrent item as current. */
   [data-krds-component="tab-bar"][data-krds-part="link"]:not([aria-current]), [data-krds-component="tab-bar"][data-krds-part="menu-trigger"] { border-block-start-color: Canvas; }
 }

@@ -1,4 +1,3 @@
-/** Same-invocation output retention for the enumerated CI producers. */
 import {readFile,readdir,mkdir,writeFile,rm,stat} from 'node:fs/promises';
 import {resolve,join,relative,dirname,basename} from 'node:path';
 import {blocked,bytes,ref,readRef,inventory,hash,parseNativeRunner,parsePlaywright} from './producers.mjs';

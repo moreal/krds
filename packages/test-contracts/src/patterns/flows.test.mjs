@@ -3,8 +3,6 @@ import assert from 'node:assert/strict';
 import { createPatternState, transition, searchResources, queryTerms } from '../../dist/patterns/flows.js';
 import { createLocalDriver } from '../../dist/patterns/local-driver.js';
 
-// These tests catch erased invalid drafts, wrong focus destinations, a page that
-// survives a narrowing filter, premature modal closure and stale local replies.
 test('invalid submission preserves drafts and routes summary links to the real field', () => {
   let state = createPatternState('form-errors');
   state = transition(state, { type: 'field', field: 'title', value: '  ' }).state;
