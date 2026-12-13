@@ -2,7 +2,7 @@
 import { computed, nextTick, onUnmounted, shallowRef } from 'vue';
 import { KrdsProvider } from '@unofficial-krds/vue';
 import { createFixtureBridge } from '@unofficial-krds/test-contracts/driver';
-import { createLocalDriver, createPatternState, transition, searchResources, patternScenarios, layoutSections, resourceCategories, type PatternId, type PatternState, type PatternAction, type PatternEffect, type PatternFixtureCommand, type Category, type LayoutId } from '@unofficial-krds/test-contracts/patterns';
+import { createLocalDriver, createPatternState, transition, searchResources, patternScenarios, layoutSections, layoutSearch, resourceCategories, resourceSorts, type PatternId, type PatternState, type PatternAction, type PatternEffect, type PatternFixtureCommand, type Category, type SearchSort, type LayoutId } from '@unofficial-krds/test-contracts/patterns';
 import PatternPresentation from '../../../../packages/vue/examples/patterns/PatternPresentation.vue';
 import { identity, mapPresentation } from './presentation';
 const initialURL = new URL(window.location.href);
@@ -24,9 +24,10 @@ function ready(url: URL): PatternState {
     if (state.patternId === 'search-results') {
         const query = url.searchParams.get('query') ?? state.query;
         const category = (resourceCategories.some(x => x.value === url.searchParams.get('category')) ? url.searchParams.get('category') : state.category) as Category;
+        const sort = (resourceSorts.some(x => x.value === url.searchParams.get('sort')) ? url.searchParams.get('sort') : state.sort) as SearchSort;
         const supplied = url.searchParams.get('page');
         const page = supplied !== null && /^\d+$/.test(supplied) && Number.isSafeInteger(Number(supplied)) ? Number(supplied) : supplied === null ? state.page : 1;
-        state = { ...state, query, appliedQuery: query, category, ...searchResources({ query, category, page }) };
+        state = { ...state, query, appliedQuery: query, category, sort, ...searchResources({ query, category, sort, page }) };
     }
     else if (state.patternId === 'service-layout') {
         const section = url.searchParams.get('section');
@@ -42,7 +43,7 @@ const presentation = computed(() => mapPresentation(state.value, caseId));
 function hrefForPage(page: number): string {
     if (state.value.patternId !== 'search-results')
         return '#';
-    return `/examples/search-results?${new URLSearchParams({ case: caseId, query: state.value.appliedQuery, category: state.value.category, page: String(page) })}`;
+    return `/examples/search-results?${new URLSearchParams({ case: caseId, query: state.value.appliedQuery, category: state.value.category, sort: state.value.sort, page: String(page) })}`;
 }
 function syncURL() {
     const current = state.value;
@@ -51,6 +52,7 @@ function syncURL() {
         url.searchParams.set('case', caseId);
         url.searchParams.set('query', current.appliedQuery);
         url.searchParams.set('category', current.category);
+        url.searchParams.set('sort', current.sort);
         url.searchParams.set('page', String(current.page));
     }
     else if (current.patternId === 'service-layout')
@@ -145,6 +147,9 @@ function navigate(event: MouseEvent) {
         }
     }
 }
+function openLayoutSearch() {
+    location.assign(`/examples/${layoutSearch.patternId}?${new URLSearchParams({ case: layoutSearch.caseId })}`);
+}
 function expanded(ids: readonly string[]) {
     if (state.value.patternId !== 'service-layout')
         return;
@@ -170,6 +175,6 @@ onUnmounted(() => { disposed = true; generation++; window.removeEventListener('p
 </script>
 <template>
 <KrdsProvider>
-<PatternPresentation :presentation="presentation" :identity="identity" :href-for-page="hrefForPage" @field="(field,value)=>apply({type:'field',field,value})" @error-link="field=>apply({type:'error-link',field})" @submit="apply({type:'submit'})" @reset="apply({type:'reset'})" @retry="apply({type:'retry'})" @query="value=>apply({type:'query',value})" @search="apply({type:'search'})" @filter="category=>apply({type:'filter',category:category as Category})" @consent="(field,value)=>apply({type:'consent',field,value})" @review="apply({type:'review'})" @confirm="apply({type:'confirm'})" @close="apply({type:'close'})" @mobile="open=>apply({type:'mobile',open})" @expanded="expanded" @layout-search="apply({type:'navigate',id:'search'})"/>
+<PatternPresentation :presentation="presentation" :identity="identity" :href-for-page="hrefForPage" @field="(field,value)=>apply({type:'field',field,value})" @error-link="field=>apply({type:'error-link',field})" @submit="apply({type:'submit'})" @reset="apply({type:'reset'})" @retry="apply({type:'retry'})" @query="value=>apply({type:'query',value})" @search="apply({type:'search'})" @filter="category=>apply({type:'filter',category:category as Category})" @sort="sort=>apply({type:'sort',sort:sort as SearchSort})" @consent="(field,value)=>apply({type:'consent',field,value})" @review="apply({type:'review'})" @confirm="apply({type:'confirm'})" @close="apply({type:'close'})" @mobile="open=>apply({type:'mobile',open})" @expanded="expanded" @layout-search="openLayoutSearch"/>
 </KrdsProvider>
 </template>

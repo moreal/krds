@@ -2,11 +2,11 @@ import { render } from '@lit-labs/ssr';
 import { html } from 'lit';
 import { writeFile, mkdir } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { presentationCases, fieldIds, demoIdentity, formCategories, resourceCategories, consentContent, layoutNavigation, layoutSections } from '@unofficial-krds/test-contracts/patterns';
+import { presentationCases, fieldIds, demoIdentity, formCategories, resourceCategories, resourceSorts, formHelp, consentStopNotice, layoutSearch, consentContent, layoutNavigation, layoutSections } from '@unofficial-krds/test-contracts/patterns';
 import { root } from '../../../tools/testing/support.mjs';
 const { registerPatternPresentation } = await import(pathToFileURL('/private/tmp/krds-t11-lit-ssr/packages/lit/examples/patterns/presentation.js'));
 registerPatternPresentation(customElements);
-const content = { fieldIds, demoIdentity, formCategories, resourceCategories, consentContent, layoutNavigation, layoutSections };
+const content = { fieldIds, demoIdentity, formCategories, resourceCategories, resourceSorts, formHelp, consentStopNotice, layoutSearch, consentContent, layoutNavigation, layoutSections };
 const results = [];
 for (const entry of presentationCases) {
     try {

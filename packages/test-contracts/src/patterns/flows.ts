@@ -1,5 +1,5 @@
-import { formCategories, resources, resourceCategories, layoutNavigation, layoutSections } from './content.js';
-import type { FormField, FormValues, FieldError, FormState, PatternId, PatternState, PatternStateMap, PatternAction, PatternEffect, TransitionResult, SearchResult, Category } from './types.js';
+import { formCategories, resources, resourceCategories, resourceSorts, layoutNavigation, layoutSections } from './content.js';
+import type { FormField, FormValues, FieldError, FormState, PatternId, PatternState, PatternStateMap, PatternAction, PatternEffect, TransitionResult, SearchResult, Category, SearchSort, Resource } from './types.js';
 
 export const fieldIds = Object.freeze({ title: 'example-form-title', category: 'example-form-category', detail: 'example-form-detail' });
 const blankValues = () => ({ title: '', category: '', detail: '' });
@@ -17,12 +17,18 @@ export function validateForm(values: FormValues): FieldError[] {
   return errors;
 }
 
-export function searchResources({ query = '', category = 'all', page = 1, pageSize = 3 }: { query?: string; category?: Category; page?: number; pageSize?: number } = {}): SearchResult {
+/** Whitespace-separated terms of a query, as matched by the local search and highlighted in its results. */
+export const queryTerms = (query: string): string[] => query.trim().split(/\s+/u).filter(Boolean);
+const sorters: Readonly<Record<SearchSort, ((a: Readonly<Resource>, b: Readonly<Resource>) => number) | null>> = { default: null, newest: (a, b) => b.date.localeCompare(a.date), title: (a, b) => a.title.localeCompare(b.title, 'ko-KR') };
+export function searchResources({ query = '', category = 'all', sort = 'default', page = 1, pageSize = 3 }: { query?: string; category?: Category; sort?: SearchSort; page?: number; pageSize?: number } = {}): SearchResult {
   if (pageSize !== 3) throw new RangeError('This example has a fixed page size of three.');
   if (!resourceCategories.some(option => option.value === category)) throw new RangeError('Unknown resource category.');
-  const tokens = query.trim().toLowerCase().split(/\s+/u).filter(Boolean);
+  if (!resourceSorts.some(option => option.value === sort)) throw new RangeError('Unknown resource sort.');
+  const tokens = queryTerms(query.toLowerCase());
   const matching = resources.filter(item => (category === 'all' || item.category === category)
     && tokens.every(token => `${item.title} ${item.summary}`.toLowerCase().includes(token)));
+  const order = sorters[sort];
+  if (order) matching.sort(order);
   const pageCount = Math.ceil(matching.length / pageSize);
   const actualPage = Math.max(1, Math.min(Number.isInteger(page) ? page : 1, pageCount || 1));
   return { items: clone(matching.slice((actualPage - 1) * pageSize, actualPage * pageSize)), total: matching.length, pageCount, page: actualPage, pageSize };
@@ -34,7 +40,7 @@ export function createPatternState(patternId: PatternId, caseId = ''): PatternSt
   if (patternId === 'form-errors') return { ...common, patternId, phase: 'editing', values: blankValues(), errors: [], receipt: null };
   if (patternId === 'search-results') {
     const page = caseId === 'filter-resets-page' ? 3 : 1;
-    return { ...common, patternId, phase: 'success', query: '', appliedQuery: '', category: 'all', ...searchResources({ page }) };
+    return { ...common, patternId, phase: 'success', query: '', appliedQuery: '', category: 'all', sort: 'default', ...searchResources({ page }) };
   }
   if (patternId === 'consent-confirmation') return { ...common, patternId, phase: 'editing', requiredChoice: null, optionalChoice: false, modalOpen: false, receipt: null };
   if (patternId === 'service-layout') return { ...common, patternId, phase: 'success', currentId: 'overview', expandedIds: ['examples'], mobileOpen: false };
@@ -80,10 +86,14 @@ export function transition(input: PatternState, action: PatternAction): Transiti
     if (action.type === 'query' && typeof action.value === 'string') return result({ ...state, query: action.value });
     if (action.type === 'filter' && resourceCategories.some(option => option.value === action.category)) {
       if (state.category === action.category) return result(state);
-      return request({ ...state, category: action.category, page: 1 }, 'search', { query: state.appliedQuery, category: action.category, page: 1 });
+      return request({ ...state, category: action.category, page: 1 }, 'search', { query: state.appliedQuery, category: action.category, sort: state.sort, page: 1 });
     }
-    if (action.type === 'search') return request({ ...state, page: 1 }, 'search', { query: state.query, category: state.category, page: 1 });
-    if (action.type === 'page' && state.phase === 'success' && Number.isInteger(action.page) && action.page >= 1 && action.page <= state.pageCount && action.page !== state.page) return request({ ...state, page: action.page }, 'search', { query: state.appliedQuery, category: state.category, page: action.page });
+    if (action.type === 'sort' && resourceSorts.some(option => option.value === action.sort)) {
+      if (state.sort === action.sort) return result(state);
+      return request({ ...state, sort: action.sort, page: 1 }, 'search', { query: state.appliedQuery, category: state.category, sort: action.sort, page: 1 });
+    }
+    if (action.type === 'search') return request({ ...state, page: 1 }, 'search', { query: state.query, category: state.category, sort: state.sort, page: 1 });
+    if (action.type === 'page' && state.phase === 'success' && Number.isInteger(action.page) && action.page >= 1 && action.page <= state.pageCount && action.page !== state.page) return request({ ...state, page: action.page }, 'search', { query: state.appliedQuery, category: state.category, sort: state.sort, page: action.page });
     if (action.type === 'retry' && state.phase === 'error' && state.failedPayload) return request(state, 'search', state.failedPayload);
   }
   if (state.patternId === 'consent-confirmation') {

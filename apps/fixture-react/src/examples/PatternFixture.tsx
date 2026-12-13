@@ -1,6 +1,6 @@
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {createFixtureBridge} from '@unofficial-krds/test-contracts/driver';
-import {createLocalDriver,createPatternState,transition,patternScenarios,type LocalDriver,type PatternAction,type PatternEffect,type PatternFixtureCommand,type PatternId,type PatternState} from '@unofficial-krds/test-contracts/patterns';
+import {createLocalDriver,createPatternState,formHelp,layoutSearch,queryTerms,transition,patternScenarios,type LocalDriver,type PatternAction,type PatternEffect,type PatternFixtureCommand,type PatternId,type PatternState} from '@unofficial-krds/test-contracts/patterns';
 import type {FixtureBridge} from '@unofficial-krds/test-contracts';
 import {PatternPresentation} from '../../../../packages/react/examples/patterns/PatternPresentation';
 import {patternContent} from './content';
@@ -31,7 +31,7 @@ export function PatternFixture() {
   let unsubscribe=driver.subscribe(snapshot=>setState(snapshot));setState(driver.getState());
   let commandSequence=0;
   const unsubscribeBridge=bridge.subscribe(snapshot=>{const command=snapshot.__patternCommand as PatternFixtureCommand|undefined;if(!command||command.command!=='settle'||!Number.isSafeInteger(command.sequence)||command.sequence<=commandSequence)return;commandSequence=command.sequence;effects(driver.settle(command.ok===undefined?{}:{ok:command.ok}).effects);});
-  const normalize=()=>{const snapshot=driver.getState();if(snapshot.patternId==='service-layout')history.replaceState(null,'',href(patternId,caseId,{section:snapshot.currentId}));if(snapshot.patternId==='search-results')history.replaceState(null,'',href(patternId,caseId,{query:snapshot.appliedQuery,category:snapshot.category,page:snapshot.page}));};
+  const normalize=()=>{const snapshot=driver.getState();if(snapshot.patternId==='service-layout')history.replaceState(null,'',href(patternId,caseId,{section:snapshot.currentId}));if(snapshot.patternId==='search-results')history.replaceState(null,'',href(patternId,caseId,{query:snapshot.appliedQuery,category:snapshot.category,sort:snapshot.sort,page:snapshot.page}));};
   const pop=()=>{if(runtime.current?.driver!==driver)return;unsubscribe();driver.dispose();driver=makeDriver();runtime.current={driver,bridge};unsubscribe=driver.subscribe(snapshot=>setState(snapshot));setState(driver.getState());normalize();};
   window.addEventListener('popstate',pop);normalize();
   return()=>{window.removeEventListener('popstate',pop);unsubscribeBridge();unsubscribe();driver.dispose();bridge.dispose();if(runtime.current?.driver===driver)runtime.current=null;focus.current=[];};
@@ -51,8 +51,8 @@ export function PatternFixture() {
   mounted.bridge.recordEvent('pattern:action',action);
   const output=mounted.driver.dispatch(action);effects(output.effects);
   if(output.state.patternId==='service-layout'&&action.type==='navigate'&&before.patternId==='service-layout'&&before.currentId!==output.state.currentId){history.pushState(null,'',href(patternId,caseId,{section:output.state.currentId}));mounted.bridge.recordEvent('pattern:route',{section:output.state.currentId});}
-  if(output.state.patternId==='search-results'&&output.effects.some(effect=>effect.type==='request')){const search=output.state.pendingPayload;if(search)history.pushState(null,'',href(patternId,caseId,{query:search.query,category:search.category,page:search.page}));}
+  if(output.state.patternId==='search-results'&&output.effects.some(effect=>effect.type==='request')){const search=output.state.pendingPayload;if(search)history.pushState(null,'',href(patternId,caseId,{query:search.query,category:search.category,sort:search.sort,page:search.page}));}
  };
  if(!scenario)return <main><h1>알 수 없는 로컬 예제</h1></main>;
- return <>{state&&<PatternPresentation state={state} content={patternContent} onAction={dispatch} hrefForPage={page=>state.patternId==='search-results'?href(patternId,caseId,{query:state.appliedQuery,category:state.category,page}):'#'} hrefForSection={section=>href(patternId,caseId,{section})}/>}<div role="status" aria-label="Fixture health">{state?'ready':'starting'}</div></>;
+ return <>{state&&<PatternPresentation state={state} content={patternContent} onAction={dispatch} hrefForPage={page=>state.patternId==='search-results'?href(patternId,caseId,{query:state.appliedQuery,category:state.category,sort:state.sort,page}):'#'} hrefForSection={section=>href(patternId,caseId,{section})} highlightTerms={state.patternId==='search-results'&&state.phase==='success'?queryTerms(state.appliedQuery):[]} formHelpHref={href(formHelp.keyboardLink.patternId as PatternId,formHelp.keyboardLink.caseId,{section:formHelp.keyboardLink.section})} onLayoutSearch={()=>location.assign(href(layoutSearch.patternId as PatternId,layoutSearch.caseId,{}))}/>}<div role="status" aria-label="Fixture health">{state?'ready':'starting'}</div></>;
 }

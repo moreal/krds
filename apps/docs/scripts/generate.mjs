@@ -209,6 +209,7 @@ for (const component of web) {
   if (properties.length && guide.props.map(prop => prop.name).join() !== properties.map(([name]) => name).join()) throw new Error(`${at}: props must list exactly ${properties.map(([name]) => name).join(', ')}`);
   const list = (items, where) => items.map((item, index) => `- ${prose(item, `${where}[${index}]`)}\n`).join('');
   let page = `---\ntitle: '${component.nameEn.replaceAll("'", "''")}'\n---\n\n# ${component.nameEn} {#${titleAnchor}}\n\n**${component.nameKo}** — ${summaries[component.id]}\n\n\`${component.exportName}\` · \`@unofficial-krds/<프레임워크>/${component.id}\` · CSS \`@unofficial-krds/styles/${component.id}.css\`\n\n## 사용법 {#usage}\n\n${list(guide.usage, 'usage')}`;
+  if (guide.avoid !== undefined) { if (!Array.isArray(guide.avoid) || !guide.avoid.length) throw new Error(`${at}: avoid must be a non-empty list when present`); page += `\n### 쓰지 않는 경우 {#when-not-to-use}\n\n${list(guide.avoid, 'avoid')}`; }
   if (guide.notes.length) page += `\n## 알아 둘 점 {#notes}\n\n${list(guide.notes, 'notes')}`;
   page += `\n## 접근성 {#accessibility}\n\n${list(guide.accessibility, 'accessibility')}`;
   if (guide.keyboard.length) page += '\n## 키보드 조작 {#keyboard}\n\n| 키 | 동작 |\n| --- | --- |\n' + guide.keyboard.map((row, index) => `| ${prose(row.keys, `keyboard[${index}].keys`)} | ${prose(row.action, `keyboard[${index}].action`)} |\n`).join('');

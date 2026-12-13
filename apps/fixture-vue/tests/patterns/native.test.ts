@@ -21,7 +21,7 @@ test('supported native siheom search retains real loading until bridge settlemen
  history.replaceState(null,'','/examples/search-results?case=retry-success');
  await runSiheom(given.render(PatternHost),actions.click(query.button('검색')));
  expect(window.__KRDS_FIXTURE__!.readEvents().filter(event=>event.name==='pattern:request')).toHaveLength(1);
- expect(document.querySelector('[role="progressbar"]')).not.toBeNull();
+ expect(screen.getByRole('status').textContent).toBe('검색하는 중입니다');
  await window.__KRDS_FIXTURE__!.setState({__patternCommand:{sequence:1,command:'settle'}});
  expect(screen.getByRole('button',{name:'다시 시도'})).toBeTruthy();
 });
@@ -37,13 +37,12 @@ test('supported native siheom consent uses its actual modal and optional refusal
  expect(screen.getByRole('status').textContent).toContain('DEMO-CONSENT-001');
 });
 
-test('supported native siheom layout Header action changes the real destination and focus',async()=>{
- history.replaceState(null,'','/examples/service-layout?case=navigate-current');
- await runSiheom(given.render(PatternHost),actions.click(query.button('검색 연습')));
- await nextTick();await nextTick();
- expect(document.getElementById('example-main-heading')?.textContent).toBe('검색 연습');
- expect(document.activeElement?.id).toBe('example-main-heading');
- expect(location.search).toContain('section=search');
+test('layout Header search is the shared 자료 검색 action and emits one semantic request',async()=>{
+ const requests:unknown[]=[];
+ const App=defineComponent({setup:()=>()=>h(KrdsProvider,{},()=>h(PatternPresentation,{presentation:mapPresentation(createPatternState('service-layout'),'navigate-current'),identity,hrefForPage:()=>'',onLayoutSearch:()=>requests.push('search')}))});
+ render(App);
+ screen.getByRole('button',{name:'자료 검색'}).click();await nextTick();
+ expect(requests).toEqual(['search']);
 });
 
 test('presentation controls produce one semantic callback and native FormData; canceled reset is silent',async()=>{

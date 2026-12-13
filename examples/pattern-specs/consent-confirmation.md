@@ -4,6 +4,8 @@ Route `/examples/consent-confirmation`; case IDs `required-refusal`, `optional-r
 
 Compose two native `RadioGroup`s, `Button`, `Modal` and `Spinner`. Use `consentContent` for headings and short structured paragraphs. Each group has explicit options `동의함` (`true`) and `동의하지 않음` (`false`); use native same-name radios, actual legends, right-side labels and description associations. The required group has no initial selection; optional starts with explicit refusal. Required and optional are visibly distinguished in their titles. No all-agree shortcut is needed for these two groups, and declining optional never blocks completion.
 
+Before the two groups, a visible paragraph `example-consent-stop-notice` shows `consentStopNotice`: `필수 안내에 동의하지 않으면 예제를 완료할 수 없습니다. 선택 안내는 동의하지 않아도 완료할 수 있습니다.` The required RadioGroup adds this ID to its description association (`helpId`) after its own paragraphs, so the stop condition is known before 확인하기.
+
 | Group | Actual radio IDs | Initial/model policy |
 | --- | --- | --- |
 | `requiredChoice` | `example-consent-required-agree`, `example-consent-required-decline` | `null`; only true permits review. |
@@ -31,4 +33,4 @@ Capture the actual opener and page scroll position immediately before opening. O
 
 Story snapshots: `krds-pattern-consent-confirmation--editing/invalid/confirming/loading/error/success`. An initially open story uses the accepted Modal fallback policy; it does not prove opener restoration. Integration behavior is in separate native fixture tests.
 
-Guidance basis: [KRDS consent](https://www.krds.go.kr/html/site/global/global_03.html), [confirmation/finalization](https://www.krds.go.kr/html/site/service/service_04_06.html), and accepted [Modal](../../specs/components/modal.md)/[RadioGroup](../../specs/components/radio-group.md) contracts. The official confirmation guidance distinguishes compact modal information from larger full pages; this example deliberately uses a short summary. Its mock receipt, reversible effect and explicit scroll restoration are independent policy. See [sources](../../docs/patterns/sources.md).
+Guidance basis: [KRDS consent](https://www.krds.go.kr/html/site/global/global_03.html), [confirmation/finalization](https://www.krds.go.kr/html/site/service/service_04_06.html), the [신청 checklist](https://www.krds.go.kr/html/site/service/service_04_01.html) required item “신청서 작성 중간이나 최종 단계에서 작성을 중단해야 하는 상황에 대해 사용자에게 명확하게 안내한다”, and accepted [Modal](../../specs/components/modal.md)/[RadioGroup](../../specs/components/radio-group.md) contracts. The official confirmation guidance distinguishes compact modal information from larger full pages; this example deliberately uses a short summary. Its mock receipt, reversible effect and explicit scroll restoration are independent policy. See [sources](../../docs/patterns/sources.md).

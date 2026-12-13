@@ -2,7 +2,7 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {createRequire} from 'node:module';
 import {serveProduction} from '../../../tools/testing/support.mjs';
-process.env.PLAYWRIGHT_BROWSERS_PATH='/private/tmp/krds-playwright-1.64.1';
+process.env.PLAYWRIGHT_BROWSERS_PATH??='/private/tmp/krds-playwright-1.64.1';
 const root=resolve(import.meta.dirname,'../../..'),directory=resolve(root,'.superpowers/sdd/PLAN/t11-qwik-logs'),output=resolve(directory,'visual-review');await mkdir(output,{recursive:true});
 const require=createRequire(resolve(root,'apps/fixture-qwik/package.json')),{chromium}=require('playwright');
 const b=JSON.parse(await readFile(resolve(directory,'browser.json'),'utf8')),s=JSON.parse(await readFile(resolve(directory,'stories/report.json'),'utf8'));

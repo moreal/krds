@@ -46,14 +46,16 @@ Search:
 | No results is stated clearly, with an alternative | An empty search says so and offers a way on, such as the component list. |
 | The matching text is highlighted in each result | The term is marked in the title or excerpt. |
 | The reader can leave search for another page or another way of finding things quickly | The dialog closes with one action and returns focus; navigation stays reachable. |
-| Basic sort and filter controls are provided | The results can be narrowed, for example by section. |
-| Detailed search controls are not hidden, and the reader's conditions are kept | Applies only once a filter exists. |
-| A search by topic gives results by topic | Results show which section each belongs to. |
+| Basic sort and filter controls are provided | The results can be narrowed by section (분류) and ordered by relevance or title (정렬). |
+| A scope filter offers "전체" | The section filter starts at 전체. |
+| The chosen scope is stated above the results | The status line names the section when one is chosen. |
+| Detailed search controls are not hidden, and the reader's conditions are kept | Both controls stay beside the field; the chosen section and order survive a new term and reopening the dialog. |
+| A search by topic gives results by topic | Each result shows its section. |
 
-Not applicable, because the site has no scope filter and only one search: the "전체" scope option, showing the chosen scope above the results, and the label rule for searches other than the integrated one.
+Not applicable, because the site has only the integrated search: the label rule for searches other than the integrated one.
 
 ## Where to fix
 
 - The shell, notice and search: `apps/docs/src/components` and `apps/docs/src/layouts`. Build them from `@unofficial-krds/solid` components. If a component cannot do what the guideline needs, fix the component in `packages/solid` and `packages/styles`.
-- The search index: `buildSearchRecords` in `apps/docs/scripts/content.mjs`.
+- The search index: `buildSearchRecords` in `apps/docs/scripts/content.mjs`. Ranking, filtering and excerpts: `apps/docs/src/search.ts`, with tests in `apps/docs/tests/search.test.mjs`.
 - Wrong facts on a page: the Markdown source under `docs/` or `apps/docs`.

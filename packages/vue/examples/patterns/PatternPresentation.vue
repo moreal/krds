@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, ref, watchEffect, nextTick } from 'vue';
-import { Button, TextInput, NativeSelect, Textarea, Spinner, StructuredList, Pagination, RadioGroup, Modal, Header, SideNavigation, Footer, SkipLink, Link } from '@unofficial-krds/vue';
+import { Button, TextInput, NativeSelect, Textarea, Spinner, StructuredList, Pagination, RadioGroup, Modal, Header, SideNavigation, Footer, SkipLink, Link, Disclosure } from '@unofficial-krds/vue';
 import type { Identity, Presentation } from './presentation';
 const p = defineProps<{ presentation: Presentation; identity: Identity; hrefForPage: (page: number)=>string }>();
 const emit = defineEmits<{
   field: [field:'title'|'category'|'detail', value:string]; errorLink:[field:'title'|'category'|'detail'];
-  submit:[]; reset:[]; retry:[]; query:[value:string]; search:[]; filter:[category:string];
+  submit:[]; reset:[]; retry:[]; query:[value:string]; search:[]; filter:[category:string]; sort:[sort:string];
   consent:[field:'requiredChoice'|'optionalChoice',value:boolean]; review:[]; confirm:[]; close:[];
   mobile:[open:boolean]; expanded:[ids:readonly string[]]; layoutSearch:[];
 }>();
@@ -13,6 +13,7 @@ const form = ref<HTMLFormElement>();
 const formErrors = computed(()=>p.presentation.kind==='form'?p.presentation.errors:[]);
 const errorFor=(field:string)=>formErrors.value.find(error=>error.field===field);
 const categoryLabel=computed(()=>p.presentation.kind==='search'?p.presentation.categories.find(x=>x.value=== (p.presentation as import('./presentation').SearchView).category)?.label:'');
+const sortLabel=computed(()=>p.presentation.kind==='search'&&p.presentation.sort!=='default'?p.presentation.sorts.find(x=>x.value===(p.presentation as import('./presentation').SearchView).sort)?.label:'');
 watchEffect(()=>{ const errors=formErrors.value; void nextTick(()=>{
   for(const field of ['title','category','detail']) {
     const control=form.value?.elements.namedItem(field) as HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement|null;
@@ -29,7 +30,7 @@ const radioOptions=(required:boolean)=>[{id:`example-consent-${required?'require
 <div class="pattern-page" :data-pattern-kind="presentation.kind">
   <template v-if="presentation.kind==='layout'">
     <SkipLink :links="[{id:'main',label:'본문 바로가기',targetId:'example-main-heading'}]"/>
-    <Header :home="{href:presentation.homeHref,label:identity.name,logo:presentation.logo}" :utility-items="[]" :search="{label:'검색 연습',onRequest:()=>emit('layoutSearch')}" :main-navigation="presentation.navigation" :current-id="presentation.currentId" :mobile-open="presentation.mobileOpen" mobile-trigger-id="example-layout-mobile-open" mobile-trigger-label="전체메뉴" navigation-label="주요 메뉴" @mobile-open-change="emit('mobile',$event.open)"/>
+    <Header :home="{href:presentation.homeHref,label:identity.name,logo:presentation.logo}" :utility-items="[]" :search="{label:presentation.searchLabel,onRequest:()=>emit('layoutSearch')}" :main-navigation="presentation.navigation" :current-id="presentation.currentId" :mobile-open="presentation.mobileOpen" mobile-trigger-id="example-layout-mobile-open" mobile-trigger-label="전체메뉴" navigation-label="주요 메뉴" @mobile-open-change="emit('mobile',$event.open)"/>
     <div class="pattern-layout">
       <SideNavigation class="pattern-sidebar" title="예제 메뉴" aria-label="예제 메뉴" :items="presentation.navigation" :current-id="presentation.currentId" :expanded-ids="presentation.expandedIds" @expanded-change="emit('expanded',$event.ids)"/>
       <main id="main-content"><h1 id="example-main-heading" tabindex="-1">{{presentation.title}}</h1><p>{{identity.name}} — {{identity.notice}}</p><p>{{presentation.body}}</p><Link :href="presentation.helpHref" label="키보드 이용 안내"/></main>
@@ -40,6 +41,7 @@ const radioOptions=(required:boolean)=>[{id:`example-consent-${required?'require
     <h1>{{presentation.kind==='form'?'예제 입력폼':presentation.kind==='search'?'로컬 자료 검색':'예제 이용 안내 확인'}}</h1>
     <p>{{identity.name}} — {{identity.notice}}</p><p>{{identity.dataNotice}}</p>
     <template v-if="presentation.kind==='form'">
+      <Disclosure :label="presentation.help.label" content-id="example-form-help"><ul><li v-for="item in presentation.help.items" :key="item">{{item}}</li></ul><Link :href="presentation.help.keyboardHref" :label="presentation.help.keyboardLabel"/></Disclosure>
       <section v-if="presentation.errors.length" id="example-form-errors" role="alert" aria-labelledby="example-form-errors-title">
         <h2 id="example-form-errors-title">입력 내용을 확인하세요</h2><ol><li v-for="error in presentation.errors" :key="error.field"><a :href="`#${error.targetId}`" @click.prevent="emit('errorLink',error.field)">{{error.message}}</a></li></ol>
       </section>
@@ -57,21 +59,23 @@ const radioOptions=(required:boolean)=>[{id:`example-consent-${required?'require
       <p>열두 개의 가상 학습 자료를 검색합니다.</p>
       <form role="search" @submit="submit($event,true)" @compositionstart="composing=true" @compositionend="composing=false"><TextInput id="example-search-query" name="query" type="search" label="검색어" :value="presentation.query" @value-change="emit('query',$event.value)"/><Button id="example-search-submit" type="submit">검색</Button></form>
       <NativeSelect id="example-search-category" label="자료 유형" :options="presentation.categories" :value="presentation.category" @value-change="emit('filter',$event.value)"/>
+      <NativeSelect id="example-search-sort" label="정렬" :options="presentation.sorts" :value="presentation.sort" @value-change="emit('sort',$event.value)"/>
       <Spinner v-if="presentation.busy" pending label="검색하는 중입니다" completion-message="검색 완료"/>
       <p v-if="presentation.error" role="alert">{{presentation.error}}</p><Button v-if="presentation.error" id="example-search-retry" @click="emit('retry')">다시 시도</Button>
       <template v-if="presentation.ready">
         <h2>검색 결과</h2>
-        <p id="example-search-count" aria-live="polite">검색어: {{presentation.appliedQuery||'전체'}} · 자료 유형: {{categoryLabel}} · {{presentation.total}}건</p>
+        <p id="example-search-count" aria-live="polite">검색어: {{presentation.appliedQuery||'전체'}} · 자료 유형: {{categoryLabel}}<template v-if="sortLabel"> · 정렬: {{sortLabel}}</template> · {{presentation.total}}건</p>
         <p v-if="!presentation.total" role="status">검색 결과가 없습니다. 검색어나 자료 유형을 바꿔 보세요.</p>
-        <StructuredList v-else :items="presentation.items.map(item=>({id:item.id,title:item.title,metadata:[{label:'유형',value:presentation.kind==='search'?presentation.categories.find(x=>x.value===item.category)?.label??item.category:item.category},{label:'날짜',value:item.date}]}))">
+        <StructuredList v-else :highlight-terms="presentation.highlightTerms" :items="presentation.items.map(item=>({id:item.id,title:item.title,metadata:[{label:'유형',value:presentation.kind==='search'?presentation.categories.find(x=>x.value===item.category)?.label??item.category:item.category},{label:'날짜',value:item.date}]}))">
           <template v-for="item in presentation.items" :key="item.id" #[item.id]><p :id="item.id">{{item.summary}}</p></template>
           <template #pagination><Pagination :page="presentation.page" :page-count="presentation.pageCount" :href-for-page="hrefForPage"/></template>
         </StructuredList>
       </template>
     </template>
     <template v-else-if="presentation.kind==='consent'">
+      <p id="example-consent-stop-notice" class="pattern-stop-notice">{{presentation.stopNotice}}</p>
       <section v-for="group in presentation.groups" :key="group.id" class="pattern-consent-section"><h2>{{group.title}}</h2><div :id="`example-consent-${group.id}-description`"><p v-for="paragraph in group.paragraphs" :key="paragraph">{{paragraph}}</p></div>
-        <RadioGroup :name="group.id" :label="group.title" :options="radioOptions(group.id==='requiredChoice')" :value="choice(presentation[group.id])" :invalid="group.id==='requiredChoice'&&presentation.invalid" :help-id="`example-consent-${group.id}-description`" :error-id="group.id==='requiredChoice'&&presentation.invalid?'example-consent-error':undefined" @value-change="emit('consent',group.id,$event.value==='agree')"/>
+        <RadioGroup :name="group.id" :label="group.title" :options="radioOptions(group.id==='requiredChoice')" :value="choice(presentation[group.id])" :invalid="group.id==='requiredChoice'&&presentation.invalid" :help-id="`example-consent-${group.id}-description${group.id==='requiredChoice'?' example-consent-stop-notice':''}`" :error-id="group.id==='requiredChoice'&&presentation.invalid?'example-consent-error':undefined" @value-change="emit('consent',group.id,$event.value==='agree')"/>
       </section>
       <p v-if="presentation.invalid" id="example-consent-error" role="alert">{{presentation.error}}</p>
       <Button id="example-consent-review" @click="emit('review')">확인하기</Button>
@@ -94,5 +98,6 @@ const radioOptions=(required:boolean)=>[{id:`example-consent-${required?'require
 .pattern-actions { display:flex; flex-wrap:wrap; gap:1.5rem; margin-block:1rem; }
 .pattern-layout { display:grid; grid-template-columns:minmax(12rem,1fr) minmax(0,3fr); gap:2rem; margin-block:2rem; }
 .pattern-consent-section { margin-block:2rem; }
+.pattern-stop-notice { font-weight:700; }
 @media(max-width:48rem) { .pattern-layout { display:block; } .pattern-sidebar { display:none; } }
 </style>

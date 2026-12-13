@@ -1,11 +1,12 @@
 <script lang="ts">
 import { tick } from 'svelte';
-import { TextInput, NativeSelect, Textarea, Button, Spinner } from '@unofficial-krds/svelte';
+import { TextInput, NativeSelect, Textarea, Button, Spinner, Disclosure, Link } from '@unofficial-krds/svelte';
 import IdentityNotice from './IdentityNotice.svelte';
-import type { Identity, Option, FormView } from './types';
-let { view, identity, categories, onField = () => { }, onSubmit = () => { }, onReset = () => { }, onErrorLink = () => { }, onRetry = () => { } }: {
+import type { Identity, Option, FormView, FormHelp } from './types';
+let { view, identity, help, categories, onField = () => { }, onSubmit = () => { }, onReset = () => { }, onErrorLink = () => { }, onRetry = () => { } }: {
     view: FormView;
     identity: Identity;
+    help: FormHelp;
     categories: readonly Option[];
     onField?: (field: 'title' | 'category' | 'detail', value: string) => void;
     onSubmit?: () => void;
@@ -28,6 +29,7 @@ function reset(e: Event) { queueMicrotask(() => { if (!e.defaultPrevented)
     onReset(); }); }
 </script>
 <main><h1>예제 입력폼</h1><IdentityNotice {identity}/>
+<Disclosure label={help.label} contentId="example-form-help"><ul>{#each help.items as item}<li>{item}</li>{/each}</ul><Link label={help.keyboardLabel} href={help.keyboardHref}/></Disclosure>
 <form bind:this={form} id="example-form" novalidate aria-busy={pending} onsubmit={e=>{e.preventDefault();if(!composing)onSubmit();}} onreset={reset} oncompositionstart={()=>composing=true} oncompositionend={()=>composing=false}>
 {#if view.errors.length}<section id="example-form-errors" role="alert" aria-labelledby="example-form-errors-title"><h2 id="example-form-errors-title">입력 내용을 확인하세요</h2><ol>{#each view.errors as error}<li><a href={`#${error.targetId}`} onclick={e=>{e.preventDefault();onErrorLink(error.field);}}>{error.message}</a></li>{/each}</ol></section>{/if}
 <TextInput id="example-form-title" name="title" label="예제 제목 (필수)" value={view.values.title} required disabled={pending} invalid={!!titleError} helpId="example-form-title-help" errorId={titleError?.errorId} onValueChange={({value})=>onField('title',value)}/><p id="example-form-title-help">4자 이상 60자 이하로 입력하세요.</p>{#if titleError}<p id={titleError.errorId}>{titleError.message}</p>{/if}
@@ -38,4 +40,4 @@ function reset(e: Event) { queueMicrotask(() => { if (!e.defaultPrevented)
 {#if view.phase==='error'}<p role="alert">{view.error}</p><Button id="example-form-retry" onclick={onRetry}>다시 시도</Button>{/if}
 {#if view.receipt}<p role="status">로컬 예제 완료: {view.receipt.id} — {view.receipt.title}</p>{/if}
 </form></main>
-<style>main{max-width:64rem;margin:auto;padding:1rem}form{display:grid;gap:1rem}.actions{display:flex;flex-wrap:wrap;gap:2rem}p{overflow-wrap:anywhere}</style>
+<style>main{max-width:64rem;margin:auto;padding:1rem}main>:global([data-krds-component='disclosure']){margin-block:1rem}form{display:grid;gap:1rem}.actions{display:flex;flex-wrap:wrap;gap:2rem}p{overflow-wrap:anywhere}</style>

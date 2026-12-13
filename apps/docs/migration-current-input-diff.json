@@ -62,6 +62,30 @@
       "reason": "SolidJS 2 (2026-12-06): rewritten as the user guide for the single SolidJS package: peers solid-js and @solidjs/web, usage, SSR and hydration notes."
     },
     {
+      "sourcePath": "examples/pattern-specs/consent-confirmation.md",
+      "before": "0d3f62454be30b6a99ed88d2965ab50b954f2fae0a9e079995832f830b13f53a",
+      "after": "19409da63f6ddc64a00c6c16064ae32a47b15050edcf987041b9680f086f6f98",
+      "reason": "Official KRDS application pattern required item (2026-12-13): a notice before the groups states which refusal stops completion."
+    },
+    {
+      "sourcePath": "examples/pattern-specs/form-errors.md",
+      "before": "63e4d5c4a53c272ce3abaf935a6b844745b2a6264d5df214ad00a1ea058e1703",
+      "after": "73ebabb4d424105ce9ea20dc954d77c0551aed0bb70cd687a7353ba8854dbe79",
+      "reason": "Official KRDS application pattern required item (2026-12-13): a writing-help disclosure with a keyboard guide link precedes the fields."
+    },
+    {
+      "sourcePath": "examples/pattern-specs/search-results.md",
+      "before": "40bfcf8dcbf2917537ee57261bce2ee39704676a3f036a4dee506eddf60d8081",
+      "after": "ee6ace3155753fde60e662fb38d9e556cabffc1fe6e15043da22ed93280ab20c",
+      "reason": "Official KRDS search pattern required items (2026-12-13): the example gains a sort control and marks the applied search terms in results."
+    },
+    {
+      "sourcePath": "examples/pattern-specs/service-layout.md",
+      "before": "2a93cce7e795fb2087ba9df7d2c7e3c0bedc573d3c27ba74fb0940169cf60273",
+      "after": "3610fdb66790545a5979bebe8ece10a8dd10cb84691d5df531f7c01737388015",
+      "reason": "Official KRDS search pattern required item (2026-12-13): the Header search leads to the search example."
+    },
+    {
       "sourcePath": "packages/angular/package.json",
       "before": "6f2ca28dc003545ae273842023240c079510c8d4c7f48a29ffbc9fc58d7888de",
       "after": "0d24467f4a6fcc02dc768f639e714f8980501758e31f8099e569012b688eba3d",
@@ -102,6 +126,12 @@
       "before": "64e452160f5e1e0e7baee74b1daf5746e1d6cf352378476e4e9ec3f932f03f89",
       "after": "763fbffee999fb39d94491d891289e2daabe3c352ebeba8f2c82da15873ff406",
       "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change."
+    },
+    {
+      "sourcePath": "packages/test-contracts/src/patterns/index.ts",
+      "before": "29604078a50ac4c0d09b2727b2df9b0dd67ce796b043b610ae38833a797a5916",
+      "after": "53e51dd5d7b63c09cc9123fc1969080cc3ed4037f46892971a336c8bfe25934d",
+      "reason": "Exports the shared pattern model additions of 2026-12-13: sort values, query terms, writing help, the consent stop notice and the layout search label."
     },
     {
       "sourcePath": "packages/vue/package.json",
@@ -358,7 +388,7 @@
     {
       "sourcePath": "specs/components/structured-list.md",
       "before": "60228e8db5929fe95cb1015b18cec37233d4e1702b57b9f954d6a653b351ce05",
-      "after": "be0c3de49a7234a51a6ed40d6d767313df6aec83fcf81cbb046df9b32101a051",
+      "after": "875dd50a5b2a09950d9ba7b6c5e611c117067afc697c59c99b632b66abcb6061",
       "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed. siheom (2026-12-07): the testing paragraph names only Lit as lacking a supported siheom adapter; SolidJS behavior tests use the shared siheom path through the patched @siheom/solid."
     },
     {

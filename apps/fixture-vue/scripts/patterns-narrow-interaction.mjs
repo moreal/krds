@@ -5,7 +5,7 @@ import {chromium,webkit} from 'playwright';
 import {expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {serveProduction,root} from '../../../tools/testing/support.mjs';
-if(process.env.PLAYWRIGHT_BROWSERS_PATH!=='/private/tmp/krds-playwright-1.64.1')throw new Error('Set PLAYWRIGHT_BROWSERS_PATH to the selected /private/tmp/krds-playwright-1.64.1 cache before execution.');
+if(!process.env.PLAYWRIGHT_BROWSERS_PATH)throw new Error('Set PLAYWRIGHT_BROWSERS_PATH to the selected browser cache before execution.');
 const directory=join(root,'.superpowers/sdd/PLAN/t11-vue-logs',process.env.KRDS_PATTERN_NARROW_RUN??'narrow-interaction');await mkdir(directory,{recursive:true});
 const server=await serveProduction(resolve(process.env.KRDS_PATTERN_DIST??join(root,'apps/fixture-vue/dist')),{fixture:true});const browser=await (process.env.KRDS_PATTERN_BROWSER==='webkit'?webkit:chromium).launch();const results=[];let sequence=0;
 async function settle(page){await page.evaluate(async sequence=>window.__KRDS_FIXTURE__.setState({__patternCommand:{sequence,command:'settle'}}),++sequence);}

@@ -81,6 +81,14 @@ test('StructuredList preserves missing metadata and selection names', () => {
     expect(host.textContent).toContain('—');
     expect(host.querySelector('input[type="checkbox"]')?.getAttribute('aria-label')).toContain('항목');
 });
+test('StructuredList marks highlight terms in titles and metadata without changing names', () => {
+    const host = mount('StructuredList', { items: [{ id: 'one', title: '접근성 점검 가이드', href: '#one', metadata: [{ label: '설명', value: '키보드 접근성 연습' }, { label: '기간', value: null }] }], selection: { ids: [], onChange: () => { } }, highlightTerms: ['접근성', ''] });
+    expect([...host.querySelectorAll('mark[data-krds-component="structured-list"][data-krds-part="mark"]')].map(mark => mark.textContent)).toEqual(['접근성', '접근성']);
+    expect(host.querySelector('a')?.textContent).toBe('접근성 점검 가이드');
+    expect(host.querySelector('input[type="checkbox"]')?.getAttribute('aria-label')).toBe('접근성 점검 가이드 선택');
+    expect(host.textContent).toContain('—');
+    expect(mount('StructuredList', { items: [{ id: 'two', title: '접근성', metadata: [] }] }).querySelector('mark')).toBeNull();
+});
 test('CriticalAlert presents high urgency and truthful detail destination', () => { const host = mount('CriticalAlert', { urgency: 'high', label: '긴급', message: '안내', details: { label: '자세히', href: '#detail', destinationTitle: '상세' } }); expect(host.querySelector('[role="banner"]')?.getAttribute('aria-label')).toBe('긴급'); expect(host.querySelector('[role="alert"]')).toBeNull(); expect(host.querySelector('a')?.getAttribute('href')).toBe('#detail'); });
 test('Disclosure actually hides retained child control and exposes expanded state', () => { const host = mount('Disclosure', { label: '펼치기', contentId: 'disclosure-body' }, <input value="retained"/>); const button = host.querySelector('button')!; expect(host.querySelector('[hidden]')).not.toBeNull(); button.click(); expect(button.getAttribute('aria-expanded')).toBe('true'); expect(host.querySelector('input')?.value).toBe('retained'); });
 test('Badge is static text without interactive or live semantics', () => { const host = mount('Badge', { label: '접수완료', tone: 'success' }); expect(host.textContent).toBe('접수완료'); expect(host.querySelector('[role],button,a,[tabindex]')).toBeNull(); });

@@ -3,6 +3,7 @@ import { For } from 'solid-js';
 import { TextList } from '@unofficial-krds/solid/text-list';
 import { Table } from '@unofficial-krds/solid/table';
 import { HomeIntro } from './HomeIntro';
+import { DocCards } from './DocCards';
 import type { DocBlock, DocInline as Inline } from '../content';
 import { DocInline } from './DocInline';
 import { CodeBlock } from './CodeBlock';
@@ -30,6 +31,7 @@ export function DocBlocks(props: { blocks: DocBlock[]; demos?: NativeDemoRecord[
     return <div class="docs-table"><Table caption={block.caption} columns={columns} rows={rows} renderHeader={column=><div style={{'text-align':block.align[Number(column.id.slice(7))]??'start'}}><DocInline nodes={block.headers[Number(column.id.slice(7))]!} /></div>} renderCell={(row,column)=><div style={{'text-align':block.align[Number(column.id.slice(7))]??'start'}}><DocInline nodes={block.rows[Number(row.id.slice(4))]![Number(column.id.slice(7))]!} /></div>} /></div>;
    }
    case 'home': return <HomeIntro />;
+   case 'cards': return <DocCards label={block.label} filterLabel={block.filterLabel} items={block.items} />;
   }
  }}</For>;
 }

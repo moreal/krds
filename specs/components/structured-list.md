@@ -18,9 +18,11 @@
 
 ## API와 기본값 {#plain-semantic-api}
 
-독립 API: items {id,title,href?,metadata:{label,value}[],image?,tags?}[], variant=list|table, 툴바 의미 컨트롤, 선택적 selection {ids,onChange}, 선택적 sort {key,direction,onChange}. 항목의 링크·동작 계약을 명시적으로 제공합니다. 카드 전체가 버튼 안에 버튼을 담는 중첩 버튼이 되어서는 안 됩니다.
+독립 API: items {id,title,href?,metadata:{label,value}[],image?,tags?}[], variant=list|table, 툴바 의미 컨트롤, 선택적 selection {ids,onChange}, 선택적 sort {key,direction,onChange}, 선택적 highlightTerms(문자열 배열). 항목의 링크·동작 계약을 명시적으로 제공합니다. 카드 전체가 버튼 안에 버튼을 담는 중첩 버튼이 되어서는 안 됩니다.
 
 공통 상태 정책은 [현재 파일럿 규약](./README.md)을 따릅니다. 값/open이 정의되면 제어, 없으면 비제어입니다. 제어/기본값을 함께 주거나 모드를 바꾸면 잘못된 사용입니다. 기본값은 한 번만 읽습니다. 사용자 동작은 의미 변경 요청 하나를 냅니다. 비활성, no-op, 마운트, 하이드레이션, prop 갱신, 폼 리셋은 사용자 변경 콜백을 0회 냅니다. 제어 거부 시 확정된 UI·초점 상태를 유지합니다. 취소된 리셋은 아무것도 하지 않습니다. 취소되지 않은 리셋은 비제어 기준선을 복원하고, 제어 props가 계속 우선합니다. 추가 필드는 렌더러·머신 객체를 노출하지 않습니다.
+
+highlightTerms를 주면 각 항목의 제목과 메타데이터 값 안에서 비어 있지 않은 검색어와 일치하는 부분을 모두 `mark` 파트(`<mark>`)로 감쌉니다. 비교는 NFKC 정규화 후 대소문자를 구분하지 않으며, 같은 위치에서는 더 긴 검색어를 우선하고, 검색어는 정규식이 아닌 문자 그대로 다룹니다. 표시 문자열, 링크 이름, 제목으로 만든 접근성 이름은 바뀌지 않습니다. 값이 없는 분류의 대시는 강조하지 않습니다. 실제 검색은 호스트가 하고, 이 prop은 적용된 검색어를 표시할 뿐입니다. 근거: 서비스 패턴 [검색](https://www.krds.go.kr/html/site/service/service_02_01.html) 점검 항목(필수) “검색어와 일치하는 항목을 강조 표시한다.”
 
 ## 키보드와 초점 {#keyboard-focus-and-state-transitions}
 
@@ -40,7 +42,7 @@
 
 ## 파트와 상태 속성 {#stable-parts-and-states}
 
-root, header, toolbar, list, item, preview, content, metadata, cta, badges, tags, actions, pagination; selected,pending,empty.
+root, header, toolbar, list, item, preview, content, metadata, cta, badges, tags, actions, pagination, mark; selected,pending,empty.
 
 렌더링되는 모든 소유 파트는 `data-krds-component="structured-list"`, `data-krds-part` 토큰 하나, 공백으로 구분한 `data-krds-state` 집합을 가집니다. 네이티브·ARIA 상태가 기준입니다. 위 열거는 파트·상태 어휘이며 `packages/contracts/src/full-catalog.ts`에 고정되어 있습니다. 자산 전용 Favicon에는 런타임 파트가 없습니다.
 

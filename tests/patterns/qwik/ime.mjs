@@ -4,7 +4,7 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
-process.env.PLAYWRIGHT_BROWSERS_PATH='/private/tmp/krds-playwright-1.64.1';
+process.env.PLAYWRIGHT_BROWSERS_PATH??='/private/tmp/krds-playwright-1.64.1';
 const root=resolve(import.meta.dirname,'../../..'),require=createRequire(resolve(root,'apps/fixture-qwik/package.json')),{chromium}=require('playwright'),ts=require('typescript');
 const production=process.env.KRDS_PATTERN_PRODUCTION;assert(production,'An explicitly leased immutable producer copy is required');
 const output=resolve(process.env.KRDS_IME_OUTPUT??resolve(root,'.superpowers/sdd/PLAN/t11-qwik-fix1-logs/ime'));

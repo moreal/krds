@@ -22,6 +22,7 @@ function scenario(patternId: PatternId, caseId: string, steps: PatternScenario['
 /** Future native integration obligations. These descriptors are not coverage. */
 export const patternScenarios: readonly PatternScenario[] = [
   scenario('form-errors', 'error-summary-focus', [
+    { action: 'Open 작성 도움말 before the fields', expected: ['Native Disclosure example-form-help reveals the title, type and detail rules and a real 키보드 이용 안내 link.', 'Every field stays visible; the help is not inside Tabs or Accordion.'] },
     { action: 'Activate 예제 저장 with empty fields', dispatch: { type: 'submit' }, expected: ['Two inline errors and the named error summary are visible.', 'Actual native title input receives focus.', 'No local request is started.'] },
     { action: 'Activate the 연습 유형 summary link', dispatch: { type: 'error-link', field: 'category' }, expected: ['Actual native select with id example-form-category receives focus.', 'The title draft is unchanged.'] },
   ]),
@@ -41,6 +42,8 @@ export const patternScenarios: readonly PatternScenario[] = [
     { action: 'Release local completion', settle: {}, expected: ['4 results, 2 pages, resource-02/resource-05/resource-08 are shown.', 'Page 1 is current with no navigable href.'] },
     { action: 'Activate page 2', dispatch: { type: 'page', page: 2 }, expected: ['A real same-origin page URL remains available to native link behavior.'] },
     { action: 'Release local completion', settle: {}, expected: ['Only resource-11 is shown; page 2 is current.', 'Page size remains three at a narrow viewport.'] },
+    { action: 'Change 정렬 to 제목순', dispatch: { type: 'sort', sort: 'title' }, expected: ['Page becomes 1 and loading is announced.', 'Focus remains on the sort select example-search-sort.'] },
+    { action: 'Release local completion', settle: {}, expected: ['4 results; resource-05/resource-08/resource-02 are shown in Korean title order.', 'The count names 제목순 and pagination links keep sort=title.'] },
   ]),
   scenario('search-results', 'empty-results', [
     { action: 'Type 존재하지않는예제 in 검색어', dispatch: { type: 'query', value: '존재하지않는예제' }, expected: ['Query draft is retained.'] },
@@ -57,9 +60,10 @@ export const patternScenarios: readonly PatternScenario[] = [
     { action: 'Type 접근성', dispatch: { type: 'query', value: '접근성' }, expected: ['Draft is 접근성.'] },
     { action: 'Submit 검색', dispatch: { type: 'search' }, expected: ['Submitted query is captured in pending payload.'] },
     { action: 'Type 대화상자 before completion', dispatch: { type: 'query', value: '대화상자' }, expected: ['Draft editing remains available.'] },
-    { action: 'Release local completion', settle: {}, expected: ['4 results are labeled for applied query 접근성; draft remains 대화상자.'] },
+    { action: 'Release local completion', settle: {}, expected: ['4 results are labeled for applied query 접근성; draft remains 대화상자.', 'Each 접근성 in shown titles and descriptions is a structured-list mark; accessible names stay plain.'] },
   ]),
   scenario('consent-confirmation', 'required-refusal', [
+    { action: 'Read the page before choosing', expected: ['Notice example-consent-stop-notice states before both groups that refusing the required item stops completion and the optional one does not.'] },
     { action: 'Choose 필수 동의하지 않음', dispatch: { type: 'consent', field: 'requiredChoice', value: false }, expected: ['Refusal is visible and programmatic.'] },
     { action: 'Activate 확인하기', dispatch: { type: 'review' }, expected: ['Modal remains closed; required guidance error is visible.', 'Focus is on example-consent-required-agree.'] },
   ]),
@@ -86,6 +90,7 @@ export const patternScenarios: readonly PatternScenario[] = [
   scenario('service-layout', 'navigate-current', [
     { action: 'Expand 도움말 without selecting a page', dispatch: { type: 'expand', id: 'help', expanded: true }, expected: ['Both groups remain expanded; 예제 소개 remains current.'] },
     { action: 'Activate 검색 연습', dispatch: { type: 'navigate', id: 'search' }, expected: ['URL section=search and current link agree.', 'Main heading changes to 검색 연습 and receives focus.'] },
+    { action: 'Activate 자료 검색 in Header', expected: ['The browser navigates to /examples/search-results?case=empty-results.'] },
   ]),
   scenario('service-layout', 'narrow-navigation', [
     { action: 'Use a 360px viewport and activate 전체메뉴', dispatch: { type: 'mobile', open: true }, expected: ['Every sidebar destination remains reachable through equivalent MainMenu.'] },

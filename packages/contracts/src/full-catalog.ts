@@ -21,7 +21,7 @@ export interface InPageNavigationContract { sections: readonly InPageSection[]; 
 export interface PaginationContract { page?: number; defaultPage?: number; pageCount: number; hrefForPage: (page: number) => string; onPageChange?: (detail: {page: number}) => void; variant?: 'number-links' | 'direct-page' | 'load-more'; loadMore?: {shown: number; total: number; pending: boolean; firstNewItemId?: string; onLoadMore: () => void}; }
 /** Text is plain data. Rich native content uses adapter-owned slots keyed by item ID. */
 export interface StructuredListItem { id: string; title: string; href?: string; metadata: readonly {label: string; value: string | null}[]; image?: LogoData; tags?: readonly string[]; }
-export interface StructuredListContract { items: readonly StructuredListItem[]; variant?: 'list' | 'table'; toolbar?: readonly {id: string; label: string; disabled?: boolean}[]; selection?: {ids: readonly string[]; onChange: (detail: {ids: readonly string[]}) => void}; sort?: {key: string; direction: 'ascending' | 'descending'; onChange: (detail: {key: string; direction: 'ascending' | 'descending'}) => void}; }
+export interface StructuredListContract { items: readonly StructuredListItem[]; variant?: 'list' | 'table'; toolbar?: readonly {id: string; label: string; disabled?: boolean}[]; selection?: {ids: readonly string[]; onChange: (detail: {ids: readonly string[]}) => void}; sort?: {key: string; direction: 'ascending' | 'descending'; onChange: (detail: {key: string; direction: 'ascending' | 'descending'}) => void}; highlightTerms?: readonly string[]; }
 export interface CriticalAlertContract { urgency: 'high' | 'medium' | 'low'; label: string; message: string; details?: LinkData & {destinationTitle: string}; }
 export interface DisclosureContract extends ControlledOpen { label: string; contentId: string; }
 export interface BadgeContract { label: string; appearance?: 'outline' | 'filled' | 'pastel'; tone?: 'secondary' | 'gray' | 'point' | 'danger' | 'warning' | 'success' | 'information' | 'disabled'; size?: Size; numeric?: boolean; }
@@ -388,7 +388,8 @@ export const fullCatalogDefinitions = {
       "badges",
       "tags",
       "actions",
-      "pagination"
+      "pagination",
+      "mark"
     ],
     "states": [
       "selected",

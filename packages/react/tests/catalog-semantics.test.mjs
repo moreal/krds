@@ -26,3 +26,10 @@ test('Expandable FAB trigger shows + while collapsed and X while expanded under 
  assert.match(expanded,/data-krds-part="label"[^>]*>신청 작업</u);
  assert.match(iconOnly,/aria-label="신청 작업"/u);assert.match(iconOnly,/d="M6 6l12 12M18 6L6 18"/u);
 });
+
+test('StructuredList marks highlight terms in titles and metadata while names stay plain',()=>{
+ const markup=renderToString(h(ReactCatalog.StructuredList,{items:[{id:'a',title:'접근성 점검 가이드',href:'/local/a',metadata:[{label:'설명',value:'키보드 접근성 연습'},{label:'기간',value:null}]}],selection:{ids:[],onChange(){}},highlightTerms:['접근성','']}));
+ assert.deepEqual([...markup.matchAll(/<mark data-krds-component="structured-list" data-krds-part="mark" data-krds-state="">([^<]*)<\/mark>/gu)].map(match=>match[1]),['접근성','접근성']);
+ assert.match(markup,/aria-label="접근성 점검 가이드 선택"/u);assert.match(markup,/<dd>—<\/dd>/u);
+ assert.doesNotMatch(renderToString(h(ReactCatalog.StructuredList,{items:[{id:'b',title:'접근성',metadata:[]}]})),/<mark/u);
+});

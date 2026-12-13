@@ -1,4 +1,4 @@
-import type { Category, LayoutId, Resource } from './types.js';
+import type { Category, LayoutId, Resource, SearchSort } from './types.js';
 /** Independent fictional data. No agency identity, account or personal record. */
 export const demoIdentity = Object.freeze({
   name: '독립 KRDS 조합 예제',
@@ -33,6 +33,20 @@ export const resourceCategories: readonly { value: Category; label: string }[] =
   { value: 'all', label: '전체' }, { value: 'guide', label: '가이드' },
   { value: 'example', label: '예제' }, { value: 'reference', label: '참고' },
 ]);
+
+export const resourceSorts: readonly { value: SearchSort; label: string }[] = Object.freeze([
+  { value: 'default', label: '기본순' }, { value: 'newest', label: '최신순' }, { value: 'title', label: '제목순' },
+]);
+
+export const formHelp = Object.freeze({
+  label: '작성 도움말',
+  items: Object.freeze(['예제 제목은 4자 이상 60자 이하로 입력합니다.', '연습 유형은 목록에서 하나를 선택합니다.', '추가 설명은 선택 항목이며 120자 이하로 입력합니다.']),
+  keyboardLink: Object.freeze({ label: '키보드 이용 안내', patternId: 'service-layout', caseId: 'footer-policy', section: 'accessibility' }),
+});
+
+export const consentStopNotice = '필수 안내에 동의하지 않으면 예제를 완료할 수 없습니다. 선택 안내는 동의하지 않아도 완료할 수 있습니다.';
+
+export const layoutSearch = Object.freeze({ label: '자료 검색', patternId: 'search-results', caseId: 'empty-results' });
 
 export const consentContent: readonly { id: 'requiredChoice' | 'optionalChoice'; title: string; required: boolean; paragraphs: readonly string[] }[] = Object.freeze([
   { id: 'requiredChoice', title: '예제 이용 안내 확인 (필수)', required: true,

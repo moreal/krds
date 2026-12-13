@@ -6,7 +6,7 @@
   "scripts": {
     "generate:branding": "node scripts/generate-branding.mjs",
     "test:branding": "node --test tests/branding.test.mjs && node --import ../../tools/testing/browser-cache-preload.mjs tests/branding-browser.mjs",
-    "test": "node --test tests/docs.test.mjs",
+    "test": "node --test tests/docs.test.mjs tests/search.test.mjs",
     "lint": "node ../../tools/check-workspace.mjs",
     "build:local": "node scripts/assemble-previews.mjs && node scripts/generate.mjs && node scripts/generate-routes.mjs && ASTRO_TELEMETRY_DISABLED=1 astro build",
     "typecheck": "node scripts/generate-routes.mjs && ASTRO_TELEMETRY_DISABLED=1 astro sync && astro-check --minimumFailingSeverity error && tsc -p tsconfig.json --noEmit",

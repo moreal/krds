@@ -6,6 +6,8 @@ Use `demoIdentity.name` for the service and visibly show its independent-project
 
 Order: document-first SkipLink, Header identity/utilities/search/navigation, page body containing named SideNavigation plus main content, Footer last. SkipLink `본문 바로가기` targets real heading `example-main-heading` with `tabindex=-1`. Named landmarks distinguish main navigation `주요 메뉴` from sidebar `예제 메뉴`. The heading text/body come from `layoutSections`; the sidebar and MainMenu both use `layoutNavigation`. Current destination is a page identity, separate from branch expansion.
 
+The Header search control is the service-wide search entry: label `자료 검색` (`layoutSearch.label`), and its request performs a real navigation (`location.assign`, because the Header contract offers only `search.onRequest`) to `/examples/search-results?case=empty-results`, built with the host's href helper. There is no login link: the example has no accounts.
+
 | Section ID | Visible title |
 | --- | --- |
 | `overview` | 예제 소개 |
@@ -25,4 +27,4 @@ Footer includes the local independent service identity, a visibly distinguished 
 
 Success means keyboard entry reaches SkipLink before repeated navigation, both branch disclosures can remain open, current route is accurate, narrow navigation reaches the same six local destinations, Footer links expose real local content, and no focused control is hidden behind sticky regions. This layout has no request lifecycle: injecting a fake loading/error response would misrepresent its behavior. Its presentation snapshot is `krds-pattern-service-layout--default`; native story args may vary viewport/text length without starting requests.
 
-Guidance basis is the accepted source-backed [Header](../../specs/components/header.md), [SideNavigation](../../specs/components/side-navigation.md), [Footer](../../specs/components/footer.md), [SkipLink](../../specs/components/skip-link.md), [MainMenu](../../specs/components/main-menu.md) and identity eligibility contracts. It also supplies the page context for the three basic/service flows. No new official layout-pattern requirement is invented; see [source mapping](../../docs/patterns/sources.md).
+Guidance basis is the accepted source-backed [Header](../../specs/components/header.md), [SideNavigation](../../specs/components/side-navigation.md), [Footer](../../specs/components/footer.md), [SkipLink](../../specs/components/skip-link.md), [MainMenu](../../specs/components/main-menu.md) and identity eligibility contracts, plus the [검색 checklist](https://www.krds.go.kr/html/site/service/service_02_01.html) required item “서비스 내 모든 화면에서 통합 검색 기능을 실행할 수 있도록 한다”. It also supplies the page context for the three basic/service flows. No new official layout-pattern requirement is invented; see [source mapping](../../docs/patterns/sources.md).

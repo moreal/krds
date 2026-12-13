@@ -1,10 +1,11 @@
 import { LitElement, html } from 'lit';
 import { createFixtureBridge } from '@unofficial-krds/test-contracts/driver';
 import type { FixtureBridge } from '@unofficial-krds/test-contracts';
-import { createLocalDriver, createPatternState, transition, searchResources, patternScenarios, fieldIds, demoIdentity, formCategories, resourceCategories, consentContent, layoutNavigation, layoutSections, type PatternId, type PatternState, type PatternAction, type PatternEffect, type LocalDriver, type Category, type LayoutId, type PatternFixtureCommand } from '@unofficial-krds/test-contracts/patterns';
+import { createLocalDriver, createPatternState, transition, searchResources, patternScenarios, fieldIds, demoIdentity, formCategories, resourceCategories, resourceSorts, formHelp, consentStopNotice, layoutSearch, queryTerms, consentContent, layoutNavigation, layoutSections, type PatternId, type PatternState, type PatternAction, type PatternEffect, type LocalDriver, type Category, type SearchSort, type LayoutId, type PatternFixtureCommand } from '@unofficial-krds/test-contracts/patterns';
 import { registerPatternPresentation, type PatternPresentation } from '../../../../../packages/lit/examples/patterns/presentation.js';
 import type { PatternContent } from '../../../../../packages/lit/examples/patterns/types.js';
-export const patternContent: PatternContent = { fieldIds, demoIdentity, formCategories, resourceCategories, consentContent, layoutNavigation, layoutSections };
+export const patternContent: PatternContent = { fieldIds, demoIdentity, formCategories, resourceCategories, resourceSorts, formHelp, consentStopNotice, layoutSearch, consentContent, layoutNavigation, layoutSections };
+export function patternHref(patternId: string, caseId: string, values: Record<string, string> = {}) { return `/examples/${patternId}?${new URLSearchParams({ case: caseId, ...values })}`; }
 const ids: PatternId[] = ['form-errors', 'search-results', 'consent-confirmation', 'service-layout'];
 function initial(url: URL, patternId: PatternId, caseId: string): PatternState {
     let state: PatternState = createPatternState(patternId, caseId);
@@ -15,9 +16,11 @@ function initial(url: URL, patternId: PatternId, caseId: string): PatternState {
         const query = url.searchParams.get('query') ?? state.query;
         const rawCategory = url.searchParams.get('category');
         const category = resourceCategories.some(item => item.value === rawCategory) ? rawCategory as Category : state.category;
+        const rawSort = url.searchParams.get('sort');
+        const sort = resourceSorts.some(item => item.value === rawSort) ? rawSort as SearchSort : state.sort;
         const rawPage = url.searchParams.get('page');
         const page = rawPage === null ? state.page : /^[1-9]\d*$/u.test(rawPage) && Number.isSafeInteger(Number(rawPage)) ? Number(rawPage) : 1;
-        state = { ...state, query, appliedQuery: query, category, ...searchResources({ query, category, page }) };
+        state = { ...state, query, appliedQuery: query, category, sort, ...searchResources({ query, category, sort, page }) };
     }
     if (state.patternId === 'service-layout') {
         const section = url.searchParams.get('section');
@@ -60,17 +63,18 @@ class PatternHost extends LitElement {
             void this.updateComplete.then(async () => { if (generation !== this.generation || !this.isConnected)
                 return; await this.querySelector<PatternPresentation>('krds-pattern-presentation')?.focusTarget(effect.targetId); }); }
     private action = (action: PatternAction) => { const previous = this.state; const result = this.driver!.dispatch(action); this.effects(result.effects); if (action.type === 'navigate' && previous.patternId === 'service-layout' && result.state.patternId === 'service-layout' && previous.currentId !== result.state.currentId)
-        this.bridge?.recordEvent('pattern:route-change', { section: result.state.currentId }); if (['search', 'filter', 'page', 'navigate', 'retry'].includes(action.type))
+        this.bridge?.recordEvent('pattern:route-change', { section: result.state.currentId }); if (['search', 'filter', 'sort', 'page', 'navigate', 'retry'].includes(action.type))
         this.syncUrl(); };
     private syncUrl() { const next = this.url(); if (next.href !== location.href)
         history.pushState({}, '', next); }
     private url(page?: number, section?: LayoutId) { const url = new URL(location.href); const s = this.state; if (s.patternId === 'search-results') {
         url.searchParams.set('query', s.pendingPayload?.query ?? s.appliedQuery);
         url.searchParams.set('category', s.category);
+        url.searchParams.set('sort', s.sort);
         url.searchParams.set('page', String(page ?? s.page));
     } if (s.patternId === 'service-layout')
         url.searchParams.set('section', section ?? s.currentId); return url; }
-    override render() { return html `<krds-pattern-presentation .state=${this.state} .content=${patternContent} .onAction=${this.action} .hrefForPage=${(page: number) => this.url(page).href} .hrefForSection=${(section: LayoutId) => this.url(undefined, section).href}></krds-pattern-presentation>`; }
+    override render() { return html `<krds-pattern-presentation .state=${this.state} .content=${patternContent} .onAction=${this.action} .hrefForPage=${(page: number) => this.url(page).href} .hrefForSection=${(section: LayoutId) => this.url(undefined, section).href} .hrefForPattern=${patternHref} .highlightTerms=${this.state.patternId === 'search-results' && this.state.phase === 'success' ? queryTerms(this.state.appliedQuery) : []} .onSearchRequest=${() => location.assign(patternHref(layoutSearch.patternId, layoutSearch.caseId))}></krds-pattern-presentation>`; }
 }
 export function mountPatternFixture(pathname: string, _caseId: string | null): boolean {
     if (!ids.some(id => pathname === `/examples/${id}`))

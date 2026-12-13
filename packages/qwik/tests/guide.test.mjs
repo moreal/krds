@@ -76,3 +76,11 @@ test('StepIndicator shows the step count and no hidden focusable step on a narro
     } finally { await close(); }
   }
 });
+
+test('StructuredList marks search terms in titles and metadata while names stay plain (KRDS service_02_01 검색어 강조)', async () => {
+  const { page, close } = await open('structured-list-highlight', 1280);
+  try {
+    const facts = await page.evaluate(() => { const [first, second] = document.querySelectorAll('[data-krds-component="structured-list"][data-krds-part="root"]'); return { marks: [...first.querySelectorAll('mark[data-krds-component="structured-list"][data-krds-part="mark"]')].map(node => node.textContent), link: first.querySelector('a').textContent, dash: first.textContent.includes('—'), unmarked: second.querySelectorAll('mark').length }; });
+    assert.deepEqual(facts, { marks: ['접근성', '접근성'], link: '접근성 점검 가이드', dash: true, unmarked: 0 });
+  } finally { await close(); }
+});

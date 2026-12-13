@@ -1,7 +1,8 @@
 .pattern-page { max-width: 72rem; margin-inline: auto; padding: 1.5rem; overflow-wrap: anywhere; }
 .pattern-notice { padding: 1rem; border: 1px solid currentColor; margin-block: 1rem 2rem; }
 .pattern-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-block: 1.5rem; }
-.pattern-page form > [data-krds-component] { margin-block: 1rem; }
+.pattern-page form > [data-krds-component], .pattern-page > [data-krds-component="disclosure"] { margin-block: 1rem; }
+.pattern-stop-notice { font-weight: 700; }
 .pattern-consent-section { min-height: 24rem; padding-block: 2rem; border-bottom: 1px solid currentColor; }
 .pattern-layout { min-height: 100dvh; display: flex; flex-direction: column; }
 .pattern-layout-body { flex: 1; display: grid; grid-template-columns: 16rem minmax(0,1fr); gap: 2rem; padding: 1.5rem; }

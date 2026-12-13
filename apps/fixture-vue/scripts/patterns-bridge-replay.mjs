@@ -4,7 +4,7 @@ import {join,resolve} from 'node:path';
 import {chromium} from 'playwright';
 import {expect} from '@playwright/test';
 import {serveProduction,root} from '../../../tools/testing/support.mjs';
-if(process.env.PLAYWRIGHT_BROWSERS_PATH!=='/private/tmp/krds-playwright-1.64.1')throw new Error('Use the selected browser cache before execution.');
+if(!process.env.PLAYWRIGHT_BROWSERS_PATH)throw new Error('Set PLAYWRIGHT_BROWSERS_PATH to the selected browser cache before execution.');
 const server=await serveProduction(resolve(process.env.KRDS_PATTERN_DIST??join(root,'apps/fixture-vue/dist')),{fixture:true});const browser=await chromium.launch();const page=await browser.newPage();
 try{
  await page.goto(server.origin+'/examples/form-errors?case=retry-success');await page.waitForFunction(()=>window.__KRDS_FIXTURE__);

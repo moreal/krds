@@ -1,14 +1,14 @@
 <script lang="ts">
 import { onMount, tick } from 'svelte';
-import { createPatternState, createLocalDriver, patternScenarios, searchResources, transition, layoutSections } from '@unofficial-krds/test-contracts/patterns';
-import type { PatternId, PatternState, PatternAction, PatternEffect, PatternFixtureCommand, Category, LayoutId } from '@unofficial-krds/test-contracts/patterns';
+import { createPatternState, createLocalDriver, patternScenarios, searchResources, queryTerms, transition, layoutSections } from '@unofficial-krds/test-contracts/patterns';
+import type { PatternId, PatternState, PatternAction, PatternEffect, PatternFixtureCommand, Category, SearchSort, LayoutId } from '@unofficial-krds/test-contracts/patterns';
 import { createFixtureBridge } from '@unofficial-krds/test-contracts/driver';
 import type { FixtureBridge } from '@unofficial-krds/test-contracts';
 import FormErrors from '../../../../packages/svelte/examples/patterns/FormErrors.svelte';
 import SearchResults from '../../../../packages/svelte/examples/patterns/SearchResults.svelte';
 import ConsentConfirmation from '../../../../packages/svelte/examples/patterns/ConsentConfirmation.svelte';
 import ServiceLayout from '../../../../packages/svelte/examples/patterns/ServiceLayout.svelte';
-import { demoIdentity, formCategories, resourceCategories, consentContent, navigation, layoutHref } from './presentation';
+import { demoIdentity, formCategories, resourceCategories, resourceSorts, consentContent, consentStopNotice, navigation, layoutHref, help, search } from './presentation';
 let snapshot = $state<PatternState>();
 let caseId = $state('');
 let ready = $state(false);
@@ -41,10 +41,11 @@ function createRoute() {
         initial = transition(initial, action).state;
     if (initial.patternId === 'search-results') {
         const category = resourceCategories.some(c => c.value === url.searchParams.get('category')) ? url.searchParams.get('category') as Category : initial.category;
+        const sort = resourceSorts.some(o => o.value === url.searchParams.get('sort')) ? url.searchParams.get('sort') as SearchSort : initial.sort;
         const query = url.searchParams.get('query') ?? initial.query;
         const rawPage = url.searchParams.get('page');
         const page = rawPage === null ? initial.page : /^\d+$/.test(rawPage) ? Number(rawPage) : Number.NaN;
-        initial = { ...initial, query, appliedQuery: query, category, ...searchResources({ query, category, page }) };
+        initial = { ...initial, query, appliedQuery: query, category, sort, ...searchResources({ query, category, sort, page }) };
     }
     if (initial.patternId === 'service-layout') {
         const section = url.searchParams.get('section');
@@ -60,7 +61,7 @@ function createRoute() {
 function searchHref(page: number) {
     if (snapshot?.patternId !== 'search-results')
         return '';
-    return `/examples/search-results?${new URLSearchParams({ case: caseId, query: snapshot.appliedQuery, category: snapshot.category, page: String(page) })}`;
+    return `/examples/search-results?${new URLSearchParams({ case: caseId, query: snapshot.appliedQuery, category: snapshot.category, sort: snapshot.sort, page: String(page) })}`;
 }
 function updateURL() { if (snapshot?.patternId === 'search-results' && snapshot.phase === 'success')
     history.pushState(null, '', searchHref(snapshot.page));
@@ -141,5 +142,5 @@ onMount(() => {
 });
 </script>
 {#if ready&&snapshot&&mounted}
-{#if snapshot.patternId==='form-errors'}<FormErrors view={snapshot} identity={demoIdentity} categories={formCategories} onField={(field,value)=>dispatch({type:'field',field,value})} onSubmit={()=>dispatch({type:'submit'})} onReset={()=>dispatch({type:'reset'})} onErrorLink={field=>dispatch({type:'error-link',field})} onRetry={()=>dispatch({type:'retry'})}/>{:else if snapshot.patternId==='search-results'}<SearchResults view={snapshot} identity={demoIdentity} categories={resourceCategories} hrefForPage={searchHref} onQuery={value=>dispatch({type:'query',value})} onSearch={()=>dispatch({type:'search'})} onFilter={category=>dispatch({type:'filter',category:category as Category})} onPage={page=>dispatch({type:'page',page})} onRetry={()=>dispatch({type:'retry'})}/>{:else if snapshot.patternId==='consent-confirmation'}<ConsentConfirmation view={snapshot} identity={demoIdentity} content={consentContent} onChoice={(field,value)=>dispatch({type:'consent',field,value})} onReview={()=>dispatch({type:'review'})} onClose={()=>dispatch({type:'close'})} onConfirm={()=>dispatch({type:'confirm'})} onRetry={()=>dispatch({type:'retry'})}/>{:else}<ServiceLayout view={snapshot} identity={demoIdentity} navigation={navigation(caseId)} section={layoutSections[snapshot.currentId]} logo={{src:'/local-assets/service-logo.svg',alt:demoIdentity.name}} homeHref={layoutHref(caseId,'overview')} privacyHref={layoutHref(caseId,'privacy')} helpHref={layoutHref(caseId,'accessibility')} onNavigate={id=>{if(Object.hasOwn(layoutSections,id))dispatch({type:'navigate',id:id as LayoutId});}} onExpanded={ids=>{if(snapshot?.patternId!=='service-layout')return;for(const id of ['examples','help'] as const)if(ids.includes(id)!==snapshot.expandedIds.includes(id))dispatch({type:'expand',id,expanded:ids.includes(id)});}} onMobile={open=>dispatch({type:'mobile',open})}/>{/if}
+{#if snapshot.patternId==='form-errors'}<FormErrors view={snapshot} identity={demoIdentity} {help} categories={formCategories} onField={(field,value)=>dispatch({type:'field',field,value})} onSubmit={()=>dispatch({type:'submit'})} onReset={()=>dispatch({type:'reset'})} onErrorLink={field=>dispatch({type:'error-link',field})} onRetry={()=>dispatch({type:'retry'})}/>{:else if snapshot.patternId==='search-results'}<SearchResults view={snapshot} identity={demoIdentity} categories={resourceCategories} sorts={resourceSorts} highlightTerms={snapshot.phase==='success'?queryTerms(snapshot.appliedQuery):[]} hrefForPage={searchHref} onQuery={value=>dispatch({type:'query',value})} onSearch={()=>dispatch({type:'search'})} onFilter={category=>dispatch({type:'filter',category:category as Category})} onSort={sort=>dispatch({type:'sort',sort:sort as SearchSort})} onPage={page=>dispatch({type:'page',page})} onRetry={()=>dispatch({type:'retry'})}/>{:else if snapshot.patternId==='consent-confirmation'}<ConsentConfirmation view={snapshot} identity={demoIdentity} stopNotice={consentStopNotice} content={consentContent} onChoice={(field,value)=>dispatch({type:'consent',field,value})} onReview={()=>dispatch({type:'review'})} onClose={()=>dispatch({type:'close'})} onConfirm={()=>dispatch({type:'confirm'})} onRetry={()=>dispatch({type:'retry'})}/>{:else}<ServiceLayout view={snapshot} identity={demoIdentity} navigation={navigation(caseId)} section={layoutSections[snapshot.currentId]} logo={{src:'/local-assets/service-logo.svg',alt:demoIdentity.name}} {search} homeHref={layoutHref(caseId,'overview')} privacyHref={layoutHref(caseId,'privacy')} helpHref={layoutHref(caseId,'accessibility')} onNavigate={id=>{if(Object.hasOwn(layoutSections,id))dispatch({type:'navigate',id:id as LayoutId});}} onExpanded={ids=>{if(snapshot?.patternId!=='service-layout')return;for(const id of ['examples','help'] as const)if(ids.includes(id)!==snapshot.expandedIds.includes(id))dispatch({type:'expand',id,expanded:ids.includes(id)});}} onMobile={open=>dispatch({type:'mobile',open})}/>{/if}
 {/if}

@@ -4,7 +4,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
-process.env.PLAYWRIGHT_BROWSERS_PATH='/private/tmp/krds-playwright-1.64.1';
+process.env.PLAYWRIGHT_BROWSERS_PATH??='/private/tmp/krds-playwright-1.64.1';
 const root=resolve(import.meta.dirname,'../../..'),require=createRequire(resolve(root,'apps/fixture-qwik/package.json')),ts=require('typescript'),{chromium}=require('playwright');
 const production=process.env.KRDS_PATTERN_PRODUCTION;assert(production);const directory=resolve(root,'.superpowers/sdd/PLAN/t11-qwik-logs');
 const manifest=JSON.parse(await readFile(resolve(production,'dist/q-manifest.json'),'utf8'));

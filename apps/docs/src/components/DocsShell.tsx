@@ -12,6 +12,7 @@ import type { DocPage, NavigationItem } from '../content';
 import { DocArticle } from './DocArticle';
 import { SearchDialog } from './SearchDialog';
 import { branding } from '../branding';
+import { unsectioned } from '../search';
 type Panel='search'|'section'|'header'|null;
 export default function DocsShell(props:{page:DocPage;navigation:NavigationItem[]}) {
  const [ready,setReady]=createSignal(false),[active,setActive]=createSignal<Panel>(null);
@@ -41,11 +42,11 @@ export default function DocsShell(props:{page:DocPage;navigation:NavigationItem[
     {/* The same compact home/current path is usable in SSR, no-JS and enlarged text. */}
     <Breadcrumb home={{href:'/krds/',label:'홈'}} items={props.page.breadcrumbs.filter(item=>item.id!=='home'&&item.href!==props.page.route)} currentItem={{id:props.page.currentId,label:props.page.title}} omitCurrent={props.page.sourcePath==='index.md'} maxVisible={3} />
     <Show when={sectionNav()}><div class="docs-section-control"><Button id="docs-section-trigger" variant="tertiary" disabled={!ready()} onClick={()=>request('section')}>문서 메뉴</Button></div></Show>
-    <div class="docs-reading"><main id="docs-main" tabindex={-1}><DocArticle page={props.page} /><Show when={props.page.previous||props.page.next}><nav class="docs-previous-next" aria-label="이전과 다음 문서"><Show when={props.page.previous}>{previous=><Link href={previous().href} label={`이전: ${previous().label}`} />}</Show><Show when={props.page.next}>{next=><Link href={next().href} label={`다음: ${next().label}`} />}</Show></nav></Show></main><aside class="docs-toc" aria-label="문서 구성"><InPageNavigation title="이 페이지에서" sections={sections()} narrowMode="disclosure" /></aside></div>
+    <div class="docs-reading"><main id="docs-main" tabindex={-1}><DocArticle page={props.page} /><Show when={props.page.previous||props.page.next}><nav class="docs-previous-next" aria-label="이전과 다음 문서"><Show when={props.page.previous}>{previous=><Link href={previous().href} label={`이전: ${previous().label}`} />}</Show><Show when={props.page.next}>{next=><Link href={next().href} label={`다음: ${next().label}`} />}</Show></nav></Show></main><Show when={sections().length}><aside class="docs-toc" aria-label="문서 구성"><InPageNavigation sections={sections()} narrowMode="disclosure" /></aside></Show></div>
    </div>
   </div></div>
   <Footer serviceLogo={{src:branding.wordmark,alt:branding.alt}} contacts={[]} utilityLinks={[{href:'https://github.com/moreal/krds',label:'GitHub 저장소'},{href:'/krds/_legal/',label:'원본 출처와 라이선스 파일'}]} privacyPolicy={{href:'/krds/legal/',label:'출처와 권리'}} policyLinks={[]} copyrightText="Independent code © 2026 Lee Dogeon. KRDS and third-party materials retain their own terms." />
-  <Show when={active()==='search'}><SearchDialog onClose={()=>request(null)} /></Show>
+  <Show when={active()==='search'}><SearchDialog sections={[...props.navigation.map(item=>item.label),unsectioned]} onClose={()=>request(null)} /></Show>
   <Show when={sectionNav()}>{nav=><Modal id="docs-section-dialog" title="문서 메뉴" open={active()==='section'} initialFocusId="docs-section-dialog" returnFocusId="docs-section-trigger" onOpenChange={({open})=>{if(!open)request(null);}}><SideNavigation title={nav().title} items={nav().items} currentId={props.page.currentId} /></Modal>}</Show>
  </div>;
 }

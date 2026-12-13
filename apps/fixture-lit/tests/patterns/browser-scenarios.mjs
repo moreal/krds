@@ -106,7 +106,7 @@ try {
                     await expect(page.locator('#example-search-count')).toHaveCount(0);
                     assert.equal((await requests(page))[0].detail.payload.page, 1);
                     await settle(page);
-                    await expect(page.locator('#example-search-count')).toContainText('4건');
+                    await expect(page.locator('#example-search-count')).toContainText('4개 결과');
                     await expect(page.locator('krds-structured-list [data-krds-part="item"]')).toHaveCount(3);
                     assert.deepEqual(await page.locator('krds-structured-list [data-krds-part="item"]').evaluateAll(items => items.map(item => item.id)), ['resource-02', 'resource-05', 'resource-08']);
                     await expect(page.locator('krds-pagination [aria-current]')).not.toHaveAttribute('href');
@@ -143,7 +143,7 @@ try {
                         await expect(page.getByRole('status').filter({hasText:'로컬 예제 처리 중'})).toBeVisible();
                         await settle(page);
                         assert.equal((await requests(page)).length, 2);
-                        await expect(page.locator('#example-search-count')).toContainText('12건');
+                        await expect(page.locator('#example-search-count')).toContainText('12개 결과');
                     }
                     else if (id === 'empty-results') {
                         await expect(page.getByText('검색 결과가 없습니다. 검색어나 자료 유형을 바꿔 보세요.')).toBeVisible();
@@ -152,7 +152,10 @@ try {
                     else {
                         await expect(query).toHaveValue('대화상자');
                         await expect(page.locator('#example-search-count')).toContainText('접근성');
-                        await expect(page.locator('#example-search-count')).toContainText('4건');
+                        const marks = page.locator('krds-structured-list mark[data-krds-part="mark"]');
+                        await expect(marks).not.toHaveCount(0);
+                        assert.ok((await marks.allTextContents()).every(text => text === '접근성'));
+                        await expect(page.locator('#example-search-count')).toContainText('4개 결과');
                     }
                 }
             }
@@ -264,6 +267,116 @@ try {
             assert.deepEqual(errors, []);
             assert.deepEqual(external, []);
             result.requests = await requests(page);
+            result.pass = true;
+        }
+        catch (error) {
+            result.error = String(error);
+            await page.screenshot({ path: join(directory, `${pattern}-${id}-failure.png`), fullPage: true }).catch(() => { });
+        }
+        finally {
+            results.push(result);
+            await writeFile(join(directory, 'checkpoint.json'), JSON.stringify(results, null, 2));
+            console.log(result.id, result.pass, result.error ?? '');
+            await context.close();
+        }
+    }
+    const extra = [
+        ['search-results', 'sort-resets-page', 'filter-resets-page', '', async page => {
+            await expect(page.locator('krds-pagination [aria-current]')).toHaveText('3');
+            const sort = control(page, 'example-search-sort', 'select');
+            await expect(page.getByLabel('정렬', { exact: true })).toHaveAttribute('id', 'example-search-sort');
+            await sort.focus();
+            await sort.selectOption('title');
+            await expect(sort).toBeFocused();
+            assert.equal((await requests(page)).length, 1);
+            assert.deepEqual((await requests(page))[0].detail.payload, { query: '', category: 'all', sort: 'title', page: 1 });
+            await settle(page);
+            await expect(sort).toBeFocused();
+            await expect(page.locator('#example-search-count')).toHaveText('검색어 전체 · 전체 · 제목순 · 12개 결과');
+            await expect(page.locator('krds-structured-list h3')).toHaveText(['검색 목록 예제', '검색 화면 가이드', '대화상자 참고']);
+            await expect(page.locator('krds-pagination [aria-current]')).toHaveText('1');
+            assert.match(await page.locator('krds-pagination a').filter({ hasText: /^2$/ }).getAttribute('href'), /sort=title/);
+            assert.match(page.url(), /sort=title/);
+            await sort.selectOption('title');
+            assert.equal((await requests(page)).length, 1);
+        }],
+        ['search-results', 'sort-after-filter-page', 'filter-resets-page', '&category=example&page=2', async page => {
+            await expect(page.locator('krds-structured-list h3')).toHaveText('화면 탐색 예제');
+            await control(page, 'example-search-sort', 'select').selectOption('title');
+            await settle(page);
+            assert.deepEqual(await page.locator('krds-structured-list [data-krds-part="item"]').evaluateAll(items => items.map(item => item.id)), ['resource-05', 'resource-08', 'resource-02']);
+            await expect(page.locator('krds-pagination [aria-current]')).toHaveText('1');
+        }],
+        ['search-results', 'sort-url-initialization', 'filter-resets-page', '&category=example&sort=newest&page=1', async page => {
+            await expect(control(page, 'example-search-sort', 'select')).toHaveValue('newest');
+            await expect(page.locator('krds-structured-list h3').first()).toHaveText('화면 탐색 예제');
+            await expect(page.locator('#example-search-count')).toHaveText('검색어 전체 · 예제 · 최신순 · 4개 결과');
+            assert.equal((await requests(page)).length, 0);
+            await page.goto(`${server.origin}/examples/search-results?case=filter-resets-page&sort=popular`);
+            await page.locator('krds-pattern-presentation').evaluate(element => element.settled());
+            await expect(control(page, 'example-search-sort', 'select')).toHaveValue('default');
+            await expect(page.locator('#example-search-count')).not.toContainText('순');
+        }],
+        ['search-results', 'highlight-applied-query', 'empty-results', '', async page => {
+            const query = control(page, 'example-search-query');
+            await query.fill('접근성 예제');
+            await query.press('Enter');
+            await settle(page);
+            const marks = page.locator('krds-structured-list mark[data-krds-part="mark"]');
+            await expect(marks).toHaveText(['접근성', '예제', '예제']);
+            await expect(page.locator('krds-structured-list dd mark')).toHaveText('예제');
+            await expect(page.locator('krds-structured-list h3')).toHaveText('접근성 입력폼 예제');
+            await expect(page.locator('krds-structured-list').getByRole('heading', { name: '접근성 입력폼 예제', exact: true })).toHaveCount(1);
+            await query.fill('없는검색어');
+            await query.press('Enter');
+            await expect(marks).toHaveCount(0);
+        }],
+        ['form-errors', 'help-before-fields', 'error-summary-focus', '', async page => {
+            const help = page.locator('krds-disclosure');
+            const trigger = help.getByRole('button', { name: '작성 도움말' });
+            await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+            await expect(trigger).toHaveAttribute('aria-controls', 'example-form-help');
+            await expect(page.locator('#example-form-help')).toBeHidden();
+            assert.equal(await help.evaluate(node => !!(node.compareDocumentPosition(document.getElementById('example-form-title')) & Node.DOCUMENT_POSITION_FOLLOWING)), true);
+            await trigger.click();
+            await expect(page.locator('#example-form-help')).toBeVisible();
+            await expect(help.locator('li')).toHaveText(['예제 제목은 4자 이상 60자 이하로 입력합니다.', '연습 유형은 목록에서 하나를 선택합니다.', '추가 설명은 선택 항목이며 120자 이하로 입력합니다.']);
+            const link = help.getByRole('link', { name: '키보드 이용 안내' });
+            await expect(link).toHaveAttribute('href', '/examples/service-layout?case=footer-policy&section=accessibility');
+            await expect(control(page, 'example-form-title')).toBeVisible();
+            await link.click();
+            await expect(page.locator('#example-main-heading')).toHaveText('키보드 이용 안내');
+        }],
+        ['consent-confirmation', 'stop-notice', 'required-refusal', '', async page => {
+            const notice = page.locator('#example-consent-stop-notice');
+            await expect(notice).toBeVisible();
+            await expect(notice).toHaveText('필수 안내에 동의하지 않으면 예제를 완료할 수 없습니다. 선택 안내는 동의하지 않아도 완료할 수 있습니다.');
+            await expect(page.getByRole('group', { name: '예제 이용 안내 확인 (필수)' })).toHaveAccessibleDescription(/필수 안내에 동의하지 않으면/);
+            await expect(page.getByRole('group', { name: '추가 예제 안내 표시 (선택)' })).not.toHaveAccessibleDescription(/필수 안내에 동의하지 않으면/);
+            assert.equal(await notice.evaluate(node => !!(node.compareDocumentPosition(document.getElementById('example-consent-required')) & Node.DOCUMENT_POSITION_FOLLOWING)), true);
+        }],
+        ['service-layout', 'header-search', 'navigate-current', '', async page => {
+            await page.locator('krds-header').getByRole('button', { name: '자료 검색', exact: true }).click();
+            await page.waitForURL(/\/examples\/search-results\?case=empty-results$/);
+            await expect(page.getByRole('heading', { level: 1 })).toHaveText('로컬 자료 검색');
+            await expect(control(page, 'example-search-query')).toBeVisible();
+        }],
+    ];
+    for (const [pattern, id, caseId, search, run] of extra) {
+        const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'ko-KR', reducedMotion: 'reduce' });
+        const page = await context.newPage();
+        const errors = [], external = [];
+        page.on('pageerror', error => errors.push(error.stack ?? String(error)));
+        page.on('request', request => { if (!request.url().startsWith(server.origin))
+            external.push(request.url()); });
+        const result = { pattern, id, pass: false, errors, external };
+        try {
+            await page.goto(`${server.origin}/examples/${pattern}?case=${caseId}${search}`);
+            await page.waitForFunction(() => window.__KRDS_FIXTURE__?.framework === 'lit');
+            await page.locator('krds-pattern-presentation').evaluate(element => element.settled());
+            await run(page);
+            assert.deepEqual(errors, []);
+            assert.deepEqual(external, []);
             result.pass = true;
         }
         catch (error) {

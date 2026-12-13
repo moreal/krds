@@ -1,2 +1,2 @@
-import {consentContent,demoIdentity,fieldIds,formCategories,layoutNavigation,layoutSections,resourceCategories} from '@unofficial-krds/test-contracts/patterns';
-export const patternContent = {consentContent,demoIdentity,fieldIds,formCategories,layoutNavigation,layoutSections,resourceCategories};
+import {consentContent,consentStopNotice,demoIdentity,fieldIds,formCategories,formHelp,layoutNavigation,layoutSearch,layoutSections,resourceCategories,resourceSorts} from '@unofficial-krds/test-contracts/patterns';
+export const patternContent = {consentContent,consentStopNotice,demoIdentity,fieldIds,formCategories,formHelp,layoutNavigation,layoutSearch,layoutSections,resourceCategories,resourceSorts};

@@ -4,7 +4,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {serveProduction} from '../../../tools/testing/support.mjs';
-process.env.PLAYWRIGHT_BROWSERS_PATH='/private/tmp/krds-playwright-1.64.1';
+process.env.PLAYWRIGHT_BROWSERS_PATH??='/private/tmp/krds-playwright-1.64.1';
 const root=resolve(import.meta.dirname,'../../..'),require=createRequire(resolve(root,'apps/fixture-qwik/package.json')),{chromium}=require('playwright'),{default:AxeBuilder}=await import(require.resolve('@axe-core/playwright'));
 const production=process.env.KRDS_PATTERN_PRODUCTION,stories=process.env.KRDS_PATTERN_STORIES;assert(production&&stories);
 const directory=resolve(root,'.superpowers/sdd/PLAN/t11-qwik-logs/css-smoke');await mkdir(directory,{recursive:true});

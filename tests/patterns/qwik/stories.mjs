@@ -3,7 +3,7 @@ import {createRequire} from 'node:module';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {serveProduction} from '../../../tools/testing/support.mjs';
-process.env.PLAYWRIGHT_BROWSERS_PATH='/private/tmp/krds-playwright-1.64.1';
+process.env.PLAYWRIGHT_BROWSERS_PATH??='/private/tmp/krds-playwright-1.64.1';
 const root=resolve(import.meta.dirname,'../../..'),require=createRequire(resolve(root,'apps/storybook-qwik/package.json')),{chromium}=require('playwright'),{default:AxeBuilder}=await import(require.resolve('@axe-core/playwright'));
 const production=process.env.KRDS_PATTERN_STORIES;assert(production,'Immutable built Storybook path required');
 const index=JSON.parse(await readFile(resolve(production,'index.json'),'utf8')),directory=resolve(root,'.superpowers/sdd/PLAN/t11-qwik-logs/stories');await mkdir(directory,{recursive:true});

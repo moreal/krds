@@ -320,6 +320,26 @@
     {
       "sourcePath": "packages/contracts/src/types.ts",
       "reason": "Single SolidJS adapter (2026-12-06): FrameworkId no longer includes the removed second Solid adapter id, so the separate stable-framework alias and preview flag are gone; component contracts are unchanged."
+    },
+    {
+      "sourcePath": "examples/pattern-specs/search-results.md",
+      "reason": "Official KRDS search pattern required items (2026-12-13): the example gains a sort control and marks the applied search terms in results."
+    },
+    {
+      "sourcePath": "examples/pattern-specs/form-errors.md",
+      "reason": "Official KRDS application pattern required item (2026-12-13): a writing-help disclosure with a keyboard guide link precedes the fields."
+    },
+    {
+      "sourcePath": "examples/pattern-specs/consent-confirmation.md",
+      "reason": "Official KRDS application pattern required item (2026-12-13): a notice before the groups states which refusal stops completion."
+    },
+    {
+      "sourcePath": "examples/pattern-specs/service-layout.md",
+      "reason": "Official KRDS search pattern required item (2026-12-13): the Header search leads to the search example."
+    },
+    {
+      "sourcePath": "packages/test-contracts/src/patterns/index.ts",
+      "reason": "Exports the shared pattern model additions of 2026-12-13: sort values, query terms, writing help, the consent stop notice and the layout search label."
     }
   ]
 }

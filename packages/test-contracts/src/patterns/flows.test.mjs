@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createPatternState, transition, searchResources } from '../../dist/patterns/flows.js';
+import { createPatternState, transition, searchResources, queryTerms } from '../../dist/patterns/flows.js';
 import { createLocalDriver } from '../../dist/patterns/local-driver.js';
 
 // These tests catch erased invalid drafts, wrong focus destinations, a page that
@@ -85,6 +85,52 @@ test('search uses all query tokens, stable ordering and a truthful empty state',
   assert.equal(result.pageCount, 0);
   assert.equal(result.page, 1);
   assert.deepEqual(result.items, []);
+});
+
+test('sorting orders the whole matched set before paging and a sort change resets page three', () => {
+  assert.deepEqual(searchResources({ category: 'example', sort: 'default' }).items.map(x => x.id), ['resource-02', 'resource-05', 'resource-08']);
+  assert.deepEqual(searchResources({ category: 'example', sort: 'newest' }).items.map(x => x.id), ['resource-11', 'resource-08', 'resource-05']);
+  assert.deepEqual(searchResources({ category: 'example', sort: 'title', page: 2 }).items.map(x => x.id), ['resource-11']);
+  assert.deepEqual(searchResources({ category: 'example', sort: 'title' }).items.map(x => x.id), ['resource-05', 'resource-08', 'resource-02']);
+  assert.throws(() => searchResources({ sort: 'popular' }), /sort/);
+  const driver = createLocalDriver('search-results', { caseId: 'filter-resets-page' });
+  assert.equal(driver.getState().sort, 'default');
+  assert.deepEqual(driver.dispatch({ type: 'sort', sort: 'default' }).effects, []);
+  assert.deepEqual(driver.dispatch({ type: 'sort', sort: 'popular' }).effects, []);
+  assert.equal(driver.getState().page, 3);
+  const sorted = driver.dispatch({ type: 'sort', sort: 'newest' });
+  assert.deepEqual(sorted.effects, [{ type: 'request', operation: 'search', requestId: 1, payload: { query: '', category: 'all', sort: 'newest', page: 1 } }]);
+  assert.equal(driver.getState().page, 1);
+  assert.equal(driver.getState().phase, 'loading');
+  driver.settle();
+  assert.deepEqual(driver.getState().items.map(x => x.id), ['resource-12', 'resource-11', 'resource-10']);
+  assert.equal(driver.getState().sort, 'newest');
+  driver.dispose();
+});
+
+test('filter, search, page and retry all carry the current sort', () => {
+  const driver = createLocalDriver('search-results', { seed: 'error-once' });
+  driver.dispatch({ type: 'sort', sort: 'title' });
+  driver.settle();
+  assert.equal(driver.getState().phase, 'error');
+  assert.equal(driver.dispatch({ type: 'retry' }).effects[0].payload.sort, 'title');
+  driver.settle();
+  assert.deepEqual(driver.getState().items.map(x => x.id), ['resource-05', 'resource-04', 'resource-09']);
+  assert.equal(driver.dispatch({ type: 'page', page: 2 }).effects[0].payload.sort, 'title');
+  driver.settle();
+  assert.equal(driver.dispatch({ type: 'filter', category: 'guide' }).effects[0].payload.sort, 'title');
+  driver.settle();
+  driver.dispatch({ type: 'query', value: '가이드' });
+  assert.deepEqual(driver.dispatch({ type: 'search' }).effects[0].payload, { query: '가이드', category: 'guide', sort: 'title', page: 1 });
+  driver.settle();
+  assert.deepEqual(driver.getState().items.map(x => x.title), ['검색 화면 가이드', '동의 화면 가이드', '접근성 점검 가이드']);
+  driver.dispose();
+});
+
+test('highlight terms are the applied query tokens the local search matched', () => {
+  assert.deepEqual(queryTerms('  접근성   예제 '), ['접근성', '예제']);
+  assert.deepEqual(queryTerms(''), []);
+  assert.deepEqual(queryTerms('   '), []);
 });
 
 test('out-of-order search replies cannot show results for the previous filter', () => {
@@ -276,15 +322,15 @@ test('driver initialization refuses a different pattern and any in-flight or fai
   const ready = createPatternState('search-results');
   for (const patch of [
     { phase: 'loading' }, { phase: 'error' }, { phase: 'editing' }, { error: 'Failed request' },
-    { pendingRequestId: 1 }, { pendingPayload: { query: '', category: 'all', page: 1 } },
-    { failedPayload: { query: '', category: 'all', page: 1 } }, { requestId: -1 }, { requestId: 1.5 },
+    { pendingRequestId: 1 }, { pendingPayload: { query: '', category: 'all', sort: 'default', page: 1 } },
+    { failedPayload: { query: '', category: 'all', sort: 'default', page: 1 } }, { requestId: -1 }, { requestId: 1.5 },
   ]) assert.throws(() => createLocalDriver('search-results', { initialState: { ...ready, ...patch } }), /initial|ready|pending/i);
 });
 
 test('driver initialization rejects URL criteria that disagree with their visible result slice', () => {
   const ready = createPatternState('search-results');
   for (const patch of [
-    { appliedQuery: '접근성' }, { category: 'example' }, { total: 99 }, { pageCount: 9 },
+    { appliedQuery: '접근성' }, { category: 'example' }, { sort: 'newest' }, { total: 99 }, { pageCount: 9 },
     { page: 99 }, { pageSize: 6 }, { items: [] },
   ]) assert.throws(() => createLocalDriver('search-results', { initialState: { ...ready, ...patch } }), /search|result|initial/i);
 });

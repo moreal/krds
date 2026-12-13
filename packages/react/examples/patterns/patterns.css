@@ -4,6 +4,7 @@
 .pattern-main h1 { font-size: 2rem; font-weight: 700; }
 .pattern-main h2 { font-size: 1.375rem; font-weight: 700; }
 .pattern-notice { padding: 1rem; border: 1px solid currentColor; margin: 1rem; }
+.pattern-stop-notice { font-weight: 700; }
 .pattern-errors { padding: 1rem; border: 2px solid currentColor; }
 .pattern-errors ol { list-style: decimal; padding-inline-start: 1.5rem; }
 .pattern-actions { display: flex; gap: 2rem; flex-wrap: wrap; }

@@ -8,11 +8,12 @@ import { marked } from 'marked';
 const excluded = new Set(['node_modules', 'dist', 'src', 'public', '.astro', '.vitepress', 'tests', 'compiler-checkpoints']);
 import { docUrl, decodeEntities as decode } from '../src/urls.ts';
 import { highlight } from './highlight.mjs';
+import { unsectioned } from '../src/search.ts';
 export { docUrl } from '../src/urls.ts';
 /** Exact VitePress 1.6.4 default slug algorithm, without a runtime VitePress dependency. */
 export const slugify = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[\u0000-\u001f]/g, '').replace(/[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'“”‘’<>,.?/]+/g, '-').replace(/-{2,}/g, '-').replace(/^-+|-+$/g, '').replace(/^(\d)/, '_$1').toLowerCase();
 export const inlineText = nodes => nodes.map(node => node.type === 'break' ? '\n' : 'value' in node ? node.value : inlineText(node.children)).join('');
-const blockText = blocks => blocks.map(block => block.type === 'paragraph' || block.type === 'heading' ? inlineText(block.children) : block.type === 'code' ? block.value : block.type === 'list' ? block.items.map(item => blockText(item.blocks)).join('\n') : block.type === 'table' ? [...block.headers, ...block.rows.flat()].map(inlineText).join(' ') : block.type === 'quote' ? blockText(block.blocks) : '').join('\n');
+const blockText = blocks => blocks.map(block => block.type === 'paragraph' || block.type === 'heading' ? inlineText(block.children) : block.type === 'code' ? block.value : block.type === 'list' ? block.items.map(item => blockText(item.blocks)).join('\n') : block.type === 'table' ? [...block.headers, ...block.rows.flat()].map(inlineText).join(' ') : block.type === 'quote' ? blockText(block.blocks) : block.type === 'cards' ? block.items.map(item => `${item.title} ${item.subtitle} ${item.description}`).join('\n') : '').join('\n');
 /** @returns {DocPage} */
 export function parseDocument(markdown, sourcePath) {
  const frontmatter = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
@@ -84,8 +85,8 @@ export function parseDocument(markdown, sourcePath) {
 }
 const readingOrder={'getting-started':['getting-started/installation.md','getting-started/styling.md','getting-started/forms.md','getting-started/locale-dates.md','getting-started/ssr-portals.md']};
 /** Explicit section destinations, with historical checkpoints retained as children. */
+const sections=[['getting-started','빠른 시작','getting-started/installation.md'],['components','컴포넌트','components/index.md'],['patterns','패턴','patterns/index.md'],['compatibility','호환성','compatibility/index.md'],['legal','출처와 권리','legal/index.md']];
 export function buildNavigation(pages) {
- const sections=[['getting-started','빠른 시작','getting-started/installation.md'],['components','컴포넌트','components/index.md'],['patterns','패턴','patterns/index.md'],['compatibility','호환성','compatibility/index.md'],['legal','출처와 권리','legal/index.md']];
  return sections.map(([section,label,landing])=>{
   const members=pages.filter(page=>page.sourcePath?.startsWith(section+'/'));
   const first=members.find(page=>page.sourcePath===landing);
@@ -108,9 +109,11 @@ export async function buildPages(root) {
  return pages;
 }
 /** @returns {import('../src/content.ts').SearchRecord[]} */
-export function buildSearchRecords(pages) {
+/** @param {Map<string,string[]>} aliases other names a page is known by, keyed by source path */
+export function buildSearchRecords(pages,aliases=new Map()) {
  return pages.flatMap(page=>{
-  const result=[{id:page.currentId,href:page.route,title:page.title,heading:'',text:blockText(page.blocks),lang:page.lang}];
-  page.headings.forEach((heading,index)=>{const start=page.blocks.findIndex(b=>b.type==='heading'&&b.id===heading.id);const end=page.blocks.findIndex((b,i)=>i>start&&b.type==='heading');result.push({id:`${page.currentId}#${heading.id}`,href:`${page.route}#${heading.id}`,title:page.title,heading:heading.title,text:blockText(page.blocks.slice(start,end<0?undefined:end)),lang:page.lang});});return result;
+  const common={title:page.title,aliases:aliases.get(page.sourcePath)??[],section:sections.find(([id])=>page.sourcePath?.startsWith(id+'/'))?.[1]??unsectioned,lang:page.lang};
+  const result=[{id:page.currentId,href:page.route,heading:'',text:blockText(page.blocks),...common}];
+  page.headings.forEach(heading=>{const start=page.blocks.findIndex(b=>b.type==='heading'&&b.id===heading.id);const end=page.blocks.findIndex((b,i)=>i>start&&b.type==='heading');result.push({id:`${page.currentId}#${heading.id}`,href:`${page.route}#${heading.id}`,heading:heading.title,text:blockText(page.blocks.slice(start,end<0?undefined:end)),...common});});return result;
  });
 }

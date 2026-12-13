@@ -2,7 +2,7 @@ import {writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {chromium,webkit} from 'playwright';
 import {root} from '../../../tools/testing/support.mjs';
-if(process.env.PLAYWRIGHT_BROWSERS_PATH!=='/private/tmp/krds-playwright-1.64.1')throw new Error('Use the selected browser cache before execution.');
+if(!process.env.PLAYWRIGHT_BROWSERS_PATH)throw new Error('Set PLAYWRIGHT_BROWSERS_PATH to the selected browser cache before execution.');
 const engine=process.env.KRDS_PATTERN_BROWSER==='webkit'?'webkit':'chromium';
 const browser=await (engine==='webkit'?webkit:chromium).launch();const context=await browser.newContext({viewport:{width:360,height:800}});const page=await context.newPage();const observations=[];
 const focus=()=>page.evaluate(()=>({id:document.activeElement?.id??'',tag:document.activeElement?.tagName,hasFocus:document.hasFocus()}));

@@ -14,7 +14,7 @@ Official checklists, recorded in `sources.json`:
 
 - [방문](https://www.krds.go.kr/html/site/service/service_01_01.html) (`service-visit`)
 - [검색](https://www.krds.go.kr/html/site/service/service_02_01.html) (`service-search`)
-- [로그인](https://www.krds.go.kr/html/site/service/service_03_01.html) (`service-login`)
+- [로그인](https://www.krds.go.kr/html/site/service/service_03_01.html) (`service-login`), for an example that has a login
 - [신청](https://www.krds.go.kr/html/site/service/service_04_01.html) (`service-application`)
 - [정책 정보 확인](https://www.krds.go.kr/html/site/service/service_05_01.html) (`service-policy`)
 
@@ -29,9 +29,11 @@ The four examples in `examples/pattern-specs/` and their implementations at `/ex
 | `search-results` | 검색 | 검색어 입력, 검색 결과 확인, 상세 검색, 검색 결과 이용, 재검색 |
 | `form-errors` | 신청 | 신청서 작성 |
 | `consent-confirmation` | 신청 | 유의 사항/자격 확인, 확인/확정, 완료 |
-| `service-layout` | 방문, 검색, 로그인 | 방문 전체, 검색 기능 찾기, 로그인 기능 찾기 |
+| `service-layout` | 방문, 검색 | 방문 전체, 검색 기능 찾기 |
 
-An example covers a slice of a service. A required item about a stage the example does not show, such as the application history for `form-errors`, does not apply to it. No example covers 정책 정보 확인 yet.
+The example service has no accounts, so the 로그인 pattern does not apply to it: a login link would have no login screen to lead to.
+
+An example covers a slice of a service. A required item about a stage the example does not show, such as the application history for `form-errors`, does not apply to it. No example covers 로그인 or 정책 정보 확인 yet.
 
 ## How to judge
 

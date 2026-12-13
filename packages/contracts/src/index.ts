@@ -8,3 +8,5 @@ export * from './full-catalog.js';
 export type { NativeCheckKind, NativeCheckReport, StableNativeVerification } from './types.js';
 export type { CatalogTypeHeading } from './catalog.js';
 export type { PublicApiVerification, PublicApiConsumerReport } from './types.js';
+export { highlightSegments } from './highlight.js';
+export type { HighlightSegment } from './highlight.js';

@@ -5,6 +5,9 @@
     "날짜를 눌러도 바로 값이 바뀌지 않습니다. 확인을 눌러야 적용되고, 취소를 누르면 고르던 내용이 원래 값으로 돌아갑니다.",
     "보이는 `label`이나 `aria-label`, `aria-labelledby` 중 하나로 달력의 이름을 반드시 줍니다."
   ],
+  "avoid": [
+    "정기적으로 갱신되는 정보가 아니거나 한 달에 이벤트가 두 개 이하라면 정보를 달력으로 보여 주지 않습니다."
+  ],
   "props": [
     { "name": "mode", "type": "'single' | 'range'", "default": "`\"single\"`", "description": "날짜 하나를 고를지(`single`) 시작일과 종료일로 이루어진 기간을 고를지(`range`) 정합니다. 처음 정한 뒤에는 바꿀 수 없습니다." },
     { "name": "value", "type": "string | null | DateRangeValue", "default": null, "description": "적용된 값을 직접 제어합니다. `single`에서는 `YYYY-MM-DD` 문자열 또는 `null`, `range`에서는 `{start, end}`입니다. 바깥에서 값을 바꾸면 달력의 선택과 표시도 따라 바뀝니다." },

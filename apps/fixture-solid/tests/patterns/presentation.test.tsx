@@ -56,3 +56,36 @@ test('teardown invalidates pending work and remount starts a fresh local request
  expect(second.getByLabelText('예제 제목 (필수)')).toHaveValue('');
  expect(second.queryByText(/DEMO-FORM/)).toBeNull();
 });
+
+test('search offers a sort select beside the filter and marks the applied query in results',()=>{
+ const state={...getPresentation('search-results','success').state,query:'접근성',appliedQuery:'접근성',sort:'newest' as const};
+ const actions:unknown[]=[];
+ const view=render(()=><KrdsProvider><PatternPresentation state={state} onAction={action=>actions.push(action)}/></KrdsProvider>);
+ const sort=view.getByLabelText('정렬') as HTMLSelectElement;
+ expect(sort.id).toBe('example-search-sort');
+ expect([...sort.options].map(option=>option.textContent)).toEqual(['기본순','최신순','제목순']);
+ expect(sort.value).toBe('newest');
+ expect(view.getByLabelText('자료 유형').compareDocumentPosition(sort)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+ expect(view.container.querySelector('#example-search-count')?.textContent).toBe('검색어 접근성 · 전체 · 최신순 · 12개 결과');
+ expect([...view.container.querySelectorAll('[data-krds-component="structured-list"][data-krds-part="mark"]')].map(mark=>mark.textContent)).toEqual(['접근성','접근성','접근성']);
+ fireEvent.change(sort,{target:{value:'title'}});flush();
+ expect(actions).toEqual([{type:'sort',sort:'title'}]);
+});
+test('form help, consent stop notice and the layout search entry are visible service affordances',()=>{
+ const form=render(()=><KrdsProvider><PatternPresentation state={getPresentation('form-errors','editing').state} onAction={()=>{}} caseId="error-summary-focus"/></KrdsProvider>);
+ const trigger=form.getByRole('button',{name:'작성 도움말'});
+ expect(trigger.compareDocumentPosition(form.getByLabelText('예제 제목 (필수)'))&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+ fireEvent.click(trigger);flush();
+ expect(form.container.querySelector('#example-form-help')).not.toHaveAttribute('hidden');
+ expect(form.getByRole('link',{name:'키보드 이용 안내'})).toHaveAttribute('href','/examples/service-layout?case=footer-policy&section=accessibility');
+ expect(form.container.querySelectorAll('#example-form-help li')).toHaveLength(3);
+ form.unmount();
+ const consent=render(()=><KrdsProvider><PatternPresentation state={getPresentation('consent-confirmation','editing').state} onAction={()=>{}}/></KrdsProvider>);
+ const notice=consent.container.querySelector('#example-consent-stop-notice')!;
+ expect(notice.textContent).toBe('필수 안내에 동의하지 않으면 예제를 완료할 수 없습니다. 선택 안내는 동의하지 않아도 완료할 수 있습니다.');
+ expect(notice.compareDocumentPosition(consent.container.querySelector('#example-consent-required')!)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+ expect(consent.container.querySelector('#example-consent-required')?.getAttribute('aria-describedby')).toContain('example-consent-stop-notice');
+ consent.unmount();
+ const layout=render(()=><KrdsProvider><PatternPresentation state={getPresentation('service-layout','default').state} onAction={()=>{}}/></KrdsProvider>);
+ expect(layout.getAllByRole('button',{name:'자료 검색'}).length).toBeGreaterThan(0);
+});

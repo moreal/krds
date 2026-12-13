@@ -209,6 +209,7 @@ const cases: PresentationCase[] = [
       "query": "",
       "appliedQuery": "",
       "category": "all",
+      "sort": "default",
       "items": [
         {
           "id": "resource-01",
@@ -259,6 +260,7 @@ const cases: PresentationCase[] = [
       "pendingPayload": {
         "query": "",
         "category": "all",
+        "sort": "default",
         "page": 1
       },
       "failedPayload": null,
@@ -267,6 +269,7 @@ const cases: PresentationCase[] = [
       "query": "",
       "appliedQuery": "",
       "category": "all",
+      "sort": "default",
       "items": [
         {
           "id": "resource-01",
@@ -318,6 +321,7 @@ const cases: PresentationCase[] = [
       "failedPayload": {
         "query": "",
         "category": "all",
+        "sort": "default",
         "page": 1
       },
       "error": "로컬 예제 처리에 실패했습니다. 입력을 유지한 채 다시 시도할 수 있습니다.",
@@ -325,6 +329,7 @@ const cases: PresentationCase[] = [
       "query": "",
       "appliedQuery": "",
       "category": "all",
+      "sort": "default",
       "items": [
         {
           "id": "resource-01",
@@ -379,6 +384,7 @@ const cases: PresentationCase[] = [
       "query": "존재하지않는예제",
       "appliedQuery": "존재하지않는예제",
       "category": "all",
+      "sort": "default",
       "items": [],
       "total": 0,
       "pageCount": 0,

@@ -15,7 +15,9 @@ export type DocBlock =
  | { type: 'list'; ordered: boolean; start: number; items: { id: string; blocks: DocBlock[] }[] }
  | { type: 'table'; caption: string; headers: DocInline[][]; rows: DocInline[][][]; align: ('left' | 'center' | 'right' | null)[] }
  | { type: 'quote'; blocks: DocBlock[] }
+ | { type: 'cards'; label: string; filterLabel: string; items: DocCard[] }
  | { type: 'rule' | 'home' };
+export interface DocCard { id: string; href: string; title: string; subtitle: string; description: string; tag: string; }
 export interface DocHeading { id: string; title: string; level: number; }
 export interface NavigationItem { id: string; label: string; href: string; children?: NavigationItem[]; }
 export interface DocPage {
@@ -24,4 +26,4 @@ export interface DocPage {
  blocks: DocBlock[]; headings: DocHeading[]; breadcrumbs: NavigationItem[]; currentId: string;
  previous?: NavigationItem; next?: NavigationItem;
 }
-export interface SearchRecord { id: string; href: string; title: string; heading: string; text: string; lang: DocPage['lang']; }
+export interface SearchRecord { id: string; href: string; title: string; aliases: string[]; section: string; heading: string; text: string; lang: DocPage['lang']; }

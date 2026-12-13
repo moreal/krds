@@ -14,7 +14,8 @@ The official component pages already recorded in `upstream/krds/manifest.json` (
 
 | Official tab | Official sections | Section on our page | Anchor |
 | --- | --- | --- | --- |
-| 개요 | 용례, 사용하기 적합하지 않은 경우 | 사용법 | `usage` |
+| 개요 | 용례 | 사용법 | `usage` |
+| 개요 | 사용하기 적합하지 않은 경우 | 쓰지 않는 경우, inside 사용법 | `when-not-to-use` |
 | 개요 | 사용성 가이드라인 | 알아 둘 점 | `notes` |
 | 접근성 | 접근성 가이드라인 | 접근성 | `accessibility` |
 | 접근성 | 상호작용 가이드라인 | 키보드 조작 | `keyboard` |
@@ -36,14 +37,14 @@ Run the check:
 node tools/yarn.mjs node principles/checks/component-docs-official-structure.mjs
 ```
 
-It reports a page whose level-two sections are out of the order above, a page missing `usage`, `accessibility`, `props` or `references`, and a level-two section with an anchor that is not in the table.
+It reports a page whose level-two sections are out of the order above, a page missing `usage`, `accessibility`, `props` or `references`, a level-two section with an anchor that is not in the table, and a page without `when-not-to-use` whose saved official page has "사용하기 적합하지 않은 경우".
 
 A reviewer still has to decide:
 
-- `usage` says when not to use the component, where the official page has "사용하기 적합하지 않은 경우".
+- What `when-not-to-use` says agrees with the official section and is written in our own words.
 - A component the reader operates has a `keyboard` section. One that only displays content does not need it.
 - `references` links to the component's official page.
 
 ## Where to fix
 
-The section order is set once, where `apps/docs/scripts/generate.mjs` assembles a page. The content of a section comes from `catalog/component-guides/<id>.json`. Do not edit the Markdown files: the next build overwrites them. Anchors are stable identifiers that links depend on, so a section moves with its `{#anchor}` and an anchor is never renamed to pass the check.
+The section order is set once, where `apps/docs/scripts/generate.mjs` assembles a page. The content of a section comes from `catalog/component-guides/<id>.json`. The `avoid` list there becomes `when-not-to-use`. Do not edit the Markdown files: the next build overwrites them. Anchors are stable identifiers that links depend on, so a section moves with its `{#anchor}` and an anchor is never renamed to pass the check.

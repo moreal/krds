@@ -4,6 +4,8 @@ Route `/examples/form-errors`; case IDs `error-summary-focus`, `retry-success`, 
 
 Compose native `TextInput`, `NativeSelect`, `Textarea`, `Button` and `Spinner` with a real `<form>`. A native host error-summary section is appropriate; there is no invented ErrorSummary adapter export. Keep the form in one visible section with a heading, labels and nearby help. Do not hide required fields in Tabs or Accordion.
 
+Before the fields, offer a second help channel: a native `Disclosure` with `contentId` `example-form-help` and trigger `작성 도움말` (`formHelp.label`), initially closed. Its content is the `formHelp.items` list restating the validation rules (title 4–60 characters, choose a type, detail optional up to 120) and a native `Link` `키보드 이용 안내` to `/examples/service-layout?case=footer-policy&section=accessibility`, built with the host's URLSearchParams href helper from `formHelp.keyboardLink`. The Disclosure is not inside Tabs/Accordion and hides no field.
+
 | Field / real control ID | Visible label | Initial value and validation |
 | --- | --- | --- |
 | `title` / `example-form-title` | 예제 제목 (필수) | Empty. Trim for validation/payload only; 4–60 Unicode code points. Preserve the raw view draft. |
@@ -31,4 +33,4 @@ Actions: `example-form-submit` (`예제 저장`, submit), `example-form-reset` (
 
 Story snapshots: `krds-pattern-form-errors--editing/invalid/loading/error/success`. Import pure presentation data and pass local state to a native presentation component; never start the local driver from a story. Requests/retry/reset/focus are separate fixture behavior tests.
 
-Guidance basis: [KRDS input form](https://www.krds.go.kr/html/site/global/global_08.html), [errors](https://www.krds.go.kr/html/site/global/global_07.html), and [application form](https://www.krds.go.kr/html/site/service/service_04_05.html); frozen references and independent-policy distinctions are in [sources](../../docs/patterns/sources.md). The linked summary and this precise validation schema are project choices. No production backend or server validation is implemented here.
+Guidance basis: [KRDS input form](https://www.krds.go.kr/html/site/global/global_08.html), [errors](https://www.krds.go.kr/html/site/global/global_07.html), and [application form](https://www.krds.go.kr/html/site/service/service_04_05.html), and the [신청 checklist](https://www.krds.go.kr/html/site/service/service_04_01.html) required item “신청서 작성에 대해 도움받을 수 있는 다양한 수단을 제공한다”; frozen references and independent-policy distinctions are in [sources](../../docs/patterns/sources.md). The linked summary and this precise validation schema are project choices. No production backend or server validation is implemented here.

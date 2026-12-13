@@ -1,7 +1,7 @@
 export * from './types.js';
-export { demoIdentity, formCategories, resources, resourceCategories, consentContent, layoutNavigation, layoutSections } from './content.js';
+export { demoIdentity, formCategories, resources, resourceCategories, resourceSorts, formHelp, consentStopNotice, layoutSearch, consentContent, layoutNavigation, layoutSections } from './content.js';
 export type { LayoutNavigationItem } from './content.js';
-export { createPatternState, fieldIds, searchResources, transition, validateForm } from './flows.js';
+export { createPatternState, fieldIds, queryTerms, searchResources, transition, validateForm } from './flows.js';
 export { createLocalDriver } from './local-driver.js';
 export type { LocalDriver, LocalSeed } from './local-driver.js';
 export { getPresentation, presentationCases } from './presentation.js';

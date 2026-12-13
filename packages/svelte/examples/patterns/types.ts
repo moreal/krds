@@ -33,6 +33,7 @@ export interface SearchView {
     query: string;
     appliedQuery: string;
     category: string;
+    sort: string;
     page: number;
     pageCount: number;
     total: number;
@@ -44,6 +45,12 @@ export interface SearchView {
         date: string;
         summary: string;
     }[];
+}
+export interface FormHelp {
+    label: string;
+    items: readonly string[];
+    keyboardLabel: string;
+    keyboardHref: string;
 }
 export interface ConsentView {
     phase: string;

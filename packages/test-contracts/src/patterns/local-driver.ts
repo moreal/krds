@@ -24,7 +24,7 @@ function validateInitialState(patternId: PatternId, state: PatternState): void {
     throw new RangeError('Initial state must be ready with a valid request counter and no pending or failed request.');
   }
   if (state.patternId === 'search-results') {
-    const expected = searchResources({ query: state.appliedQuery, category: state.category, page: state.page });
+    const expected = searchResources({ query: state.appliedQuery, category: state.category, sort: state.sort, page: state.page });
     if (state.page !== expected.page || state.pageSize !== expected.pageSize || state.total !== expected.total || state.pageCount !== expected.pageCount
       || state.items.length !== expected.items.length || expected.items.some((item, index) => {
         const actual = state.items[index];

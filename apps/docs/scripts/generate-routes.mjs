@@ -16,6 +16,16 @@ const readSource=url=>readFileSync(publicSource(url));
 validateRegistry(registry,undefined,{readSource});
 const catalog=JSON.parse(await readFile(resolve(site,'../../catalog/components.json'),'utf8'));
 const componentPages=new Map(catalog.components.filter(component=>component.id!=='splash-screen').map(component=>[`components/${component.id}.md`,component.id]));
+// KRDS groups components by the second part of the canonical ID (component_05_02 is in 액션).
+const componentGroups={'02':'아이덴티티','03':'탐색','04':'레이아웃 및 표현','05':'액션','06':'선택','07':'피드백','08':'도움','09':'입력','10':'설정','11':'콘텐츠','12':'모바일'};
+const componentGroup=component=>{const group=componentGroups[component.canonicalId.split('_')[1]];if(!group)throw new Error(`${component.id}: unknown KRDS component group ${component.canonicalId}`);return group;};
+const summaries=JSON.parse(await readFile(resolve(site,'../../catalog/component-summaries.json'),'utf8')).summaries;
+const webComponents=catalog.components.filter(component=>component.id!=='splash-screen');
+const componentIndex=pages.find(page=>page.sourcePath==='components/index.md');
+const componentTable=componentIndex.blocks.findIndex(block=>block.type==='table');
+if(componentTable<0)throw new Error('components/index.md: the component table is missing');
+componentIndex.blocks[componentTable]={type:'cards',label:'컴포넌트',filterLabel:'유형',items:webComponents.map(component=>({id:component.id,href:`/krds/components/${component.id}.html`,title:component.nameEn,subtitle:component.nameKo,description:summaries[component.id],tag:componentGroup(component)}))};
+const searchAliases=new Map(webComponents.map(component=>[`components/${component.id}.md`,[component.nameKo]]));
 const publishedTokenFiles=new Map();
 const publishTokenFile=async(url,text)=>{if(publishedTokenFiles.has(url)){if(publishedTokenFiles.get(url)!==text)throw new Error(`${url}: inconsistent highlight tokens`);return;}publishedTokenFiles.set(url,text);await writeFile(publicSource(url),text);};
 for(const page of pages){
@@ -37,7 +47,7 @@ const navigation=buildNavigation(pages);
 await writeFile(resolve(generatedDirectory,'navigation.json'),JSON.stringify(navigation)+'\n');
 await writeFile(resolve(generatedDirectory,'routes.json'),JSON.stringify(routes,null,2)+'\n');
 await writeFile(resolve(generatedDirectory,'route-map.json'),JSON.stringify(Object.fromEntries(pages.filter(page=>page.sourcePath).map(page=>[page.sourcePath,page.route])),null,2)+'\n');
-await writeFile(resolve(site,'public/search-index.json'),JSON.stringify(buildSearchRecords(pages))+'\n');
+await writeFile(resolve(site,'public/search-index.json'),JSON.stringify(buildSearchRecords(pages,searchAliases))+'\n');
 for(const page of pages){
  const file=resolve(routesDirectory,page.outputPath.replace(/\.html$/,'.astro'));
  const from=path=>{const value=relative(dirname(file),path).replaceAll('\\','/');return JSON.stringify(value.startsWith('.')?value:'./'+value);};

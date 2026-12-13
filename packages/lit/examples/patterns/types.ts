@@ -2,6 +2,7 @@
 export type LayoutId = 'overview' | 'form' | 'search' | 'consent' | 'accessibility' | 'privacy';
 type FormField = 'title' | 'category' | 'detail';
 type Category = 'all' | 'guide' | 'example' | 'reference';
+type SearchSort = 'default' | 'newest' | 'title';
 type Phase = 'editing' | 'invalid' | 'confirming' | 'loading' | 'success' | 'error';
 type Values = Record<FormField, string>;
 interface View {
@@ -25,6 +26,7 @@ export type PatternView = View & {
     query: string;
     appliedQuery: string;
     category: Category;
+    sort: SearchSort;
     page: number;
     pageCount: number;
     total: number;
@@ -67,6 +69,9 @@ export type PresentationAction = {
     type: 'filter';
     category: Category;
 } | {
+    type: 'sort';
+    sort: SearchSort;
+} | {
     type: 'page';
     page: number;
 } | {
@@ -100,6 +105,26 @@ export interface PatternContent {
         value: Category;
         label: string;
     }[];
+    resourceSorts: readonly {
+        value: SearchSort;
+        label: string;
+    }[];
+    formHelp: {
+        label: string;
+        items: readonly string[];
+        keyboardLink: {
+            label: string;
+            patternId: string;
+            caseId: string;
+            section: string;
+        };
+    };
+    consentStopNotice: string;
+    layoutSearch: {
+        label: string;
+        patternId: string;
+        caseId: string;
+    };
     consentContent: readonly {
         id: 'requiredChoice' | 'optionalChoice';
         title: string;

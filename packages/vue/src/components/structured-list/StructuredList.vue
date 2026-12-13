@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { nextTick } from 'vue';
-import type { StructuredListContract } from '@unofficial-krds/contracts';
+import { highlightSegments, type StructuredListContract } from '@unofficial-krds/contracts';
 const p = defineProps<StructuredListContract>();
 const emit = defineEmits<{
     toolbarAction: [
@@ -9,6 +9,7 @@ const emit = defineEmits<{
         }
     ];
 }>();
+const marked = (text: string) => highlightSegments(text, p.highlightTerms);
 function select(id: string, event: Event) {
     const control = event.target as HTMLInputElement;
     const checked = control.checked;
@@ -40,13 +41,13 @@ function select(id: string, event: Event) {
 <img v-if="item.image" data-krds-component="structured-list" data-krds-part="preview" data-krds-state="" :src="item.image.src" :alt="item.image.alt"/>
 <div data-krds-component="structured-list" data-krds-part="content" data-krds-state="">
 <h3>
-<a v-if="item.href" data-krds-part="cta" :href="item.href" data-krds-component="structured-list" data-krds-state="">{{item.title}}</a>
-<template v-else>{{item.title}}</template>
+<a v-if="item.href" data-krds-part="cta" :href="item.href" data-krds-component="structured-list" data-krds-state=""><template v-for="(segment,index) in marked(item.title)" :key="index"><mark v-if="segment.match" data-krds-component="structured-list" data-krds-part="mark" data-krds-state="">{{segment.text}}</mark><template v-else>{{segment.text}}</template></template></a>
+<template v-else><template v-for="(segment,index) in marked(item.title)" :key="index"><mark v-if="segment.match" data-krds-component="structured-list" data-krds-part="mark" data-krds-state="">{{segment.text}}</mark><template v-else>{{segment.text}}</template></template></template>
 </h3>
 <dl data-krds-part="metadata" data-krds-component="structured-list" data-krds-state="">
 <div v-for="entry in item.metadata" :key="entry.label">
 <dt>{{entry.label}}</dt>
-<dd>{{entry.value??'—'}}</dd>
+<dd><template v-if="entry.value==null">—</template><template v-else><template v-for="(segment,index) in marked(entry.value)" :key="index"><mark v-if="segment.match" data-krds-component="structured-list" data-krds-part="mark" data-krds-state="">{{segment.text}}</mark><template v-else>{{segment.text}}</template></template></template></dd>
 </div>
 </dl>
 <div data-krds-part="tags" data-krds-component="structured-list" data-krds-state="">
@@ -67,13 +68,13 @@ function select(id: string, event: Event) {
 <img v-if="item.image" data-krds-component="structured-list" data-krds-part="preview" data-krds-state="" :src="item.image.src" :alt="item.image.alt"/>
 <div data-krds-component="structured-list" data-krds-part="content" data-krds-state="">
 <h3>
-<a v-if="item.href" data-krds-part="cta" :href="item.href" data-krds-component="structured-list" data-krds-state="">{{item.title}}</a>
-<template v-else>{{item.title}}</template>
+<a v-if="item.href" data-krds-part="cta" :href="item.href" data-krds-component="structured-list" data-krds-state=""><template v-for="(segment,index) in marked(item.title)" :key="index"><mark v-if="segment.match" data-krds-component="structured-list" data-krds-part="mark" data-krds-state="">{{segment.text}}</mark><template v-else>{{segment.text}}</template></template></a>
+<template v-else><template v-for="(segment,index) in marked(item.title)" :key="index"><mark v-if="segment.match" data-krds-component="structured-list" data-krds-part="mark" data-krds-state="">{{segment.text}}</mark><template v-else>{{segment.text}}</template></template></template>
 </h3>
 <dl data-krds-part="metadata" data-krds-component="structured-list" data-krds-state="">
 <div v-for="entry in item.metadata" :key="entry.label">
 <dt>{{entry.label}}</dt>
-<dd>{{entry.value??'—'}}</dd>
+<dd><template v-if="entry.value==null">—</template><template v-else><template v-for="(segment,index) in marked(entry.value)" :key="index"><mark v-if="segment.match" data-krds-component="structured-list" data-krds-part="mark" data-krds-state="">{{segment.text}}</mark><template v-else>{{segment.text}}</template></template></template></dd>
 </div>
 </dl>
 <div data-krds-part="tags" data-krds-component="structured-list" data-krds-state="">

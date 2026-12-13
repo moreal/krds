@@ -5,7 +5,7 @@ import {chromium} from 'playwright';
 import {expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {serveProduction,root} from '../../../tools/testing/support.mjs';
-if(process.env.PLAYWRIGHT_BROWSERS_PATH!=='/private/tmp/krds-playwright-1.64.1')throw new Error('Set PLAYWRIGHT_BROWSERS_PATH to the selected /private/tmp/krds-playwright-1.64.1 cache before execution.');
+if(!process.env.PLAYWRIGHT_BROWSERS_PATH)throw new Error('Set PLAYWRIGHT_BROWSERS_PATH to the selected browser cache before execution.');
 const dist=resolve(process.env.KRDS_PATTERN_STORY_DIST??join(root,'apps/storybook-vue/dist'));
 const directory=join(root,'.superpowers/sdd/PLAN/t11-vue-logs/stories');await mkdir(directory,{recursive:true});
 const index=JSON.parse(await readFile(join(dist,'index.json'),'utf8'));const entries=Object.values(index.entries).filter(entry=>entry.type==='story'&&entry.id.startsWith('krds-pattern-'));assert.equal(entries.length,16);

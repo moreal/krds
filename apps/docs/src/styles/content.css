@@ -11,15 +11,15 @@
  * more code continues: "local" covers move with the content and uncover the
  * fixed "scroll" shadows only on the side where content is clipped. */
 .docs-code pre {
- --docs-code-bg: var(--krds-light-color-surface-gray-subtler);
+ --docs-code-surface: var(--krds-light-color-surface-gray-subtler);
  --docs-code-shadow: rgb(0 0 0 / .22);
  max-inline-size: 100%; overflow: auto; overscroll-behavior-inline: contain; padding: var(--krds-padding-6);
  background:
-  linear-gradient(to right, var(--docs-code-bg) 2.4rem, transparent) left / 4.8rem 100% no-repeat local,
-  linear-gradient(to left, var(--docs-code-bg) 2.4rem, transparent) right / 4.8rem 100% no-repeat local,
+  linear-gradient(to right, var(--docs-code-surface) 2.4rem, transparent) left / 4.8rem 100% no-repeat local,
+  linear-gradient(to left, var(--docs-code-surface) 2.4rem, transparent) right / 4.8rem 100% no-repeat local,
   linear-gradient(to right, var(--docs-code-shadow), transparent) left / 1.6rem 100% no-repeat scroll,
   linear-gradient(to left, var(--docs-code-shadow), transparent) right / 1.6rem 100% no-repeat scroll,
-  var(--docs-code-bg);
+  var(--docs-code-surface);
  scrollbar-width: thin; scrollbar-color: var(--krds-light-color-border-gray) transparent;
 }
 .docs-code pre:focus-visible { outline: var(--krds-number-2) solid var(--krds-light-color-border-primary); outline-offset: var(--krds-number-1); }
@@ -77,3 +77,27 @@
 [data-krds-component="text-list"][data-krds-part="content"] > :last-child { margin-block-end: 0; }
 /* Names in a reference table stay whole; the table scrolls instead of breaking an identifier mid-word. */
 .docs-table [data-krds-part="cell"]:first-child code { white-space: nowrap; overflow-wrap: normal; }
+/* Page summary: the lead under the title, set apart as on the official KRDS guide pages. */
+.docs-summary { margin-block: var(--krds-gap-7) var(--krds-gap-9); padding: var(--krds-padding-8); border-radius: var(--krds-radius-large1); background: var(--krds-light-color-surface-secondary-subtler); font-size: var(--krds-pc-font-size-body-large); }
+.docs-summary > :first-child { margin-block-start: 0; }
+.docs-summary > :last-child { margin-block-end: 0; }
+@media (forced-colors: active) { .docs-summary { border: var(--krds-number-1) solid CanvasText; } }
+/* Card list with its count and type filter. */
+.docs-cards { margin-block: var(--krds-gap-8); }
+.docs-cards-bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--krds-gap-5); margin-block-end: var(--krds-gap-6); }
+.docs-cards-bar > p { margin: 0; font-weight: 700; }
+.docs-cards-bar strong { color: var(--krds-light-color-text-primary); }
+/* A card says one thing per line: name, Korean name, what it is for. The labels stay for assistive technology. */
+.docs-cards [data-krds-component="structured-list"][data-krds-part="root"] { --krds-structured-list-padding: var(--krds-padding-7); }
+.docs-cards [data-krds-component="structured-list"][data-krds-part="metadata"] { flex-direction: column; }
+.docs-cards [data-krds-component="structured-list"][data-krds-part="metadata"] dt { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.docs-article .docs-cards h3 { margin: 0; }
+/* Search conditions stay beside the field, never behind a toggle. */
+.docs-search-conditions { display: flex; flex-wrap: wrap; gap: var(--krds-gap-5); margin-block: var(--krds-gap-4); }
+.docs-search-conditions > * { flex: 1 1 16rem; min-inline-size: 0; }
+/* Results need room for a title, its section and an excerpt on one row of reading. */
+[data-krds-component="modal"][data-krds-part="content"]:has(#docs-search-input) { inline-size: min(72rem, calc(100% - var(--krds-gap-5))); }
+.docs-cards-bar > :not(p) { flex: 0 1 20rem; min-inline-size: 0; }
+/* In the dialog each result takes a full row: the card grid is sized for a page, not a 72rem layer. */
+[data-krds-component="modal"]:has(#docs-search-input) [data-krds-component="structured-list"][data-krds-part="root"] { --krds-structured-list-padding: var(--krds-padding-7); }
+[data-krds-component="modal"]:has(#docs-search-input) [data-krds-component="structured-list"][data-krds-part="list"] { grid-template-columns: minmax(0, 1fr); gap: var(--krds-gap-5); }
