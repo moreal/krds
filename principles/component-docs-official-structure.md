@@ -1,0 +1,49 @@
+# Component pages follow the official KRDS page structure
+
+## Principle
+
+Every component page presents its sections in the order the official KRDS component pages use: when to use it, usability notes, accessibility, interaction, code, tokens, references.
+
+## Why
+
+Readers arrive from the official guide and move between the two. When both put the same kind of information in the same place, a reader finds the answer without learning a second layout, and a missing section is easy to notice.
+
+## Source
+
+The official component pages already recorded in `upstream/krds/manifest.json` (`components[].canonicalUrl`). Each has three tabs:
+
+| Official tab | Official sections | Section on our page | Anchor |
+| --- | --- | --- | --- |
+| 개요 | 용례, 사용하기 적합하지 않은 경우 | 사용법 | `usage` |
+| 개요 | 사용성 가이드라인 | 알아 둘 점 | `notes` |
+| 접근성 | 접근성 가이드라인 | 접근성 | `accessibility` |
+| 접근성 | 상호작용 가이드라인 | 키보드 조작 | `keyboard` |
+| 코드 | 예시, 마크업 가이드 | 속성 | `props` |
+| 코드 | 컴포넌트 토큰 | 스타일링 | `styling` |
+| | | 참고 | `references` |
+
+Our pages are a guide to using the library, so they do not repeat the official text. They keep its order and link to it.
+
+## Scope
+
+Every `docs/components/<id>.md` except `README.md`, and the site copies under `apps/docs/components/`. Both are written by `apps/docs/scripts/generate.mjs` from `catalog/component-guides/<id>.json`.
+
+## How to judge
+
+Run the check:
+
+```sh
+node tools/yarn.mjs node principles/checks/component-docs-official-structure.mjs
+```
+
+It reports a page whose level-two sections are out of the order above, a page missing `usage`, `accessibility`, `props` or `references`, and a level-two section with an anchor that is not in the table.
+
+A reviewer still has to decide:
+
+- `usage` says when not to use the component, where the official page has "사용하기 적합하지 않은 경우".
+- A component the reader operates has a `keyboard` section. One that only displays content does not need it.
+- `references` links to the component's official page.
+
+## Where to fix
+
+The section order is set once, where `apps/docs/scripts/generate.mjs` assembles a page. The content of a section comes from `catalog/component-guides/<id>.json`. Do not edit the Markdown files: the next build overwrites them. Anchors are stable identifiers that links depend on, so a section moves with its `{#anchor}` and an anchor is never renamed to pass the check.

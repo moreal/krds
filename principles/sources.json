@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "policy": "Reference only. The pages are not stored or redistributed here; principles restate them in our own words and link to them. A changed hash means the official page changed and the principles that use it need another look.",
+  "rights": "KRDS guidance is provided by the Ministry of the Interior and Safety under KOGL Type 1. See ATTRIBUTION.md.",
+  "sources": [
+    {
+      "id": "service-visit",
+      "url": "https://www.krds.go.kr/html/site/service/service_01_01.html",
+      "title": "서비스 패턴 · 방문 · 개요",
+      "retrievedAt": "2026-12-13",
+      "sha256": "32f48ffd1bcc158ca921d4708fd6eb72299f2522ab32cd193a4d07bb4d826457",
+      "bytes": 57095,
+      "usedBy": [
+        "krds-docs-site-visit-and-search",
+        "krds-pattern-examples-required-guidelines"
+      ]
+    },
+    {
+      "id": "service-search",
+      "url": "https://www.krds.go.kr/html/site/service/service_02_01.html",
+      "title": "서비스 패턴 · 검색 · 개요",
+      "retrievedAt": "2026-12-13",
+      "sha256": "574c79c03bf5fde72e9008725a55947fd0154b4bbb4f7341103370351ae9163b",
+      "bytes": 73595,
+      "usedBy": [
+        "krds-docs-site-visit-and-search",
+        "krds-pattern-examples-required-guidelines"
+      ]
+    },
+    {
+      "id": "service-login",
+      "url": "https://www.krds.go.kr/html/site/service/service_03_01.html",
+      "title": "서비스 패턴 · 로그인 · 개요",
+      "retrievedAt": "2026-12-13",
+      "sha256": "0a9c7dd06abbaf8edf60055b695fb278c7be6d2a57c2c9b0933149fb21d8e2fb",
+      "bytes": 66705,
+      "usedBy": [
+        "krds-pattern-examples-required-guidelines"
+      ]
+    },
+    {
+      "id": "service-application",
+      "url": "https://www.krds.go.kr/html/site/service/service_04_01.html",
+      "title": "서비스 패턴 · 신청 · 개요",
+      "retrievedAt": "2026-12-13",
+      "sha256": "c35e9628749556a13d1ee78065c769739cd567d0819525d65a7385087252a563",
+      "bytes": 76644,
+      "usedBy": [
+        "krds-pattern-examples-required-guidelines"
+      ]
+    },
+    {
+      "id": "service-policy",
+      "url": "https://www.krds.go.kr/html/site/service/service_05_01.html",
+      "title": "서비스 패턴 · 정책 정보 확인 · 개요",
+      "retrievedAt": "2026-12-13",
+      "sha256": "a92b344ea4c1171e124b9cbd787485d6b411d17fa15b5fc974ba0a92b0dd94f7",
+      "bytes": 57149,
+      "usedBy": [
+        "krds-pattern-examples-required-guidelines"
+      ]
+    },
+    {
+      "id": "naming",
+      "url": "https://www.krds.go.kr/html/site/utility/utility_03.html",
+      "title": "KRDS 소개 · 네이밍 원칙",
+      "retrievedAt": "2026-12-13",
+      "sha256": "98a5db6794fe6406f3d7ef41d298655d89f7703b5df6f1514a0bf7d450d7f084",
+      "bytes": 91978,
+      "usedBy": [
+        "krds-naming"
+      ]
+    }
+  ]
+}

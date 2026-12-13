@@ -20,6 +20,8 @@ For each principle, read its file in full, then:
 
 With more than two principles, give each one to its own read-only subagent in a single message so they run in parallel. Hand it the principle file path and ask for a list of violations as `path:line: what is wrong`, each with the evidence that makes it a violation. Finding never edits files.
 
+A principle with a `Source` section restates official KRDS guidance. Judge against the official page it links, not against memory of it, and treat only 필수 items as violations.
+
 Drop anything you cannot show to be a violation with a file and a reason. A principle is not a license for unrelated cleanup.
 
 ### 2. Fix
@@ -55,7 +57,7 @@ Report these instead of guessing:
 
 ## Adding a principle
 
-Follow `principles/README.md`: write `principles/<id>.md` with the five sections and add the table row. Write a check script when a program can decide the rule. Then run this skill for that id, so the new principle starts with a clean round.
+Follow `principles/README.md`: write `principles/<id>.md` with its sections and add the table row. Write a check script when a program can decide the rule. Then run this skill for that id, so the new principle starts with a clean round.
 
 ## Running it repeatedly
 
