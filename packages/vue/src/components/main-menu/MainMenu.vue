@@ -4,6 +4,7 @@ import type { MainMenuContract } from '@unofficial-krds/contracts';
 import { useOwned, uniqueIds } from '../catalog-state';
 import Modal from '../modal/Modal.vue';
 import MainMenuBranch from './MainMenuBranch.vue';
+import { useHostOwnsMobileTrigger } from './host-trigger';
 const p = withDefaults(defineProps<MainMenuContract>(), { mobileOpen: undefined, defaultMobileOpen: undefined });
 const emit = defineEmits<{
     expandedChange: [
@@ -25,6 +26,7 @@ const emit = defineEmits<{
 const expanded = useOwned(() => p.expandedId, () => p.defaultExpandedId, null, id => emit('expandedChange', { id }));
 const mobile = useOwned(() => p.mobileOpen, () => p.defaultMobileOpen, false, open => emit('mobileOpenChange', { open }));
 const id = useId(), root = ref<HTMLElement>(), narrow = ref(false);
+const hostOwnsMobileTrigger = useHostOwnsMobileTrigger();
 let pendingReturn: { expected: string | null; triggerId: string; initiator: Element | null } | undefined;
 let media: MediaQueryList | undefined;
 const showMobile = computed(() => narrow.value || mobile.value.value);
@@ -125,10 +127,12 @@ watch(expanded.value, value => {
 </script>
 <template>
 <nav ref="root" data-krds-component="main-menu" data-krds-part="root" data-krds-state="" :aria-label="label??'메인 메뉴'" :data-krds-layout="narrow?'mobile':'desktop'" @keydown="close">
+<template v-if="!hostOwnsMobileTrigger">
 <template v-if="$slots['mobile-trigger']">
 <slot v-if="showMobile" name="mobile-trigger" :open="mobile.value.value" :open-menu="()=>mobile.request(true)"/>
 </template>
 <button v-else :id="mobileTriggerId" type="button" data-krds-component="main-menu" data-krds-part="mobile-trigger" data-krds-state="" :hidden="!showMobile" :aria-expanded="mobile.value.value" :aria-controls="`${id}-mobile`" @click="mobile.request(true)">{{mobileTriggerLabel??'전체 메뉴'}}</button>
+</template>
 <template v-if="!showMobile">
 <label v-if="query!==undefined">메뉴 검색<input type="search" data-krds-component="main-menu" data-krds-part="search" data-krds-state="" :value="query" @input="emit('queryChange',{value:($event.target as HTMLInputElement).value})"/>
 </label>

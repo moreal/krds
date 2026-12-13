@@ -6,8 +6,8 @@ import { attrs, controlMode, copyValue, dateConfig, emptyValue, endpoints, sameV
 import { initializeKeyboardBoundary, preventDateEnter } from '../../internal/event-props';
 import { Calendar, type CalendarTranslations } from '../calendar';
 import { registerModalLayer } from '../../internal/modal-service';
-import { restore } from '../../internal/catalog';
-import { dateFields, dateTranslations, mirrorValidity, readDraft, sameDraft, validateDraft, type DateInputTranslations, type Validation } from './model';
+import { afterRender, restore } from '../../internal/catalog';
+import { dateFields, dateTranslations, draftComposing, editedSince, mirrorValidity, readDraft, sameDraft, validateDraft, type DateInputTranslations, type Validation } from './model';
 export type { DateInputTranslations } from './model';
 export interface DateInputProps {
     id?: string;
@@ -69,8 +69,8 @@ export const DateInput = component$<DateInputProps>((props) => {
         const value = track(() => committed.value);
         const acknowledged = inFlight.value.filter(operation => sameValue(operation.value, value)).at(-1);
         const currentRaw = isServer ? draft.value : readDraft(id);
-        if (acknowledged && (acknowledged.revision !== editRevision.value || !sameDraft(currentRaw, acknowledged.raw)
-            || !isServer && (composing.value || dateFields(id).some(input => input.dataset.krdsComposing === 'true')))) return;
+        if (acknowledged && (editedSince(acknowledged, editRevision.value, currentRaw)
+            || !isServer && (composing.value || draftComposing(id)))) return;
         if (!acknowledged && inFlight.value.length) requestSequence.value++;
         draft.value = textFor(value);
         error.value = null;
@@ -80,9 +80,8 @@ export const DateInput = component$<DateInputProps>((props) => {
         }
     });
     const replace = $(async (value: DateValue, operation?: CommitOperation) => {
-        if (operation && (operation.id !== requestSequence.value || operation.revision !== editRevision.value
-            || !sameDraft(readDraft(id), operation.raw) || composing.value
-            || dateFields(id).some(input => input.dataset.krdsComposing === 'true'))) return false;
+        if (operation && (operation.id !== requestSequence.value || editedSince(operation, editRevision.value, readDraft(id))
+            || composing.value || draftComposing(id))) return false;
         if (!operation) {
             requestSequence.value++;
             inFlight.value = [];
@@ -120,7 +119,7 @@ export const DateInput = component$<DateInputProps>((props) => {
                 if (!controlled) internal.value = copyValue(value);
                 await props.onValueChange$?.({ value: copyValue(value) });
             }
-            await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+            await afterRender();
             const current = controlled ? props.value! : internal.value;
             await replace(current, operation);
             return sameValue(value, current);
@@ -129,7 +128,7 @@ export const DateInput = component$<DateInputProps>((props) => {
         }
     });
     const commit = $(async () => {
-        if (props.disabled || composing.value || dateFields(id).some(input => input.dataset.krdsComposing === 'true'))
+        if (props.disabled || composing.value || draftComposing(id))
             return false;
         const raw = readDraft(id);
         if (!sameDraft(raw, draft.value)) editRevision.value++;
@@ -181,7 +180,7 @@ export const DateInput = component$<DateInputProps>((props) => {
         };
         const submit = (event: Event) => {
             if (props.disabled) return;
-            if (composing.value || dateFields(id).some(input => input.dataset.krdsComposing === 'true')) { event.preventDefault(); return; }
+            if (composing.value || draftComposing(id)) { event.preventDefault(); return; }
             const result = currentValidation();
             mirrorValidity(id, result, false);
             if (inFlight.value.length || result.message || !sameValue(result.value!, committed.value)) {
@@ -217,7 +216,7 @@ export const DateInput = component$<DateInputProps>((props) => {
         if (props.disabled || composing.value || open.value)
             return;
         open.value = true;
-        await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+        await afterRender();
         const popup = document.getElementById(`${id}-popup`) as HTMLDialogElement | null;
         if (popup && !popup.open)
             popup.showModal();

@@ -60,10 +60,15 @@ class LitFixture extends LitElement {
     }
 }
 customElements.define('krds-lit-fixture', LitFixture);
-const componentId = decodeURIComponent(location.pathname.split('/')[2] ?? '');
-if (mountPatternFixture(location.pathname, new URLSearchParams(location.search).get('case'))) {
+const pilotComponentIds = ['button', 'native-select', 'modal', 'tabs', 'calendar', 'date-input'];
+function mountRoute() {
+    const caseId = new URLSearchParams(location.search).get('case');
+    if (mountPatternFixture(location.pathname, caseId))
+        return;
+    const componentId = decodeURIComponent(location.pathname.split('/')[2] ?? '');
+    if (componentId && !pilotComponentIds.includes(componentId))
+        mountFullCatalog(componentId, caseId ?? '');
+    else
+        document.getElementById('app')!.append(document.createElement('krds-lit-fixture'));
 }
-else if (componentId && !['button', 'native-select', 'modal', 'tabs', 'calendar', 'date-input'].includes(componentId))
-    mountFullCatalog(componentId, new URLSearchParams(location.search).get('case') ?? '');
-else
-    document.getElementById('app')!.append(document.createElement('krds-lit-fixture'));
+mountRoute();

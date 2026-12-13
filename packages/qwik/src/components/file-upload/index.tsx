@@ -1,6 +1,6 @@
 import { $, component$, noSerialize, useSignal, useId, useVisibleTask$, type NoSerialize, type Signal } from '@builder.io/qwik';
 import type { FileUploadContract, FileRecord, FileValidationFailure } from '@unofficial-krds/contracts';
-import { owned, useReset, type NativeContract } from '../../internal/catalog';
+import { afterRender, owned, useReset, type NativeContract } from '../../internal/catalog';
 export type FileUploadProps = NativeContract<FileUploadContract> & {
     variant?: 'button' | 'dropzone';
     description?: string;
@@ -73,7 +73,7 @@ export const FileUpload = component$<FileUploadProps>(props => {
         if (rejected.length) await props.onFilesRejected$?.({ rejected });
         if(!alive.value||entry.generation!==revision.value||props.disabled)continue;
         if (accepted.length) await props.onFilesChange$({ value: props.multiple ? [...props.files, ...accepted] : accepted, reason, addedIds: accepted.map(record => record.id), removedIds: props.multiple ? [] : props.files.map(record => record.id) });
-        if(accepted.length)await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));
+        if(accepted.length)await afterRender();
         }}finally{if(owner===selectionOwner.value)selecting.value=false;}
     });
     // Snapshot browser-owned FileLists before a lazy QRL runs; fallback QRLs share exact-event delivery ownership.

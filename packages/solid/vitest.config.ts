@@ -5,7 +5,6 @@ import solid from '@solidjs/vite-plugin';
 export default defineConfig({
   plugins: [solid()],
   test: {
-    environment: 'node',
     include: ['tests/**/*.test.tsx'],
         exclude: ['tests/responsive.test.tsx'],
     passWithNoTests: false,

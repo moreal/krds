@@ -1,7 +1,7 @@
-import { createEffect, createSignal, createUniqueId, flush, For, omit, onSettled, Show, untrack } from 'solid-js';
+import { createSignal, createUniqueId, flush, For, omit, onSettled, Show, untrack } from 'solid-js';
 import { isServer, type JSX } from '@solidjs/web';
 import type { SelectOption, ValueChangeDetails } from '@unofficial-krds/contracts';
-import { rethrowToBoundary } from '../../internal/catalog';
+import { settleThenNotify, validateConfiguration } from '../../internal/catalog';
 
 export interface NativeSelectProps extends Omit<JSX.SelectHTMLAttributes<HTMLSelectElement>, 'children' | 'value' | 'size' | 'multiple'> {
   options: SelectOption[];
@@ -44,8 +44,6 @@ export function NativeSelect(props: NativeSelectProps): JSX.Element {
     if (typeof value() !== 'string' || (value() !== '' && !values.has(value()))) throw new TypeError('NativeSelect value must exist in options');
     if (props.label == null && !(props['aria-label'] || '').trim() && !(props['aria-labelledby'] || '').trim()) throw new TypeError('NativeSelect requires an accessible name');
   }
-  untrack(validate);
-
   function requireAccessibleName(hasLabel: boolean, ariaLabel: string | false | undefined, ariaLabelledby: string | false | undefined) {
     const accessibleLabel = hasLabel ? labelElement?.cloneNode(true) as HTMLLabelElement | undefined : undefined;
     accessibleLabel?.querySelectorAll('[aria-hidden="true"], [hidden]').forEach(element => element.remove());
@@ -66,8 +64,7 @@ export function NativeSelect(props: NativeSelectProps): JSX.Element {
     const option = props.options.find(option => option.value === next);
     try {
       if (!props.disabled && option && !option.disabled && next !== value()) {
-        if (!controlled) { setUncontrolledValue(next); flush(); }
-        props.onValueChange?.({ value: next });
+        settleThenNotify(controlled ? undefined : () => setUncontrolledValue(next), () => props.onValueChange?.({ value: next }));
       }
       const handler = props.onChange;
       if (typeof handler === 'function') handler(event);
@@ -92,14 +89,14 @@ export function NativeSelect(props: NativeSelectProps): JSX.Element {
     <Show when={props.error != null}><div id={`${id()}-error`} data-krds-component="native-select" data-krds-part="error" data-krds-state="">{props.error}</div></Show>
   </div>;
 
-  if (!isServer) untrack(() => requireAccessibleName(props.label != null, props['aria-label'], props['aria-labelledby']));
-  createEffect(() => {
+  validateConfiguration(() => {
     validate();
     return { hasLabel: props.label != null, label: props.label, ariaLabel: props['aria-label'], ariaLabelledby: props['aria-labelledby'], value: value(), options: props.options };
-  }, { effect: ({ hasLabel, ariaLabel, ariaLabelledby, value, options }) => {
+  }, ({ hasLabel, ariaLabel, ariaLabelledby, value, options }) => {
     requireAccessibleName(hasLabel, ariaLabel, ariaLabelledby);
     applySelection(value, options);
-  }, error: rethrowToBoundary });
+  });
+  if (!isServer) untrack(() => requireAccessibleName(props.label != null, props['aria-label'], props['aria-labelledby']));
   onSettled(() => {
     const ownerDocument = control.ownerDocument;
     const reset = (event: Event) => {

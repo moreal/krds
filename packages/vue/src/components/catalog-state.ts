@@ -15,7 +15,8 @@ export function useOwned<T>(read: () => T | undefined, defaultRead: () => T | un
             local.value = next; }, reset() { if (!controlled)
             local.value = initial; }, controlled };
 }
-export function useNativeReset(element: Ref<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | undefined>, reset: () => void, sync: () => void) {
+export type FormMember = Pick<HTMLInputElement, 'form' | 'ownerDocument'>;
+export function useNativeReset(element: Ref<FormMember | undefined>, reset: () => void, sync: () => void) {
     let doc: Document | undefined;
     const pending = new Map<ReturnType<typeof setTimeout>, Event>();
     function apply(event: Event) {

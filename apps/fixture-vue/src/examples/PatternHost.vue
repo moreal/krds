@@ -71,11 +71,8 @@ async function effects(list: PatternEffect[], token: number) {
     if (disposed || generation !== token)
         return;
     for (const effect of list)
-        if (effect.type === 'focus') {
-            if (effect.targetId === 'example-consent-review')
-                continue;
+        if (effect.type === 'focus')
             document.getElementById(effect.targetId)?.focus();
-        }
 }
 function apply(action: PatternAction) {
     if (disposed)
@@ -167,9 +164,10 @@ function popstate() {
     if (patternId === 'service-layout')
         void nextTick(() => document.getElementById('example-main-heading')?.focus());
 }
+const presentationAndTeleportedModals = document;
 window.addEventListener('popstate', popstate);
-document.addEventListener('click', navigate);
-onUnmounted(() => { disposed = true; generation++; window.removeEventListener('popstate', popstate); document.removeEventListener('click', navigate); unsubscribe(); unsubscribeBridge(); driver.dispose(); bridge.dispose(); });
+presentationAndTeleportedModals.addEventListener('click', navigate);
+onUnmounted(() => { disposed = true; generation++; window.removeEventListener('popstate', popstate); presentationAndTeleportedModals.removeEventListener('click', navigate); unsubscribe(); unsubscribeBridge(); driver.dispose(); bridge.dispose(); });
 </script>
 <template>
 <KrdsProvider>

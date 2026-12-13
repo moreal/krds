@@ -37,7 +37,6 @@ export interface ModalContentContext {
     close: () => void;
 }
 export interface ModalProps {
-    onDismissReason?: (reason:'close'|'escape'|'outside')=>void;
     trigger?: Snippet<[
         ModalTriggerContext
     ]>;

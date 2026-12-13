@@ -1,6 +1,6 @@
-import { For, Show, createEffect, createMemo, createSignal, createUniqueId, flush, onSettled, untrack } from 'solid-js';
+import { For, Show, createEffect, createMemo, createSignal, createUniqueId, onSettled, untrack } from 'solid-js';
 import type { PaginationContract } from '@unofficial-krds/contracts';
-import { owned, stateValue, focusTarget, ignoredKey, resetField } from '../../internal/catalog';
+import { owned, stateValue, focusTarget, ignoredKey, resetField, settleThenNotify } from '../../internal/catalog';
 import { narrowViewport } from '../../internal/panel';
 
 export type PaginationProps = PaginationContract;
@@ -29,7 +29,7 @@ export function Pagination(props: PaginationProps) {
   const invalid = () => !/^\d+$/.test(draft()) || !Number.isSafeInteger(Number(draft())) || Number(draft()) < 1 || Number(draft()) > props.pageCount;
   createEffect(page.read, value => { setDraft(String(value)); setSubmitted(false); });
   resetField(() => root, () => { setDraft(String(page.read())); setSubmitted(false); });
-  const go = () => { setSubmitted(true); flush(); if (!invalid()) page.request(Number(draft())); };
+  const go = () => settleThenNotify(() => setSubmitted(true), () => { if (!invalid()) page.request(Number(draft())); });
   const request = (number: number, event: MouseEvent) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
     if (number < 1 || number > props.pageCount || number === page.read()) { event.preventDefault(); return; }
@@ -58,6 +58,6 @@ export function Pagination(props: PaginationProps) {
         <span {...owned('pagination','total')}>/ {props.pageCount}</span><button type="button" {...owned('pagination', 'go')} onClick={go}>이동</button>
         <Show when={submitted() && invalid()}><p id={`${uid}-error`} role="status">1부터 {props.pageCount} 사이의 페이지를 입력하세요.</p></Show>
       </Show>
-    </>}><Show when={props.loadMore}>{more => <><p {...owned('pagination', 'count')} role="status">{more().shown} / {more().total}</p><button type="button" {...owned('pagination', 'load-more', more().pending ? 'pending' : '')} disabled={more().pending || more().shown >= more().total} onClick={() => { cancelAppend();setAppendRequest({before:more().shown,total:more().total,sawPending:false});flush();try{more().onLoadMore();}catch(error){cancelAppend();throw error;} }}>더 보기</button></>}</Show></Show>
+    </>}><Show when={props.loadMore}>{more => <><p {...owned('pagination', 'count')} role="status">{more().shown} / {more().total}</p><button type="button" {...owned('pagination', 'load-more', more().pending ? 'pending' : '')} disabled={more().pending || more().shown >= more().total} onClick={() => { cancelAppend();settleThenNotify(()=>setAppendRequest({before:more().shown,total:more().total,sawPending:false}),()=>{try{more().onLoadMore();}catch(error){cancelAppend();throw error;}}); }}>더 보기</button></>}</Show></Show>
   </nav>;
 }

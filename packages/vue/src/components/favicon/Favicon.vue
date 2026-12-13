@@ -2,6 +2,7 @@
 import { onMounted, onUnmounted, watchEffect } from 'vue';
 import type { FaviconContract } from '@unofficial-krds/contracts';
 const p = defineProps<FaviconContract>();
+defineOptions({ render: () => null });
 let mounted = false;
 const nodes: HTMLLinkElement[] = [];
 function cleanup() {
@@ -32,6 +33,3 @@ watchEffect(() => { p.light; p.dark; p.touchIcon; update(); });
 onMounted(() => { mounted = true; update(); });
 onUnmounted(cleanup);
 </script>
-<template>
-<!-- Head asset integration has no runtime body parts. -->
-</template>

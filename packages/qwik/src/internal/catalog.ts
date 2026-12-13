@@ -38,3 +38,5 @@ export function usePanel(open:Signal<boolean>,narrow:Signal<boolean>,root:Signal
  cleanup(()=>{doc.removeEventListener('keydown',key);doc.removeEventListener('focusin',focus);layer?.dispose();});
  },{strategy:'document-ready'});
 }
+// Qwik 1 schedules a render on requestAnimationFrame after a QRL changes state and has no public API to await it.
+export function afterRender():Promise<void>{return new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())));}

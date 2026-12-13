@@ -5,8 +5,8 @@ import { Image } from '../src/index';
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 const cleanup: (() => void)[] = [];
 afterEach(() => { for (const c of cleanup.splice(0)) c(); });
-const broken = 'data:image/gif;base64,AAAA';
-const valid = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+const undecodableDataUrl = 'data:image/gif;base64,AAAA';
+const decodableDataUrl = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 test('Image returns to loading when src changes after a failed load', async () => {
   const host = document.createElement('div'); document.body.append(host); const root = createRoot(host);
   cleanup.push(() => { act(() => root.unmount()); host.remove(); });
@@ -14,10 +14,10 @@ test('Image returns to loading when src changes after a failed load', async () =
   const note = () => host.querySelector('[data-krds-part="description"]');
   const img = () => host.querySelector('img')!;
   const state = () => img().getAttribute('data-krds-state');
-  await render(broken);
+  await render(undecodableDataUrl);
   await expect.poll(state).toBe('error');
   expect(note()?.textContent).toBe('이미지를 불러올 수 없습니다.');
-  await render(valid);
+  await render(decodableDataUrl);
   expect(note()).toBeNull(); expect(state()).toBe('');
   await expect.poll(state).toBe('loaded'); expect(note()).toBeNull();
 });
@@ -25,10 +25,10 @@ test('Image rejects a meaningful image without alternative text and accepts a de
   const mount = () => { const host = document.createElement('div'); document.body.append(host); const root = createRoot(host, { onUncaughtError: () => {} }); cleanup.push(() => { root.unmount(); host.remove(); }); return { host, root }; };
   for (const alt of ['', '   ']) {
     const { host, root } = mount();
-    await expect(act(async () => root.render(<Image src={valid} alt={alt} />))).rejects.toBeInstanceOf(TypeError);
+    await expect(act(async () => root.render(<Image src={decodableDataUrl} alt={alt} />))).rejects.toBeInstanceOf(TypeError);
     expect(host.querySelector('img')).toBeNull();
   }
   const { host, root } = mount();
-  await act(async () => root.render(<Image src={valid} alt="" decorative />));
+  await act(async () => root.render(<Image src={decodableDataUrl} alt="" decorative />));
   expect(host.querySelector('img')!.getAttribute('alt')).toBe('');
 });

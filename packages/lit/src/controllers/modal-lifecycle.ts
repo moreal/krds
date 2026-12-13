@@ -44,9 +44,17 @@ export function deactivateModal(dialog: HTMLDialogElement): void {
 }
 
 export function topModal(document: Document): HTMLDialogElement | null {
+    return modalHoldingFocus(document) ?? latestActivatedModal(document);
+}
+
+function modalHoldingFocus(document: Document): HTMLDialogElement | null {
     for (let element = deepActive(document); element; element = composedParent(element)) {
         if (element instanceof HTMLDialogElement && element.isConnected && element.matches(':modal')) return element;
     }
+    return null;
+}
+
+function latestActivatedModal(document: Document): HTMLDialogElement | null {
     const active = documents.get(document)?.active ?? [];
     for (let index = active.length - 1; index >= 0; index--) {
         const dialog = active[index]!;

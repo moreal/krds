@@ -3,6 +3,7 @@ import { ref, useId, watchEffect } from 'vue';
 import type { HeaderContract } from '@unofficial-krds/contracts';
 import MainMenu from '../main-menu/MainMenu.vue';
 import { useOwned } from '../catalog-state';
+import { provideHostMobileTrigger } from '../main-menu/host-trigger';
 const p = withDefaults(defineProps<HeaderContract>(), { mobileOpen: undefined, defaultMobileOpen: undefined });
 const emit = defineEmits<{
     mobileOpenChange: [
@@ -17,6 +18,7 @@ watchEffect(() => { for (const value of [p.mobileTriggerId, p.mobileTriggerLabel
 const utilities = ref(false);
 const uid = useId();
 const mobile = useOwned(() => p.mobileOpen, () => p.defaultMobileOpen, false, open => emit('mobileOpenChange', { open }));
+provideHostMobileTrigger();
 </script>
 <template>
 <slot name="skip-link"/>
@@ -38,9 +40,7 @@ const mobile = useOwned(() => p.mobileOpen, () => p.defaultMobileOpen, false, op
 <slot name="actions"/>
 </div>
 <div v-if="mainNavigation.length" :id="`${uid}-navigation`" data-krds-component="header" data-krds-part="navigation" data-krds-state="">
-<MainMenu :items="mainNavigation" :current-id="currentId" :label="navigationLabel" :mobile-open="mobile.value.value" :mobile-trigger-id="mobileTriggerId" :mobile-trigger-label="mobileTriggerLabel" @mobile-open-change="mobile.request($event.open)">
-<template #mobile-trigger>{{''}}</template>
-</MainMenu>
+<MainMenu :items="mainNavigation" :current-id="currentId" :label="navigationLabel" :mobile-open="mobile.value.value" :mobile-trigger-id="mobileTriggerId" :mobile-trigger-label="mobileTriggerLabel" @mobile-open-change="mobile.request($event.open)"/>
 </div>
 </header>
 </template>

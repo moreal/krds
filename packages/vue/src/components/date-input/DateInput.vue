@@ -61,38 +61,41 @@ const raw = ref<[
     string
 ]>(['', '']);
 const error = ref('');
-const errorField = ref<number | undefined>();
+type ErrorField = 0 | 1 | 'every';
+type Parsed = { value: DateValue; error: ''; field: 'every' } | { value?: undefined; error: string; field: ErrorField };
+const errorField = ref<ErrorField>('every');
 const composing = ref(false);
 const popup = ref(false);
 const root = ref<HTMLElement>();
 const fields = ref<HTMLInputElement[]>([]);
 const calendar = ref<InstanceType<typeof Calendar>>();
-function display() { const [a, b] = ends(committed.value); raw.value = [a ?? '', b ?? '']; error.value = ''; errorField.value = undefined; validity(); }
+function display() { const [a, b] = ends(committed.value); raw.value = [a ?? '', b ?? '']; error.value = ''; errorField.value = 'every'; validity(); }
 watch(committed, display, { deep: true, immediate: true });
 watch(() => p.mode, () => { if (p.mode !== firstMode)
     throw new TypeError('DateInput mode is immutable'); });
 watch(() => p.disabled, disabled => { if (disabled)
     popup.value = false; });
-function parsed(): { value?: DateValue; error: string; index?: number } {
+function parsed(): Parsed {
   const [start, end] = raw.value;
   const wordsForDate = words.value;
   if (!start && (!range.value || !end)) {
-    return p.required ? { error: wordsForDate.requiredError, index: 0 } : { value: empty(range.value), error: '' };
+    return p.required ? { error: wordsForDate.requiredError, field: 0 } : { value: empty(range.value), error: '', field: 'every' };
   }
-  if (start && !parseIsoDate(start)) return { error: wordsForDate.formatError, index: 0 };
-  if (range.value && end && !parseIsoDate(end)) return { error: wordsForDate.formatError, index: 1 };
-  if (range.value && (!start || !end)) return { error: wordsForDate.incompleteRangeError, index: start ? 1 : 0 };
-  if (range.value && start > end) return { error: wordsForDate.orderError };
-  for (const [index, date] of (range.value ? [start, end] : [start]).entries()) {
-    if (date < limits.value.min) return { error: interpolate(wordsForDate.minError, { min: limits.value.min }), index };
-    if (date > limits.value.max) return { error: interpolate(wordsForDate.maxError, { max: limits.value.max }), index };
+  if (start && !parseIsoDate(start)) return { error: wordsForDate.formatError, field: 0 };
+  if (range.value && end && !parseIsoDate(end)) return { error: wordsForDate.formatError, field: 1 };
+  if (range.value && (!start || !end)) return { error: wordsForDate.incompleteRangeError, field: start ? 1 : 0 };
+  if (range.value && start > end) return { error: wordsForDate.orderError, field: 'every' };
+  for (const field of range.value ? [0, 1] as const : [0] as const) {
+    const date = raw.value[field];
+    if (date < limits.value.min) return { error: interpolate(wordsForDate.minError, { min: limits.value.min }), field };
+    if (date > limits.value.max) return { error: interpolate(wordsForDate.maxError, { max: limits.value.max }), field };
   }
-  return { value: range.value ? { start, end } : start, error: '' };
+  return { value: range.value ? { start, end } : start, error: '', field: 'every' };
 }
 function validity() {
   if (composing.value) return;
   const result = parsed();
-  fields.value.forEach((field, index) => field?.setCustomValidity(result.index === undefined || result.index === index ? result.error : ''));
+  fields.value.forEach((field, index) => field?.setCustomValidity(result.field === 'every' || result.field === index ? result.error : ''));
 }
 function syncCanonical(value: DateValue) {
   const [start, end] = ends(value);
@@ -104,10 +107,10 @@ function notify(value: DateValue) { if (equal(value, committed.value))
     return; if (!controlled.value)
     local.value = copy(value); emit('update:modelValue', copy(value)); emit('valueChange', { value: copy(value) }); }
 async function commit() { if (p.disabled || composing.value)
-    return false; const result = parsed(); error.value = result.error; errorField.value = result.index; if (result.error) {
+    return false; const result = parsed(); error.value = result.error; errorField.value = result.field; if (result.value === undefined) {
     validity();
     return false;
-} const next = result.value!; notify(next); await nextTick(); const accepted = equal(next, committed.value); display(); return accepted; }
+} const next = result.value; notify(next); await nextTick(); const accepted = equal(next, committed.value); display(); return accepted; }
 function key(e: KeyboardEvent) { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && !composing.value) {
     e.preventDefault();
     void commit();
@@ -138,9 +141,9 @@ function submit(event: Event) {
   if (result.error || result.value === undefined) {
     event.preventDefault();
     error.value = result.error;
-    errorField.value = result.index;
+    errorField.value = result.field;
     validity();
-    fields.value[result.index ?? 0]?.reportValidity();
+    fields.value[result.field === 'every' ? 0 : result.field]?.reportValidity();
     return;
   }
   if (!equal(result.value, committed.value)) {
@@ -155,7 +158,7 @@ function submit(event: Event) {
 function beforeInvalid() { if (!composing.value) {
     const result = parsed();
     error.value = result.error;
-    errorField.value = result.index;
+    errorField.value = result.field;
 } }
 let ownerDocument: Document | null = null;
 onMounted(() => {
@@ -172,7 +175,7 @@ onUnmounted(() => {
 });
 const bad = computed(() => !!error.value || !!p.error || !!slots.error || !!p.invalid);
 const described = computed(() => `${id}-hint${bad.value ? ` ${id}-error` : ''}`);
-function fieldBad(index: number) { return !!p.invalid || !!p.error || !!slots.error || !!error.value && (errorField.value === undefined || errorField.value === index); }
+function fieldBad(index: number) { return !!p.invalid || !!p.error || !!slots.error || !!error.value && (errorField.value === 'every' || errorField.value === index); }
 const canonical = computed(() => ends(committed.value));
 </script>
 <template>

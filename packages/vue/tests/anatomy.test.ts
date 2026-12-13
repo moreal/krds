@@ -36,13 +36,16 @@ test('FileUpload keeps one keyboard/AT file control: the visible picker opens th
   expect(opened).toBe(2);
 });
 
-const fileRecords = (root: ParentNode) => [...root.querySelectorAll<HTMLElement>('[data-krds-component="file-upload"][data-krds-part="item"]')].map(item => { const parsed = document.createElement('div'); parsed.innerHTML = item.outerHTML; return [item.tagName, item.closest('ul, ol')?.tagName ?? null, item.querySelector('[data-krds-part="error"]')?.textContent ?? null, item.querySelector('[data-krds-part="remove"]')?.getAttribute('aria-label'), parsed.childElementCount]; });
+const fileRecords = (root: ParentNode) => [...root.querySelectorAll<HTMLElement>('[data-krds-component="file-upload"][data-krds-part="item"]')].map(item => {
+  const reparsed = document.createElement('div'); reparsed.innerHTML = item.outerHTML;
+  return { tag: item.tagName, list: item.closest('ul, ol')?.tagName ?? null, error: item.querySelector('[data-krds-part="error"]')?.textContent ?? null, removeLabel: item.querySelector('[data-krds-part="remove"]')?.getAttribute('aria-label'), elementsAfterReparse: reparsed.childElementCount };
+});
 test('FileUpload groups a single file record in a paragraph and multiple records in a list (component_09_04 L1150-1151)', async () => {
   const a = new File(['a'], 'a.txt', { type: 'text/plain' }), b = new File(['b'], 'b.txt', { type: 'text/plain' });
   const single = mount(FileUpload, { label: '첨부 서류', name: 'one', files: [{ id: 'a', file: a, status: 'error', error: '전송 실패' }] });
   const multiple = mount(FileUpload, { label: '첨부 서류', name: 'many', multiple: true, files: [{ id: 'a', file: a, status: 'staged' }, { id: 'b', file: b, status: 'staged' }] }); await nextTick();
-  expect(fileRecords(single)).toEqual([['P', null, '전송 실패', 'a.txt 삭제', 1]]);
-  expect(fileRecords(multiple)).toEqual([['LI', 'UL', null, 'a.txt 삭제', 1], ['LI', 'UL', null, 'b.txt 삭제', 1]]);
+  expect(fileRecords(single)).toEqual([{ tag: 'P', list: null, error: '전송 실패', removeLabel: 'a.txt 삭제', elementsAfterReparse: 1 }]);
+  expect(fileRecords(multiple)).toEqual([{ tag: 'LI', list: 'UL', error: null, removeLabel: 'a.txt 삭제', elementsAfterReparse: 1 }, { tag: 'LI', list: 'UL', error: null, removeLabel: 'b.txt 삭제', elementsAfterReparse: 1 }]);
 });
 
 test('TutorialPanel inner controls carry shared tab/start/step parts', async () => {

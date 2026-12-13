@@ -5,7 +5,6 @@ import solid from '@solidjs/vite-plugin';
 export default defineConfig({
   plugins: [solid()],
   test: {
-    environment: 'node',
     include: process.env.KRDS_TEST_MODE === 'probe' ? ['tests/siheom/native-probe.test.tsx'] : ['tests/siheom/*.test.tsx'],
     exclude: process.env.KRDS_TEST_MODE === 'probe' ? [] : ['tests/siheom/native-probe.test.tsx'],
     setupFiles: ['tests/setup.ts'],

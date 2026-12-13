@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { CoachMarkContract, TutorialStopDetails } from '@unofficial-krds/contracts';
-import { part, useValue, unique, focusSafe, useFloatingBox } from '../../catalog-utils.js';
+import { acceptedByHost, part, useValue, unique, focusSafe, useFloatingBox } from '../../catalog-utils.js';
 export type CoachMarkProps = CoachMarkContract;
 export function CoachMark({ steps, boundaries, stepId, defaultStepId, onStepChange, open, defaultOpen, onOpenChange, onTargetAction, onStop, startActionId, fallbackFocusId }: CoachMarkProps) {
     const visible = useValue(open, defaultOpen, false, 'CoachMark.open');
@@ -61,12 +61,11 @@ export function CoachMark({ steps, boundaries, stepId, defaultStepId, onStepChan
             // Run after native propagation and React's delegated handlers have committed.
             verificationTimer=setTimeout(async()=>{
                 verificationTimer=undefined;
-                try{
-                    if(!validSession(token)||event.defaultPrevented||!target?.isConnected)return;
-                    const accepted=await latest.current.onTargetAction?.({stepId:step.id,targetId:step.targetId});
-                    if(accepted&&validSession(token)&&target?.isConnected){const next=steps[index+1];if(next)requestStep(next.id,'target-action');else stop('finish');}
-                }catch{
-                }finally{if(validSession(token)){pending.current=false;setWaiting(false);}}
+                const stillCurrent=validSession(token)&&!event.defaultPrevented&&!!target?.isConnected;
+                const accepted=stillCurrent&&await acceptedByHost(()=>latest.current.onTargetAction?.({stepId:step.id,targetId:step.targetId}));
+                if(!validSession(token))return;
+                pending.current=false;setWaiting(false);
+                if(accepted&&target?.isConnected){const next=steps[index+1];if(next)requestStep(next.id,'target-action');else stop('finish');}
             },0);
         };
         const beginComposition=()=>{composing=true;};

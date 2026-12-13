@@ -62,3 +62,7 @@ export function mirrorValidity(id: string, result: Validation, disabled: boolean
 export function sameDraft(first: [string, string], second: [string, string]): boolean {
     return first[0] === second[0] && first[1] === second[1];
 }
+export function draftComposing(id: string): boolean { return dateFields(id).some(input => input.dataset.krdsComposing === 'true'); }
+export function editedSince(request: { revision: number; raw: [string, string] }, revision: number, raw: [string, string]): boolean {
+    return request.revision !== revision || !sameDraft(raw, request.raw);
+}

@@ -120,6 +120,10 @@ for (const engine of ['chromium', 'webkit']) {
  }));
 }
 
+const openHelpFromTrigger = {
+ tooltip: trigger => trigger.focus(),
+ 'contextual-help': trigger => trigger.click(),
+};
 for (const engine of ['chromium', 'webkit']) for (const id of ['tooltip', 'contextual-help']) {
  test(`F13 ${engine} ${id}: removal resolves the configured fallback in its original Shadow boundary`, () => run(engine, async page => {
   await page.evaluate(async id => {
@@ -139,8 +143,7 @@ for (const engine of ['chromium', 'webkit']) for (const id of ['tooltip', 'conte
    window.removeBoundaryHelp = () => help.remove();
    window.boundaryFallbackFocused = () => boundary.activeElement === boundary.getElementById('owned-fallback') && document.activeElement !== duplicate;
   }, id);
-  if (id === 'tooltip') await page.getByRole('button', {name: '도움말 열기', exact: true}).focus();
-  else await page.getByRole('button', {name: '도움말 열기', exact: true}).click();
+  await openHelpFromTrigger[id](page.getByRole('button', {name: '도움말 열기', exact: true}));
   await page.evaluate(() => window.removeBoundaryHelp());
   assert.equal(await page.evaluate(() => window.boundaryFallbackFocused()), true, JSON.stringify(await page.evaluate(() => window.removalBlur)));
  }));

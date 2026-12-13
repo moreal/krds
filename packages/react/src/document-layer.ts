@@ -59,23 +59,43 @@ export function acquireDocumentLayer(doc: Document, dialog: HTMLElement, portal:
     };
 }
 
-const escapeOwners = new WeakMap<Document, Set<(event: KeyboardEvent) => void>>();
-export function registerDocumentEscapeOwner(doc: Document, handle: (event: KeyboardEvent) => void) {
-    let owners = escapeOwners.get(doc);
-    if (!owners) {
-        owners = new Set();
-        escapeOwners.set(doc, owners);
+type EscapeHandler = (event: KeyboardEvent) => void;
+interface EscapeClaims {
+    popovers: EscapeHandler[];
+    layers: EscapeHandler[];
+    dispatch: (event: KeyboardEvent) => void;
+}
+const escapeClaims = new WeakMap<Document, EscapeClaims>();
+
+function claimDocumentEscape(doc: Document, tier: 'popovers' | 'layers', handle: EscapeHandler) {
+    let claims = escapeClaims.get(doc);
+    if (!claims) {
+        const owned: EscapeClaims = {
+            popovers: [],
+            layers: [],
+            dispatch: event => {
+                if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
+                for (const tier of [owned.popovers, owned.layers]) {
+                    for (const claim of [...tier].reverse()) {
+                        claim(event);
+                        if (event.defaultPrevented) return;
+                    }
+                }
+            },
+        };
+        claims = owned;
+        escapeClaims.set(doc, owned);
+        doc.addEventListener('keydown', owned.dispatch);
     }
-    owners.add(handle);
+    const owned = claims;
+    owned[tier].push(handle);
     return () => {
-        owners.delete(handle);
-        if (!owners.size) escapeOwners.delete(doc);
+        const index = owned[tier].indexOf(handle);
+        if (index >= 0) owned[tier].splice(index, 1);
+        if (owned.popovers.length || owned.layers.length) return;
+        doc.removeEventListener('keydown', owned.dispatch);
+        escapeClaims.delete(doc);
     };
 }
-export function offerDocumentEscape(doc: Document, event: KeyboardEvent) {
-    if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
-    for (const handle of [...(escapeOwners.get(doc) ?? [])].reverse()) {
-        handle(event);
-        if (event.defaultPrevented) return;
-    }
-}
+export const claimPopoverEscape = (doc: Document, handle: EscapeHandler) => claimDocumentEscape(doc, 'popovers', handle);
+export const claimLayerEscape = (doc: Document, handle: EscapeHandler) => claimDocumentEscape(doc, 'layers', handle);

@@ -38,6 +38,8 @@ export class ControlMode {
         this.controlled = next;
     }
 }
+export type ValueOwner = 'forms' | 'host' | 'self';
+export function valueOwner(formsBound: boolean, hostValue: unknown): ValueOwner { return formsBound ? 'forms' : hostValue !== undefined ? 'host' : 'self'; }
 export function emptyDate(mode: 'single' | 'range'): DateValue { return mode === 'single' ? null : { start: null, end: null }; }
 export function dateFields(value: DateValue): [
     string,

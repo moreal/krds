@@ -12,10 +12,8 @@ const excluded = new Set(['favicon', 'carousel', 'tag', 'bottom-sheet', 'tooltip
 const evidenceDirectory = process.env.KRDS_LIT_METADATA_EVIDENCE;
 if (evidenceDirectory) await mkdir(evidenceDirectory, { recursive: true });
 
-for (const [id, properties] of recipes.filter(([id]) => !excluded.has(id))) {
+for (const [id, props] of recipes.filter(([id]) => !excluded.has(id))) {
   test(`${id} standalone SSR exposes owned CSS and shadow-part selectors before hydration`, async () => {
-    const props = { ...properties };
-    if (id === 'pagination') props.hrefForPage = page => `#page-${page}`;
     const opening = `<krds-${id} ${Object.keys(props).map((name, index) => `.${name}=__BIND_${index}__`).join(' ')}></krds-${id}>`;
     const strings = opening.split(/__BIND_\d+__/);
     strings.raw = [...strings];

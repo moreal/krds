@@ -1,6 +1,7 @@
 import '@lit-labs/ssr-client/lit-element-hydrate-support.js';
 import '@unofficial-krds/tokens/tokens.css';
-const { registerKrdsElements } = await import('@unofficial-krds/lit');
+// Rolldown evaluates the shared chunk holding LitElement before a sibling static import of the hydrate support.
+const elementsLoadedAfterHydrateSupport = await import('@unofficial-krds/lit');
 const state = JSON.parse(document.getElementById('krds-hydration-state')?.textContent ?? '{}') as Record<string, Record<string, unknown>>;
 for (const [id, props] of Object.entries(state)) {
     const element = document.getElementById(id);
@@ -10,6 +11,6 @@ for (const [id, props] of Object.entries(state)) {
         Object.assign(element, props);
     }
 }
-registerKrdsElements(customElements);
+elementsLoadedAfterHydrateSupport.registerKrdsElements(customElements);
 for (const element of document.querySelectorAll('[defer-hydration]'))
     element.removeAttribute('defer-hydration');

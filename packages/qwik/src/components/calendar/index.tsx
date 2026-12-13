@@ -4,6 +4,7 @@ import { calendarMonthGrid, parseIsoDate } from '@unofficial-krds/contracts';
 import type { ValueChangeDetails } from '@unofficial-krds/contracts';
 import { attrs, controlMode, copyValue, dateConfig, emptyValue, endpoints, interpolate, sameValue, validateValue, type DateValue, type Locale } from '../../internal/behavior';
 import { initializeKeyboardBoundary, preventCalendarNavigation } from '../../internal/event-props';
+import { afterRender } from '../../internal/catalog';
 import { calendarTranslations, dayName, dayState, initialMonth, monthTarget, navigationTarget, selectedDate, type CalendarTranslations } from './model';
 export type { CalendarTranslations } from './model';
 export interface CalendarProps {
@@ -46,7 +47,7 @@ export const Calendar = component$<CalendarProps>((props) => {
     });
     const t = useComputed$(() => calendarTranslations(props.locale ?? environment.locale, props.translations));
     useTask$(({ track }) => { const value = track(() => committed.value); draft.value = copyValue(value); month.value = initialMonth(value, config.value); });
-    const focusDate = $(async (date: string) => { month.value = `${date.slice(0, 7)}-01`; await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))); document.getElementById(id)?.querySelector<HTMLButtonElement>(`[data-date="${date}"]`)?.focus(); });
+    const focusDate = $(async (date: string) => { month.value = `${date.slice(0, 7)}-01`; await afterRender(); document.getElementById(id)?.querySelector<HTMLButtonElement>(`[data-date="${date}"]`)?.focus(); });
     const activate = $(async (date: string) => {
         if (props.disabled || date < config.value.min || date > config.value.max)
             return;

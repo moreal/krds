@@ -1,6 +1,6 @@
-import { children, createEffect, omit, untrack } from 'solid-js';
+import { children, omit, untrack } from 'solid-js';
 import { isServer, type JSX } from '@solidjs/web';
-import { rethrowToBoundary } from '../../internal/catalog';
+import { validateConfiguration } from '../../internal/catalog';
 
 export interface ButtonProps extends JSX.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'tertiary' | 'text' | 'icon';
@@ -17,7 +17,6 @@ export function Button(props: ButtonProps): JSX.Element {
     if (!['xsmall', 'small', 'medium', 'large', 'xlarge'].includes(props.size ?? 'medium')) throw new TypeError('Invalid Button size');
     if (!['button', 'submit', 'reset'].includes(props.type || 'button')) throw new TypeError('Invalid Button type');
   }
-  untrack(validate);
   let label!: HTMLSpanElement;
   function requireActionName(ariaLabel: string | false | undefined, ariaLabelledby: string | false | undefined) {
     const accessibleLabel = label.cloneNode(true) as HTMLSpanElement;
@@ -32,11 +31,11 @@ export function Button(props: ButtonProps): JSX.Element {
     <span ref={label} data-krds-component="button" data-krds-part="label" data-krds-state="">{content()}</span>
     {props.icon != null && <span data-krds-component="button" data-krds-part="icon" data-krds-state="" aria-hidden="true">{props.icon}</span>}
   </button>;
-  if (!isServer) untrack(() => requireActionName(props['aria-label'], props['aria-labelledby']));
-  createEffect(() => {
+  validateConfiguration(() => {
     validate();
     content();
     return { ariaLabel: props['aria-label'], ariaLabelledby: props['aria-labelledby'] };
-  }, { effect: ({ ariaLabel, ariaLabelledby }) => requireActionName(ariaLabel, ariaLabelledby), error: rethrowToBoundary });
+  }, ({ ariaLabel, ariaLabelledby }) => requireActionName(ariaLabel, ariaLabelledby));
+  if (!isServer) untrack(() => requireActionName(props['aria-label'], props['aria-labelledby']));
   return root;
 }

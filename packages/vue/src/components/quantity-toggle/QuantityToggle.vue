@@ -3,7 +3,7 @@ import { controlContract } from '../control';
 import { validateQuantityConfiguration } from './validation';
 import { computed, nextTick, onUpdated, ref, useId, watchEffect } from 'vue';
 import type { QuantityToggleContract } from '@unofficial-krds/contracts';
-import { useOwned, useNativeReset } from '../catalog-state';
+import { useOwned, useNativeReset, type FormMember } from '../catalog-state';
 const p = defineProps<QuantityToggleContract & {
     form?: string;
     modelValue?: number;
@@ -23,7 +23,7 @@ const min = computed(() => p.min ?? 0), max = computed(() => p.max ?? 10), step 
 const state = useOwned(() => p.modelValue ?? p.value, () => p.defaultValue, min.value, value => { emit('update:modelValue', value); emit('valueChange', { value }); });
 const control = ref<HTMLInputElement>();
 const root = ref<HTMLElement>();
-const resetAnchor = computed(() => control.value ?? (root.value ? { get form() { return root.value?.closest('form') ?? null; }, ownerDocument: root.value.ownerDocument } as unknown as HTMLInputElement : undefined));
+const resetAnchor = computed<FormMember | undefined>(() => control.value ?? (root.value && { get form() { return root.value?.closest('form') ?? null; }, ownerDocument: root.value.ownerDocument }));
 const id = p.id ?? useId();
 watchEffect(() => validateQuantityConfiguration({ min: min.value, max: max.value, step: step.value, value: state.value.value }));
 function adjust(delta: number) {

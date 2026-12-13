@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, useId, watch, nextTick, onMounted, onUnmounted } from 'vue';
-import type { CoachMarkContract, TutorialStopDetails } from '@unofficial-krds/contracts';
+import type { CoachMarkContract, CoachMarkTargetActionDetails, TutorialStopDetails } from '@unofficial-krds/contracts';
 import { useOwned, restoreStop } from '../catalog-state';
 const p = withDefaults(defineProps<CoachMarkContract & {
     returnPanelOpenerId?: string;
@@ -108,18 +108,15 @@ async function action(e: Event) {
     pending.value = true;
     const token = generation, id = related.id, actualTarget = target.value;
     await nextTick();
-    try {
-        const accepted = await p.onTargetAction?.({ stepId: id, targetId: related.targetId });
-        if (!mounted || token !== generation || !state.value.value || current.value?.id !== id || target.value !== actualTarget || !actualTarget?.isConnected)
-            return;
-        if (accepted === true)
-            advance('target-action');
-    }
-    catch { }
-    finally {
-        if (token === generation)
-            pending.value = false;
-    }
+    const accepted = await hostAccepts({ stepId: id, targetId: related.targetId });
+    const stillOnStep = mounted && token === generation && state.value.value && current.value?.id === id && target.value === actualTarget && !!actualTarget?.isConnected;
+    if (accepted && stillOnStep)
+        advance('target-action');
+    if (token === generation)
+        pending.value = false;
+}
+function hostAccepts(detail: CoachMarkTargetActionDetails): Promise<boolean> {
+    return new Promise<boolean | undefined>(settle => settle(p.onTargetAction?.(detail))).then(accepted => accepted === true, () => false);
 }
 function advance(why: 'next' | 'target-action') {
     const index = p.steps.findIndex(x => x.id === step.value.value);

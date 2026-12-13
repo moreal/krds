@@ -1,7 +1,7 @@
 import { booleanAttribute, afterEveryRender, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, forwardRef, inject, Input, Output, signal, ViewChild, type OnChanges, type OnDestroy, type OnInit } from '@angular/core';
 import { NG_VALUE_ACCESSOR, NG_VALIDATORS, type AbstractControl, type ControlValueAccessor, type ValidationErrors, type Validator } from '@angular/forms';
 import type { SelectOption, ValueChangeDetails } from '@unofficial-krds/contracts';
-import { oneOf, ControlMode, unique } from '../../internal/behavior';
+import { oneOf, ControlMode, unique, valueOwner, type ValueOwner } from '../../internal/behavior';
 @Component({ selector: 'krds-native-select', standalone: true, host: { '[attr.id]': 'null' }, changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => NativeSelect), multi: true }, { provide: NG_VALIDATORS, useExisting: forwardRef(() => NativeSelect), multi: true }],
     template: `<div data-krds-component="native-select" data-krds-part="root" [attr.data-krds-state]="state()">
@@ -63,7 +63,7 @@ export class NativeSelect implements OnInit, OnChanges, OnDestroy, ControlValueA
     private resetForm: HTMLFormElement | null = null;
     private readonly reset = (event: Event) => queueMicrotask(() => { if (!event.defaultPrevented) {
         this.pendingNativeChange = false;
-        if (!this.forms && this.value === undefined)
+        if (this.owner() === 'self')
             { this.local.set(this.baseline); this.absent.set(this.baselineAbsent); }
         this.sync();
     } });
@@ -77,10 +77,10 @@ export class NativeSelect implements OnInit, OnChanges, OnDestroy, ControlValueA
     } }); }
     ngOnInit(): void {
         this.mode.check(this.value, this.defaultValue);
-        this.baselineAbsent = !this.forms && this.value === undefined && this.defaultValue === undefined && !this.options.some(option => !option.disabled);
+        this.baselineAbsent = this.owner() === 'self' && this.defaultValue === undefined && !this.options.some(option => !option.disabled);
         this.absent.set(this.baselineAbsent);
         this.baseline = this.defaultValue ?? this.options.find(option => !option.disabled)?.value ?? '';
-        if (!this.forms)
+        if (this.owner() !== 'forms')
             { this.local.set(this.baseline); this.absent.set(this.baselineAbsent); }
         this.initialized = true;
         this.validateConfiguration();
@@ -89,7 +89,8 @@ export class NativeSelect implements OnInit, OnChanges, OnDestroy, ControlValueA
         this.mode.check(this.value, this.defaultValue); this.validateConfiguration(); this.validatorChange(); }
     private validateConfiguration(): void { oneOf(this.size, ['small', 'medium', 'large'], 'select size'); unique(this.options.map(option => option.value)); const value = this.current(); if (value && !this.options.some(option => option.value === value))
         throw new TypeError('Unknown select value.'); }
-    current(): string { return this.forms ? this.local() : this.value ?? this.local(); }
+    private owner(): ValueOwner { return valueOwner(this.forms, this.value); }
+    current(): string { return this.owner() === 'host' ? this.value! : this.local(); }
     isDisabled(): boolean { return this.disabled || this.formDisabled(); }
     state(): string { return [this.isDisabled() && 'disabled', this.invalid && 'invalid'].filter(Boolean).join(' '); }
     describedBy(): string | null { return [this.hint && this.id + '-hint', this.error && this.id + '-error'].filter(Boolean).join(' ') || null; }
@@ -105,10 +106,11 @@ export class NativeSelect implements OnInit, OnChanges, OnDestroy, ControlValueA
             this.sync();
             return;
         }
-        if (this.forms || this.value === undefined) { this.absent.set(false); this.local.set(next); }
+        const owner = this.owner();
+        if (owner !== 'host') { this.absent.set(false); this.local.set(next); }
         this.onChange(next);
         this.valueChange.emit({ value: next });
-        if (this.forms || this.value === undefined)
+        if (owner !== 'host')
             this.sync();
     }
     writeValue(value: string | null): void { this.pendingNativeChange = false; this.absent.set(false); this.forms = true; this.local.set(value ?? ''); if (this.initialized) this.validateConfiguration(); this.sync(); }

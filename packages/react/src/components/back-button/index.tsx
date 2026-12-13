@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { BackButtonContract } from '@unofficial-krds/contracts';
-import { part } from '../../catalog-utils.js';
+import { acceptedByHost, part } from '../../catalog-utils.js';
 export type BackButtonProps = BackButtonContract;
 export function BackButton({label='뒤로가기',canGoBack,fallbackHref,dirty=false,onBackRequest,requestConfirmation}:BackButtonProps) {
   const [pending,setPending]=useState(false);
@@ -18,13 +18,10 @@ export function BackButton({label='뒤로가기',canGoBack,fallbackHref,dirty=fa
     if(!dirty){onBackRequest({reason:'activate'});return;}
     const token=++generation.current;
     busy.current=true;setPending(true);
-    try{
-      const accepted=await requestConfirmation!();
-      if(accepted&&alive.current&&generation.current===token&&(latest.current.canGoBack||latest.current.fallbackHref))latest.current.onBackRequest({reason:'confirmed'});
-    }catch{
-    }finally{
-      if(alive.current&&generation.current===token){busy.current=false;setPending(false);}
-    }
+    const accepted=await acceptedByHost(requestConfirmation!);
+    if(!alive.current||generation.current!==token)return;
+    busy.current=false;setPending(false);
+    if(accepted&&(latest.current.canGoBack||latest.current.fallbackHref))latest.current.onBackRequest({reason:'confirmed'});
   };
   const labelContent=<><span {...part('back-button','icon')} aria-hidden="true">←</span><span {...part('back-button','label')}>{label}</span></>;
   return !canGoBack&&fallbackHref

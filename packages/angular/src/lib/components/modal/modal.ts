@@ -3,6 +3,7 @@ import { ControlMode, composing, focusables, KRDS_ENVIRONMENT, usable } from '..
 import type { Button } from '../button/button';
 import type { OpenChangeDetails } from '@unofficial-krds/contracts';
 import {ModalLayer} from '../../internal/modal-stack';
+import {traceOpener,type OpenerTrail} from '../../internal/catalog-focus';
 @Component({ selector: 'krds-modal', standalone: true, changeDetection: ChangeDetectionStrategy.OnPush,
     template: `@if (isOpen()) {
     <div #root data-krds-component="modal" data-krds-part="root" data-krds-state="open" [attr.dir]="environment.direction" [attr.lang]="environment.locale.slice(0, 2)" style="position:fixed;inset:0">
@@ -55,10 +56,8 @@ export class Modal implements OnInit, OnChanges, OnDestroy {
     private initialized = false;
     private actual = false;
     private initialEntry = true;
-    private opener: HTMLElement | null = null;
-    private requestedOpener: HTMLElement | null = null;
-    private requestedAncestors: HTMLElement[] = [];
-    private ancestors: HTMLElement[] = [];
+    private trailAtOpenFrom: OpenerTrail | null = null;
+    private returnTrail: OpenerTrail | null = null;
     private layer: ModalLayer | null = null;
     private portal: HTMLElement | null = null;
     private outsidePointer: number | null = null;
@@ -71,10 +70,7 @@ export class Modal implements OnInit, OnChanges, OnDestroy {
         this.mode.check(this.open, this.defaultOpen); }
     isOpen(): boolean { return this.open ?? this.local(); }
     openFrom(opener: HTMLElement | Button): void { if (!this.isOpen()) {
-        const element = 'element' in opener ? opener.element : opener;
-        this.requestedOpener = element;
-        this.requestedAncestors = [];
-        for (let parent = element.parentElement; parent; parent = parent.parentElement) this.requestedAncestors.push(parent);
+        this.trailAtOpenFrom = traceOpener('element' in opener ? opener.element : opener);
         this.request(true);
     } }
     request(open: boolean): void { if (this.isOpen() === open)
@@ -88,7 +84,7 @@ export class Modal implements OnInit, OnChanges, OnDestroy {
         else if (!this.isOpen() && this.actual)
             this.leave();
         if (this.actual) { this.inheritTheme(); const active=this.environment.document.activeElement;if(this.top()&&(!usable(active)||!this.content?.nativeElement.contains(active)))this.content?.nativeElement.focus(); }
-        else if (!this.isOpen()) { this.requestedOpener = null; this.requestedAncestors = []; }
+        else if (!this.isOpen()) this.trailAtOpenFrom = null;
         this.initialEntry = false;
     }
     private reconcileActions(): void {
@@ -107,16 +103,8 @@ export class Modal implements OnInit, OnChanges, OnDestroy {
         const content = this.content!.nativeElement;
         const portal = this.root!.nativeElement;
         const active = document.activeElement as HTMLElement | null;
-        if (this.requestedOpener) {
-            this.opener = this.requestedOpener;
-            this.ancestors = this.requestedAncestors;
-        } else {
-            this.opener = !this.initialEntry && usable(active) && active !== document.body ? active : null;
-            this.ancestors = [];
-            for (let parent = this.opener?.parentElement; parent; parent = parent.parentElement) this.ancestors.push(parent);
-        }
-        this.requestedOpener = null;
-        this.requestedAncestors = [];
+        this.returnTrail = this.trailAtOpenFrom ?? (!this.initialEntry && usable(active) && active !== document.body ? traceOpener(active) : null);
+        this.trailAtOpenFrom = null;
         this.portal = portal;
         document.body.appendChild(portal);
         this.layer = new ModalLayer(document, portal, content, { handleKeys: false, focusGuard: false });
@@ -140,10 +128,12 @@ export class Modal implements OnInit, OnChanges, OnDestroy {
         this.layer = null;
         this.portal = null;
         this.actual = false;
-        const wasTop = result.wasTop;
-        if (!wasTop) { this.opener = null; this.ancestors = []; return; }
+        const trail = this.returnTrail;
+        this.returnTrail = null;
+        if (!result.wasTop) return;
+        const opener = trail?.opener ?? null;
         const alternate = this.returnFocusId ? document.getElementById(this.returnFocusId) : null;
-        const target = usable(this.opener) ? this.opener : usable(alternate) ? alternate : this.ancestors.find(element => usable(element) && element.matches('button, input, select, textarea, a[href], [tabindex]'));
+        const target = usable(opener) ? opener : usable(alternate) ? alternate : trail?.ancestors.find(element => usable(element) && element.matches('button, input, select, textarea, a[href], [tabindex]'));
         if (target) target.focus();
         else if (!result.remaining) {
             const previous = document.body.getAttribute('tabindex');
@@ -152,8 +142,6 @@ export class Modal implements OnInit, OnChanges, OnDestroy {
             if (previous === null) document.body.removeAttribute('tabindex');
             else document.body.setAttribute('tabindex', previous);
         }
-        this.opener = null;
-        this.ancestors = [];
     }
 
     private keydown(event: KeyboardEvent): void {

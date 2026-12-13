@@ -11,8 +11,16 @@ export function validateConfiguration<T>(validate: () => T, effect: (value: T) =
     untrack(validate);
     createEffect<T>(validate, { effect, error: rethrowToBoundary });
 }
-export function rethrowToBoundary(error: unknown): never { throw error; }
-export function stateValue<T>(value: Accessor<T | undefined>, initial: Accessor<T | undefined>, fallback: Accessor<T>, notify?: (value: T) => void) {
+function rethrowToBoundary(error: unknown): never { throw error; }
+export function settleThenNotify(write: (() => void) | undefined, notify: () => void) {
+    if (write) { write(); flush(); }
+    notify();
+}
+export function declinedOnRejection(ask: () => boolean | PromiseLike<boolean>): Promise<boolean> {
+    return new Promise<boolean>(resolve => resolve(ask())).catch(() => false);
+}
+export type ReadOnce<T> = () => T;
+export function stateValue<T>(value: Accessor<T | undefined>, initial: ReadOnce<T | undefined>, fallback: ReadOnce<T>, notify?: (value: T) => void) {
     const controlled = untrack(() => value() !== undefined);
     const seed = untrack(initial);
     if (controlled && seed !== undefined)
@@ -24,8 +32,7 @@ export function stateValue<T>(value: Accessor<T | undefined>, initial: Accessor<
     validateConfiguration(read);
     const write = (next: T) => { setInternal(() => next); flush(); };
     return { read, initializeDefault(next: T) { if(controlled || seed !== undefined || initializedDefault)return; initializedDefault=true;baseline=next;write(next); }, request(next: T) { if (Object.is(next, read()))
-            return false; if (!controlled)
-            write(next); notify?.(next);
+            return false; settleThenNotify(controlled ? undefined : () => setInternal(() => next), () => notify?.(next));
         if (controlled)
             flush();
         return true; }, reset() { if (!controlled)

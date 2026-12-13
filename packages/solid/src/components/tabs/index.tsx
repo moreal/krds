@@ -1,13 +1,13 @@
-import { createEffect, createMemo, createSignal, createUniqueId, flush, For, omit, onSettled, untrack } from 'solid-js';
+import { createMemo, createSignal, createUniqueId, For, omit, onSettled, untrack } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import type { ValueChangeDetails } from '@unofficial-krds/contracts';
 import { useKrdsEnvironment } from '../../providers';
-import { rethrowToBoundary } from '../../internal/catalog';
+import { settleThenNotify, validateConfiguration } from '../../internal/catalog';
 
 export interface TabItem {
   value: string;
-  label: JSX.Element;
-  content: JSX.Element;
+  label: JSX.Element | (() => JSX.Element);
+  content: JSX.Element | (() => JSX.Element);
   disabled?: boolean;
   /** Stable tab ID; its panel uses this ID followed by "-panel". */
   id?: string;
@@ -22,6 +22,7 @@ export interface TabsProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, 'chi
   orientation?: 'horizontal' | 'vertical';
 }
 
+const rendered = (element: JSX.Element | (() => JSX.Element)) => typeof element === 'function' ? element() : element;
 const focusableSelector = 'a[href],button:not(:disabled),input:not(:disabled):not([type="hidden"]),select:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex="-1"]),[contenteditable="true"]';
 
 /** Native Solid tabs. All enabled tabs participate in sequential keyboard navigation. */
@@ -66,7 +67,7 @@ export function Tabs(props: TabsProps) {
     if (enabled.length ? !enabled.some(item => item.value === value) : value !== '') throw new TypeError('Tabs selection must identify an enabled item');
     return value;
   };
-  untrack(validSelection);
+  validateConfiguration(validSelection);
   const selected = createMemo(validSelection);
   let list!: HTMLDivElement;
   let pointerFocused: string | undefined;
@@ -91,8 +92,7 @@ export function Tabs(props: TabsProps) {
   });
   const request = (item: TabItem) => {
     if (item.disabled || item.value === selected()) return;
-    if (!controlled) { setInternal(item.value); flush(); }
-    props.onValueChange?.({ value: item.value });
+    settleThenNotify(controlled ? undefined : () => setInternal(item.value), () => props.onValueChange?.({ value: item.value }));
   };
   const navigate = (event: KeyboardEvent, item: TabItem) => {
     if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
@@ -109,7 +109,6 @@ export function Tabs(props: TabsProps) {
     event.preventDefault();
     Array.from(list.querySelectorAll<HTMLButtonElement>('[role="tab"]')).find(tab => tab.id === tabId(target!))?.focus();
   };
-  createEffect(selected, { effect: () => {}, error: rethrowToBoundary });
   return <div {...rest} id={rootId()} dir={rest.dir ?? environment.direction()} data-krds-component="tabs" data-krds-part="root" data-krds-state="">
     {hasVisibleLabel() && <div id={`${rootId()}-label`}>{props.label}</div>}
     <div ref={list} role="tablist" aria-label={ariaLabel()} aria-labelledby={ariaLabelledby() ?? (hasVisibleLabel() ? `${rootId()}-label` : undefined)} aria-orientation={props.orientation ?? 'horizontal'} data-krds-component="tabs" data-krds-part="list" data-krds-state="" data-krds-orientation={props.orientation ?? 'horizontal'}>
@@ -118,7 +117,7 @@ export function Tabs(props: TabsProps) {
         onFocus={event => { if (props.activationMode === 'automatic') { if (pointerTarget === event.currentTarget) pointerFocused = item.value; request(item); } }}
         onBlur={event => { if (!list.contains(event.relatedTarget as Node | null)) clearPointer(); }}
         onClick={event => { const paired = event.detail > 0 && pointerFocused === item.value && pointerTarget === event.currentTarget; clearPointer(); if (!paired) request(item); }}
-        onKeyDown={event => navigate(event, item)}>{item.label}</button>}</For>
+        onKeyDown={event => navigate(event, item)}>{rendered(item.label)}</button>}</For>
     </div>
     <For each={props.items}>{item => {
       let panel!: HTMLDivElement;
@@ -130,7 +129,7 @@ export function Tabs(props: TabsProps) {
         setHasFocusable(!!element && element.matches(focusableSelector) && element.tabIndex >= 0 && !element.closest('[hidden],[inert]') && !element.matches(':disabled') && style?.visibility !== 'hidden' && element.getClientRects().length > 0);
       };
       onSettled(() => { inspect(); const observer = new MutationObserver(inspect); observer.observe(panel, { childList: true, subtree: true, attributes: true, attributeFilter: ['disabled', 'tabindex', 'hidden', 'href', 'style', 'class'] }); return () => observer.disconnect(); });
-      return <div ref={panel} role="tabpanel" id={`${tabId(item)}-panel`} aria-labelledby={tabId(item)} hidden={selected() !== item.value} tabindex={hasFocusable() ? undefined : 0} data-krds-component="tabs" data-krds-part="panel" data-krds-state={selected() === item.value ? 'active' : 'inactive'}>{item.content}</div>;
+      return <div ref={panel} role="tabpanel" id={`${tabId(item)}-panel`} aria-labelledby={tabId(item)} hidden={selected() !== item.value} tabindex={hasFocusable() ? undefined : 0} data-krds-component="tabs" data-krds-part="panel" data-krds-state={selected() === item.value ? 'active' : 'inactive'}>{rendered(item.content)}</div>;
     }}</For>
   </div>;
 }

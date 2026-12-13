@@ -11,6 +11,8 @@ function translations(locale: KrdsLocale, overrides?: Partial<DateInputTranslati
   const en = locale === 'en-US';
   return dictionary({ startLabel: en ? 'Start date' : '시작일', endLabel: en ? 'End date' : '종료일', formatHint: en ? 'Enter YYYY-MM-DD, for example 2024-02-29' : 'YYYY-MM-DD 형식으로 입력하세요. 예: 2024-02-29', openCalendar: en ? 'Open calendar' : '달력 열기', calendarTitle: en ? 'Choose date' : '날짜 선택', requiredError: en ? 'Enter a date' : '날짜를 입력하세요', formatError: en ? 'Enter a valid date in YYYY-MM-DD format' : 'YYYY-MM-DD 형식의 올바른 날짜를 입력하세요', incompleteRangeError: en ? 'Enter both start and end dates' : '시작일과 종료일을 모두 입력하세요', orderError: en ? 'End date must not precede start date' : '종료일은 시작일보다 빠를 수 없습니다', minError: en ? 'Enter a date on or after {min}' : '{min} 이후 날짜를 입력하세요 (당일 포함)', maxError: en ? 'Enter a date on or before {max}' : '{max} 이전 날짜를 입력하세요 (당일 포함)' }, overrides);
 }
+type ParentRequest = { kind: 'none' } | { kind: 'awaiting-parent'; value: DateValue };
+const noRequest: ParentRequest = { kind: 'none' };
 export function DateInput(props: DateInputProps) {
   const controlled = useControlledMode(props.value, props.defaultValue, 'DateInput');
   const env = useKrdsEnvironment(); const locale = props.locale ?? env.locale; const t = translations(locale, props.translations);
@@ -22,7 +24,7 @@ export function DateInput(props: DateInputProps) {
   const [draft, setDraft] = useState<[string, string]>(() => toDraft(committed)); const raw = useRef(draft); raw.current = draft;
   const [error, setError] = useState(''); const [open, setOpen] = useState(false); const composing = useRef(false);
   const inputs = useRef<Array<HTMLInputElement | null>>([]); const root = useRef<HTMLFieldSetElement>(null);
-  const pending = useRef<{ value: DateValue } | null>(null);
+  const request = useRef<ParentRequest>(noRequest);
   const current = useRef(committed); current.current = committed; const key = JSON.stringify(committed); const previous = useRef(key);
   function validation(values: [string, string]): { value: DateValue; error: string } {
     const [start, end] = values;
@@ -36,15 +38,14 @@ export function DateInput(props: DateInputProps) {
     return { value: range ? { start: start || null, end: end || null } : start || null, error: '' };
   }
   const validity = (values: [string, string]) => { const result = validation(values); for (const input of inputs.current) input?.setCustomValidity(composing.current ? '' : result.error); return result; };
-  const replace = (value: DateValue, retainPending = false) => {
-    if (!retainPending) pending.current = null;
+  const replace = (value: DateValue) => {
     const next = toDraft(value);
     raw.current = next;
     setDraft(next);
     setError('');
     validity(next);
   };
-  useLayoutEffect(() => { if (key !== previous.current) { previous.current = key; replace(committed); } });
+  useLayoutEffect(() => { if (key !== previous.current) { previous.current = key; request.current = noRequest; replace(committed); } });
   useLayoutEffect(() => { validity(raw.current); });
   useLayoutEffect(() => { if (props.disabled) setOpen(false); }, [props.disabled]);
   const popup = useRef<HTMLDialogElement>(null); const popupShown = useRef(false);
@@ -65,13 +66,15 @@ export function DateInput(props: DateInputProps) {
   }, [open, props.disabled]);
   const commitValue = (next: DateValue): boolean => {
     if (controlled) {
-      if (!equal(next, current.current) && (!pending.current || !equal(next, pending.current.value))) {
-        pending.current = { value: clone(next) };
+      const asked = request.current;
+      if (!equal(next, current.current) && !(asked.kind === 'awaiting-parent' && equal(next, asked.value))) {
+        request.current = { kind: 'awaiting-parent', value: clone(next) };
         notify(props, next);
       }
-      const unresolved = pending.current !== null && !equal(pending.current.value, current.current);
-      replace(current.current, unresolved);
-      return !unresolved;
+      const answered = request.current;
+      if (answered.kind === 'awaiting-parent' && equal(answered.value, current.current)) request.current = noRequest;
+      replace(current.current);
+      return request.current.kind === 'none';
     }
     if (!equal(next, current.current)) {
       current.current = clone(next);
@@ -82,15 +85,15 @@ export function DateInput(props: DateInputProps) {
     return true;
   };
   function commit(): boolean { if (props.disabled || composing.current) return false; const result = validity(raw.current); setError(result.error); return !result.error && commitValue(result.value); }
-  const latest = useRef({ commit, reset: () => { replace(controlled ? current.current : baseline); if (!controlled) setLocal(clone(baseline)); setOpen(false); } });
-  latest.current = { commit, reset: () => { replace(controlled ? current.current : baseline); if (!controlled) setLocal(clone(baseline)); setOpen(false); } };
+  const formActions = { commit, reset: () => { request.current = noRequest; replace(controlled ? current.current : baseline); if (!controlled) setLocal(clone(baseline)); setOpen(false); } };
+  const latest = useRef(formActions); latest.current = formActions;
   useLayoutEffect(() => {
     const form = inputs.current[0]?.form; if (!form) return;
     const reset = (event: Event) => queueMicrotask(() => { if (!event.defaultPrevented) latest.current.reset(); });
     const submit = (event: Event) => {
       if (props.disabled) return;
       const result = validation(raw.current);
-      const desired = pending.current ? pending.current.value : result.value;
+      const desired = request.current.kind === 'awaiting-parent' ? request.current.value : result.value;
       const allowed = !composing.current;
       flushSync(() => { latest.current.commit(); });
       const accepted = allowed && !result.error && equal(desired, current.current);
@@ -108,8 +111,8 @@ export function DateInput(props: DateInputProps) {
   const Root = (range ? 'fieldset' : 'div') as 'fieldset';
   const shown = open && !props.disabled;
   const field = (index: number) => <input {...attrs(range ? index ? 'end-input' : 'start-input' : 'control')} ref={node => { inputs.current[index] = node; }} id={`${id}-${index}`} type="text" inputMode="numeric" placeholder="YYYY-MM-DD" autoComplete={props.autoComplete} form={props.form} required={props.required} disabled={props.disabled} value={draft[index]} aria-describedby={describedBy} aria-invalid={invalid || undefined} data-krds-state={token}
-    onChange={event => { pending.current = null; const next = [...raw.current] as [string, string]; next[index] = event.currentTarget.value; raw.current = next; setDraft(next); validity(next); }}
-    onCompositionStart={() => { pending.current = null; composing.current = true; inputs.current.forEach(input => input?.setCustomValidity('')); }}
+    onChange={event => { request.current = noRequest; const next = [...raw.current] as [string, string]; next[index] = event.currentTarget.value; raw.current = next; setDraft(next); validity(next); }}
+    onCompositionStart={() => { request.current = noRequest; composing.current = true; inputs.current.forEach(input => input?.setCustomValidity('')); }}
     onCompositionEnd={event => { composing.current = false; const next = [...raw.current] as [string, string]; next[index] = event.currentTarget.value; raw.current = next; setDraft(next); }}
     onInvalid={() => { if (!composing.current) setError(validation(raw.current).error); }}
     onKeyDown={event => { if (event.key === 'Enter' && !composing.current && !event.nativeEvent.isComposing && event.keyCode !== 229) { event.preventDefault(); commit(); } }} />;
@@ -130,7 +133,7 @@ export function DateInput(props: DateInputProps) {
     }}>
       <h2 id={`${id}-popup-title`}>{t.calendarTitle}</h2>
       <Calendar {...dateMode} label={t.calendarTitle} min={props.min} max={props.max} referenceDate={props.referenceDate} today={props.today} locale={locale} translations={{ ...props.calendarTranslations, startLabel: t.startLabel, endLabel: t.endLabel }} required={props.required} onConfirm={({ value }) => {
-        pending.current = null;
+        request.current = noRequest;
         commitValue(value);
         setOpen(false);
       }} onCancel={() => setOpen(false)} />

@@ -1,4 +1,4 @@
-import { acquireDocumentLayer, offerDocumentEscape } from '../../document-layer.js';
+import { acquireDocumentLayer, claimLayerEscape } from '../../document-layer.js';
 import { useControlledMode } from '../../use-controlled-mode.js';
 import { useId, useLayoutEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
@@ -66,7 +66,6 @@ export function Modal(props: ModalProps) {
     const top = registration.top;
     const key = (event: globalThis.KeyboardEvent) => {
       if (!top() || event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
-      if (event.key === 'Escape') { offerDocumentEscape(doc, event); if (event.defaultPrevented) return; event.preventDefault(); event.stopPropagation(); requestRef.current(false); }
       if (event.key === 'Tab') { const nodes = focusables(dialog); const first = nodes[0]; const last = nodes.at(-1); if (!first) { event.preventDefault(); dialog.focus(); } else if (event.shiftKey ? doc.activeElement === first || doc.activeElement === dialog : doc.activeElement === last || doc.activeElement === dialog) { event.preventDefault(); (event.shiftKey ? last : first)?.focus(); } }
     };
     const focus = (event: FocusEvent) => { if (top() && !dialog.contains(event.target as Node)) dialog.focus(); };
@@ -75,11 +74,12 @@ export function Modal(props: ModalProps) {
     const cancelPointer = () => { pointerId = null; };
     const pointerDown = (event: PointerEvent) => { pointerId = top() && event.isPrimary && event.button === 0 && event.target === backdrop ? event.pointerId : null; };
     const pointerUp = (event: PointerEvent) => { const dismiss = pointerId === event.pointerId && event.isPrimary && event.button === 0 && event.target === backdrop; cancelPointer(); if (dismiss && top() && currentProps.current.closeOnOutsideClick) requestRef.current(false); };
+    const releaseEscape = claimLayerEscape(doc, event => { if (!top()) return; event.preventDefault(); event.stopPropagation(); requestRef.current(false); });
     doc.addEventListener('keydown', key); doc.addEventListener('focusin', focus);
     doc.addEventListener('pointerdown', pointerDown, true); doc.addEventListener('pointerup', pointerUp, true); doc.addEventListener('pointercancel', cancelPointer, true); doc.addEventListener('lostpointercapture', cancelPointer, true); doc.defaultView?.addEventListener('blur', cancelPointer);
     return () => {
       doc.removeEventListener('pointerdown', pointerDown, true); doc.removeEventListener('pointerup', pointerUp, true); doc.removeEventListener('pointercancel', cancelPointer, true); doc.removeEventListener('lostpointercapture', cancelPointer, true); doc.defaultView?.removeEventListener('blur', cancelPointer);
-      doc.removeEventListener('keydown', key); doc.removeEventListener('focusin', focus);
+      releaseEscape(); doc.removeEventListener('keydown', key); doc.removeEventListener('focusin', focus);
       const wasTop = registration.top(); registration.release();
       releaseSurface();
       if (wasTop) restoreFocus(doc, opener, ancestors, currentProps.current.returnFocusId);

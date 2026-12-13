@@ -19,6 +19,9 @@ function stop(why:'stop'|'finish'|'target-removed'|'route-change'='stop'){
  if(p.onStop)p.onStop({reason:why,running:false,returnTo:{panel:'tutorial',open:true,startActionId:p.startActionId}});
  else open.request(false);
 }
+function targetActionAccepted(detail:{stepId:string;targetId:string}):Promise<boolean>{
+ return new Promise<boolean|undefined>(resolve=>resolve(p.onTargetAction?.(detail))).then(Boolean,()=>false);
+}
 function advance(delta:number,why:typeof reason){
  const index=p.steps.findIndex(item=>item.id===step.value);
  if(index+delta>=p.steps.length){stop('finish');return;}
@@ -62,11 +65,10 @@ $effect(()=>{
    if(!current?.requiresAction||pending||(event as InputEvent).isComposing)return;
    pending=true;pendingAction=true;timer=setTimeout(async()=>{
     timer=undefined;await tick();
+    const stepStillShown=()=>active&&open.value&&step.value===stepId&&!missing;
     try{
-     if(!active||!open.value||step.value!==stepId||missing)return;
-     const valid=await p.onTargetAction?.({stepId,targetId});
-     if(active&&open.value&&step.value===stepId&&valid&&!missing&&target?.isConnected&&document.getElementById(targetId)===target)advance(1,'target-action');
-    }catch{}finally{pending=false;if(active)pendingAction=false;}
+     if(stepStillShown()&&await targetActionAccepted({stepId,targetId})&&stepStillShown()&&target?.isConnected&&document.getElementById(targetId)===target)advance(1,'target-action');
+    }finally{pending=false;if(active)pendingAction=false;}
    },0);
   };
   const observer=new MutationObserver(()=>{if(active&&(!boundary.isConnected||target&&!target.isConnected)){missing=true;if(!boundary.isConnected)positioned=false;}});

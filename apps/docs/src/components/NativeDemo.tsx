@@ -47,7 +47,6 @@ export function NativeDemo(props:{componentId:string;demos:NativeDemoRecord[]}) 
  onCleanup(()=>{clearTimeout(timer);current=undefined;});
  function initialize(){if(!current||!frame?.contentWindow)return;frame.contentWindow.postMessage({...current,type:'init',presentation:{colorMode:matchMedia('(forced-colors: active)').matches?'forced-colors':'light',reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches}},location.origin);}
  function change(framework:string,exampleId=selected().exampleId){const next=resolveDemoSelection({records:props.demos,query:`?framework=${encodeURIComponent(framework)}&example=${encodeURIComponent(exampleId)}`});setSelection(next);try{sessionStorage.setItem('krds-demo-framework',next.framework);}catch{}const target=new URL(location.href);target.searchParams.set('framework',next.framework);target.searchParams.set('example',next.exampleId);history.replaceState(null,'',target);}
- const lazy=(render:()=>JSX.Element)=>render as unknown as JSX.Element;
  const Preview=()=><>
  <div class="native-demo-actions"><Button size="small" variant="tertiary" disabled={!mounted()} onClick={()=>setGeneration(value=>value+1)}>초기화</Button><Link href={selected().entryUrl} label="전체 화면에서 열기"/><span class="native-demo-skip"><Button size="small" variant="text" onClick={()=>exit?.focus()}>미리보기 건너뛰기</Button></span><p class="native-demo-status" role="status" aria-live="polite">{status()}</p></div>
  <div class="native-demo-frame" style={{'min-height':`${height()}px`}}><Show when={url()} keyed>{src=><iframe ref={frame} src={src} title={`${selected().label} ${props.componentId} ${selected().exampleId} 네이티브 미리보기`} sandbox="allow-scripts allow-same-origin" style={{height:`${height()}px`}} onLoad={initialize}/>}</Show></div>
@@ -57,11 +56,11 @@ export function NativeDemo(props:{componentId:string;demos:NativeDemoRecord[]}) 
  const Body=()=><>
  <p class="native-demo-package">{selected().package} <code>{selected().packageVersion}</code></p>
  <Show when={props.demos.filter(record=>record.framework===selected().framework).length>1}><NativeSelect label="예시" size="small" value={selected().exampleId} options={props.demos.filter(record=>record.framework===selected().framework).map(record=>({value:record.exampleId,label:record.exampleId}))} onValueChange={({value})=>change(selected().framework,value)} /></Show>
- <Tabs class="native-demo-views" aria-label="보기" value={view()} onValueChange={({value})=>setView(value)} items={[{value:'preview',label:'미리보기',content:lazy(()=><Preview/>)},{value:'code',label:'코드',content:lazy(()=><NativeDemoSource files={selected().files}/>)}]}/>
+ <Tabs class="native-demo-views" aria-label="보기" value={view()} onValueChange={({value})=>setView(value)} items={[{value:'preview',label:'미리보기',content:()=><Preview/>},{value:'code',label:'코드',content:()=><NativeDemoSource files={selected().files}/>}]}/>
  </>;
  const frameworks=untrack(()=>[...new Map(props.demos.map(record=>[record.framework,record.label])).entries()]).map(([framework,label])=>({value:framework,
-  label:lazy(()=><span class="native-demo-framework"><Show when={frameworkMark(framework)}>{d=><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d()}/></svg>}</Show><span class="native-demo-framework-name">{label}</span></span>),
-  content:lazy(()=><Show when={selected().framework===framework}><Body/></Show>)}));
+  label:()=><span class="native-demo-framework"><Show when={frameworkMark(framework)}>{d=><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d()}/></svg>}</Show><span class="native-demo-framework-name">{label}</span></span>,
+  content:()=><Show when={selected().framework===framework}><Body/></Show>}));
  return <section class="native-demo" ref={region} aria-label={`${props.componentId} 예제`}>
  <Tabs class="native-demo-frameworks" aria-label="프레임워크" value={selected().framework} items={frameworks} onValueChange={({value})=>change(value)}/>
  </section>;

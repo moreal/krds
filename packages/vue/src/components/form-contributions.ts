@@ -1,6 +1,49 @@
 import { onMounted, onUnmounted, type Ref } from 'vue';
 
 type Contribution = { element: Ref<HTMLInputElement | undefined>; read: () => readonly File[] };
+type Entry = [string, FormDataEntryValue];
+type Splice = { index: number; count: number; name: string; values: readonly File[] };
+
+function fileEntryPositions(entries: readonly Entry[]) {
+    const positions = new Map<string, number[]>();
+    entries.forEach(([name, value], index) => {
+        if (typeof value === 'string') return;
+        positions.set(name, [...positions.get(name) ?? [], index]);
+    });
+    return positions;
+}
+
+function ownedInputs(records: ReadonlySet<Contribution>) {
+    return new Map(Array.from(records).flatMap(item => item.element.value ? [[item.element.value, item] as const] : []));
+}
+
+function contributionSplices(form: HTMLFormElement, positions: ReadonlyMap<string, readonly number[]>, owned: ReadonlyMap<HTMLInputElement, Contribution>) {
+    const consumed = new Map<string, number>();
+    const splices: Splice[] = [];
+    for (const input of Array.from(form.elements)) {
+        if (!(input instanceof HTMLInputElement) || input.type !== 'file' || !input.name || input.matches(':disabled')) continue;
+        const entryCount = Math.max(1, input.files?.length ?? 0);
+        const offset = consumed.get(input.name) ?? 0;
+        const contribution = owned.get(input);
+        const index = positions.get(input.name)?.[offset];
+        if (contribution && index !== undefined) splices.push({ index, count: entryCount, name: input.name, values: contribution.read() });
+        consumed.set(input.name, offset + entryCount);
+    }
+    return splices;
+}
+
+function applySplices(entries: readonly Entry[], splices: readonly Splice[]) {
+    const result = [...entries];
+    for (const splice of [...splices].sort((a, b) => b.index - a.index))
+        result.splice(splice.index, splice.count, ...splice.values.map((value): Entry => [splice.name, value]));
+    return result;
+}
+
+function replaceEntries(data: FormData, entries: readonly Entry[]) {
+    for (const name of new Set(data.keys())) data.delete(name);
+    for (const [name, value] of entries) data.append(name, value);
+}
+
 const documents = new WeakMap<Document, { records: Set<Contribution>; handle: (event: Event) => void }>();
 
 export function useFileFormContribution(element: Ref<HTMLInputElement | undefined>, read: () => readonly File[]) {
@@ -14,36 +57,11 @@ export function useFileFormContribution(element: Ref<HTMLInputElement | undefine
             const records = new Set<Contribution>();
             const handle = (event: Event) => {
                 if (!(event.target instanceof HTMLFormElement)) return;
-                const form = event.target;
                 const data = (event as FormDataEvent).formData;
-                const original = Array.from(data.entries());
-                const indices = new Map<string, number[]>();
-                original.forEach(([name, value], index) => {
-                    if (typeof value === 'string') return;
-                    const list = indices.get(name) ?? [];
-                    list.push(index);
-                    indices.set(name, list);
-                });
-                const owned = new Map(Array.from(records).flatMap(item => item.element.value ? [[item.element.value, item] as const] : []));
-                const cursors = new Map<string, number>();
-                const edits: { index: number; count: number; values: readonly File[]; name: string }[] = [];
-                for (const candidate of Array.from(form.elements)) {
-                    if (!(candidate instanceof HTMLInputElement) || candidate.type !== 'file' || !candidate.name || candidate.matches(':disabled')) continue;
-                    const size = Math.max(1, candidate.files?.length ?? 0);
-                    const offset = cursors.get(candidate.name) ?? 0;
-                    const contribution = owned.get(candidate);
-                    if (contribution) {
-                        const start = indices.get(candidate.name)?.[offset];
-                        if (start !== undefined) edits.push({ index: start, count: size, values: contribution.read(), name: candidate.name });
-                    }
-                    cursors.set(candidate.name, offset + size);
-                }
-                if (!edits.length) return;
-                for (const edit of edits.sort((a, b) => b.index - a.index)) {
-                    original.splice(edit.index, edit.count, ...edit.values.map(value => [edit.name, value] as [string, FormDataEntryValue]));
-                }
-                for (const name of new Set(Array.from(data.keys()))) data.delete(name);
-                for (const [name, value] of original) data.append(name, value);
+                const entries = Array.from(data.entries());
+                const splices = contributionSplices(event.target, fileEntryPositions(entries), ownedInputs(records));
+                if (!splices.length) return;
+                replaceEntries(data, applySplices(entries, splices));
             };
             state = { records, handle };
             documents.set(owner, state);

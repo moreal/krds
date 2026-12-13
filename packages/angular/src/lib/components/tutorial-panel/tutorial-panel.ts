@@ -10,7 +10,7 @@ import {KRDS_ENVIRONMENT,usable} from '../../internal/behavior';
 @Component({selector:'krds-tutorial-panel',host:{'[attr.id]':'null'},standalone:true,imports:[NgTemplateOutlet,NativeLayer],changeDetection:ChangeDetectionStrategy.OnPush,template:`
 <button data-krds-component="tutorial-panel" data-krds-part="opener" type="button" [id]="id+'-opener'" [attr.aria-expanded]="isOpen()" (click)="setOpen(!isOpen())">튜토리얼 열기</button>
 @if(isOpen()){@if(narrow()){
- <div [krdsLayer]="true" layerShell="none" [layerRestore]="false" [layerEntryFocus]="false" (layerClose)="setOpen(false)" role="dialog" tabindex="-1" [id]="id" data-krds-component="tutorial-panel" data-krds-part="root" [attr.data-krds-state]="isRunning()?'open running':'open idle'" data-krds-layout="narrow-modal" [attr.aria-labelledby]="id+'-title'"><ng-container [ngTemplateOutlet]="content"/></div>
+ <div [krdsLayer]="true" layerShell="element" [layerRestore]="false" [layerEntryFocus]="false" (layerClose)="setOpen(false)" role="dialog" tabindex="-1" [id]="id" data-krds-component="tutorial-panel" data-krds-part="root" [attr.data-krds-state]="isRunning()?'open running':'open idle'" data-krds-layout="narrow-modal" [attr.aria-labelledby]="id+'-title'"><ng-container [ngTemplateOutlet]="content"/></div>
 }@else{
  <aside #wide role="complementary" tabindex="-1" [id]="id" data-krds-component="tutorial-panel" data-krds-part="root" [attr.data-krds-state]="isRunning()?'open running':'open idle'" data-krds-layout="desktop" [attr.aria-labelledby]="id+'-title'"><ng-container [ngTemplateOutlet]="content"/></aside>
 }}

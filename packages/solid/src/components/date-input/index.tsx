@@ -2,6 +2,7 @@ import { Show, createEffect, createMemo, createSignal, createUniqueId, flush, on
 import type { JSX } from '@solidjs/web';
 import { parseIsoDate } from '@unofficial-krds/contracts';
 import { useKrdsEnvironment } from '../../providers';
+import { settleThenNotify, validateConfiguration } from '../../internal/catalog';
 import { Calendar } from '../calendar';
 import type { CalendarProps, CalendarTranslations } from '../calendar';
 import { copyValue, dateConfig, emptyValue, endpoints, interpolate, nonemptyDictionary, notifyValue, sameValue, validateValue } from '../calendar/model';
@@ -52,7 +53,7 @@ export function DateInput(props: DateInputProps): JSX.Element {
     if (!(locale in dictionaries)) throw new TypeError('Unsupported locale.');
     return nonemptyDictionary(dictionaries[locale],props.translations);
   };
-  untrack(validTranslations);
+  validateConfiguration(validTranslations);
   const translations = createMemo(validTranslations);
   const id=explicitId ?? createUniqueId();
   let root!:HTMLElement, first!:HTMLInputElement, second:HTMLInputElement|undefined, trigger:HTMLButtonElement|undefined, dialog:HTMLDialogElement|undefined;
@@ -86,8 +87,7 @@ export function DateInput(props: DateInputProps): JSX.Element {
   createEffect(() => ({ validation:validate(), disabled:props.disabled }),({ validation }) => untrack(() => { if (!composing) mirrorValidity(validation); }));
   function commitValue(value:DateValue):boolean {
     if (!sameValue(value,committed())) {
-      if (!controlled) { setInternal(copyValue(value)); flush(); }
-      notifyValue(props,value);
+      settleThenNotify(controlled ? undefined : () => setInternal(copyValue(value)), () => notifyValue(props,value));
       flush();
     }
     const accepted=sameValue(value,committed());

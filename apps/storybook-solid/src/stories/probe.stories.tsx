@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from 'storybook-solidjs-vite';
 import type { StoryStateCase } from '@unofficial-krds/test-contracts';
-import { infrastructureStoryCases, storyStateCases } from '@unofficial-krds/test-contracts/fixtures';
+import { infrastructureStoryCases } from '@unofficial-krds/test-contracts/fixtures';
 import { NativeProbe } from './native-probe';
 
 const meta = { title: 'Infrastructure/Native probe', component: NativeProbe } satisfies Meta<typeof NativeProbe>;
@@ -13,7 +13,6 @@ function localArgs(id: string) {
   return fixture.state;
 }
 
-void storyStateCases;
 export const Default: Story = { args: localArgs('default') };
 export const Loading: Story = { args: localArgs('loading') };
 export const Error: Story = { args: localArgs('error') };

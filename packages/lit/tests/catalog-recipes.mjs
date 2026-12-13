@@ -8,7 +8,7 @@ export const recipes = [
   ['breadcrumb', { home: { label: '홈', href: '#home' }, items: [{ id: 'parent', label: '상위', href: '#parent' }], currentItem: { id: 'current', label: '현재' }, omitCurrent: false }, '현재'],
   ['side-navigation', { title: '업무', items: [{ id: 'group', label: '신청', children: [{ id: 'child', label: '상세 신청', href: '#apply' }] }], currentId: 'child' }, '상세 신청'],
   ['in-page-navigation', { sections: [{ id: 'target', label: '본문 항목' }] }, '본문 항목'],
-  ['pagination', { pageCount: 3, defaultPage: 1 }, '2'],
+  ['pagination', { pageCount: 3, defaultPage: 1, hrefForPage: page => `#page-${page}` }, '2'],
   ['structured-list', { items: [{ id: 'a', title: '공고', href: '#notice', metadata: [{ label: '기관', value: null }] }] }, '공고'],
   ['critical-alert', { urgency: 'high', label: '긴급', message: '기상 안내' }, '기상 안내'],
   ['disclosure', { label: '추가 안내', contentId: 'extra' }, '추가 안내'],

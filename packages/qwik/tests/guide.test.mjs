@@ -53,6 +53,25 @@ test('Pagination names page links and lists at most 11 items on a wide screen an
   }
 });
 
+test('Footer renders link ids as data only: a link repeated in the utility and policy lists does not duplicate a DOM id', async () => {
+  const { page, close } = await open('footer', 1280);
+  try {
+    const links = await page.evaluate(() => [...document.querySelectorAll('[data-krds-component="footer"] a')].map(link => [link.textContent, link.id]));
+    assert.deepEqual(links, [['이용약관', ''], ['개인정보처리방침', ''], ['이용약관', '']]);
+  } finally { await close(); }
+});
+
+test('HelpPanel is a complementary aside on a wide screen and a modal dialog on a narrow one', async () => {
+  for (const [width, surface] of [[1280, ['ASIDE', 'complementary', null]], [360, ['DIV', 'dialog', 'true']]]) {
+    const { page, close } = await open('help-panel', width);
+    try {
+      const read = () => page.evaluate(() => { const root = document.querySelector('[data-krds-component="help-panel"][data-krds-part="root"]'); return root && [root.tagName, root.getAttribute('role'), root.getAttribute('aria-modal')].join(); });
+      await page.waitForFunction(expected => { const root = document.querySelector('[data-krds-component="help-panel"][data-krds-part="root"]'); return root && [root.tagName, root.getAttribute('role'), root.getAttribute('aria-modal')].join() === expected; }, surface.join(), { timeout: 5000 }).catch(() => {});
+      assert.equal(await read(), surface.join(), `${width}px surface`);
+    } finally { await close(); }
+  }
+});
+
 test('Resize defaults to the five official labelled scales (KRDS component_10_02 L896-905, L918)', async () => {
   const { page, close } = await open('resize', 1280);
   try {

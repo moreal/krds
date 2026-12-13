@@ -22,23 +22,23 @@ async function mount(inputs: Record<string, unknown>) {
   return { host, changes, settle };
 }
 const slides = (host: ParentNode) => [...host.querySelectorAll<HTMLElement>('[data-krds-component="carousel"][data-krds-part="slide"]')];
-const exposure = (host: ParentNode) => slides(host).map(slide => !slide.hidden && !slide.inert && slide.getClientRects().length > 0 ? 'on' : slide.hidden && slide.inert ? 'off' : 'partial');
+const exposure = (host: ParentNode) => slides(host).map(slide => !slide.hidden && !slide.inert && slide.getClientRects().length > 0 ? 'shown' : slide.hidden && slide.inert ? 'out-of-reach' : 'half-hidden');
 const position = (host: ParentNode) => host.querySelector('[data-krds-part="indicator"][aria-current="true"]')?.textContent;
 
 // KRDS component_04_09 L951: the multiple layout shows two or more whole items; L1232-1234: the rest stay out of reach.
 test('Carousel multiple layout shows two whole slides side by side up to the last slide', async () => {
   const { host } = await mount({ layout: 'multiple' });
-  expect(exposure(host)).toEqual(['on', 'on', 'off', 'off']);
+  expect(exposure(host)).toEqual(['shown', 'shown', 'out-of-reach', 'out-of-reach']);
   const [first, second] = slides(host).filter(slide => !slide.hidden).map(slide => slide.getBoundingClientRect());
   expect(Math.round(second!.top)).toBe(Math.round(first!.top));
   expect(second!.left).toBeGreaterThanOrEqual(first!.right);
-  expect(exposure((await mount({ layout: 'multiple', defaultIndex: 3 })).host)).toEqual(['off', 'off', 'on', 'on']);
-  expect(exposure((await mount({ layout: 'single', defaultIndex: 3 })).host)).toEqual(['off', 'off', 'off', 'on']);
+  expect(exposure((await mount({ layout: 'multiple', defaultIndex: 3 })).host)).toEqual(['out-of-reach', 'out-of-reach', 'shown', 'shown']);
+  expect(exposure((await mount({ layout: 'single', defaultIndex: 3 })).host)).toEqual(['out-of-reach', 'out-of-reach', 'out-of-reach', 'shown']);
 });
 
 test('Carousel multiple layout shows one slide on a narrow page', async () => {
   await page.viewport(1000, 800);
-  expect(exposure((await mount({ layout: 'multiple', defaultIndex: 1 })).host)).toEqual(['off', 'on', 'off', 'off']);
+  expect(exposure((await mount({ layout: 'multiple', defaultIndex: 1 })).host)).toEqual(['out-of-reach', 'shown', 'out-of-reach', 'out-of-reach']);
 });
 
 // L1061-1062 and the Swipe row at L1303-1306: a horizontal drag or swipe moves to the neighbouring slide.

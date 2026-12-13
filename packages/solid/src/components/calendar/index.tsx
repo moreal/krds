@@ -3,6 +3,7 @@ import type { JSX } from '@solidjs/web';
 import { addDays, addMonths, calendarMonthGrid, parseIsoDate, weekday } from '@unofficial-krds/contracts';
 import type { DateRangeValue, ValueChangeDetails } from '@unofficial-krds/contracts';
 import { useKrdsEnvironment } from '../../providers';
+import { settleThenNotify, validateConfiguration } from '../../internal/catalog';
 import { copyValue, dateConfig, emptyValue, endpoints, interpolate, nonemptyDictionary, notifyValue, sameValue, validateValue } from './model';
 import type { DateModeProps, DateValue } from './model';
 
@@ -59,7 +60,7 @@ export function Calendar(props: CalendarProps): JSX.Element {
     }
     return result;
   };
-  untrack(validTranslations);
+  validateConfiguration(validTranslations);
   const translations = createMemo(validTranslations);
   const heading = createMemo(() => {
     const date = parseIsoDate(month())!;
@@ -139,8 +140,7 @@ export function Calendar(props: CalendarProps): JSX.Element {
     if (!canConfirm()) return;
     const value = copyValue(draft());
     if (!sameValue(value,committed())) {
-      if (!controlled) { setInternal(copyValue(value)); flush(); }
-      notifyValue(props,value);
+      settleThenNotify(controlled ? undefined : () => setInternal(copyValue(value)), () => notifyValue(props,value));
     }
     (props.onConfirm as ((detail:ValueChangeDetails<DateValue>)=>void)|undefined)?.({ value:copyValue(value) });
     if (controlled) { flush(); setDraft(copyValue(committed())); setMonth(initialMonth(committed())); }

@@ -2,7 +2,7 @@ import { TutorialCoordinator } from '../../internal/tutorial-context';
 import { Show, createMemo, createEffect, createSignal, createUniqueId, onSettled, untrack, useContext } from 'solid-js';
 import { Portal } from '@solidjs/web';
 import type { CoachMarkContract } from '@unofficial-krds/contracts';
-import { owned, stateValue, ignoredKey, restore, validateConfiguration } from '../../internal/catalog';
+import { declinedOnRejection, owned, stateValue, ignoredKey, restore, validateConfiguration } from '../../internal/catalog';
 export type CoachMarkProps=CoachMarkContract;
 export function CoachMark(props:CoachMarkProps){
  const coordinator=useContext(TutorialCoordinator);const linked=()=>Boolean(coordinator||props.onStop);const uid=createUniqueId();
@@ -20,7 +20,9 @@ export function CoachMark(props:CoachMarkProps){
  const stop=(reason:'stop'|'finish'|'target-removed'|'route-change')=>{pendingStop=true;if(coordinator){coordinator.requestStop(reason);return;}if(props.onStop)props.onStop({reason,running:false,returnTo:{panel:'tutorial',open:true,startActionId:props.startActionId}});else open.request(false);};
  const move=(reason:'previous'|'next'|'target-action')=>{const index=props.steps.findIndex(item=>item.id===step.read());const next=props.steps[index+(reason==='previous'?-1:1)];if(next){step.request(next.id);props.onStepChange?.({id:next.id,reason});}else if(reason!=='previous')stop('finish');};
  onSettled(()=>{setMounted(true);setRevision(value=>value+1);const observer=new MutationObserver(()=>setRevision(value=>value+1));observer.observe(document.body,{childList:true,subtree:true});return()=>observer.disconnect();});
- const placement=createMemo(()=>({isOpen:open.read(),actualTarget:target(),actualBoundary:boundary(),stepId:step.read()}),{equals:(previous,next)=>previous.isOpen===next.isOpen&&previous.actualTarget===next.actualTarget&&previous.actualBoundary===next.actualBoundary&&previous.stepId===next.stepId});
+ type Placement={isOpen:boolean;actualTarget:HTMLElement|null;actualBoundary:Element|null;stepId:string};
+ const samePlacementKeepsFocus=(previous:Placement,next:Placement)=>previous.isOpen===next.isOpen&&previous.actualTarget===next.actualTarget&&previous.actualBoundary===next.actualBoundary&&previous.stepId===next.stepId;
+ const placement=createMemo<Placement>(()=>({isOpen:open.read(),actualTarget:target(),actualBoundary:boundary(),stepId:step.read()}),{equals:samePlacementKeepsFocus});
  createEffect(()=>({...placement(),item:untrack(current)}),({isOpen,actualTarget,actualBoundary,stepId,item})=>{
   const token=++generation;setPendingAction(false);
   if(!isOpen||!actualTarget||!actualBoundary||!item)return;
@@ -30,7 +32,7 @@ export function CoachMark(props:CoachMarkProps){
   const action=()=>{
    if(!item.requiresAction||pendingAction())return;setPendingAction(true);
    // Wait until native/delegated target handlers have committed their host result.
-   task=setTimeout(async()=>{try{const verified=await props.onTargetAction!({stepId,targetId:actualTarget.id});if(verified&&token===generation&&open.read()&&step.read()===stepId&&target()===actualTarget&&actualTarget.isConnected)move('target-action');}catch{}finally{if(token===generation)setPendingAction(false);}},0);
+   task=setTimeout(async()=>{const verified=await declinedOnRejection(()=>props.onTargetAction!({stepId,targetId:actualTarget.id}));if(token!==generation)return;setPendingAction(false);if(verified&&open.read()&&step.read()===stepId&&target()===actualTarget&&actualTarget.isConnected)move('target-action');},0);
   };
   actualTarget.addEventListener('click',action);
   return()=>{generation++;clearTimeout(task);observer.disconnect();document.removeEventListener('scroll',measure,true);window.removeEventListener('resize',measure);actualTarget.removeEventListener('click',action);};

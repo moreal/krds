@@ -28,6 +28,9 @@ export function useFormReset<T extends HTMLElement>(ref: RefObject<T | null>, re
         return()=>{form.removeEventListener('reset',handle);for(const timer of pending)clearTimeout(timer);};
     });
 }
+export async function acceptedByHost(ask: () => boolean | undefined | Promise<boolean | undefined>): Promise<boolean> {
+    try { return Boolean(await ask()); } catch { return false; }
+}
 export function unique(ids: readonly string[], name: string) { if (new Set(ids).size !== ids.length)
     throw new TypeError(`${name} IDs must be unique.`); }
 export function safeRel(target?: string, rel?: string) { return target === '_blank' ? [...new Set(`${rel ?? ''} noopener noreferrer`.trim().split(/\s+/))].join(' ') : rel; }

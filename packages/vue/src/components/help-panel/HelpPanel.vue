@@ -41,7 +41,7 @@ onMounted(() => {
         state.commit(!matchMedia('(max-width: 767px)').matches);
 });
 const layer = useLayer(state.value, portal, dialog, () => state.request(false), returned);
-watch(layer.narrow, () => {
+function carryFocusIntoSwappedRoot() {
     const previous = dialog.value, active = document.activeElement;
     if (!previous || !active || active === previous || !previous.contains(active))
         return;
@@ -52,7 +52,8 @@ watch(layer.narrow, () => {
             return;
         next.querySelectorAll<HTMLElement>('*')[index]?.focus();
     });
-}, { flush: 'pre' });
+}
+watch(layer.narrow, carryFocusIntoSwappedRoot, { flush: 'pre' });
 function choose(key: string, event?: Event) {
     const source = event?.currentTarget;
     if (source instanceof HTMLElement && !dialog.value?.contains(source)) {

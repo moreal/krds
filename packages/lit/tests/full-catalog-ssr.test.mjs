@@ -14,10 +14,7 @@ for (const [id, props, text] of recipes) test(`native ${id} emits meaningful sta
   const chunks = opening.split(/__BIND_\d+__/); chunks[chunks.length - 1] += `</krds-${id}>`;
   const strings = Object.assign(chunks, { raw: [...chunks] });
   const values = Object.values(props);
-  if (id === 'pagination') { strings[0] = strings[0].replace('>', ''); }
-  let output;
-  if (id === 'pagination') output = [...render(html`<krds-pagination .pageCount=${3} .hrefForPage=${page => `#page-${page}`}></krds-pagination>`)].join('');
-  else output = [...render({ _$litType$: 1, strings, values })].join('');
+  const output = [...render({ _$litType$: 1, strings, values })].join('');
   assert.match(output, /shadowrootmode="open"/);
   if (text !== null && id !== 'header') assert.ok(output.includes(text), `${id} content must exist before hydration`);
   if (id !== 'favicon') {

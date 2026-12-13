@@ -40,11 +40,12 @@ export function SideNavigation({ items, currentId, expandedIds, defaultExpandedI
     const focused = root.current?.ownerDocument.activeElement;
     const drill = pendingDrill.current;
     pendingDrill.current = undefined;
-    if (drill !== undefined && ids.includes(drill)) { pendingFocus.current = { target: 'header' }; setContextId(drill); return; }
-    const collapsed = pathTo(contextId, items).find(item => before.includes(item.id) && !ids.includes(item.id));
-    if (collapsed) {
-      if (focused && root.current?.contains(focused)) pendingFocus.current = { target: 'trigger', id: collapsed.id, onlyIfLost: true };
-      setContextId(pathTo(collapsed.id, items).at(-2)?.id);
+    const drillExpanded = drill !== undefined && ids.includes(drill);
+    if (drillExpanded) { pendingFocus.current = { target: 'header' }; setContextId(drill); return; }
+    const collapsedOnPath = pathTo(contextId, items).find(item => before.includes(item.id) && !ids.includes(item.id));
+    if (collapsedOnPath) {
+      if (focused && root.current?.contains(focused)) pendingFocus.current = { target: 'trigger', id: collapsedOnPath.id, onlyIfLost: true };
+      setContextId(pathTo(collapsedOnPath.id, items).at(-2)?.id);
       return;
     }
     const panel = focused?.closest<HTMLElement>('[data-krds-part="submenu"]');
@@ -64,9 +65,10 @@ export function SideNavigation({ items, currentId, expandedIds, defaultExpandedI
   const rowsOf = (rows: readonly NavigationItem[], depth: 1 | 2): ReactNode => rows.map(item => {
     const parent = !!item.children?.length;
     const committed = state.current.includes(item.id);
-    const open = parent && depth < 2 && committed;
+    const entersBranch = depth === 2;
+    const open = parent && !entersBranch && committed;
     const toggle = () => {
-      if (depth === 2) {
+      if (entersBranch) {
         if (committed) { pendingFocus.current = { target: 'header' }; setContextId(item.id); return; }
         const ids = [...state.current, item.id];
         pendingDrill.current = item.id;

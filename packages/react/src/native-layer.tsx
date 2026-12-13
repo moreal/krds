@@ -1,10 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState, isValidElement, cloneElement, type ReactNode, type ReactElement, type Ref } from 'react';
 import { createPortal } from 'react-dom';
 import { focusSafe, focusSelector, usable } from './catalog-utils.js';
-import { acquireDocumentLayer, offerDocumentEscape } from './document-layer.js';
+import { acquireDocumentLayer, claimLayerEscape } from './document-layer.js';
 export function useNarrow() { const [narrow, setNarrow] = useState(false); useEffect(() => { const media = window.matchMedia('(max-width: 767px)'); const update = () => setNarrow(media.matches); update(); media.addEventListener('change', update); return () => media.removeEventListener('change', update); }, []); return narrow; }
-export function NativeLayer({ open, titleId, label, descriptionId, children, onEscape, onOutside, onReleased, initialFocusId, surface = 'bare' }: {
-    surface?: 'bare' | 'modal';
+export function NativeLayer({ open, titleId, label, descriptionId, children, onEscape, onOutside, onReleased, initialFocusId, surface = 'child-as-dialog' }: {
+    surface?: 'child-as-dialog' | 'modal-parts';
     open: boolean;
     titleId?: string;
     label?: string;
@@ -12,7 +12,7 @@ export function NativeLayer({ open, titleId, label, descriptionId, children, onE
     children: ReactNode;
     onEscape: () => void;
     onOutside?: () => void;
-    onReleased?: () => void;
+    onReleased?: (opener: HTMLElement | null) => void;
     initialFocusId?: string;
 }) {
     const [portal, setPortal] = useState<HTMLElement>();
@@ -25,11 +25,13 @@ export function NativeLayer({ open, titleId, label, descriptionId, children, onE
         if (!open || !dialog || !portal)
             return;
         const doc = dialog.ownerDocument;
+        const active = doc.activeElement;
+        const opener = active instanceof (doc.defaultView?.HTMLElement ?? HTMLElement) && active !== doc.body ? active : null;
         const registration = acquireDocumentLayer(doc, dialog, portal);
         portal.style.position = 'fixed';
         portal.style.inset = '0';
         portal.style.zIndex = String(1000 + registration.depth);
-        if (surface === 'modal') { portal.dataset.krdsComponent = 'modal'; portal.dataset.krdsPart = 'root'; portal.dataset.krdsState = 'open'; }
+        if (surface === 'modal-parts') { portal.dataset.krdsComponent = 'modal'; portal.dataset.krdsPart = 'root'; portal.dataset.krdsState = 'open'; }
         const releaseSurface = () => { portal.style.removeProperty('position'); portal.style.removeProperty('inset'); portal.style.removeProperty('z-index'); delete portal.dataset.krdsComponent; delete portal.dataset.krdsPart; delete portal.dataset.krdsState; };
         const top = registration.top;
         const nodes = () => [...dialog.querySelectorAll<HTMLElement>(focusSelector)].filter(n => usable(n) && n.tabIndex >= 0);
@@ -45,12 +47,7 @@ export function NativeLayer({ open, titleId, label, descriptionId, children, onE
             throw error;
         }
         const key = (e: KeyboardEvent) => { if (!top() || e.defaultPrevented || e.isComposing || e.keyCode === 229)
-            return; if (e.key === 'Escape') {
-            offerDocumentEscape(doc, e);
-            if (e.defaultPrevented) return;
-            e.preventDefault();
-            current.current.onEscape();
-        } if (e.key === 'Tab') {
+            return; if (e.key === 'Tab') {
             const list = nodes();
             const first = list[0], last = list.at(-1);
             if (!first) {
@@ -64,18 +61,19 @@ export function NativeLayer({ open, titleId, label, descriptionId, children, onE
         } };
         const focus = (e: FocusEvent) => { if (top() && !dialog.contains(e.target as Node))
             dialog.focus(); };
+        const releaseEscape = claimLayerEscape(doc, e => { if (!top()) return; e.preventDefault(); current.current.onEscape(); });
         doc.addEventListener('keydown', key);
         doc.addEventListener('focusin', focus);
-        return () => { doc.removeEventListener('keydown', key); doc.removeEventListener('focusin', focus); const wasTop = top(); registration.release(); releaseSurface(); if (wasTop)
-            current.current.onReleased?.(); };
+        return () => { releaseEscape(); doc.removeEventListener('keydown', key); doc.removeEventListener('focusin', focus); const wasTop = top(); registration.release(); releaseSurface(); if (wasTop)
+            current.current.onReleased?.(opener); };
     }, [open, portal]);
-    const attach = (node: HTMLDivElement | null) => { ref.current = node; const original = surface === 'bare' && isValidElement(children) ? (children.props as { ref?: Ref<HTMLDivElement> }).ref : undefined; if (typeof original === 'function')
+    const attach = (node: HTMLDivElement | null) => { ref.current = node; const original = surface === 'child-as-dialog' && isValidElement(children) ? (children.props as { ref?: Ref<HTMLDivElement> }).ref : undefined; if (typeof original === 'function')
         original(node);
     else if (original)
         original.current = node; };
     const semantics = { role: 'dialog', 'aria-modal': true as const, 'aria-label': label, 'aria-labelledby': label === undefined ? titleId : undefined, 'aria-describedby': descriptionId, tabIndex: -1, ref: attach };
     if (!open || !portal) return null;
-    if (surface === 'modal') return createPortal(<><div data-krds-component="modal" data-krds-part="backdrop" data-krds-state="open" onClick={() => current.current.onOutside?.()}/><div {...semantics} data-krds-component="modal" data-krds-part="content" data-krds-state="open">{children}</div></>, portal);
+    if (surface === 'modal-parts') return createPortal(<><div data-krds-component="modal" data-krds-part="backdrop" data-krds-state="open" onClick={() => current.current.onOutside?.()}/><div {...semantics} data-krds-component="modal" data-krds-part="content" data-krds-state="open">{children}</div></>, portal);
     if (!isValidElement(children) || typeof children.type !== 'string') throw new TypeError('NativeLayer hosts one native element.');
     return createPortal(cloneElement(children as ReactElement<Record<string, unknown>>, semantics), portal);
 }

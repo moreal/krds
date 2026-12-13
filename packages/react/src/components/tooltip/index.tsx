@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, cloneElement, isValidElement, type ReactElement } from 'react';
-import { registerDocumentEscapeOwner } from '../../document-layer.js';
+import { claimPopoverEscape } from '../../document-layer.js';
 import type { TooltipContract } from '@unofficial-krds/contracts';
 import { part, useValue, focusSafe, usable } from '../../catalog-utils.js';
 export interface TooltipProps extends TooltipContract {
@@ -51,21 +51,18 @@ export function Tooltip({ open, defaultOpen, onOpenChange, text, relationship = 
             const focusDialog = doc.activeElement?.closest('[role="dialog"],[role="alertdialog"]');
             if (triggerDialog === focusDialog) dismiss(event);
         };
-        const releaseEscapeOwner = registerDocumentEscapeOwner(doc, scopedEscape);
-        const key = (event: KeyboardEvent) => scopedEscape(event);
+        const releaseEscape = claimPopoverEscape(doc, scopedEscape);
         const keyup = (event: KeyboardEvent) => { if (event.key === 'Tab') tabIntent.current = false; };
         const outside = (event: PointerEvent) => {
             tabIntent.current = false;
             if (!root.current?.contains(event.target as Node)) request(false);
         };
         doc.addEventListener('keydown', capture, true);
-        doc.addEventListener('keydown', key);
         doc.addEventListener('keyup', keyup);
         doc.addEventListener('pointerdown', outside);
         return () => {
-            releaseEscapeOwner();
+            releaseEscape();
             doc.removeEventListener('keydown', capture, true);
-            doc.removeEventListener('keydown', key);
             doc.removeEventListener('keyup', keyup);
             doc.removeEventListener('pointerdown', outside);
         };

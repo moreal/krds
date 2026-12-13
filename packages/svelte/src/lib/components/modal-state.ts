@@ -1,3 +1,8 @@
+export type ModalDismissReason = 'close' | 'escape' | 'outside';
+export interface ModalComposition {
+    headingRenderedBy?: 'modal' | 'composer';
+    onDismissReason?: (reason: ModalDismissReason) => void;
+}
 const stack: HTMLDialogElement[] = [];
 const locks = new WeakMap<Document, {
     count: number;
@@ -30,11 +35,11 @@ export function usable(node: Element | null): node is HTMLElement {
 export function focusables(root: HTMLElement) {
     return Array.from(root.querySelectorAll<HTMLElement>('button,input,select,textarea,a[href],[tabindex]')).filter(node => usable(node) && node.tabIndex >= 0);
 }
-export function sequentialFocusables(root: HTMLElement) {
+export function tabOrderWithAriaDisabled(root: HTMLElement) {
     return Array.from(root.querySelectorAll<HTMLElement>('button,input,select,textarea,a[href],[tabindex]')).filter(node => {
         const view = node.ownerDocument.defaultView;
         return node instanceof HTMLElement && node.isConnected && !!view && !['hidden','collapse'].includes(view.getComputedStyle(node).visibility) && !node.closest('[hidden],[inert]') && !node.matches(':disabled') && node.getClientRects().length > 0 && node.tabIndex >= 0;
-    });
+    }).sort((a, b) => a.tabIndex > 0 && b.tabIndex > 0 ? a.tabIndex - b.tabIndex : a.tabIndex > 0 ? -1 : b.tabIndex > 0 ? 1 : 0);
 }
 export function restoreFocus(doc: Document, opener: HTMLElement | null, fallback?: string, ancestors: HTMLElement[] = []) {
     let target: HTMLElement | null = usable(opener) && opener.ownerDocument===doc ? opener : null;
@@ -105,7 +110,7 @@ export function modalDialogKeydown(dialog: HTMLDialogElement | undefined, event:
         onEscape();
     }
     else if (event.key === 'Tab') {
-        const nodes = sequentialFocusables(dialog).sort((a, b) => a.tabIndex > 0 && b.tabIndex > 0 ? a.tabIndex - b.tabIndex : a.tabIndex > 0 ? -1 : b.tabIndex > 0 ? 1 : 0);
+        const nodes = tabOrderWithAriaDisabled(dialog);
         event.preventDefault();
         if (!nodes.length) {
             dialog.focus();

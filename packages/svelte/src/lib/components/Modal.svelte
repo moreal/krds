@@ -1,14 +1,13 @@
 <script lang="ts">
 import {controlOwnership} from './control-ownership.svelte.js';
 const generatedId = $props.id();
-import { untrack, tick, getContext } from 'svelte';
+import { untrack, tick } from 'svelte';
 import type { ModalProps } from './types.js';
-import { context, modalOwnedHeadingKey } from './context.js';
-import { openModalDialog, modalDialogKeydown, modalOutsidePress } from './modal-state.js';
+import { context } from './context.js';
+import { openModalDialog, modalDialogKeydown, modalOutsidePress, type ModalComposition, type ModalDismissReason } from './modal-state.js';
 const provider = context();
-let { open, defaultOpen, onOpenChange, onDismissReason, title, titleId, descriptionId, trigger, id = generatedId, description, children, actions, closeOnOutsideClick = false, showCloseButton = true, closeLabel, initialFocusId, returnFocusId, locale }: ModalProps = $props();
+let { open, defaultOpen, onOpenChange, onDismissReason, title, titleId, descriptionId, trigger, id = generatedId, description, children, actions, closeOnOutsideClick = false, showCloseButton = true, closeLabel, initialFocusId, returnFocusId, locale, headingRenderedBy = 'modal' }: ModalProps & ModalComposition = $props();
 const ownership=controlOwnership(()=>open,untrack(()=>defaultOpen),'Modal');
-const ownedHeading=untrack(()=>titleId!=null&&getContext<string|undefined>(modalOwnedHeadingKey)===titleId);
 let local = $state(untrack(() => defaultOpen ?? false));
 let actual = $derived(ownership.read() === undefined ? local : open!);
 let dialog = $state<HTMLDialogElement>()!;
@@ -21,7 +20,7 @@ async function triggerOpen(event?: Event) {
     if (!actual)
         requestedOpener = null;
 }
-const request = (next: boolean, reason:'close'|'escape'|'outside'='close') => {
+const request = (next: boolean, reason:ModalDismissReason='close') => {
     if (next === actual)
         return;
     if (open === undefined)
@@ -52,8 +51,8 @@ const key = (event: KeyboardEvent) => modalDialogKeydown(dialog, event, () => re
  <div data-krds-component="modal" data-krds-part="backdrop" data-krds-state="open" style="background:transparent"></div>
  <!-- svelte-ignore a11y_no_redundant_roles (Explicit role keeps the cross-renderer DOM contract.) -->
  <dialog bind:this={dialog!} {id} role="dialog" aria-modal="true" aria-labelledby={titleId??`${id}-title`} aria-describedby={description!=null?descriptionId??`${id}-description`:undefined} tabindex="-1" data-krds-component="modal" data-krds-part="content" data-krds-state="open" onkeydown={key} oncancel={(event)=>event.preventDefault()} {...outsidePress}>
-  {#if !ownedHeading}<h2 id={titleId??`${id}-title`} data-krds-component="modal" data-krds-part="title" data-krds-state="">{title}</h2>{/if}
-  {#if !ownedHeading&&description!=null}<div id={descriptionId??`${id}-description`} data-krds-component="modal" data-krds-part="description" data-krds-state="">{description}</div>{/if}
+  {#if headingRenderedBy==='modal'}<h2 id={titleId??`${id}-title`} data-krds-component="modal" data-krds-part="title" data-krds-state="">{title}</h2>{/if}
+  {#if headingRenderedBy==='modal'&&description!=null}<div id={descriptionId??`${id}-description`} data-krds-component="modal" data-krds-part="description" data-krds-state="">{description}</div>{/if}
   <div data-krds-component="modal" data-krds-part="body" data-krds-state="">{@render children?.({close:()=>request(false)})}</div>
   {#if actions}<div data-krds-component="modal" data-krds-part="actions" data-krds-state="">{@render actions({close:()=>request(false)})}</div>{/if}
   {#if showCloseButton}<button type="button" aria-label={closeLabel??((locale??provider.locale)==='en-US'?'Close':'닫기')} onclick={()=>request(false)} data-krds-component="modal" data-krds-part="close" data-krds-state=""><span aria-hidden="true">×</span></button>{/if}
