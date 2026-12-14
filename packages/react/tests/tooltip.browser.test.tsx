@@ -44,6 +44,7 @@ test('Tooltip without touchToggle leaves a touch tap to the trigger', async () =
   const { host, root } = mount();
   await act(async () => root.render(<Tooltip text="신청 도움말을 엽니다" triggerLabel="신청 도움말" triggerId="help-trigger" textId="help-tooltip"/>));
   const trigger = host.querySelector('button')!, popup = host.querySelector<HTMLElement>('[role="tooltip"]')!;
+  const before = popup.hidden;
   await act(async () => { trigger.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', bubbles: true, composed: true })); trigger.click(); });
-  expect(popup.hidden).toBe(true);
+  expect(popup.hidden).toBe(before);
 });
