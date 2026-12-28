@@ -10,7 +10,7 @@ import { calendarTranslations, interpolate, type CalendarTranslations } from '..
       <div data-krds-component="calendar" data-krds-internal="switch-wrap">@for (kind of switches; track kind) {
         <div data-krds-component="calendar" data-krds-internal="drop-down" (keydown)="switchKeydown($event)" (focusout)="leaveSwitch($event, kind)">
           <button type="button" role="combobox" data-krds-component="calendar" data-krds-part="switch" [attr.data-krds-state]="switchOpen(kind) ? 'open' : ''" aria-haspopup="listbox" [attr.aria-expanded]="switchOpen(kind)" [attr.aria-controls]="switchOpen(kind) ? id + '-' + kind + '-select' : null" [attr.aria-label]="switchName(kind)" [disabled]="disabled" (click)="toggleSwitch(kind)">{{switchLabel(kind, month())}}</button>
-          @if (switchOpen(kind)) { <ul [id]="id + '-' + kind + '-select'" role="listbox" [attr.aria-label]="switchName(kind)" data-krds-component="calendar" data-krds-part="select">@for (option of switchOptions(kind); track option.date) {
+          @if (switchOpen(kind)) { <ul [id]="id + '-' + kind + '-select'" role="listbox" tabindex="-1" [attr.aria-label]="switchName(kind)" data-krds-component="calendar" data-krds-part="select">@for (option of switchOptions(kind); track option.date) {
             <li role="none"><button type="button" role="option" tabindex="-1" data-krds-component="calendar" data-krds-part="option" [attr.data-krds-state]="option.selected ? 'selected' : option.disabled ? 'disabled' : ''" [attr.aria-selected]="option.selected" [disabled]="option.disabled" (click)="chooseMonth($event, option.date)">{{switchLabel(kind, option.date)}}</button></li>
           }</ul> }
         </div>

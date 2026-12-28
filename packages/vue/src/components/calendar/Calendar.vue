@@ -143,7 +143,7 @@ defineExpose({ focusInitial: async () => { await nextTick(); const selected = ro
 <div data-krds-component="calendar" data-krds-internal="switch-wrap">
 <div v-for="item in switches" :key="item.kind" data-krds-component="calendar" data-krds-internal="drop-down" @keydown="switchKey" @focusout="leaveSwitch($event,item.kind)">
 <button type="button" role="combobox" data-krds-component="calendar" data-krds-part="switch" :data-krds-state="item.open?'open':''" aria-haspopup="listbox" :aria-expanded="item.open" :aria-controls="item.open?`${id}-${item.kind}-select`:undefined" :aria-label="item.name" :disabled="disabled" @click="toggleSwitch(item.kind)">{{switchLabel(item.kind,month)}}</button>
-<ul v-if="item.open" :id="`${id}-${item.kind}-select`" role="listbox" :aria-label="item.name" data-krds-component="calendar" data-krds-part="select" data-krds-state="">
+<ul v-if="item.open" :id="`${id}-${item.kind}-select`" role="listbox" tabindex="-1" :aria-label="item.name" data-krds-component="calendar" data-krds-part="select" data-krds-state="">
 <li v-for="option in item.options" :key="option.date" role="none"><button type="button" role="option" tabindex="-1" data-krds-component="calendar" data-krds-part="option" :data-krds-state="[option.selected?'selected':'',option.disabled?'disabled':''].filter(Boolean).join(' ')" :aria-selected="option.selected" :disabled="option.disabled" @click="chooseMonth($event,option.date)">{{switchLabel(item.kind,option.date)}}</button></li>
 </ul>
 </div>

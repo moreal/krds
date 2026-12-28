@@ -128,6 +128,8 @@ export const scenarios = {
     await year.click();
     await expect(list).toHaveAccessibleName('연도 선택');
     await expect(selectedOption).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(year).toBeFocused();
     await option('2025년').click();
     await expect(part('heading')).toHaveText('2025년 11월');
     await year.click();

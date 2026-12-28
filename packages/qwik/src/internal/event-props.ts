@@ -21,10 +21,8 @@ export const preventCalendarNavigation = sync$((event: KeyboardEvent) => {
 export const preventCalendarSwitchKeys = sync$((event: KeyboardEvent, element: HTMLElement) => {
     if (event.isComposing || event.keyCode === 229 || !element.querySelector('[aria-expanded="true"]'))
         return;
-    if (['ArrowUp', 'ArrowDown', 'Home', 'End', 'Escape'].includes(event.key))
+    if (['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key))
         event.preventDefault();
-    if (event.key === 'Escape')
-        event.stopPropagation();
 });
 export const markTabPointer = sync$((event: PointerEvent, element: HTMLElement) => {
     delete element.dataset.krdsSkipClick;
