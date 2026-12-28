@@ -260,7 +260,7 @@ export const scenarios = {
     await expect(state).toHaveText('읽는 중');
     await button(page, '음성 안내 일시정지').click();
     await expect(state).toHaveText('일시정지');
-    await button(page, '음성 안내 중지').click();
+    await button(page, '음성 안내 정지').click();
     await expect(state).toHaveText('');
     await expect(button(page, '음성 안내 재생')).toBeVisible();
   },
@@ -313,7 +313,7 @@ export const scenarios = {
     await expect(part('root')).toBeVisible();
     await button(page, '제출 서류').click();
     await expect(part('body')).toContainText('예제 제출 서류 도움말');
-    await button(page, '도움말 닫기').click();
+    await button(page, '도움말 접어두기').click();
     await expect(part('root')).toBeHidden();
   },
   async 'coach-mark'({ page, part }) {
@@ -335,7 +335,7 @@ export const scenarios = {
     await expect(target).toHaveText('현재 대상: 신청인 이름');
     await expect(page.locator('#applicant-name')).toHaveAttribute('data-active-target', 'true');
     await expect(steps.first()).toHaveAttribute('aria-current', 'step');
-    await expect(part('back')).toHaveText('작업 목록');
+    await expect(part('back')).toHaveText('이전으로 돌아가기');
     await shot('tutorial-panel-running');
     await steps.nth(1).click();
     await expect(target).toHaveText('현재 대상: 신청 저장');
@@ -382,18 +382,18 @@ export const scenarios = {
   },
   async 'file-upload'({ page, part, shot }) {
     const picker = part('picker'), input = page.locator('input[type=file]'), selected = page.getByText(/^선택한 파일:/);
-    await expect(picker).toHaveAccessibleName('파일 선택');
+    await expect(picker).toHaveAccessibleName('파일선택');
     await expectDescription(picker, /\.txt/);
     const chooser = page.waitForEvent('filechooser');
     await picker.focus();
     await page.keyboard.press('Enter');
     await (await chooser).setFiles({ name: '신청서.txt', mimeType: 'text/plain', buffer: Buffer.from('example') });
     await expect(selected).toHaveText('선택한 파일: 신청서.txt');
-    await expect(part('count')).toHaveText('1 / 3개');
+    await expect(part('count')).toHaveText('1개 / 3개');
     await shot('file-upload-selected');
     await page.getByRole('button', { name: /삭제/ }).click();
     await expect(selected).toHaveText('선택한 파일: 없음');
-    await expect(part('count')).toHaveText('0 / 3개');
+    await expect(part('count')).toHaveText('0개 / 3개');
     await expect(input).toHaveValue('');
   },
   async 'back-button'({ page }) {
@@ -434,7 +434,7 @@ export const scenarios = {
     await expect(position).toHaveText('2 / 3');
     await playPause.focus();
     await page.clock.runFor(100);
-    await expect(playPause).toHaveText('재생');
+    await expect(playPause).toHaveText('슬라이드 재생');
     await page.clock.fastForward(6500);
     await expect(position).toHaveText('2 / 3');
     await page.keyboard.press('Enter');

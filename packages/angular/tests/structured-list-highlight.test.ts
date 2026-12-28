@@ -13,6 +13,6 @@ for (const variant of ['list', 'table'] as const) test(`StructuredList ${variant
   expect([...host.querySelectorAll('mark[data-krds-component="structured-list"][data-krds-part="mark"]')].map(mark => mark.textContent)).toEqual(['접근성', '접근성']);
   expect(host.querySelector('a')?.textContent).toBe('접근성 점검 가이드');
   expect(host.querySelector('input[type="checkbox"]')?.getAttribute('aria-label')).toBe('접근성 점검 가이드 선택');
-  expect(host.textContent).toContain('—');
+  expect(host.textContent).toContain('-');
   expect(mount({ items: [{ id: 'two', title: '접근성', metadata: [] }], variant }).querySelector('mark')).toBeNull();
 });

@@ -20,6 +20,8 @@
 
 독립 API: type=text|email|tel|url|password|search (기본 text), value/defaultValue="", onValueChange({value}), name, autocomplete,inputMode, required, disabled, readOnly, minLength/maxLength/pattern, status=default|error|success, helpId/errorId, size=medium, iconAction? {label,onAction}. 기본적으로 날짜 파싱이나 숫자 변환은 하지 않습니다.
 
+KRDS는 성공·오류 상태의 기본 문구를 정하지 않습니다. 컴포넌트는 상태를 색과 속성으로만 표시하고, 문구는 호스트가 helpId/errorId로 연결합니다.
+
 공통 상태 정책은 [현재 파일럿 규약](./README.md)을 따릅니다. 값/open이 정의되면 제어, 없으면 비제어입니다. 제어 값과 기본값을 함께 주거나 mode를 바꾸는 것은 잘못된 사용입니다. 기본값은 한 번만 읽습니다. 사용자 동작은 일반 의미 요청을 한 번 내보냅니다. disabled, no-op, 마운트, 하이드레이션, prop 갱신, 폼 리셋은 사용자 변경 콜백을 내지 않습니다. 제어 거부는 확정된 UI/초점 상태를 유지하고, 취소된 리셋은 아무것도 하지 않습니다. 취소되지 않은 리셋은 비제어 기준선을 복원하며 제어 prop이 계속 우선합니다. 추가 필드는 렌더러/머신 객체를 노출하지 않습니다.
 
 ## 키보드와 초점 {#keyboard-focus-and-state-transitions}

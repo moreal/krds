@@ -27,20 +27,20 @@ export function TutorialPanel(props:TutorialPanelProps){
  const Surface=dynamic(()=>narrow()?'div':'aside');
 
  function PanelSurface(){const content=<>
-   <div {...owned('tutorial-panel','header')}><h2 id={`${uid}-title`} {...owned('tutorial-panel','title')}>따라하기</h2><button type="button" {...owned('tutorial-panel','close')} onClick={()=>open.request(false)}>튜토리얼 닫기</button></div>
+   <div {...owned('tutorial-panel','header')}><h2 id={`${uid}-title`} {...owned('tutorial-panel','title')}>따라하기</h2><button type="button" {...owned('tutorial-panel','close')} onClick={()=>open.request(false)}>도움말 접어두기</button></div>
    <div {...owned('tutorial-panel','tabs')} role="tablist" aria-label="지원 패널" onKeyDown={event=>{if(ignoredKey(event)||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;const buttons=[...event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')];const index=buttons.indexOf(document.activeElement as HTMLButtonElement);event.preventDefault();buttons[event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length]?.focus();}}>
-    <button id={`${uid}-help-tab`} {...owned('tutorial-panel','tab',activePanel.read()==='help'?'selected':'')} type="button" role="tab" aria-controls={`${uid}-help`} aria-selected={activePanel.read()==='help'?'true':'false'} onClick={()=>activePanel.request('help')}>도움말</button><button id={`${uid}-tutorial-tab`} {...owned('tutorial-panel','tab',activePanel.read()==='tutorial'?'selected':'')} type="button" role="tab" aria-controls={`${uid}-tutorial`} aria-selected={activePanel.read()==='tutorial'?'true':'false'} onClick={()=>activePanel.request('tutorial')}>튜토리얼</button>
+    <button id={`${uid}-help-tab`} {...owned('tutorial-panel','tab',activePanel.read()==='help'?'selected':'')} type="button" role="tab" aria-controls={`${uid}-help`} aria-selected={activePanel.read()==='help'?'true':'false'} onClick={()=>activePanel.request('help')}>도움</button><button id={`${uid}-tutorial-tab`} {...owned('tutorial-panel','tab',activePanel.read()==='tutorial'?'selected':'')} type="button" role="tab" aria-controls={`${uid}-tutorial`} aria-selected={activePanel.read()==='tutorial'?'true':'false'} onClick={()=>activePanel.request('tutorial')}>따라하기</button>
    </div>
    <section id={`${uid}-help`} role="tabpanel" aria-labelledby={`${uid}-help-tab`} hidden={activePanel.read()!=='help'}>{props.helpContent??<p>도움말을 확인하세요.</p>}</section>
    <section id={`${uid}-tutorial`} role="tabpanel" aria-labelledby={`${uid}-tutorial-tab`} hidden={activePanel.read()!=='tutorial'}>
     <Show when={props.startActionVisible!==false}><button id={props.startActionId} {...owned('tutorial-panel','start')} type="button" disabled={running.read()||!props.tasks.some(task=>task.steps.length)} onClick={start}>따라하기 시작</button></Show>
-    <Show when={viewTask()}><button type="button" {...owned('tutorial-panel','back')} onClick={()=>props.onTaskChange?.({id:null})}>작업 목록</button></Show>
+    <Show when={viewTask()}><button type="button" {...owned('tutorial-panel','back')} onClick={()=>props.onTaskChange?.({id:null})}>이전으로 돌아가기</button></Show>
     <ul {...owned('tutorial-panel','task-list')}><For each={visibleTasks()}>{task=><li {...owned('tutorial-panel','task')}><details open={props.activeTaskId===task.id}><summary {...owned('tutorial-panel','task-toggle')}>{task.title}</summary><ol {...owned('tutorial-panel','step-list')}><For each={task.steps}>{step=><li data-krds-state={props.activeStepId===step.id?'active-step':''}><button {...owned('tutorial-panel','step',props.activeStepId===step.id?'current':'')} aria-current={props.activeStepId===step.id?'step':undefined} type="button" onClick={()=>{if(props.activeTaskId!==task.id)props.onTaskChange?.({id:task.id});if(props.activeStepId!==step.id)props.onStepChange?.({id:step.id});}}>{step.title}</button><p>{step.instruction}</p></li>}</For></ol></details></li>}</For></ul>
    </section>
-   <Show when={presentRunning()}><button type="button" {...owned('tutorial-panel','stop')} onClick={()=>stop('stop')}>따라하기 중지</button></Show>
+   <Show when={presentRunning()}><button type="button" {...owned('tutorial-panel','stop')} onClick={()=>stop('stop')}>그만 따라하기</button></Show>
   </>;return <Surface ref={setPanel} id={uid} {...owned('tutorial-panel','root',presentRunning()?'open running':'open idle')} data-krds-layout={narrow()?'narrow-modal':'desktop'} role={narrow()?'dialog':'complementary'} aria-modal={narrow()?'true':undefined} aria-labelledby={`${uid}-title`} tabindex={-1}>{content}</Surface>;}
  return <TutorialCoordinator value={{requestStop:stop}}>
-  <button ref={opener} type="button" {...owned('tutorial-panel','opener')} aria-expanded={open.read()?'true':'false'} onClick={()=>open.request(!open.read())}>튜토리얼 열기</button>
+  <button ref={opener} type="button" {...owned('tutorial-panel','opener')} aria-expanded={open.read()?'true':'false'} onClick={()=>open.request(!open.read())}>도움말</button>
   <Show when={open.read()}><Show when={narrow()} fallback={<PanelSurface/>}><Portal><PanelSurface/></Portal></Show></Show>
   {props.children}
  </TutorialCoordinator>;

@@ -19,7 +19,7 @@ test('FileUpload keeps one keyboard/AT file control: the visible picker opens th
     expect(input.tabIndex).toBe(-1);
     expect(input.getAttribute('aria-hidden')).toBe('true');
     expect(tabbable(root)).toEqual([picker]);
-    expect(picker.textContent).toBe('파일 선택');
+    expect(picker.textContent).toBe('파일선택');
     expect([picker.hasAttribute('aria-labelledby'), picker.hasAttribute('aria-label')], 'picker name is exactly its own visible text').toEqual([false, false]);
     const label = root.querySelector<HTMLElement>('[data-krds-part="label"]')!;
     expect([label.tagName, root.getAttribute('role'), root.getAttribute('aria-labelledby')], 'the group is named by its paragraph label').toEqual(['P', 'group', label.id]);
@@ -66,7 +66,7 @@ test('TutorialPanel overview lists every task without back; the task view replac
     expect(tutorialPart('back'), 'no back on the overview').toEqual([]);
     setTask('apply'); setStep('two'); flush();
     expect(listedTasks(), 'task view lists only the active task').toEqual(['예제 신청하기']);
-    expect(tutorialPart('back').map(node => node.textContent?.trim()), 'one back control labelled 작업 목록 in the task view').toEqual(['작업 목록']);
+    expect(tutorialPart('back').map(node => node.textContent?.trim()), 'one back control labelled 이전으로 돌아가기 in the task view').toEqual(['이전으로 돌아가기']);
     await userEvent.click(tutorialPart('back')[0]!);
     expect(changes).toEqual([{ id: null }]);
     expect(listedTasks(), 'back returns to the full overview').toEqual(['예제 신청하기', '신청 내역 확인']);

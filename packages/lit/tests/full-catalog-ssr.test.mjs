@@ -75,7 +75,7 @@ test('Masthead never serializes an official-government claim for false or omitte
 test('F10: autoplay permission serializes without browser globals and stays truthfully paused before mounting', () => {
   const output = [...render(html`<krds-carousel .autoplay=${true} .items=${[{id:'a',label:'A',content:'첫 내용'},{id:'b',label:'B',content:'둘째 내용'}]}></krds-carousel>`)].join('');
   assert.match(output, /data-krds-state="paused"/);
-  assert.match(output, /자동 재생 중지/);
+  assert.match(output, /슬라이드 멈춤/);
 });
 
 test('Expandable FAB trigger shows + while collapsed and X while expanded under one name (KRDS component_05_03 L875-876)', () => {

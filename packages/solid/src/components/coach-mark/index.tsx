@@ -1,7 +1,7 @@
 import { TutorialCoordinator } from '../../internal/tutorial-context';
 import { Show, createMemo, createEffect, createSignal, createUniqueId, onSettled, untrack, useContext } from 'solid-js';
 import { Portal } from '@solidjs/web';
-import { hostAccepted, type CoachMarkContract } from '@unofficial-krds/contracts';
+import { coachPosition, hostAccepted, type CoachMarkContract } from '@unofficial-krds/contracts';
 import { owned, stateValue, ignoredKey, restore, validateConfiguration } from '../../internal/catalog';
 export type CoachMarkProps=CoachMarkContract;
 export function CoachMark(props:CoachMarkProps){
@@ -16,8 +16,9 @@ export function CoachMark(props:CoachMarkProps){
  const ready=()=>Boolean(target()&&boundary());
  createEffect(()=>({box:ready()?rectangle():undefined,node:presentation()}),({box,node})=>{
   if(!node)return;
-  if(!box){node.style.removeProperty('position');return;}
-  Object.assign(node.style,{position:'fixed',left:`${Math.max(8,Math.min(box.left,innerWidth-node.offsetWidth-8))}px`,top:`${Math.max(8,Math.min(box.bottom+8,innerHeight-node.offsetHeight-8))}px`});
+  if(!box){for(const property of ['position','overflow','max-height'])node.style.removeProperty(property);return;}
+  const place=coachPosition(box,{width:node.offsetWidth,height:node.scrollHeight},{width:innerWidth,height:innerHeight});
+  Object.assign(node.style,{position:'fixed',overflow:'auto',left:`${place.left}px`,top:`${place.top}px`,maxHeight:`${place.maxHeight}px`});
  });
  let pendingStop=false,previous=untrack(open.read),generation=0;let heading:HTMLHeadingElement|undefined;
  const requireActionDriver=()=>{if(props.steps.some(item=>item.requiresAction)&&!props.onTargetAction)throw new TypeError('Action-gated CoachMark requires a verified host target-action driver');};

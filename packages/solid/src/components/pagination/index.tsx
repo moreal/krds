@@ -36,7 +36,7 @@ export function Pagination(props: PaginationProps) {
     if (props.onPageChange) { event.preventDefault(); page.request(number); }
   };
   const numbers = createMemo(() => pageWindow(props.pageCount, page.read(), narrow()));
-  return <nav ref={root} {...owned('pagination')} data-krds-variant={props.variant ?? 'number-links'} aria-label={props.variant==='load-more'?'결과 더보기':'페이지 이동'}>
+  return <nav ref={root} {...owned('pagination')} data-krds-variant={props.variant ?? 'number-links'} aria-label={props.variant==='load-more'?'결과 더 보기':'페이지 이동'}>
     <Show when={props.variant === 'load-more'} fallback={<>
       <Show when={page.read() > 1} fallback={<a {...owned('pagination', 'previous', 'disabled')} role="link" aria-disabled="true">이전</a>}><a {...owned('pagination', 'previous')} href={props.hrefForPage(page.read() - 1)} rel="prev" onClick={event => request(page.read() - 1, event)}>이전</a></Show>
       <ol {...owned('pagination', 'list')}><For each={numbers()}>{number => <li {...owned('pagination','item')}><Show when={typeof number === 'number'} fallback={<span {...owned('pagination','ellipsis')}>…</span>}><a {...owned('pagination', 'link', number === page.read() ? 'current' : '')} href={number === page.read() ? undefined : props.hrefForPage(number as number)} aria-current={number === page.read() ? 'page' : undefined} aria-label={number === page.read() ? undefined : number === props.pageCount ? `마지막 페이지, ${number}` : `페이지 ${number}`} tabindex={number === page.read() ? -1 : undefined} onClick={event => request(number as number, event)}>{number}</a></Show></li>}</For></ol>

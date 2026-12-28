@@ -1,4 +1,4 @@
 /* Optional installed/local font selection only: no @font-face, URL or network request. */
 /* The custom property carries the same choice into the Lit adapter's shadow roots, which this selector cannot reach. */
-:root { --krds-component-font-family: var(--krds-typo-font-type), system-ui, sans-serif; }
+:root { --unofficial-krds-component-font-family: var(--krds-typo-font-type), system-ui, sans-serif; }
 [data-krds-component] { font-family: var(--krds-typo-font-type), system-ui, sans-serif; }

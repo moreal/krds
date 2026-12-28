@@ -34,7 +34,7 @@ title: 'Step indicator'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `steps` **필수** | `readonly {id: string; label: string; status: 'pending' \| 'current' \| 'complete'; href?: string; optional?: boolean}[]` | — | 단계 목록입니다. 각 단계의 `status`로 `pending`, `current`, `complete` 중 하나를 지정합니다. `href`를 주면 `mode`에 따라 그 단계가 링크가 되고, `optional`은 건너뛸 수 있는 선택 단계임을 나타냅니다. 3개에서 7개까지 넘길 수 있고, 벗어나면 오류가 납니다. `status`는 진행 상황에 맞춰 직접 갱신합니다. |
+| `steps` **필수** | `readonly {id: string; label: string; status: 'pending' \| 'current' \| 'complete'; href?: string; optional?: boolean}[]` | — | 단계 목록입니다. 각 단계의 `status`로 `pending`, `current`, `complete` 중 하나를 지정합니다. `href`를 주면 `mode`에 따라 그 단계가 링크가 되고, `optional`을 주면 단계 이름 옆에 '선택'을 표시합니다. 3개에서 7개까지 넘길 수 있고, 벗어나면 오류가 납니다. `status`는 진행 상황에 맞춰 직접 갱신합니다. |
 | `mode` | `'sequential' \| 'adaptive'` | `"sequential"` | `sequential`은 순서대로 진행하는 절차로, `href`가 있는 완료 단계만 링크가 됩니다. `adaptive`는 `href`가 있는 단계라면 상태와 관계없이 링크가 됩니다. |
 | `onStepRequest` | `(detail: {id: string}) => void` | — | 사용자가 링크로 표시된 단계를 누르면 불리고, 그 단계의 `id`를 받습니다. 넘기면 링크의 기본 이동을 막으므로, 단계 이동을 직접 처리할 때만 넘깁니다. |
 

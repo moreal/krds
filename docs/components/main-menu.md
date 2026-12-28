@@ -39,7 +39,7 @@ title: 'Main menu'
 | --- | --- | --- | --- |
 | `label` | `string` | `"메인 메뉴"` | 내비게이션 영역의 이름입니다. 화면 낭독기가 이 이름으로 영역을 읽습니다. `Header` 안에서는 `Header`의 `navigationLabel`을 씁니다. |
 | `mobileTriggerId` | `string` | — | 좁은 화면에 나타나는 메뉴 열기 버튼의 `id`입니다. |
-| `mobileTriggerLabel` | `string` | `"전체 메뉴"` | 메뉴 열기 버튼의 이름입니다. |
+| `mobileTriggerLabel` | `string` | `"전체메뉴"` | 메뉴 열기 버튼의 이름입니다. |
 | `items` **필수** | `readonly NavigationItem[]` | — | 메뉴 항목 목록입니다. 항목마다 `id`와 `label`을 넘깁니다. `href`가 있는 항목은 링크가 되고, `children`이 있는 항목에는 하위 메뉴를 여는 버튼이 나옵니다. `description`은 항목 설명으로 표시합니다. |
 | `currentId` | `string` | — | 현재 페이지에 해당하는 항목의 `id`입니다. 그 항목을 현재 위치로 표시합니다. |
 | `expandedId` | `string \| null` | — | 펼쳐진 최상위 항목의 `id`를 직접 제어합니다. `null`이면 모두 접힌 상태입니다. `onExpandedChange`와 함께 씁니다. |

@@ -24,7 +24,7 @@ test('FileUpload keeps one keyboard/AT file control in real Shadow DOM: the visi
   expect(tabbable(root)).toEqual([picker]);
   const group = root.querySelector<HTMLElement>('[data-krds-part="root"]')!; const label = root.querySelector<HTMLElement>('[data-krds-part="label"]')!;
   expect([label.localName, group.getAttribute('role'), text(root, group.getAttribute('aria-labelledby'))]).toEqual(['p', 'group', ['첨부 서류']]);
-  expect([picker.getAttribute('aria-labelledby'), picker.getAttribute('aria-label'), picker.textContent!.trim()]).toEqual([null, null, '파일 선택']);
+  expect([picker.getAttribute('aria-labelledby'), picker.getAttribute('aria-label'), picker.textContent!.trim()]).toEqual([null, null, '파일선택']);
   expect(text(root, picker.getAttribute('aria-describedby'))).toEqual([root.querySelector('[data-krds-part="help"]')!.textContent!.trim()]);
   before.focus(); await userEvent.tab();
   expect(root.activeElement).toBe(picker);
@@ -59,7 +59,7 @@ test('FileUpload groups a single file record in a paragraph and multiple records
 test('FileUpload counter shows the uploaded count against the maxFiles total (component_09_04 L894)', async () => {
   const limited = await mount('krds-file-upload', { label: '첨부 서류', name: 'limited', multiple: true, maxFiles: 3, files: [{ id: 'a', file: a, status: 'staged' }] });
   const open = await mount('krds-file-upload', { label: '첨부 서류', name: 'open', multiple: true, files: [{ id: 'a', file: a, status: 'staged' }] });
-  expect([limited.root, open.root].map(root => root.querySelector('[data-krds-part="count"]')?.textContent)).toEqual(['1 / 3개', '1개']);
+  expect([limited.root, open.root].map(root => root.querySelector('[data-krds-part="count"]')?.textContent)).toEqual(['1개 / 3개', '1개']);
 });
 
 test('TutorialPanel inner controls carry shared tab/start/step parts', async () => {
@@ -92,7 +92,7 @@ test('TutorialPanel overview lists every task without back; the task view lists 
   overview.host.addEventListener('task-change', event => { changes.push((event as CustomEvent).detail); overview.host.activeStepId = null; overview.host.activeTaskId = (event as CustomEvent<{ id: string | null }>).detail.id; });
   overview.host.activeStepId = 'two'; await overview.host.updateComplete;
   expect(listed(overview.root), 'task view lists only the active task').toEqual(['예제 신청하기']);
-  expect(back(overview.root).map(node => node.textContent?.trim()), 'one back control labelled 작업 목록 in the task view').toEqual(['작업 목록']);
+  expect(back(overview.root).map(node => node.textContent?.trim()), 'one back control labelled 이전으로 돌아가기 in the task view').toEqual(['이전으로 돌아가기']);
   await userEvent.click(back(overview.root)[0]!); await overview.host.updateComplete;
   expect(changes).toEqual([{ id: null }]);
   expect(listed(overview.root), 'back returns to the full overview').toEqual(['예제 신청하기', '신청 내역 확인']);

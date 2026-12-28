@@ -52,7 +52,7 @@ onUnmounted(() => document.removeEventListener('pointerdown', outside));
 </script>
 <template>
 <div ref="root" data-krds-component="resize" data-krds-part="root" data-krds-state="" @keydown="key">
-<button ref="trigger" type="button" data-krds-component="resize" data-krds-part="trigger" data-krds-state="" :aria-expanded="open.value.value" :aria-controls="id" @click="open.request(!open.value.value)">화면 크기 <span data-krds-component="resize" data-krds-part="current" data-krds-state="">{{levels.find(x=>x.id===state.value.value)?.label}}</span></button>
+<button ref="trigger" type="button" data-krds-component="resize" data-krds-part="trigger" data-krds-state="" :aria-expanded="open.value.value" :aria-controls="id" @click="open.request(!open.value.value)">화면크기 <span data-krds-component="resize" data-krds-part="current" data-krds-state="">{{levels.find(x=>x.id===state.value.value)?.label}}</span></button>
 <div ref="list" :id="id" :style="listStyle" data-krds-component="resize" data-krds-part="list" data-krds-state="" :hidden="!open.value.value">
 <button v-for="level in levels" :key="level.id" type="button" data-krds-component="resize" data-krds-part="option" :data-krds-state="level.id===state.value.value?'selected':''" :aria-pressed="level.id===state.value.value" @click="choose(level.id)">{{level.label}}</button>
 </div>

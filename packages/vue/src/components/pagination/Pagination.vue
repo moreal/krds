@@ -53,7 +53,7 @@ watch(() => p.loadMore?.shown, async (value, old) => {
 });
 </script>
 <template>
-<nav data-krds-component="pagination" data-krds-part="root" data-krds-state="" :data-krds-variant="variant??'number-links'" :aria-label="variant==='load-more'?'결과 더보기':'페이지 이동'">
+<nav data-krds-component="pagination" data-krds-part="root" data-krds-state="" :data-krds-variant="variant??'number-links'" :aria-label="variant==='load-more'?'결과 더 보기':'페이지 이동'">
 <template v-if="variant!=='load-more'">
 <a v-if="state.value.value>1" data-krds-component="pagination" data-krds-part="previous" data-krds-state="" :href="hrefForPage(state.value.value-1)" rel="prev" @click="follow($event,state.value.value-1)">이전</a>
 <a v-else data-krds-component="pagination" data-krds-part="previous" data-krds-state="disabled" role="link" aria-disabled="true">이전</a>

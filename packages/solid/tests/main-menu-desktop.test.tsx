@@ -141,16 +141,16 @@ test('offset desktop panel uses remaining viewport space and local scroll withou
 test('desktop viewport bounds resources release on close and disposal', async () => {
   const { host, cleanup } = mount(() => <MainMenu items={items} defaultExpandedId="legal"/>);
   const nav = host.querySelector<HTMLElement>('nav')!, trigger = host.querySelector<HTMLButtonElement>('button[aria-label="Legal"]')!;
-  expect(nav.style.getPropertyValue('--krds-main-menu-available-height')).not.toBe('');
-  trigger.click(); await flush(); expect(nav.style.getPropertyValue('--krds-main-menu-available-height')).toBe('');
+  expect(nav.style.getPropertyValue('--unofficial-krds-main-menu-available-height')).not.toBe('');
+  trigger.click(); await flush(); expect(nav.style.getPropertyValue('--unofficial-krds-main-menu-available-height')).toBe('');
   window.dispatchEvent(new Event('resize')); document.dispatchEvent(new Event('scroll'));
-  expect(nav.style.getPropertyValue('--krds-main-menu-available-height')).toBe('');
-  trigger.click(); await flush(); expect(nav.style.getPropertyValue('--krds-main-menu-available-height')).not.toBe('');
+  expect(nav.style.getPropertyValue('--unofficial-krds-main-menu-available-height')).toBe('');
+  trigger.click(); await flush(); expect(nav.style.getPropertyValue('--unofficial-krds-main-menu-available-height')).not.toBe('');
   cleanup(); document.body.append(nav); nav.style.height = '123px';
   window.dispatchEvent(new Event('resize')); document.dispatchEvent(new Event('scroll'));
   window.visualViewport?.dispatchEvent(new Event('resize'));
   await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
-  expect(nav.style.getPropertyValue('--krds-main-menu-available-height')).toBe(''); nav.remove();
+  expect(nav.style.getPropertyValue('--unofficial-krds-main-menu-available-height')).toBe(''); nav.remove();
 });
 
 test('Escape collapses every expanded level at once and focuses the first-level trigger', async () => {

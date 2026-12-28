@@ -10,7 +10,7 @@
     {
       "name": "steps",
       "default": null,
-      "description": "단계 목록입니다. 각 단계의 `status`로 `pending`, `current`, `complete` 중 하나를 지정합니다. `href`를 주면 `mode`에 따라 그 단계가 링크가 되고, `optional`은 건너뛸 수 있는 선택 단계임을 나타냅니다. 3개에서 7개까지 넘길 수 있고, 벗어나면 오류가 납니다. `status`는 진행 상황에 맞춰 직접 갱신합니다."
+      "description": "단계 목록입니다. 각 단계의 `status`로 `pending`, `current`, `complete` 중 하나를 지정합니다. `href`를 주면 `mode`에 따라 그 단계가 링크가 되고, `optional`을 주면 단계 이름 옆에 '선택'을 표시합니다. 3개에서 7개까지 넘길 수 있고, 벗어나면 오류가 납니다. `status`는 진행 상황에 맞춰 직접 갱신합니다."
     },
     {
       "name": "mode",

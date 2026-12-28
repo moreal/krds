@@ -49,7 +49,7 @@ try {
   await page.getByRole('dialog').waitFor();
   assert.equal(await page.evaluate(() => window.__beforeRemaining.search === document.querySelector('[role="dialog"] input')), true, 'The actual native server search input must survive media adaptation');
   await page.getByRole('searchbox').fill('first query');
-  await page.getByRole('button', { name: '메뉴 닫기' }).click();
+  await page.getByRole('button', { name: '전체메뉴 닫기' }).click();
   await page.locator('#hydration-outline [data-krds-part="disclosure-trigger"]').click();
   await page.getByRole('link', { name: 'Requirements', exact: true }).click();
   await page.locator('#hydration-pages').getByText('9', { exact: true }).click();
@@ -57,7 +57,7 @@ try {
   for (const name of ['query', 'outline', 'page']) assert.equal(events.filter(value => value === name).length, 1, `One first ${name} request`);
   assert.equal(await page.locator('#hydration-pages [aria-current="page"]').textContent(), '9');
   await page.locator('#hydration-help button').click(); await page.getByRole('dialog', { name: '도움말' }).waitFor();
-  await page.getByRole('button', { name: '도움말 닫기' }).click();
+  await page.getByRole('button', { name: '도움말 접어두기' }).click();
   assert.equal(JSON.parse(await page.locator('#hydration-events').textContent()).filter(value => value === 'help').length, 2);
   assert.deepEqual(report.errors, []); assert.deepEqual(report.forbidden, []);
   await page.screenshot({ path: join(directory, 'narrow-after.png') });

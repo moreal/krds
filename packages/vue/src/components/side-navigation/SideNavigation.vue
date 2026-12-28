@@ -40,7 +40,7 @@ watch(state.value, (ids, old) => {
 <nav data-krds-component="side-navigation" data-krds-part="root" data-krds-state="" :aria-label="title??'사이드 메뉴'">
 <h2 v-if="scope||title" ref="heading" tabindex="-1" data-krds-component="side-navigation" data-krds-part="header" data-krds-state="">{{scope?.label??title}}</h2>
 <button v-if="context.length" type="button" data-krds-component="side-navigation" data-krds-part="parent-link" data-krds-state="" @click="back">상위 메뉴</button>
-<a v-else-if="parentLink" data-krds-component="side-navigation" data-krds-part="parent-link" data-krds-state="" :href="parentLink.href" :target="parentLink.target" :rel="parentLink.target==='_blank'?[parentLink.rel,'noopener noreferrer'].filter(Boolean).join(' '):parentLink.rel">{{parentLink.label}}<span v-if="parentLink.target==='_blank'"> (새 창)</span>
+<a v-else-if="parentLink" data-krds-component="side-navigation" data-krds-part="parent-link" data-krds-state="" :href="parentLink.href" :target="parentLink.target" :rel="parentLink.target==='_blank'?[parentLink.rel,'noopener noreferrer'].filter(Boolean).join(' '):parentLink.rel">{{parentLink.label}}<span v-if="parentLink.target==='_blank'"> (새 창 열림)</span>
 </a>
 <ul data-krds-component="side-navigation" data-krds-part="list" data-krds-state="">
 <li v-for="item in items" :key="item.id" data-krds-component="side-navigation" data-krds-part="item" :data-krds-state="item.children?.length&&state.value.value.includes(item.id)?'expanded':'collapsed'">

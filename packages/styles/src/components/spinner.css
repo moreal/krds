@@ -25,15 +25,15 @@ progress[data-krds-component="spinner"][data-krds-part="indicator"]::-moz-progre
 /* Guide (component_07_02.html L901, L1111): the determinate indicator fills the donut path from 0° to 360°, starting at 0° and running clockwise,
  * in proportion to the actual progress. The frozen kit draws only the indeterminate ring (2520–2529), so this ring follows the guide:
  * the same 2.0rem circle with a medium-width path, the primary arc from the top clockwise over the disabled-light track.
- * Renderers pass the native value as --krds-spinner-value (0..100); CSS cannot read the value attribute as a number in every engine. */
+ * Renderers pass the native value as --unofficial-krds-spinner-value (0..100); CSS cannot read the value attribute as a number in every engine. */
 progress[data-krds-component="spinner"][data-krds-part="indicator"][data-krds-state~="determinate"] {
-  --krds-spinner-value: 0;
+  --unofficial-krds-spinner-value: 0;
   border: 0;
-  background: conic-gradient(var(--krds-light-color-element-primary) calc(var(--krds-spinner-value) * 1%), var(--krds-light-color-element-disabled-light) 0);
+  background: conic-gradient(var(--krds-light-color-element-primary) calc(var(--unofficial-krds-spinner-value) * 1%), var(--krds-light-color-element-disabled-light) 0);
   mask: radial-gradient(farthest-side, transparent calc(100% - var(--krds-light-border-width-variable-medium)), #000 calc(100% - var(--krds-light-border-width-variable-medium)));
   transform: none;
   animation: none;
 }
 @media (forced-colors: active) {
-  progress[data-krds-component="spinner"][data-krds-part="indicator"][data-krds-state~="determinate"] { forced-color-adjust: none; background: conic-gradient(CanvasText calc(var(--krds-spinner-value) * 1%), GrayText 0); }
+  progress[data-krds-component="spinner"][data-krds-part="indicator"][data-krds-state~="determinate"] { forced-color-adjust: none; background: conic-gradient(CanvasText calc(var(--unofficial-krds-spinner-value) * 1%), GrayText 0); }
 }

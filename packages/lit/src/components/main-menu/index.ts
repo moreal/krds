@@ -46,7 +46,7 @@ export class MainMenu extends KrdsElement {
     constructor() {
         super(); this.items = []; this.currentId = ''; this.mobileVariant = 'sections';
         this.narrow = false; this.embedded = false;
-        this.mobileTriggerId = 'menu-mobile-trigger'; this.mobileTriggerLabel = '전체 메뉴';
+        this.mobileTriggerId = 'menu-mobile-trigger'; this.mobileTriggerLabel = '전체메뉴';
     }
     get committedExpanded() { return this.expanded.read(this.expandedId, this.defaultExpandedId, () => null); }
     get committedMobile() { return this.mobile.read(this.mobileOpen, this.defaultMobileOpen, () => false); }
@@ -130,7 +130,7 @@ export class MainMenu extends KrdsElement {
             const bounds = () => {
                 const viewport = window.visualViewport;
                 const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
-                root.style.setProperty('--krds-main-menu-available-height', `${Math.max(0, bottom - root.getBoundingClientRect().bottom)}px`);
+                root.style.setProperty('--unofficial-krds-main-menu-available-height', `${Math.max(0, bottom - root.getBoundingClientRect().bottom)}px`);
             };
             bounds();
             // A desktop dropdown closes on a press outside the menu (component_03_02 L1303–1306).
@@ -143,7 +143,7 @@ export class MainMenu extends KrdsElement {
             window.visualViewport?.addEventListener('scroll', bounds);
             this.releaseDesktop = () => {
                 this.ownerDocument.removeEventListener('pointerdown', outside);
-                observer.disconnect(); root.style.removeProperty('--krds-main-menu-available-height');
+                observer.disconnect(); root.style.removeProperty('--unofficial-krds-main-menu-available-height');
                 window.removeEventListener('resize', bounds);
                 this.ownerDocument.removeEventListener('scroll', bounds, true);
                 window.visualViewport?.removeEventListener('resize', bounds);
@@ -160,7 +160,7 @@ export class MainMenu extends KrdsElement {
     }
     private content() {
         const path = this.mobileVariant === 'drilldown' ? this.path(this.items, this.committedExpanded) : [];
-        return html`<button data-krds-component="main-menu" data-krds-part="close" data-krds-state="" part="close" type="button" @click=${() => this.showMobile(false)}>메뉴 닫기</button><button data-krds-component="main-menu" data-krds-part="back" data-krds-state="" part="back" type="button" ?hidden=${!path.length} @click=${() => { if (path.length) this.collapse(path.at(-2) ?? null, path.at(-1)!); }}>이전 메뉴</button>${this.query === undefined ? '' : html`<label>메뉴 검색<input data-krds-component="main-menu" data-krds-part="search" data-krds-state="" part="search" type="search" .value=${live(this.queryComposing ? this.queryDraft : this.committedQuery)} @input=${this.editQuery} @compositionstart=${(event: Event) => { this.queryComposing = true; this.queryDraft = (event.currentTarget as HTMLInputElement).value; }} @compositionend=${(event: Event) => { this.queryComposing = false; this.editQuery(event); }}></label>`}${this.list()}`;
+        return html`<button data-krds-component="main-menu" data-krds-part="close" data-krds-state="" part="close" type="button" @click=${() => this.showMobile(false)}>전체메뉴 닫기</button><button data-krds-component="main-menu" data-krds-part="back" data-krds-state="" part="back" type="button" ?hidden=${!path.length} @click=${() => { if (path.length) this.collapse(path.at(-2) ?? null, path.at(-1)!); }}>이전화면</button>${this.query === undefined ? '' : html`<label>찾고자 하는 메뉴명 입력<input data-krds-component="main-menu" data-krds-part="search" data-krds-state="" part="search" type="search" placeholder="찾고자 하는 메뉴명을 입력해 주세요" .value=${live(this.queryComposing ? this.queryDraft : this.committedQuery)} @input=${this.editQuery} @compositionstart=${(event: Event) => { this.queryComposing = true; this.queryDraft = (event.currentTarget as HTMLInputElement).value; }} @compositionend=${(event: Event) => { this.queryComposing = false; this.editQuery(event); }}></label>`}${this.list()}`;
     }
     override render() {
         validateTree(this.items);

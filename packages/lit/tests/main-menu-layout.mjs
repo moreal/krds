@@ -57,11 +57,11 @@ try {
    await page.setViewportSize({ width: 1000, height: 800 });
    await page.waitForFunction(() => document.querySelector('krds-review-menu').shadowRoot.querySelector('nav').dataset.krdsLayout==='desktop');
    await trigger.click();
-   assert.equal(await page.locator('krds-review-menu nav').evaluate(element => element.style.getPropertyValue('--krds-main-menu-available-height')), '');
+   assert.equal(await page.locator('krds-review-menu nav').evaluate(element => element.style.getPropertyValue('--unofficial-krds-main-menu-available-height')), '');
    await trigger.click();
    await page.evaluate(() => { const menu=document.querySelector('krds-review-menu'); window.removedNav=menu.shadowRoot.querySelector('nav');menu.remove();document.body.append(window.removedNav);window.removedNav.style.height='123px';dispatchEvent(new Event('resize'));visualViewport?.dispatchEvent(new Event('resize')); });
    await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
-   assert.equal(await page.evaluate(() => window.removedNav.style.getPropertyValue('--krds-main-menu-available-height')), '');
+   assert.equal(await page.evaluate(() => window.removedNav.style.getPropertyValue('--unofficial-krds-main-menu-available-height')), '');
    assert.deepEqual(errors, []); results.push({engine:name,closed,opened,status:'passed'});
   } finally { await browser.close(); }
  }

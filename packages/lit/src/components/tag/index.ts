@@ -103,7 +103,7 @@ export class Tag extends KrdsElement {
                     }}>${item.label}</button>`}
                 </li>`;
             })}</ul>
-            ${this.mode === 'removable' && this.items.length ? html`<button data-krds-component="tag" data-krds-part="clear" data-krds-state="" part="clear" tabindex=${this.clearActive || !this.activeId ? 0 : -1} type="button" @focus=${() => { this.clearActive = true; }} @click=${() => { this.pendingClear = true; this.emit('clear', {}); this.requestUpdate(); }}>모두 삭제</button>` : ''}
+            ${this.mode === 'removable' && this.items.length ? html`<button data-krds-component="tag" data-krds-part="clear" data-krds-state="" part="clear" tabindex=${this.clearActive || !this.activeId ? 0 : -1} type="button" @focus=${() => { this.clearActive = true; }} @click=${() => { this.pendingClear = true; this.emit('clear', {}); this.requestUpdate(); }}>전체 삭제</button>` : ''}
         </div>`;
     }
 }

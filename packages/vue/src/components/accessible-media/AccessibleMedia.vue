@@ -15,9 +15,9 @@ const transcriptId = `${useId()}-transcript`;
 </component>
 <section :aria-label="`${title} 대체 정보`" data-krds-part="alternatives" data-krds-component="accessible-media" data-krds-state="">
 <div v-if="transcript.content!==undefined" :id="transcriptId" data-krds-component="accessible-media" data-krds-part="transcript" data-krds-state="">{{transcript.content}}</div>
-<a v-else :id="transcriptId" data-krds-component="accessible-media" data-krds-part="transcript" data-krds-state="" :href="transcript.href">대본 읽기</a>
+<a v-else :id="transcriptId" data-krds-component="accessible-media" data-krds-part="transcript" data-krds-state="" :href="transcript.href">원고 읽기</a>
 <a v-if="signLanguageSource" data-krds-part="sign-language" :href="signLanguageSource" data-krds-component="accessible-media" data-krds-state="">수어 영상</a>
 </section>
-<p v-if="state==='error'" role="status">미디어를 재생할 수 없습니다. 대본을 확인하세요.</p>
+<p v-if="state==='error'" role="status">미디어를 재생할 수 없습니다. 원고를 확인하세요.</p>
 </figure>
 </template>

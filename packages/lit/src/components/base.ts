@@ -1,7 +1,7 @@
 import { LitElement, unsafeCSS, type PropertyDeclarations } from 'lit';
 import { shadowStyles } from '@unofficial-krds/styles/lit';
 export class KrdsElement extends LitElement {
-    static override styles = [unsafeCSS('*,*::before,*::after{box-sizing:border-box} button,input,select,textarea{font:inherit} [data-krds-component]{font-family:var(--krds-component-font-family,inherit)}'), unsafeCSS(shadowStyles.all), unsafeCSS(':host{display:block;min-inline-size:0;max-inline-size:100%;color:var(--krds-color-text-primary,#1e2124);font-family:inherit} :host([hidden]){display:none} [hidden]{display:none!important} dialog::backdrop{background:var(--krds-light-color-background-dim)}')];
+    static override styles = [unsafeCSS('*,*::before,*::after{box-sizing:border-box} button,input,select,textarea{font:inherit} [data-krds-component]{font-family:var(--unofficial-krds-component-font-family,inherit)}'), unsafeCSS(shadowStyles.all), unsafeCSS(':host{display:block;min-inline-size:0;max-inline-size:100%;color:var(--krds-light-color-text-basic,#1e2124);font-family:inherit} :host([hidden]){display:none} [hidden]{display:none!important} dialog::backdrop{background:var(--krds-light-color-background-dim)}')];
     static override properties: PropertyDeclarations = { locale: { type: String }, direction: { type: String, attribute: 'dir' }, label: { type: String }, labelReferences: { attribute: false } };
     declare locale: 'ko-KR' | 'en-US';
     declare direction: 'ltr' | 'rtl';

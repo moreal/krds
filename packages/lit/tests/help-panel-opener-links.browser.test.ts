@@ -21,5 +21,5 @@ test('HelpPanel opener only opens: pressing it while the panel is open requests 
 test('HelpPanel related links open in a new window and say so', async () => {
   const { host } = await mount(host => { host.defaultSelectedTopicId = 'a'; });
   const link = host.shadowRoot!.querySelector<HTMLAnchorElement>('[part="related"] a')!;
-  expect(link.target).toBe('_blank'); expect(link.rel).toBe('noopener noreferrer'); expect(link.textContent).toBe('안내 누리집 (새 창)');
+  expect(link.target).toBe('_blank'); expect(link.rel).toBe('noopener noreferrer'); expect(link.textContent).toBe('안내 누리집 (새 창 열림)');
 });

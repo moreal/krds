@@ -46,7 +46,3 @@ export const CoachMarkHostAnswersAnatomy = component$(() => {
       <button id="coach-target" type="button">저장</button><div id="coach-target-after"><CoachMarkOutlet targetId="coach-target"/></div>
     </CoachMark><button id="coach-start" type="button">시작</button></>;
 });
-export const BackButtonDirtyFallbackBuiltInAnatomy = component$(() => {
-  const log = useSignal<string[]>([]);
-  return <><output id="back-log">{log.value.join(',')}</output><BackButton canGoBack={false} fallbackHref="/left.html" dirty={true} onBackRequest$={detail => { log.value = [...log.value, detail.reason]; }}/></>;
-});

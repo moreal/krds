@@ -15,7 +15,7 @@ test('R1 progressive MainMenu exposes at most three levels and retains deep dest
  const maxDepth=Math.max(...[...nav.querySelectorAll('a,button')].filter(node=>(node as HTMLElement).getClientRects().length).map(node=>{let depth=0;for(let parent=node.parentElement;parent&&parent!==nav;parent=parent.parentElement)if(parent.tagName==='UL')depth++;return depth;}));
  expect(maxDepth).toBeLessThanOrEqual(3);
  expect(document.activeElement).toBe(screen.getByRole('button',{name:'C'}));
- screen.getByRole('button',{name:'이전 메뉴'}).click();await settle();
+ screen.getByRole('button',{name:'이전화면'}).click();await settle();
  expect(screen.getByRole('button',{name:'A'})).toBeVisible();
  expect(document.activeElement).toBe(screen.getByRole('button',{name:'C'}));
 });
@@ -58,7 +58,7 @@ test('R1 delayed accepted Back restores the replaced trigger while rejected Back
  const events:unknown[]=[];
  const items=[{id:'a',label:'A',children:[{id:'b',label:'B',children:[{id:'c',label:'C',children:[{id:'d',label:'D',href:'/local/deep-destination'}]}]}]}];
  const view=render(MainMenu,{props:{items,expandedId:'c',onExpandedChange:(event:unknown)=>events.push(event)}});
- const back=screen.getByRole('button',{name:'이전 메뉴'});back.focus();back.click();await settle();
+ const back=screen.getByRole('button',{name:'이전화면'});back.focus();back.click();await settle();
  expect(back).toHaveFocus();expect(events).toEqual([{id:'b'}]);
  await view.rerender({expandedId:'b'});await settle();expect(screen.getByRole('button',{name:'C'})).toHaveFocus();
 });

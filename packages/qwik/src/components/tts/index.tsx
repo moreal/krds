@@ -9,8 +9,8 @@ export const TTS = component$<TTSProps>((props) => {
         void props.onRequest$({ action: 'stop', summary: props.summary, locale: props.locale });
     });
   }, { strategy: 'document-ready' });
-  const playLabel = props.state === 'paused' || props.state === 'error' ? `${props.label} 다시 재생` : `${props.label} 재생`;
-  const pauseLabel = `${props.label} 일시정지`, stopLabel = `${props.label} 중지`;
+  const playLabel = `${props.label} 재생`;
+  const pauseLabel = `${props.label} 일시정지`, stopLabel = `${props.label} 정지`;
   return <div {...owned('tts', 'root', props.state)} data-krds-size={props.size ?? 'small'}>
     <button type="button" {...owned('tts', 'play')} aria-label={playLabel} disabled={props.state === 'unsupported' || props.state === 'playing'} onClick$={() => props.onRequest$({ action: props.state === 'paused' ? 'resume' : 'play', summary: props.summary, locale: props.locale })}>{props.iconOnly ? <span aria-hidden="true">▶</span> : <span {...owned('tts', 'label')}>{playLabel}</span>}</button>
     {(props.state === 'playing' || props.state === 'paused') && <>

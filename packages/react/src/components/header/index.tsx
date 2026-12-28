@@ -11,7 +11,7 @@ export type HeaderProps = HeaderContract & {
     utilityContent?: ReactNode;
     navigationContent?:ReactNode;
 };
-export function Header({ home, utilityItems, search, mainNavigation, actionLayout = 'horizontal', sticky = false, governmentService = false, specimen = false, mainContentId = 'main-content', utilityContent, navigationContent, currentId, mobileOpen, defaultMobileOpen, onMobileOpenChange, mobileTriggerId, mobileTriggerLabel = '메뉴', navigationLabel }: HeaderProps) {
+export function Header({ home, utilityItems, search, mainNavigation, actionLayout = 'horizontal', sticky = false, governmentService = false, specimen = false, mainContentId = 'main-content', utilityContent, navigationContent, currentId, mobileOpen, defaultMobileOpen, onMobileOpenChange, mobileTriggerId, mobileTriggerLabel = '전체메뉴', navigationLabel }: HeaderProps) {
     const id = useId();
     const [expanded, setExpanded] = useState(false);
     const mobile = useValue(mobileOpen, defaultMobileOpen, false, 'Header.mobile');
@@ -19,10 +19,10 @@ export function Header({ home, utilityItems, search, mainNavigation, actionLayou
     const requestMobile = (next: boolean) => { if (next === mobile.current) return; mobile.commit(next); onMobileOpenChange?.({ open: next }); };
     const collapsible = utilityItems.length > 4;
     return <><SkipLink links={[{ id: 'main', label: '본문 바로가기', targetId: mainContentId }]}/>{(governmentService || specimen) && <Masthead governmentService={governmentService}/>}<header {...part('header', 'root', sticky ? 'sticky' : '')} data-krds-action-layout={actionLayout}>
-        <a {...part('header', 'identity')} href={home.href} target={home.target} rel={safeRel(home.target, home.rel)} aria-label={home.label} aria-describedby={home.target === '_blank' ? `${id}-identity-window` : undefined}><img src={home.logo.src} alt={home.logo.alt}/>{home.target === '_blank' && <span id={`${id}-identity-window`}> (새 창)</span>}</a>
+        <a {...part('header', 'identity')} href={home.href} target={home.target} rel={safeRel(home.target, home.rel)} aria-label={home.label} aria-describedby={home.target === '_blank' ? `${id}-identity-window` : undefined}><img src={home.logo.src} alt={home.logo.alt}/>{home.target === '_blank' && <span id={`${id}-identity-window`}> (새 창 열림)</span>}</a>
         <div {...part('header', 'utilities')}>
             {collapsible && <button {...part('header', 'utility-trigger', expanded ? 'expanded' : 'collapsed')} type="button" aria-expanded={expanded} aria-controls={`${id}-utilities`} onClick={() => setExpanded(!expanded)}>유틸리티 메뉴</button>}
-            <ul id={`${id}-utilities`} hidden={collapsible && !expanded}>{utilityItems.map((item, index) => <li key={item.id ?? index}><a href={item.href} target={item.target} rel={safeRel(item.target, item.rel)}>{item.label}{item.target === '_blank' && <span> (새 창)</span>}</a></li>)}</ul>
+            <ul id={`${id}-utilities`} hidden={collapsible && !expanded}>{utilityItems.map((item, index) => <li key={item.id ?? index}><a href={item.href} target={item.target} rel={safeRel(item.target, item.rel)}>{item.label}{item.target === '_blank' && <span> (새 창 열림)</span>}</a></li>)}</ul>
             {utilityContent}
         </div>
         <div {...part('header', 'actions')}>

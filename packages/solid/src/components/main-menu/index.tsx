@@ -71,7 +71,7 @@ export function MainMenu(props: MainMenuProps) {
     const bounds = () => {
       const viewport = window.visualViewport;
       const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
-      root.style.setProperty('--krds-main-menu-available-height', `${Math.max(0, bottom - root.getBoundingClientRect().bottom)}px`);
+      root.style.setProperty('--unofficial-krds-main-menu-available-height', `${Math.max(0, bottom - root.getBoundingClientRect().bottom)}px`);
     };
     bounds();
     const observer = new ResizeObserver(bounds); observer.observe(root);
@@ -114,7 +114,7 @@ export function MainMenu(props: MainMenuProps) {
     document.addEventListener('keydown', key);
     return () => {
       active = false; clearTimeout(pointerEnd); observer.disconnect();
-      root.style.removeProperty('--krds-main-menu-available-height');
+      root.style.removeProperty('--unofficial-krds-main-menu-available-height');
       window.removeEventListener('resize', bounds);
       document.removeEventListener('scroll', bounds, true);
       window.visualViewport?.removeEventListener('resize', bounds);
@@ -134,7 +134,7 @@ export function MainMenu(props: MainMenuProps) {
     const initialValue = untrack(query.read);
     createEffect(query.read, committed => { if (input && !composing && input.value !== committed) input.value = committed; });
     const commit = () => { query.request(input.value); flush(); input.value = query.read(); };
-    return <label>메뉴 검색<input ref={input} {...owned('main-menu', 'search')} type="search" value={initialValue} onCompositionStart={() => composing = true} onCompositionEnd={() => { composing = false; commit(); }} onInput={event => { if (!composing && !event.isComposing) commit(); }}/></label>;
+    return <label>찾고자 하는 메뉴명 입력<input ref={input} {...owned('main-menu', 'search')} type="search" placeholder="찾고자 하는 메뉴명을 입력해 주세요" value={initialValue} onCompositionStart={() => composing = true} onCompositionEnd={() => { composing = false; commit(); }} onInput={event => { if (!composing && !event.isComposing) commit(); }}/></label>;
   }
   function Branch(p: { item: NavigationItem; depth: number }) {
     const outer = () => p.depth === 0 && !contextId();
@@ -165,14 +165,14 @@ export function MainMenu(props: MainMenuProps) {
   function MenuList() {
     return <><Show when={context()}>{item => <><h3 id={`${uid}-context-title`} tabindex={-1} {...owned('main-menu', 'submenu-title')}>{item().label}</h3><Show when={item().description}><p {...owned('main-menu', 'description')}>{item().description}</p></Show></>}</Show><ul {...owned('main-menu', 'list')}><For each={context()?.children ?? items()}>{item => <Branch item={item} depth={0}/>}</For></ul></>;
   }
-  function BackControl() { return <button type="button" {...owned('main-menu', 'back')} hidden={!contextId() && !expanded.read()} onClick={back}>이전 메뉴</button>; }
+  function BackControl() { return <button type="button" {...owned('main-menu', 'back')} hidden={!contextId() && !expanded.read()} onClick={back}>이전화면</button>; }
   const searchField = <Show when={props.query !== undefined || props.onQueryChange}><SearchField/></Show>;
   const menuList = <MenuList/>;
   return <nav ref={root} {...owned('main-menu')} aria-label={props.label ?? '메인 메뉴'} data-krds-layout={narrow() ? 'mobile' : 'desktop'} onKeyDown={escape}>
-    <button id={props.mobileTriggerId} ref={trigger} type="button" {...owned('main-menu', 'mobile-trigger')} hidden={!narrow() || Boolean(props.mobileTriggerRef)} aria-expanded={mobile.read() ? 'true' : 'false'} aria-controls={`${uid}-mobile`} onClick={() => mobile.request(!mobile.read())}>{props.mobileTriggerLabel ?? '전체 메뉴'}</button>
+    <button id={props.mobileTriggerId} ref={trigger} type="button" {...owned('main-menu', 'mobile-trigger')} hidden={!narrow() || Boolean(props.mobileTriggerRef)} aria-expanded={mobile.read() ? 'true' : 'false'} aria-controls={`${uid}-mobile`} onClick={() => mobile.request(!mobile.read())}>{props.mobileTriggerLabel ?? '전체메뉴'}</button>
     <Show when={narrow()} fallback={<>{searchField}<Show when={contextId()}><BackControl/></Show>{menuList}</>}>
       <Show when={mobile.read()}><Portal><div ref={setPanel} id={`${uid}-mobile`} {...owned('main-menu', 'mobile-content', 'mobile-open')} role="dialog" aria-modal="true" aria-label={props.label ?? '메인 메뉴'} tabindex={-1} onKeyDown={escape}>
-        <button type="button" {...owned('main-menu', 'close')} onClick={() => mobile.request(false)}>메뉴 닫기</button><BackControl/>{searchField}{menuList}
+        <button type="button" {...owned('main-menu', 'close')} onClick={() => mobile.request(false)}>전체메뉴 닫기</button><BackControl/>{searchField}{menuList}
       </div></Portal></Show>
     </Show>
   </nav>;

@@ -15,3 +15,7 @@ export type { HighlightSegment } from './highlight.js';
 export { pageWindow } from './page-window.js';
 export type { PageWindowItem } from './page-window.js';
 export { hostAccepted } from './host-answer.js';
+export { formatFileSize } from './file-size.js';
+export { metadataLabels } from './metadata-labels.js';
+export { coachPosition } from './coach-position.js';
+export type { CoachPosition } from './coach-position.js';

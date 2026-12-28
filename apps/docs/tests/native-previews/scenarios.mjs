@@ -34,7 +34,7 @@ export async function exercise(p, id, hooks = {}) {
   const tabKey = page.context().browser()?.browserType().name() === 'webkit' ? 'Alt+Tab' : 'Tab';
   const focusFrame = async () => { if (p.frameElement) await (await p.frameElement()).focus(); await p.evaluate(() => { document.activeElement?.blur?.(); document.body.tabIndex = -1; document.body.focus(); document.body.removeAttribute('tabindex'); }); };
   const openMobile = async () => {
-    const t = p.locator('[data-krds-part="mobile-trigger"], [data-krds-part="menu-trigger"]').or(p.getByRole('button', { name: /^(전체 메뉴|메뉴)$/ })).first();
+    const t = p.locator('[data-krds-part="mobile-trigger"], [data-krds-part="menu-trigger"]').or(p.getByRole('button', { name: /^(전체메뉴|메뉴)$/ })).first();
     if (await t.isVisible().catch(() => false) && (await t.getAttribute('aria-expanded')) !== 'true') await t.click();
   };
   const pin = async (selector, candidates) => { const all = p.locator(candidates); const i = await all.evaluateAll((ns, sel) => ns.findIndex(n => n.matches(sel)), selector); assert.ok(i >= 0, `${id}: no element matching ${selector}`); return all.nth(i); };
@@ -107,7 +107,7 @@ export async function exercise(p, id, hooks = {}) {
     }
     case 'resize': {
       const size = async () => { await ensureDeep(p); return p.evaluate(() => window.__krdsDeep.all('body *:not(script):not(style), :host *').filter(n => n.tagName !== 'SCRIPT' && n.tagName !== 'STYLE').reduce((sum, n) => sum + (parseFloat(getComputedStyle(n).fontSize) || 0), 0)); };
-      const before = await size(); const t = part(id, 'trigger').or(button(/화면 크기/)).first(); await t.click(); await expect(t).toHaveAttribute('aria-expanded', 'true'); await hooks.shot?.('expanded');
+      const before = await size(); const t = part(id, 'trigger').or(button(/화면크기/)).first(); await t.click(); await expect(t).toHaveAttribute('aria-expanded', 'true'); await hooks.shot?.('expanded');
       const controls = await t.getAttribute('aria-controls');
       const options = controls ? p.locator(`[id="${controls}"]`).locator('button, [role=menuitemradio], [role=option]') : p.getByRole('listitem').getByRole('button');
       await options.last().click();
@@ -146,16 +146,16 @@ export async function exercise(p, id, hooks = {}) {
       const root = part(id, 'root').first();
       if (!(await root.isVisible())) await part(id, 'opener').or(button(/도움말.*열기/)).first().click();
       await expect(root).toBeVisible();
-      const topic = root.getByRole('button').filter({ hasNotText: /닫기/ }).first();
+      const topic = root.getByRole('button').filter({ hasNotText: /접어두기|닫기/ }).first();
       await expectChange(() => topic.click(), 'help topic'); await changed();
-      await root.getByRole('button', { name: /도움말 닫기|닫기/ }).first().click(); await expect(root).toBeHidden(); break;
+      await root.getByRole('button', { name: /도움말 접어두기|닫기/ }).first().click(); await expect(root).toBeHidden(); break;
     }
     case 'coach-mark': await expect(part(id, 'popover')).toBeHidden(); await button(/따라하기 시작|시작/).click(); await expect(part(id, 'popover').first()).toBeVisible(); await changed(); break;
     case 'tutorial-panel': {
       const target = p.getByText(/현재 대상/).first(); const before = await target.textContent();
-      const start = button('따라하기 시작', true); if (!(await start.isVisible().catch(() => false))) await button(/튜토리얼 열기/).click();
+      const start = button('따라하기 시작', true); if (!(await start.isVisible().catch(() => false))) await button(/도움말/).click();
       await start.click(); await expect.poll(() => target.textContent(), { message: 'tutorial starts on a named target' }).not.toBe(before); await changed();
-      const stop = button(/따라하기 중지/); if (await stop.count()) { await stop.click(); await expect(target).toHaveText(before); } break;
+      const stop = button(/그만 따라하기/); if (await stop.count()) { await stop.click(); await expect(target).toHaveText(before); } break;
     }
     case 'toast': { await expectChange(() => button(/저장|알림/).click(), 'toast trigger'); await expect(part(id, 'root').first()).toBeVisible(); await changed(); break; }
     case 'snackbar': {

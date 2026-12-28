@@ -1,6 +1,6 @@
 /* KRDS-derived: frozen component.css lines 3854–5185. */
 /* Frozen .krds-main-menu (3911–3916): white band with light dividers above and below. */
-[data-krds-component="main-menu"][data-krds-part="root"] { --krds-main-menu-available-height: 70vh; position: relative; background: var(--krds-light-color-surface-white); color: var(--krds-light-color-text-basic); }
+[data-krds-component="main-menu"][data-krds-part="root"] { --unofficial-krds-main-menu-available-height: 70vh; position: relative; background: var(--krds-light-color-surface-white); color: var(--krds-light-color-text-basic); }
 [data-krds-component="main-menu"][data-krds-part="root"]:not([data-krds-layout="mobile"]) { border-block: var(--krds-number-1) solid var(--krds-light-color-divider-gray-light); }
 [data-krds-component="main-menu"][data-krds-part="list"] { display: flex; flex-wrap: wrap; gap: 0 var(--krds-gap-5); margin: 0; padding: 0; list-style: none; }
 [data-krds-component="main-menu"][data-krds-part="item"] { min-inline-size: 0; }
@@ -58,7 +58,7 @@
     inset-inline: 0;
     margin-block-start: var(--krds-number-1);
     z-index: 50;
-    max-block-size: min(70vh, var(--krds-main-menu-available-height));
+    max-block-size: min(70vh, var(--unofficial-krds-main-menu-available-height));
     overflow-y: auto;
     overscroll-behavior-block: contain;
     scroll-padding-block: var(--krds-number-4);

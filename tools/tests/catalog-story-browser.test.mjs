@@ -49,7 +49,7 @@ test('asset-only favicon completion and closed Tutorial use actual head assets/o
     content=`<img data-krds-component="image" data-krds-part="root" alt="${state.state.alt}" src="${state.state.src}">`;
     await writeFile(join(source,state.state.src),'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="640" height="360"/></svg>');
    }else if(mode==='closed-tutorial'){
-    state=manifest.find(item=>item.id==='krds-tutorial-panel--suspended-panel');content='<h1>설명</h1><button>튜토리얼 열기</button>';
+    state=manifest.find(item=>item.id==='krds-tutorial-panel--suspended-panel');content='<h1>설명</h1><button>도움말</button>';
    }else{
     state=manifest.find(item=>item.id==='krds-side-navigation--deep-progressive');content=`<h1>설명</h1><nav data-krds-component="side-navigation" data-krds-part="root"><button aria-expanded="false">분류 ${mode==='wrong-branch'?'접기':'펼치기'}</button></nav>`;
    }
