@@ -104,7 +104,7 @@ export const FileUpload = component$<FileUploadProps>(props => {
     return <div ref={root} {...owned('file-upload', 'root', props.disabled ? 'disabled' : drag.value ? 'drag-over' : '')} data-krds-variant={props.variant ?? 'dropzone'} role="group" aria-labelledby={`${uid}-label`}>
         <p id={`${uid}-label`} {...owned('file-upload', 'label')}>{props.label}</p>
         {props.description && <p id={`${uid}-description`} {...owned('file-upload', 'description')}>{props.description}</p>}
-        <p id={`${uid}-help`} {...owned('file-upload', 'help')}>{props.accept ?? '모든 형식'}{props.maxBytes ? ` / 최대 ${props.maxBytes}바이트` : ''}{props.maxFiles ? ` / 최대 ${props.maxFiles}개` : ''}</p>
+        <p id={`${uid}-help`} {...owned('file-upload', 'help')}>{`${props.accept ?? '모든 형식'}${props.maxBytes ? ` / 최대 ${props.maxBytes}바이트` : ''}${props.maxFiles ? ` / 최대 ${props.maxFiles}개` : ''}`}</p>
         <input ref={input} id={uid} {...owned('file-upload', 'file-input')} type="file" data-krds-name={props.name} tabIndex={-1} aria-hidden="true" multiple={props.multiple} accept={props.accept} disabled={props.disabled} onChange$={async (event, element) => {
             if (!firstDelivery(delivered, event)) return;
             const files = Array.from(element.files ?? []);
@@ -117,7 +117,7 @@ export const FileUpload = component$<FileUploadProps>(props => {
             drag.value = false;
             await select(Array.from(event.dataTransfer?.files ?? []), 'drop');
         }}>파일을 끌어 놓거나 파일 선택을 이용하세요.</div>}
-        <p {...owned('file-upload', 'count')}>{props.files.length}{props.maxFiles ? ` / ${props.maxFiles}` : ''}개</p>
+        <p {...owned('file-upload', 'count')}>{`${props.files.length}${props.maxFiles ? ` / ${props.maxFiles}` : ''}개`}</p>
         <List {...owned('file-upload', 'list')}>{props.files.map(record => <Item key={record.id} {...owned('file-upload', 'item', record.status)}>
             <span id={`${record.id}-name`} {...owned('file-upload', 'filename')}>{record.file?.name}</span><span {...owned('file-upload', 'size')}>{record.file?.size} 바이트</span>
             <span {...owned('file-upload', 'status')}>{{ staged: '선택됨', uploading: '업로드 중', success: '완료', error: '오류' }[record.status]}</span>

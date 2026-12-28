@@ -49,7 +49,7 @@ export function CoachMark(props:CoachMarkProps){
   <div {...owned('coach-mark','popover',!ready()?'missing-target':pendingAction()?'waiting':'')} role="region" aria-labelledby={`${uid}-title`}>
    <h3 ref={heading} id={`${uid}-title`} tabindex={-1} {...owned('coach-mark','title')}>{current()?.title}</h3>
    <p {...owned('coach-mark','instruction')}>{ready()?current()?.instruction:'대상을 찾을 수 없습니다. 따라하기를 중지하거나 화면을 확인하세요.'}</p>
-   <p {...owned('coach-mark','position')}>{props.steps.findIndex(item=>item.id===step.read())+1} / {props.steps.length}</p>
+   <p {...owned('coach-mark','position')}>{`${props.steps.findIndex(item=>item.id===step.read())+1} / ${props.steps.length}`}</p>
    <div {...owned('coach-mark','actions')}><button type="button" {...owned('coach-mark','stop')} onClick={()=>stop('stop')}>그만보기</button><button type="button" {...owned('coach-mark','previous')} hidden={props.steps[0]?.id===step.read()} disabled={!ready()} onClick={()=>move('previous')}>이전</button><button type="button" {...owned('coach-mark','next')} disabled={current()?.requiresAction||!ready()} onClick={()=>move('next')}>{props.steps.length===1?'확인':props.steps.at(-1)?.id===step.read()?'마치기':'다음'}</button></div>
   </div>
  </div>;}

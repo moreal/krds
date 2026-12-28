@@ -82,7 +82,7 @@ export function Pagination({ page, defaultPage, pageCount, hrefForPage, onPageCh
     if (variant === 'load-more') {
         if (!loadMore)
             throw new TypeError('load-more requires host loading state.');
-        return <nav {...part('pagination', 'root')} data-krds-variant={variant} aria-label="결과 더보기"><p {...part('pagination', 'count')} role="status">{loadMore.shown} / {loadMore.total}</p><button {...part('pagination', 'load-more', loadMore.pending ? 'pending' : '')} type="button" disabled={loadMore.pending || loadMore.shown >= loadMore.total} onClick={event => {
+        return <nav {...part('pagination', 'root')} data-krds-variant={variant} aria-label="결과 더보기"><p {...part('pagination', 'count')} role="status">{`${loadMore.shown} / ${loadMore.total}`}</p><button {...part('pagination', 'load-more', loadMore.pending ? 'pending' : '')} type="button" disabled={loadMore.pending || loadMore.shown >= loadMore.total} onClick={event => {
             loadOrigin.current = event.currentTarget.ownerDocument.activeElement === event.currentTarget ? event.currentTarget : null;
             loadFocusAbandoned.current = false;
             loadMore.onLoadMore();

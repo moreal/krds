@@ -59,5 +59,5 @@ export function Carousel({ items, index, defaultIndex, onIndexChange, layout = '
         return; if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault();
         move(slide.current + (e.key === 'ArrowLeft' ? -1 : 1), 'indicator');
-    } }}>{i + 1}</button>)}</div><span {...part('carousel', 'position')} hidden={!narrow}>{slide.current + 1} / {items.length}</span><button {...part('carousel', 'next')} type="button" disabled={!loop && slide.current === items.length - 1} onClick={() => move(slide.current + 1, 'next')}>다음 슬라이드</button></>}</div>;
+    } }}>{i + 1}</button>)}</div><span {...part('carousel', 'position')} hidden={!narrow}>{`${slide.current + 1} / ${items.length}`}</span><button {...part('carousel', 'next')} type="button" disabled={!loop && slide.current === items.length - 1} onClick={() => move(slide.current + 1, 'next')}>다음 슬라이드</button></>}</div>;
 }

@@ -46,6 +46,6 @@ export function Pagination(props: PaginationProps) {
         <span {...owned('pagination','total')}>/ {props.pageCount}</span><button type="button" {...owned('pagination', 'go')} onClick={go}>이동</button>
         <Show when={submitted() && invalid()}><p id={`${uid}-error`} role="status">1부터 {props.pageCount} 사이의 페이지를 입력하세요.</p></Show>
       </Show>
-    </>}><Show when={props.loadMore}>{more => <><p {...owned('pagination', 'count')} role="status">{more().shown} / {more().total}</p><button type="button" {...owned('pagination', 'load-more', more().pending ? 'pending' : '')} disabled={more().pending || more().shown >= more().total} onClick={() => { cancelAppend();settleThenNotify(()=>setAppendRequest({before:more().shown,total:more().total,sawPending:false}),()=>{try{more().onLoadMore();}catch(error){cancelAppend();throw error;}}); }}>더 보기</button></>}</Show></Show>
+    </>}><Show when={props.loadMore}>{more => <><p {...owned('pagination', 'count')} role="status">{`${more().shown} / ${more().total}`}</p><button type="button" {...owned('pagination', 'load-more', more().pending ? 'pending' : '')} disabled={more().pending || more().shown >= more().total} onClick={() => { cancelAppend();settleThenNotify(()=>setAppendRequest({before:more().shown,total:more().total,sawPending:false}),()=>{try{more().onLoadMore();}catch(error){cancelAppend();throw error;}}); }}>더 보기</button></>}</Show></Show>
   </nav>;
 }
