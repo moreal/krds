@@ -21,7 +21,7 @@ function identity(id: string) {
     }
     dir = dirname(dir);
   }
-  return { package: 'vite', version: '8.3.5' };
+  return { package: 'vite', version: '8.3.8' };
 }
 const specimens = ['specimen-logo.svg', 'specimen-landscape.svg', 'example-landscape.svg', 'specimen-icon-light.svg', 'specimen-icon-dark.svg', 'specimen-audio.wav'];
 const localAssets: Plugin = {

@@ -13,11 +13,11 @@
     "@builder.io/qwik": "1.20.3",
     "@builder.io/qwik-city": "1.20.3",
     "@types/node": "24.13.3",
-    "@vitest/browser-playwright": "4.1.10",
+    "@vitest/browser-playwright": "4.1.12",
     "playwright": "1.64.1",
     "typescript": "6.0.2",
-    "vite": "7.3.1",
-    "vitest": "4.1.10"
+    "vite": "7.3.8",
+    "vitest": "4.1.12"
   },
   "description": "Native Qwik KRDS components with production SSR and resumable QRL actions",
   "license": "SEE LICENSE IN LICENSE.md",

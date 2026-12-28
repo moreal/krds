@@ -3,7 +3,7 @@
   "records": [
     {
       "sourcePath": "compliance/provenance-dependencies.json",
-      "reason": "Exact dependency lock and resolution metadata after Astro pipeline installation and exact direct branding tool declarations; no resolution versions changed. Adds recorded original upstream MIT LICENSE evidence (solidjs/solid tag at commit d2323b07, retrieved 2026-11-03) for solid-js and @solidjs/web 2.0.0-rc.19, whose npm tarballs ship no LICENSE file. siheom (2026-12-07): the lock adds @siheom/solid 0.3.2, applied through a local patch: resolution whose recorded manifest is the unmodified original, and @solidjs/testing-library 1.0.0-rc.2."
+      "reason": "Exact dependency lock and resolution metadata after Astro pipeline installation and exact direct branding tool declarations; no resolution versions changed. Adds recorded original upstream MIT LICENSE evidence (solidjs/solid tag at commit d2323b07, retrieved 2026-11-03) for solid-js and @solidjs/web 2.0.0-rc.19, whose npm tarballs ship no LICENSE file. siheom (2026-12-07): the lock adds @siheom/solid 0.3.2, applied through a local patch: resolution whose recorded manifest is the unmodified original, and @solidjs/testing-library 1.0.0-rc.2. Security dependency update (2026-12-28): the lock resolves patched versions of vulnerable packages, among them Vite 8.3.8 and 7.3.8, Vitest 4.1.12 and SvelteKit 3.1.1."
     },
     {
       "sourcePath": "compliance/project-identity.json",
@@ -380,6 +380,22 @@
     {
       "sourcePath": "packages/react/examples/catalog.tsx",
       "reason": "Prop combinations rejected by type (2026-12-28): the example drops defaultExpanded from a FAB without actions and selectedIds from static tags, and gives the calendar the name it needs."
+    },
+    {
+      "sourcePath": "docs/compatibility/lit.md",
+      "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8; no other statement changed."
+    },
+    {
+      "sourcePath": "docs/compatibility/react.md",
+      "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8; no other statement changed."
+    },
+    {
+      "sourcePath": "docs/compatibility/svelte.md",
+      "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8; no other statement changed."
+    },
+    {
+      "sourcePath": "docs/compatibility/vue.md",
+      "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8; no other statement changed."
     }
   ]
 }

@@ -1,6 +1,6 @@
 # React compatibility
 
-The native React profile uses React/React DOM 19.3.1, TypeScript6.0.2 and Vite8.3.5. Public runtimes are peers, with exact development copies. All54 components have typed root and component-subpath ESM exports. Native DOM, state, refs, layout effects and portals belong to React; no foreign adapter or generic rendering descriptor is imported.
+The native React profile uses React/React DOM 19.3.1, TypeScript6.0.2 and Vite8.3.8. Public runtimes are peers, with exact development copies. All54 components have typed root and component-subpath ESM exports. Native DOM, state, refs, layout effects and portals belong to React; no foreign adapter or generic rendering descriptor is imported.
 
 The six approved pilot APIs remain supported. After independent review, Modal and native modal compositions share one document isolation registry; all45 affected pilot browser tests pass. The other approved component sources remain byte-identical to baseline. The48 additional components include native form participation/reset/composition, tables and navigation; native modal compositions and target-adjacent CoachMark portals; and explicit host-owned file, routing, locale, speech, notification and text-scale effects. Actual client mounting is required before server-rendered modal compositions become interactive.
 

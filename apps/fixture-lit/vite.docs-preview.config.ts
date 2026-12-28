@@ -20,7 +20,7 @@ function identity(id: string) {
     }
     dir = dirname(dir);
   }
-  return { package: 'vite', version: '8.3.5' };
+  return { package: 'vite', version: '8.3.8' };
 }
 const capture: Plugin = {
   name: 'lit-docs-captured-inputs', enforce: 'pre',
@@ -39,7 +39,7 @@ const capture: Plugin = {
       entryUrl: `/krds/previews/lit/index.html?component=${d.componentId}&example=${d.exampleId}`,
     })));
     writeArtifactManifest({ framework: 'lit', root, outputDir: resolve(fixture, 'dist/docs-preview'), definitions, bindings,
-      modules: { identity: { package: '@unofficial-krds/lit', version: '0.1.0', renderer: 'lit@3.3.3', compiler: 'vite@8.3.5' }, inputs } });
+      modules: { identity: { package: '@unofficial-krds/lit', version: '0.1.0', renderer: 'lit@3.3.3', compiler: 'vite@8.3.8' }, inputs } });
   },
 };
 const deployLocalImage: Plugin = {

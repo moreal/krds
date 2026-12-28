@@ -51,9 +51,9 @@
     "native-vite8": {
       "pins": {
         "typescript": "6.0.2",
-        "vite": "8.3.5",
-        "vitest": "4.1.10",
-        "@vitest/browser-playwright": "4.1.10",
+        "vite": "8.3.8",
+        "vitest": "4.1.12",
+        "@vitest/browser-playwright": "4.1.12",
         "playwright": "1.64.1",
         "@types/node": "24.13.3"
       },
@@ -69,9 +69,9 @@
     "qwik-vite7": {
       "pins": {
         "typescript": "6.0.2",
-        "vite": "7.3.1",
-        "vitest": "4.1.10",
-        "@vitest/browser-playwright": "4.1.10",
+        "vite": "7.3.8",
+        "vitest": "4.1.12",
+        "@vitest/browser-playwright": "4.1.12",
         "playwright": "1.64.1",
         "@types/node": "24.13.3"
       },
@@ -84,9 +84,9 @@
     "angular22": {
       "pins": {
         "typescript": "6.0.2",
-        "vite": "8.3.5",
-        "vitest": "4.1.10",
-        "@vitest/browser-playwright": "4.1.10",
+        "vite": "8.3.8",
+        "vitest": "4.1.12",
+        "@vitest/browser-playwright": "4.1.12",
         "playwright": "1.64.1",
         "@types/node": "24.13.3",
         "@angular/core": "22.2.4",
@@ -138,7 +138,7 @@
   "isolationRules": [
     "Declare runtime, compiler and dev tooling in the workspace that uses them.",
     "Do not force framework runtimes or Vite/TypeScript/Storybook through root resolutions.",
-    "Qwik production consumer and tests resolve Vite 7.3.1; Vite 8 workspaces resolve 8.3.5, except the Astro docs workspace, which resolves 8.4.1 for @astrojs/solid-js 8.0.0.",
+    "Qwik production consumer and tests resolve Vite 7.3.8; Vite 8 workspaces resolve 8.3.8, except the Astro docs workspace, which resolves 8.4.1 for @astrojs/solid-js 8.0.0.",
     "SolidJS workspaces declare solid-js 2, @solidjs/web and @solidjs/vite-plugin directly; no older Solid runtime or compiler is added beside them.",
     "Angular uses its official CLI build and ng-packagr. Its internal dependencies are not replaced by common Babel/Vite tooling."
   ],
@@ -2126,9 +2126,9 @@
         "shasum": "6b1fa824fe8fa4b74e57a2f884fa0bf6b0cf62d7"
       }
     },
-    "@sveltejs/kit@3.1.0": {
+    "@sveltejs/kit@3.1.1": {
       "name": "@sveltejs/kit",
-      "version": "3.1.0",
+      "version": "3.1.1",
       "engines": {
         "node": ">=22.17"
       },
@@ -2204,15 +2204,15 @@
         }
       },
       "license": "MIT",
-      "localManifest": "upstream/krds/raw/npm/@sveltejs__kit.json",
-      "sha256": "84abf7c0904f8ea49e5af4684f7e203e29ac8e6ead6de7de517153d0995a98b4",
-      "registryUrl": "https://registry.npmjs.org/@sveltejs/kit/3.1.0",
-      "selectionQuery": "https://registry.npmjs.org/@sveltejs/kit/latest",
-      "retrievedAt": "2026-10-29T23:27:24.314Z",
+      "localManifest": "upstream/krds/raw/selected/@sveltejs__kit-3.1.1.json",
+      "sha256": "55b2f9661b133396860acd2e232a764c82fae0577b06ae2cb1b2c075b46272f7",
+      "registryUrl": "https://registry.npmjs.org/@sveltejs/kit/3.1.1",
+      "selectionQuery": "https://registry.npmjs.org/@sveltejs/kit/3.1.1",
+      "retrievedAt": "2026-12-28T09:56:05.242582Z",
       "dist": {
-        "tarball": "https://registry.npmjs.org/@sveltejs/kit/-/kit-3.1.0.tgz",
-        "integrity": "sha512-JTWlq2HQlkqx6vIoxhC0R6sc4WVqbQoRyEmr5YlqKmiYbzY1U3awtSWTmjMLlS056a49AmkQR6rnNANXIE8B0Q==",
-        "shasum": "52f065b4254267aa25894fe7eb9cce490cd8bd93"
+        "shasum": "dd63a14dd9a984bb946b64c5ce8ccb9657b15360",
+        "tarball": "https://registry.npmjs.org/@sveltejs/kit/-/kit-3.1.1.tgz",
+        "integrity": "sha512-BiEMvekYXE9Gu/YhWJ/yJ0WDLH1PX/dmjuAeFp5rrtdmgdzkjt7DvimlSP+/U4tgposl7pkE20luHpcnc6BgRw=="
       }
     },
     "@sveltejs/package@3.0.1": {
@@ -4322,9 +4322,9 @@
         "shasum": "9ec773d7954a8c182c17cc5bbd575aa28bc51582"
       }
     },
-    "vite@8.3.5": {
+    "vite@8.3.8": {
       "name": "vite",
-      "version": "8.3.5",
+      "version": "8.3.8",
       "engines": {
         "node": "^20.19.0 || >=22.12.0"
       },
@@ -4381,8 +4381,8 @@
         }
       },
       "dependencies": {
-        "postcss": "^8.5.30",
-        "rolldown": "~1.2.14",
+        "postcss": "^8.5.32",
+        "rolldown": "~1.2.18",
         "picomatch": "^4.0.7",
         "tinyglobby": "^0.2.17",
         "lightningcss": "^1.33.0"
@@ -4402,15 +4402,15 @@
         "./types/internal/*": null
       },
       "license": "MIT",
-      "localManifest": "upstream/krds/raw/npm/vite.json",
-      "sha256": "ba34bc2cd5e3e2c14de8d81d000e5596d4c110aab59b723c8b9bdb175df78723",
-      "registryUrl": "https://registry.npmjs.org/vite/8.3.5",
-      "selectionQuery": "https://registry.npmjs.org/vite/latest",
-      "retrievedAt": "2026-10-29T23:27:21.091Z",
+      "localManifest": "upstream/krds/raw/selected/vite-8.3.8.json",
+      "sha256": "bb08dd028e86d7299ed19aae42b95584dd29f451570943eb91aef623eb0c8084",
+      "registryUrl": "https://registry.npmjs.org/vite/8.3.8",
+      "selectionQuery": "https://registry.npmjs.org/vite/8.3.8",
+      "retrievedAt": "2026-12-28T09:56:04.685311Z",
       "dist": {
-        "tarball": "https://registry.npmjs.org/vite/-/vite-8.3.5.tgz",
-        "integrity": "sha512-z1YpjieJ9g0ebTmQpLBv/oq9E3F9EIlOe+7LahW8SrE3LTiG3udBRUXQOlYXP9b+IC2q2phHeVxj9xGlw34OEQ==",
-        "shasum": "9614f66026cb92fe486cb9d3c90780b2a69fc85d"
+        "shasum": "ad713bf2e46c241f344b5e50401297b77a08621d",
+        "tarball": "https://registry.npmjs.org/vite/-/vite-8.3.8.tgz",
+        "integrity": "sha512-LzOn3h9rG/0vhLdXrV4yJ4QFA9eEoqCl+Yx+kGJd7aB9w6nfNgVHKSYwLPZUHrz4ZGa+t+kXjV9itvcHDLQouA=="
       }
     },
     "vitepress@1.6.4": {
@@ -5507,11 +5507,11 @@
         "shasum": "924d47e890a78cdf2b72f3f41fe8ab98e089b81e"
       }
     },
-    "@vitest/browser-playwright@4.1.10": {
+    "@vitest/browser-playwright@4.1.12": {
       "name": "@vitest/browser-playwright",
-      "version": "4.1.10",
+      "version": "4.1.12",
       "peerDependencies": {
-        "vitest": "4.1.10",
+        "vitest": "4.1.12",
         "playwright": "*"
       },
       "peerDependenciesMeta": {
@@ -5521,8 +5521,8 @@
       },
       "dependencies": {
         "tinyrainbow": "^3.1.0",
-        "@vitest/mocker": "4.1.10",
-        "@vitest/browser": "4.1.10"
+        "@vitest/mocker": "4.1.12",
+        "@vitest/browser": "4.1.12"
       },
       "exports": {
         ".": {
@@ -5535,15 +5535,15 @@
         "./package.json": "./package.json"
       },
       "license": "MIT",
-      "localManifest": "upstream/krds/raw/selected/@vitest__browser-playwright-4.1.10.json",
-      "sha256": "2b7037e8e8f277373eab8ae673bfa47197cb032650f50d8c6937f10438aec790",
-      "registryUrl": "https://registry.npmjs.org/@vitest/browser-playwright/4.1.10",
-      "selectionQuery": "https://registry.npmjs.org/@vitest/browser-playwright/4.1.10",
-      "retrievedAt": "2026-10-29T23:28:13.505Z",
+      "localManifest": "upstream/krds/raw/selected/@vitest__browser-playwright-4.1.12.json",
+      "sha256": "56a3d626fbf3ff8cdbfb27ae430b8a1818b0c43312a7f7a313005262fdcf244f",
+      "registryUrl": "https://registry.npmjs.org/@vitest/browser-playwright/4.1.12",
+      "selectionQuery": "https://registry.npmjs.org/@vitest/browser-playwright/4.1.12",
+      "retrievedAt": "2026-12-28T09:56:05.099761Z",
       "dist": {
-        "tarball": "https://registry.npmjs.org/@vitest/browser-playwright/-/browser-playwright-4.1.10.tgz",
-        "integrity": "sha512-nMoXGEiRpT7m3W7NsbvrM2aKNwiNHZf+zEpUCvMteGjZFvfT96Q9fh7QyB98dvDWXiKvrLxA7bJ1mCOOv+JQPw==",
-        "shasum": "39e454b78a66e67b3d53e724e74d2020d79a1db7"
+        "shasum": "73acf1d5414b4a58da0de2ed8904d790d3d07802",
+        "tarball": "https://registry.npmjs.org/@vitest/browser-playwright/-/browser-playwright-4.1.12.tgz",
+        "integrity": "sha512-bU/TcyiBwFUijaIltxKXxgpQmLu9njO/t6G9wiD2LjSFX6SfmyUOf+pOJ8N26KsvhFOHWfVdzNS6P62ab/ONlA=="
       }
     },
     "@yarnpkg/cli-dist@4.14.1": {
@@ -5801,9 +5801,9 @@
         "shasum": "0b1bfb15f68c64b97032f3d78abbf98bdbba501f"
       }
     },
-    "vite@7.3.1": {
+    "vite@7.3.8": {
       "name": "vite",
-      "version": "7.3.1",
+      "version": "7.3.8",
       "engines": {
         "node": "^20.19.0 || >=22.12.0"
       },
@@ -5858,7 +5858,7 @@
       "dependencies": {
         "fdir": "^6.5.0",
         "rollup": "^4.43.0",
-        "esbuild": "^0.27.0",
+        "esbuild": "^0.27.0 || ^0.28.0",
         "postcss": "^8.5.6",
         "picomatch": "^4.0.3",
         "tinyglobby": "^0.2.15"
@@ -5877,20 +5877,20 @@
         "./types/internal/*": null
       },
       "license": "MIT",
-      "localManifest": "upstream/krds/raw/selected/vite-7.3.1.json",
-      "sha256": "3e613010937e4db49ed32e814d6a8cca29244f47a66d1cc291e29a91ad469a11",
-      "registryUrl": "https://registry.npmjs.org/vite/7.3.1",
-      "selectionQuery": "https://registry.npmjs.org/vite/7.3.1",
-      "retrievedAt": "2026-10-29T23:28:13.030Z",
+      "localManifest": "upstream/krds/raw/selected/vite-7.3.8.json",
+      "sha256": "c797ecb600d68eccb7742e66783d8fd474aa696e1d45a24815cffbb5ab66bfd8",
+      "registryUrl": "https://registry.npmjs.org/vite/7.3.8",
+      "selectionQuery": "https://registry.npmjs.org/vite/7.3.8",
+      "retrievedAt": "2026-12-28T09:56:04.816415Z",
       "dist": {
-        "tarball": "https://registry.npmjs.org/vite/-/vite-7.3.1.tgz",
-        "integrity": "sha512-w+N7Hifpc3gRjZ63vYBXA56dvvRlNWRczTdmCBBa+CotUzAPf5b7YMdMR/8CQoeYE5LX3W4wj6RYTgonm1b9DA==",
-        "shasum": "7f6cfe8fb9074138605e822a75d9d30b814d6507"
+        "shasum": "3ca056297e2bf004fe5a7e40b03c18a7aa133ada",
+        "tarball": "https://registry.npmjs.org/vite/-/vite-7.3.8.tgz",
+        "integrity": "sha512-3tTi78MAKhVk9h+YZVXMQ8POmneJuE97QUPAWtJghHzhH7BAyiqQOC2KZh1DWOsu/USB2cRXhznPByaabvYXfw=="
       }
     },
-    "vitest@4.1.10": {
+    "vitest@4.1.12": {
       "name": "vitest",
-      "version": "4.1.10",
+      "version": "4.1.12",
       "engines": {
         "node": "^20.0.0 || ^22.0.0 || >=24.0.0"
       },
@@ -5898,15 +5898,15 @@
         "vite": "^6.0.0 || ^7.0.0 || ^8.0.0",
         "jsdom": "*",
         "happy-dom": "*",
-        "@vitest/ui": "4.1.10",
+        "@vitest/ui": "4.1.12",
         "@types/node": "^20.0.0 || ^22.0.0 || >=24.0.0",
         "@edge-runtime/vm": "*",
         "@opentelemetry/api": "^1.9.0",
-        "@vitest/coverage-v8": "4.1.10",
-        "@vitest/browser-preview": "4.1.10",
-        "@vitest/coverage-istanbul": "4.1.10",
-        "@vitest/browser-playwright": "4.1.10",
-        "@vitest/browser-webdriverio": "4.1.10"
+        "@vitest/coverage-v8": "4.1.12",
+        "@vitest/browser-preview": "4.1.12",
+        "@vitest/coverage-istanbul": "4.1.12",
+        "@vitest/browser-playwright": "4.1.12",
+        "@vitest/browser-webdriverio": "^4.1.11"
       },
       "peerDependenciesMeta": {
         "vite": {
@@ -5955,18 +5955,18 @@
         "picomatch": "^4.0.3",
         "tinybench": "^2.9.0",
         "tinyglobby": "^0.2.15",
-        "@vitest/spy": "4.1.10",
+        "@vitest/spy": "4.1.12",
         "expect-type": "^1.3.0",
         "tinyrainbow": "^3.1.0",
         "magic-string": "^0.30.21",
-        "@vitest/utils": "4.1.10",
-        "@vitest/expect": "4.1.10",
-        "@vitest/mocker": "4.1.10",
-        "@vitest/runner": "4.1.10",
+        "@vitest/utils": "4.1.12",
+        "@vitest/expect": "4.1.12",
+        "@vitest/mocker": "4.1.12",
+        "@vitest/runner": "4.1.12",
         "es-module-lexer": "^2.0.0",
-        "@vitest/snapshot": "4.1.10",
+        "@vitest/snapshot": "4.1.12",
         "why-is-node-running": "^2.3.0",
-        "@vitest/pretty-format": "4.1.10"
+        "@vitest/pretty-format": "4.1.12"
       },
       "exports": {
         ".": {
@@ -6050,15 +6050,15 @@
         }
       },
       "license": "MIT",
-      "localManifest": "upstream/krds/raw/selected/vitest-4.1.10.json",
-      "sha256": "7719eabda8185d4c610f67c86670457278bbb5ce1fd1de4e5487a36b8206103b",
-      "registryUrl": "https://registry.npmjs.org/vitest/4.1.10",
-      "selectionQuery": "https://registry.npmjs.org/vitest/4.1.10",
-      "retrievedAt": "2026-10-29T23:28:13.277Z",
+      "localManifest": "upstream/krds/raw/selected/vitest-4.1.12.json",
+      "sha256": "6f6dd06b4b6f0611d655c76981a318a5f2ddf6e5ec032056876751c754fdbcc0",
+      "registryUrl": "https://registry.npmjs.org/vitest/4.1.12",
+      "selectionQuery": "https://registry.npmjs.org/vitest/4.1.12",
+      "retrievedAt": "2026-12-28T09:56:04.951657Z",
       "dist": {
-        "tarball": "https://registry.npmjs.org/vitest/-/vitest-4.1.10.tgz",
-        "integrity": "sha512-R9jUTe5S4Qb0HCd4TNqpC7oGcrMssMRGXLW80ubjWsW9VH5GF8y1Y0SFLY9AbqSk6nt0PnOx4H4WNJYZ13GUPw==",
-        "shasum": "7e9285efe264b1167050b7a3a7ff34788e1b7afc"
+        "shasum": "b372587e9c000f165f1757793178ea6b5631f82e",
+        "tarball": "https://registry.npmjs.org/vitest/-/vitest-4.1.12.tgz",
+        "integrity": "sha512-5eWdz2yb3ajxWF3C8C4TjkXl7FGm3n2E/VlazALrQHzK7nYMSGFnCZto0bbPNl77AwkOZVLk0YnBAejUu0NiWA=="
       }
     },
     "vue-tsc@3.3.14": {

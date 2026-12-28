@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "lockfileSha256": "83f105f30d4fe2e6227b4d46043b31ffab4728f43474eefd6609885923abfd74",
+  "lockfileSha256": "cef105647b13eee4536c18b59ed6fec48ce51ddebae90fae074ccc6e26b8f2b1",
   "retrievedAt": "2026-10-30T00:10:08.665961+00:00",
   "method": "All npm resolutions in yarn.lock matched to unmodified original package manifests in the integrity-protected Yarn cache. Cache is excluded from public packages. Metadata does not establish copying/bundling.",
-  "lockResolutionCount": 1980,
+  "lockResolutionCount": 1977,
   "missingManifests": [
     [
       "@astrojs/compiler-binding-android-arm64",
@@ -19,10 +19,6 @@
     ],
     [
       "@astrojs/compiler-binding-linux-arm64-musl",
-      "0.5.3"
-    ],
-    [
-      "@astrojs/compiler-binding-linux-x64-gnu",
       "0.5.3"
     ],
     [
@@ -62,10 +58,6 @@
       "0.11.7"
     ],
     [
-      "@bruits/satteri-linux-x64-gnu",
-      "0.11.7"
-    ],
-    [
       "@bruits/satteri-linux-x64-musl",
       "0.11.7"
     ],
@@ -83,15 +75,7 @@
     ],
     [
       "@esbuild/aix-ppc64",
-      "0.27.7"
-    ],
-    [
-      "@esbuild/aix-ppc64",
       "0.28.2"
-    ],
-    [
-      "@esbuild/android-arm64",
-      "0.27.7"
     ],
     [
       "@esbuild/android-arm64",
@@ -99,15 +83,7 @@
     ],
     [
       "@esbuild/android-arm",
-      "0.27.7"
-    ],
-    [
-      "@esbuild/android-arm",
       "0.28.2"
-    ],
-    [
-      "@esbuild/android-x64",
-      "0.27.7"
     ],
     [
       "@esbuild/android-x64",
@@ -115,15 +91,7 @@
     ],
     [
       "@esbuild/darwin-x64",
-      "0.27.7"
-    ],
-    [
-      "@esbuild/darwin-x64",
       "0.28.2"
-    ],
-    [
-      "@esbuild/freebsd-arm64",
-      "0.27.7"
     ],
     [
       "@esbuild/freebsd-arm64",
@@ -131,15 +99,7 @@
     ],
     [
       "@esbuild/freebsd-x64",
-      "0.27.7"
-    ],
-    [
-      "@esbuild/freebsd-x64",
       "0.28.2"
-    ],
-    [
-      "@esbuild/linux-arm64",
-      "0.27.7"
     ],
     [
       "@esbuild/linux-arm64",
@@ -147,15 +107,7 @@
     ],
     [
       "@esbuild/linux-arm",
-      "0.27.7"
-    ],
-    [
-      "@esbuild/linux-arm",
       "0.28.2"
-    ],
-    [
-      "@esbuild/linux-ia32",
-      "0.27.7"
     ],
     [
       "@esbuild/linux-ia32",
@@ -163,15 +115,7 @@
     ],
     [
       "@esbuild/linux-loong64",
-      "0.27.7"
-    ],
-    [
-      "@esbuild/linux-loong64",
       "0.28.2"
-    ],
-    [
-      "@esbuild/linux-mips64el",
-      "0.27.7"
     ],
     [
       "@esbuild/linux-mips64el",
@@ -179,15 +123,7 @@
     ],
     [
       "@esbuild/linux-ppc64",
-      "0.27.7"
-    ],
-    [
-      "@esbuild/linux-ppc64",
       "0.28.2"
-    ],
-    [
-      "@esbuild/linux-riscv64",
-      "0.27.7"
     ],
     [
       "@esbuild/linux-riscv64",
@@ -195,23 +131,7 @@
     ],
     [
       "@esbuild/linux-s390x",
-      "0.27.7"
-    ],
-    [
-      "@esbuild/linux-s390x",
       "0.28.2"
-    ],
-    [
-      "@esbuild/linux-x64",
-      "0.27.7"
-    ],
-    [
-      "@esbuild/linux-x64",
-      "0.28.2"
-    ],
-    [
-      "@esbuild/netbsd-arm64",
-      "0.27.7"
     ],
     [
       "@esbuild/netbsd-arm64",
@@ -219,15 +139,7 @@
     ],
     [
       "@esbuild/netbsd-x64",
-      "0.27.7"
-    ],
-    [
-      "@esbuild/netbsd-x64",
       "0.28.2"
-    ],
-    [
-      "@esbuild/openbsd-arm64",
-      "0.27.7"
     ],
     [
       "@esbuild/openbsd-arm64",
@@ -235,15 +147,7 @@
     ],
     [
       "@esbuild/openbsd-x64",
-      "0.27.7"
-    ],
-    [
-      "@esbuild/openbsd-x64",
       "0.28.2"
-    ],
-    [
-      "@esbuild/openharmony-arm64",
-      "0.27.7"
     ],
     [
       "@esbuild/openharmony-arm64",
@@ -251,15 +155,7 @@
     ],
     [
       "@esbuild/sunos-x64",
-      "0.27.7"
-    ],
-    [
-      "@esbuild/sunos-x64",
       "0.28.2"
-    ],
-    [
-      "@esbuild/win32-arm64",
-      "0.27.7"
     ],
     [
       "@esbuild/win32-arm64",
@@ -267,15 +163,7 @@
     ],
     [
       "@esbuild/win32-ia32",
-      "0.27.7"
-    ],
-    [
-      "@esbuild/win32-ia32",
       "0.28.2"
-    ],
-    [
-      "@esbuild/win32-x64",
-      "0.27.7"
     ],
     [
       "@esbuild/win32-x64",
@@ -342,14 +230,6 @@
       "1.3.4"
     ],
     [
-      "@img/sharp-libvips-linux-x64",
-      "1.2.4"
-    ],
-    [
-      "@img/sharp-libvips-linux-x64",
-      "1.3.4"
-    ],
-    [
       "@img/sharp-libvips-linuxmusl-arm64",
       "1.2.4"
     ],
@@ -403,14 +283,6 @@
     ],
     [
       "@img/sharp-linux-s390x",
-      "0.35.5"
-    ],
-    [
-      "@img/sharp-linux-x64",
-      "0.34.5"
-    ],
-    [
-      "@img/sharp-linux-x64",
       "0.35.5"
     ],
     [
@@ -474,10 +346,6 @@
       "3.5.6"
     ],
     [
-      "@lmdb/lmdb-linux-x64",
-      "3.5.6"
-    ],
-    [
       "@lmdb/lmdb-win32-arm64",
       "3.5.6"
     ],
@@ -498,16 +366,8 @@
       "3.0.4"
     ],
     [
-      "@msgpackr-extract/msgpackr-extract-linux-x64",
-      "3.0.4"
-    ],
-    [
       "@msgpackr-extract/msgpackr-extract-win32-x64",
       "3.0.4"
-    ],
-    [
-      "@napi-rs/lzma-linux-x64-gnu",
-      "1.5.1"
     ],
     [
       "@napi-rs/nice-android-arm-eabi",
@@ -550,10 +410,6 @@
       "1.1.1"
     ],
     [
-      "@napi-rs/nice-linux-x64-gnu",
-      "1.1.1"
-    ],
-    [
       "@napi-rs/nice-linux-x64-musl",
       "1.1.1"
     ],
@@ -591,10 +447,6 @@
     ],
     [
       "@nx/nx-linux-arm64-musl",
-      "24.0.2"
-    ],
-    [
-      "@nx/nx-linux-x64-gnu",
       "24.0.2"
     ],
     [
@@ -706,14 +558,6 @@
       "0.150.0"
     ],
     [
-      "@oxc-parser/binding-linux-x64-gnu",
-      "0.127.0"
-    ],
-    [
-      "@oxc-parser/binding-linux-x64-gnu",
-      "0.150.0"
-    ],
-    [
       "@oxc-parser/binding-linux-x64-musl",
       "0.127.0"
     ],
@@ -806,10 +650,6 @@
       "11.21.2"
     ],
     [
-      "@oxc-resolver/binding-linux-x64-gnu",
-      "11.21.2"
-    ],
-    [
       "@oxc-resolver/binding-linux-x64-musl",
       "11.21.2"
     ],
@@ -858,10 +698,6 @@
       "2.6.0"
     ],
     [
-      "@parcel/watcher-linux-x64-glibc",
-      "2.6.0"
-    ],
-    [
       "@parcel/watcher-linux-x64-musl",
       "2.6.0"
     ],
@@ -883,6 +719,10 @@
     ],
     [
       "@rolldown/binding-android-arm-eabi",
+      "1.2.19"
+    ],
+    [
+      "@rolldown/binding-android-arm-eabi",
       "1.3.4"
     ],
     [
@@ -895,7 +735,15 @@
     ],
     [
       "@rolldown/binding-android-arm64",
+      "1.2.19"
+    ],
+    [
+      "@rolldown/binding-android-arm64",
       "1.3.4"
+    ],
+    [
+      "@rolldown/binding-darwin-arm64",
+      "1.2.19"
     ],
     [
       "@rolldown/binding-darwin-x64",
@@ -904,6 +752,10 @@
     [
       "@rolldown/binding-darwin-x64",
       "1.2.16"
+    ],
+    [
+      "@rolldown/binding-darwin-x64",
+      "1.2.19"
     ],
     [
       "@rolldown/binding-darwin-x64",
@@ -919,6 +771,10 @@
     ],
     [
       "@rolldown/binding-freebsd-x64",
+      "1.2.19"
+    ],
+    [
+      "@rolldown/binding-freebsd-x64",
       "1.3.4"
     ],
     [
@@ -928,6 +784,10 @@
     [
       "@rolldown/binding-linux-arm-gnueabihf",
       "1.2.16"
+    ],
+    [
+      "@rolldown/binding-linux-arm-gnueabihf",
+      "1.2.19"
     ],
     [
       "@rolldown/binding-linux-arm-gnueabihf",
@@ -943,6 +803,10 @@
     ],
     [
       "@rolldown/binding-linux-arm64-gnu",
+      "1.2.19"
+    ],
+    [
+      "@rolldown/binding-linux-arm64-gnu",
       "1.3.4"
     ],
     [
@@ -952,6 +816,10 @@
     [
       "@rolldown/binding-linux-arm64-musl",
       "1.2.16"
+    ],
+    [
+      "@rolldown/binding-linux-arm64-musl",
+      "1.2.19"
     ],
     [
       "@rolldown/binding-linux-arm64-musl",
@@ -967,6 +835,10 @@
     ],
     [
       "@rolldown/binding-linux-ppc64-gnu",
+      "1.2.19"
+    ],
+    [
+      "@rolldown/binding-linux-ppc64-gnu",
       "1.3.4"
     ],
     [
@@ -979,18 +851,10 @@
     ],
     [
       "@rolldown/binding-linux-s390x-gnu",
-      "1.3.4"
+      "1.2.19"
     ],
     [
-      "@rolldown/binding-linux-x64-gnu",
-      "1.2.15"
-    ],
-    [
-      "@rolldown/binding-linux-x64-gnu",
-      "1.2.16"
-    ],
-    [
-      "@rolldown/binding-linux-x64-gnu",
+      "@rolldown/binding-linux-s390x-gnu",
       "1.3.4"
     ],
     [
@@ -1000,6 +864,10 @@
     [
       "@rolldown/binding-linux-x64-musl",
       "1.2.16"
+    ],
+    [
+      "@rolldown/binding-linux-x64-musl",
+      "1.2.19"
     ],
     [
       "@rolldown/binding-linux-x64-musl",
@@ -1015,7 +883,15 @@
     ],
     [
       "@rolldown/binding-openharmony-arm64",
+      "1.2.19"
+    ],
+    [
+      "@rolldown/binding-openharmony-arm64",
       "1.3.4"
+    ],
+    [
+      "@rolldown/binding-wasm32-wasi",
+      "1.2.19"
     ],
     [
       "@rolldown/binding-wasm32-wasi",
@@ -1031,6 +907,10 @@
     ],
     [
       "@rolldown/binding-win32-arm64-msvc",
+      "1.2.19"
+    ],
+    [
+      "@rolldown/binding-win32-arm64-msvc",
       "1.3.4"
     ],
     [
@@ -1040,6 +920,10 @@
     [
       "@rolldown/binding-win32-x64-msvc",
       "1.2.16"
+    ],
+    [
+      "@rolldown/binding-win32-x64-msvc",
+      "1.2.19"
     ],
     [
       "@rolldown/binding-win32-x64-msvc",
@@ -1110,10 +994,6 @@
       "4.66.0"
     ],
     [
-      "@rollup/rollup-linux-x64-gnu",
-      "4.66.0"
-    ],
-    [
       "@rollup/rollup-linux-x64-musl",
       "4.66.0"
     ],
@@ -1150,10 +1030,6 @@
       "2.0.3"
     ],
     [
-      "@solidjs/compiler-linux-x64-gnu",
-      "2.0.3"
-    ],
-    [
       "@solidjs/compiler-win32-x64-msvc",
       "2.0.3"
     ],
@@ -1183,10 +1059,6 @@
     ],
     [
       "@yuku-core/binding-linux-arm64-musl",
-      "0.19.0"
-    ],
-    [
-      "@yuku-core/binding-linux-x64-gnu",
       "0.19.0"
     ],
     [
@@ -1223,10 +1095,6 @@
     ],
     [
       "lightningcss-linux-arm64-musl",
-      "1.33.0"
-    ],
-    [
-      "lightningcss-linux-x64-gnu",
       "1.33.0"
     ],
     [
@@ -1326,27 +1194,11 @@
       "1.107.0"
     ],
     [
-      "sass-embedded-linux-musl-x64",
-      "1.104.1"
-    ],
-    [
-      "sass-embedded-linux-musl-x64",
-      "1.107.0"
-    ],
-    [
       "sass-embedded-linux-riscv64",
       "1.104.1"
     ],
     [
       "sass-embedded-linux-riscv64",
-      "1.107.0"
-    ],
-    [
-      "sass-embedded-linux-x64",
-      "1.104.1"
-    ],
-    [
-      "sass-embedded-linux-x64",
       "1.107.0"
     ],
     [
@@ -1741,6 +1593,16 @@
       "licenseDocuments": [],
       "cacheFile": "@astrojs-compiler-binding-darwin-arm64-npm-0.5.3-dca72e1319-10c0.zip",
       "cacheSha256": "ce5428569bc15bcd5ee629f00c4ad4991d75a2378f366b8580ae9f372c4e607d"
+    },
+    "@astrojs/compiler-binding-linux-x64-gnu@0.5.3": {
+      "name": "@astrojs/compiler-binding-linux-x64-gnu",
+      "version": "0.5.3",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_astrojs_compiler-binding-linux-x64-gnu_0.5.3.json",
+      "manifestSha256": "12c10ebd3dc401474d6efcd59159dcdaec225d28a04eb4fc4dc69e4fd81e9f7c",
+      "licenseDocuments": [],
+      "cacheFile": "@astrojs-compiler-binding-linux-x64-gnu-npm-0.5.3-9516e72a65-10c0.zip",
+      "cacheSha256": "4a7ebdb8d41270d9cb9f79a5f5f4e7f7d3c0082c4725fb82cf77abdf820cf461"
     },
     "@astrojs/compiler-binding@0.5.3": {
       "name": "@astrojs/compiler-binding",
@@ -4812,6 +4674,16 @@
       "cacheFile": "@bruits-satteri-darwin-arm64-npm-0.11.7-0c7ec128b1-10c0.zip",
       "cacheSha256": "c3ebb6a49ce7721dbcd55f929f095e9414e930ce7a7699f2e0993f0eb4492c08"
     },
+    "@bruits/satteri-linux-x64-gnu@0.11.7": {
+      "name": "@bruits/satteri-linux-x64-gnu",
+      "version": "0.11.7",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_bruits_satteri-linux-x64-gnu_0.11.7.json",
+      "manifestSha256": "219f439690319b300499e32c5f4e3fcbe4e4d1102efe6586e058ca68ac6bb566",
+      "licenseDocuments": [],
+      "cacheFile": "@bruits-satteri-linux-x64-gnu-npm-0.11.7-3613511252-10c0.zip",
+      "cacheSha256": "bc77b07d2a9fd7bf8412a2d6dea35151d705671898236b36172fbe3b2bc0e9a6"
+    },
     "@bufbuild/protobuf@2.16.0": {
       "name": "@bufbuild/protobuf",
       "version": "2.16.0",
@@ -5137,6 +5009,21 @@
       "cacheFile": "@emnapi-core-npm-2.0.0-alpha.3-55609e28cb-dfc26f53eb.zip",
       "cacheSha256": "7295a1080ec5e69cc20a7460043cd2a0ce0598113e360ea1b04b3da8a347c744"
     },
+    "@emnapi/core@2.0.0-beta.2": {
+      "name": "@emnapi/core",
+      "version": "2.0.0-beta.2",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_emnapi_core_2.0.0-beta.2.json",
+      "manifestSha256": "810024b973ea81b3d6d5c33355f061a1d2ca444a5d43b860440bdba195dad38b",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/_emnapi_core_2.0.0-beta.2/LICENSE",
+          "sha256": "2088f55c6731498410b20c95ebd345ed4a4a800bf74c0fba4d282fd2a021daaa"
+        }
+      ],
+      "cacheFile": "@emnapi-core-npm-2.0.0-beta.2-51b89328f1-b59f3f2ac9.zip",
+      "cacheSha256": "11d08f41e1da3e5f1101860592c3b9933489bf1b99ddf5ec297b415bbcefa74a"
+    },
     "@emnapi/runtime@1.11.0": {
       "name": "@emnapi/runtime",
       "version": "1.11.0",
@@ -5227,6 +5114,21 @@
       "cacheFile": "@emnapi-runtime-npm-2.0.0-alpha.3-4047348006-c8f6e0ad2f.zip",
       "cacheSha256": "f37690091ac84f187d79550c26e8e5dcd2807145da35bf1363b89bbb97f18e28"
     },
+    "@emnapi/runtime@2.0.0-beta.2": {
+      "name": "@emnapi/runtime",
+      "version": "2.0.0-beta.2",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_emnapi_runtime_2.0.0-beta.2.json",
+      "manifestSha256": "c6be4695062aba5ef6943535b23a02d667a3b7b539a1afbeb874b79389526bea",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/_emnapi_runtime_2.0.0-beta.2/LICENSE",
+          "sha256": "2088f55c6731498410b20c95ebd345ed4a4a800bf74c0fba4d282fd2a021daaa"
+        }
+      ],
+      "cacheFile": "@emnapi-runtime-npm-2.0.0-beta.2-4f7db292af-d50727fb82.zip",
+      "cacheSha256": "a38ea0844ee8940b5ce263bfea631febd19cb24fd3ef3bc5a37633778a6119e6"
+    },
     "@emnapi/wasi-threads@1.0.4": {
       "name": "@emnapi/wasi-threads",
       "version": "1.0.4",
@@ -5302,15 +5204,20 @@
       "cacheFile": "@emnapi-wasi-threads-npm-2.0.1-02f7f8ec98-5f7bf4cc4f.zip",
       "cacheSha256": "4f6cfa2eb6b4d10ae2830072469b6fea1f94240e48aa7aeda44c1f13dae77e54"
     },
-    "@esbuild/darwin-arm64@0.27.7": {
-      "name": "@esbuild/darwin-arm64",
-      "version": "0.27.7",
+    "@emnapi/wasi-threads@2.2.0": {
+      "name": "@emnapi/wasi-threads",
+      "version": "2.2.0",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_esbuild_darwin-arm64_0.27.7.json",
-      "manifestSha256": "2716c24eaffc7327a0f910d977a72e266daa0d88f2155390dc31af0e164f4a0e",
-      "licenseDocuments": [],
-      "cacheFile": "@esbuild-darwin-arm64-npm-0.27.7-a0319000e7-10c0.zip",
-      "cacheSha256": "2a258b9bef6c3787f07e1f24841137198198e07bdacbaf4f5e7d999c3093ee67"
+      "manifestPath": "compliance/provenance-dependency-manifests/_emnapi_wasi-threads_2.2.0.json",
+      "manifestSha256": "33a239ed375d6aa21f5e9795e60deed2720262d5cb9742a7a627272c73fc037d",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/_emnapi_wasi-threads_2.2.0/LICENSE",
+          "sha256": "2088f55c6731498410b20c95ebd345ed4a4a800bf74c0fba4d282fd2a021daaa"
+        }
+      ],
+      "cacheFile": "@emnapi-wasi-threads-npm-2.2.0-6f3dce3920-27c6574fec.zip",
+      "cacheSha256": "c57b4878b4f2ba35abf94c595cef2d10ef3f5a5f8c89b4a9a9ca5cb98acaf2be"
     },
     "@esbuild/darwin-arm64@0.28.2": {
       "name": "@esbuild/darwin-arm64",
@@ -5321,6 +5228,16 @@
       "licenseDocuments": [],
       "cacheFile": "@esbuild-darwin-arm64-npm-0.28.2-5a01d12838-10c0.zip",
       "cacheSha256": "358db02a11523d3a6003a9feb158b14dd900c11020e218f6797453385ff26871"
+    },
+    "@esbuild/linux-x64@0.28.2": {
+      "name": "@esbuild/linux-x64",
+      "version": "0.28.2",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_esbuild_linux-x64_0.28.2.json",
+      "manifestSha256": "a3924c1835c7849adeb3d82ac24525da0d4190607b60d05265dc6746bde2ddb8",
+      "licenseDocuments": [],
+      "cacheFile": "@esbuild-linux-x64-npm-0.28.2-74b0dea1a6-10c0.zip",
+      "cacheSha256": "ce11cae1409c668e4ed6179aae12646f7a39213b88eaa4246a7dc23984f4f103"
     },
     "@floating-ui/core@1.8.0": {
       "name": "@floating-ui/core",
@@ -5446,6 +5363,56 @@
       "licenseDocuments": [],
       "cacheFile": "@img-sharp-libvips-darwin-arm64-npm-1.3.4-264ee1b7a8-10c0.zip",
       "cacheSha256": "ce192fb47db84b5e87ad0768bb6120c819cd631b9954a347359ca3db14de75c6"
+    },
+    "@img/sharp-libvips-linux-x64@1.2.4": {
+      "name": "@img/sharp-libvips-linux-x64",
+      "version": "1.2.4",
+      "licenseMetadata": "LGPL-3.0-or-later",
+      "manifestPath": "compliance/provenance-dependency-manifests/_img_sharp-libvips-linux-x64_1.2.4.json",
+      "manifestSha256": "d45b80cb79391bbfe21e935e599d30c545b62f5c255d96fee2cb7b6f0b171f5a",
+      "licenseDocuments": [],
+      "cacheFile": "@img-sharp-libvips-linux-x64-npm-1.2.4-105fd6d44d-10c0.zip",
+      "cacheSha256": "c044c2e8374e44af8c558a4eca2895d4beb7a9c0b95e98b9b90ed3fc44c79c56"
+    },
+    "@img/sharp-libvips-linux-x64@1.3.4": {
+      "name": "@img/sharp-libvips-linux-x64",
+      "version": "1.3.4",
+      "licenseMetadata": "LGPL-3.0-or-later",
+      "manifestPath": "compliance/provenance-dependency-manifests/_img_sharp-libvips-linux-x64_1.3.4.json",
+      "manifestSha256": "2c5f6f9abf74c1492622d5dc4e4da056ab0712fd71de61e03a687c88b8cdab4e",
+      "licenseDocuments": [],
+      "cacheFile": "@img-sharp-libvips-linux-x64-npm-1.3.4-28ab0da74d-10c0.zip",
+      "cacheSha256": "14acf9b5606401dbc65df062708cb7aa6956d199a9ab84645563492d98490a6d"
+    },
+    "@img/sharp-linux-x64@0.34.5": {
+      "name": "@img/sharp-linux-x64",
+      "version": "0.34.5",
+      "licenseMetadata": "Apache-2.0",
+      "manifestPath": "compliance/provenance-dependency-manifests/_img_sharp-linux-x64_0.34.5.json",
+      "manifestSha256": "049911809cbabb4496f28fbf6e6b4d854fff7b8699a225dcec779d81a72e9781",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/_img_sharp-linux-x64_0.34.5/LICENSE",
+          "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
+        }
+      ],
+      "cacheFile": "@img-sharp-linux-x64-npm-0.34.5-06b002e5f6-10c0.zip",
+      "cacheSha256": "3e78c59f41174e048367a0abb2ba5987e9f4d7a81527689d834975f00aa171c6"
+    },
+    "@img/sharp-linux-x64@0.35.5": {
+      "name": "@img/sharp-linux-x64",
+      "version": "0.35.5",
+      "licenseMetadata": "Apache-2.0",
+      "manifestPath": "compliance/provenance-dependency-manifests/_img_sharp-linux-x64_0.35.5.json",
+      "manifestSha256": "181c58413d16ac3ce035f39c94c614031e03c023d88315712a81ed210c9fa04c",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/_img_sharp-linux-x64_0.35.5/LICENSE",
+          "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
+        }
+      ],
+      "cacheFile": "@img-sharp-linux-x64-npm-0.35.5-460d7b7e7e-10c0.zip",
+      "cacheSha256": "e34acecd56729489c6adadee5aac52999e41f7cb98f8004a14e2adbdd086f0f2"
     },
     "@img/sharp-wasm32@0.35.5": {
       "name": "@img/sharp-wasm32",
@@ -6312,6 +6279,16 @@
       "cacheFile": "@lmdb-lmdb-darwin-arm64-npm-3.5.6-37461d96eb-10c0.zip",
       "cacheSha256": "c890a101ab06a0e948ce845d6100a2314f91f71708080391e6efd96aacfa98a3"
     },
+    "@lmdb/lmdb-linux-x64@3.5.6": {
+      "name": "@lmdb/lmdb-linux-x64",
+      "version": "3.5.6",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_lmdb_lmdb-linux-x64_3.5.6.json",
+      "manifestSha256": "2c5148a39d81356da1fa2397f32973c41cebed1aa7ed91fd58f4138294f60596",
+      "licenseDocuments": [],
+      "cacheFile": "@lmdb-lmdb-linux-x64-npm-3.5.6-9a31915ec1-10c0.zip",
+      "cacheSha256": "2b2126b60c9ac47b8258624c23f0653038b4e1a1b663d50b5e301db2cc38f925"
+    },
     "@mdx-js/mdx@3.1.1": {
       "name": "@mdx-js/mdx",
       "version": "3.1.1",
@@ -6367,6 +6344,26 @@
       "cacheFile": "@msgpackr-extract-msgpackr-extract-darwin-arm64-npm-3.0.4-893be39e35-10c0.zip",
       "cacheSha256": "fc76d2c5edd6992203d31733cdf9d542071f861c7f242428fd05f5b62b38b8ee"
     },
+    "@msgpackr-extract/msgpackr-extract-linux-x64@3.0.4": {
+      "name": "@msgpackr-extract/msgpackr-extract-linux-x64",
+      "version": "3.0.4",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_msgpackr-extract_msgpackr-extract-linux-x64_3.0.4.json",
+      "manifestSha256": "0feb6407da586c3576fc9f3fb8b512600e5382283895106927a7d91b2bad85d7",
+      "licenseDocuments": [],
+      "cacheFile": "@msgpackr-extract-msgpackr-extract-linux-x64-npm-3.0.4-3ce296ddb8-10c0.zip",
+      "cacheSha256": "2c73ea9635719caded1afc5080dc28b5b319512d2b494e818184f3ead7f05b9e"
+    },
+    "@napi-rs/lzma-linux-x64-gnu@1.5.1": {
+      "name": "@napi-rs/lzma-linux-x64-gnu",
+      "version": "1.5.1",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_napi-rs_lzma-linux-x64-gnu_1.5.1.json",
+      "manifestSha256": "578e2a50ae69cd627c2953f8fa677efbf89f3087efeafff2db65aa31b81dc136",
+      "licenseDocuments": [],
+      "cacheFile": "@napi-rs-lzma-linux-x64-gnu-npm-1.5.1-f7590e86fd-10c0.zip",
+      "cacheSha256": "727e4fce627a7729715671c8bb4cf0fdf98a4111d90876461a61ea9cd4f3c18b"
+    },
     "@napi-rs/nice-darwin-arm64@1.1.1": {
       "name": "@napi-rs/nice-darwin-arm64",
       "version": "1.1.1",
@@ -6376,6 +6373,16 @@
       "licenseDocuments": [],
       "cacheFile": "@napi-rs-nice-darwin-arm64-npm-1.1.1-1a74441cb9-10c0.zip",
       "cacheSha256": "fe516912161a5ddb57634e0a137e692805c0349f35fdb2ddb71733bd9643724f"
+    },
+    "@napi-rs/nice-linux-x64-gnu@1.1.1": {
+      "name": "@napi-rs/nice-linux-x64-gnu",
+      "version": "1.1.1",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_napi-rs_nice-linux-x64-gnu_1.1.1.json",
+      "manifestSha256": "c406246561b423db8abc92f880e6e9b2f67ee45dff2ac3041e7a03f09bafdfb7",
+      "licenseDocuments": [],
+      "cacheFile": "@napi-rs-nice-linux-x64-gnu-npm-1.1.1-338466c840-10c0.zip",
+      "cacheSha256": "ce18fb4b0676aeba7281ced97a59c149e6cd643971bdaec5b385c7398082fcf3"
     },
     "@napi-rs/nice@1.1.1": {
       "name": "@napi-rs/nice",
@@ -6517,6 +6524,21 @@
       "cacheFile": "@nx-nx-darwin-arm64-npm-24.0.2-73fef18294-10c0.zip",
       "cacheSha256": "0af76bb2f0256321545522756d59eef46ad8a93eb500e6c4ab89fa63a007b85c"
     },
+    "@nx/nx-linux-x64-gnu@24.0.2": {
+      "name": "@nx/nx-linux-x64-gnu",
+      "version": "24.0.2",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_nx_nx-linux-x64-gnu_24.0.2.json",
+      "manifestSha256": "0470eec381e82780a20150c7dfe9f29214706b40b383adf70fd8a1e68a70932b",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/_nx_nx-linux-x64-gnu_24.0.2/LICENSE",
+          "sha256": "50bb7bf81374073606d3c3f277762d5222d82c918b2088f3789ed7e5f9f8b496"
+        }
+      ],
+      "cacheFile": "@nx-nx-linux-x64-gnu-npm-24.0.2-81458f6357-10c0.zip",
+      "cacheSha256": "6d7af480b945c95d287d10564dbcb98a71aaf7d8f46f910e76f78a3dd51f362b"
+    },
     "@nx/workspace@24.0.2": {
       "name": "@nx/workspace",
       "version": "24.0.2",
@@ -6576,6 +6598,26 @@
       "licenseDocuments": [],
       "cacheFile": "@oxc-parser-binding-darwin-arm64-npm-0.150.0-02651da2eb-10c0.zip",
       "cacheSha256": "16755a5e66feb6f86ce27c9ad3c502d7e2c28bec60e3db9b02e118a3525aa08d"
+    },
+    "@oxc-parser/binding-linux-x64-gnu@0.127.0": {
+      "name": "@oxc-parser/binding-linux-x64-gnu",
+      "version": "0.127.0",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_oxc-parser_binding-linux-x64-gnu_0.127.0.json",
+      "manifestSha256": "e86c249f3d9c7f551bc192258791e18df050fab1a5b3f11a2fdf1b2a88430f37",
+      "licenseDocuments": [],
+      "cacheFile": "@oxc-parser-binding-linux-x64-gnu-npm-0.127.0-b68e209444-10c0.zip",
+      "cacheSha256": "c4135063752942272a5cdeb564b806fb69e17699feaf7a017c4e6ab1163e0f13"
+    },
+    "@oxc-parser/binding-linux-x64-gnu@0.150.0": {
+      "name": "@oxc-parser/binding-linux-x64-gnu",
+      "version": "0.150.0",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_oxc-parser_binding-linux-x64-gnu_0.150.0.json",
+      "manifestSha256": "9542cf906f55aa68e6af167519abd4d95b3bb29cdb021050621b7abc146cf3f2",
+      "licenseDocuments": [],
+      "cacheFile": "@oxc-parser-binding-linux-x64-gnu-npm-0.150.0-43a45703ee-10c0.zip",
+      "cacheSha256": "4bf61a4b2a37582f4a593153bb111cb2d10072575aebeed6ba04d42e4acfaca9"
     },
     "@oxc-parser/binding-wasm32-wasi@0.150.0": {
       "name": "@oxc-parser/binding-wasm32-wasi",
@@ -6672,6 +6714,16 @@
       "cacheFile": "@oxc-resolver-binding-darwin-arm64-npm-11.21.2-4a0b0fb5d5-10c0.zip",
       "cacheSha256": "e9b0bb5b7f4a1db7d3b0f1958ca25edeaa2fb549b7709f108924fb8ae4c18da2"
     },
+    "@oxc-resolver/binding-linux-x64-gnu@11.21.2": {
+      "name": "@oxc-resolver/binding-linux-x64-gnu",
+      "version": "11.21.2",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_oxc-resolver_binding-linux-x64-gnu_11.21.2.json",
+      "manifestSha256": "605d77ee2e625b3fa2aac5a0f5112488c1e2b1c1f5816dce3165d15d1f419c77",
+      "licenseDocuments": [],
+      "cacheFile": "@oxc-resolver-binding-linux-x64-gnu-npm-11.21.2-a5b91867c3-10c0.zip",
+      "cacheSha256": "be68d1f1dc0d9821162172b066cda1993c7a0588df6b6ae197e98af84abf775b"
+    },
     "@parcel/watcher-darwin-arm64@2.6.0": {
       "name": "@parcel/watcher-darwin-arm64",
       "version": "2.6.0",
@@ -6686,6 +6738,21 @@
       ],
       "cacheFile": "@parcel-watcher-darwin-arm64-npm-2.6.0-6e16c396ae-10c0.zip",
       "cacheSha256": "57e855927f3eb8e99aa37d68abe465a8e25317cab3d522a1c05156f120680c23"
+    },
+    "@parcel/watcher-linux-x64-glibc@2.6.0": {
+      "name": "@parcel/watcher-linux-x64-glibc",
+      "version": "2.6.0",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_parcel_watcher-linux-x64-glibc_2.6.0.json",
+      "manifestSha256": "264a1fa4774f0b23c4b96751e41b37847c414f3b78bda00cb50558cc76b3c424",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/_parcel_watcher-linux-x64-glibc_2.6.0/LICENSE",
+          "sha256": "5cfba9d5711264d45a2431a53c79f597cef12720cc7c764db2602daa92d0bd2a"
+        }
+      ],
+      "cacheFile": "@parcel-watcher-linux-x64-glibc-npm-2.6.0-e9a3058888-10c0.zip",
+      "cacheSha256": "f015d46f18d9ac233b1715e8aa2a712c93ba1ce497078f6c0d099bd56b8c4c57"
     },
     "@parcel/watcher@2.6.0": {
       "name": "@parcel/watcher",
@@ -6951,6 +7018,46 @@
       "cacheFile": "@rolldown-binding-darwin-arm64-npm-1.3.4-37f83c4eb7-10c0.zip",
       "cacheSha256": "b7ab1273d15233c76cab25a379f687bfcd953189b5a5df100b233bc5bacff9c5"
     },
+    "@rolldown/binding-linux-x64-gnu@1.2.15": {
+      "name": "@rolldown/binding-linux-x64-gnu",
+      "version": "1.2.15",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_rolldown_binding-linux-x64-gnu_1.2.15.json",
+      "manifestSha256": "0e773d8624b5dd8f9710f0944870491347162d55069414bb124876c3c0333db2",
+      "licenseDocuments": [],
+      "cacheFile": "@rolldown-binding-linux-x64-gnu-npm-1.2.15-618ddcd9e1-10c0.zip",
+      "cacheSha256": "c802e85fd395b5e0de4ece4af22f7ca13c528757c2b7367e590237750a95f466"
+    },
+    "@rolldown/binding-linux-x64-gnu@1.2.16": {
+      "name": "@rolldown/binding-linux-x64-gnu",
+      "version": "1.2.16",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_rolldown_binding-linux-x64-gnu_1.2.16.json",
+      "manifestSha256": "f124c37bcb624f2119803434f314a8f5a337d149eed223cda418a4c708a6108f",
+      "licenseDocuments": [],
+      "cacheFile": "@rolldown-binding-linux-x64-gnu-npm-1.2.16-0798bc4c12-10c0.zip",
+      "cacheSha256": "1e33f925f84b8764325ff2157eb80ca91bfb311b3608670f5246d52cee322fe5"
+    },
+    "@rolldown/binding-linux-x64-gnu@1.2.19": {
+      "name": "@rolldown/binding-linux-x64-gnu",
+      "version": "1.2.19",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_rolldown_binding-linux-x64-gnu_1.2.19.json",
+      "manifestSha256": "7ee2e54bd747874a9291e479fe59dbc83537d1d390e5ca83de246e378a633380",
+      "licenseDocuments": [],
+      "cacheFile": "@rolldown-binding-linux-x64-gnu-npm-1.2.19-f59520272b-10c0.zip",
+      "cacheSha256": "19a67589a6a7d4a9dfca26fc4852166cbc31595e98d62a2d6949eee531eae491"
+    },
+    "@rolldown/binding-linux-x64-gnu@1.3.4": {
+      "name": "@rolldown/binding-linux-x64-gnu",
+      "version": "1.3.4",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_rolldown_binding-linux-x64-gnu_1.3.4.json",
+      "manifestSha256": "0327967d4d70ec750d7faea0f3382f69393c8bd97c890ad5b635f5535e2ea2fa",
+      "licenseDocuments": [],
+      "cacheFile": "@rolldown-binding-linux-x64-gnu-npm-1.3.4-1fdeb77ddc-10c0.zip",
+      "cacheSha256": "b989bb330b2040fdab03106b1da8c6a73e6724f7f35ad7a6f055daab2ef08776"
+    },
     "@rolldown/pluginutils@1.0.1": {
       "name": "@rolldown/pluginutils",
       "version": "1.0.1",
@@ -6990,6 +7097,16 @@
       "licenseDocuments": [],
       "cacheFile": "@rollup-rollup-darwin-arm64-npm-4.66.0-9961f8a278-10c0.zip",
       "cacheSha256": "4360caa8bdf2814f951fa247aa36b0d4e9e5c33a27e04be1cefda3c17bdaa479"
+    },
+    "@rollup/rollup-linux-x64-gnu@4.66.0": {
+      "name": "@rollup/rollup-linux-x64-gnu",
+      "version": "4.66.0",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_rollup_rollup-linux-x64-gnu_4.66.0.json",
+      "manifestSha256": "f357e3456be67014c29ffe1277a30935954597b10a2aa8c27f133bc688107975",
+      "licenseDocuments": [],
+      "cacheFile": "@rollup-rollup-linux-x64-gnu-npm-4.66.0-f3b63650e8-10c0.zip",
+      "cacheSha256": "2ee02521fcf1fd37e574f3c267c9e8dcb15583a1ec2560564485adee8ed447bf"
     },
     "@schematics/angular@22.2.5": {
       "name": "@schematics/angular",
@@ -7311,6 +7428,16 @@
       "cacheFile": "@solidjs-compiler-darwin-arm64-npm-2.0.3-009f4de526-10c0.zip",
       "cacheSha256": "e1d9d4ee9901f6078aa55144fdecb41e3843c05db733258ce9221a2f21d73c48"
     },
+    "@solidjs/compiler-linux-x64-gnu@2.0.3": {
+      "name": "@solidjs/compiler-linux-x64-gnu",
+      "version": "2.0.3",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_solidjs_compiler-linux-x64-gnu_2.0.3.json",
+      "manifestSha256": "2cd9a7603fdd253b02d342e63bbe4f340256bea0d658cb81246ea9f12bd7af19",
+      "licenseDocuments": [],
+      "cacheFile": "@solidjs-compiler-linux-x64-gnu-npm-2.0.3-dec3ef117d-10c0.zip",
+      "cacheSha256": "f4117bfc433cfac9361d4342d81acf3134ddca0b9c3825dce8f42c17c3e4bf1e"
+    },
     "@solidjs/compiler-wasm32-wasi@2.0.3": {
       "name": "@solidjs/compiler-wasm32-wasi",
       "version": "2.0.3",
@@ -7586,20 +7713,20 @@
       "cacheFile": "@sveltejs-acorn-typescript-npm-1.0.13-5797734d33-c470221feb.zip",
       "cacheSha256": "bbd40f1746b220c185ff0d3fe62699b9656863f24ca1e205c15bd5a8967967ea"
     },
-    "@sveltejs/kit@3.1.0": {
+    "@sveltejs/kit@3.1.1": {
       "name": "@sveltejs/kit",
-      "version": "3.1.0",
+      "version": "3.1.1",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_sveltejs_kit_3.1.0.json",
-      "manifestSha256": "0947494937f66753afc93bfd3883e0ac826f0bdc356a5e46e9c5a10f1537301d",
+      "manifestPath": "compliance/provenance-dependency-manifests/_sveltejs_kit_3.1.1.json",
+      "manifestSha256": "4cb1f2fc641ed789996cd81b8dbd05d88557d960ae35741d535845ae8c0cc005",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/_sveltejs_kit_3.1.0/LICENSE",
+          "localPath": "LICENSES/dependencies/_sveltejs_kit_3.1.1/LICENSE",
           "sha256": "ac6ecdc526c9e6aec1db76f0e8dfe344d792380e974686476e7c512152ae2636"
         }
       ],
-      "cacheFile": "@sveltejs-kit-npm-3.1.0-8b57563c24-b20b3b5b1e.zip",
-      "cacheSha256": "d171d49f59b717f17ba399a92da0719fecc744d5e766810d24652b71b222c00e"
+      "cacheFile": "@sveltejs-kit-npm-3.1.1-e28778c61f-f7f86a3788.zip",
+      "cacheSha256": "86537bd9e9e472a10190eca8f54c7cf57e61aabd93e5fb5db64fcfce5b54dc69"
     },
     "@sveltejs/load-config@0.2.3": {
       "name": "@sveltejs/load-config",
@@ -8566,35 +8693,35 @@
       "cacheFile": "@vitejs-plugin-vue-npm-6.0.10-6d01abf644-19d004cd1a.zip",
       "cacheSha256": "498da591b1be3366452595fead49052fc22215d9d4c1de1705b23980a6fc0f85"
     },
-    "@vitest/browser-playwright@4.1.10": {
+    "@vitest/browser-playwright@4.1.12": {
       "name": "@vitest/browser-playwright",
-      "version": "4.1.10",
+      "version": "4.1.12",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_vitest_browser-playwright_4.1.10.json",
-      "manifestSha256": "d6d09b6ffe290fe9301e6d211997453fba44c2efcbaa10f5cdab0f7b2765f601",
+      "manifestPath": "compliance/provenance-dependency-manifests/_vitest_browser-playwright_4.1.12.json",
+      "manifestSha256": "838dc60a816a68b3dbacf848181523751c4ef6222b32b81895927a424292d3e4",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/_vitest_browser-playwright_4.1.10/LICENSE",
+          "localPath": "LICENSES/dependencies/_vitest_browser-playwright_4.1.12/LICENSE",
           "sha256": "04575fc5bfae19a9b63100f8691f901a2e15a399011ac02db435a9ef27295551"
         }
       ],
-      "cacheFile": "@vitest-browser-playwright-npm-4.1.10-371dfddaf8-161530da4d.zip",
-      "cacheSha256": "1a47e1f91947a7fb5651fd421426bff0e47c73e11aac7b8456e9ca95659171c9"
+      "cacheFile": "@vitest-browser-playwright-npm-4.1.12-2617d8f62e-52adce8d8d.zip",
+      "cacheSha256": "7ad897e9edeac75caa70ea5ea5a230b4a15408c6234e3d54263655cd75331b4d"
     },
-    "@vitest/browser@4.1.10": {
+    "@vitest/browser@4.1.12": {
       "name": "@vitest/browser",
-      "version": "4.1.10",
+      "version": "4.1.12",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_vitest_browser_4.1.10.json",
-      "manifestSha256": "7f5448a56d9dee23a01ae35509bc7ba76c6d2ff8b27b016d5af97537d67d5d5c",
+      "manifestPath": "compliance/provenance-dependency-manifests/_vitest_browser_4.1.12.json",
+      "manifestSha256": "8f3860899e0fe5342a6ef0a3e080c2ee0a65ca6e3733131661c5aa3ffd784f8b",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/_vitest_browser_4.1.10/LICENSE",
+          "localPath": "LICENSES/dependencies/_vitest_browser_4.1.12/LICENSE",
           "sha256": "04575fc5bfae19a9b63100f8691f901a2e15a399011ac02db435a9ef27295551"
         }
       ],
-      "cacheFile": "@vitest-browser-npm-4.1.10-dc9880c5bd-61c86b8c0f.zip",
-      "cacheSha256": "4a30edfcd1de588fe44da123373c3625bfe110a4077dafa9b7f10f9f93363fce"
+      "cacheFile": "@vitest-browser-npm-4.1.12-e7ee045a7d-2d0dce0913.zip",
+      "cacheSha256": "37f5087ef9f9b211b4b3992d48fbe95f58fb6b3639baee947e1f3595fd31e02b"
     },
     "@vitest/expect@3.2.4": {
       "name": "@vitest/expect",
@@ -8611,35 +8738,35 @@
       "cacheFile": "@vitest-expect-npm-3.2.4-97c526d5cc-7586104e3f.zip",
       "cacheSha256": "b70c3d75ad18f9d4f2335f5d8c6a59917372df795fafe35480d76f416c6f604b"
     },
-    "@vitest/expect@4.1.10": {
+    "@vitest/expect@4.1.12": {
       "name": "@vitest/expect",
-      "version": "4.1.10",
+      "version": "4.1.12",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_vitest_expect_4.1.10.json",
-      "manifestSha256": "30518dc5848df4c551cc30e3230cbf904c66c4534353c485171a41864449a298",
+      "manifestPath": "compliance/provenance-dependency-manifests/_vitest_expect_4.1.12.json",
+      "manifestSha256": "98a4c135fb0993d11cec19f0b48f986e8d9e02cff8a68d1306ff50dc64a9915b",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/_vitest_expect_4.1.10/LICENSE",
+          "localPath": "LICENSES/dependencies/_vitest_expect_4.1.12/LICENSE",
           "sha256": "04575fc5bfae19a9b63100f8691f901a2e15a399011ac02db435a9ef27295551"
         }
       ],
-      "cacheFile": "@vitest-expect-npm-4.1.10-010fc7fc98-a817ad0d9b.zip",
-      "cacheSha256": "56ebc5be80a66517bddc734bda64fbd6c194760ed29744cfa820be871b97cdfd"
+      "cacheFile": "@vitest-expect-npm-4.1.12-08358a92a5-386bbb6b7a.zip",
+      "cacheSha256": "342330cc88ef07b2537677337ddecad1863b94e57c61ad25c2ebaf5b37569aff"
     },
-    "@vitest/mocker@4.1.10": {
+    "@vitest/mocker@4.1.12": {
       "name": "@vitest/mocker",
-      "version": "4.1.10",
+      "version": "4.1.12",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_vitest_mocker_4.1.10.json",
-      "manifestSha256": "981f5c32b6a1a6b605dc564c26025c2e71e2445fa4b23b78716ee98fb9b7cae7",
+      "manifestPath": "compliance/provenance-dependency-manifests/_vitest_mocker_4.1.12.json",
+      "manifestSha256": "088f9fa2fbb35aea0fd36a12dbff0cfd178b99e7efe5c1f3a863b7ac37230e6e",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/_vitest_mocker_4.1.10/LICENSE",
+          "localPath": "LICENSES/dependencies/_vitest_mocker_4.1.12/LICENSE",
           "sha256": "04575fc5bfae19a9b63100f8691f901a2e15a399011ac02db435a9ef27295551"
         }
       ],
-      "cacheFile": "@vitest-mocker-npm-4.1.10-fe67ca0093-4aa70b0df5.zip",
-      "cacheSha256": "6f9e85c2edcda6dcfca3950a8121705d90ac039017c922993954928784d2426e"
+      "cacheFile": "@vitest-mocker-npm-4.1.12-0681b4e083-6fccf67d42.zip",
+      "cacheSha256": "b534ac7eb3ca170b8e737bf0aed1cddfc1fa682c45a1077184de95105355d918"
     },
     "@vitest/pretty-format@3.2.4": {
       "name": "@vitest/pretty-format",
@@ -8656,50 +8783,50 @@
       "cacheFile": "@vitest-pretty-format-npm-3.2.4-d7da0d3faf-5ad7d4278e.zip",
       "cacheSha256": "cd4f9a733ec118925f01fee88508995064ddfe609f3156899465a3f18492b465"
     },
-    "@vitest/pretty-format@4.1.10": {
+    "@vitest/pretty-format@4.1.12": {
       "name": "@vitest/pretty-format",
-      "version": "4.1.10",
+      "version": "4.1.12",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_vitest_pretty-format_4.1.10.json",
-      "manifestSha256": "79afc6e5565cbf9a2c6a93b49c4bff186c39728a84144a140071f2edd2841777",
+      "manifestPath": "compliance/provenance-dependency-manifests/_vitest_pretty-format_4.1.12.json",
+      "manifestSha256": "6cb0a3aed2f0251b482b74c3133c64fd8700cd804bc91921b2fd02e98d9f18b6",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/_vitest_pretty-format_4.1.10/LICENSE",
+          "localPath": "LICENSES/dependencies/_vitest_pretty-format_4.1.12/LICENSE",
           "sha256": "04575fc5bfae19a9b63100f8691f901a2e15a399011ac02db435a9ef27295551"
         }
       ],
-      "cacheFile": "@vitest-pretty-format-npm-4.1.10-68686135b7-1a5daba730.zip",
-      "cacheSha256": "62f250a729dc7b6f0693f1df4dfad935800cbdcbc7c1d7cef6e1758d67e19b32"
+      "cacheFile": "@vitest-pretty-format-npm-4.1.12-a7e7c7d96b-b3d3635a49.zip",
+      "cacheSha256": "f8a33a833076367afe92bb54c8c26ebd34efe80b09e1814d773d79f157bd2987"
     },
-    "@vitest/runner@4.1.10": {
+    "@vitest/runner@4.1.12": {
       "name": "@vitest/runner",
-      "version": "4.1.10",
+      "version": "4.1.12",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_vitest_runner_4.1.10.json",
-      "manifestSha256": "88a637f7e421c0f0e092b372cde1213a0be40805eff30fac2f1e855470805c76",
+      "manifestPath": "compliance/provenance-dependency-manifests/_vitest_runner_4.1.12.json",
+      "manifestSha256": "54a437a3811773a3dcf8d17eb89120e0ed91f820c752fc76c37b83d22e6f76bf",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/_vitest_runner_4.1.10/LICENSE",
+          "localPath": "LICENSES/dependencies/_vitest_runner_4.1.12/LICENSE",
           "sha256": "04575fc5bfae19a9b63100f8691f901a2e15a399011ac02db435a9ef27295551"
         }
       ],
-      "cacheFile": "@vitest-runner-npm-4.1.10-d7436101c9-554b72639d.zip",
-      "cacheSha256": "f7d350e0705ee2671c54cbf5358d8fe0a03b3ccf59391a92e124b1e145e42182"
+      "cacheFile": "@vitest-runner-npm-4.1.12-d31a7e819b-d39b42c4e0.zip",
+      "cacheSha256": "9c7fe75cb5381447227bc1a0f605e8df0cad739773e084020e4b4f67239d40d8"
     },
-    "@vitest/snapshot@4.1.10": {
+    "@vitest/snapshot@4.1.12": {
       "name": "@vitest/snapshot",
-      "version": "4.1.10",
+      "version": "4.1.12",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_vitest_snapshot_4.1.10.json",
-      "manifestSha256": "c28b453f99c70e20b13dcfba1a5bbd8d950fcadb403994b52c70181e8cde8fd0",
+      "manifestPath": "compliance/provenance-dependency-manifests/_vitest_snapshot_4.1.12.json",
+      "manifestSha256": "299cd191debb8acdddd2ab65f5c618aeb39953f92afa4a7a2c0c5ee2cc240abf",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/_vitest_snapshot_4.1.10/LICENSE",
+          "localPath": "LICENSES/dependencies/_vitest_snapshot_4.1.12/LICENSE",
           "sha256": "04575fc5bfae19a9b63100f8691f901a2e15a399011ac02db435a9ef27295551"
         }
       ],
-      "cacheFile": "@vitest-snapshot-npm-4.1.10-a1cc2ea963-e71398725f.zip",
-      "cacheSha256": "a03db0fc89ad2985f7664381f3133dccc897a6f0cdc2e5647229bf60df5396a8"
+      "cacheFile": "@vitest-snapshot-npm-4.1.12-49888c213d-c309ae2966.zip",
+      "cacheSha256": "7b44f26bb3e446b126ef72548ce5d44b4ea1ba098f21fd9093dac3cb5420026c"
     },
     "@vitest/spy@3.2.4": {
       "name": "@vitest/spy",
@@ -8716,20 +8843,20 @@
       "cacheFile": "@vitest-spy-npm-3.2.4-ed1c68e965-6ebf0b4697.zip",
       "cacheSha256": "10eabf2bf46be641f253fd669f5051a7f23ed6e77c0b470f07b70903244a938f"
     },
-    "@vitest/spy@4.1.10": {
+    "@vitest/spy@4.1.12": {
       "name": "@vitest/spy",
-      "version": "4.1.10",
+      "version": "4.1.12",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_vitest_spy_4.1.10.json",
-      "manifestSha256": "88c81a83d0fa752465eeb3fa79fd7119e10d2cafa9879025902a4366c5fca799",
+      "manifestPath": "compliance/provenance-dependency-manifests/_vitest_spy_4.1.12.json",
+      "manifestSha256": "0476c3f564f299d7546a3d53957d9514e3490bbd6320c9edf68a1fb1ba99b849",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/_vitest_spy_4.1.10/LICENSE",
+          "localPath": "LICENSES/dependencies/_vitest_spy_4.1.12/LICENSE",
           "sha256": "04575fc5bfae19a9b63100f8691f901a2e15a399011ac02db435a9ef27295551"
         }
       ],
-      "cacheFile": "@vitest-spy-npm-4.1.10-e2dbb28c1c-e5c0801256.zip",
-      "cacheSha256": "5d7421ebc1784567e750428aa53a507f43936d450405ade58c19953b8307cfa3"
+      "cacheFile": "@vitest-spy-npm-4.1.12-801f4da1aa-4732cafd70.zip",
+      "cacheSha256": "704346612a2cef87c6f4ed53ea7d0fe661318f99758f578a51da10c66fa0f52c"
     },
     "@vitest/utils@3.2.4": {
       "name": "@vitest/utils",
@@ -8746,20 +8873,20 @@
       "cacheFile": "@vitest-utils-npm-3.2.4-2d32b4da53-024a9b8c8b.zip",
       "cacheSha256": "cba9b00008405be92ff2a73decbb35a39d71bec35d9fddd1b1e74e2dd208f314"
     },
-    "@vitest/utils@4.1.10": {
+    "@vitest/utils@4.1.12": {
       "name": "@vitest/utils",
-      "version": "4.1.10",
+      "version": "4.1.12",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/_vitest_utils_4.1.10.json",
-      "manifestSha256": "d058535cc6050983cdab9a43e3718e6e390f235ff77e2674228d126f1440b216",
+      "manifestPath": "compliance/provenance-dependency-manifests/_vitest_utils_4.1.12.json",
+      "manifestSha256": "f7dc399df4aba16359fd4add7ed14d0c3be1bc35ffe567449f831dd2fd7b23f1",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/_vitest_utils_4.1.10/LICENSE",
+          "localPath": "LICENSES/dependencies/_vitest_utils_4.1.12/LICENSE",
           "sha256": "04575fc5bfae19a9b63100f8691f901a2e15a399011ac02db435a9ef27295551"
         }
       ],
-      "cacheFile": "@vitest-utils-npm-4.1.10-438ed204d8-05b0ecec69.zip",
-      "cacheSha256": "e245265f461b085e99ecebdf500f008e2b0b86d28dc2340609cb4e0dc4a92dbf"
+      "cacheFile": "@vitest-utils-npm-4.1.12-64cfac9a92-b70518b3a0.zip",
+      "cacheSha256": "50b0fba6c2f0e447268a291b2f6f33be708b09d85fd317476c6ec353a491b350"
     },
     "@volar/kit@2.4.30": {
       "name": "@volar/kit",
@@ -9330,6 +9457,16 @@
       "licenseDocuments": [],
       "cacheFile": "@yuku-core-binding-darwin-arm64-npm-0.19.0-8fa546a77d-10c0.zip",
       "cacheSha256": "366b27d711db693d91390db6aa12ff8f54f10bf29609171bd74e0741c1b8490d"
+    },
+    "@yuku-core/binding-linux-x64-gnu@0.19.0": {
+      "name": "@yuku-core/binding-linux-x64-gnu",
+      "version": "0.19.0",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/_yuku-core_binding-linux-x64-gnu_0.19.0.json",
+      "manifestSha256": "cbb69cca8227e9f732361d1d87a34d2328a23a9fccff8987b9a8149a803013b8",
+      "licenseDocuments": [],
+      "cacheFile": "@yuku-core-binding-linux-x64-gnu-npm-0.19.0-f0269da989-10c0.zip",
+      "cacheSha256": "2892a0b10afb7aed05916712b15b5f16599c82104321d52e95903596cb5665b7"
     },
     "@yuku-toolchain/types@0.19.0": {
       "name": "@yuku-toolchain/types",
@@ -13043,20 +13180,20 @@
       "cacheFile": "css-what-npm-7.0.0-99e18b8f82-590329e773.zip",
       "cacheSha256": "ea7332007df9e11c3530e48c97229eede8df777efaa617f47ea514d65a5de410"
     },
-    "css-what@8.0.0": {
+    "css-what@8.1.0": {
       "name": "css-what",
-      "version": "8.0.0",
+      "version": "8.1.0",
       "licenseMetadata": "BSD-2-Clause",
-      "manifestPath": "compliance/provenance-dependency-manifests/css-what_8.0.0.json",
-      "manifestSha256": "97311bb818a3fba0490a923157152a4e33714e2d1cab71a9faae37718cdabcc2",
+      "manifestPath": "compliance/provenance-dependency-manifests/css-what_8.1.0.json",
+      "manifestSha256": "83b6d85f0eeacc9891723c911d27f8b4c53583b193813a754e542112e8e361ab",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/css-what_8.0.0/LICENSE",
+          "localPath": "LICENSES/dependencies/css-what_8.1.0/LICENSE",
           "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164"
         }
       ],
-      "cacheFile": "css-what-npm-8.0.0-2822a097fa-11053f3da5.zip",
-      "cacheSha256": "550f0ab821ee1896696c5d087920f9b614397eb40b41a2bd83c432ee7908a28e"
+      "cacheFile": "css-what-npm-8.1.0-4cdd4dcde5-f80793a21b.zip",
+      "cacheSha256": "3b722e4f3d8e95ebb42786ab2adbfbade7dbf6b5011db74985cc5d7f5917be2d"
     },
     "css.escape@1.5.1": {
       "name": "css.escape",
@@ -13072,21 +13209,6 @@
       ],
       "cacheFile": "css.escape-npm-1.5.1-b24d2ba77a-5e09035e5b.zip",
       "cacheSha256": "d094a3d90550092ddeab059a0080a1208c9710a9ce3138880e210b6d4075371e"
-    },
-    "cssesc@3.0.0": {
-      "name": "cssesc",
-      "version": "3.0.0",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/cssesc_3.0.0.json",
-      "manifestSha256": "23f134be44f2877c298ca56c5464ebbe190ddb49c3ce9b82be3c73a64512d014",
-      "licenseDocuments": [
-        {
-          "localPath": "LICENSES/dependencies/cssesc_3.0.0/LICENSE-MIT.txt",
-          "sha256": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a"
-        }
-      ],
-      "cacheFile": "cssesc-npm-3.0.0-15ec56f86f-6bcfd89866.zip",
-      "cacheSha256": "ff4e8eb77233a22c7896c4f43f4621a463759ca7b29cc9c63b30c8ed2c7b7780"
     },
     "csso@5.0.5": {
       "name": "csso",
@@ -13691,6 +13813,21 @@
       "cacheFile": "dom-serializer-npm-3.1.1-dcedbe2f45-dc700204f0.zip",
       "cacheSha256": "abc516f53277bef9aaa0b97a77d204fe819649330b6cc1c8440e510893071fa7"
     },
+    "dom-serializer@3.2.0": {
+      "name": "dom-serializer",
+      "version": "3.2.0",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/dom-serializer_3.2.0.json",
+      "manifestSha256": "03988f2d2101f55fe7b90c5a781b57704638dee0f9cf1ab9a22835a9915c0f6f",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/dom-serializer_3.2.0/LICENSE",
+          "sha256": "fd495b1bdd024995c6b3bd612584a4e37513250317bb5a6586f62c7756f9aff1"
+        }
+      ],
+      "cacheFile": "dom-serializer-npm-3.2.0-b4f176a3dd-d89848a877.zip",
+      "cacheSha256": "fc4c14a26375e12153b4d0859f1552d8a43e3ce8fb2bfc9e254588b2bfb086a6"
+    },
     "domelementtype@2.3.0": {
       "name": "domelementtype",
       "version": "2.3.0",
@@ -13796,20 +13933,20 @@
       "cacheFile": "domutils-npm-3.2.2-290180a284-47938f473b.zip",
       "cacheSha256": "594f1b3d4d37d7636e3a83a432be8f91844b5c7247b77c2cd55c9bcde7bb6b22"
     },
-    "domutils@4.0.2": {
+    "domutils@4.1.2": {
       "name": "domutils",
-      "version": "4.0.2",
+      "version": "4.1.2",
       "licenseMetadata": "BSD-2-Clause",
-      "manifestPath": "compliance/provenance-dependency-manifests/domutils_4.0.2.json",
-      "manifestSha256": "574c1892db5635787664a6da36fb37081496d8dbba6d32e21413805fcae20899",
+      "manifestPath": "compliance/provenance-dependency-manifests/domutils_4.1.2.json",
+      "manifestSha256": "58459872675820055ecc502e108fe1ab6238fe93300d6046b0cc4f01d3ad0eaa",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/domutils_4.0.2/LICENSE",
+          "localPath": "LICENSES/dependencies/domutils_4.1.2/LICENSE",
           "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164"
         }
       ],
-      "cacheFile": "domutils-npm-4.0.2-393a526e86-59827827ec.zip",
-      "cacheSha256": "c50e329b074b91753696f119bba62f3c0c8531334a46dca37c2f4245fadfa7d5"
+      "cacheFile": "domutils-npm-4.1.2-b1323785d6-7b4cb177e5.zip",
+      "cacheSha256": "fc0ce57efd5953076cb8568247e5a2b2f30ecc57f54969d1677fcd9d67053eb3"
     },
     "dot-case@3.0.4": {
       "name": "dot-case",
@@ -14171,6 +14308,21 @@
       "cacheFile": "entities-npm-8.1.0-2241e5925c-da0bf22912.zip",
       "cacheSha256": "fda48e38d5d5920576846e627d9ca8ad8d649c212f197c4f9dc792e936435018"
     },
+    "entities@9.0.0": {
+      "name": "entities",
+      "version": "9.0.0",
+      "licenseMetadata": "BSD-2-Clause",
+      "manifestPath": "compliance/provenance-dependency-manifests/entities_9.0.0.json",
+      "manifestSha256": "91021df30616d21086a8b43877198c33f83fcbb8f8b74bdf5127f1fabac5e0eb",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/entities_9.0.0/LICENSE",
+          "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164"
+        }
+      ],
+      "cacheFile": "entities-npm-9.0.0-eede350be2-ef713ce625.zip",
+      "cacheSha256": "6c660c110a4da03b910aaae8f9a978170c4db44abc2617cbbe1fa4d892dbe46d"
+    },
     "env-paths@2.2.1": {
       "name": "env-paths",
       "version": "2.2.1",
@@ -14375,21 +14527,6 @@
       ],
       "cacheFile": "esbuild-wasm-npm-0.28.2-3ab579fe28-1dd9a680b1.zip",
       "cacheSha256": "bf603ef151653491466e5993dd5157da5906fbf06015a49a4d2097e708126b85"
-    },
-    "esbuild@0.27.7": {
-      "name": "esbuild",
-      "version": "0.27.7",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/esbuild_0.27.7.json",
-      "manifestSha256": "9ce21c976ffbbb95001f460e9e8af7c6d719f748eb70441e617a14dd0b68a5b8",
-      "licenseDocuments": [
-        {
-          "localPath": "LICENSES/dependencies/esbuild_0.27.7/LICENSE.md",
-          "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681"
-        }
-      ],
-      "cacheFile": "esbuild-npm-0.27.7-53394ab392-ccd51f0555.zip",
-      "cacheSha256": "246863c4e43d9b954fd623e0619498c74c751e9245c1f288ebd7cf3dc7b287d9"
     },
     "esbuild@0.28.2": {
       "name": "esbuild",
@@ -15376,20 +15513,20 @@
       "cacheFile": "glob-to-regex.js-npm-1.3.1-da4c33afb5-0a4d8824c9.zip",
       "cacheSha256": "aa3319ee48a5596765765090273fd80fc55b54219c850147e6b2ba37e15a78ad"
     },
-    "glob@13.0.6": {
+    "glob@13.0.7": {
       "name": "glob",
-      "version": "13.0.6",
+      "version": "13.0.7",
       "licenseMetadata": "BlueOak-1.0.0",
-      "manifestPath": "compliance/provenance-dependency-manifests/glob_13.0.6.json",
-      "manifestSha256": "5a28ef9a1f5252feb47ffe288a6350fe99b18311462e6a9cdacbdd0bb4be6be9",
+      "manifestPath": "compliance/provenance-dependency-manifests/glob_13.0.7.json",
+      "manifestSha256": "312b5def3acb4824261d9d64bb3650c21cbcd43d3da6c22ed01fcc6864926b5e",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/glob_13.0.6/LICENSE.md",
+          "localPath": "LICENSES/dependencies/glob_13.0.7/LICENSE.md",
           "sha256": "a49c9ba464796f65b59fca3f1e6ca40912df1e859f575383223f7ec6c5baae09"
         }
       ],
-      "cacheFile": "glob-npm-13.0.6-864eb0cece-269c236f11.zip",
-      "cacheSha256": "b9bb2e9e7e9a895a59f746c0622189c6b5931659876219fe6a05df26ab917262"
+      "cacheFile": "glob-npm-13.0.7-4379b6fdfa-e32f4b9029.zip",
+      "cacheSha256": "b50828a14414a07d94d46b6db3a6b84a73cb3f6d40a80f8a19ab613b6b707738"
     },
     "gopd@1.2.0": {
       "name": "gopd",
@@ -15811,20 +15948,20 @@
       "cacheFile": "http-proxy-middleware-npm-4.2.0-c9cf267a83-2e8cffa4ff.zip",
       "cacheSha256": "4550f105a466b3bfff47cc726753f8829970cfde49f1e4b4c31ac38ec1a2ebd2"
     },
-    "http-proxy-middleware@4.2.1": {
+    "http-proxy-middleware@4.2.2": {
       "name": "http-proxy-middleware",
-      "version": "4.2.1",
+      "version": "4.2.2",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/http-proxy-middleware_4.2.1.json",
-      "manifestSha256": "3639f273d34ddbd780a7736bda717553b446547b3083d8a3799e7e2046c601a6",
+      "manifestPath": "compliance/provenance-dependency-manifests/http-proxy-middleware_4.2.2.json",
+      "manifestSha256": "058f7e37b9d8ccda72a908186ffacd134b8c39c7c58d937083e73923592fa5ee",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/http-proxy-middleware_4.2.1/LICENSE",
+          "localPath": "LICENSES/dependencies/http-proxy-middleware_4.2.2/LICENSE",
           "sha256": "055a5aff6eb633954d747443104ffa0652d04db950ef47aa70e17f15d2ced001"
         }
       ],
-      "cacheFile": "http-proxy-middleware-npm-4.2.1-111aca1b96-7cc306ebcc.zip",
-      "cacheSha256": "44e528b49898bce76bdfe2279cf4a871c4243c8d4f63dd52af3fc5ecdb8c4281"
+      "cacheFile": "http-proxy-middleware-npm-4.2.2-a8832b6692-1848639194.zip",
+      "cacheSha256": "f849afeed89204ad27e509fa2cc3f9a6935b3cc3db1d585d5f202a29885a3ecf"
     },
     "https-proxy-agent@9.1.0": {
       "name": "https-proxy-agent",
@@ -17265,6 +17402,21 @@
       ],
       "cacheFile": "lightningcss-darwin-arm64-npm-1.33.0-13598a3353-10c0.zip",
       "cacheSha256": "4485bcf0fe8da65b07ccb0e1f5305f24006485ce4bd2821fd0bb741f19088a63"
+    },
+    "lightningcss-linux-x64-gnu@1.33.0": {
+      "name": "lightningcss-linux-x64-gnu",
+      "version": "1.33.0",
+      "licenseMetadata": "MPL-2.0",
+      "manifestPath": "compliance/provenance-dependency-manifests/lightningcss-linux-x64-gnu_1.33.0.json",
+      "manifestSha256": "ffa202abaa05da41d1fa809dbc3eda56f76953c8cf0e954c96b4b73de08fb915",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/lightningcss-linux-x64-gnu_1.33.0/LICENSE",
+          "sha256": "5eba353fe5076ac3432177f8ab1cf75e3afcd0584251e37c3bfead5f447d040e"
+        }
+      ],
+      "cacheFile": "lightningcss-linux-x64-gnu-npm-1.33.0-222ef84ed1-10c0.zip",
+      "cacheSha256": "25d8d4d3e592588d6c7ba995c4bd67bf50ecdabfaa71d3edec1fad949db7a3c9"
     },
     "lightningcss@1.33.0": {
       "name": "lightningcss",
@@ -19806,20 +19958,20 @@
       "cacheFile": "parse5-npm-7.3.0-b0410074a3-7fd2e4e247.zip",
       "cacheSha256": "7a18997bcd48874381db2b7f9f7cdfcd1a5a021bde8fbc3aaecbd2ea65c6be54"
     },
-    "parse5@8.0.1": {
+    "parse5@8.1.1": {
       "name": "parse5",
-      "version": "8.0.1",
+      "version": "8.1.1",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/parse5_8.0.1.json",
-      "manifestSha256": "159187fd5c0c0c17456282f4cf7beab91eb46dfc717928522938c947007282b7",
+      "manifestPath": "compliance/provenance-dependency-manifests/parse5_8.1.1.json",
+      "manifestSha256": "5e2bd278cac688c2a192434c3ff7a56c4b239224e89b6d865c937b1f9052b931",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/parse5_8.0.1/LICENSE",
+          "localPath": "LICENSES/dependencies/parse5_8.1.1/LICENSE",
           "sha256": "8c535800331e1e4439835555b3f9edc7fe9dee2fab0d8bbbd5a982e8b8343d4d"
         }
       ],
-      "cacheFile": "parse5-npm-8.0.1-c29b7b9dbc-c3c1c5aab5.zip",
-      "cacheSha256": "1fe972769908dc4b5a6d52d7b54e3db29d27909edf8ec0035d6c81a7fed938e2"
+      "cacheFile": "parse5-npm-8.1.1-f791077916-b0c248e09b.zip",
+      "cacheSha256": "47b1f47a97a316d74d14ef26b57c09e2cf391ef195982c98d908396de2685286"
     },
     "parseurl@1.3.3": {
       "name": "parseurl",
@@ -20284,20 +20436,20 @@
       "cacheFile": "postcss-safe-parser-npm-7.1.0-9fc384caae-c6ae9cb338.zip",
       "cacheSha256": "75a95e3eab5068baf6f0c0997f9417d35b445738d45ef9351bac9fef99f2c534"
     },
-    "postcss-selector-parser@7.1.7": {
+    "postcss-selector-parser@7.2.1": {
       "name": "postcss-selector-parser",
-      "version": "7.1.7",
+      "version": "7.2.1",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/postcss-selector-parser_7.1.7.json",
-      "manifestSha256": "14dacd0438aa097cb465a1ed72e50e61ab3c326915e5065013d90e2d356405eb",
+      "manifestPath": "compliance/provenance-dependency-manifests/postcss-selector-parser_7.2.1.json",
+      "manifestSha256": "6458efe82d3f69d16a6987981e6a7435b2a0efd93830b1e65259c48d519a1dc1",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/postcss-selector-parser_7.1.7/LICENSE-MIT",
+          "localPath": "LICENSES/dependencies/postcss-selector-parser_7.2.1/LICENSE-MIT",
           "sha256": "2998094b38f7ace25f141fb36f334d8338f65a1812978d618b1161f4d77ae10e"
         }
       ],
-      "cacheFile": "postcss-selector-parser-npm-7.1.7-3588268a74-94db1cfb83.zip",
-      "cacheSha256": "3ffc2b986f1cace743a7a5262fa930271b0d561217393ea550e061c6653a2281"
+      "cacheFile": "postcss-selector-parser-npm-7.2.1-46015fb2c9-bb82454497.zip",
+      "cacheSha256": "11079987b7610aff3092d253cf01b716d53b8ac25a4f41e40da8260fffb37bcd"
     },
     "postcss-value-parser@4.2.0": {
       "name": "postcss-value-parser",
@@ -20358,6 +20510,21 @@
       ],
       "cacheFile": "postcss-npm-8.5.34-eb7570c2f6-8345019777.zip",
       "cacheSha256": "009b9dd213f3d4ef81c17bc05fe4824dae9ff673b49dd38d6146f7375331ed5e"
+    },
+    "postcss@8.5.35": {
+      "name": "postcss",
+      "version": "8.5.35",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/postcss_8.5.35.json",
+      "manifestSha256": "677377c9f0419d4286a336f3a5043fd4b117c584acceba613e7854c6e205a555",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/postcss_8.5.35/LICENSE",
+          "sha256": "5be1f3465bba68a626777f984878814aaf35e7ef8e9fd314d469bcf887050fb8"
+        }
+      ],
+      "cacheFile": "postcss-npm-8.5.35-a23dbb1e5e-18ccb23e09.zip",
+      "cacheSha256": "881fcfdf25edbd4a3e0ab2470bda699142537176c81e9c99d149ead89613d9d8"
     },
     "powershell-utils@0.2.1": {
       "name": "powershell-utils",
@@ -21564,6 +21731,21 @@
       "cacheFile": "rolldown-npm-1.2.16-76bde7e79a-ba57365e9a.zip",
       "cacheSha256": "1c749dfa236bc5fe3633159ce6e8207fc514d557b9feddd1a56849fcffd37afa"
     },
+    "rolldown@1.2.19": {
+      "name": "rolldown",
+      "version": "1.2.19",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/rolldown_1.2.19.json",
+      "manifestSha256": "73ea5ca898ac22574e23d66e54dc9c5b3714f9d8c1be934412824d62f25e21fc",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/rolldown_1.2.19/LICENSE",
+          "sha256": "23ecfff35a5a2e80d92142f75228912c3b1abc4b5a8337a821ff4397e2f9f734"
+        }
+      ],
+      "cacheFile": "rolldown-npm-1.2.19-4761904bda-96eac4282f.zip",
+      "cacheSha256": "c3262dcfb9db7b4fb85b285ffcbbb5a14a8e3f36b7b919bf79687d6d9311a29a"
+    },
     "rolldown@1.3.4": {
       "name": "rolldown",
       "version": "1.3.4",
@@ -21738,6 +21920,46 @@
       "licenseDocuments": [],
       "cacheFile": "sass-embedded-darwin-arm64-npm-1.107.0-c696d4555e-10c0.zip",
       "cacheSha256": "8c39ab166e3387ca8ead35e02cc252f59a55b55f3b8bb7950916106e02235365"
+    },
+    "sass-embedded-linux-musl-x64@1.104.1": {
+      "name": "sass-embedded-linux-musl-x64",
+      "version": "1.104.1",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/sass-embedded-linux-musl-x64_1.104.1.json",
+      "manifestSha256": "8db0a82423b4ec42b513578d411fe6388d92aca08e9358adbcab3cae10a812aa",
+      "licenseDocuments": [],
+      "cacheFile": "sass-embedded-linux-musl-x64-npm-1.104.1-98e0a5a886-10c0.zip",
+      "cacheSha256": "f475c7bacefe93a7cc2c5a492df9286d02445d6ac649a6c2007f092cec4778cc"
+    },
+    "sass-embedded-linux-musl-x64@1.107.0": {
+      "name": "sass-embedded-linux-musl-x64",
+      "version": "1.107.0",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/sass-embedded-linux-musl-x64_1.107.0.json",
+      "manifestSha256": "cbe5e0a31d5d85b93a6830b880823b5efcb65d8c97fb032ab8cb91231ebba5c4",
+      "licenseDocuments": [],
+      "cacheFile": "sass-embedded-linux-musl-x64-npm-1.107.0-3ea7983311-10c0.zip",
+      "cacheSha256": "4f491babdf2e22afe2d8e726294a1d26c81d179c0fcf95ad7bcfdb73cc0757c7"
+    },
+    "sass-embedded-linux-x64@1.104.1": {
+      "name": "sass-embedded-linux-x64",
+      "version": "1.104.1",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/sass-embedded-linux-x64_1.104.1.json",
+      "manifestSha256": "db934bccdcbd7a7a0d60382caff0453c10e063ac42a8afc29db6f165b4bc360f",
+      "licenseDocuments": [],
+      "cacheFile": "sass-embedded-linux-x64-npm-1.104.1-c177f28f38-10c0.zip",
+      "cacheSha256": "971cf4b2de706229fb52014154fb96247938f99e4f1d109f26c6bff66809feed"
+    },
+    "sass-embedded-linux-x64@1.107.0": {
+      "name": "sass-embedded-linux-x64",
+      "version": "1.107.0",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/sass-embedded-linux-x64_1.107.0.json",
+      "manifestSha256": "f86bf0ebb40ff3f23664220bd7b331ca700ce72902f8f876d7dfb22e3a528468",
+      "licenseDocuments": [],
+      "cacheFile": "sass-embedded-linux-x64-npm-1.107.0-2fd8723e78-10c0.zip",
+      "cacheSha256": "021dfc8d7c2cc578992e7d64186b814fafb465f073a3f1f48a0354f9c9d9f773"
     },
     "sass-embedded-unknown-all@1.104.1": {
       "name": "sass-embedded-unknown-all",
@@ -21939,20 +22161,20 @@
       "cacheFile": "selfsigned-npm-5.5.0-1e002fc925-a31e9d928e.zip",
       "cacheSha256": "3cd30e7ee07b2a2d511df55b33fc47ef5a2c2d7a4176463d81a5ea8ea44180b0"
     },
-    "semver@6.3.1": {
+    "semver@6.3.2": {
       "name": "semver",
-      "version": "6.3.1",
+      "version": "6.3.2",
       "licenseMetadata": "ISC",
-      "manifestPath": "compliance/provenance-dependency-manifests/semver_6.3.1.json",
-      "manifestSha256": "aa906c5bf8a2fa68683cae07d18553ae2538ed0d5a567911980b2ef25ee8b9ba",
+      "manifestPath": "compliance/provenance-dependency-manifests/semver_6.3.2.json",
+      "manifestSha256": "03f32b666a4074f1ffce42e34e995cb17b5115adacf6377f48ad9485684aea6e",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/semver_6.3.1/LICENSE",
+          "localPath": "LICENSES/dependencies/semver_6.3.2/LICENSE",
           "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
         }
       ],
-      "cacheFile": "semver-npm-6.3.1-bcba31fdbe-e3d79b6090.zip",
-      "cacheSha256": "a7847aa82dc7c254ab0470cf60150fa2f0cee42fd996bd2467e03cd08585213d"
+      "cacheFile": "semver-npm-6.3.2-7d8788dad7-210073b9a7.zip",
+      "cacheSha256": "dd3263e93e8c701fe96f16edc031fe0f05c6325ee8d34e2b59cef97e53d5a13a"
     },
     "semver@7.8.5": {
       "name": "semver",
@@ -21968,6 +22190,21 @@
       ],
       "cacheFile": "semver-npm-7.8.5-785968bbf9-b1f3127a5b.zip",
       "cacheSha256": "326fc557e1d4531f874fd3a9715d13f0cc6954ad193c8c7f6545fae0052ad961"
+    },
+    "semver@7.8.6": {
+      "name": "semver",
+      "version": "7.8.6",
+      "licenseMetadata": "ISC",
+      "manifestPath": "compliance/provenance-dependency-manifests/semver_7.8.6.json",
+      "manifestSha256": "0a3f93689bb0be4e2fcdabc585da62ae24695f1abefc6974d68968c8918af381",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/semver_7.8.6/LICENSE",
+          "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+        }
+      ],
+      "cacheFile": "semver-npm-7.8.6-233581c96f-bf0a4d16eb.zip",
+      "cacheSha256": "d147b4c8b41e6c65eda33c15f953ed7ea1ffb50189181f049723e416a823be22"
     },
     "send@1.2.1": {
       "name": "send",
@@ -23044,20 +23281,20 @@
       "cacheFile": "tar-stream-npm-2.2.0-884c79b510-2f4c910b3e.zip",
       "cacheSha256": "8aa6669d6be41b21c7b5e5de172ee2a49e7e7cff10e80756e51ce716c8bcc145"
     },
-    "tar@7.5.22": {
+    "tar@7.5.24": {
       "name": "tar",
-      "version": "7.5.22",
+      "version": "7.5.24",
       "licenseMetadata": "BlueOak-1.0.0",
-      "manifestPath": "compliance/provenance-dependency-manifests/tar_7.5.22.json",
-      "manifestSha256": "31b18f4fb83ba7183f54fa9e2cdca610897108c37ba80570c2c6fa7ccf112d97",
+      "manifestPath": "compliance/provenance-dependency-manifests/tar_7.5.24.json",
+      "manifestSha256": "a0ac784376e2b754b059373b004b1e25b08b3d1e212f25ea6a902456af2d550c",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/tar_7.5.22/LICENSE.md",
+          "localPath": "LICENSES/dependencies/tar_7.5.24/LICENSE.md",
           "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
         }
       ],
-      "cacheFile": "tar-npm-7.5.22-4f603e5fa8-1311f6be85.zip",
-      "cacheSha256": "02721a907d4733fe71e26781de9ac2f904cc70b552343343e5b43ea36b53df22"
+      "cacheFile": "tar-npm-7.5.24-b10c5a5f74-6e9b955e6a.zip",
+      "cacheSha256": "8ec2d16daaf5f15f68b3b253c986e3b3746a234e1293c145660574c6327fb72e"
     },
     "telejson@8.0.0": {
       "name": "telejson",
@@ -23103,6 +23340,21 @@
       ],
       "cacheFile": "terser-npm-5.51.2-a9fef6e954-e6dd3d9152.zip",
       "cacheSha256": "c382502560bb3d7f452cb7074e3885288f240fa552b3a11f20c07c3e69949841"
+    },
+    "terser@5.51.4": {
+      "name": "terser",
+      "version": "5.51.4",
+      "licenseMetadata": "BSD-2-Clause",
+      "manifestPath": "compliance/provenance-dependency-manifests/terser_5.51.4.json",
+      "manifestSha256": "1d7da65d9d69b312d7252915006dcc0173a96a990beebfa5234a6f8c7c9a2e51",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/terser_5.51.4/LICENSE",
+          "sha256": "901d0a7fcaccaae9917d165039c0473c354e5da2e0e94140dde67aad9ffb19da"
+        }
+      ],
+      "cacheFile": "terser-npm-5.51.4-97eedc3171-eae8fe3d3c.zip",
+      "cacheSha256": "f2c0e8ac954024b2bcdb36d86e02c0bb75af469795b6c1efc8e1f70e6e0420ae"
     },
     "thingies@2.6.1": {
       "name": "thingies",
@@ -23733,20 +23985,20 @@
       "cacheFile": "undici-npm-7.29.0-561de03d83-85ea96e91e.zip",
       "cacheSha256": "41ce6d8057cd72eeea8201aa2966c11fb67df8a12ba3d8d5e5581c7e0392a890"
     },
-    "undici@8.12.3": {
+    "undici@8.14.1": {
       "name": "undici",
-      "version": "8.12.3",
+      "version": "8.14.1",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/undici_8.12.3.json",
-      "manifestSha256": "652933475722a1ac7b8531f29a728f856e018332f56ea39f79a2dcc3544d56d0",
+      "manifestPath": "compliance/provenance-dependency-manifests/undici_8.14.1.json",
+      "manifestSha256": "ca05cc81b226c5810211e6a2ecdfd7f00a03a38bc2dd7193a50f32fa65f7a502",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/undici_8.12.3/LICENSE",
+          "localPath": "LICENSES/dependencies/undici_8.14.1/LICENSE",
           "sha256": "a6db8096b2707bc0102d256917d4d33f298ba36d8c3f25de067a2b5bb379db27"
         }
       ],
-      "cacheFile": "undici-npm-8.12.3-9951970495-714919e62b.zip",
-      "cacheSha256": "20575b0ef317531e841206a64d2e6b26299a03eb66d275ab8e7ef1934eeee877"
+      "cacheFile": "undici-npm-8.14.1-d22a70e0f6-ce604ad22d.zip",
+      "cacheSha256": "dac5e270d94eb81e4a22243056e42db2a933632ef2a4f8ac43d0fd6b455f2753"
     },
     "unicode-canonical-property-names-ecmascript@2.0.1": {
       "name": "unicode-canonical-property-names-ecmascript",
@@ -24193,35 +24445,20 @@
       "cacheFile": "vite-imagetools-npm-9.0.3-13d51291cd-33a59c4238.zip",
       "cacheSha256": "57f03ee6a9d17f18ab7fbf0c4ba6b912c9948d8c997f8cc9b7eb2040094a3fd6"
     },
-    "vite@7.3.1": {
+    "vite@7.3.8": {
       "name": "vite",
-      "version": "7.3.1",
+      "version": "7.3.8",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/vite_7.3.1.json",
-      "manifestSha256": "116af0821317eea464b9e69afda7c68b70b1caf51abe3218001b0e2175d3bed6",
+      "manifestPath": "compliance/provenance-dependency-manifests/vite_7.3.8.json",
+      "manifestSha256": "4e87f89a19661c197033a55e54dc94790b5a3e28bcc9d2c9ee374ee54eec8dc2",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/vite_7.3.1/LICENSE.md",
-          "sha256": "2ef0b8a67599690e6abccc21a3678b54457b420fb402654112d45c4e71cce364"
-        }
-      ],
-      "cacheFile": "vite-npm-7.3.1-330baf2f0d-5c7548f5f4.zip",
-      "cacheSha256": "7c9ffdaa4859cb8b60f093972f9fa7cf41b6651b068cf246792d0064574a4226"
-    },
-    "vite@7.3.7": {
-      "name": "vite",
-      "version": "7.3.7",
-      "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/vite_7.3.7.json",
-      "manifestSha256": "aae1f593c0e6f320989b60af6e90f8ed4ea5137e5a0b9db663f9b0088333eb3c",
-      "licenseDocuments": [
-        {
-          "localPath": "LICENSES/dependencies/vite_7.3.7/LICENSE.md",
+          "localPath": "LICENSES/dependencies/vite_7.3.8/LICENSE.md",
           "sha256": "a77a1c089806b39ad339535bdf3677f636c91d96693e8ad7b11fe733f650ea64"
         }
       ],
-      "cacheFile": "vite-npm-7.3.7-c2303cf43f-6a3f868a33.zip",
-      "cacheSha256": "bbdc0f0aeecb8efb850cde630accc722be289df7d2d17902e17f08c3813ebe5b"
+      "cacheFile": "vite-npm-7.3.8-a01b1607e5-e08583f065.zip",
+      "cacheSha256": "31fab85fd7fd9122df7975e3b5e88d73a77eeda3b43aa449c2d8a396078433a4"
     },
     "vite@8.3.5": {
       "name": "vite",
@@ -24237,6 +24474,21 @@
       ],
       "cacheFile": "vite-npm-8.3.5-06687c61e8-3399160092.zip",
       "cacheSha256": "5f36a2b4b5fda1d3d80e3eb830cb6706ce15caabf38e06810892714fd117cfbf"
+    },
+    "vite@8.3.8": {
+      "name": "vite",
+      "version": "8.3.8",
+      "licenseMetadata": "MIT",
+      "manifestPath": "compliance/provenance-dependency-manifests/vite_8.3.8.json",
+      "manifestSha256": "149cf436b89044371ae3cb35ac0e687ee75c6e8412962c7ce671f3d1a4a09d82",
+      "licenseDocuments": [
+        {
+          "localPath": "LICENSES/dependencies/vite_8.3.8/LICENSE.md",
+          "sha256": "a22152baa1aef74402443008e767e7c689a524c0909d19b0431d97f5ab066a13"
+        }
+      ],
+      "cacheFile": "vite-npm-8.3.8-1a56fa09e8-21bf5b0415.zip",
+      "cacheSha256": "2797a248a49d14cebc9c80e6d438f7546729eb40ef8b29e90f96070f6617e7ea"
     },
     "vite@8.4.1": {
       "name": "vite",
@@ -24283,20 +24535,20 @@
       "cacheFile": "vitefu-npm-1.1.4-de887784f1-98d6eaf604.zip",
       "cacheSha256": "616866405b11289c5f66d2f0545569eede4eb4aab72f22e97c179dc5f5243979"
     },
-    "vitest@4.1.10": {
+    "vitest@4.1.12": {
       "name": "vitest",
-      "version": "4.1.10",
+      "version": "4.1.12",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/vitest_4.1.10.json",
-      "manifestSha256": "caa41f04799bd42f3cfd100c4282e630d77ffc7deb1e7e4927794fcb7f137f34",
+      "manifestPath": "compliance/provenance-dependency-manifests/vitest_4.1.12.json",
+      "manifestSha256": "e5a6d55e103f04929442595df0f641f128b02fd706ff01474c094863b44511d0",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/vitest_4.1.10/LICENSE.md",
+          "localPath": "LICENSES/dependencies/vitest_4.1.12/LICENSE.md",
           "sha256": "881d660c26831481b697e39724d4a35c9f86e07b67156d4aeb693a0b39910435"
         }
       ],
-      "cacheFile": "vitest-npm-4.1.10-d941847c7e-ff07294a57.zip",
-      "cacheSha256": "e77ad5e2715d4eb117173a717d4ea8b40919c094dfadcc45e0b7c3fb73654092"
+      "cacheFile": "vitest-npm-4.1.12-0866a7ace7-0e571967f9.zip",
+      "cacheSha256": "78900f4b4839bcad4d2141349e41b323d21576dfcb9472ad32121ae2127eb810"
     },
     "void-elements@3.1.0": {
       "name": "void-elements",
@@ -25103,20 +25355,20 @@
       "cacheFile": "wrappy-npm-1.0.2-916de4d4b3-56fece1a40.zip",
       "cacheSha256": "ab197ca90a48221d6c96663e2bbb3cceffe160d2d7fd461507713ebf354b1cb8"
     },
-    "ws@8.22.0": {
+    "ws@8.23.4": {
       "name": "ws",
-      "version": "8.22.0",
+      "version": "8.23.4",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/ws_8.22.0.json",
-      "manifestSha256": "c1ef91ca04eb4754c011c5f0e7638b5078ff71104fada400c44ac761cf93e0b1",
+      "manifestPath": "compliance/provenance-dependency-manifests/ws_8.23.4.json",
+      "manifestSha256": "70fb17fd7402375eae4abad2807c0fde68f00f63b94b73597d5cb41b23cca9cf",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/ws_8.22.0/LICENSE",
+          "localPath": "LICENSES/dependencies/ws_8.23.4/LICENSE",
           "sha256": "2b29dcfe0d6471f7e8c92c5fb38c9f93edee10330937055440192f1832b1ecef"
         }
       ],
-      "cacheFile": "ws-npm-8.22.0-f8acafc1f7-7304d14ef3.zip",
-      "cacheSha256": "7e13f73b499f8dd65e7e7de4c9f00b5f73f9ae4316ff1c87908b4a5eac848249"
+      "cacheFile": "ws-npm-8.23.4-5db2009b06-81233c0455.zip",
+      "cacheSha256": "9ea97a39b739611591d78adcc6629331cfb2ef8f5a530f891194888c4b0a781a"
     },
     "wsl-utils@0.1.0": {
       "name": "wsl-utils",
@@ -25583,13 +25835,6 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@astrojs/compiler-binding-linux-x64-gnu@npm:0.5.3",
-      "conditions": "os=linux & cpu=x64 & libc=glibc",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@astrojs/compiler-binding-linux-x64-musl@npm:0.5.3",
       "conditions": "os=linux & cpu=x64 & libc=musl",
       "rightsStatus": "unresolved",
@@ -25653,13 +25898,6 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@bruits/satteri-linux-x64-gnu@npm:0.11.7",
-      "conditions": "os=linux & cpu=x64 & libc=glibc",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@bruits/satteri-linux-x64-musl@npm:0.11.7",
       "conditions": "os=linux & cpu=x64 & libc=musl",
       "rightsStatus": "unresolved",
@@ -25688,22 +25926,8 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@esbuild/aix-ppc64@npm:0.27.7",
-      "conditions": "os=aix & cpu=ppc64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@esbuild/aix-ppc64@npm:0.28.2",
       "conditions": "os=aix & cpu=ppc64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@esbuild/android-arm64@npm:0.27.7",
-      "conditions": "os=android & cpu=arm64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -25716,22 +25940,8 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@esbuild/android-arm@npm:0.27.7",
-      "conditions": "os=android & cpu=arm",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@esbuild/android-arm@npm:0.28.2",
       "conditions": "os=android & cpu=arm",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@esbuild/android-x64@npm:0.27.7",
-      "conditions": "os=android & cpu=x64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -25744,22 +25954,8 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@esbuild/darwin-x64@npm:0.27.7",
-      "conditions": "os=darwin & cpu=x64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@esbuild/darwin-x64@npm:0.28.2",
       "conditions": "os=darwin & cpu=x64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@esbuild/freebsd-arm64@npm:0.27.7",
-      "conditions": "os=freebsd & cpu=arm64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -25772,22 +25968,8 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@esbuild/freebsd-x64@npm:0.27.7",
-      "conditions": "os=freebsd & cpu=x64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@esbuild/freebsd-x64@npm:0.28.2",
       "conditions": "os=freebsd & cpu=x64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@esbuild/linux-arm64@npm:0.27.7",
-      "conditions": "os=linux & cpu=arm64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -25800,22 +25982,8 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@esbuild/linux-arm@npm:0.27.7",
-      "conditions": "os=linux & cpu=arm",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@esbuild/linux-arm@npm:0.28.2",
       "conditions": "os=linux & cpu=arm",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@esbuild/linux-ia32@npm:0.27.7",
-      "conditions": "os=linux & cpu=ia32",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -25828,22 +25996,8 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@esbuild/linux-loong64@npm:0.27.7",
-      "conditions": "os=linux & cpu=loong64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@esbuild/linux-loong64@npm:0.28.2",
       "conditions": "os=linux & cpu=loong64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@esbuild/linux-mips64el@npm:0.27.7",
-      "conditions": "os=linux & cpu=mips64el",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -25856,22 +26010,8 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@esbuild/linux-ppc64@npm:0.27.7",
-      "conditions": "os=linux & cpu=ppc64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@esbuild/linux-ppc64@npm:0.28.2",
       "conditions": "os=linux & cpu=ppc64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@esbuild/linux-riscv64@npm:0.27.7",
-      "conditions": "os=linux & cpu=riscv64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -25884,36 +26024,8 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@esbuild/linux-s390x@npm:0.27.7",
-      "conditions": "os=linux & cpu=s390x",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@esbuild/linux-s390x@npm:0.28.2",
       "conditions": "os=linux & cpu=s390x",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@esbuild/linux-x64@npm:0.27.7",
-      "conditions": "os=linux & cpu=x64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@esbuild/linux-x64@npm:0.28.2",
-      "conditions": "os=linux & cpu=x64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@esbuild/netbsd-arm64@npm:0.27.7",
-      "conditions": "os=netbsd & cpu=arm64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -25926,22 +26038,8 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@esbuild/netbsd-x64@npm:0.27.7",
-      "conditions": "os=netbsd & cpu=x64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@esbuild/netbsd-x64@npm:0.28.2",
       "conditions": "os=netbsd & cpu=x64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@esbuild/openbsd-arm64@npm:0.27.7",
-      "conditions": "os=openbsd & cpu=arm64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -25954,22 +26052,8 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@esbuild/openbsd-x64@npm:0.27.7",
-      "conditions": "os=openbsd & cpu=x64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@esbuild/openbsd-x64@npm:0.28.2",
       "conditions": "os=openbsd & cpu=x64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@esbuild/openharmony-arm64@npm:0.27.7",
-      "conditions": "os=openharmony & cpu=arm64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -25982,22 +26066,8 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@esbuild/sunos-x64@npm:0.27.7",
-      "conditions": "os=sunos & cpu=x64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@esbuild/sunos-x64@npm:0.28.2",
       "conditions": "os=sunos & cpu=x64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@esbuild/win32-arm64@npm:0.27.7",
-      "conditions": "os=win32 & cpu=arm64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -26010,22 +26080,8 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@esbuild/win32-ia32@npm:0.27.7",
-      "conditions": "os=win32 & cpu=ia32",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@esbuild/win32-ia32@npm:0.28.2",
       "conditions": "os=win32 & cpu=ia32",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@esbuild/win32-x64@npm:0.27.7",
-      "conditions": "os=win32 & cpu=x64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -26143,20 +26199,6 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@img/sharp-libvips-linux-x64@npm:1.2.4",
-      "conditions": "os=linux & cpu=x64 & libc=glibc",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@img/sharp-libvips-linux-x64@npm:1.3.4",
-      "conditions": "os=linux & cpu=x64 & libc=glibc",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@img/sharp-libvips-linuxmusl-arm64@npm:1.2.4",
       "conditions": "os=linux & cpu=arm64 & libc=musl",
       "rightsStatus": "unresolved",
@@ -26250,20 +26292,6 @@
     {
       "resolution": "@img/sharp-linux-s390x@npm:0.35.5",
       "conditions": "os=linux & cpu=s390x & libc=glibc",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@img/sharp-linux-x64@npm:0.34.5",
-      "conditions": "os=linux & cpu=x64 & libc=glibc",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@img/sharp-linux-x64@npm:0.35.5",
-      "conditions": "os=linux & cpu=x64 & libc=glibc",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -26374,13 +26402,6 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@lmdb/lmdb-linux-x64@npm:3.5.6",
-      "conditions": "os=linux & cpu=x64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@lmdb/lmdb-win32-arm64@npm:3.5.6",
       "conditions": "os=win32 & cpu=arm64",
       "rightsStatus": "unresolved",
@@ -26416,22 +26437,8 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@msgpackr-extract/msgpackr-extract-linux-x64@npm:3.0.4",
-      "conditions": "os=linux & cpu=x64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@msgpackr-extract/msgpackr-extract-win32-x64@npm:3.0.4",
       "conditions": "os=win32 & cpu=x64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@napi-rs/lzma-linux-x64-gnu@npm:1.5.1",
-      "conditions": "os=linux & cpu=x64 & libc=glibc",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -26507,13 +26514,6 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@napi-rs/nice-linux-x64-gnu@npm:1.1.1",
-      "conditions": "os=linux & cpu=x64 & libc=glibc",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@napi-rs/nice-linux-x64-musl@npm:1.1.1",
       "conditions": "os=linux & cpu=x64 & libc=musl",
       "rightsStatus": "unresolved",
@@ -26579,13 +26579,6 @@
     {
       "resolution": "@nx/nx-linux-arm64-musl@npm:24.0.2",
       "conditions": "os=linux & cpu=arm64 & libc=musl",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@nx/nx-linux-x64-gnu@npm:24.0.2",
-      "conditions": "os=linux & cpu=x64 & libc=glibc",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -26780,20 +26773,6 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@oxc-parser/binding-linux-x64-gnu@npm:0.127.0",
-      "conditions": "os=linux & cpu=x64 & libc=glibc",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@oxc-parser/binding-linux-x64-gnu@npm:0.150.0",
-      "conditions": "os=linux & cpu=x64 & libc=glibc",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@oxc-parser/binding-linux-x64-musl@npm:0.127.0",
       "conditions": "os=linux & cpu=x64 & libc=musl",
       "rightsStatus": "unresolved",
@@ -26955,13 +26934,6 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@oxc-resolver/binding-linux-x64-gnu@npm:11.21.2",
-      "conditions": "os=linux & cpu=x64 & libc=glibc",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@oxc-resolver/binding-linux-x64-musl@npm:11.21.2",
       "conditions": "os=linux & cpu=x64 & libc=musl",
       "rightsStatus": "unresolved",
@@ -27046,13 +27018,6 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@parcel/watcher-linux-x64-glibc@npm:2.6.0",
-      "conditions": "os=linux & cpu=x64 & libc=glibc",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@parcel/watcher-linux-x64-musl@npm:2.6.0",
       "conditions": "os=linux & cpu=x64 & libc=musl",
       "rightsStatus": "unresolved",
@@ -27088,6 +27053,13 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
+      "resolution": "@rolldown/binding-android-arm-eabi@npm:1.2.19",
+      "conditions": "os=android & cpu=arm",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
       "resolution": "@rolldown/binding-android-arm-eabi@npm:1.3.4",
       "conditions": "os=android & cpu=arm",
       "rightsStatus": "unresolved",
@@ -27109,8 +27081,22 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
+      "resolution": "@rolldown/binding-android-arm64@npm:1.2.19",
+      "conditions": "os=android & cpu=arm64",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
       "resolution": "@rolldown/binding-android-arm64@npm:1.3.4",
       "conditions": "os=android & cpu=arm64",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
+      "resolution": "@rolldown/binding-darwin-arm64@npm:1.2.19",
+      "conditions": "os=darwin & cpu=arm64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -27124,6 +27110,13 @@
     },
     {
       "resolution": "@rolldown/binding-darwin-x64@npm:1.2.16",
+      "conditions": "os=darwin & cpu=x64",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
+      "resolution": "@rolldown/binding-darwin-x64@npm:1.2.19",
       "conditions": "os=darwin & cpu=x64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
@@ -27151,6 +27144,13 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
+      "resolution": "@rolldown/binding-freebsd-x64@npm:1.2.19",
+      "conditions": "os=freebsd & cpu=x64",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
       "resolution": "@rolldown/binding-freebsd-x64@npm:1.3.4",
       "conditions": "os=freebsd & cpu=x64",
       "rightsStatus": "unresolved",
@@ -27166,6 +27166,13 @@
     },
     {
       "resolution": "@rolldown/binding-linux-arm-gnueabihf@npm:1.2.16",
+      "conditions": "os=linux & cpu=arm",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
+      "resolution": "@rolldown/binding-linux-arm-gnueabihf@npm:1.2.19",
       "conditions": "os=linux & cpu=arm",
       "rightsStatus": "unresolved",
       "distributedIn": [],
@@ -27193,6 +27200,13 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
+      "resolution": "@rolldown/binding-linux-arm64-gnu@npm:1.2.19",
+      "conditions": "os=linux & cpu=arm64 & libc=glibc",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
       "resolution": "@rolldown/binding-linux-arm64-gnu@npm:1.3.4",
       "conditions": "os=linux & cpu=arm64 & libc=glibc",
       "rightsStatus": "unresolved",
@@ -27208,6 +27222,13 @@
     },
     {
       "resolution": "@rolldown/binding-linux-arm64-musl@npm:1.2.16",
+      "conditions": "os=linux & cpu=arm64 & libc=musl",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
+      "resolution": "@rolldown/binding-linux-arm64-musl@npm:1.2.19",
       "conditions": "os=linux & cpu=arm64 & libc=musl",
       "rightsStatus": "unresolved",
       "distributedIn": [],
@@ -27235,6 +27256,13 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
+      "resolution": "@rolldown/binding-linux-ppc64-gnu@npm:1.2.19",
+      "conditions": "os=linux & cpu=ppc64 & libc=glibc",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
       "resolution": "@rolldown/binding-linux-ppc64-gnu@npm:1.3.4",
       "conditions": "os=linux & cpu=ppc64 & libc=glibc",
       "rightsStatus": "unresolved",
@@ -27256,29 +27284,15 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@rolldown/binding-linux-s390x-gnu@npm:1.3.4",
+      "resolution": "@rolldown/binding-linux-s390x-gnu@npm:1.2.19",
       "conditions": "os=linux & cpu=s390x & libc=glibc",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@rolldown/binding-linux-x64-gnu@npm:1.2.15",
-      "conditions": "os=linux & cpu=x64 & libc=glibc",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@rolldown/binding-linux-x64-gnu@npm:1.2.16",
-      "conditions": "os=linux & cpu=x64 & libc=glibc",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@rolldown/binding-linux-x64-gnu@npm:1.3.4",
-      "conditions": "os=linux & cpu=x64 & libc=glibc",
+      "resolution": "@rolldown/binding-linux-s390x-gnu@npm:1.3.4",
+      "conditions": "os=linux & cpu=s390x & libc=glibc",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -27292,6 +27306,13 @@
     },
     {
       "resolution": "@rolldown/binding-linux-x64-musl@npm:1.2.16",
+      "conditions": "os=linux & cpu=x64 & libc=musl",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
+      "resolution": "@rolldown/binding-linux-x64-musl@npm:1.2.19",
       "conditions": "os=linux & cpu=x64 & libc=musl",
       "rightsStatus": "unresolved",
       "distributedIn": [],
@@ -27319,8 +27340,22 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
+      "resolution": "@rolldown/binding-openharmony-arm64@npm:1.2.19",
+      "conditions": "os=openharmony & cpu=arm64",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
       "resolution": "@rolldown/binding-openharmony-arm64@npm:1.3.4",
       "conditions": "os=openharmony & cpu=arm64",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
+      "resolution": "@rolldown/binding-wasm32-wasi@npm:1.2.19",
+      "conditions": "cpu=wasm32",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -27347,6 +27382,13 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
+      "resolution": "@rolldown/binding-win32-arm64-msvc@npm:1.2.19",
+      "conditions": "os=win32 & cpu=arm64",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
       "resolution": "@rolldown/binding-win32-arm64-msvc@npm:1.3.4",
       "conditions": "os=win32 & cpu=arm64",
       "rightsStatus": "unresolved",
@@ -27362,6 +27404,13 @@
     },
     {
       "resolution": "@rolldown/binding-win32-x64-msvc@npm:1.2.16",
+      "conditions": "os=win32 & cpu=x64",
+      "rightsStatus": "unresolved",
+      "distributedIn": [],
+      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
+    },
+    {
+      "resolution": "@rolldown/binding-win32-x64-msvc@npm:1.2.19",
       "conditions": "os=win32 & cpu=x64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
@@ -27487,13 +27536,6 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@rollup/rollup-linux-x64-gnu@npm:4.66.0",
-      "conditions": "os=linux & cpu=x64 & libc=glibc",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@rollup/rollup-linux-x64-musl@npm:4.66.0",
       "conditions": "os=linux & cpu=x64 & libc=musl",
       "rightsStatus": "unresolved",
@@ -27557,13 +27599,6 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "@solidjs/compiler-linux-x64-gnu@npm:2.0.3",
-      "conditions": "os=linux & cpu=x64 & libc=glibc",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "@solidjs/compiler-win32-x64-msvc@npm:2.0.3",
       "conditions": "os=win32 & cpu=x64",
       "rightsStatus": "unresolved",
@@ -27615,13 +27650,6 @@
     {
       "resolution": "@yuku-core/binding-linux-arm64-musl@npm:0.19.0",
       "conditions": "os=linux & cpu=arm64 & libc=musl",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "@yuku-core/binding-linux-x64-gnu@npm:0.19.0",
-      "conditions": "os=linux & cpu=x64 & libc=glibc",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -27685,13 +27713,6 @@
     {
       "resolution": "lightningcss-linux-arm64-musl@npm:1.33.0",
       "conditions": "os=linux & cpu=arm64 & libc=musl",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "lightningcss-linux-x64-gnu@npm:1.33.0",
-      "conditions": "os=linux & cpu=x64 & libc=glibc",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -27865,20 +27886,6 @@
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
     },
     {
-      "resolution": "sass-embedded-linux-musl-x64@npm:1.104.1",
-      "conditions": "os=linux & cpu=x64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "sass-embedded-linux-musl-x64@npm:1.107.0",
-      "conditions": "os=linux & cpu=x64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
       "resolution": "sass-embedded-linux-riscv64@npm:1.104.1",
       "conditions": "os=linux & cpu=riscv64",
       "rightsStatus": "unresolved",
@@ -27888,20 +27895,6 @@
     {
       "resolution": "sass-embedded-linux-riscv64@npm:1.107.0",
       "conditions": "os=linux & cpu=riscv64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "sass-embedded-linux-x64@npm:1.104.1",
-      "conditions": "os=linux & cpu=x64",
-      "rightsStatus": "unresolved",
-      "distributedIn": [],
-      "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
-    },
-    {
-      "resolution": "sass-embedded-linux-x64@npm:1.107.0",
-      "conditions": "os=linux & cpu=x64",
       "rightsStatus": "unresolved",
       "distributedIn": [],
       "note": "Not fetched for this host; exact license metadata/terms not asserted. Resolve original rights evidence before any copying or bundling."
@@ -27936,8 +27929,8 @@
     }
   ],
   "lastRefresh": {
-    "observedAt": "2026-12-07T00:32:51.698486+00:00",
-    "lockfileSha256": "83f105f30d4fe2e6227b4d46043b31ffab4728f43474eefd6609885923abfd74",
+    "observedAt": "2026-12-28T09:55:45.402424+00:00",
+    "lockfileSha256": "cef105647b13eee4536c18b59ed6fec48ce51ddebae90fae074ccc6e26b8f2b1",
     "method": "Current npm graph rebound to original local Yarn cache manifests and license bytes; original retrieval records retained."
   }
 }
