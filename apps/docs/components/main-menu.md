@@ -42,10 +42,10 @@ title: 'Main menu'
 | `mobileTriggerLabel` | `string` | `"전체 메뉴"` | 메뉴 열기 버튼의 이름입니다. |
 | `items` **필수** | `readonly NavigationItem[]` | — | 메뉴 항목 목록입니다. 항목마다 `id`와 `label`을 넘깁니다. `href`가 있는 항목은 링크가 되고, `children`이 있는 항목에는 하위 메뉴를 여는 버튼이 나옵니다. `description`은 항목 설명으로 표시합니다. |
 | `currentId` | `string` | — | 현재 페이지에 해당하는 항목의 `id`입니다. 그 항목을 현재 위치로 표시합니다. |
-| `expandedId` | `string \| null` | — | 펼쳐진 최상위 항목의 `id`를 직접 제어합니다. `null`이면 모두 접힌 상태입니다. `onExpandedChange`와 함께 쓰며, `defaultExpandedId`와 함께 쓸 수 없습니다. |
+| `expandedId` | `string \| null` | — | 펼쳐진 최상위 항목의 `id`를 직접 제어합니다. `null`이면 모두 접힌 상태입니다. `onExpandedChange`와 함께 씁니다. |
 | `defaultExpandedId` | `string \| null` | `null` | 직접 제어하지 않을 때 처음 펼쳐 둘 항목의 `id`입니다. |
 | `onExpandedChange` | `(detail: {id: string \| null}) => void` | — | 사용자가 하위 메뉴를 펼치거나 접으려 할 때 불립니다. 펼칠 항목을 `{id}`로 받고, 모두 접을 때는 `id`가 `null`입니다. |
-| `mobileOpen` | `boolean` | — | 좁은 화면의 메뉴 레이어가 열려 있는지를 직접 제어합니다. `onMobileOpenChange`와 함께 씁니다. `defaultMobileOpen`과 함께 쓸 수 없습니다. |
+| `mobileOpen` | `boolean` | — | 좁은 화면의 메뉴 레이어가 열려 있는지를 직접 제어합니다. `onMobileOpenChange`와 함께 씁니다. |
 | `defaultMobileOpen` | `boolean` | `false` | 직접 제어하지 않을 때 메뉴 레이어의 처음 열림 상태입니다. |
 | `onMobileOpenChange` | `(detail: OpenChangeDetails) => void` | — | 사용자가 메뉴 레이어를 열거나 닫으려 할 때 불립니다. 바뀔 상태를 `{open}`으로 받습니다. |
 | `query` | `string` | `""` | 메뉴 검색창에 채울 검색어입니다. 메뉴가 복잡해 메뉴 검색을 제공할 때 `onQueryChange`와 함께 씁니다. |

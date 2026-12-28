@@ -3,9 +3,8 @@ import { controlContract } from '../control';
 import { nextTick, ref, useId, watchEffect } from 'vue';
 import type { SwitchContract } from '@unofficial-krds/contracts';
 import { useOwned, useNativeReset } from '../catalog-state';
-const p = withDefaults(defineProps<SwitchContract & {
+const p = withDefaults(defineProps<SwitchContract & ({ modelValue?: never; } | { modelValue?: boolean; checked?: never; defaultChecked?: never; }) & {
     form?: string;
-    modelValue?: boolean;
 }>(), { checked: undefined, modelValue: undefined, defaultChecked: undefined });
 controlContract(() => ({ value: p.checked, modelValue: p.modelValue, defaultValue: p.defaultChecked }));
 const emit = defineEmits<{

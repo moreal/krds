@@ -92,6 +92,7 @@ test('modal preserves previous inert and scroll states and defaults backdrop to 
 
 test('modal rejects controlled/default conflict and later initial focus target', async () => {
   const Modal = modal();
+  // @ts-expect-error
   expect(() => withThrownErrorsHandled(() => render(() => <Modal title="충돌" open defaultOpen />))).toThrow(TypeError);
   let thrown: unknown;
   render(() => <Errored fallback={error => { thrown = error(); return <p>설정 오류</p>; }}><Modal title="잘못된 초점" defaultOpen initialFocusId="later"><button>첫 동작</button><button id="later">나중 동작</button></Modal></Errored>);

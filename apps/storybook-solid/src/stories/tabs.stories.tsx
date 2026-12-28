@@ -17,4 +17,4 @@ export const Manual: Story = { args: { activationMode: 'manual' } };
 export const Selected: Story = { args: { defaultValue: 'second' } };
 export const Disabled: Story = { args: { items: [...items, { value: 'disabled', label: '비활성', content: <p>사용할 수 없는 정보입니다.</p>, disabled: true }] } };
 export const Automatic: Story = { args: { activationMode: 'automatic' } };
-export const Controlled: Story = { render: args => { const [value, setValue] = createSignal('first'); return <Tabs {...args} value={value()} onValueChange={detail => setValue(detail.value)} />; } };
+export const Controlled: Story = { render: args => { const [value, setValue] = createSignal('first'); return <Tabs {...args} defaultValue={undefined} value={value()} onValueChange={detail => setValue(detail.value)} />; } };

@@ -47,7 +47,7 @@ title: 'Calendar'
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
 | `mode` | `'single' \| 'range'` | `"single"` | 날짜 하나를 고를지(`single`) 시작일과 종료일로 이루어진 기간을 고를지(`range`) 정합니다. 처음 정한 뒤에는 바꿀 수 없습니다. |
-| `value` | `string \| null \| DateRangeValue` | — | 적용된 값을 직접 제어합니다. `single`에서는 `YYYY-MM-DD` 문자열 또는 `null`, `range`에서는 `{start, end}`입니다. 바깥에서 값을 바꾸면 달력의 선택과 표시도 따라 바뀝니다. `defaultValue`와 함께 쓸 수 없으며, 제어 방식은 처음 정한 뒤 바꿀 수 없습니다. |
+| `value` | `string \| null \| DateRangeValue` | — | 적용된 값을 직접 제어합니다. `single`에서는 `YYYY-MM-DD` 문자열 또는 `null`, `range`에서는 `{start, end}`입니다. 바깥에서 값을 바꾸면 달력의 선택과 표시도 따라 바뀝니다. 제어 방식은 처음 정한 뒤 바꿀 수 없습니다. |
 | `defaultValue` | `string \| null \| DateRangeValue` | `null`, `range`에서는 `{ start: null, end: null }` | 처음에 선택해 둘 값입니다. 상태를 직접 제어하지 않을 때 씁니다. |
 | `onValueChange` | `(details: ValueChangeDetails<string \| null>) => void \| (details: ValueChangeDetails<DateRangeValue>) => void` | — | 확인을 눌러 값이 실제로 바뀔 때 불립니다. 새 `value`를 받습니다. 날짜를 고르는 중이거나 달을 넘길 때는 불리지 않습니다. |
 | `onConfirm` | `(details: ValueChangeDetails<string \| null>) => void \| (details: ValueChangeDetails<DateRangeValue>) => void` | — | 확인을 누를 때마다 불립니다. 값이 이전과 같아도 불리며, 확정된 `value`를 받습니다. |

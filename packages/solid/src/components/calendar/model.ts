@@ -1,13 +1,11 @@
 import { parseIsoDate } from '@unofficial-krds/contracts';
-import type { DateRangeValue, ValueChangeDetails } from '@unofficial-krds/contracts';
+import type { ControlledValue, DateRangeValue, ValueChangeDetails } from '@unofficial-krds/contracts';
 
 export type DateValue = string | null | DateRangeValue;
-export type DateModeProps = {
-  mode?: 'single'; value?: string | null; defaultValue?: string | null;
-  onValueChange?: (details: ValueChangeDetails<string | null>) => void;
-} | {
-  mode: 'range'; value?: DateRangeValue; defaultValue?: DateRangeValue;
-  onValueChange?: (details: ValueChangeDetails<DateRangeValue>) => void;
+export type DateModeProps = ControlledValue<string | null> & {
+  mode?: 'single';
+} | ControlledValue<DateRangeValue> & {
+  mode: 'range';
 };
 export const emptyValue = (range: boolean): DateValue => range ? { start: null, end: null } : null;
 export const copyValue = (value: DateValue): DateValue => typeof value === 'object' && value !== null ? { ...value } : value;

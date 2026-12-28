@@ -36,7 +36,7 @@ title: 'Quantity toggle'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `value` | `number` | — | 현재 수량을 직접 제어합니다. `defaultValue`와 함께 쓸 수 없습니다. `onValueChange`에서 받은 값으로 갱신해야 합니다. |
+| `value` | `number` | — | 현재 수량을 직접 제어합니다. `onValueChange`에서 받은 값으로 갱신해야 합니다. |
 | `defaultValue` | `number` | `min` 값 | 직접 제어하지 않을 때 처음 수량입니다. |
 | `onValueChange` | `(detail: ValueChangeDetails<number>) => void` | — | 사용자가 감소·증가 버튼으로 수량을 바꾸면 `{value}`를 받아 불립니다. 최솟값이나 최댓값에서 더 누를 때는 불리지 않습니다. |
 | `id` | `string` | — | 컨트롤에 붙일 `id`입니다. 바깥의 레이블이나 설명에서 이 컨트롤을 가리킬 때 씁니다. |

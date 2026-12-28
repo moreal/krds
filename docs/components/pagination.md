@@ -42,7 +42,7 @@ title: 'Pagination'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `page` | `number` | — | 현재 페이지를 직접 제어합니다. 1부터 시작하며 `defaultPage`와 함께 쓸 수 없습니다. |
+| `page` | `number` | — | 현재 페이지를 직접 제어합니다. 1부터 시작합니다. |
 | `defaultPage` | `number` | `1` | 직접 제어하지 않을 때 처음 페이지입니다. |
 | `pageCount` **필수** | `number` | — | 전체 페이지 수입니다. |
 | `hrefForPage` **필수** | `(page: number) => string` | — | 페이지 번호를 받아 그 페이지의 주소를 돌려줍니다. 번호와 이전·다음 링크의 `href`로 쓰입니다. |

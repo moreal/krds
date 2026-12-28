@@ -7,11 +7,12 @@ import Calendar from '../calendar/Calendar.vue';
 import { useKrds } from '../context';
 import { bounds, copy, dateWords, dictionary, empty, ends, equal, interpolate, validate } from '../date-model';
 import type { DateInputTranslations, CalendarTranslations, DateMode, DateValue } from '../types';
-const p = withDefaults(defineProps<{
+const p = withDefaults(defineProps<(
+    | { value?: DateValue; modelValue?: never; defaultValue?: never; }
+    | { value?: never; modelValue?: DateValue; defaultValue?: never; }
+    | { value?: never; modelValue?: never; defaultValue?: DateValue; }
+) & {
     mode?: DateMode;
-    value?: DateValue;
-    modelValue?: DateValue;
-    defaultValue?: DateValue;
     id?: string;
     name?: string;
     form?: string;

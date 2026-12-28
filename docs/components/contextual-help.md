@@ -40,7 +40,7 @@ title: 'Contextual help'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `open` | `boolean` | — | 팝오버의 열림 상태를 직접 제어할 때 넘깁니다. 넘기면 `onOpenChange`에서 받은 값으로 갱신해야 합니다. `defaultOpen`과 함께 쓸 수 없습니다. |
+| `open` | `boolean` | — | 팝오버의 열림 상태를 직접 제어할 때 넘깁니다. 넘기면 `onOpenChange`에서 받은 값으로 갱신해야 합니다. |
 | `defaultOpen` | `boolean` | `false` | 직접 제어하지 않을 때의 초기 열림 상태입니다. |
 | `onOpenChange` | `(detail: OpenChangeDetails) => void` | — | 사용자가 팝오버를 열거나 닫으려 할 때 불리며 `{open}`을 받습니다. |
 | `title` **필수** | `string` | — | 팝오버 제목입니다. |

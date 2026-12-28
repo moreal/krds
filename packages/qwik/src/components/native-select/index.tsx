@@ -1,17 +1,15 @@
 import { $, component$, useComputed$, useId, useOnDocument, useSignal, useTask$, useVisibleTask$, type JSXChildren, type QRL, type QwikIntrinsicElements } from '@builder.io/qwik';
-import type { SelectOption, ValueChangeDetails } from '@unofficial-krds/contracts';
+import type { ControlledValue, SelectOption } from '@unofficial-krds/contracts';
+import type { NativeContract } from '../../internal/catalog';
 import { attrs, controlMode, states } from '../../internal/behavior';
-export interface NativeSelectProps extends Omit<QwikIntrinsicElements['select'], 'children' | 'value' | 'size' | 'multiple' | 'onChange$'> {
+export type NativeSelectProps = NativeContract<ControlledValue<string>> & Omit<QwikIntrinsicElements['select'], 'children' | 'value' | 'size' | 'multiple' | 'onChange$'> & {
     options: SelectOption[];
-    value?: string;
-    defaultValue?: string;
     label?: JSXChildren;
     hint?: JSXChildren;
     error?: JSXChildren;
     invalid?: boolean;
     size?: 'small' | 'medium' | 'large';
-    onValueChange$?: QRL<(details: ValueChangeDetails<string>) => void>;
-}
+};
 export const NativeSelect = component$<NativeSelectProps>((props) => {
     const generated = useId(), id = props.id ?? `krds-select-${generated}`, controlled = props.value !== undefined;
     controlMode(props.value, props.defaultValue, controlled);

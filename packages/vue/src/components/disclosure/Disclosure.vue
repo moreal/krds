@@ -3,9 +3,8 @@ import { controlContract } from '../control';
 import { nextTick, ref, watch } from 'vue';
 import type { DisclosureContract } from '@unofficial-krds/contracts';
 import { useOwned } from '../catalog-state';
-const p = withDefaults(defineProps<DisclosureContract & {
+const p = withDefaults(defineProps<DisclosureContract & ({ modelValue?: never; } | { modelValue?: boolean; open?: never; defaultOpen?: never; }) & {
     content?: string;
-    modelValue?: boolean;
 }>(), { open: undefined, defaultOpen: undefined, modelValue: undefined });
 controlContract(() => ({ value: p.open, modelValue: p.modelValue, defaultValue: p.defaultOpen }));
 const emit = defineEmits<{

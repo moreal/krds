@@ -1,7 +1,7 @@
 import { parseIsoDate } from '@unofficial-krds/contracts';
-import type { DateRangeValue, ValueChangeDetails } from '@unofficial-krds/contracts';
+import type { ControlledValue, DateRangeValue, ValueChangeDetails } from '@unofficial-krds/contracts';
 export type DateValue = string | null | DateRangeValue;
-export type DateModeProps = { mode?: 'single'; value?: string | null; defaultValue?: string | null; onValueChange?: (details: ValueChangeDetails<string | null>) => void } | { mode: 'range'; value?: DateRangeValue; defaultValue?: DateRangeValue; onValueChange?: (details: ValueChangeDetails<DateRangeValue>) => void };
+export type DateModeProps = ControlledValue<string | null> & { mode?: 'single'; } | ControlledValue<DateRangeValue> & { mode: 'range'; };
 export const empty = (range: boolean): DateValue => range ? { start: null, end: null } : null;
 export const pair = (value: DateValue): [string | null, string | null] => value !== null && typeof value === 'object' ? [value.start, value.end] : [value, null];
 export const equal = (a: DateValue, b: DateValue) => pair(a).every((value, index) => value === pair(b)[index]);

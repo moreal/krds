@@ -38,7 +38,7 @@ title: 'Range slider'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `value` | `number` | — | 현재 값을 직접 제어합니다. `defaultValue`와 함께 쓸 수 없습니다. `onValueChange`에서 받은 값으로 갱신해야 합니다. |
+| `value` | `number` | — | 현재 값을 직접 제어합니다. `onValueChange`에서 받은 값으로 갱신해야 합니다. |
 | `defaultValue` | `number` | `min` 값 | 직접 제어하지 않을 때 처음 값입니다. |
 | `onValueChange` | `(detail: ValueChangeDetails<number>) => void` | — | 드래그, 트랙 클릭, 키보드로 값이 바뀔 때마다 `{value}`를 받아 불립니다. 드래그하는 동안에는 값이 바뀔 때마다 여러 번 불리고, 손을 뗄 때 따로 불리지는 않습니다. |
 | `id` | `string` | 자동 생성 | 슬라이더 입력의 `id`입니다. 주지 않으면 자동으로 만들어 레이블과 연결합니다. |

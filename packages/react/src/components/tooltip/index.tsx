@@ -2,9 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, cloneElem
 import { claimPopoverEscape } from '../../document-layer.js';
 import type { TooltipContract } from '@unofficial-krds/contracts';
 import { part, useValue, focusSafe, usable } from '../../catalog-utils.js';
-export interface TooltipProps extends TooltipContract {
+export type TooltipProps = TooltipContract & {
     children?: ReactNode;
-}
+};
 export function Tooltip({ open, defaultOpen, onOpenChange, text, relationship = 'description', triggerLabel, triggerId, textId, placement = 'top', fallbackFocusId, touchToggle = false, children }: TooltipProps) {
     const touch=useRef(false);
     const state = useValue(open, defaultOpen, false, 'Tooltip');

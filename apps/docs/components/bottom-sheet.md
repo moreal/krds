@@ -39,7 +39,7 @@ title: 'Bottom sheet'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `open` | `boolean` | — | 시트가 열려 있는지를 직접 제어합니다. 넘기면 `onOpenChange`에서 받은 값으로 갱신해야 합니다. `defaultOpen`과 함께 쓸 수 없습니다. |
+| `open` | `boolean` | — | 시트가 열려 있는지를 직접 제어합니다. 넘기면 `onOpenChange`에서 받은 값으로 갱신해야 합니다. |
 | `defaultOpen` | `boolean` | `false` | 처음에 열어 둘지 정합니다. 상태를 직접 제어하지 않을 때 씁니다. |
 | `onOpenChange` | `(detail: OpenChangeDetails & {reason: 'close' \| 'escape' \| 'outside' \| 'drag'}) => void` | — | 사용자가 시트를 닫으려 할 때 불립니다. 바뀔 `open` 값과 `reason`을 받습니다. `reason`은 닫기 버튼이나 핸들을 누르면 `close`, `Escape`는 `escape`, 바깥을 누르면 `outside`, 아래로 끌면 `drag`입니다. |
 | `title` **필수** | `string` | — | 시트의 제목입니다. 대화상자의 접근 가능한 이름으로도 쓰입니다. |

@@ -42,7 +42,7 @@ title: 'Header'
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
 | `currentId` | `string` | — | 현재 페이지에 해당하는 메뉴 항목의 `id`입니다. 메인 메뉴에서 그 항목을 현재 위치로 표시합니다. |
-| `mobileOpen` | `boolean` | — | 좁은 화면에서 메뉴 레이어가 열려 있는지를 직접 제어합니다. `onMobileOpenChange`와 함께 씁니다. `defaultMobileOpen`과 함께 쓸 수 없습니다. |
+| `mobileOpen` | `boolean` | — | 좁은 화면에서 메뉴 레이어가 열려 있는지를 직접 제어합니다. `onMobileOpenChange`와 함께 씁니다. |
 | `defaultMobileOpen` | `boolean` | `false` | 직접 제어하지 않을 때 메뉴 레이어의 처음 열림 상태입니다. |
 | `onMobileOpenChange` | `(detail: OpenChangeDetails) => void` | — | 사용자가 메뉴 레이어를 열거나 닫으려 할 때 불립니다. 바뀔 상태를 `{open}`으로 받습니다. |
 | `mobileTriggerId` | `string` | — | 좁은 화면에 나타나는 메뉴 열기 버튼의 `id`입니다. |

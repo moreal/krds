@@ -9,7 +9,7 @@
     {
       "name": "value",
       "default": null,
-      "description": "선택된 단계의 `id`를 직접 제어합니다. `defaultValue`와 함께 쓸 수 없습니다. `onValueChange`에서 받은 값으로 갱신해야 합니다."
+      "description": "선택된 단계의 `id`를 직접 제어합니다. `onValueChange`에서 받은 값으로 갱신해야 합니다."
     },
     {
       "name": "defaultValue",
@@ -24,7 +24,7 @@
     {
       "name": "open",
       "default": null,
-      "description": "옵션 목록의 열림 상태를 직접 제어합니다. `defaultOpen`과 함께 쓸 수 없습니다."
+      "description": "옵션 목록의 열림 상태를 직접 제어합니다."
     },
     {
       "name": "defaultOpen",

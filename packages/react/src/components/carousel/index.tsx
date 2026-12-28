@@ -1,10 +1,10 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import type { CarouselContract } from '@unofficial-krds/contracts';
 import { part, useValue, unique } from '../../catalog-utils.js';
-export interface CarouselProps extends CarouselContract {
+export type CarouselProps = CarouselContract & {
     label?: string;
     content?: Readonly<Record<string, ReactNode>>;
-}
+};
 export function Carousel({ items, index, defaultIndex, onIndexChange, layout = 'single', autoplay = false, intervalMs = 6000, playing, defaultPlaying, onPlayingChange, loop = false, label = '캐러셀', content }: CarouselProps) {
     const id = useId();
     const slide = useValue(index, defaultIndex, 0, 'Carousel.index');

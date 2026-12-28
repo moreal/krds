@@ -1,6 +1,6 @@
 import { createMemo, createSignal, createUniqueId, For, omit, onSettled, untrack } from 'solid-js';
 import type { JSX } from '@solidjs/web';
-import type { ValueChangeDetails } from '@unofficial-krds/contracts';
+import type { ControlledValue } from '@unofficial-krds/contracts';
 import { useKrdsEnvironment } from '../../providers';
 import { settleThenNotify, validateConfiguration } from '../../internal/catalog';
 
@@ -12,15 +12,12 @@ export interface TabItem {
   /** Stable tab ID; its panel uses this ID followed by "-panel". */
   id?: string;
 }
-export interface TabsProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, 'children' | 'onChange'> {
+export type TabsProps = ControlledValue<string> & Omit<JSX.HTMLAttributes<HTMLDivElement>, 'children' | 'onChange'> & {
   items: readonly TabItem[];
   label?: JSX.Element;
-  value?: string;
-  defaultValue?: string;
-  onValueChange?: (details: ValueChangeDetails<string>) => void;
   activationMode?: 'manual' | 'automatic';
   orientation?: 'horizontal' | 'vertical';
-}
+};
 
 const rendered = (element: JSX.Element | (() => JSX.Element)) => typeof element === 'function' ? element() : element;
 const focusableSelector = 'a[href],button:not(:disabled),input:not(:disabled):not([type="hidden"]),select:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex="-1"]),[contenteditable="true"]';

@@ -40,11 +40,11 @@ title: 'Help panel'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `open` | `boolean` | — | 패널이 열려 있는지를 직접 제어합니다. `onOpenChange`와 함께 씁니다. `defaultOpen`과 함께 쓸 수 없습니다. |
+| `open` | `boolean` | — | 패널이 열려 있는지를 직접 제어합니다. `onOpenChange`와 함께 씁니다. |
 | `defaultOpen` | `boolean` | 넓은 화면 `true`, 좁은 화면 `false` | 직접 제어하지 않을 때 패널의 처음 열림 상태입니다. |
 | `onOpenChange` | `(detail: OpenChangeDetails) => void` | — | 사용자가 패널을 열거나 닫으려 할 때 불립니다. 바뀔 상태를 `{open}`으로 받습니다. |
 | `topics` **필수** | `readonly HelpTopic[]` | — | 도움말 주제 목록입니다. 주제마다 `id`, 제목 `title`, 본문 `content`, 관련 링크 `relatedLinks`를 넘깁니다. 주제마다 `title` 뒤에 '도움말'을 붙인 이름의 도움말 버튼이 생깁니다. |
-| `selectedTopicId` | `string \| null` | — | 패널에 표시할 주제의 `id`를 직접 제어합니다. `null`이면 주제 목록을 보여 줍니다. `onTopicChange`와 함께 쓰며, `defaultSelectedTopicId`와 함께 쓸 수 없습니다. |
+| `selectedTopicId` | `string \| null` | — | 패널에 표시할 주제의 `id`를 직접 제어합니다. `null`이면 주제 목록을 보여 줍니다. `onTopicChange`와 함께 씁니다. |
 | `defaultSelectedTopicId` | `string \| null` | `null` | 직접 제어하지 않을 때 처음 표시할 주제의 `id`입니다. |
 | `onTopicChange` | `(detail: {id: string \| null}) => void` | — | 사용자가 도움말 버튼을 누르거나 패널 안에서 주제를 골라 주제를 바꾸려 할 때 불립니다. 바뀔 주제를 `{id}`로 받고, 주제 목록으로 돌아갈 때는 `id`가 `null`입니다. |
 | `mode` | `'help' \| 'tutorial'` | — | 따라하기 패널과 함께 쓸 때 어느 쪽을 보여 줄지 정합니다. `help` 또는 `tutorial`입니다. |

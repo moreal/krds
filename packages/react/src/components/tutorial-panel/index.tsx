@@ -6,11 +6,11 @@ const narrowQuery = '(max-width: 767px)';
 const noSubscription = () => () => { };
 const narrowAtMount = () => window.matchMedia(narrowQuery).matches;
 const wideOnServer = () => false;
-export interface TutorialPanelProps extends TutorialPanelContract {
+export type TutorialPanelProps = TutorialPanelContract & {
     helpContent?: ReactNode;
     delegateRestoration?: boolean; startActionVisible?:boolean;
     children?: ReactNode;
-}
+};
 export function TutorialPanel({ tasks, activeTaskId, activeStepId, running, defaultRunning, open, defaultOpen, activePanel, defaultActivePanel, onOpenChange, onTaskChange, onStepChange, onActivePanelChange, onStop, onStart, startActionId, fallbackFocusId, helpContent, children, delegateRestoration=false, startActionVisible=true }: TutorialPanelProps) {
     const id = useId();
     const narrow = useNarrow();

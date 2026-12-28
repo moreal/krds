@@ -1,18 +1,16 @@
 import { useKrdsEnvironment } from '../../providers';
 import { $, component$, useConstant, useComputed$, useId, useOnDocument, useSignal, useTask$, type JSXChildren, type QRL } from '@builder.io/qwik';
 import { assertDateModeUnchanged, calendarMonthGrid, parseIsoDate } from '@unofficial-krds/contracts';
-import type { ValueChangeDetails } from '@unofficial-krds/contracts';
+import type { ControlledValue, ValueChangeDetails } from '@unofficial-krds/contracts';
+import type { NativeContract } from '../../internal/catalog';
 import { attrs, controlMode, copyValue, dateConfig, emptyValue, endpoints, interpolate, sameValue, validateValue, type DateValue, type Locale } from '../../internal/behavior';
 import { initializeKeyboardBoundary, preventCalendarNavigation } from '../../internal/event-props';
 import { afterRender } from '../../internal/catalog';
 import { calendarTranslations, dayName, dayState, initialMonth, monthTarget, navigationTarget, selectedDate, type CalendarTranslations } from './model';
 export type { CalendarTranslations } from './model';
-export interface CalendarProps {
+export type CalendarProps = NativeContract<ControlledValue<DateValue>> & {
     id?: string;
     mode?: 'single' | 'range';
-    value?: DateValue;
-    defaultValue?: DateValue;
-    onValueChange$?: QRL<(details: ValueChangeDetails<DateValue>) => void>;
     onConfirm$?: QRL<(details: ValueChangeDetails<DateValue>) => void>;
     onCancel$?: QRL<() => void>;
     label?: JSXChildren;
@@ -26,7 +24,7 @@ export interface CalendarProps {
     translations?: Partial<CalendarTranslations>;
     referenceDate?: string;
     today?: string;
-}
+};
 export const Calendar = component$<CalendarProps>((props) => {
     const environment = useKrdsEnvironment();
     useOnDocument('qinit', initializeKeyboardBoundary);

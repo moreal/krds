@@ -4,11 +4,12 @@ const context = useKrds();
 import { controlContract, oneOf } from '../control';
 import { computed, nextTick, ref, useAttrs, useId, watchEffect } from 'vue';
 import type { TabItem } from '../types';
-const p = withDefaults(defineProps<{
+const p = withDefaults(defineProps<(
+    | { value?: string; modelValue?: never; defaultValue?: never; }
+    | { value?: never; modelValue?: string; defaultValue?: never; }
+    | { value?: never; modelValue?: never; defaultValue?: string; }
+) & {
     items: TabItem[];
-    value?: string;
-    modelValue?: string;
-    defaultValue?: string;
     label?: string;
     id?: string;
     activationMode?: 'manual' | 'automatic';

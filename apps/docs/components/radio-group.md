@@ -42,7 +42,7 @@ title: 'Radio button'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `value` | `string \| null` | — | 선택된 값을 직접 제어합니다. `null`은 아무것도 선택하지 않은 상태입니다. `defaultValue`와 함께 쓸 수 없습니다. `onValueChange`에서 받은 값으로 갱신해야 선택이 바뀝니다. |
+| `value` | `string \| null` | — | 선택된 값을 직접 제어합니다. `null`은 아무것도 선택하지 않은 상태입니다. `onValueChange`에서 받은 값으로 갱신해야 선택이 바뀝니다. |
 | `defaultValue` | `string \| null` | `null` | 직접 제어하지 않을 때 처음 선택 값입니다. |
 | `onValueChange` | `(detail: ValueChangeDetails<string \| null>) => void` | — | 사용자가 다른 선택지를 고르면 `{value}`를 받아 불립니다. 이미 선택된 항목을 다시 누르거나 `value`를 바깥에서 바꿀 때는 불리지 않습니다. |
 | `id` | `string` | — | 그룹 전체를 감싸는 `fieldset`의 `id`입니다. |

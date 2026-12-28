@@ -5,11 +5,12 @@ import { controlContract, oneOf } from '../control';
 import { computed, nextTick, onMounted, onUnmounted, ref, useAttrs, useSlots, useId, watchEffect } from 'vue';
 import type { SelectOption } from '../types';
 defineOptions({ inheritAttrs: false });
-const p = withDefaults(defineProps<{
+const p = withDefaults(defineProps<(
+    | { value?: string; modelValue?: never; defaultValue?: never; }
+    | { value?: never; modelValue?: string; defaultValue?: never; }
+    | { value?: never; modelValue?: never; defaultValue?: string; }
+) & {
     options: SelectOption[];
-    value?: string;
-    modelValue?: string;
-    defaultValue?: string;
     id?: string;
     name?: string;
     form?: string;

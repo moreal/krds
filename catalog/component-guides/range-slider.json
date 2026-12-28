@@ -12,7 +12,7 @@
     {
       "name": "value",
       "default": null,
-      "description": "현재 값을 직접 제어합니다. `defaultValue`와 함께 쓸 수 없습니다. `onValueChange`에서 받은 값으로 갱신해야 합니다."
+      "description": "현재 값을 직접 제어합니다. `onValueChange`에서 받은 값으로 갱신해야 합니다."
     },
     {
       "name": "defaultValue",

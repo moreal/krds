@@ -41,13 +41,13 @@ title: 'Carousel'
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
 | `items` **필수** | `readonly {id: string; label: string; content: string}[]` | — | 슬라이드 목록입니다. 항목마다 고유한 `id`, 슬라이드 이름 `label`, 표시할 `content`를 넣습니다. 항목이 하나뿐이면 이동 버튼과 위치 표시, 재생 버튼을 모두 숨깁니다. |
-| `index` | `number` | — | 현재 슬라이드의 순번을 직접 제어합니다. 넘기면 `onIndexChange`에서 받은 값으로 갱신해야 합니다. 자동 재생으로 넘어갈 때도 마찬가지입니다. `defaultIndex`와 함께 쓸 수 없습니다. |
+| `index` | `number` | — | 현재 슬라이드의 순번을 직접 제어합니다. 넘기면 `onIndexChange`에서 받은 값으로 갱신해야 합니다. 자동 재생으로 넘어갈 때도 마찬가지입니다. |
 | `defaultIndex` | `number` | `0` | 처음에 보여 줄 슬라이드의 순번입니다. 상태를 직접 제어하지 않을 때 씁니다. |
 | `onIndexChange` | `(detail: {index: number; reason: 'previous' \| 'next' \| 'indicator' \| 'swipe' \| 'timer'}) => void` | — | 슬라이드를 바꾸려 할 때 불립니다. 옮겨 갈 `index`와 `reason`을 받습니다. `reason`은 이전·다음 버튼이면 `previous`·`next`, 위치 표시를 누르면 `indicator`, 밀어서 넘기면 `swipe`, 자동 재생이면 `timer`입니다. |
 | `layout` | `'single' \| 'multiple'` | `"single"` | 한 번에 슬라이드 하나만 보여 줄지(`single`) 두 개 이상을 나란히 보여 줄지(`multiple`) 정합니다. `multiple`이어도 좁은 화면에서는 하나만 보여 줍니다. |
 | `autoplay` | `boolean` | `false` | 처음부터 자동으로 넘기기 시작할지 정합니다. 처음 한 번만 읽습니다. |
 | `intervalMs` | `number` | `6000` | 자동 재생에서 다음 슬라이드로 넘어가기까지의 시간(밀리초)입니다. |
-| `playing` | `boolean` | — | 자동 재생 여부를 직접 제어합니다. `true`여도 사용자가 정지했거나 캐러셀 위에 포인터나 초점이 있으면 넘어가지 않습니다. `defaultPlaying`과 함께 쓸 수 없습니다. |
+| `playing` | `boolean` | — | 자동 재생 여부를 직접 제어합니다. `true`여도 사용자가 정지했거나 캐러셀 위에 포인터나 초점이 있으면 넘어가지 않습니다. |
 | `defaultPlaying` | `boolean` | `autoplay` 값 | 처음에 자동 재생을 켤지 정합니다. `playing`으로 직접 제어하지 않을 때 씁니다. |
 | `onPlayingChange` | `(detail: {playing: boolean; reason: 'play' \| 'stop' \| 'navigation'}) => void` | — | 사용자가 자동 재생을 켜거나 끄려 할 때 불립니다. 바뀔 `playing` 값과 `reason`을 받습니다. `reason`은 재생 버튼이면 `play`, 정지 버튼이면 `stop`, 슬라이드를 직접 넘겨 멈춘 경우 `navigation`입니다. |
 | `loop` | `boolean` | `false` | `true`로 두면 마지막 슬라이드 다음에 첫 슬라이드로 이어집니다. `false`이면 자동 재생도 마지막 슬라이드에서 멈춥니다. |

@@ -1,7 +1,8 @@
 import { useKrdsEnvironment } from '../../providers';
 import { $, component$, useConstant, sync$, useComputed$, useId, useOnDocument, useSignal, useTask$, useVisibleTask$, type JSXChildren, type QRL } from '@builder.io/qwik';
 import { isServer } from '@builder.io/qwik/build';
-import { assertDateModeUnchanged, type ValueChangeDetails } from '@unofficial-krds/contracts';
+import { assertDateModeUnchanged, type ControlledValue } from '@unofficial-krds/contracts';
+import type { NativeContract } from '../../internal/catalog';
 import { attrs, controlMode, copyValue, dateConfig, emptyValue, endpoints, sameValue, states, textFor, validateValue, type DateValue, type Locale } from '../../internal/behavior';
 import { initializeKeyboardBoundary, preventDateEnter } from '../../internal/event-props';
 import { Calendar, type CalendarTranslations } from '../calendar';
@@ -9,12 +10,9 @@ import { registerModalLayer } from '../../internal/modal-service';
 import { afterRender, restore } from '../../internal/catalog';
 import { dateFields, dateTranslations, draftComposing, editedSince, mirrorValidity, readDraft, sameDraft, validateDraft, type DateInputTranslations, type Validation } from './model';
 export type { DateInputTranslations } from './model';
-export interface DateInputProps {
+export type DateInputProps = NativeContract<ControlledValue<DateValue>> & {
     id?: string;
     mode?: 'single' | 'range';
-    value?: DateValue;
-    defaultValue?: DateValue;
-    onValueChange$?: QRL<(detail: ValueChangeDetails<DateValue>) => void>;
     label: JSXChildren;
     name?: string;
     form?: string;
@@ -33,7 +31,7 @@ export interface DateInputProps {
     withCalendar?: boolean;
     referenceDate?: string;
     today?: string;
-}
+};
 interface CommitOperation {
     id: number;
     revision: number;

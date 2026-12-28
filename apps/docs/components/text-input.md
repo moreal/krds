@@ -39,7 +39,7 @@ title: 'Text input'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `value` | `string` | — | 입력 값입니다. 지정하면 값을 직접 관리하는 제어 방식이 되며 `defaultValue`와 함께 쓰지 않습니다. |
+| `value` | `string` | — | 입력 값입니다. 지정하면 값을 직접 관리하는 제어 방식이 됩니다. |
 | `defaultValue` | `string` | `""` | 처음 표시할 값입니다. 처음 한 번만 읽으며, 폼을 초기화하면 이 값으로 돌아갑니다. |
 | `onValueChange` | `(detail: ValueChangeDetails<string>) => void` | — | 사용자가 값을 바꿀 때 불리며 새 값을 `value`로 받습니다. 한글을 조합하는 도중에는 값을 덮어쓰지 않습니다. |
 | `id` | `string` | 자동 생성 | 입력 요소의 `id`입니다. 레이블이 이 `id`로 입력과 연결되며, 생략하면 자동으로 만듭니다. |

@@ -23,7 +23,7 @@
     {
       "name": "expandedIds",
       "default": null,
-      "description": "펼쳐진 가지의 `id` 목록을 직접 제어합니다. `defaultExpandedIds`와 함께 쓸 수 없습니다. `onExpandedChange`에서 받은 목록으로 갱신해야 합니다."
+      "description": "펼쳐진 가지의 `id` 목록을 직접 제어합니다. `onExpandedChange`에서 받은 목록으로 갱신해야 합니다."
     },
     {
       "name": "defaultExpandedIds",

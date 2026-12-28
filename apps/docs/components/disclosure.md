@@ -37,7 +37,7 @@ title: 'Disclosure'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `open` | `boolean` | — | 펼침 상태를 직접 제어할 때 넘깁니다. 넘기면 `onOpenChange`에서 받은 값을 반영해야 펼쳐지거나 접힙니다. `defaultOpen`과 함께 쓸 수 없습니다. |
+| `open` | `boolean` | — | 펼침 상태를 직접 제어할 때 넘깁니다. 넘기면 `onOpenChange`에서 받은 값을 반영해야 펼쳐지거나 접힙니다. |
 | `defaultOpen` | `boolean` | `false` | 직접 제어하지 않을 때의 초기 펼침 상태입니다. |
 | `onOpenChange` | `(detail: OpenChangeDetails) => void` | — | 사용자가 버튼을 눌러 펼치거나 접으려 할 때 한 번 불리며 `{open}`을 받습니다. |
 | `label` **필수** | `string` | — | 버튼에 보이는 텍스트입니다. 펼쳤을 때 나올 내용을 짐작할 수 있게 씁니다. |

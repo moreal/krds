@@ -41,7 +41,7 @@ title: 'Language switcher'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `open` | `boolean` | — | 언어가 세 개 이상일 때 나오는 드롭다운이 열려 있는지를 직접 제어합니다. `onOpenChange`와 함께 씁니다. `defaultOpen`과 함께 쓸 수 없습니다. |
+| `open` | `boolean` | — | 언어가 세 개 이상일 때 나오는 드롭다운이 열려 있는지를 직접 제어합니다. `onOpenChange`와 함께 씁니다. |
 | `defaultOpen` | `boolean` | `false` | 직접 제어하지 않을 때 드롭다운의 처음 열림 상태입니다. |
 | `onOpenChange` | `(detail: OpenChangeDetails) => void` | — | 사용자가 드롭다운을 열거나 닫으려 할 때 불립니다. 바뀔 상태를 `{open}`으로 받습니다. |
 | `currentLocale` **필수** | `string` | — | 현재 표시 중인 언어의 로케일입니다. `options`에서 같은 `locale`을 가진 항목을 현재 언어로 표시합니다. |

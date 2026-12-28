@@ -279,30 +279,35 @@ const reviewOwnershipCases = [
     name: 'NativeSelect',
     controlled: () => <NativeSelect label="Ownership" value="" options={[{ value: '', label: 'Empty' }]} />,
     uncontrolled: () => <NativeSelect label="Ownership" options={[{ value: '', label: 'Empty' }]} />,
+    // @ts-expect-error
     conflict: () => <NativeSelect label="Ownership" value="" defaultValue="" options={[{ value: '', label: 'Empty' }]} />,
   },
   {
     name: 'Tabs',
     controlled: () => <Tabs aria-label="Ownership" value="" items={[]} />,
     uncontrolled: () => <Tabs aria-label="Ownership" items={[]} />,
+    // @ts-expect-error
     conflict: () => <Tabs aria-label="Ownership" value="" defaultValue="" items={[]} />,
   },
   {
     name: 'Calendar',
     controlled: () => <Calendar value={null} />,
     uncontrolled: () => <Calendar />,
+    // @ts-expect-error
     conflict: () => <Calendar value={null} defaultValue={null} />,
   },
   {
     name: 'DateInput',
     controlled: () => <DateInput label="Ownership" value={null} />,
     uncontrolled: () => <DateInput label="Ownership" />,
+    // @ts-expect-error
     conflict: () => <DateInput label="Ownership" value={null} defaultValue={null} />,
   },
   {
     name: 'Modal',
     controlled: () => <Modal title="Ownership" open={false} />,
     uncontrolled: () => <Modal title="Ownership" />,
+    // @ts-expect-error
     conflict: () => <Modal title="Ownership" open={false} defaultOpen={false} />,
   },
 ];

@@ -43,7 +43,7 @@ title: 'Tab'
 | --- | --- | --- | --- |
 | `items` | `readonly TabItem[]` | — | 탭 목록입니다. 항목마다 서로 다른 `value`, 탭에 보일 `label`, 패널에 넣을 `content`가 필요합니다. `disabled`인 탭은 선택할 수 없고, `id`를 주면 탭의 `id`로 쓰며 패널은 그 뒤에 `-panel`을 붙인 `id`를 가집니다. 선택하지 않은 패널도 사라지지 않고 상태를 유지합니다. |
 | `label` | `JSX.Element` | — | 탭 목록 위에 보이는 이름입니다. 탭 목록의 접근 가능한 이름으로도 쓰입니다. |
-| `value` | `string` | — | 선택된 탭의 `value`를 직접 제어할 때 넘깁니다. 선택할 수 있는 항목의 `value`여야 합니다. `onValueChange`에서 받은 값으로 갱신해야 하며, `defaultValue`와 함께 쓸 수 없습니다. |
+| `value` | `string` | — | 선택된 탭의 `value`를 직접 제어할 때 넘깁니다. 선택할 수 있는 항목의 `value`여야 합니다. `onValueChange`에서 받은 값으로 갱신해야 합니다. |
 | `defaultValue` | `string` | 선택할 수 있는 첫 번째 탭의 `value` | 직접 제어하지 않을 때 처음 선택할 탭입니다. 선택할 수 있는 항목의 `value`여야 합니다. |
 | `onValueChange` | `(details: ValueChangeDetails<string>) => void` | — | 사용자가 다른 탭을 선택할 때 한 번 불리고, 선택하려는 탭의 `value`를 받습니다. |
 | `activationMode` | `'manual' \| 'automatic'` | `"manual"` | `manual`은 탭에 초점이 가도 선택되지 않고 `Enter`, `Space`, 클릭으로 선택합니다. `automatic`은 탭에 초점이 가면 바로 선택합니다. 패널 내용을 바로 보여 줄 수 있을 때만 `automatic`을 씁니다. |

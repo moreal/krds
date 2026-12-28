@@ -4,7 +4,7 @@ import type { TutorialPanelContract, TutorialStopDetails } from '@unofficial-krd
 import { owned, keyedItems, stateValue, restore, ignoredKey } from '../../internal/catalog';
 import { narrowViewport, panelLifecycle } from '../../internal/panel';
 import { TutorialCoordinator } from '../../internal/tutorial-context';
-export interface TutorialPanelProps extends TutorialPanelContract {startActionVisible?:boolean;children?:JSX.Element;helpContent?:JSX.Element;}
+export type TutorialPanelProps = TutorialPanelContract & {startActionVisible?:boolean;children?:JSX.Element;helpContent?:JSX.Element;};
 export function TutorialPanel(props:TutorialPanelProps){
  const tasks=keyedItems(()=>props.tasks),uid=createUniqueId(),narrow=narrowViewport();
  const open=stateValue(()=>props.open,()=>props.defaultOpen,()=>!narrow(),open=>props.onOpenChange?.({open}));

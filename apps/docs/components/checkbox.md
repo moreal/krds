@@ -47,7 +47,7 @@ title: 'Checkbox'
 | `invalid` | `boolean` | `false` | `true`이면 오류 상태로 표시하고 화면 낭독기에도 오류로 알립니다. |
 | `helpId` | `string` | — | 도움말 요소의 `id`입니다. 체크박스의 설명으로 연결합니다. |
 | `errorId` | `string` | — | 오류 메시지 요소의 `id`입니다. 체크박스의 설명으로 연결합니다. |
-| `checked` | `boolean` | — | 체크 여부를 직접 제어할 때 넘깁니다. 넘기면 `onCheckedChange`에서 받은 값을 반영해야 화면이 바뀝니다. `defaultChecked`와 함께 쓸 수 없습니다. |
+| `checked` | `boolean` | — | 체크 여부를 직접 제어할 때 넘깁니다. 넘기면 `onCheckedChange`에서 받은 값을 반영해야 화면이 바뀝니다. |
 | `defaultChecked` | `boolean` | `false` | 직접 제어하지 않을 때의 초기 체크 여부입니다. 처음 한 번만 읽습니다. |
 | `indeterminate` | `boolean` | `false` | `true`이면 일부 선택 상태로 표시합니다. 전체 선택 체크박스에서 하위 옵션의 선택 상태를 보고 직접 계산해 넘깁니다. 비활성 하위 옵션은 계산에서 뺍니다. |
 | `onCheckedChange` | `(detail: {checked: boolean}) => void` | — | 사용자가 체크박스를 토글할 때 한 번 불리며 `{checked}`를 받습니다. 속성 변경이나 폼 초기화로 값이 바뀔 때는 불리지 않습니다. |

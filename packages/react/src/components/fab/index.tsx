@@ -1,7 +1,7 @@
 import { useId, useRef } from 'react';
 import type { FABContract } from '@unofficial-krds/contracts';
 import { part, useValue } from '../../catalog-utils.js';
-export interface FABProps extends FABContract {clearance?:number;}
+export type FABProps = FABContract & {clearance?:number;};
 export function FAB({ label, icon, disabled, onAction, expanded, defaultExpanded, onExpandedChange, actions, clearance, showLabel = true }: FABProps) { const id = useId(); const state = useValue(expanded, defaultExpanded, false, 'FAB'); const trigger = useRef<HTMLButtonElement>(null); if (actions && actions.length > 3)
     throw new RangeError('FAB permits up to three actions.'); const request = (next: boolean) => { if (next === state.current || disabled)
     return; state.commit(next); onExpandedChange?.({ expanded: next }); }; const expandable = !!actions?.length; const token = state.current ? 'expanded' : 'collapsed'; return <div style={{insetBlockEnd:clearance===undefined?undefined:`${clearance}px`}} {...part('fab', 'root', token)} data-krds-variant={expandable ? 'expandable' : showLabel ? 'extended-label' : 'single-icon'} onKeyDown={e => { if (e.key === 'Escape' && !e.nativeEvent.isComposing && state.current) {

@@ -3,9 +3,8 @@ import { controlContract } from '../control';
 import { nextTick, ref, useId, watchEffect } from 'vue';
 import type { TextareaContract } from '@unofficial-krds/contracts';
 import { useOwned, useNativeReset } from '../catalog-state';
-const p = defineProps<TextareaContract & {
+const p = defineProps<TextareaContract & ({ modelValue?: never; } | { modelValue?: string; value?: never; defaultValue?: never; }) & {
     form?: string;
-    modelValue?: string;
     placeholder?: string;
 }>();
 controlContract(() => ({ value: p.value, modelValue: p.modelValue, defaultValue: p.defaultValue }));

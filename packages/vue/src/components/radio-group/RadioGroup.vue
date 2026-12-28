@@ -3,9 +3,8 @@ import { controlContract } from '../control';
 import { nextTick, ref, useId, watchEffect } from 'vue';
 import type { RadioGroupContract } from '@unofficial-krds/contracts';
 import { useOwned, useNativeReset } from '../catalog-state';
-const p = defineProps<RadioGroupContract & {
+const p = defineProps<RadioGroupContract & ({ modelValue?: never; } | { modelValue?: string | null; value?: never; defaultValue?: never; }) & {
     form?: string;
-    modelValue?: string | null;
 }>();
 controlContract(() => ({ value: p.value, modelValue: p.modelValue, defaultValue: p.defaultValue }));
 const emit = defineEmits<{

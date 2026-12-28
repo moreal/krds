@@ -42,7 +42,7 @@ function change(detail: {
 <Button disabled={Boolean(fixtureState.disabled)} onclick={()=>bridge.recordEvent('click',{})}>저장</Button>
  {:else if componentId==='native-select'}
  <form>
-<NativeSelect label="지역" options={[{value:'seoul',label:'서울'},{value:'busan',label:'부산'},{value:'blocked',label:'선택 불가',disabled:true}]} name="region" value={caseId==='form-reset'?undefined:fixtureState.value as string} defaultValue={caseId==='form-reset'?'seoul':undefined} onValueChange={change}/>
+<NativeSelect label="지역" options={[{value:'seoul',label:'서울'},{value:'busan',label:'부산'},{value:'blocked',label:'선택 불가',disabled:true}]} name="region" {...(caseId==='form-reset'?{defaultValue:'seoul'}:{value:fixtureState.value as string})} onValueChange={change}/>
 <Button type="reset">초기화</Button>
 </form>
  {:else if componentId==='modal'}

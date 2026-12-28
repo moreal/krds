@@ -2,11 +2,11 @@ import { useId, useRef, useEffect, useLayoutEffect, type ReactNode, type RefObje
 import type { MainMenuContract, NavigationItem } from '@unofficial-krds/contracts';
 import { part, useValue, unique, focusSafe, usable } from '../../catalog-utils.js';
 import { NativeLayer, useNarrow } from '../../native-layer.js';
-export interface MainMenuProps extends MainMenuContract {
+export type MainMenuProps = MainMenuContract & {
     mobileTriggerComponent?: 'main-menu' | 'header';
     /** A composing surface owns the visible mobile trigger; this menu hides its own and returns focus there. */
     mobileTriggerRef?: RefObject<HTMLButtonElement | null>;
-}
+};
 function pathTo(items: readonly NavigationItem[], id: string | null): readonly string[] {
     if (id === null) return [];
     for (const item of items) {

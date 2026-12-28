@@ -9,7 +9,7 @@
     "여러 질문의 답을 한 영역에 받지 않습니다. 질문을 나누고, 가능하면 `RadioGroup`이나 `Checkbox`로 답하게 합니다."
   ],
   "props": [
-    { "name": "value", "default": null, "description": "입력 값입니다. 지정하면 값을 직접 관리하는 제어 방식이 되며 `defaultValue`와 함께 쓰지 않습니다." },
+    { "name": "value", "default": null, "description": "입력 값입니다. 지정하면 값을 직접 관리하는 제어 방식이 됩니다." },
     { "name": "defaultValue", "default": "`\"\"`", "description": "처음 표시할 값입니다. 처음 한 번만 읽으며, 폼을 초기화하면 이 값으로 돌아갑니다." },
     { "name": "onValueChange", "default": null, "description": "사용자가 값을 바꿀 때 불리며 새 값을 `value`로 받습니다. 한글을 조합하는 도중의 텍스트는 덮어쓰거나 자르지 않습니다." },
     { "name": "id", "default": "자동 생성", "description": "`textarea` 요소의 `id`입니다. 레이블이 이 `id`로 연결되며, 생략하면 자동으로 만듭니다." },

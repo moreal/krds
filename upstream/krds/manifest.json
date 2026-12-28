@@ -10249,7 +10249,7 @@
         },
         {
           "framework": "svelte",
-          "artifactSha256": "564c5120d90fca86f416e250a1f7016441d36426c3239c1046471d97c87a3606",
+          "artifactSha256": "18a4836e24e99954cdc2889a5d87276f7ed85aa48ec385ecfd945c594b9769d1",
           "identity": {
             "package": "@unofficial-krds/svelte",
             "version": "0.1.0",
@@ -10516,7 +10516,7 @@
             },
             {
               "path": "apps/fixture-svelte/src/docs-preview/BottomSheetExample.svelte",
-              "sha256": "40fe0431cb61fbf7633a36b971d1c3d594880905cd58ec5d06df6eb13f1192a1",
+              "sha256": "c754489a6244d328ef08496c97756cc2448179e766d0b590115b1a22b13f251e",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -10840,7 +10840,7 @@
             },
             {
               "path": "apps/fixture-svelte/src/docs-preview/TutorialPanelExample.svelte",
-              "sha256": "8dd59ac5de575259d08ed7944262e8d3e587bf3afc366548f36204d48b64d1b7",
+              "sha256": "488e26b84305f84e5e98a2205e880889a89ae0ce1af5c5fd041237af6054460d",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -11834,7 +11834,7 @@
         },
         {
           "framework": "vue",
-          "artifactSha256": "4dc7bec29be65a2c73dd138237d784d5d13ce2a56fcab55e8b3ad0bc58c42423",
+          "artifactSha256": "46a963d597cbd8d65a77c7027e197a109a2926a27134b5682e4ee6ac3e9f1193",
           "identity": {
             "package": "@unofficial-krds/vue",
             "version": "0.1.0",
@@ -11853,18 +11853,18 @@
               ]
             },
             {
-              "path": "assets/index-ChRWFK4E.js",
-              "sha256": "a2b3937459f426b49588eb5b15b2829d90fe9ffdfdde2d50328b82fde36c964b",
+              "path": "assets/index-BMqUwvrK.js",
+              "sha256": "6921492404c29ce397f9276f7221214a22c103f80fe27ecba75ad5b9cbe75008",
               "size": 284898,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/vue/assets/index-ChRWFK4E.js",
-                "apps/docs/dist/previews/vue/assets/index-ChRWFK4E.js"
+                "apps/docs/public/previews/vue/assets/index-BMqUwvrK.js",
+                "apps/docs/dist/previews/vue/assets/index-BMqUwvrK.js"
               ]
             },
             {
               "path": "index.html",
-              "sha256": "3a2d52a282c64427e5633a9d533ce61c71cf0e3969919b572488fcd4810d3df8",
+              "sha256": "238bb33b4f3f5fda44496f3ac8542517761a224cdc2b7c3fc566889043888080",
               "size": 393,
               "rights": "compiled-code",
               "destinations": [
@@ -12403,8 +12403,8 @@
               "licenseTextPath": "LICENSES/MIT.txt"
             },
             {
-              "path": "packages/vue/dist/Calendar-GFPoWAex.js",
-              "sha256": "c7a3f7abc3f2e3de38b85cb5b7552da241d72f947f8567e63bcdbaa10cd24182",
+              "path": "packages/vue/dist/Calendar-CkNDLQzX.js",
+              "sha256": "ad9a7d07281d33755c0eab672b77bd929050ef180b2ee9a634d24c3916089b09",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -12427,14 +12427,14 @@
               "licenseTextPath": "LICENSES/MIT.txt"
             },
             {
-              "path": "packages/vue/dist/Checkbox-BieHMO7m.js",
-              "sha256": "336906cbb1f2e58289e70e2ed1f433ca21110bade0afd5f53e44b483d5e267f7",
+              "path": "packages/vue/dist/Checkbox-B4oAflb9.js",
+              "sha256": "c335d999aed19d82b34718a28df6c10f89156674b40e4af6cad3cc07ede82d5b",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
             {
-              "path": "packages/vue/dist/CoachMark-C8MKCzt3.js",
-              "sha256": "24a5f663d51684f98d3fd3cfd5c6be43f9f54554c0f070237daef5c08251fd59",
+              "path": "packages/vue/dist/CoachMark-DN-bb5_2.js",
+              "sha256": "b6c22a551d5c2bd7cba9cd0cabba8779737f19d927d7e0e66e40e39058a8de4e",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -12445,8 +12445,8 @@
               "licenseTextPath": "LICENSES/MIT.txt"
             },
             {
-              "path": "packages/vue/dist/ContextualHelp-CsbUPwYl.js",
-              "sha256": "be4e8445dd06c2ad0f9c76018b112349f48b538a186e8f833772767ce163c6ce",
+              "path": "packages/vue/dist/ContextualHelp-Bfh1fgeV.js",
+              "sha256": "b568e5fed09aaebe20ee215a86319a4e0ec4831b1e1379488eeae39de6bf4286",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -12463,14 +12463,14 @@
               "licenseTextPath": "LICENSES/MIT.txt"
             },
             {
-              "path": "packages/vue/dist/DateInput-DFsHYVPK.js",
-              "sha256": "c1cabc12c0a8a14927abe7a95d3a6dbe4c5c4e2893639d9db99b818bdec471e3",
+              "path": "packages/vue/dist/DateInput-BfQCXNCb.js",
+              "sha256": "5dc735e06f468e74b566747cd0ee6865cfe9ff35ef607a38cc5c4148dbc0bd45",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
             {
-              "path": "packages/vue/dist/Disclosure-HNbKcc3n.js",
-              "sha256": "411026dbf1221a23b9dcae23ced887ceb83e12e39a5a49cad3d6859cfd3792c4",
+              "path": "packages/vue/dist/Disclosure-C2GJ4Rse.js",
+              "sha256": "a34041bea6b30359aebb88b75ab891ad9f385049a3bbdcb319d572be254e38ee",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -12505,8 +12505,8 @@
               "licenseTextPath": "LICENSES/MIT.txt"
             },
             {
-              "path": "packages/vue/dist/HelpPanel-BXu27Bzv.js",
-              "sha256": "a72af17fd875cb38c2ef4281c6ab4af61f8636f62ce50bdf1f4950de8f9ed02b",
+              "path": "packages/vue/dist/HelpPanel-CKoHluSg.js",
+              "sha256": "91f41e2fdb6cea6dc907d548c003e51d40d2a5e5fb6c13595bb95b95055f31de",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -12524,7 +12524,7 @@
             },
             {
               "path": "packages/vue/dist/index.js",
-              "sha256": "b499a08ba754cf707f6f2457add6c92e891d5f22c570db28d8d2a4039716c401",
+              "sha256": "51f3c71ea9ccaa325b355814613a787c5f14dcedff3d479716262e60dd46228b",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -12535,8 +12535,8 @@
               "licenseTextPath": "LICENSES/MIT.txt"
             },
             {
-              "path": "packages/vue/dist/LanguageSwitcher-vmr0vW_A.js",
-              "sha256": "8de8faeb1b68daae441a2c5a6ef288793e79173338504f80eda07f2e3b253350",
+              "path": "packages/vue/dist/LanguageSwitcher-CHXR57PD.js",
+              "sha256": "a67124b72cce6dafc4ab5b82e51d921670fa718345a4e7e4cc20c8986f7266d3",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -12565,8 +12565,8 @@
               "licenseTextPath": "LICENSES/MIT.txt"
             },
             {
-              "path": "packages/vue/dist/NativeSelect-nq2hPB2k.js",
-              "sha256": "013127dd3d41fcb051373b9989252b0b1b9641c4cfb147a5243b1792dcf7f410",
+              "path": "packages/vue/dist/NativeSelect-DhgVg78_.js",
+              "sha256": "905fce0997fff04ee2bfdbc0bed09d98e5b560e035d796b268b4292585d2a263",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -12589,26 +12589,26 @@
               "licenseTextPath": "LICENSES/MIT.txt"
             },
             {
-              "path": "packages/vue/dist/QuantityToggle-BZWxsqoG.js",
-              "sha256": "6385dfbd569b7c296794ad51db337542364f41603a520f7f56bd98c28c4d825c",
+              "path": "packages/vue/dist/QuantityToggle-B-Oj1ys1.js",
+              "sha256": "e5a9d640462cfb2c04da0e2011044010d617454012d61af4004ef0a08bd3eb04",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
             {
-              "path": "packages/vue/dist/RadioGroup-yzESSsUQ.js",
-              "sha256": "22d0b23bb5e973bb1dd63c85bfd0115131bbde5ed43df1eade79d313c6c0d2eb",
+              "path": "packages/vue/dist/RadioGroup-3A2d08Qp.js",
+              "sha256": "880fb70b068fdc687f852d06665b626038d52293294bc902c3061cf37db5f36d",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
             {
-              "path": "packages/vue/dist/RangeSlider-BhYzz0p-.js",
-              "sha256": "6363e28e0c133296fad34a809edcab662b7a87b0f790369720a0c67442b8da2c",
+              "path": "packages/vue/dist/RangeSlider-FSfG-lfP.js",
+              "sha256": "3b3d03b964f732a3a2fa2103cf84e752a8a0a08dd293af5b3ffa5b8e543d38fc",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
             {
-              "path": "packages/vue/dist/Resize-CeJxs5vE.js",
-              "sha256": "06691d76c4a95efb2959aaf8873334bfcbcdeeaf4b641737787a213bae8ca7a9",
+              "path": "packages/vue/dist/Resize-CE91fl3G.js",
+              "sha256": "80d20a888770ad8eda8ddb44c78c5e5b6e559d1145fd48fb42068ce8be6d7952",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -12655,8 +12655,8 @@
               "licenseTextPath": "LICENSES/MIT.txt"
             },
             {
-              "path": "packages/vue/dist/Switch-DZglZSNB.js",
-              "sha256": "0f4c2f28ad8803947f739cd9595ca6fab7b784997cb7269ac3059bbc1f260aba",
+              "path": "packages/vue/dist/Switch-C7rAhanZ.js",
+              "sha256": "fb4496b14d95be59c1814f59affc0fda393fa2e57953386207efb3e9c1dc2ee6",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -12673,8 +12673,8 @@
               "licenseTextPath": "LICENSES/MIT.txt"
             },
             {
-              "path": "packages/vue/dist/Tabs-Cii_n3qd.js",
-              "sha256": "8ecca36e6765642afb5c294b208650cc49ecd940ca4dd5b033b4edc223dd195d",
+              "path": "packages/vue/dist/Tabs-DHV1jRbN.js",
+              "sha256": "0dbc4559534af3927399d8b578d22dfd42990c3d1a86dba9278e86e03bd204a9",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -12685,14 +12685,14 @@
               "licenseTextPath": "LICENSES/MIT.txt"
             },
             {
-              "path": "packages/vue/dist/Textarea-PbvXaXKW.js",
-              "sha256": "01ea3c1431d17fd0376515ac1a1ae5648b36050139c5d39af06c3117c7c3f37c",
+              "path": "packages/vue/dist/Textarea-C9-25bP6.js",
+              "sha256": "089ab22faef174f1744d01b62676d5dab3518846fc0e6f06ff683b948b5bac16",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
             {
-              "path": "packages/vue/dist/TextInput-C8ssfcHl.js",
-              "sha256": "dc08847299caa2f6f5110e439b76a7d7a41206bc3b892df7eb2f558825d8d98f",
+              "path": "packages/vue/dist/TextInput-CN4NfK6y.js",
+              "sha256": "a2271187369c464e934a815563edc5abc1d31c5a48acb3bf007274c986fcb3dd",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -12709,8 +12709,8 @@
               "licenseTextPath": "LICENSES/MIT.txt"
             },
             {
-              "path": "packages/vue/dist/Tooltip-DLaF5MXq.js",
-              "sha256": "17c6a88be73d027bbb8d12b7328d5faf6f53e27536baad01b4ead84b9595affb",
+              "path": "packages/vue/dist/Tooltip-C-pRbkT4.js",
+              "sha256": "ad4dcdb73f1458f61b1a624674ed722f458001b6911b7e4aad7ca083988414d4",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
@@ -12721,8 +12721,8 @@
               "licenseTextPath": "LICENSES/MIT.txt"
             },
             {
-              "path": "packages/vue/dist/TutorialPanel-Diyr8lv9.js",
-              "sha256": "f2f6150319a3e3b68f2de29b38e2252e54758f7b0b01b04544e2a72f8269a4e7",
+              "path": "packages/vue/dist/TutorialPanel-O9XbZ5st.js",
+              "sha256": "3914d9e38cf6f176e128b37b0b63e13e1bf58e04c7dfafa4e329490c9c89bb7a",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },

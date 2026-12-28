@@ -5,7 +5,7 @@ import { owned, keyedItems, stateValue, ignoredKey, restore, usable, assertTreeD
 import { narrowViewport, panelLifecycle } from '../../internal/panel';
 import { activeModalContent } from '../../internal/modal-layer';
 
-export interface MainMenuProps extends MainMenuContract { mobileTriggerRef?: () => HTMLButtonElement | undefined; }
+export type MainMenuProps = MainMenuContract & { mobileTriggerRef?: () => HTMLButtonElement | undefined; };
 export function MainMenu(props: MainMenuProps) {
   const validate = () => assertTreeDepth(props.items, Number.MAX_SAFE_INTEGER);
   validateConfiguration(validate);

@@ -71,6 +71,8 @@ for (const path of ['packages/contracts/src/full-catalog.ts', 'packages/contract
   const file = ts.createSourceFile(path, content, ts.ScriptTarget.Latest, true);
   for (const node of file.statements) if (node.name && (ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node))) declarations.set(node.name.text, { node, file, path });
 }
+const intersectedBases = node => ts.isTypeAliasDeclaration(node) && ts.isIntersectionTypeNode(node.type) ? node.type.types.filter(ts.isTypeReferenceNode).map(part => part.typeName.text) : [];
+const barredByUnionVariant = member => member.type.kind === ts.SyntaxKind.NeverKeyword;
 const semanticContract = name => {
   const seen = new Set();
   const flattened = new Set();
@@ -84,6 +86,7 @@ const semanticContract = name => {
       if (ts.isExpressionWithTypeArguments(child) && ts.isIdentifier(child.expression)) collect(child.expression.text, true);
       ts.forEachChild(child, visit);
     };
+    if (inherited) for (const base of intersectedBases(node)) collect(base, true);
     visit(node);
   };
   collect(`${name}Contract`, true);
@@ -94,18 +97,29 @@ const semanticProperties = name => {
   const properties = new Map();
   const collect = (key, substitutions = {}) => {
     const declaration = declarations.get(key);
-    if (!declaration || !ts.isInterfaceDeclaration(declaration.node)) return;
+    if (!declaration) return;
     const { node, file } = declaration;
     const substitute = text => Object.entries(substitutions).reduce((value, [parameter, argument]) => value.replace(new RegExp(`\\b${parameter}\\b`, 'g'), argument), text);
-    for (const clause of node.heritageClauses ?? []) for (const base of clause.types) {
-      const baseName = base.expression.getText(file);
+    const collectBase = (baseName, typeArguments) => {
       const parameters = declarations.get(baseName)?.node.typeParameters ?? [];
-      const bindings = Object.fromEntries(parameters.map((parameter, index) => [parameter.name.text, substitute(base.typeArguments?.[index]?.getText(file) ?? parameter.name.text)]));
-      collect(baseName, bindings);
-    }
-    for (const member of node.members) if (ts.isPropertySignature(member) && member.name && member.type) {
-      properties.set(member.name.getText(file), { required: !member.questionToken, type: substitute(member.type.getText(file)).replaceAll('\n', ' '), event: /^on[A-Z]/.test(member.name.getText(file)) });
-    }
+      collect(baseName, Object.fromEntries(parameters.map((parameter, index) => [parameter.name.text, substitute(typeArguments?.[index]?.getText(file) ?? parameter.name.text)])));
+    };
+    const collectMembers = members => {
+      for (const member of members) if (ts.isPropertySignature(member) && member.name && member.type) {
+        if (barredByUnionVariant(member)) continue;
+        properties.set(member.name.getText(file), { required: !member.questionToken, type: substitute(member.type.getText(file)).replaceAll('\n', ' '), event: /^on[A-Z]/.test(member.name.getText(file)) });
+      }
+    };
+    const collectType = type => {
+      if (ts.isParenthesizedTypeNode(type)) collectType(type.type);
+      else if (ts.isIntersectionTypeNode(type) || ts.isUnionTypeNode(type)) type.types.forEach(collectType);
+      else if (ts.isTypeLiteralNode(type)) collectMembers(type.members);
+      else if (ts.isTypeReferenceNode(type)) collectBase(type.typeName.getText(file), type.typeArguments);
+      else throw new Error(`${key}: unsupported contract type ${type.getText(file)}`);
+    };
+    if (ts.isTypeAliasDeclaration(node)) return collectType(node.type);
+    for (const clause of node.heritageClauses ?? []) for (const base of clause.types) collectBase(base.expression.getText(file), base.typeArguments);
+    collectMembers(node.members);
   };
   collect(`${name}Contract`);
   return [...properties.entries()];

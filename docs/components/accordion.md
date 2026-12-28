@@ -38,7 +38,7 @@ title: 'Accordion'
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
 | `items` **필수** | `readonly {id: string; title: string; content: string}[]` | — | 섹션 목록입니다. 항목마다 고유한 `id`, 헤더에 표시할 `title`, 패널에 표시할 `content`를 넣습니다. |
-| `openIds` | `readonly string[]` | — | 펼쳐진 섹션의 `id` 목록입니다. 넘기면 펼침 상태를 직접 제어하며, `onOpenChange`에서 받은 값으로 갱신해야 합니다. `defaultOpenIds`와 함께 쓸 수 없습니다. |
+| `openIds` | `readonly string[]` | — | 펼쳐진 섹션의 `id` 목록입니다. 넘기면 펼침 상태를 직접 제어하며, `onOpenChange`에서 받은 값으로 갱신해야 합니다. |
 | `defaultOpenIds` | `readonly string[]` | `[]` | 처음에 펼쳐 둘 섹션의 `id` 목록입니다. 상태를 직접 제어하지 않을 때 씁니다. |
 | `onOpenChange` | `(detail: {ids: readonly string[]}) => void` | — | 사용자가 헤더를 눌러 섹션을 펼치거나 접을 때 불립니다. 변경 후 펼쳐져 있어야 할 `ids`를 받습니다. |
 | `multiple` | `boolean` | `true` | 여러 섹션을 동시에 펼칠 수 있게 합니다. `false`로 두면 한 번에 하나만 펼쳐집니다. 이때 펼쳐 둘 `id`를 둘 이상 넘기면 오류가 납니다. |

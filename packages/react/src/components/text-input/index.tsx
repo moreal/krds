@@ -1,12 +1,12 @@
 import { useId, useRef, useState, type InputHTMLAttributes } from 'react';
 import type { TextInputContract } from '@unofficial-krds/contracts';
 import { part, useValue, useFormReset, described } from '../../catalog-utils.js';
-export interface TextInputProps extends TextInputContract {
+export type TextInputProps = TextInputContract & {
     placeholder?: string;
     help?: string;
     error?: string;
     nativeAttributes?: Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'defaultValue' | 'onChange' | 'type' | 'id' | 'name' | 'disabled'>;
-}
+};
 export function TextInput({ value, defaultValue, onValueChange, label, id: provided, name, type = 'text', autocomplete, inputMode, required, disabled, readOnly, minLength, maxLength, pattern, status, invalid, helpId, errorId, size = 'medium', iconAction, placeholder, help, error, nativeAttributes }: TextInputProps) {
     const generated = useId();
     const id = provided ?? generated;

@@ -36,10 +36,10 @@ title: 'Resize'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `value` | `string` | — | 선택된 단계의 `id`를 직접 제어합니다. `defaultValue`와 함께 쓸 수 없습니다. `onValueChange`에서 받은 값으로 갱신해야 합니다. |
+| `value` | `string` | — | 선택된 단계의 `id`를 직접 제어합니다. `onValueChange`에서 받은 값으로 갱신해야 합니다. |
 | `defaultValue` | `string` | `"100"` | 직접 제어하지 않을 때 처음 선택된 단계의 `id`입니다. |
 | `onValueChange` | `(detail: ValueChangeDetails<string>) => void` | — | 사용자가 다른 단계를 고르면 `{value}`를 받아 불립니다. `value`는 단계의 `id`이므로 배율은 `levels`에서 같은 `id`의 `percent`를 찾아 씁니다. |
-| `open` | `boolean` | — | 옵션 목록의 열림 상태를 직접 제어합니다. `defaultOpen`과 함께 쓸 수 없습니다. |
+| `open` | `boolean` | — | 옵션 목록의 열림 상태를 직접 제어합니다. |
 | `defaultOpen` | `boolean` | `false` | 직접 제어하지 않을 때 처음 열림 상태입니다. |
 | `onOpenChange` | `(detail: OpenChangeDetails) => void` | — | 사용자가 목록을 열거나 닫으려 할 때 `{open}`을 받아 불립니다. |
 | `levels` | `readonly {id: string; label: string; percent: number}[]` | 작게 90%, 보통 100%, 조금 크게 110%, 크게 130%, 가장 크게 150%의 5단계 | 선택할 수 있는 단계 목록입니다. 각 항목은 `id`, 화면에 보일 `label`, 배율 `percent`를 가집니다. |

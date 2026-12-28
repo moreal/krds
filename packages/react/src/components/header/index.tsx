@@ -4,13 +4,13 @@ import { part, safeRel, useValue } from '../../catalog-utils.js';
 import { MainMenu } from '../main-menu/index.js';
 import { Masthead } from '../masthead/index.js';
 import { SkipLink } from '../skip-link/index.js';
-export interface HeaderProps extends HeaderContract {
+export type HeaderProps = HeaderContract & {
     governmentService?: boolean;
     specimen?: boolean;
     mainContentId?: string;
     utilityContent?: ReactNode;
     navigationContent?:ReactNode;
-}
+};
 export function Header({ home, utilityItems, search, mainNavigation, actionLayout = 'horizontal', sticky = false, governmentService = false, specimen = false, mainContentId = 'main-content', utilityContent, navigationContent, currentId, mobileOpen, defaultMobileOpen, onMobileOpenChange, mobileTriggerId, mobileTriggerLabel = '메뉴', navigationLabel }: HeaderProps) {
     const id = useId();
     const [expanded, setExpanded] = useState(false);

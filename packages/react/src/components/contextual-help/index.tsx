@@ -2,9 +2,9 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } f
 import type { ContextualHelpContract } from '@unofficial-krds/contracts';
 import { part, useValue, focusSafe, usable } from '../../catalog-utils.js';
 import { claimPopoverEscape } from '../../document-layer.js';
-export interface ContextualHelpProps extends ContextualHelpContract {
+export type ContextualHelpProps = ContextualHelpContract & {
     children?: ReactNode;
-}
+};
 export function ContextualHelp({ open, defaultOpen, onOpenChange, title, content, variant = 'information', placement = 'bottom-start', triggerLabel, relatedId, fallbackFocusId, children }: ContextualHelpProps) { const id = useId(); const state = useValue(open, defaultOpen, false, 'ContextualHelp'); const root = useRef<HTMLDivElement>(null); const trigger = useRef<HTMLButtonElement>(null); const popup = useRef<HTMLDivElement>(null); const [position, setPosition] = useState({ left: 0, top: 0 }); const requestedClose = useRef(false); const wasOpen = useRef(state.current);
     const aliveOpen=useRef(state.current);aliveOpen.current=state.current;
     useLayoutEffect(() => {

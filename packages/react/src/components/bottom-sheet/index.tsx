@@ -2,12 +2,12 @@ import { useId, useRef, type ReactNode } from 'react';
 import type { BottomSheetContract } from '@unofficial-krds/contracts';
 import { part, useValue, focusSafe } from '../../catalog-utils.js';
 import { NativeLayer } from '../../native-layer.js';
-export interface BottomSheetProps extends BottomSheetContract {
+export type BottomSheetProps = BottomSheetContract & {
     id?: string;
     children?: ReactNode;
     actions?: ReactNode;
     trigger?: ReactNode;
-}
+};
 export function BottomSheet({ open, defaultOpen, onOpenChange, title, description, onCancel, returnFocusId, dismissOnOutside = false, children, actions, trigger, initialFocusId, id: providedId }: BottomSheetProps) { const generatedId = useId(); const id = providedId ?? generatedId; const state = useValue(open, defaultOpen, false, 'BottomSheet');
     const dragStart=useRef<number|null>(null); const dragged=useRef(false); const request = (next: boolean, reason: 'close' | 'escape' | 'outside' | 'drag') => { if (state.current === next)
     return; state.commit(next); onOpenChange?.({ open: next, reason }); if (!next)
