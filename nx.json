@@ -16,13 +16,7 @@
       "{workspaceRoot}/compatibility/testing.json",
       "{workspaceRoot}/tools/**/*",
       "!{workspaceRoot}/tools/ci/**/*.test.mjs",
-      "{workspaceRoot}/compliance/**/*",
-      "{workspaceRoot}/upstream/krds/manifest.json",
-      "{workspaceRoot}/specs/components/**/*",
-      "{workspaceRoot}/LICENSE.md",
-      "{workspaceRoot}/LICENSES/**/*",
-      "{workspaceRoot}/ATTRIBUTION.md",
-      "{workspaceRoot}/THIRD-PARTY-NOTICES.md",
+      "{workspaceRoot}/compliance/provenance.json",
       "{workspaceRoot}/playwright.config.ts",
       "{workspaceRoot}/.yarn/releases/**/*",
       "{workspaceRoot}/.yarn/patches/**/*",
@@ -33,6 +27,15 @@
       {
         "runtime": "node tools/check-node.mjs && node --version"
       }
+    ],
+    "sourceRecords": [
+      "{workspaceRoot}/compliance/**/*",
+      "{workspaceRoot}/upstream/krds/manifest.json",
+      "{workspaceRoot}/specs/components/**/*",
+      "{workspaceRoot}/LICENSE.md",
+      "{workspaceRoot}/LICENSES/**/*",
+      "{workspaceRoot}/ATTRIBUTION.md",
+      "{workspaceRoot}/THIRD-PARTY-NOTICES.md"
     ],
     "default": [
       "{projectRoot}/**/*",
@@ -93,6 +96,22 @@
         "inputs": [
           "default",
           "^production"
+        ],
+        "dependsOn": [
+          "^build"
+        ]
+      },
+      {
+        "filter": {
+          "projects": [
+            "krds-contracts"
+          ]
+        },
+        "cache": true,
+        "inputs": [
+          "default",
+          "^production",
+          "{workspaceRoot}/upstream/krds/manifest.json"
         ],
         "dependsOn": [
           "^build"
@@ -175,8 +194,6 @@
         "{workspaceRoot}/yarn.lock",
         "{workspaceRoot}/.yarnrc.yml",
         "{workspaceRoot}/compatibility/**/*",
-        "{workspaceRoot}/compliance/**/*",
-        "{workspaceRoot}/upstream/krds/manifest.json",
         "{workspaceRoot}/packages/styles/**/*",
         "!{workspaceRoot}/packages/styles/src/**/*.test.*",
         "{workspaceRoot}/packages/fonts/**/*",
@@ -201,8 +218,6 @@
         "{workspaceRoot}/yarn.lock",
         "{workspaceRoot}/.yarnrc.yml",
         "{workspaceRoot}/compatibility/**/*",
-        "{workspaceRoot}/compliance/**/*",
-        "{workspaceRoot}/upstream/krds/manifest.json",
         "{workspaceRoot}/packages/styles/**/*",
         "!{workspaceRoot}/packages/styles/src/**/*.test.*",
         "{workspaceRoot}/packages/fonts/**/*",

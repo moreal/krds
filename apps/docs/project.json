@@ -29,6 +29,7 @@
       "inputs": [
         "production",
         "^production",
+        "sourceRecords",
         "{workspaceRoot}/compatibility/**/*",
         "{workspaceRoot}/docs/**/*",
         "{workspaceRoot}/catalog/**/*",
@@ -100,6 +101,7 @@
       "inputs": [
         "default",
         "^production",
+        "sourceRecords",
         "{workspaceRoot}/compatibility/**/*",
         "{workspaceRoot}/docs/**/*",
         "{workspaceRoot}/catalog/**/*",
@@ -124,6 +126,7 @@
       "inputs": [
         "default",
         "^production",
+        "sourceRecords",
         "{workspaceRoot}/compatibility/**/*",
         "{workspaceRoot}/docs/**/*",
         "{workspaceRoot}/catalog/**/*",

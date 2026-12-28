@@ -20,7 +20,6 @@
       "inputs": [
         "production",
         "^production",
-        "{workspaceRoot}/specs/components/*.md",
         "{workspaceRoot}/packages/contracts/src/full-catalog.ts"
       ]
     },

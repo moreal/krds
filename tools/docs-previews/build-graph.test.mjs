@@ -30,7 +30,6 @@ test('docs-preview cache inputs name real files and cover every preview input fa
   '{workspaceRoot}/catalog/**/*',
   '{workspaceRoot}/tools/docs-previews/**/*',
   '{workspaceRoot}/yarn.lock', '{workspaceRoot}/.yarnrc.yml', '{workspaceRoot}/compatibility/**/*',
-  '{workspaceRoot}/compliance/**/*', '{workspaceRoot}/upstream/krds/manifest.json',
   '{workspaceRoot}/packages/styles/**/*', '{workspaceRoot}/packages/fonts/**/*', '{workspaceRoot}/packages/assets/**/*',
  ]) assert.ok(target.inputs.includes(required), `docs-preview input ${required}`);
  assert.deepEqual(nx.namedInputs.production, ['default', '!{projectRoot}/tests/**/*', '!{projectRoot}/src/**/*.test.*'], 'only test files are left out of a build');
