@@ -15,6 +15,7 @@
       "{workspaceRoot}/compatibility/frameworks.json",
       "{workspaceRoot}/compatibility/testing.json",
       "{workspaceRoot}/tools/**/*",
+      "!{workspaceRoot}/tools/ci/**/*.test.mjs",
       "{workspaceRoot}/compliance/**/*",
       "{workspaceRoot}/upstream/krds/manifest.json",
       "{workspaceRoot}/specs/components/**/*",

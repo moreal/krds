@@ -67,7 +67,7 @@ test('job budgets keep collection time and never start a worker that cannot cove
 
 test('workers have independent fresh exact-SHA checkout, immutable setup and unique always artifacts', () => {
   const matrix = workflow.jobs['native-stable'].strategy;
-  assert.deepEqual(matrix, {'fail-fast': false, 'max-parallel': 7, matrix: {framework: stable}});
+  assert.deepEqual(matrix, {'fail-fast': false, 'max-parallel': 7, matrix: {framework: stable, include: ['lit', 'qwik'].map(framework => ({framework, browsers: 'chromium webkit'}))}});
   const names = new Set();
   for (const id of families) {
     assert.equal(workflow.jobs[id].needs, 'select-and-check');
@@ -85,7 +85,7 @@ test('workers have independent fresh exact-SHA checkout, immutable setup and uni
     assert.ok(command['timeout-minutes'] > 0 && command['timeout-minutes'] < timeouts[id]);
     assert.ok(!runs(id).includes('selection.mjs'));
     const browsers = steps(id).find(s => s.run?.includes('playwright install'));
-    assert.equal(browsers.run.trim(), 'node tools/yarn.mjs exec playwright install --with-deps chromium firefox webkit');
+    assert.equal(browsers.run.trim(), 'node tools/yarn.mjs exec playwright install --with-deps '+(id === 'native-stable' ? expr("matrix.browsers || 'chromium'") : 'chromium'));
     assert.equal(browsers['timeout-minutes'], 12);
     assert.equal(browsers.env, undefined, 'Browser cache must inherit the one workflow path');
     const upload = action(id, 'actions/upload-artifact@v4');

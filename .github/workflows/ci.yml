@@ -135,6 +135,9 @@ jobs:
       max-parallel: 7
       matrix:
         framework: [react, solid, svelte, vue, lit, qwik, angular]
+        include:
+          - {framework: lit, browsers: chromium webkit}
+          - {framework: qwik, browsers: chromium webkit}
     env:
       CI_WORKER_ID: stable-${{ matrix.framework }}
     steps:
@@ -181,7 +184,7 @@ jobs:
       - name: Install the pinned Playwright browser builds
         timeout-minutes: 12
         run: |
-          node tools/yarn.mjs exec playwright install --with-deps chromium firefox webkit
+          node tools/yarn.mjs exec playwright install --with-deps ${{ matrix.browsers || 'chromium' }}
       - name: Restore results of tasks whose inputs did not change
         if: github.event_name == 'pull_request'
         timeout-minutes: 2
@@ -275,7 +278,7 @@ jobs:
       - name: Install the pinned Playwright browser builds
         timeout-minutes: 12
         run: |
-          node tools/yarn.mjs exec playwright install --with-deps chromium firefox webkit
+          node tools/yarn.mjs exec playwright install --with-deps chromium
       - name: Restore results of tasks whose inputs did not change
         if: github.event_name == 'pull_request'
         timeout-minutes: 2
@@ -369,7 +372,7 @@ jobs:
       - name: Install the pinned Playwright browser builds
         timeout-minutes: 12
         run: |
-          node tools/yarn.mjs exec playwright install --with-deps chromium firefox webkit
+          node tools/yarn.mjs exec playwright install --with-deps chromium
       - name: Restore results of tasks whose inputs did not change
         if: github.event_name == 'pull_request'
         timeout-minutes: 2

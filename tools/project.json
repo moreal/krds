@@ -5,6 +5,13 @@
   "tags": [
     "layer:tooling"
   ],
+  "namedInputs": {
+    "production": [
+      "default",
+      "!{projectRoot}/tests/**/*",
+      "!{projectRoot}/ci/**/*.test.mjs"
+    ]
+  },
   "targets": {
     "build": {
       "executor": "nx:run-commands",
