@@ -23,9 +23,11 @@ export class HelpPanel extends CatalogOpen implements OnDestroy {
  choose(id:string):void{this.topic.request(this.selectedTopicId,this.selected()===id?null:id,next=>this.topicChange.emit({id:next}));}
  override setOpen(open:boolean):void{if(open&&!this.isOpen())this.capture();super.setOpen(open);}
  private capture():void{const active=this.document.activeElement as HTMLElement|null;const panel=this.layer?.element??this.wide?.nativeElement;if(active&&active!==this.document.body&&!panel?.contains(active)){this.trail=traceOpener(active);}}
+ private reconciled=false;
  private reconcile():void{
+  const atMount=!this.reconciled;this.reconciled=true;
   const open=this.isOpen(),changedTopic=this.priorTopic!==undefined&&this.priorTopic!==this.selected();const opened=open&&!this.previous;const closed=!open&&this.previous;
-  if(opened||open&&changedTopic){this.capture();const generation=++this.generation;queueMicrotask(()=>{if(this.destroyed||generation!==this.generation||!this.isOpen())return;const panel=this.narrow()?this.layer?.element:this.wide?.nativeElement;if(usable(panel??null))panel!.focus();});}
+  if(opened&&!(atMount&&!this.narrow())||open&&changedTopic){this.capture();const generation=++this.generation;queueMicrotask(()=>{if(this.destroyed||generation!==this.generation||!this.isOpen())return;const panel=this.narrow()?this.layer?.element:this.wide?.nativeElement;if(usable(panel??null))panel!.focus();});}
   if(closed){this.generation++;this.layer?.closeForOwner();this.restore();}
   this.previous=open;this.priorTopic=this.selected();
  }

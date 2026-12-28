@@ -1,10 +1,11 @@
-import { html } from 'lit';
+import { css, html } from 'lit';
 import type { ResizeContract } from '@unofficial-krds/contracts';
 import { KrdsElement, ValueState, unique } from '../base.js';
 import { target } from '../catalog-support.js';
 // KRDS component_10_02 L896-905: the official five scales, each with its descriptive wording (L918).
 const defaults = [{ id: '90', label: '작게 90%', percent: 90 }, { id: '100', label: '보통 100%', percent: 100 }, { id: '110', label: '조금 크게 110%', percent: 110 }, { id: '130', label: '크게 130%', percent: 130 }, { id: '150', label: '가장 크게 150%', percent: 150 }];
 export class Resize extends KrdsElement {
+    static override styles = [...KrdsElement.styles, css`:host{display:inline-flex}`];
     static override properties = { levels: { attribute: false }, value: { type: String }, defaultValue: { type: String, attribute: 'default-value' }, open: { type: Boolean }, defaultOpen: { type: Boolean, attribute: 'default-open' }, scaleTargetId: { type: String, attribute: 'scale-target-id' } };
     declare levels: NonNullable<ResizeContract['levels']>;
     declare value: string | undefined;

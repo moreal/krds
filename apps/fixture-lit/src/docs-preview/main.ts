@@ -1,30 +1,28 @@
 import '@unofficial-krds/styles/reset.css';
 import '@unofficial-krds/styles/fonts.css';
 import '@unofficial-krds/styles/base.css';
-import '@unofficial-krds/styles/button.css';
-import './preview.css';
-import {createPreviewHost} from '../../../../tools/docs-previews/host';
-import {mountLitExample} from './examples';
-const root=document.getElementById('preview-root')!;
-const host=createPreviewHost({framework:'lit',root});
-const params=new URLSearchParams(location.search);
-function showRoute(route:string){
- const view=document.createElement('section');view.dataset.routeView=route;
- const heading=document.createElement('h1');heading.textContent='로컬 예제 목적지';
- const name=document.createElement('p');name.textContent='이동한 화면: '+route;
- const back=document.createElement('a');const home=new URLSearchParams(location.search);home.delete('route');back.href=`${location.pathname}?${home}`;back.textContent='예제로 돌아가기';
- view.append(heading,name,back);root.append(view);
-}
-if(!host)root.textContent='지원하지 않는 예제입니다.';
-else try {
- if(params.get('example')!=='default')throw Error('Unknown example');
- const component=params.get('component')??'';
- const route=params.get('route');
- if(route){showRoute(route);host.ready();}
- else{
-  const mounted=mountLitExample(root,component);
-  await mounted.element.updateComplete;
+import '@unofficial-krds/styles/all.css';
+import '../../../../tools/docs-previews/preview.css';
+import { registerKrdsElements } from '@unofficial-krds/lit';
+import { createPreviewHost } from '../../../../tools/docs-previews/host';
+import { examples, SecondaryButtonExample } from './examples';
+
+const root = document.getElementById('preview-root')!;
+const params = new URLSearchParams(location.search);
+const componentId = params.get('component') ?? '';
+const exampleId = params.get('example');
+const host = createPreviewHost({ framework: 'lit', root });
+const Example = componentId === 'button' && exampleId === 'secondary' ? SecondaryButtonExample
+  : exampleId === 'default' && Object.hasOwn(examples, componentId) ? examples[componentId as keyof typeof examples] : undefined;
+if (!host || !Example) {
+  root.textContent = '지원하지 않는 예제입니다.';
+  host?.error('Unknown Lit example');
+} else {
+  registerKrdsElements(customElements);
+  customElements.define(`docs-${componentId}-example`, Example);
+  const example = new Example();
+  root.append(example);
+  await example.updateComplete;
   host.ready();
-  window.addEventListener('pagehide',()=>{mounted.dispose();host.dispose();},{once:true});
- }
-} catch(error){root.textContent='지원하지 않는 예제입니다. '+String(error);host.error(String(error));}
+  window.addEventListener('pagehide', () => { example.remove(); host.dispose(); }, { once: true });
+}

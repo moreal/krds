@@ -73,3 +73,5 @@
 [data-krds-component="main-menu"][data-krds-part="mobile-content"] [data-krds-component="main-menu"][data-krds-part="submenu"] {
   padding-inline: 0;
 }
+dialog[data-krds-component="main-menu"][data-krds-part="mobile-content"] { margin: 0; border: 0; inline-size: 100%; max-inline-size: none; block-size: 100dvh; max-block-size: none; }
+[data-krds-component="main-menu"][data-krds-part="root"][data-krds-layout="mobile"]:not(:has(> :not([hidden]))) { display: none; }

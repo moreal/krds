@@ -33,7 +33,7 @@ export function TutorialPanel(props:TutorialPanelProps){
    </div>
    <section id={`${uid}-help`} role="tabpanel" aria-labelledby={`${uid}-help-tab`} hidden={activePanel.read()!=='help'}>{props.helpContent??<p>도움말을 확인하세요.</p>}</section>
    <section id={`${uid}-tutorial`} role="tabpanel" aria-labelledby={`${uid}-tutorial-tab`} hidden={activePanel.read()!=='tutorial'}>
-    <Show when={props.startActionVisible!==false}><button id={props.startActionId} {...owned('tutorial-panel','start')} type="button" onClick={start}>따라하기 시작</button></Show>
+    <Show when={props.startActionVisible!==false}><button id={props.startActionId} {...owned('tutorial-panel','start')} type="button" disabled={running.read()||!props.tasks.some(task=>task.steps.length)} onClick={start}>따라하기 시작</button></Show>
     <Show when={viewTask()}><button type="button" {...owned('tutorial-panel','back')} onClick={()=>props.onTaskChange?.({id:null})}>작업 목록</button></Show>
     <ul {...owned('tutorial-panel','task-list')}><For each={visibleTasks()}>{task=><li {...owned('tutorial-panel','task')}><details open={props.activeTaskId===task.id}><summary {...owned('tutorial-panel','task-toggle')}>{task.title}</summary><ol {...owned('tutorial-panel','step-list')}><For each={task.steps}>{step=><li data-krds-state={props.activeStepId===step.id?'active-step':''}><button {...owned('tutorial-panel','step',props.activeStepId===step.id?'current':'')} aria-current={props.activeStepId===step.id?'step':undefined} type="button" onClick={()=>{if(props.activeTaskId!==task.id)props.onTaskChange?.({id:task.id});if(props.activeStepId!==step.id)props.onStepChange?.({id:step.id});}}>{step.title}</button><p>{step.instruction}</p></li>}</For></ol></details></li>}</For></ul>
    </section>

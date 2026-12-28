@@ -9,11 +9,16 @@ export function CoachMark(props:CoachMarkProps){
  const open=stateValue(()=>props.open,()=>props.defaultOpen,()=>false,open=>props.onOpenChange?.({open}));
  const step=stateValue(()=>props.stepId,()=>props.defaultStepId,()=>props.steps[0]?.id??'');
  const [mounted,setMounted]=createSignal(false);
- const [revision,setRevision]=createSignal(0),[pendingAction,setPendingAction]=createSignal(false),[rectangle,setRectangle]=createSignal<DOMRect>();
+ const [revision,setRevision]=createSignal(0),[pendingAction,setPendingAction]=createSignal(false),[rectangle,setRectangle]=createSignal<DOMRect>(),[presentation,setPresentation]=createSignal<HTMLDivElement>();
  const current=()=>props.steps.find(item=>item.id===step.read());
  const target=createMemo(()=>{revision();return mounted()&&typeof document!=='undefined'&&current()?document.getElementById(current()!.targetId):null;});
  const boundary=createMemo(()=>{revision();if(!mounted()||typeof document==='undefined')return null;const record=props.boundaries.find(record=>record.targetId===current()?.targetId);if(!record)return null;const insertion=document.getElementById(record.insertionBoundaryId),actualTarget=target();if(!insertion||!actualTarget||insertion.getRootNode()!==actualTarget.getRootNode())return null;let cursor:Element|null=actualTarget;while(cursor&&cursor!==document.body){if(cursor.nextElementSibling)return cursor.nextElementSibling===insertion?insertion:null;cursor=cursor.parentElement;}return null;});
  const ready=()=>Boolean(target()&&boundary());
+ createEffect(()=>({box:ready()?rectangle():undefined,node:presentation()}),({box,node})=>{
+  if(!node)return;
+  if(!box){node.style.removeProperty('position');return;}
+  Object.assign(node.style,{position:'fixed',left:`${Math.max(8,Math.min(box.left,innerWidth-node.offsetWidth-8))}px`,top:`${Math.max(8,Math.min(box.bottom+8,innerHeight-node.offsetHeight-8))}px`});
+ });
  let pendingStop=false,previous=untrack(open.read),generation=0;let heading:HTMLHeadingElement|undefined;
  const requireActionDriver=()=>{if(props.steps.some(item=>item.requiresAction)&&!props.onTargetAction)throw new TypeError('Action-gated CoachMark requires a verified host target-action driver');};
  validateConfiguration(requireActionDriver);
@@ -39,7 +44,7 @@ export function CoachMark(props:CoachMarkProps){
  });
  createEffect(()=>({actual:open.read(),isLinked:linked()}),({actual,isLinked})=>{if(previous&&!actual&&pendingStop){pendingStop=false;if(!isLinked)queueMicrotask(()=>restore(document.getElementById(props.startActionId)??undefined,props.fallbackFocusId));}previous=actual;});
  onSettled(()=>()=>{generation++;if(open.read()&&!linked())queueMicrotask(()=>restore(document.getElementById(props.startActionId)??undefined,props.fallbackFocusId));});
- function Popover(){return <div {...owned('coach-mark','root',!ready()?'open missing-target':pendingAction()?'open waiting':'open current-step')} onKeyDown={event=>{if(!ignoredKey(event)&&event.key==='Escape'){event.preventDefault();stop('stop');}}}>
+ function Popover(){return <div ref={setPresentation} {...owned('coach-mark','root',!ready()?'open missing-target':pendingAction()?'open waiting':'open current-step')} onKeyDown={event=>{if(!ignoredKey(event)&&event.key==='Escape'){event.preventDefault();stop('stop');}}}>
   <Show when={target()&&rectangle()}>{box=><div {...owned('coach-mark','spotlight')} aria-hidden="true" style={{left:`${box().left}px`,top:`${box().top}px`,width:`${box().width}px`,height:`${box().height}px`}}/>}</Show>
   <div {...owned('coach-mark','popover',!ready()?'missing-target':pendingAction()?'waiting':'')} role="region" aria-labelledby={`${uid}-title`}>
    <h3 ref={heading} id={`${uid}-title`} tabindex={-1} {...owned('coach-mark','title')}>{current()?.title}</h3>

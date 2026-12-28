@@ -17,6 +17,9 @@ const benignFailure = text => /ERR_ABORTED|cancelled|Load request cancelled|inte
 const renderers = { react: /node_modules\/\.store\/react-dom-/, svelte: /node_modules\/\.store\/svelte-(npm|virtual)-/, vue: /node_modules\/\.store\/@vue-runtime-dom-/, angular: /node_modules\/\.store\/@angular-core-/, lit: /node_modules\/\.store\/lit-html-/, qwik: /node_modules\/\.store\/(@qwik\.dev-core|@builder\.io-qwik)-/, solid: /node_modules\/\.store\/solid-js-npm-/ };
 const packageDirs = ['react', 'solid', 'svelte', 'vue', 'angular', 'lit', 'qwik'];
 
+const FOCUS_POLICY = /focus-without-user-activation/;
+const startsWithModalOpen = frame => frame.evaluate(() => window.__krdsDeep.all('dialog,[aria-modal="true"]').some(node => node.matches('dialog:modal,[aria-modal="true"]') && node.checkVisibility()));
+
 export function instrument(page) {
   const log = { console: [], pageErrors: [], requests: [] };
   page.on('console', m => { if (m.type() === 'error') log.console.push({ text: m.text(), url: m.location()?.url ?? '' }); });
@@ -174,7 +177,10 @@ export async function runRow({ browser, browserName, origin, entry, manifest, re
     await frame.waitForSelector('[data-preview-return]');
     row.reset = await observe(frame);
     await shot('reset');
-    assert.equal(stable(row.reset), stable(row.initial), 'reset returns to initial baseline');
+    const modalAtStart = await startsWithModalOpen(frame);
+    const browserBlockedModalFocus = modalAtStart && [row.initial.focus, row.reset.focus].includes(null);
+    const baseline = state => stable(browserBlockedModalFocus ? { ...state, focus: null } : state);
+    assert.equal(baseline(row.reset), baseline(row.initial), 'reset returns to initial baseline');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no page overflow');
     if (example.excerpts?.length) await openFullFileAfterFrameChecks(demo, source, display.length, fullBytes);
     const files = new Set(manifest.files.map(f => f.path));
@@ -182,7 +188,7 @@ export async function runRow({ browser, browserName, origin, entry, manifest, re
     const network = unexpectedNetwork(log, { origin, framework: entry.framework, files, absent });
     if (absent.length) row.absentReferences = absent;
     assert.deepEqual(network, [], 'unexpected network');
-    const consoleErrors = log.console.filter(c => !(absent.length && /Failed to load resource/.test(c.text) && absent.some(a => c.url.endsWith(a)))).map(c => `${c.text} @ ${c.url}`);
+    const consoleErrors = log.console.filter(c => !(modalAtStart && FOCUS_POLICY.test(c.text)) && !(absent.length && /Failed to load resource/.test(c.text) && absent.some(a => c.url.endsWith(a)))).map(c => `${c.text} @ ${c.url}`);
     assert.deepEqual(consoleErrors, [], 'console errors');
     assert.deepEqual(log.pageErrors, [], 'page errors');
     row.requests = log.requests.filter(r => r.url.includes('/krds/previews/')).length;

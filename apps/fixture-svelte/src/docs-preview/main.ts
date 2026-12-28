@@ -3,7 +3,7 @@ import '@unofficial-krds/styles/reset.css';
 import '@unofficial-krds/styles/fonts.css';
 import '@unofficial-krds/styles/base.css';
 import '@unofficial-krds/styles/all.css';
-import './preview.css';
+import '../../../../tools/docs-previews/preview.css';
 import {createPreviewHost} from '../../../../tools/docs-previews/host';
 import AccessibleMediaExample from './AccessibleMediaExample.svelte';
 import AccordionExample from './AccordionExample.svelte';
@@ -12,6 +12,7 @@ import BadgeExample from './BadgeExample.svelte';
 import BottomSheetExample from './BottomSheetExample.svelte';
 import BreadcrumbExample from './BreadcrumbExample.svelte';
 import ButtonExample from './ButtonExample.svelte';
+import SecondaryButtonExample from './SecondaryButtonExample.svelte';
 import CalendarExample from './CalendarExample.svelte';
 import CarouselExample from './CarouselExample.svelte';
 import CheckboxExample from './CheckboxExample.svelte';
@@ -59,16 +60,19 @@ import ToastExample from './ToastExample.svelte';
 import TooltipExample from './TooltipExample.svelte';
 import TutorialPanelExample from './TutorialPanelExample.svelte';
 import VisuallyHiddenExample from './VisuallyHiddenExample.svelte';
-import RouteDestination from './RouteDestination.svelte';
 const examples = {'accessible-media': AccessibleMediaExample,'accordion': AccordionExample,'back-button': BackButtonExample,'badge': BadgeExample,'bottom-sheet': BottomSheetExample,'breadcrumb': BreadcrumbExample,'button': ButtonExample,'calendar': CalendarExample,'carousel': CarouselExample,'checkbox': CheckboxExample,'coach-mark': CoachMarkExample,'contextual-help': ContextualHelpExample,'critical-alert': CriticalAlertExample,'date-input': DateInputExample,'disclosure': DisclosureExample,'fab': FABExample,'favicon': FaviconExample,'file-upload': FileUploadExample,'footer': FooterExample,'header': HeaderExample,'help-panel': HelpPanelExample,'identifier': IdentifierExample,'image': ImageExample,'in-page-navigation': InPageNavigationExample,'language-switcher': LanguageSwitcherExample,'link': LinkExample,'main-menu': MainMenuExample,'masthead': MastheadExample,'modal': ModalExample,'native-select': NativeSelectExample,'pagination': PaginationExample,'quantity-toggle': QuantityToggleExample,'radio-group': RadioGroupExample,'range-slider': RangeSliderExample,'resize': ResizeExample,'side-navigation': SideNavigationExample,'skip-link': SkipLinkExample,'snackbar': SnackbarExample,'spinner': SpinnerExample,'step-indicator': StepIndicatorExample,'structured-list': StructuredListExample,'switch': SwitchExample,'tts': TTSExample,'tab-bar': TabBarExample,'table': TableExample,'tabs': TabsExample,'tag': TagExample,'text-input': TextInputExample,'text-list': TextListExample,'textarea': TextareaExample,'toast': ToastExample,'tooltip': TooltipExample,'tutorial-panel': TutorialPanelExample,'visually-hidden': VisuallyHiddenExample};
 const root = document.getElementById('preview-root')!;
 const params = new URLSearchParams(location.search);
-const key = params.get('component') ?? '';
-const host = createPreviewHost({framework:'svelte',root});
-if (!host || !Object.hasOwn(examples,key) || params.get('example') !== 'default') { root.textContent='지원하지 않는 예제입니다.'; host?.error('Unknown Svelte example'); } else {
-const app = params.has('route')
-  ? mount(RouteDestination, {target:root, props:{route:params.get('route') ?? '', back:`${location.pathname}?component=${key}&example=default`}})
-  : mount(examples[key as keyof typeof examples], {target:root});
-void tick().then(()=>host.ready());
-window.addEventListener('pagehide',()=>{host.dispose();void unmount(app);},{once:true});
+const componentId = params.get('component') ?? '';
+const exampleId = params.get('example');
+const host = createPreviewHost({ framework: 'svelte', root });
+const Example = componentId === 'button' && exampleId === 'secondary' ? SecondaryButtonExample
+  : exampleId === 'default' && Object.hasOwn(examples, componentId) ? examples[componentId as keyof typeof examples] : undefined;
+if (!host || !Example) {
+  root.textContent = '지원하지 않는 예제입니다.';
+  host?.error('Unknown Svelte example');
+} else {
+  const app = mount(Example, { target: root });
+  void tick().then(() => host.ready());
+  window.addEventListener('pagehide', () => { host.dispose(); void unmount(app); }, { once: true });
 }

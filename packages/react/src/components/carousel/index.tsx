@@ -5,7 +5,7 @@ export type CarouselProps = CarouselContract & {
     label?: string;
     content?: Readonly<Record<string, ReactNode>>;
 };
-export function Carousel({ items, index, defaultIndex, onIndexChange, layout = 'single', autoplay = false, intervalMs = 6000, playing, defaultPlaying, onPlayingChange, loop = false, label = '캐러셀', content }: CarouselProps) {
+export function Carousel({ items, index, defaultIndex, onIndexChange, layout = 'single', autoplay = false, intervalMs = 6000, playing, defaultPlaying, onPlayingChange, loop = false, label = '슬라이드', content }: CarouselProps) {
     const id = useId();
     const slide = useValue(index, defaultIndex, 0, 'Carousel.index');
     const intent = useValue(playing, defaultPlaying, autoplay, 'Carousel.playing');

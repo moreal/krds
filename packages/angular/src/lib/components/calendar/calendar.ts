@@ -3,7 +3,8 @@ import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, formatI
 import { oneOf, checkBounds, checkDate, composing, ControlMode, dateFields, emptyDate, KRDS_ENVIRONMENT, same, type DateValue, type Locale } from '../../internal/behavior';
 import { calendarTranslations, interpolate, type CalendarTranslations } from '../../internal/translations';
 @Component({ selector: 'krds-calendar', standalone: true, host: { '[attr.id]': 'null' }, changeDetection: ChangeDetectionStrategy.OnPush,
-    template: `<div #root role="group" data-krds-component="calendar" data-krds-part="root" [attr.aria-label]="label || null">
+    template: `<div #root role="group" data-krds-component="calendar" data-krds-part="root" [attr.aria-labelledby]="label ? id + '-label' : null">
+    @if (label) { <div [id]="id + '-label'">{{label}}</div> }
     <div data-krds-component="calendar" data-krds-part="header">
       <button type="button" data-krds-component="calendar" data-krds-part="previous" [disabled]="disabled || !canNavigate(-1)" [attr.aria-label]="t().previousMonth" (click)="navigate(-1)">‹</button>
       <h2 data-krds-component="calendar" data-krds-part="heading" [id]="id + '-heading'" aria-live="polite" aria-atomic="true">{{heading()}}</h2>

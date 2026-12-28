@@ -1,17 +1,17 @@
 import { Component } from '@angular/core';
-import { SkipLink } from '@unofficial-krds/angular/skip-link';
 import { Button } from '@unofficial-krds/angular/button';
+import { SkipLink } from '@unofficial-krds/angular/skip-link';
 
 @Component({
   selector: 'docs-skip-link-example',
   standalone: true,
-  imports: [SkipLink, Button],
+  imports: [Button, SkipLink],
   template: `
-    <krds-skip-link [links]="links" visibility="focus-revealed" />
-    <header class="preview-banner"><strong>예제 서비스</strong></header>
+    <krds-skip-link [links]="links" />
+    <p>본문 앞의 예제 안내</p>
     <section id="main-content" tabindex="-1">
       <h2>신청 본문</h2>
-      <button krdsButton variant="secondary">신청서 작성</button>
+      <button krdsButton variant="secondary" size="small">신청서 작성</button>
     </section>`,
 })
 export class SkipLinkExample {

@@ -34,7 +34,7 @@ export class Carousel extends KrdsElement {
     private restoreVisibleFocus = false;
     private pendingStopFocus = false;
     constructor() {
-        super(); this.label = '콘텐츠 슬라이드'; this.items = []; this.layout = 'single';
+        super(); this.label = '슬라이드'; this.items = []; this.layout = 'single';
         this.autoplay = false; this.intervalMs = 6000; this.loop = false;
         this.narrowIndicators = false; this.capacity = 2;
     }

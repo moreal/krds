@@ -520,7 +520,7 @@
     {
       "sourcePath": "specs/components/tutorial-panel.md",
       "before": "6408086d162b3f8e7f58fc6deeab286fccdefabd9d6923ea0e96a32e93e05dcf",
-      "after": "a0b5db692d4112b9024e67c88084331036060e23f350d721116e4aae0a01a54e",
+      "after": "d554d20a9865fe60a99a91d73fbd70b6a29a65d503634e5b179300e1276072c6",
       "reason": "Independent specification wording added alongside the attributed KRDS reference: overview versus single-task view rule, expanded anatomy part/state names (tab, start, task-toggle, step, selected) and the back-to-overview label. Existing KRDS-derived content and attribution unchanged. Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed. siheom (2026-12-07): the testing paragraph names only Lit as lacking a supported siheom adapter; SolidJS behavior tests use the shared siheom path through the patched @siheom/solid."
     },
     {

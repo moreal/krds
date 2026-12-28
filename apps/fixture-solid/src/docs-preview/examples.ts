@@ -1,6 +1,5 @@
 import * as Examples from './CatalogExamples';
 import { ButtonExample } from './ButtonExample';
-import { NativeSelectExample } from './NativeSelectExample';
 import { ModalExample } from './ModalExample';
 import { TabsExample } from './TabsExample';
 import { CalendarExample } from './CalendarExample';
@@ -36,7 +35,7 @@ export const examples = {
   'main-menu': Examples.MainMenuExample,
   'masthead': Examples.MastheadExample,
   'modal': ModalExample,
-  'native-select': NativeSelectExample,
+  'native-select': Examples.NativeSelectExample,
   'pagination': Examples.PaginationExample,
   'quantity-toggle': Examples.QuantityToggleExample,
   'radio-group': Examples.RadioGroupExample,
@@ -62,3 +61,5 @@ export const examples = {
   'tutorial-panel': Examples.TutorialPanelExample,
   'visually-hidden': Examples.VisuallyHiddenExample,
 };
+
+export { SecondaryButtonExample } from './SecondaryButtonExample';

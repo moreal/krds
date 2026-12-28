@@ -1,7 +1,8 @@
-import { html } from 'lit';
+import { css, html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { KrdsElement } from '../base.js';
 export class Link extends KrdsElement {
+    static override styles = [...KrdsElement.styles, css`:host{display:inline}`];
     static override properties = { href: { type: String }, target: { type: String }, rel: { type: String }, disabled: { type: Boolean }, appearance: { type: String }, size: { type: String }, underline: { type: Boolean } };
     declare href: string;
     declare target: string;

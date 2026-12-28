@@ -2,8 +2,9 @@ import { parsePreviewInit, parsePreviewMessage, type FrameworkId, type PreviewId
 const viewportEdgeTolerancePx = 1;
 const maxScannedElements = 2000;
 const minimumBottomSpacingPx = 16;
+const localLinkPrefix = '#local-';
 export type PreviewHost = { identity: PreviewIdentity; ready(): void; error(message: string): void; dispose(): void };
-/** Native renderers own mount/dispose. This helper only owns frame transport and its final exit control. Returns null for an invalid identity. */
+/** Native renderers own mount/dispose. This helper only owns frame transport, the destination notice for `#local-` links and its final exit control. Returns null for an invalid identity. */
 export function createPreviewHost(options: { framework: FrameworkId; root: HTMLElement; componentId?: string; exampleId?: string }): PreviewHost | null {
  const query = new URLSearchParams(window.location.search);
  const componentId = options.componentId ?? query.get('component') ?? '';
@@ -91,6 +92,19 @@ export function createPreviewHost(options: { framework: FrameworkId; root: HTMLE
   // Docs routes are emitted as components/<id>.html (astro build.format 'preserve'); a trailing slash 404s on Pages.
   else window.location.assign(`/krds/components/${componentId}.html`);
  });
+ let destination: HTMLElement | undefined;
+ const showDestination = () => {
+  const { hash } = window.location;
+  if (!hash?.startsWith(localLinkPrefix)) { destination?.remove(); destination = undefined; return; }
+  if (!destination) {
+   destination = document.createElement('p');
+   destination.setAttribute('role', 'status');
+   destination.dataset.previewDestination = '';
+   exitRow.before(destination);
+  }
+  destination.textContent = `로컬 예제 목적지: ${decodeURIComponent(hash.slice(localLinkPrefix.length))}`;
+ };
+ window.addEventListener('hashchange', showDestination);
  const onMessage = (event: MessageEvent) => {
   if (disposed || event.origin !== window.location.origin || event.source !== window.parent) return;
   const init = parsePreviewInit(event.data);
@@ -116,12 +130,13 @@ export function createPreviewHost(options: { framework: FrameworkId; root: HTMLE
    if (disposed) return;
    sessionMaxHeight = 0;
    options.root.append(exitRow);
+   showDestination();
    // Web fonts change line boxes after first paint.
    const announce = () => { if (disposed) return; send({ ...identity, type: 'ready' }); schedule(); };
    const fonts = document.fonts?.ready;
    if (fonts) fonts.then(announce, announce); else announce();
   },
   error(message: string) { send({ ...identity, type: 'error', message: message.slice(0, 2000) }); },
-  dispose() { if (disposed) return; disposed = true; observer.disconnect(); mutations?.disconnect(); observedOverlays.clear(); window.removeEventListener('message', onMessage); options.root.removeEventListener('load', onLoad, true); if (scheduled) window.cancelAnimationFrame(scheduled); exitRow.remove(); },
+  dispose() { if (disposed) return; disposed = true; observer.disconnect(); mutations?.disconnect(); observedOverlays.clear(); window.removeEventListener('message', onMessage); window.removeEventListener('hashchange', showDestination); options.root.removeEventListener('load', onLoad, true); if (scheduled) window.cancelAnimationFrame(scheduled); destination?.remove(); exitRow.remove(); },
  };
 }

@@ -1,0 +1,23 @@
+html { color-scheme: light; }
+body { margin: 0; padding: 24px; color: #1e2124; background: #fff; font-family: var(--krds-typo-font-type), system-ui, sans-serif; }
+#preview-root, docs-preview { display: block; min-width: 0; }
+output { display: block; }
+[role="status"]:not([data-krds-component], [data-krds-component] *), #name-error { margin-block-start: 16px; }
+
+.preview-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 16px; }
+
+.preview-stack { display: grid; gap: 16px; justify-items: start; }
+.preview-stack img { max-width: 100%; height: auto; }
+
+.preview-outline { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr) 240px; }
+.preview-outline > :first-child { grid-column: 2; grid-row: 1; }
+.preview-outline > article { grid-column: 1; grid-row: 1; }
+
+.preview-beside-panel { margin-inline-end: 414px; }
+[data-active-target="true"] { outline: 3px solid #256ef4; outline-offset: 3px; }
+
+@media (max-width: 700px) {
+  .preview-outline { display: block; }
+  .preview-beside-panel { margin-inline-end: 0; }
+}
+@media (max-width: 400px) { body { padding: 16px; } }

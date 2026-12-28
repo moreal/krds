@@ -29,9 +29,11 @@ export function usePanelReturn(open:Signal<boolean>,root:Signal<HTMLElement|unde
 }
 export function useNarrow(){const narrow=useSignal(false);useVisibleTask$(({cleanup})=>{const query=matchMedia('(max-width: 767px)');const update=()=>narrow.value=query.matches;update();query.addEventListener('change',update);cleanup(()=>query.removeEventListener('change',update));},{strategy:'document-ready'});return narrow;}
 export function usePanel(open:Signal<boolean>,narrow:Signal<boolean>,root:Signal<HTMLElement|undefined>,close:QRL<()=>unknown>){
- useVisibleTask$(({track,cleanup})=>{if(!track(()=>open.value))return;const modal=track(()=>narrow.value),panel=track(()=>root.value);if(!panel)return;
+ const openAtMount=useSignal(open.value);
+ useVisibleTask$(({track,cleanup})=>{if(!track(()=>open.value)){openAtMount.value=false;return;}const modal=track(()=>narrow.value),panel=track(()=>root.value);if(!panel)return;
  const doc=panel.ownerDocument,layer=modal?registerModalLayer(panel,panel):undefined,top=()=>layer?layer.top():!topModal(doc);
- if(top()&&!panel.contains(doc.activeElement))focusTarget(panel);
+ if((modal||!openAtMount.value)&&top()&&!panel.contains(doc.activeElement))focusTarget(panel);
+ openAtMount.value=false;
  const key=(event:KeyboardEvent)=>{if(!top()||ignoredKey(event))return;if(event.key==='Escape'&&panel.contains(doc.activeElement)){event.preventDefault();event.stopPropagation();void close();}else if(event.key==='Tab'&&modal){const controls=[...panel.querySelectorAll<HTMLElement>(focusSelector)].filter(n=>usable(n)&&n.tabIndex>=0),index=controls.indexOf(doc.activeElement as HTMLElement);event.preventDefault();if(!controls.length)panel.focus();else controls[index<0?(event.shiftKey?controls.length-1:0):(index+(event.shiftKey?-1:1)+controls.length)%controls.length]?.focus();}};
  const focus=(event:FocusEvent)=>{if(modal&&top()&&!panel.contains(event.target as Node))panel.focus({preventScroll:true});};
  doc.addEventListener('keydown',key);doc.addEventListener('focusin',focus);

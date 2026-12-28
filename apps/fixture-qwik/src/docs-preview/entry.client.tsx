@@ -3,6 +3,6 @@ import '@unofficial-krds/styles/reset.css';
 import '@unofficial-krds/styles/fonts.css';
 import '@unofficial-krds/styles/base.css';
 import '@unofficial-krds/styles/all.css';
-import './preview.css';
+import '../../../../tools/docs-previews/preview.css';
 export * from './examples';
 export { PreviewHost } from './host';

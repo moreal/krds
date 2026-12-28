@@ -1,9 +1,10 @@
-import { html, type PropertyValues } from 'lit';
+import { css, html, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { KrdsElement } from '../base.js';
 import { FormControlController } from '../../controllers/form-control-controller.js';
 /** Native Shadow DOM button; bridges activation to the host's external form. */
 export class Button extends KrdsElement {
+    static override styles = [...KrdsElement.styles, css`:host{display:inline-flex}`];
     static formAssociated = true;
     static override properties = { type: { type: String }, disabled: { type: Boolean, reflect: true }, name: { type: String, reflect: true }, value: { type: String }, variant: { type: String }, size: { type: String } };
     declare type: 'button' | 'submit' | 'reset';

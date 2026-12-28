@@ -133,14 +133,10 @@ function key(event: KeyboardEvent) {
         commit();
     }
 }
-async function blur() {
-    const node = root;
-    await tick();
-    if (!node?.isConnected || composing || opened)
+function blur(event: FocusEvent) {
+    if (composing || opened || root?.contains(event.relatedTarget as Node | null))
         return;
-    const active = node.ownerDocument.activeElement;
-    if (!node.contains(active))
-        commit();
+    commit();
 }
 $effect(() => {
     const owner = first?.form;

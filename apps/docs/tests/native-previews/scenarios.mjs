@@ -42,7 +42,7 @@ export async function exercise(p, id, hooks = {}) {
   const visibleText = async (text, root = body) => expect(root.getByText(text).first()).toBeVisible();
   const formResult = async expected => {
     const submit = button('입력 확인', true);
-    if (await submit.count()) { await submit.click(); await expect(p.getByLabel('입력 결과').first(), `${id}: local form result`).toContainText(expected); }
+    if (await submit.count()) { await submit.click(); await expect(p.getByLabel('입력 결과').first(), `${id}: local form result`).toContainText(expected); await hooks.submitted?.(); }
   };
   const formReset = async check => { const reset = button(/^(입력 초기화|예제 초기화)$/); if (await reset.count()) { await reset.click(); await check(); } };
   switch (id) {
@@ -116,7 +116,7 @@ export async function exercise(p, id, hooks = {}) {
     case 'tts': {
       await expect(p.getByRole('note').first()).toContainText('시뮬레이션');
       await expectChange(() => button(/재생/).click(), 'TTS play'); await changed();
-      const pause = button(/일시\s?정지/); if (await pause.count()) await expectChange(() => pause.click(), 'TTS pause'); break;
+      const pause = button(/일시\s?정지/); await expect(pause).toBeEnabled(); await expectChange(() => pause.click(), 'TTS pause'); break;
     }
     case 'tooltip': {
       const c = part(id, 'trigger').or(example('button')).first(); const popup = p.locator('[role=tooltip], [data-krds-component="tooltip"][data-krds-part="popup"]').first();
@@ -136,8 +136,8 @@ export async function exercise(p, id, hooks = {}) {
     case 'bottom-sheet': {
       const dialog = p.getByRole('dialog').first();
       if (!(await dialog.isVisible())) { await button(/열기|선택/).click(); await expect(dialog).toBeVisible(); }
-      const radios = dialog.locator('input[type=radio]'); const ri = await radios.evaluateAll(ns => ns.findIndex(n => !n.checked)); const r = radios.nth(ri); const label = (await r.evaluate(n => n.labels?.[0]?.textContent ?? n.getAttribute('aria-label') ?? n.value)).trim();
-      try { await r.check({ timeout: 3000 }); } catch { hooks.note?.({ radioInputClickIgnored: true }); await dialog.getByText(label, { exact: true }).first().click(); }
+      const radios = p.getByRole('radio'); const ri = await radios.evaluateAll(ns => ns.findIndex(n => !n.checked)); const r = radios.nth(ri); const label = (await r.evaluate(n => n.labels?.[0]?.textContent ?? n.getAttribute('aria-label') ?? n.value)).trim();
+      try { await r.check({ timeout: 3000 }); } catch { hooks.note?.({ radioInputClickIgnored: true }); await p.getByText(label, { exact: true }).first().click(); }
       await expect(r).toBeChecked(); await changed();
       await dialog.getByRole('button', { name: '닫기', exact: true }).click(); await expect(dialog).toBeHidden();
       await expect(p.locator('[role=status], output').filter({ hasText: label }).first()).toBeVisible(); break;
@@ -179,7 +179,7 @@ export async function exercise(p, id, hooks = {}) {
     case 'carousel': {
       const position = async () => { await ensureDeep(p); return p.evaluate(() => { const D = window.__krdsDeep; const slide = D.all('[data-krds-part="slide"][aria-current="true"], [data-krds-part="slide"][aria-current="page"]')[0]; return slide?.getAttribute('aria-label') ?? /(\d+) \/ \d+/.exec(D.text(document.body))?.[1] ?? null; }); };
       assert.ok(await position(), 'carousel exposes a current position');
-      const before = await position(); await page.clock.fastForward(6100); if ((await position()) === before) await page.clock.fastForward(6100); await expect.poll(position, { message: 'carousel advances' }).not.toBe(before); await changed(); break;
+      const before = await position(); await page.clock.fastForward(6100); const advanced = await expect.poll(position, { timeout: 1000 }).not.toBe(before).then(() => true, () => false); if (!advanced) await page.clock.fastForward(6100); await expect.poll(position, { message: 'carousel advances' }).not.toBe(before); await changed(); break;
     }
     case 'skip-link': {
       await focusFrame(); await keyboard.press(tabKey); const link = p.getByRole('link', { name: /본문/ }).first(); await expect(link).toBeFocused();
@@ -241,7 +241,7 @@ export async function exercise(p, id, hooks = {}) {
       assert.equal(loadedUrl.origin, frameUrl.origin, 'loaded image is a same-origin served file');
       const framework = /^\/krds\/previews\/([^/]+)\//.exec(frameUrl.pathname)?.[1];
       assert.ok(framework && loadedUrl.pathname.startsWith(`/krds/previews/${framework}/`), `loaded image is served by this framework's artifact: ${loadedUrl.pathname}`);
-      assert.equal((await p.page().request.get(loadedUrl.href)).status(), 200, 'loaded image file responds 200');
+      assert.equal((await page.request.get(loadedUrl.href)).status(), 200, 'loaded image file responds 200');
       const specimen = p.locator(`img[alt="${state.failureSpecimen.alt}"]`).first(); await expect(specimen).toBeAttached();
       await expect.poll(() => specimen.evaluate(e => e.complete), { message: 'failure specimen settled' }).toBe(true);
       const failure = await specimen.evaluate(e => ({ naturalWidth: e.naturalWidth, path: new URL(e.currentSrc || e.src).pathname, alt: e.getAttribute('alt') }));

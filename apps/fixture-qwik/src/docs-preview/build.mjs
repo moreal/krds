@@ -3,6 +3,7 @@ import { readFileSync, rmSync, mkdirSync, writeFileSync, readdirSync, renameSync
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
+import { copyLocalAssets } from '../../../../tools/docs-previews/local-assets.mjs';
 import { writeArtifactManifest } from '../../../../tools/docs-previews/manifest.mjs';
 import { normalizeClientManifest } from '../../../../tools/docs-previews/qwik-manifest.mjs';
 
@@ -36,6 +37,7 @@ for (const stage of ['client', 'server']) {
 // The optimizer writes client output beneath its Vite base; the artifact root is that base.
 for (const entry of readdirSync('dist/docs-preview/krds/previews/qwik')) renameSync(`dist/docs-preview/krds/previews/qwik/${entry}`, `dist/docs-preview/${entry}`);
 rmSync('dist/docs-preview/krds', { recursive: true });
+copyLocalAssets({ root, outputDir: resolve('dist/docs-preview') });
 
 const { render } = await import(pathToFileURL(resolve('dist/docs-preview-server/entry.ssr.js')).href);
 for (const demo of definitions.demos.filter(d => d.status === 'playable')) {

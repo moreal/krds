@@ -45,10 +45,8 @@ export class InPageNavigation extends KrdsElement {
     override connectedCallback() { super.connectedCallback(); this.media = this.ownerDocument.defaultView?.matchMedia('(max-width: 767px)'); this.resize(); this.media?.addEventListener('change', this.resize); this.ownerDocument.defaultView?.addEventListener('scroll', this.trackScroll, { passive: true }); this.mutation = new MutationObserver(() => this.requestUpdate()); this.mutation.observe(this.getRootNode(), { subtree: true, childList: true }); }
     override disconnectedCallback() { this.media?.removeEventListener('change', this.resize); this.ownerDocument.defaultView?.removeEventListener('scroll', this.trackScroll); this.mutation?.disconnect(); this.observed?.disconnect(); this.observedKey = ''; super.disconnectedCallback(); }
     private activate(event: MouseEvent | KeyboardEvent, id: string, keyboard: boolean) { const element = target(this, id); if (!element)
-        return; event.preventDefault(); this.activationTarget = id; if (keyboard)
-        focusTarget(element);
-    else
-        element.scrollIntoView({ block: 'start', behavior: 'instant' }); if (id !== (this.activeId ?? this.localActive)) {
+        return; event.preventDefault(); this.activationTarget = id; element.scrollIntoView({ block: 'start', behavior: 'instant' }); if (keyboard)
+        focusTarget(element); if (id !== (this.activeId ?? this.localActive)) {
         this.localActive = id;
         this.emit('active-change', { id, reason: 'activation' });
         this.requestUpdate();

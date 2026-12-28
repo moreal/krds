@@ -18,12 +18,6 @@
           "symbolOrBranch": "AccessibleMediaExample"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
-          "language": "typescript",
-          "symbolOrBranch": "preview-data"
-        },
-        {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
           "role": "host",
           "language": "typescript",
@@ -42,7 +36,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -84,7 +78,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -98,7 +92,7 @@
       "status": "playable",
       "acceptanceId": "back-button-default",
       "classification": "interactive",
-      "minHeight": 260,
+      "minHeight": 247,
       "layout": "inline",
       "sources": [
         {
@@ -126,7 +120,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -168,7 +162,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -210,7 +204,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -234,12 +228,6 @@
           "symbolOrBranch": "BreadcrumbExample"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
-          "language": "typescript",
-          "symbolOrBranch": "preview-data"
-        },
-        {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
           "role": "host",
           "language": "typescript",
@@ -258,7 +246,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -300,7 +288,49 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "styles.css"
+        }
+      ]
+    },
+    {
+      "framework": "angular",
+      "componentId": "button",
+      "exampleId": "secondary",
+      "status": "playable",
+      "acceptanceId": "button-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-angular/src/docs-preview/SecondaryButtonExample.ts",
+          "role": "example",
+          "language": "typescript",
+          "symbolOrBranch": "SecondaryButtonExample"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/examples.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "examples['button']"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/app.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "PreviewApplication"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "main.ts"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -314,7 +344,7 @@
       "status": "playable",
       "acceptanceId": "calendar-default",
       "classification": "interactive",
-      "minHeight": 649,
+      "minHeight": 674,
       "layout": "inline",
       "sources": [
         {
@@ -342,7 +372,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -356,7 +386,7 @@
       "status": "playable",
       "acceptanceId": "carousel-default",
       "classification": "interactive",
-      "minHeight": 391,
+      "minHeight": 323,
       "layout": "inline",
       "sources": [
         {
@@ -384,7 +414,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -398,7 +428,7 @@
       "status": "playable",
       "acceptanceId": "checkbox-default",
       "classification": "interactive",
-      "minHeight": 274,
+      "minHeight": 240,
       "layout": "inline",
       "sources": [
         {
@@ -408,10 +438,10 @@
           "symbolOrBranch": "CheckboxExample"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
+          "path": "apps/fixture-angular/src/docs-preview/FormExample.ts",
+          "role": "example",
           "language": "typescript",
-          "symbolOrBranch": "preview-data"
+          "symbolOrBranch": "FormExample"
         },
         {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
@@ -432,7 +462,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -474,7 +504,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -516,7 +546,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -530,7 +560,7 @@
       "status": "playable",
       "acceptanceId": "critical-alert-default",
       "classification": "interactive",
-      "minHeight": 294,
+      "minHeight": 240,
       "layout": "inline",
       "sources": [
         {
@@ -538,12 +568,6 @@
           "role": "example",
           "language": "typescript",
           "symbolOrBranch": "CriticalAlertExample"
-        },
-        {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
-          "language": "typescript",
-          "symbolOrBranch": "preview-data"
         },
         {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
@@ -564,7 +588,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -578,7 +602,7 @@
       "status": "playable",
       "acceptanceId": "date-input-default",
       "classification": "interactive",
-      "minHeight": 273,
+      "minHeight": 272,
       "layout": "inline",
       "sources": [
         {
@@ -606,7 +630,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -648,7 +672,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -690,7 +714,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -714,12 +738,6 @@
           "symbolOrBranch": "FaviconExample"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
-          "language": "typescript",
-          "symbolOrBranch": "preview-data"
-        },
-        {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
           "role": "host",
           "language": "typescript",
@@ -738,7 +756,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -752,7 +770,7 @@
       "status": "playable",
       "acceptanceId": "file-upload-default",
       "classification": "interactive",
-      "minHeight": 659,
+      "minHeight": 559,
       "layout": "inline",
       "sources": [
         {
@@ -780,7 +798,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -804,12 +822,6 @@
           "symbolOrBranch": "FooterExample"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
-          "language": "typescript",
-          "symbolOrBranch": "preview-data"
-        },
-        {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
           "role": "host",
           "language": "typescript",
@@ -828,7 +840,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -852,12 +864,6 @@
           "symbolOrBranch": "HeaderExample"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
-          "language": "typescript",
-          "symbolOrBranch": "preview-data"
-        },
-        {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
           "role": "host",
           "language": "typescript",
@@ -876,7 +882,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -900,12 +906,6 @@
           "symbolOrBranch": "HelpPanelExample"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
-          "language": "typescript",
-          "symbolOrBranch": "preview-data"
-        },
-        {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
           "role": "host",
           "language": "typescript",
@@ -924,7 +924,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -948,12 +948,6 @@
           "symbolOrBranch": "IdentifierExample"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
-          "language": "typescript",
-          "symbolOrBranch": "preview-data"
-        },
-        {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
           "role": "host",
           "language": "typescript",
@@ -972,7 +966,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -996,12 +990,6 @@
           "symbolOrBranch": "ImageExample"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
-          "language": "typescript",
-          "symbolOrBranch": "preview-data"
-        },
-        {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
           "role": "host",
           "language": "typescript",
@@ -1020,7 +1008,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -1062,7 +1050,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -1076,7 +1064,7 @@
       "status": "playable",
       "acceptanceId": "language-switcher-default",
       "classification": "interactive",
-      "minHeight": 246,
+      "minHeight": 247,
       "layout": "inline",
       "sources": [
         {
@@ -1084,12 +1072,6 @@
           "role": "example",
           "language": "typescript",
           "symbolOrBranch": "LanguageSwitcherExample"
-        },
-        {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
-          "language": "typescript",
-          "symbolOrBranch": "preview-data"
         },
         {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
@@ -1110,7 +1092,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -1134,12 +1116,6 @@
           "symbolOrBranch": "LinkExample"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
-          "language": "typescript",
-          "symbolOrBranch": "preview-data"
-        },
-        {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
           "role": "host",
           "language": "typescript",
@@ -1158,7 +1134,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -1182,12 +1158,6 @@
           "symbolOrBranch": "MainMenuExample"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
-          "language": "typescript",
-          "symbolOrBranch": "preview-data"
-        },
-        {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
           "role": "host",
           "language": "typescript",
@@ -1206,7 +1176,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -1248,7 +1218,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -1290,7 +1260,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -1304,7 +1274,7 @@
       "status": "playable",
       "acceptanceId": "native-select-default",
       "classification": "interactive",
-      "minHeight": 325,
+      "minHeight": 242,
       "layout": "inline",
       "sources": [
         {
@@ -1312,6 +1282,12 @@
           "role": "example",
           "language": "typescript",
           "symbolOrBranch": "NativeSelectExample"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/FormExample.ts",
+          "role": "example",
+          "language": "typescript",
+          "symbolOrBranch": "FormExample"
         },
         {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
@@ -1332,7 +1308,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -1356,12 +1332,6 @@
           "symbolOrBranch": "PaginationExample"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
-          "language": "typescript",
-          "symbolOrBranch": "preview-data"
-        },
-        {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
           "role": "host",
           "language": "typescript",
@@ -1380,7 +1350,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -1394,7 +1364,7 @@
       "status": "playable",
       "acceptanceId": "quantity-toggle-default",
       "classification": "interactive",
-      "minHeight": 330,
+      "minHeight": 242,
       "layout": "inline",
       "sources": [
         {
@@ -1404,10 +1374,10 @@
           "symbolOrBranch": "QuantityToggleExample"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
+          "path": "apps/fixture-angular/src/docs-preview/FormExample.ts",
+          "role": "example",
           "language": "typescript",
-          "symbolOrBranch": "preview-data"
+          "symbolOrBranch": "FormExample"
         },
         {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
@@ -1428,7 +1398,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -1442,7 +1412,7 @@
       "status": "playable",
       "acceptanceId": "radio-group-default",
       "classification": "interactive",
-      "minHeight": 394,
+      "minHeight": 306,
       "layout": "inline",
       "sources": [
         {
@@ -1452,10 +1422,10 @@
           "symbolOrBranch": "RadioGroupExample"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
+          "path": "apps/fixture-angular/src/docs-preview/FormExample.ts",
+          "role": "example",
           "language": "typescript",
-          "symbolOrBranch": "preview-data"
+          "symbolOrBranch": "FormExample"
         },
         {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
@@ -1476,7 +1446,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -1490,7 +1460,7 @@
       "status": "playable",
       "acceptanceId": "range-slider-default",
       "classification": "interactive",
-      "minHeight": 409,
+      "minHeight": 321,
       "layout": "inline",
       "sources": [
         {
@@ -1500,10 +1470,10 @@
           "symbolOrBranch": "RangeSliderExample"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
+          "path": "apps/fixture-angular/src/docs-preview/FormExample.ts",
+          "role": "example",
           "language": "typescript",
-          "symbolOrBranch": "preview-data"
+          "symbolOrBranch": "FormExample"
         },
         {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
@@ -1524,7 +1494,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -1538,7 +1508,7 @@
       "status": "playable",
       "acceptanceId": "resize-default",
       "classification": "interactive",
-      "minHeight": 243,
+      "minHeight": 240,
       "layout": "inline",
       "sources": [
         {
@@ -1566,7 +1536,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -1580,7 +1550,7 @@
       "status": "playable",
       "acceptanceId": "side-navigation-default",
       "classification": "interactive",
-      "minHeight": 504,
+      "minHeight": 451,
       "layout": "inline",
       "sources": [
         {
@@ -1588,12 +1558,6 @@
           "role": "example",
           "language": "typescript",
           "symbolOrBranch": "SideNavigationExample"
-        },
-        {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
-          "language": "typescript",
-          "symbolOrBranch": "preview-data"
         },
         {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
@@ -1614,7 +1578,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -1628,7 +1592,7 @@
       "status": "playable",
       "acceptanceId": "skip-link-default",
       "classification": "interactive",
-      "minHeight": 259,
+      "minHeight": 300,
       "layout": "inline",
       "sources": [
         {
@@ -1656,7 +1620,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -1698,7 +1662,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -1740,7 +1704,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -1782,7 +1746,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -1796,7 +1760,7 @@
       "status": "playable",
       "acceptanceId": "structured-list-default",
       "classification": "static",
-      "minHeight": 471,
+      "minHeight": 347,
       "layout": "inline",
       "sources": [
         {
@@ -1804,12 +1768,6 @@
           "role": "example",
           "language": "typescript",
           "symbolOrBranch": "StructuredListExample"
-        },
-        {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
-          "language": "typescript",
-          "symbolOrBranch": "preview-data"
         },
         {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
@@ -1830,7 +1788,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -1844,7 +1802,7 @@
       "status": "playable",
       "acceptanceId": "switch-default",
       "classification": "interactive",
-      "minHeight": 355,
+      "minHeight": 240,
       "layout": "inline",
       "sources": [
         {
@@ -1854,10 +1812,10 @@
           "symbolOrBranch": "SwitchExample"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
+          "path": "apps/fixture-angular/src/docs-preview/FormExample.ts",
+          "role": "example",
           "language": "typescript",
-          "symbolOrBranch": "preview-data"
+          "symbolOrBranch": "FormExample"
         },
         {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
@@ -1878,7 +1836,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -1902,12 +1860,6 @@
           "symbolOrBranch": "TabBarExample"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
-          "language": "typescript",
-          "symbolOrBranch": "preview-data"
-        },
-        {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
           "role": "host",
           "language": "typescript",
@@ -1926,7 +1878,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -1968,7 +1920,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -1982,7 +1934,7 @@
       "status": "playable",
       "acceptanceId": "tabs-default",
       "classification": "interactive",
-      "minHeight": 240,
+      "minHeight": 244,
       "layout": "inline",
       "sources": [
         {
@@ -2010,7 +1962,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -2034,12 +1986,6 @@
           "symbolOrBranch": "TagExample"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
-          "language": "typescript",
-          "symbolOrBranch": "preview-data"
-        },
-        {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
           "role": "host",
           "language": "typescript",
@@ -2058,7 +2004,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -2072,7 +2018,7 @@
       "status": "playable",
       "acceptanceId": "text-input-default",
       "classification": "interactive",
-      "minHeight": 580,
+      "minHeight": 333,
       "layout": "inline",
       "sources": [
         {
@@ -2080,6 +2026,12 @@
           "role": "example",
           "language": "typescript",
           "symbolOrBranch": "TextInputExample"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/FormExample.ts",
+          "role": "example",
+          "language": "typescript",
+          "symbolOrBranch": "FormExample"
         },
         {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
@@ -2100,7 +2052,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -2142,7 +2094,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -2156,7 +2108,7 @@
       "status": "playable",
       "acceptanceId": "textarea-default",
       "classification": "interactive",
-      "minHeight": 548,
+      "minHeight": 385,
       "layout": "inline",
       "sources": [
         {
@@ -2166,10 +2118,10 @@
           "symbolOrBranch": "TextareaExample"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/preview-data.ts",
-          "role": "data",
+          "path": "apps/fixture-angular/src/docs-preview/FormExample.ts",
+          "role": "example",
           "language": "typescript",
-          "symbolOrBranch": "preview-data"
+          "symbolOrBranch": "FormExample"
         },
         {
           "path": "apps/fixture-angular/src/docs-preview/examples.ts",
@@ -2190,7 +2142,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -2204,7 +2156,7 @@
       "status": "playable",
       "acceptanceId": "toast-default",
       "classification": "interactive",
-      "minHeight": 260,
+      "minHeight": 240,
       "layout": "inline",
       "sources": [
         {
@@ -2232,7 +2184,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -2274,7 +2226,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -2288,7 +2240,7 @@
       "status": "playable",
       "acceptanceId": "tts-default",
       "classification": "interactive",
-      "minHeight": 293,
+      "minHeight": 240,
       "layout": "inline",
       "sources": [
         {
@@ -2316,7 +2268,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -2358,7 +2310,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"
@@ -2400,7 +2352,7 @@
           "symbolOrBranch": "main.ts"
         },
         {
-          "path": "apps/fixture-angular/src/docs-preview/styles.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "styles.css"

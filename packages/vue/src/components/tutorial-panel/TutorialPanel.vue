@@ -106,7 +106,7 @@ const visibleTasks = computed(() => viewTask.value ? [viewTask.value] : p.tasks)
 </slot>
 </section>
 <section :id="`${id}-tutorial`" role="tabpanel" :aria-labelledby="`${id}-tutorial-tab`" :hidden="active.value.value!=='tutorial'">
-<button v-if="startActionPresent!==false" :id="startActionId" type="button" data-krds-component="tutorial-panel" data-krds-part="start" data-krds-state="" @click="start">따라하기 시작</button>
+<button v-if="startActionPresent!==false" :id="startActionId" type="button" data-krds-component="tutorial-panel" data-krds-part="start" data-krds-state="" :disabled="running.value.value||!tasks.some(task=>task.steps.length)" @click="start">따라하기 시작</button>
 <button v-if="viewTask" type="button" data-krds-part="back" @click="emit('taskChange',{id:null})" data-krds-component="tutorial-panel" data-krds-state="">작업 목록</button>
 <ul data-krds-part="task-list" data-krds-component="tutorial-panel" data-krds-state="">
 <li v-for="item in visibleTasks" :key="item.id" data-krds-part="task" data-krds-component="tutorial-panel" data-krds-state="">

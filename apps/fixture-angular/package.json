@@ -15,7 +15,7 @@
     "test:native": "node tests/native/run.mjs",
     "test:visual": "node tests/native/visual.mjs",
     "docs-preview:local": "node src/docs-preview/build.mjs",
-    "test:docs-preview": "node src/docs-preview/native-acceptance.mjs"
+    "test:docs-preview": "node ../../tools/docs-previews/native-acceptance.mjs angular"
   },
   "devDependencies": {
     "@angular-devkit/architect": "0.2202.5",

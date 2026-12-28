@@ -18,18 +18,18 @@
           "symbolOrBranch": "AccessibleMediaExample",
           "ranges": [
             {
-              "start": 24260,
-              "end": 24586,
-              "sha256": "62b57dca3183938c6b2905b99c88cfb54e2bca3b5e1e48fa1d9166704d3c4a64",
-              "startLine": 274,
-              "endLine": 274
+              "start": 23910,
+              "end": 24284,
+              "sha256": "a5f75bd28b1fd48f001bcfb99d39d2830172a2228dceb510097bb8446fea9cbb",
+              "startLine": 267,
+              "endLine": 267
             },
             {
-              "start": 24588,
-              "end": 24689,
+              "start": 24286,
+              "end": 24387,
               "sha256": "fe65a8851a7827ffa69df84aab19d7b8e9aba5f3d95603da56dd0103203b107a",
-              "startLine": 276,
-              "endLine": 276
+              "startLine": 269,
+              "endLine": 269
             }
           ]
         },
@@ -55,7 +55,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -100,7 +100,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -124,11 +124,11 @@
           "symbolOrBranch": "BackButtonExample",
           "ranges": [
             {
-              "start": 25336,
-              "end": 25550,
-              "sha256": "fd38949f986a9b9a688816842c9c31c2e96ca86d323ee17cdd9d46b094e09901",
-              "startLine": 286,
-              "endLine": 286
+              "start": 25034,
+              "end": 25270,
+              "sha256": "66f7af43582a8a2a5fa881fea90a453a0edf19c185b0a73d1e6ed3370547f9b6",
+              "startLine": 279,
+              "endLine": 279
             }
           ]
         },
@@ -154,7 +154,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -178,18 +178,18 @@
           "symbolOrBranch": "BadgeExample",
           "ranges": [
             {
-              "start": 12569,
-              "end": 12724,
+              "start": 12597,
+              "end": 12752,
               "sha256": "1ccc335f1fe5f6e41be95d88bf32388c22740f20aff246a7f6d7ccb046ed7811",
-              "startLine": 180,
-              "endLine": 180
+              "startLine": 175,
+              "endLine": 175
             },
             {
-              "start": 12726,
-              "end": 12797,
+              "start": 12754,
+              "end": 12825,
               "sha256": "a4f0576d58a360d66f75b1487488abc15259d1d3b1b1501a80aeb48b64087589",
-              "startLine": 182,
-              "endLine": 182
+              "startLine": 177,
+              "endLine": 177
             }
           ]
         },
@@ -215,7 +215,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -239,18 +239,11 @@
           "symbolOrBranch": "BottomSheetExample",
           "ranges": [
             {
-              "start": 25552,
-              "end": 25737,
-              "sha256": "9f394164a51b4c175faf11775733c0e37a11f3e8afda00742944b9579d0fd629",
-              "startLine": 288,
-              "endLine": 288
-            },
-            {
-              "start": 25739,
-              "end": 26233,
-              "sha256": "75f7d67fada86bf9017e8849f29cef7230fad254b6ea8b5a43b49151e0b3f781",
-              "startLine": 290,
-              "endLine": 290
+              "start": 25272,
+              "end": 26109,
+              "sha256": "445d5303330405415cbe09e10a763363d96444b2a11be40868d034663cc8d9db",
+              "startLine": 281,
+              "endLine": 291
             }
           ]
         },
@@ -276,7 +269,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -300,18 +293,18 @@
           "symbolOrBranch": "BreadcrumbExample",
           "ranges": [
             {
-              "start": 9352,
-              "end": 9637,
-              "sha256": "d9cb660a62257eae451bba3a010a177aa3a1d2eb3c5b0df623de8ed331692a70",
-              "startLine": 154,
-              "endLine": 154
+              "start": 9435,
+              "end": 9710,
+              "sha256": "3386412b22c269e13128ed973dbf1dd0a1079dfcb73670b58d8b2e4ab4a90d2d",
+              "startLine": 149,
+              "endLine": 149
             },
             {
-              "start": 9639,
-              "end": 9725,
+              "start": 9712,
+              "end": 9798,
               "sha256": "16fda2af04be56d54009ee4853a9036cbec2fa5cc9d6a8d10e47791ad8407b12",
-              "startLine": 156,
-              "endLine": 156
+              "startLine": 151,
+              "endLine": 151
             }
           ]
         },
@@ -337,7 +330,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -382,7 +375,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -396,7 +389,7 @@
       "status": "playable",
       "acceptanceId": "calendar-default",
       "classification": "interactive",
-      "minHeight": 606,
+      "minHeight": 674,
       "layout": "inline",
       "sources": [
         {
@@ -406,11 +399,11 @@
           "symbolOrBranch": "CalendarExample",
           "ranges": [
             {
-              "start": 5699,
-              "end": 5802,
-              "sha256": "1954363abf53a138a3021057e3bb1479f79af24772a22d00aca1bd7a6bd09be1",
-              "startLine": 126,
-              "endLine": 126
+              "start": 5319,
+              "end": 5586,
+              "sha256": "30030eaa258f0ebd47ac9eaf85076f3a95a86a029e7f68670a8cd72a86d25058",
+              "startLine": 121,
+              "endLine": 121
             }
           ]
         },
@@ -436,7 +429,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -460,18 +453,18 @@
           "symbolOrBranch": "CarouselExample",
           "ranges": [
             {
-              "start": 13757,
-              "end": 14149,
+              "start": 13376,
+              "end": 13768,
               "sha256": "739acdadc30c92cc28a6fca1676279607de9bd8ae5a4b0c2a0a533edc8789eb4",
-              "startLine": 194,
-              "endLine": 194
+              "startLine": 185,
+              "endLine": 185
             },
             {
-              "start": 14151,
-              "end": 14401,
+              "start": 13770,
+              "end": 14020,
               "sha256": "eaebc56b7d96d804c4aa0a3b59898b0b66df921678a1f3283fb63d5dd63fb591",
-              "startLine": 196,
-              "endLine": 196
+              "startLine": 187,
+              "endLine": 187
             }
           ]
         },
@@ -497,7 +490,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -521,22 +514,22 @@
           "symbolOrBranch": "CheckboxExample",
           "ranges": [
             {
-              "start": 16474,
-              "end": 16647,
+              "start": 16255,
+              "end": 16428,
               "sha256": "d83f6826af45086d5222f0b579b8a19a9f353742f330f780f5c8b5aebcbbcf96",
-              "startLine": 222,
-              "endLine": 222
+              "startLine": 213,
+              "endLine": 213
             },
             {
-              "start": 16649,
-              "end": 16756,
+              "start": 16430,
+              "end": 16537,
               "sha256": "23f1cd1a48ef81cb6f9a6a9225db7041ec38c8c905a3e7a4431fbcb8868ceae8",
-              "startLine": 224,
-              "endLine": 224
+              "startLine": 215,
+              "endLine": 215
             },
             {
-              "start": 28334,
-              "end": 28930,
+              "start": 28051,
+              "end": 28647,
               "sha256": "6e3df476015d6d9234a7ca7181b951119195d47b3b703a4f825bb13957e8afb1",
               "startLine": 305,
               "endLine": 305
@@ -565,7 +558,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -589,11 +582,11 @@
           "symbolOrBranch": "CoachMarkExample",
           "ranges": [
             {
-              "start": 20612,
-              "end": 21240,
-              "sha256": "19f660887d31897f16eb59ceaf5b758683cd2728398da7d524238554b907d364",
-              "startLine": 252,
-              "endLine": 252
+              "start": 20468,
+              "end": 21133,
+              "sha256": "615bd9c55d9f6d4cc4c20bbb6da0840c7ce43738c564c8d4e58f560f4b323bfb",
+              "startLine": 245,
+              "endLine": 245
             }
           ]
         },
@@ -619,7 +612,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -643,18 +636,18 @@
           "symbolOrBranch": "ContextualHelpExample",
           "ranges": [
             {
-              "start": 20226,
-              "end": 20510,
+              "start": 20082,
+              "end": 20366,
               "sha256": "74d2bb47cd8bf6f66c5556477f87e09fe74fe4542ed923916169bd1fb08b46dc",
-              "startLine": 248,
-              "endLine": 248
+              "startLine": 241,
+              "endLine": 241
             },
             {
-              "start": 20512,
-              "end": 20610,
+              "start": 20368,
+              "end": 20466,
               "sha256": "694094ba35ac1d5d794a2b42884eed69e3940b184934537116d86f5d34959f0b",
-              "startLine": 250,
-              "endLine": 250
+              "startLine": 243,
+              "endLine": 243
             }
           ]
         },
@@ -680,7 +673,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -704,18 +697,18 @@
           "symbolOrBranch": "CriticalAlertExample",
           "ranges": [
             {
-              "start": 11878,
-              "end": 12180,
-              "sha256": "080347f6ab6fd5edc5e321b49a4be3d6b0ce623a021307b0e12a9b7422e9015d",
-              "startLine": 172,
-              "endLine": 172
+              "start": 11911,
+              "end": 12208,
+              "sha256": "12e721bfcf1442e06978ca56743f072183aad271eb0185b268dd391188f8f3c3",
+              "startLine": 167,
+              "endLine": 167
             },
             {
-              "start": 12182,
-              "end": 12277,
+              "start": 12210,
+              "end": 12305,
               "sha256": "3adb0efbcea7d1e9635846a1667fc710d3d84ede2a94f1b9ab1483807bbcd8b5",
-              "startLine": 174,
-              "endLine": 174
+              "startLine": 169,
+              "endLine": 169
             }
           ]
         },
@@ -741,7 +734,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -755,7 +748,7 @@
       "status": "playable",
       "acceptanceId": "date-input-default",
       "classification": "interactive",
-      "minHeight": 240,
+      "minHeight": 272,
       "layout": "inline",
       "sources": [
         {
@@ -765,11 +758,11 @@
           "symbolOrBranch": "DateInputExample",
           "ranges": [
             {
-              "start": 5804,
-              "end": 5918,
-              "sha256": "b3f1d9435182a075140ffe8f68d9e8aacb534848e3705f134d0b0266ca812257",
-              "startLine": 128,
-              "endLine": 128
+              "start": 5588,
+              "end": 5866,
+              "sha256": "be9b9ea09762a6fe5b013e0d602f22d9a3719e09509c689c49b41714fa975557",
+              "startLine": 123,
+              "endLine": 123
             }
           ]
         },
@@ -795,7 +788,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -819,18 +812,18 @@
           "symbolOrBranch": "DisclosureExample",
           "ranges": [
             {
-              "start": 12279,
-              "end": 12421,
+              "start": 12307,
+              "end": 12449,
               "sha256": "39b173a6ff9d58f5460d22b8584dafd6c8ecf3d466dd972a00fddf7016a63424",
-              "startLine": 176,
-              "endLine": 176
+              "startLine": 171,
+              "endLine": 171
             },
             {
-              "start": 12423,
-              "end": 12567,
+              "start": 12451,
+              "end": 12595,
               "sha256": "493ea967529a75decf70b3d9ddb4c16b16189a90d8551c92a7277a13b7e0ab69",
-              "startLine": 178,
-              "endLine": 178
+              "startLine": 173,
+              "endLine": 173
             }
           ]
         },
@@ -856,7 +849,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -880,18 +873,18 @@
           "symbolOrBranch": "FABExample",
           "ranges": [
             {
-              "start": 15777,
-              "end": 15860,
+              "start": 15558,
+              "end": 15641,
               "sha256": "2f86f374283b363c832ce7cbdf447bddd42d00da8ba1e2903509fc0ebdb57532",
-              "startLine": 214,
-              "endLine": 214
+              "startLine": 205,
+              "endLine": 205
             },
             {
-              "start": 15862,
-              "end": 16041,
+              "start": 15643,
+              "end": 15822,
               "sha256": "10695c98f03b1739ce8ceaa86beeb9eeb09a5146e49ae99f7bb4e96cb3e7f996",
-              "startLine": 216,
-              "endLine": 216
+              "startLine": 207,
+              "endLine": 207
             }
           ]
         },
@@ -917,7 +910,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -941,18 +934,18 @@
           "symbolOrBranch": "FaviconExample",
           "ranges": [
             {
-              "start": 15092,
-              "end": 15279,
-              "sha256": "b06e606faf96950dd5cbc47be5d71afa824e8a1c0f791a277ff0f4fe300a3f9c",
-              "startLine": 206,
-              "endLine": 206
+              "start": 14722,
+              "end": 15014,
+              "sha256": "0891d462b7edf4d09d4256a9c4e56c8c8398141ca6eb6f2f7419bf444545e2c6",
+              "startLine": 197,
+              "endLine": 197
             },
             {
-              "start": 15281,
-              "end": 15536,
-              "sha256": "71aa1a0671989320b620eb724cbb702b77f4a7a40c3de189f85960bc37ac1345",
-              "startLine": 208,
-              "endLine": 208
+              "start": 15016,
+              "end": 15322,
+              "sha256": "042c900ca981db8c0c5d529f46bb6c0a0260d94611339a940b1b0f4d3258d16f",
+              "startLine": 199,
+              "endLine": 199
             }
           ]
         },
@@ -978,7 +971,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -992,7 +985,7 @@
       "status": "playable",
       "acceptanceId": "file-upload-default",
       "classification": "interactive",
-      "minHeight": 557,
+      "minHeight": 559,
       "layout": "inline",
       "sources": [
         {
@@ -1002,11 +995,11 @@
           "symbolOrBranch": "FileUploadExample",
           "ranges": [
             {
-              "start": 22883,
-              "end": 23528,
-              "sha256": "4d17e27d749b79796f5ce4f62d970368a63e8c4a443cf9a28356694b02665464",
-              "startLine": 268,
-              "endLine": 268
+              "start": 22810,
+              "end": 23188,
+              "sha256": "0758e253cc182caf2d943d22a0b2c97a2a5057af685ef1253fd249bd760486b9",
+              "startLine": 261,
+              "endLine": 261
             }
           ]
         },
@@ -1032,7 +1025,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1056,18 +1049,18 @@
           "symbolOrBranch": "FooterExample",
           "ranges": [
             {
-              "start": 7754,
-              "end": 8487,
-              "sha256": "f3bc7c361ebe943b16940eed161081c82acce80a4f61538a3346541212766cdc",
-              "startLine": 142,
-              "endLine": 142
+              "start": 7766,
+              "end": 8578,
+              "sha256": "e26f795fdfcaa0713ae589f38f386632f76081650dd006d1b6bb86587ca76bb0",
+              "startLine": 137,
+              "endLine": 137
             },
             {
-              "start": 8489,
-              "end": 8563,
+              "start": 8580,
+              "end": 8654,
               "sha256": "9b08bc6b68b0af5233f287ffe92b69ce1bedb896a8c4f2477b4aff7d16327e25",
-              "startLine": 144,
-              "endLine": 144
+              "startLine": 139,
+              "endLine": 139
             }
           ]
         },
@@ -1093,7 +1086,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1117,18 +1110,18 @@
           "symbolOrBranch": "HeaderExample",
           "ranges": [
             {
-              "start": 6848,
-              "end": 7514,
-              "sha256": "cdc3c81409283c6cf2042cc23ed2d826298268699d88398fde35a4b59e53a226",
-              "startLine": 138,
-              "endLine": 138
+              "start": 6843,
+              "end": 7526,
+              "sha256": "b3aaca7023160f49cc6ffdad49ec9ed6222cb42d9110f623e4e87b333668de6a",
+              "startLine": 133,
+              "endLine": 133
             },
             {
-              "start": 7516,
-              "end": 7752,
-              "sha256": "c4caa268666d5ac341fedc8905b54e544a2a2f20131a2b93864a911f2037f78f",
-              "startLine": 140,
-              "endLine": 140
+              "start": 7528,
+              "end": 7764,
+              "sha256": "e7a683479913aaebdadb1d8f1291be3fe4d77f4e879e8bed54feb0b66be1d225",
+              "startLine": 135,
+              "endLine": 135
             }
           ]
         },
@@ -1154,7 +1147,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1178,11 +1171,11 @@
           "symbolOrBranch": "HelpPanelExample",
           "ranges": [
             {
-              "start": 18333,
-              "end": 18509,
-              "sha256": "77bf6ea05b771a5496e1b0500199c7640451534d88f57918ef39e8775cb8dcd1",
-              "startLine": 242,
-              "endLine": 242
+              "start": 18088,
+              "end": 18416,
+              "sha256": "56e3d0b6fb3b6b45ea4a23ca11c5de913ff06497f889dbb17999e6dd022de13c",
+              "startLine": 233,
+              "endLine": 233
             }
           ]
         },
@@ -1208,7 +1201,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1232,18 +1225,18 @@
           "symbolOrBranch": "IdentifierExample",
           "ranges": [
             {
-              "start": 6383,
-              "end": 6663,
-              "sha256": "28317548ec81e54d83e7edb7883baaf915194e98ede5fbe8adbaac46b29d4638",
-              "startLine": 134,
-              "endLine": 134
+              "start": 6331,
+              "end": 6658,
+              "sha256": "4e37b4d0871275802f168c552608948db58aad5dcbf8c6fca79e98b5e5c25db0",
+              "startLine": 129,
+              "endLine": 129
             },
             {
-              "start": 6665,
-              "end": 6846,
+              "start": 6660,
+              "end": 6841,
               "sha256": "c545c1c8e0930e82a04c4d6a4fdea7bd91532744046b455559d59edf35db3df7",
-              "startLine": 136,
-              "endLine": 136
+              "startLine": 131,
+              "endLine": 131
             }
           ]
         },
@@ -1269,7 +1262,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1293,25 +1286,25 @@
           "symbolOrBranch": "ImageExample",
           "ranges": [
             {
-              "start": 13195,
-              "end": 13416,
-              "sha256": "0cf30634a62ff34b677655c2887a4fb7c41368ce62173a57325585a5f56bd500",
-              "startLine": 188,
-              "endLine": 188
+              "start": 12827,
+              "end": 13042,
+              "sha256": "97a0c063896be35718d4d57ed637c82a86ff1bc5425ed3dad58cbbfe926bdc1f",
+              "startLine": 179,
+              "endLine": 179
             },
             {
-              "start": 13418,
-              "end": 13613,
-              "sha256": "f515a4ccc86c036f01fa1437e7e41a1064a19a77ff1bd13d4a32f64617838454",
-              "startLine": 190,
-              "endLine": 190
+              "start": 13044,
+              "end": 13233,
+              "sha256": "814ec54fe1d662a8f54a3249869818faf6ef4313d5916197628275881e6209a0",
+              "startLine": 181,
+              "endLine": 181
             },
             {
-              "start": 13615,
-              "end": 13755,
-              "sha256": "713e4c52b8302c9ab0cfdc71e1b3e6885e49b578b5dc139313c27ff527a8720a",
-              "startLine": 192,
-              "endLine": 192
+              "start": 13235,
+              "end": 13374,
+              "sha256": "a00fec3c170b1b2b88aa33a6f406f13467bdcffd7f85efe66eb309699ff09486",
+              "startLine": 183,
+              "endLine": 183
             }
           ]
         },
@@ -1337,7 +1330,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1361,18 +1354,18 @@
           "symbolOrBranch": "InPageNavigationExample",
           "ranges": [
             {
-              "start": 10296,
-              "end": 10560,
+              "start": 10349,
+              "end": 10613,
               "sha256": "77a6381204b82363789d4529c87817fcbc3f83492bdcd52b2b62c8a772377c43",
-              "startLine": 162,
-              "endLine": 162
+              "startLine": 157,
+              "endLine": 157
             },
             {
-              "start": 10562,
-              "end": 11132,
-              "sha256": "ca0376120f53b5b32d434f2c51669fcf965b5355d67beef5c7d21b55bba2cf56",
-              "startLine": 164,
-              "endLine": 164
+              "start": 10615,
+              "end": 11185,
+              "sha256": "72fba30f456d849c881ea24198936a3882449fbb92e9f9acf74534336d9dc5d8",
+              "startLine": 159,
+              "endLine": 159
             }
           ]
         },
@@ -1398,7 +1391,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1422,11 +1415,11 @@
           "symbolOrBranch": "LanguageSwitcherExample",
           "ranges": [
             {
-              "start": 23530,
-              "end": 23972,
-              "sha256": "b238e7a38a0f1ec93e5fcdf51f0aad4d12a537dfa36a585acfa1a5c3aa0ff857",
-              "startLine": 270,
-              "endLine": 270
+              "start": 23190,
+              "end": 23622,
+              "sha256": "08e76ed7271ee0c40ccea52d8881727dd6f589ca9cea020366ffd0633918d8d0",
+              "startLine": 263,
+              "endLine": 263
             }
           ]
         },
@@ -1452,7 +1445,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1476,18 +1469,18 @@
           "symbolOrBranch": "LinkExample",
           "ranges": [
             {
-              "start": 15538,
-              "end": 15705,
-              "sha256": "0351fc6d59948c009a3719884cc2bc2da4cf3578430aba8c9df4822520bd13e7",
-              "startLine": 210,
-              "endLine": 210
+              "start": 15324,
+              "end": 15486,
+              "sha256": "72e294f87f609a38b241894936dc00053434cb613fd98e7df87e59a4713878b0",
+              "startLine": 201,
+              "endLine": 201
             },
             {
-              "start": 15707,
-              "end": 15775,
+              "start": 15488,
+              "end": 15556,
               "sha256": "1b98f6c622366f2dc038290d9e1d09f7a3046b14884cbe05bb97b08a3534ce09",
-              "startLine": 212,
-              "endLine": 212
+              "startLine": 203,
+              "endLine": 203
             }
           ]
         },
@@ -1513,7 +1506,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1537,18 +1530,18 @@
           "symbolOrBranch": "MainMenuExample",
           "ranges": [
             {
-              "start": 8993,
-              "end": 9268,
-              "sha256": "309701c47d1ecaa87e9ccc858c609a4e92805b4045701eb1bb73b61d2f88cd7a",
-              "startLine": 150,
-              "endLine": 150
+              "start": 9091,
+              "end": 9351,
+              "sha256": "8cb1ad633b3ec497f5b8427651360d5c0697353af99598a2735b1ec824e666be",
+              "startLine": 145,
+              "endLine": 145
             },
             {
-              "start": 9270,
-              "end": 9350,
+              "start": 9353,
+              "end": 9433,
               "sha256": "a4e6959aa00bf019d3c81fe4d3b4c1603ed2451ab4660df37f7aff4ee6dea1ea",
-              "startLine": 152,
-              "endLine": 152
+              "startLine": 147,
+              "endLine": 147
             }
           ]
         },
@@ -1574,7 +1567,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1598,18 +1591,18 @@
           "symbolOrBranch": "MastheadExample",
           "ranges": [
             {
-              "start": 5920,
-              "end": 6001,
+              "start": 5868,
+              "end": 5949,
               "sha256": "cfdba03a6a4920c03a5666ed5ac447ddea71dba0e50f2158d7085c7cf4d6520c",
-              "startLine": 130,
-              "endLine": 130
+              "startLine": 125,
+              "endLine": 125
             },
             {
-              "start": 6003,
-              "end": 6381,
+              "start": 5951,
+              "end": 6329,
               "sha256": "88bfbda0ed7fd3802a555981220f31f2b68d2fa7d0b448a64e7b695f5c8c69ff",
-              "startLine": 132,
-              "endLine": 132
+              "startLine": 127,
+              "endLine": 127
             }
           ]
         },
@@ -1635,7 +1628,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1659,11 +1652,11 @@
           "symbolOrBranch": "ModalExample",
           "ranges": [
             {
-              "start": 5333,
-              "end": 5503,
-              "sha256": "5646125ab8d8470c5d3ce6443cbbd8bb4e750de2ba23721b3d5453ff8da4f830",
-              "startLine": 122,
-              "endLine": 122
+              "start": 4722,
+              "end": 5133,
+              "sha256": "bf0b00d59df7c76c4e436455aca183b8dd776581b038886de613b61f52c415c5",
+              "startLine": 111,
+              "endLine": 117
             }
           ]
         },
@@ -1689,7 +1682,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1713,15 +1706,15 @@
           "symbolOrBranch": "NativeSelectExample",
           "ranges": [
             {
-              "start": 5118,
-              "end": 5331,
+              "start": 4507,
+              "end": 4720,
               "sha256": "c50c02017f8c5864c01f88d8a579ebbc0a3d0d69ac2a6c99541b8f0cfbc5e737",
-              "startLine": 120,
-              "endLine": 120
+              "startLine": 109,
+              "endLine": 109
             },
             {
-              "start": 28334,
-              "end": 28930,
+              "start": 28051,
+              "end": 28647,
               "sha256": "6e3df476015d6d9234a7ca7181b951119195d47b3b703a4f825bb13957e8afb1",
               "startLine": 305,
               "endLine": 305
@@ -1750,7 +1743,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1774,11 +1767,11 @@
           "symbolOrBranch": "PaginationExample",
           "ranges": [
             {
-              "start": 11134,
-              "end": 11346,
-              "sha256": "0877defb5c23a8a80e351b8f8579e50cf1565b17f3f0da99ad684871dcb32c47",
-              "startLine": 166,
-              "endLine": 166
+              "start": 11187,
+              "end": 11389,
+              "sha256": "8502614c2db93210869af0b4ec888bcf85db3ed53e0ff439382b0cb5235856fa",
+              "startLine": 161,
+              "endLine": 161
             }
           ]
         },
@@ -1804,7 +1797,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1828,22 +1821,22 @@
           "symbolOrBranch": "QuantityToggleExample",
           "ranges": [
             {
-              "start": 26235,
-              "end": 26413,
+              "start": 26111,
+              "end": 26289,
               "sha256": "6d9bdabff4b994280697bb2975735855bc574c5a626065099639f1ea24e00d60",
-              "startLine": 292,
-              "endLine": 292
+              "startLine": 293,
+              "endLine": 293
             },
             {
-              "start": 26415,
-              "end": 26540,
+              "start": 26291,
+              "end": 26416,
               "sha256": "e1b26374ccd7e23b2fb99bf0eb7557a3553d0b5124cb49c7c99685b087057abd",
-              "startLine": 294,
-              "endLine": 294
+              "startLine": 295,
+              "endLine": 295
             },
             {
-              "start": 28334,
-              "end": 28930,
+              "start": 28051,
+              "end": 28647,
               "sha256": "6e3df476015d6d9234a7ca7181b951119195d47b3b703a4f825bb13957e8afb1",
               "startLine": 305,
               "endLine": 305
@@ -1872,7 +1865,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1896,22 +1889,22 @@
           "symbolOrBranch": "RadioGroupExample",
           "ranges": [
             {
-              "start": 16043,
-              "end": 16357,
+              "start": 15824,
+              "end": 16138,
               "sha256": "0b38b814f363cddf32017605c7dae366775d06bf2f60d82f50aa23c7ec6156ad",
-              "startLine": 218,
-              "endLine": 218
+              "startLine": 209,
+              "endLine": 209
             },
             {
-              "start": 16359,
-              "end": 16472,
+              "start": 16140,
+              "end": 16253,
               "sha256": "b9205ff09af6b308f503877f087314cbf7491ce6db704cbadd10aed70ab7d211",
-              "startLine": 220,
-              "endLine": 220
+              "startLine": 211,
+              "endLine": 211
             },
             {
-              "start": 28334,
-              "end": 28930,
+              "start": 28051,
+              "end": 28647,
               "sha256": "6e3df476015d6d9234a7ca7181b951119195d47b3b703a4f825bb13957e8afb1",
               "startLine": 305,
               "endLine": 305
@@ -1940,7 +1933,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1964,22 +1957,22 @@
           "symbolOrBranch": "RangeSliderExample",
           "ranges": [
             {
-              "start": 25059,
-              "end": 25216,
+              "start": 24757,
+              "end": 24914,
               "sha256": "08f4ae97c3b1544af403ca86c999bfac888b8d34caa5aba0fb06660967063f75",
-              "startLine": 282,
-              "endLine": 282
+              "startLine": 275,
+              "endLine": 275
             },
             {
-              "start": 25218,
-              "end": 25334,
+              "start": 24916,
+              "end": 25032,
               "sha256": "983f9f410f3af46b9f034504a6ee308a3d59499b1dab40fb7a29dd8d156e377d",
-              "startLine": 284,
-              "endLine": 284
+              "startLine": 277,
+              "endLine": 277
             },
             {
-              "start": 28334,
-              "end": 28930,
+              "start": 28051,
+              "end": 28647,
               "sha256": "6e3df476015d6d9234a7ca7181b951119195d47b3b703a4f825bb13957e8afb1",
               "startLine": 305,
               "endLine": 305
@@ -2008,7 +2001,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2032,11 +2025,11 @@
           "symbolOrBranch": "ResizeExample",
           "ranges": [
             {
-              "start": 23974,
-              "end": 24258,
+              "start": 23624,
+              "end": 23908,
               "sha256": "dc638cb7d270d9f2102bbe6653cf87c68bb387823d2211f413e07d528bf53105",
-              "startLine": 272,
-              "endLine": 272
+              "startLine": 265,
+              "endLine": 265
             }
           ]
         },
@@ -2062,7 +2055,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2086,18 +2079,18 @@
           "symbolOrBranch": "SideNavigationExample",
           "ranges": [
             {
-              "start": 9727,
-              "end": 10194,
-              "sha256": "287050139cdb7a4f96567247ccae7a0f23cf39aaa4e30b3fe32b6040dc88def6",
-              "startLine": 158,
-              "endLine": 158
+              "start": 9800,
+              "end": 10247,
+              "sha256": "c7f5fdef42679e9ec35fcbde252e3c959f4f46affd4e1abeac0466c3ac3dd8e8",
+              "startLine": 153,
+              "endLine": 153
             },
             {
-              "start": 10196,
-              "end": 10294,
+              "start": 10249,
+              "end": 10347,
               "sha256": "7e90060b41f6aff6f9661911e44e661952f73d92641b78b63fb84faa8176e320",
-              "startLine": 160,
-              "endLine": 160
+              "startLine": 155,
+              "endLine": 155
             }
           ]
         },
@@ -2123,7 +2116,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2147,18 +2140,18 @@
           "symbolOrBranch": "SkipLinkExample",
           "ranges": [
             {
-              "start": 8565,
-              "end": 8731,
-              "sha256": "63a029a6dfee93ac5171b225de51e02b4eb3fe7a6c6cf06fd763c959bcb77dbf",
-              "startLine": 146,
-              "endLine": 146
+              "start": 8656,
+              "end": 8829,
+              "sha256": "e5f308670b45159201e4f9175d51ac23c712a972da31ddf6cbb9926a9fc60619",
+              "startLine": 141,
+              "endLine": 141
             },
             {
-              "start": 8733,
-              "end": 8991,
+              "start": 8831,
+              "end": 9089,
               "sha256": "ba35eff4690353f308552da6190502c41ffa9a645997d6163a7cda09baaec93c",
-              "startLine": 148,
-              "endLine": 148
+              "startLine": 143,
+              "endLine": 143
             }
           ]
         },
@@ -2184,7 +2177,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2208,11 +2201,11 @@
           "symbolOrBranch": "SnackbarExample",
           "ranges": [
             {
-              "start": 27071,
-              "end": 27768,
-              "sha256": "e59e938b4f475343239401b46fc2580981dd8a1e22f96d8390e382de0fc322b3",
-              "startLine": 298,
-              "endLine": 298
+              "start": 26947,
+              "end": 27652,
+              "sha256": "0b57e1f7da1aba35184fd83f644bfae3e1da07eeb14647e8c7bf78ce406c24fc",
+              "startLine": 299,
+              "endLine": 299
             }
           ]
         },
@@ -2238,7 +2231,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2262,18 +2255,18 @@
           "symbolOrBranch": "SpinnerExample",
           "ranges": [
             {
-              "start": 17863,
-              "end": 18067,
+              "start": 17586,
+              "end": 17790,
               "sha256": "749b8f42df07b149d9cbfef4df24cad6337c99137cc13630e8bd136ffb745a76",
-              "startLine": 238,
-              "endLine": 238
+              "startLine": 229,
+              "endLine": 229
             },
             {
-              "start": 18069,
-              "end": 18331,
-              "sha256": "dbad4475155221b872b35e1cced98cc03f71ae67f567de266d135a5796da2b18",
-              "startLine": 240,
-              "endLine": 240
+              "start": 17792,
+              "end": 18086,
+              "sha256": "8f4b3ddc6d5326bb51b829d2131daf4ac2f10998a3291cbbaf6ed9201df7d778",
+              "startLine": 231,
+              "endLine": 231
             }
           ]
         },
@@ -2299,7 +2292,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2323,18 +2316,18 @@
           "symbolOrBranch": "StepIndicatorExample",
           "ranges": [
             {
-              "start": 17486,
-              "end": 17764,
+              "start": 17209,
+              "end": 17487,
               "sha256": "b86e08822a464bdf2a8cf6a017c64eb19f475a3175d90c700addb1b1f6a78c97",
-              "startLine": 234,
-              "endLine": 234
+              "startLine": 225,
+              "endLine": 225
             },
             {
-              "start": 17766,
-              "end": 17861,
+              "start": 17489,
+              "end": 17584,
               "sha256": "e8fb621ebe6f821c8b055ccb3b33bc49794c1e3bfdd701f1776140974c3dc7ff",
-              "startLine": 236,
-              "endLine": 236
+              "startLine": 227,
+              "endLine": 227
             }
           ]
         },
@@ -2360,7 +2353,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2384,18 +2377,18 @@
           "symbolOrBranch": "StructuredListExample",
           "ranges": [
             {
-              "start": 11348,
-              "end": 11776,
-              "sha256": "5a8a9ccb62e9cf547a2ee59faa1e751bc2c918d8046c55b7ecb4a62b9f1a9e62",
-              "startLine": 168,
-              "endLine": 168
+              "start": 11391,
+              "end": 11809,
+              "sha256": "6ccc8fc933269ef1829d60ebc88635612476ee22d44697996ac9d6aae9ecb368",
+              "startLine": 163,
+              "endLine": 163
             },
             {
-              "start": 11778,
-              "end": 11876,
+              "start": 11811,
+              "end": 11909,
               "sha256": "bac49939f87b66609bee31392bfc7bf8cd6c0e05090c0821e34df1e89767f17d",
-              "startLine": 170,
-              "endLine": 170
+              "startLine": 165,
+              "endLine": 165
             }
           ]
         },
@@ -2421,7 +2414,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2445,22 +2438,22 @@
           "symbolOrBranch": "SwitchExample",
           "ranges": [
             {
-              "start": 17231,
-              "end": 17381,
+              "start": 16954,
+              "end": 17104,
               "sha256": "497f4953b9afa8d905150e7d37762c1bb9b4614eb6918145b669f778cf860a15",
-              "startLine": 230,
-              "endLine": 230
+              "startLine": 221,
+              "endLine": 221
             },
             {
-              "start": 17383,
-              "end": 17484,
+              "start": 17106,
+              "end": 17207,
               "sha256": "c0c54db457e8761e2a2b7b5513055b4da1c077f1adef9e3955adb77491959dea",
-              "startLine": 232,
-              "endLine": 232
+              "startLine": 223,
+              "endLine": 223
             },
             {
-              "start": 28334,
-              "end": 28930,
+              "start": 28051,
+              "end": 28647,
               "sha256": "6e3df476015d6d9234a7ca7181b951119195d47b3b703a4f825bb13957e8afb1",
               "startLine": 305,
               "endLine": 305
@@ -2489,7 +2482,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2513,18 +2506,18 @@
           "symbolOrBranch": "TabBarExample",
           "ranges": [
             {
-              "start": 27770,
-              "end": 28104,
-              "sha256": "2d6998d7534ec1a718e33a27dbf7f831bb8305600ae0eaa0735e02e5aa7ab3b0",
-              "startLine": 300,
-              "endLine": 300
+              "start": 27654,
+              "end": 27973,
+              "sha256": "807e494afdf39e200c919a4ba6f43f5de61aa4769e030639c08294b76911a790",
+              "startLine": 301,
+              "endLine": 301
             },
             {
-              "start": 28106,
-              "end": 28180,
+              "start": 27975,
+              "end": 28049,
               "sha256": "7ec00bf31e18a8a44000563f9600d0225f689076b081c287bca46dcb20ac8eb2",
-              "startLine": 302,
-              "endLine": 302
+              "startLine": 303,
+              "endLine": 303
             }
           ]
         },
@@ -2550,7 +2543,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2574,18 +2567,18 @@
           "symbolOrBranch": "TableExample",
           "ranges": [
             {
-              "start": 14403,
-              "end": 14733,
-              "sha256": "51f95f8e83c767ff9bcdb30d24f64a463f6fbf573c56282aad0292f68c891935",
-              "startLine": 198,
-              "endLine": 198
+              "start": 14022,
+              "end": 14381,
+              "sha256": "81e29391e4d51bfb66958b6e15f0896339b1d0a3af288c15dda9aa4bd638ba39",
+              "startLine": 189,
+              "endLine": 189
             },
             {
-              "start": 14735,
-              "end": 14806,
+              "start": 14383,
+              "end": 14454,
               "sha256": "3d806cbcec13574d4adcaca6c727037552f475acdc4a790d80533f0de033cfd4",
-              "startLine": 200,
-              "endLine": 200
+              "startLine": 191,
+              "endLine": 191
             }
           ]
         },
@@ -2611,7 +2604,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2635,11 +2628,11 @@
           "symbolOrBranch": "TabsExample",
           "ranges": [
             {
-              "start": 5505,
-              "end": 5697,
-              "sha256": "d4836ccec0f4320d886cec4efa5bcc8a3dd0f14a87875e81ca43101d695ff41b",
-              "startLine": 124,
-              "endLine": 124
+              "start": 5135,
+              "end": 5317,
+              "sha256": "d7fe9113ec602a336c814abfacf66699bc8f322d2212e37d1320abd7b479bb05",
+              "startLine": 119,
+              "endLine": 119
             }
           ]
         },
@@ -2665,7 +2658,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2689,18 +2682,18 @@
           "symbolOrBranch": "TagExample",
           "ranges": [
             {
-              "start": 16758,
-              "end": 16935,
-              "sha256": "ba20e021eb1f150cadf2d7409d919c36020a26e607922c887cfe653ba2e5dc9a",
-              "startLine": 226,
-              "endLine": 226
+              "start": 16539,
+              "end": 16658,
+              "sha256": "94edc86218aaf5be4481e13ba7b5950ad5ab7150c5e668586c711c537e7ebe54",
+              "startLine": 217,
+              "endLine": 217
             },
             {
-              "start": 16937,
-              "end": 17229,
+              "start": 16660,
+              "end": 16952,
               "sha256": "372bd787d03b5f58237dc4146fdf4b8e8cbc344f627c5a139d8c0de113ac9794",
-              "startLine": 228,
-              "endLine": 228
+              "startLine": 219,
+              "endLine": 219
             }
           ]
         },
@@ -2726,7 +2719,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2740,7 +2733,7 @@
       "status": "playable",
       "acceptanceId": "text-input-default",
       "classification": "interactive",
-      "minHeight": 318,
+      "minHeight": 333,
       "layout": "inline",
       "sources": [
         {
@@ -2750,22 +2743,22 @@
           "symbolOrBranch": "TextInputExample",
           "ranges": [
             {
-              "start": 22321,
-              "end": 22549,
+              "start": 22234,
+              "end": 22462,
               "sha256": "3df7bbe429541197906f7d6672dbcabe7f8f8b5825cf0651fa92ced0002485de",
-              "startLine": 264,
-              "endLine": 264
+              "startLine": 257,
+              "endLine": 257
             },
             {
-              "start": 22551,
-              "end": 22881,
-              "sha256": "65bd578ccbcd5cd8f208105e3f6dcac16d2cbc99cfa3f1be5cf78feb93789e51",
-              "startLine": 266,
-              "endLine": 266
+              "start": 22464,
+              "end": 22808,
+              "sha256": "5bdbdd731be4c592c67e244977e7376b4ddf3a5a7bdabf97662cc73ccdbe065c",
+              "startLine": 259,
+              "endLine": 259
             },
             {
-              "start": 28334,
-              "end": 28930,
+              "start": 28051,
+              "end": 28647,
               "sha256": "6e3df476015d6d9234a7ca7181b951119195d47b3b703a4f825bb13957e8afb1",
               "startLine": 305,
               "endLine": 305
@@ -2794,7 +2787,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2818,18 +2811,18 @@
           "symbolOrBranch": "TextListExample",
           "ranges": [
             {
-              "start": 14808,
-              "end": 15008,
-              "sha256": "9108096ff3ef9234bb96f664f3b5977487662a12a4b6caabfa458b7bbc6e76cf",
-              "startLine": 202,
-              "endLine": 202
+              "start": 14456,
+              "end": 14638,
+              "sha256": "0746de9ced9b59ccec2cada3d13b1254b8c3e3b982acc01329d10c857f8ab0ea",
+              "startLine": 193,
+              "endLine": 193
             },
             {
-              "start": 15010,
-              "end": 15090,
+              "start": 14640,
+              "end": 14720,
               "sha256": "843d570b19d5eb10430a54a75a906e44e6d228624e47853016b35cb7d8c02b15",
-              "startLine": 204,
-              "endLine": 204
+              "startLine": 195,
+              "endLine": 195
             }
           ]
         },
@@ -2855,7 +2848,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2879,22 +2872,22 @@
           "symbolOrBranch": "TextareaExample",
           "ranges": [
             {
-              "start": 22043,
-              "end": 22210,
+              "start": 21956,
+              "end": 22123,
               "sha256": "f1774c9d2b9424a5b97d716e8e4bcd2d60880dfdc3f54eab69ad16ac7af1ccf9",
-              "startLine": 260,
-              "endLine": 260
+              "startLine": 253,
+              "endLine": 253
             },
             {
-              "start": 22212,
-              "end": 22319,
+              "start": 22125,
+              "end": 22232,
               "sha256": "10d3d47adb040c4dc73ef19a983129ef0e281bf8e8c2c0def141140ac48bdd90",
-              "startLine": 262,
-              "endLine": 262
+              "startLine": 255,
+              "endLine": 255
             },
             {
-              "start": 28334,
-              "end": 28930,
+              "start": 28051,
+              "end": 28647,
               "sha256": "6e3df476015d6d9234a7ca7181b951119195d47b3b703a4f825bb13957e8afb1",
               "startLine": 305,
               "endLine": 305
@@ -2923,7 +2916,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2947,11 +2940,11 @@
           "symbolOrBranch": "ToastExample",
           "ranges": [
             {
-              "start": 26542,
-              "end": 27069,
+              "start": 26418,
+              "end": 26945,
               "sha256": "e5871aaea53cd689535c10605bb7f87067e96baa1af7bc1c2f57728252a3daa4",
-              "startLine": 296,
-              "endLine": 296
+              "startLine": 297,
+              "endLine": 297
             }
           ]
         },
@@ -2977,7 +2970,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -3001,18 +2994,18 @@
           "symbolOrBranch": "TooltipExample",
           "ranges": [
             {
-              "start": 21242,
-              "end": 21508,
+              "start": 21135,
+              "end": 21401,
               "sha256": "b6231cbab136ada21a44a7832a8a0f5798f95c3ac082cee9af72d73351cc318e",
-              "startLine": 254,
-              "endLine": 254
+              "startLine": 247,
+              "endLine": 247
             },
             {
-              "start": 21510,
-              "end": 21587,
+              "start": 21403,
+              "end": 21480,
               "sha256": "b2518ef4dd4cbe58c8751459044fb25a99705f81fa8fee49425b399b369650e5",
-              "startLine": 256,
-              "endLine": 256
+              "startLine": 249,
+              "endLine": 249
             }
           ]
         },
@@ -3038,7 +3031,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -3062,11 +3055,11 @@
           "symbolOrBranch": "TTSExample",
           "ranges": [
             {
-              "start": 21589,
-              "end": 22041,
-              "sha256": "f2c146d67f9022cabf9c54ad65852729c1ba8bb19f96855f44d4b4d91b338e5d",
-              "startLine": 258,
-              "endLine": 258
+              "start": 21482,
+              "end": 21954,
+              "sha256": "fa97eb9218d70aa99b643bf307d782afb1a168ebecae42db35721319f12cee18",
+              "startLine": 251,
+              "endLine": 251
             }
           ]
         },
@@ -3092,7 +3085,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -3116,18 +3109,25 @@
           "symbolOrBranch": "TutorialPanelExample",
           "ranges": [
             {
-              "start": 18511,
-              "end": 19072,
+              "start": 18418,
+              "end": 18979,
               "sha256": "72d89ca531f8f8dc8616ccd5ac5b47cb9b0a4824ba7ff96ae4ca8aa1f9c9bc3c",
-              "startLine": 244,
-              "endLine": 244
+              "startLine": 235,
+              "endLine": 235
             },
             {
-              "start": 19074,
-              "end": 20224,
-              "sha256": "3a1bded3f32efc8c8ac8de4dc3d4ae92c92df8de8f21b41dc04b7306c43980c6",
-              "startLine": 246,
-              "endLine": 246
+              "start": 18981,
+              "end": 19149,
+              "sha256": "136f1234c6fc5a1955043073c18f7927071dfdc745ac1f238c4f0d778d7be6ac",
+              "startLine": 237,
+              "endLine": 237
+            },
+            {
+              "start": 19151,
+              "end": 20080,
+              "sha256": "1a0272154338976fe2a154e40f0741f832de402693bcd65c7fc61b1c8bbf4aae",
+              "startLine": 239,
+              "endLine": 239
             }
           ]
         },
@@ -3153,7 +3153,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -3177,18 +3177,18 @@
           "symbolOrBranch": "VisuallyHiddenExample",
           "ranges": [
             {
-              "start": 24691,
-              "end": 24858,
+              "start": 24389,
+              "end": 24556,
               "sha256": "89e5251d9940a5c3771b8ce7d767f927c9eff0914543d481623575bf93219755",
-              "startLine": 278,
-              "endLine": 278
+              "startLine": 271,
+              "endLine": 271
             },
             {
-              "start": 24860,
-              "end": 25057,
+              "start": 24558,
+              "end": 24755,
               "sha256": "22cd55302525542028b21a3a23702e6d514ff40dd488a52b40e4be1de23b762b",
-              "startLine": 280,
-              "endLine": 280
+              "startLine": 273,
+              "endLine": 273
             }
           ]
         },
@@ -3214,7 +3214,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -3259,7 +3259,7 @@
           "symbolOrBranch": "App"
         },
         {
-          "path": "apps/fixture-react/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"

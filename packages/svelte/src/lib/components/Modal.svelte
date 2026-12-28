@@ -59,4 +59,4 @@ const key = (event: KeyboardEvent) => modalDialogKeydown(dialog, event, () => re
  </dialog>
 </div>
 {/if}
-<style>dialog::backdrop{background:rgb(0 0 0 / .5)}dialog{margin:0;}</style>
+<style>dialog::backdrop{background:var(--krds-light-color-background-dim)}dialog{margin:0;}</style>

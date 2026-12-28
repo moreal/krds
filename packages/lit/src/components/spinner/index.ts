@@ -1,7 +1,8 @@
-import { html } from 'lit';
+import { css, html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { KrdsElement } from '../base.js';
 export class Spinner extends KrdsElement {
+    static override styles = [...KrdsElement.styles, css`:host{display:inline-flex}`];
     static override properties = { pending: { type: Boolean }, value: { type: Number }, completionMessage: { type: String, attribute: 'completion-message' }, size: { type: String } };
     declare pending: boolean;
     declare value: number | undefined;

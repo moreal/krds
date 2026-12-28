@@ -29,7 +29,7 @@ export class Header extends KrdsElement {
     private mobile = new ValueState<boolean>();
     private media?: MediaQueryList;
     readonly surface = new SurfaceController(this, { open: () => this.narrow && this.committedMobile, modal: () => true, onClose: () => this.showMobile(false), preferredReturn: () => this.shadowRoot?.getElementById(this.mobileTriggerId) ?? null });
-    constructor() { super(); this.utilityItems = []; this.mainNavigation = []; this.actionLayout = 'horizontal'; this.sticky = false; this.currentId = ''; this.mobileTriggerId = 'header-mobile-trigger'; this.mobileTriggerLabel = '전체 메뉴'; this.navigationLabel = '메인 메뉴'; this.utilitiesOpen = false; this.narrow = false; }
+    constructor() { super(); this.utilityItems = []; this.mainNavigation = []; this.actionLayout = 'horizontal'; this.sticky = false; this.currentId = ''; this.mobileTriggerId = 'header-mobile-trigger'; this.mobileTriggerLabel = '메뉴'; this.navigationLabel = '메인 메뉴'; this.utilitiesOpen = false; this.narrow = false; }
     get committedMobile() { return this.mobile.read(this.mobileOpen, this.defaultMobileOpen, () => false); }
     private showMobile(open: boolean) { if (open === this.committedMobile) return; this.mobile.set(open); this.emit('mobile-open-change', { open }); this.requestUpdate(); }
     private resize = () => { this.narrow = this.media?.matches ?? false; };
@@ -42,13 +42,13 @@ export class Header extends KrdsElement {
         return html`<header data-krds-component="header" data-krds-part="root" data-krds-state=${this.sticky ? 'sticky' : ''} part="root" data-krds-action-layout=${this.actionLayout}>
           <a data-krds-component="header" data-krds-part="identity" data-krds-state="" part="identity" href=${this.home.href} aria-label=${this.home.label}><img src=${this.home.logo.src} alt=${this.home.logo.alt}></a>
           <div data-krds-component="header" data-krds-part="utilities" data-krds-state="" part="utilities">
-            ${collapsed ? html`<button data-krds-component="header" data-krds-part="utility-trigger" data-krds-state=${this.utilitiesOpen ? 'expanded' : 'collapsed'} part="utility-trigger" type="button" aria-expanded=${this.utilitiesOpen} aria-controls="utilities" @click=${() => { this.utilitiesOpen = !this.utilitiesOpen; }}>보조 메뉴</button>` : ''}
+            ${collapsed ? html`<button data-krds-component="header" data-krds-part="utility-trigger" data-krds-state=${this.utilitiesOpen ? 'expanded' : 'collapsed'} part="utility-trigger" type="button" aria-expanded=${this.utilitiesOpen} aria-controls="utilities" @click=${() => { this.utilitiesOpen = !this.utilitiesOpen; }}>유틸리티 메뉴</button>` : ''}
             <ul id="utilities" ?hidden=${collapsed && !this.utilitiesOpen}>${this.utilityItems.map(item => html`<li><a href=${item.href}>${item.label}</a></li>`)}</ul>
           </div>
           <div data-krds-component="header" data-krds-part="actions" data-krds-state="" part="actions">${this.search ? html`<button data-krds-component="header" data-krds-part="search" data-krds-state="" part="search" type="button" @click=${() => { this.search?.onRequest(); this.emit('search-request', {}); }}>${this.search.label}</button>` : ''}
             ${this.mainNavigation.length ? html`<button data-krds-component="header" data-krds-part="mobile-trigger" data-krds-state=${this.committedMobile ? 'expanded' : 'collapsed'} part="mobile-trigger" id=${this.mobileTriggerId} type="button" ?hidden=${!this.narrow} aria-controls=${ifDefined(this.narrow ? 'header-mobile-navigation' : undefined)} aria-expanded=${this.committedMobile} @click=${() => this.showMobile(!this.committedMobile)}>${this.mobileTriggerLabel}</button>` : ''}
           </div>
-          ${this.mainNavigation.length ? html`<div data-krds-component="header" data-krds-part="navigation" data-krds-state="" part="navigation">${this.narrow ? html`<dialog id="header-mobile-navigation" aria-label=${this.navigationLabel} tabindex="-1"><button type="button" @click=${() => this.showMobile(false)}>메뉴 닫기</button>${this.menu()}</dialog>` : this.menu()}</div>` : ''}
+          ${this.mainNavigation.length ? html`<div data-krds-component="header" data-krds-part="navigation" data-krds-state="" part="navigation">${this.narrow ? html`<dialog data-krds-component="main-menu" data-krds-part="mobile-content" data-krds-state=${this.committedMobile ? 'mobile-open' : ''} id="header-mobile-navigation" aria-label=${this.navigationLabel} tabindex="-1"><button data-krds-component="main-menu" data-krds-part="close" data-krds-state="" type="button" @click=${() => this.showMobile(false)}>메뉴 닫기</button>${this.menu()}</dialog>` : this.menu()}</div>` : ''}
         </header>`;
     }
 }

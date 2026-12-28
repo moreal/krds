@@ -145,8 +145,10 @@ export class DateInput extends KrdsElement {
         event.preventDefault();
         this.commit();
     } };
-    private groupBlur = () => { queueMicrotask(() => { if (!this.popup && !this.renderRoot.contains(this.shadowRoot?.activeElement ?? null))
-        this.commit(); }); };
+    private groupBlur = (event: FocusEvent) => {
+        if (this.popup || this.renderRoot.contains(event.relatedTarget as Node | null)) return;
+        this.commit();
+    };
     private accept = (event: CustomEvent<{
         value: DateValue;
     }>) => { event.stopPropagation(); const next = event.detail.value; if (!equal(next, this.committedValue)) {

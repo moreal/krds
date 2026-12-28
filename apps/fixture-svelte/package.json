@@ -12,7 +12,7 @@
     "siheom": "node ../../tools/yarn.mjs test:siheom --framework svelte",
     "siheom:local": "vitest run --config vitest.config.ts",
     "docs-preview:local": "vite build --config vite.docs-preview.config.ts",
-    "test:docs-preview": "node src/docs-preview/browser-test.mjs && node src/docs-preview/isolation.mjs"
+    "test:docs-preview": "node ../../tools/docs-previews/native-acceptance.mjs svelte && node src/docs-preview/isolation.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
