@@ -10,8 +10,7 @@
       "executor": "nx:run-commands",
       "options": {
         "command": "node tools/build.mjs"
-      },
-      "cache": false
+      }
     },
     "typecheck": {
       "executor": "nx:run-commands",
