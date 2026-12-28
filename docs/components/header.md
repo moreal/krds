@@ -18,10 +18,7 @@ title: 'Header'
 
 ## 알아 둘 점 {#notes}
 
-- 화면이 좁으면 메뉴 막대 대신 메뉴 열기 버튼과 메뉴 레이어를 보여 줍니다. 레이어 안의 펼침과 초점 이동은 메인 메뉴와 같습니다.
-- `mobileOpen`을 넘기면 제어 방식으로 동작하므로 `onMobileOpenChange`에서 값을 갱신해야 레이어가 열리고 닫힙니다. `mobileOpen`과 `defaultMobileOpen`은 함께 쓰지 않습니다.
-- `sticky`로 고정할 때 공식 배너는 고정 영역에 넣지 않습니다. 헤더가 두 줄을 넘으면 아래로 스크롤할 때 숨기고 위로 스크롤할 때 다시 보여 주는 것이 좋은데, 이 동작은 앱에서 따로 구현합니다.
-- 검색어 입력 폼은 헤더에 들어 있지 않습니다. 검색 화면이나 레이어는 앱에서 따로 만듭니다.
+- 헤더가 두 줄을 넘으면 아래로 스크롤할 때 숨기는 것이 좋습니다. 이 동작은 앱에서 따로 구현합니다.
 
 ## 접근성 {#accessibility}
 
@@ -56,7 +53,7 @@ title: 'Header'
 | `search` | `{label: string; onRequest: () => void}` | — | 넘기면 검색 버튼을 표시합니다. `label`이 버튼 이름이 되고, 누르면 `onRequest`가 한 번 불립니다. 검색 화면이나 레이어를 여는 일은 `onRequest`에서 처리합니다. |
 | `mainNavigation` **필수** | `readonly NavigationItem[]` | — | 메인 메뉴에 표시할 항목 목록입니다. 항목마다 `id`, `label`을 넘기고 `children`으로 하위 메뉴를 둡니다. |
 | `actionLayout` | `'vertical' \| 'horizontal'` | `"horizontal"` | 아이콘 버튼과 레이블의 배치입니다. `vertical`은 아이콘 아래에, `horizontal`은 아이콘 옆에 레이블을 둡니다. |
-| `sticky` | `boolean` | `false` | `true`면 스크롤해도 헤더를 화면 위쪽에 고정합니다. |
+| `sticky` | `boolean` | `false` | `true`면 스크롤해도 헤더를 화면 위쪽에 고정합니다. 공식 배너는 고정 영역에 넣지 않습니다. |
 
 속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 

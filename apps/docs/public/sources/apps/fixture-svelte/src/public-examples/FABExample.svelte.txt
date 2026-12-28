@@ -3,8 +3,7 @@ import FAB from '@unofficial-krds/svelte/fab';
 import type { FABProps } from '@unofficial-krds/svelte';
 const props: FABProps = {
   "label": "새 신청",
-  "icon": "plus",
-  "defaultExpanded": false
+  "icon": "plus"
 };
 </script>
 <section data-example="fab"><FAB {...props}/></section>

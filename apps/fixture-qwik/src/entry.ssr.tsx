@@ -20,9 +20,15 @@ export async function render(options: {
     catalog?: {componentId:string;caseId:string};
     pattern?:{patternId:string;caseId?:string;search?:string};
 } = {}) {
-    return renderToString(<><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Qwik native production fixture</title></head><body>{options.configuration === 'date-range-null' ? <DateInput mode="range" defaultValue={null} label="Invalid configuration"/> :
-            options.configuration === 'calendar-range-null' ? <Calendar mode="range" defaultValue={null} label="Invalid configuration"/> :
-                options.configuration === 'date-partial-range' ? <DateInput mode="range" defaultValue={{ start: '2024-02-29', end: null }} label="Invalid configuration"/> :
+    return renderToString(<><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Qwik native production fixture</title></head><body>{options.configuration === 'date-range-null' ?
+            // @ts-expect-error
+            <DateInput mode="range" defaultValue={null} label="Invalid configuration"/> :
+            options.configuration === 'calendar-range-null' ?
+                // @ts-expect-error
+                <Calendar mode="range" defaultValue={null} label="Invalid configuration"/> :
+                options.configuration === 'date-partial-range' ?
+                    // @ts-expect-error
+                    <DateInput mode="range" defaultValue={{ start: '2024-02-29', end: null }} label="Invalid configuration"/> :
                     options.configuration === 'calendar-reference' ? <Calendar label="Invalid configuration" referenceDate="2023-02-29"/> :
                         options.configuration === 'select-duplicate' ? <NativeSelect label="Invalid configuration" options={[{ value: 'x', label: 'One' }, { value: 'x', label: 'Two' }]}/> :
                             options.configuration === 'tabs-value' ? <Tabs label="Invalid configuration" value="missing" items={[{ value: 'first', label: 'First', content: 'First' }]}/> :

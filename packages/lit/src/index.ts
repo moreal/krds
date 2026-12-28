@@ -5,6 +5,7 @@ export { Modal } from './components/modal/index.js';
 export { Tabs, type TabItem } from './components/tabs/index.js';
 export { Calendar } from './components/calendar/index.js';
 export { DateInput, type DateInputTranslations } from './components/date-input/index.js';
+export type { DateRangeValue } from '@unofficial-krds/contracts';
 export type { DateValue, CalendarTranslations } from './components/calendar/model.js';
 export { ZagController, type MachineBridge } from './controllers/zag-controller.js';
 export { FormControlController } from './controllers/form-control-controller.js';

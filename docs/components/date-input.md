@@ -19,14 +19,6 @@ title: 'Date input'
 
 - '5일 이내', '1일 후'처럼 기준일로부터의 상대적인 날짜를 받을 때는 쓰지 않습니다. `TextInput`으로 직접 입력받거나 `NativeSelect`로 고를 수 있는 날짜 선택지를 줍니다.
 
-## 알아 둘 점 {#notes}
-
-- 입력한 글자는 `Enter`를 누르거나 초점이 컴포넌트 밖으로 나갈 때 확정됩니다. `range`에서 두 입력란 사이를 오갈 때는 확정하지 않습니다.
-- 형식이 틀리거나 `min`, `max`를 벗어난 날짜는 입력란에 그대로 남고 오류를 표시합니다. 이전에 확정된 값은 유지됩니다. 슬래시나 공백이 섞인 날짜를 고쳐 주거나 범위 안으로 끌어오지 않습니다.
-- 달력에서 고른 날짜는 `확인`을 눌러야 반영됩니다. 취소하거나 `Esc`로 닫으면 원래 값이 남습니다.
-- 폼에는 확정된 값을 `YYYY-MM-DD` 문자열로 제출합니다. 비어 있으면 빈 문자열을 보냅니다. 잘못된 입력이 남아 있으면 제출을 막고 해당 입력란으로 초점을 옮깁니다.
-- 폼을 초기화하면 직접 제어하지 않는 값은 초기값으로 돌아가고, `value`로 제어하는 값은 그대로 유지됩니다. 열려 있던 달력은 닫힙니다.
-
 ## 접근성 {#accessibility}
 
 - 입력란은 `label`과 연결되고, `range`에서는 `fieldset`과 `legend` 아래에 `시작일`, `종료일` 이름을 가진 입력란 두 개가 놓입니다.
@@ -49,11 +41,11 @@ title: 'Date input'
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
 | `mode` | `'single' \| 'range'` | `"single"` | `single`은 날짜 하나, `range`는 시작일과 종료일 두 입력란을 표시합니다. 처음 렌더링한 뒤에는 바꿀 수 없습니다. |
-| `value` | `string \| null \| DateRangeValue` | — | 값을 직접 제어할 때 넘깁니다. `single`에서는 `YYYY-MM-DD` 문자열 또는 `null`, `range`에서는 `{start, end}`입니다. 범위는 둘 다 비어 있거나 둘 다 채워져 있어야 합니다. |
+| `value` | `string \| null \| DateRangeValue` | — | 값을 직접 제어할 때 넘깁니다. `single`에서는 `YYYY-MM-DD` 문자열 또는 `null`, `range`에서는 `{start, end}`입니다. |
 | `defaultValue` | `string \| null \| DateRangeValue` | `null`, `range`에서는 `{ start: null, end: null }` | 직접 제어하지 않을 때의 초기값입니다. 형태는 `value`와 같습니다. |
-| `onValueChange` | `(details: ValueChangeDetails<string \| null>) => void \| (details: ValueChangeDetails<DateRangeValue>) => void` | — | 올바른 날짜가 확정되어 값이 바뀔 때 한 번 불리며 `{value}`를 받습니다. 입력 중이거나 잘못된 날짜일 때는 불리지 않습니다. |
+| `onValueChange` | `(details: ValueChangeDetails<string \| null>) => void \| (details: ValueChangeDetails<DateRangeValue>) => void` | — | 날짜가 확정되어 값이 바뀔 때 한 번 불리며 `{value}`를 받습니다. `Enter`를 누르거나, 초점이 컴포넌트 밖으로 나가거나, 달력에서 확인을 누르면 확정됩니다. 잘못된 날짜일 때는 불리지 않습니다. |
 | `id` | `string` | 자동 생성 | 입력 요소의 `id`입니다. `range`에서는 종료일 입력란에 `-end`가 붙습니다. 생략하면 자동으로 만듭니다. |
-| `name` | `string` | — | 폼 제출에 쓰는 필드 이름입니다. `range`에서는 `name.start`와 `name.end` 두 이름으로 제출합니다. |
+| `name` | `string` | — | 폼 제출에 쓰는 필드 이름입니다. `range`에서는 `name.start`와 `name.end` 두 이름으로 제출합니다. 값은 `YYYY-MM-DD` 문자열이며, 비어 있으면 빈 문자열입니다. |
 | `form` | `string` | — | 입력란을 연결할 `form` 요소의 `id`입니다. |
 | `returnFocusId` | `string` | — | 달력을 닫을 때 달력 버튼이 사라지고 없으면 대신 초점을 받을 요소의 `id`입니다. |
 | `autocomplete` | `JSX.InputHTMLAttributes<HTMLInputElement>['autocomplete']` | — | 입력란의 `autocomplete` 속성으로 전달합니다. |

@@ -40,9 +40,9 @@ export interface ComposingSurface {
     ownsHeading: boolean;
     reportDismissCause: (reason: ModalDismissReason) => void;
 }
-export interface ModalSurfaceProps extends ModalProps {
+export type ModalSurfaceProps = ModalProps & {
     surface?: ComposingSurface;
-}
+};
 export function ModalSurface(props: ModalSurfaceProps) {
     const rest = omit(props, 'surface', 'title', 'titleId', 'description', 'descriptionId', 'children', 'actions', 'open', 'defaultOpen', 'onOpenChange', 'closeOnOutsideClick', 'showCloseButton', 'initialFocusId', 'returnFocusId', 'closeLabel', 'locale', 'id', 'ref');
     const environment = useKrdsEnvironment();

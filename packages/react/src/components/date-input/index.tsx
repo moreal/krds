@@ -1,12 +1,15 @@
 import { useControlledMode } from '../../use-controlled-mode.js';
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
-import { assertDateModeUnchanged, parseIsoDate } from '@unofficial-krds/contracts';
+import { assertDateModeUnchanged, dateRange, parseIsoDate, type DateRangeValue, type DateSelection } from '@unofficial-krds/contracts';
 import { useKrdsEnvironment, type KrdsLocale } from '../../providers/index.js';
 import { Calendar, type CalendarTranslations } from '../calendar/index.js';
-import { clone, configuration, dictionary, empty, equal, notify, pair, text, validate, type DateModeProps, type DateValue } from '../calendar/model.js';
+import { clone, configuration, dictionary, empty, equal, notify, pair, text, validate, type DateValue } from '../calendar/model.js';
 export interface DateInputTranslations { startLabel: string; endLabel: string; formatHint: string; openCalendar: string; calendarTitle: string; requiredError: string; formatError: string; incompleteRangeError: string; orderError: string; minError: string; maxError: string; }
-export type DateInputProps = DateModeProps & { label: ReactNode; id?: string; name?: string; required?: boolean; disabled?: boolean; form?: string; autoComplete?: string; min?: string; max?: string; referenceDate?: string; today?: string; locale?: KrdsLocale; translations?: Partial<DateInputTranslations>; calendarTranslations?: Partial<CalendarTranslations>; withCalendar?: boolean; hint?: ReactNode; error?: ReactNode; invalid?: boolean; };
+export type DateInputProps = DateSelection & (
+  | { withCalendar?: true; referenceDate?: string; today?: string; calendarTranslations?: Partial<CalendarTranslations> }
+  | { withCalendar: false; referenceDate?: never; today?: never; calendarTranslations?: never }
+) & { label: ReactNode; id?: string; name?: string; required?: boolean; disabled?: boolean; form?: string; autoComplete?: string; min?: string; max?: string; locale?: KrdsLocale; translations?: Partial<DateInputTranslations>; hint?: ReactNode; error?: ReactNode; invalid?: boolean; };
 function translations(locale: KrdsLocale, overrides?: Partial<DateInputTranslations>) {
   const en = locale === 'en-US';
   return dictionary({ startLabel: en ? 'Start date' : '시작일', endLabel: en ? 'End date' : '종료일', formatHint: en ? 'Enter YYYY-MM-DD, for example 2024-02-29' : 'YYYY-MM-DD 형식으로 입력하세요. 예: 2024-02-29', openCalendar: en ? 'Open calendar' : '달력 열기', calendarTitle: en ? 'Choose date' : '날짜 선택', requiredError: en ? 'Enter a date' : '날짜를 입력하세요', formatError: en ? 'Enter a valid date in YYYY-MM-DD format' : 'YYYY-MM-DD 형식의 올바른 날짜를 입력하세요', incompleteRangeError: en ? 'Enter both start and end dates' : '시작일과 종료일을 모두 입력하세요', orderError: en ? 'End date must not precede start date' : '종료일은 시작일보다 빠를 수 없습니다', minError: en ? 'Enter a date on or after {min}' : '{min} 이후 날짜를 입력하세요 (당일 포함)', maxError: en ? 'Enter a date on or before {max}' : '{max} 이전 날짜를 입력하세요 (당일 포함)' }, overrides);
@@ -35,7 +38,7 @@ export function DateInput(props: DateInputProps) {
     const dates = range ? [start, end] : [start];
     if (dates.some(date => date && date < bounds.min)) return { value: committed, error: text(t.minError, { min: bounds.min }) };
     if (dates.some(date => date && date > bounds.max)) return { value: committed, error: text(t.maxError, { max: bounds.max }) };
-    return { value: range ? { start: start || null, end: end || null } : start || null, error: '' };
+    return { value: range ? dateRange(start, end) : start || null, error: '' };
   }
   const validity = (values: [string, string]) => { const result = validation(values); for (const input of inputs.current) input?.setCustomValidity(composing.current ? '' : result.error); return result; };
   const replace = (value: DateValue) => {
@@ -116,7 +119,7 @@ export function DateInput(props: DateInputProps) {
     onCompositionEnd={event => { composing.current = false; const next = [...raw.current] as [string, string]; next[index] = event.currentTarget.value; raw.current = next; setDraft(next); }}
     onInvalid={() => { if (!composing.current) setError(validation(raw.current).error); }}
     onKeyDown={event => { if (event.key === 'Enter' && !composing.current && !event.nativeEvent.isComposing && event.keyCode !== 229) { event.preventDefault(); commit(); } }} />;
-  const dateMode = range ? { mode: 'range' as const, value: committed as { start: string | null; end: string | null } } : { mode: 'single' as const, value: committed as string | null };
+  const dateMode = range ? { mode: 'range' as const, value: committed as DateRangeValue } : { mode: 'single' as const, value: committed as string | null };
   return <Root {...attrs('root', token)} ref={root} dir={env.direction} lang={locale} disabled={range ? props.disabled : undefined} onBlur={event => { if (composing.current || open) return; const next = event.relatedTarget as Node | null; if (!next || !root.current?.contains(next)) commit(); }}>
     {range ? <legend {...attrs('label')} id={`${id}-label`}>{props.label}</legend> : <label {...attrs('label')} htmlFor={`${id}-0`}>{props.label}</label>}
     {range && <label {...attrs('label')} htmlFor={`${id}-0`}>{t.startLabel}</label>}{field(0)}

@@ -16,11 +16,6 @@ title: 'Text list'
 - 목록은 3수준 이내로 구성합니다.
 - 같은 수준의 항목은 어투를 통일합니다. 서술식 항목의 마지막 문장에는 종결 부호를 쓰고, 개조식에서는 생략할 수 있습니다.
 
-## 알아 둘 점 {#notes}
-
-- 줄이 바뀐 텍스트는 글머리 기호 아래가 아니라 같은 항목의 첫 줄 텍스트에 맞춰 정렬합니다.
-- 화면이 좁아지거나 글자를 확대해도 수준별 들여쓰기를 유지합니다.
-
 ## 접근성 {#accessibility}
 
 - 순서 없는 목록은 `ul`, 순서 있는 목록은 `ol`로 표시해 화면 낭독기가 목록과 항목 수를 알려 줍니다.
@@ -32,8 +27,8 @@ title: 'Text list'
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
 | `ordered` | `boolean` | `false` | `true`로 두면 번호가 붙는 순서 있는 목록(`ol`)으로 표시합니다. |
-| `marker` | `'dot' \| 'dash' \| 'hollow'` | `"dot"` | 순서 없는 목록의 글머리 기호 모양입니다. `dot`, `dash`, `hollow` 중 하나이며 순서 있는 목록에서는 쓰이지 않습니다. |
-| `items` **필수** | `readonly TextListItem[]` | — | 목록 항목입니다. 항목마다 `id`와 `content`를 주고, `children`에 하위 항목을 넣으면 중첩 목록이 됩니다. 3수준을 넘게 중첩하면 오류가 납니다. |
+| `marker` | `'dot' \| 'dash' \| 'hollow'` | `"dot"` | 순서 없는 목록의 글머리 기호 모양입니다. |
+| `items` **필수** | `readonly TextListItem[]` | — | 목록 항목입니다. 항목마다 `id`와 `content`를 주고, `children`에 하위 항목을 넣으면 중첩 목록이 됩니다. 3수준까지 중첩할 수 있습니다. |
 
 속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
 
@@ -43,7 +38,19 @@ title: 'Text list'
 export interface TextListItem {
     id: string;
     content: string;
-    children?: readonly TextListItem[];
+    children?: readonly NestedTextListItem[];
+}
+
+export interface NestedTextListItem {
+    id: string;
+    content: string;
+    children?: readonly DeepestTextListItem[];
+}
+
+export interface DeepestTextListItem {
+    id: string;
+    content: string;
+    children?: never;
 }
 ```
 

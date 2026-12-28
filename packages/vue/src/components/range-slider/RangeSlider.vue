@@ -3,9 +3,8 @@ import { controlContract } from '../control';
 import { computed, nextTick, ref, useId, watchEffect } from 'vue';
 import type { RangeSliderContract } from '@unofficial-krds/contracts';
 import { useOwned, useNativeReset } from '../catalog-state';
-const p = defineProps<RangeSliderContract & {
+const p = defineProps<RangeSliderContract & ({ modelValue?: never; } | { modelValue?: number; value?: never; defaultValue?: never; }) & {
     form?: string;
-    modelValue?: number;
 }>();
 controlContract(() => ({ value: p.value, modelValue: p.modelValue, defaultValue: p.defaultValue }));
 const emit = defineEmits<{

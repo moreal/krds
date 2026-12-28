@@ -2,8 +2,8 @@
 import {controlOwnership} from './control-ownership.svelte.js';
 const generatedId = $props.id();
 import { tick, untrack } from 'svelte';
-import { assertDateModeUnchanged, parseIsoDate, formatIsoDate, calendarMonthGrid, addDays, addMonths, weekday, daysInMonth } from '@unofficial-krds/contracts';
-import type { CalendarProps, DateValue } from './types.js';
+import { assertDateModeUnchanged, isCommittableDate, parseIsoDate, type DateDraft, formatIsoDate, calendarMonthGrid, addDays, addMonths, weekday, daysInMonth } from '@unofficial-krds/contracts';
+import type { CalendarProps, DateValue, ValueChangeDetails } from './types.js';
 import { bounds, empty, equal, texts, validateValue, calendarDictionary, template } from './date-utils.js';
 import { context } from './context.js';
 const provider = context();
@@ -12,7 +12,7 @@ const ownership=controlOwnership(()=>value,untrack(()=>defaultValue),'Calendar')
 const initialMode = untrack(() => mode);
 let local = $state<DateValue>(untrack(() => defaultValue ?? empty(mode)));
 let committed = $derived(ownership.read() === undefined ? local : value!);
-let tentative = $state<DateValue>(untrack(() => committed));
+let tentative = $state<DateDraft>(untrack(() => committed));
 let view = $state(untrack(() => referenceDate));
 let root = $state<HTMLElement>()!;
 let t = $derived(calendarDictionary(locale ?? provider.locale ?? 'ko-KR', translations));
@@ -149,13 +149,13 @@ let valid = $derived.by(() => {
     }
 });
 async function confirm() {
-    if (disabled || !valid)
-        return;
     const next = typeof tentative === 'object' && tentative !== null ? { ...tentative } : tentative;
+    if (disabled || !valid || !isCommittableDate(next))
+        return;
     if (!equal(next, committed)) {
         if (value === undefined)
             local = next;
-        onValueChange?.({ value: next });
+        (onValueChange as ((details: ValueChangeDetails<DateValue>) => void) | undefined)?.({ value: next });
     }
     onConfirm?.({ value: next });
     await tick();

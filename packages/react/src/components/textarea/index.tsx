@@ -1,11 +1,11 @@
 import { useId, useRef, useState } from 'react';
 import type { TextareaContract } from '@unofficial-krds/contracts';
 import { part, useValue, useFormReset, described } from '../../catalog-utils.js';
-export interface TextareaProps extends TextareaContract {
+export type TextareaProps = TextareaContract & {
     placeholder?: string;
     help?: string;
     error?: string;
-}
+};
 export function Textarea({ value, defaultValue, onValueChange, label, id: provided, name, required, disabled, readOnly, rows = 5, maxLength, invalid, helpId, errorId, placeholder, help, error }: TextareaProps) {
     const generated = useId();
     const id = provided ?? generated;

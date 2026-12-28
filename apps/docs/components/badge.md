@@ -18,10 +18,6 @@ title: 'Badge'
 
 - 누를 수 있는 요소로 쓰지 않습니다. 선택하거나 지울 수 있어야 하면 `Tag`를 씁니다.
 
-## 알아 둘 점 {#notes}
-
-- 레이블은 줄바꿈되거나 잘리지 않으므로, 좁은 화면에서도 들어갈 만큼 짧은 문구를 넘깁니다.
-
 ## 접근성 {#accessibility}
 
 - 배지는 초점을 받지 않고 버튼이나 링크 역할도 갖지 않습니다.
@@ -33,7 +29,7 @@ title: 'Badge'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `label` **필수** | `string` | — | 배지에 표시할 텍스트입니다. 항상 보입니다. |
+| `label` **필수** | `string` | — | 배지에 표시할 텍스트입니다. 항상 보입니다. 줄바꿈되지 않으므로 짧게 씁니다. |
 | `appearance` | `'outline' \| 'filled' \| 'pastel'` | `"outline"` | 컨테이너 모양입니다. `outline`은 윤곽선, `filled`는 채운 배경, `pastel`은 옅은 배경입니다. |
 | `tone` | `'secondary' \| 'gray' \| 'point' \| 'danger' \| 'warning' \| 'success' \| 'information' \| 'disabled'` | `"secondary"` | 색으로 전달할 의미입니다. 위험에는 `danger`, 경고에는 `warning`처럼 일반적인 색 의미에 맞춰 고릅니다. `disabled`는 표시용 색일 뿐 무언가를 비활성화하지 않습니다. |
 | `size` | `Size` | `"medium"` | 크기입니다. `small`, `medium`, `large` 중에서 고릅니다. |

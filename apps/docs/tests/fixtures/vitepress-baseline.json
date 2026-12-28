@@ -25,7 +25,6 @@
       "headingIds": [
         "accessible-multimedia",
         "usage",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -39,7 +38,6 @@
         "accordion",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -52,7 +50,6 @@
       "headingIds": [
         "back-button",
         "usage",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -66,7 +63,6 @@
         "badge",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "props",
         "styling",
@@ -79,7 +75,6 @@
         "bottom-sheet",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -93,7 +88,6 @@
         "breadcrumb",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -135,7 +129,6 @@
         "carousel",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -149,7 +142,6 @@
         "checkbox",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -162,7 +154,6 @@
       "headingIds": [
         "coach-mark",
         "usage",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -176,7 +167,6 @@
         "contextual-help",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -204,7 +194,6 @@
         "date-input",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -218,7 +207,6 @@
         "disclosure",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -297,7 +285,6 @@
         "help-panel",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -310,7 +297,6 @@
       "headingIds": [
         "identifier",
         "usage",
-        "notes",
         "accessibility",
         "props",
         "styling",
@@ -369,7 +355,6 @@
         "link",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -382,7 +367,6 @@
       "headingIds": [
         "main-menu",
         "usage",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -395,7 +379,6 @@
       "headingIds": [
         "masthead",
         "usage",
-        "notes",
         "accessibility",
         "props",
         "styling",
@@ -408,7 +391,6 @@
         "modal",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -436,7 +418,6 @@
         "pagination",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -450,7 +431,6 @@
         "quantity-toggle",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -464,7 +444,6 @@
         "radio-button",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -478,7 +457,6 @@
         "range-slider",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -491,7 +469,6 @@
       "headingIds": [
         "resize",
         "usage",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -547,7 +524,6 @@
         "spinner",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "props",
         "styling",
@@ -559,7 +535,6 @@
       "headingIds": [
         "step-indicator",
         "usage",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -586,7 +561,6 @@
         "toggle-switch",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -614,7 +588,6 @@
         "table",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -628,7 +601,6 @@
         "tab",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -656,7 +628,6 @@
         "text-input",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -669,7 +640,6 @@
       "headingIds": [
         "text-list",
         "usage",
-        "notes",
         "accessibility",
         "props",
         "styling",
@@ -682,7 +652,6 @@
         "textarea",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -709,7 +678,6 @@
         "tooltip",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -737,7 +705,6 @@
         "tutorial-panel",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "keyboard",
         "props",
@@ -751,7 +718,6 @@
         "visually-hidden",
         "usage",
         "when-not-to-use",
-        "notes",
         "accessibility",
         "props",
         "styling",
@@ -2044,7 +2010,7 @@
       "outputPath": "sources/apps/fixture-svelte/src/public-examples/FABExample.svelte.txt",
       "bytes": 288,
       "sha256": "e314203f36096c3967d2042ebbe6058fd851c19f254335f4cbfaba484fb85b63",
-      "kind": "historical"
+      "kind": "current-input"
     },
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/FaviconExample.svelte",
@@ -2058,7 +2024,7 @@
       "outputPath": "sources/apps/fixture-svelte/src/public-examples/FileUploadExample.svelte.txt",
       "bytes": 439,
       "sha256": "376cdb52498118c9fb8535791fc0495323166d85340001c6030b3e274c16675f",
-      "kind": "historical"
+      "kind": "current-input"
     },
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/FooterExample.svelte",
@@ -2261,7 +2227,7 @@
       "outputPath": "sources/apps/fixture-svelte/src/public-examples/TagExample.svelte.txt",
       "bytes": 443,
       "sha256": "cb5cec51e7a40e3cdbae894e39328a017ee61d18c2ba38b3b2e1af4108844f03",
-      "kind": "historical"
+      "kind": "current-input"
     },
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/TextInputExample.svelte",
@@ -2324,7 +2290,7 @@
       "outputPath": "sources/apps/fixture-vue/src/ConsumerExample.vue.txt",
       "bytes": 1035,
       "sha256": "c7c607e17cf50712e67b7d213ae574127363098d5d41e27b5f1a9ba23af01d36",
-      "kind": "historical"
+      "kind": "current-input"
     },
     {
       "sourcePath": "apps/fixture-vue/src/PublicCatalogExamples.vue",
@@ -4011,7 +3977,7 @@
       "outputPath": "sources/packages/react/examples/catalog.tsx.txt",
       "bytes": 22526,
       "sha256": "c632e819c3668069d082757708e3a0e371dbe894be820c3e68cda26346d10536",
-      "kind": "historical"
+      "kind": "current-input"
     },
     {
       "sourcePath": "packages/react/package.json",

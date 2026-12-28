@@ -21,9 +21,6 @@ title: 'Button'
 ## 알아 둘 점 {#notes}
 
 - `name`, `value`, `form`, `aria-label` 등 `button` 요소의 기본 속성을 그대로 넘길 수 있습니다.
-- `type`이 `submit`이면 폼의 입력 값 확인을 거쳐 제출하며, `name`과 `value`가 있으면 제출 값에 포함됩니다.
-- 로딩 상태나 중복 클릭 방지는 들어 있지 않습니다. 요청 중에는 직접 `disabled`를 켭니다.
-- 눌린 상태가 유지되는 토글 버튼으로는 쓸 수 없습니다.
 
 ## 접근성 {#accessibility}
 

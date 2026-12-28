@@ -3,7 +3,7 @@ import type { JSX } from '@solidjs/web';
 import type { ContextualHelpContract } from '@unofficial-krds/contracts';
 import { owned, stateValue, ignoredKey, restore, focusSelector, usable } from '../../internal/catalog';
 import { anchoredPosition } from '../../internal/position';
-export interface ContextualHelpProps extends ContextualHelpContract {children?:JSX.Element;}
+export type ContextualHelpProps = ContextualHelpContract & {children?:JSX.Element;};
 export function ContextualHelp(props:ContextualHelpProps){
  const uid=createUniqueId();const open=stateValue(()=>props.open,()=>props.defaultOpen,()=>false,open=>props.onOpenChange?.({open}));
  let root!:HTMLDivElement,trigger!:HTMLButtonElement;const [surface,setSurface]=createSignal<HTMLElement>();let returnPending=false;let pointerClose=false;let generation=0;let returnTimer:ReturnType<typeof setTimeout>|undefined;

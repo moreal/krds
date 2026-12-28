@@ -22,8 +22,7 @@ title: 'Critical alerts'
 
 ## 알아 둘 점 {#notes}
 
-- 닫기나 접기 버튼이 없습니다. 게시를 끝내려면 컴포넌트를 렌더링하지 않습니다.
-- 문구는 두 줄까지만 보이고 넘치는 부분은 줄임표로 잘립니다. 좁은 화면에서도 잘리지 않도록 짧게 씁니다.
+- 닫기 버튼이 없습니다. 게시를 끝내려면 컴포넌트를 렌더링하지 않습니다.
 
 ## 접근성 {#accessibility}
 
@@ -45,7 +44,7 @@ title: 'Critical alerts'
 | --- | --- | --- | --- |
 | `urgency` **필수** | `'high' \| 'medium' \| 'low'` | — | 긴급도입니다. `high`는 재난·재해나 예고 없는 장애, `medium`은 이용 중단 사전 예고, `low`는 이용에 큰 영향은 없지만 알아야 하는 상황에 씁니다. 긴급도에 따라 레이블의 강조 색이 달라집니다. |
 | `label` **필수** | `string` | — | 긴급도를 알려 주는 보이는 레이블입니다. 색 없이도 공지의 종류를 구분할 수 있게 합니다. |
-| `message` **필수** | `string` | — | 공지 내용입니다. |
+| `message` **필수** | `string` | — | 공지 내용입니다. 두 줄을 넘으면 줄임표로 잘리므로 짧게 씁니다. |
 | `details` | `LinkData & {destinationTitle: string}` | — | 공지와 직접 관련된 상세 화면으로 가는 링크입니다. `href`, `label`과 함께 목적지 문서 제목인 `destinationTitle`을 넘깁니다. |
 
 속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).

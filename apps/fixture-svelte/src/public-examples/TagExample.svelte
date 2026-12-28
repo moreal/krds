@@ -14,8 +14,7 @@ const props: TagProps = {
       "href": "/local/busan"
     }
   ],
-  "mode": "static",
-  "selectedIds": []
+  "mode": "static"
 };
 </script>
 <section data-example="tag"><Tag {...props}/></section>

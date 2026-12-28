@@ -1,7 +1,7 @@
 import type { Snippet } from 'svelte';
 import type { HTMLButtonAttributes, HTMLInputAttributes } from 'svelte/elements';
 export type { DateRangeValue, SelectOption, ValueChangeDetails, OpenChangeDetails } from '@unofficial-krds/contracts';
-import type { DateRangeValue, SelectOption, ValueChangeDetails, OpenChangeDetails } from '@unofficial-krds/contracts';
+import type { AccessibleName, ControlledOpen, ControlledValue, DateRangeValue, DateSelection, SelectOption, ValueChangeDetails } from '@unofficial-krds/contracts';
 export type Locale = 'ko-KR' | 'en-US';
 export type DateValue = string | null | DateRangeValue;
 export interface ButtonProps extends HTMLButtonAttributes {
@@ -10,13 +10,12 @@ export interface ButtonProps extends HTMLButtonAttributes {
     size?: 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge';
     children?: Snippet;
 }
-export interface NativeSelectProps {
-    options: SelectOption[];
-    value?: string;
-    defaultValue?: string;
-    onValueChange?: (details: ValueChangeDetails<string>) => void;
-    id?: string;
+export type NativeSelectProps = ControlledValue<string> & AccessibleName<string> & {
     label?: string;
+    'aria-label'?: string;
+    'aria-labelledby'?: string;
+    options: SelectOption[];
+    id?: string;
     hint?: string;
     error?: string;
     name?: string;
@@ -25,9 +24,7 @@ export interface NativeSelectProps {
     disabled?: boolean;
     invalid?: boolean;
     size?: 'small' | 'medium' | 'large';
-    'aria-label'?: string;
-    'aria-labelledby'?: string;
-}
+};
 export interface ModalTriggerContext {
     open: (event?: Event) => void;
     expanded: boolean;
@@ -36,13 +33,10 @@ export interface ModalTriggerContext {
 export interface ModalContentContext {
     close: () => void;
 }
-export interface ModalProps {
+export type ModalProps = ControlledOpen & {
     trigger?: Snippet<[
         ModalTriggerContext
     ]>;
-    open?: boolean;
-    defaultOpen?: boolean;
-    onOpenChange?: (details: OpenChangeDetails) => void;
     title: string;
     /** Id of the element naming the dialog; defaults to the Modal's own title. */
     titleId?: string;
@@ -62,7 +56,7 @@ export interface ModalProps {
     initialFocusId?: string;
     returnFocusId?: string;
     locale?: Locale;
-}
+};
 export interface TabItem {
     value: string;
     label: string;
@@ -70,18 +64,15 @@ export interface TabItem {
     panel?: Snippet;
     content?: string;
 }
-export interface TabsProps {
-    items: TabItem[];
-    value?: string;
-    defaultValue?: string;
-    onValueChange?: (details: ValueChangeDetails<string>) => void;
-    activationMode?: 'manual' | 'automatic';
-    orientation?: 'horizontal' | 'vertical';
+export type TabsProps = ControlledValue<string> & AccessibleName<string> & {
     label?: string;
     'aria-label'?: string;
     'aria-labelledby'?: string;
+    items: TabItem[];
+    activationMode?: 'manual' | 'automatic';
+    orientation?: 'horizontal' | 'vertical';
     id?: string;
-}
+};
 export interface CalendarTranslations {
     previousMonth: string;
     nextMonth: string;
@@ -113,29 +104,28 @@ export interface DateInputTranslations {
     minError: string;
     maxError: string;
 }
-export interface DateBaseProps {
-    mode?: 'single' | 'range';
-    value?: DateValue;
-    defaultValue?: DateValue;
+export type DateBaseProps = DateSelection & {
     min?: string;
     max?: string;
     disabled?: boolean;
     locale?: Locale;
-    referenceDate?: string;
-    today?: string;
-    onValueChange?: (details: ValueChangeDetails<DateValue>) => void;
-}
-export interface CalendarProps extends DateBaseProps {
+};
+export type CalendarProps = DateBaseProps & AccessibleName<string> & {
     label?: string;
     'aria-label'?: string;
     'aria-labelledby'?: string;
+    referenceDate?: string;
+    today?: string;
     translations?: Partial<CalendarTranslations>;
     required?: boolean;
     onConfirm?: (details: ValueChangeDetails<DateValue>) => void;
     onCancel?: () => void;
     id?: string;
-}
-export interface DateInputProps extends DateBaseProps {
+};
+export type DateInputProps = DateBaseProps & (
+    | { withCalendar?: true; referenceDate?: string; today?: string; }
+    | { withCalendar: false; referenceDate?: never; today?: never; }
+) & {
     id?: string;
     name?: string;
     form?: string;
@@ -145,6 +135,5 @@ export interface DateInputProps extends DateBaseProps {
     error?: string;
     invalid?: boolean;
     autocomplete?: HTMLInputAttributes['autocomplete'];
-    withCalendar?: boolean;
     translations?: Partial<DateInputTranslations>;
-}
+};

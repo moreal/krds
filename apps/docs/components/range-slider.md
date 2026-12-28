@@ -19,12 +19,6 @@ title: 'Range slider'
 - 정확한 수치나 단위를 입력받아야 하면 쓰지 않습니다.
 - 켜기/끄기나 낮음/보통/높음처럼 몇 개 중 하나를 빠르게 고르는 경우에는 쓰지 않습니다.
 
-## 알아 둘 점 {#notes}
-
-- `name`을 주면 현재 값이 폼과 함께 제출됩니다.
-- 폼을 초기화하면 처음 값으로 돌아갑니다. 이때 `onValueChange`는 불리지 않습니다.
-- `value`로 직접 제어할 때 `onValueChange`에서 값을 갱신하지 않으면 핸들과 표시 값은 원래 값으로 되돌아갑니다.
-
 ## 접근성 {#accessibility}
 
 - 실제 `input[type=range]`를 쓰므로 드래그하지 않고도 키보드나 트랙 클릭으로 값을 바꿀 수 있습니다.
@@ -44,7 +38,7 @@ title: 'Range slider'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `value` | `number` | — | 현재 값을 직접 제어합니다. `defaultValue`와 함께 쓸 수 없습니다. |
+| `value` | `number` | — | 현재 값을 직접 제어합니다. `onValueChange`에서 받은 값으로 갱신해야 합니다. |
 | `defaultValue` | `number` | `min` 값 | 직접 제어하지 않을 때 처음 값입니다. |
 | `onValueChange` | `(detail: ValueChangeDetails<number>) => void` | — | 드래그, 트랙 클릭, 키보드로 값이 바뀔 때마다 `{value}`를 받아 불립니다. 드래그하는 동안에는 값이 바뀔 때마다 여러 번 불리고, 손을 뗄 때 따로 불리지는 않습니다. |
 | `id` | `string` | 자동 생성 | 슬라이더 입력의 `id`입니다. 주지 않으면 자동으로 만들어 레이블과 연결합니다. |

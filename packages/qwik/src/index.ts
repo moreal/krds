@@ -11,6 +11,7 @@ export type { CalendarProps, CalendarTranslations } from './components/calendar'
 export { DateInput } from './components/date-input';
 export type { DateInputProps, DateInputTranslations } from './components/date-input';
 export type { DateValue, Locale } from './internal/behavior';
+export type { DateRangeValue } from '@unofficial-krds/contracts';
 export { KrdsProvider } from './providers';
 export type { KrdsEnvironment, KrdsProviderProps } from './providers';
 export { Disclosure } from './components/disclosure';

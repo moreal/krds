@@ -1,15 +1,15 @@
 import { component$, useSignal } from '@builder.io/qwik';
-import { DateInput, Tabs, type DateValue } from '@unofficial-krds/qwik';
+import { DateInput, Tabs, type DateRangeValue } from '@unofficial-krds/qwik';
 import '@unofficial-krds/styles/reset.css';
 import '@unofficial-krds/styles/all.css';
 
 export default component$(() => {
-    const value = useSignal<DateValue>('2024-02-29');
+    const value = useSignal<string | null>('2024-02-29');
     const requests = useSignal(0);
     const pending = useSignal(0);
     const accept = useSignal(false);
     const tabRequests = useSignal(0);
-    const rangeValue = useSignal<DateValue>({ start: '2024-02-12', end: '2024-02-18' });
+    const rangeValue = useSignal<DateRangeValue>({ start: '2024-02-12', end: '2024-02-18' });
     const rangeRequests = useSignal(0);
     return <main>
         <h1>Qwik fix round 1</h1>

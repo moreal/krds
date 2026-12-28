@@ -21,12 +21,6 @@ title: 'Modal'
 - 여러 단계로 이어지는 절차나 복잡한 흐름은 모달 안에서 진행하지 않고 별도 화면으로 구성합니다.
 - 필수 항목 누락처럼 개별 입력 항목의 오류·성공·경고 메시지는 모달이 아니라 해당 입력 옆에 인라인 텍스트로 보여 줍니다.
 
-## 알아 둘 점 {#notes}
-
-- `open`을 주면 열림 상태를 직접 관리해야 합니다. `onOpenChange`에서 `open`을 `false`로 바꾸지 않으면 모달은 열린 채로 남습니다.
-- 열려 있는 동안 뒤쪽 페이지는 스크롤되지 않습니다. 화면이 작으면 모달 안에서 내용을 스크롤합니다.
-- 모달 위에 모달을 열면 맨 위 모달만 `Esc`와 바깥 클릭에 반응합니다.
-
 ## 접근성 {#accessibility}
 
 - `role="dialog"`와 `aria-modal="true"`를 주고, 보이는 제목을 대화상자의 이름으로 연결합니다.
@@ -53,7 +47,7 @@ title: 'Modal'
 | `descriptionId` | `string` | — | 설명 요소의 `id`입니다. 주지 않으면 자동으로 만듭니다. |
 | `children` | `JSX.Element` | — | 모달의 본문입니다. |
 | `actions` | `JSX.Element` | — | 본문 아래에 두는 동작 버튼 영역입니다. |
-| `open` | `boolean` | — | 열림 상태를 직접 제어합니다. `onOpenChange`에서 받은 값으로 갱신합니다. `defaultOpen`과 함께 쓸 수 없습니다. |
+| `open` | `boolean` | — | 열림 상태를 직접 제어합니다. `onOpenChange`에서 받은 값으로 갱신합니다. |
 | `defaultOpen` | `boolean` | `false` | 직접 제어하지 않을 때 처음 열림 상태입니다. |
 | `onOpenChange` | `(details: OpenChangeDetails) => void` | — | 닫기 버튼, `Esc`, 바깥 클릭으로 사용자가 닫으려 할 때 `{open: false}`를 받아 불립니다. `open`을 바깥에서 바꾸는 것으로는 불리지 않습니다. |
 | `closeOnOutsideClick` | `boolean` | `false` | `true`이면 모달 바깥 배경을 눌렀을 때 닫습니다. 배경에서 누르기 시작해 배경에서 뗀 경우에만 닫으므로, 안에서 시작한 드래그로는 닫히지 않습니다. |

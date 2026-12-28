@@ -77,7 +77,7 @@ test('controlled date rejection restores parent; prop changes emit nothing; popu
 
 test('calendar range sorts click endpoints, rejects partial Confirm and supports additive keyboard without events', async () => {
   const events: unknown[] = [];
-  render(<Calendar mode="range" referenceDate="2024-02-15" min="2024-02-01" max="2024-03-31" onValueChange={detail => events.push(detail)} />);
+  render(<Calendar aria-label="Visit" mode="range" referenceDate="2024-02-15" min="2024-02-01" max="2024-03-31" onValueChange={detail => events.push(detail)} />);
   const first = screen.getByRole('button', { name: '2024년 2월 20일 화요일' }); await userEvent.click(first); expect(screen.getByRole('button', { name: '확인' })).toBeDisabled();
   await userEvent.click(screen.getByRole('button', { name: '2024년 2월 12일 월요일' })); await userEvent.click(screen.getByRole('button', { name: '확인' })); expect(events).toEqual([{ value: { start: '2024-02-12', end: '2024-02-20' } }]);
   first.focus(); await userEvent.keyboard('{ArrowRight}'); expect(document.activeElement).toHaveAttribute('data-date', '2024-02-21'); expect(events).toHaveLength(1);
@@ -137,10 +137,10 @@ test('a controlled parent accepting a pending date may submit the fresh canonica
 
 test('calendar month/year keyboard movement clamps focus without selecting and year edges leave empty cells', async () => {
   const events: unknown[] = [];
-  const mounted = render(<Calendar defaultValue="2024-01-31" onValueChange={detail => events.push(detail)} />);
+  const mounted = render(<Calendar aria-label="Visit" defaultValue="2024-01-31" onValueChange={detail => events.push(detail)} />);
   const date = screen.getByRole('button', { name: /2024년 1월 31일 수요일/ }); date.focus(); await userEvent.keyboard('{PageDown}'); expect(document.activeElement).toHaveAttribute('data-date', '2024-02-29');
   await userEvent.keyboard('{Shift>}{PageDown}{/Shift}'); expect(document.activeElement).toHaveAttribute('data-date', '2025-02-28'); expect(events).toEqual([]); mounted.unmount();
-  render(<Calendar referenceDate="9999-12-31" />); expect(document.querySelectorAll('tbody td')).toHaveLength(42); expect(screen.getByRole('button', { name: '다음 달' })).toBeDisabled(); expect([...document.querySelectorAll('[data-date]')].every(node => /^\d{4}-\d{2}-\d{2}$/.test(node.getAttribute('data-date')!))).toBe(true);
+  render(<Calendar aria-label="Visit" referenceDate="9999-12-31" />); expect(document.querySelectorAll('tbody td')).toHaveLength(42); expect(screen.getByRole('button', { name: '다음 달' })).toBeDisabled(); expect([...document.querySelectorAll('[data-date]')].every(node => /^\d{4}-\d{2}-\d{2}$/.test(node.getAttribute('data-date')!))).toBe(true);
 });
 
 test('repeated StrictMode mounts clean document listeners and preserve existing inert state', async () => {
@@ -238,8 +238,8 @@ test.each(['single', 'range'] as const)('review1 Calendar cannot confirm a %s dr
   const changes: unknown[] = [];
   const confirms: unknown[] = [];
   const calendar = (min?: string) => mode === 'single'
-    ? <Calendar value={null} min={min} referenceDate="2024-02-15" onValueChange={detail => changes.push(detail)} onConfirm={detail => confirms.push(detail)} />
-    : <Calendar mode="range" value={{ start: null, end: null }} min={min} referenceDate="2024-02-15" onValueChange={detail => changes.push(detail)} onConfirm={detail => confirms.push(detail)} />;
+    ? <Calendar aria-label="Visit" value={null} min={min} referenceDate="2024-02-15" onValueChange={detail => changes.push(detail)} onConfirm={detail => confirms.push(detail)} />
+    : <Calendar aria-label="Visit" mode="range" value={{ start: null, end: null }} min={min} referenceDate="2024-02-15" onValueChange={detail => changes.push(detail)} onConfirm={detail => confirms.push(detail)} />;
   const mounted = render(calendar());
   await userEvent.click(screen.getByRole('button', { name: '2024년 2월 10일 토요일' }));
   if (mode === 'range') await userEvent.click(screen.getByRole('button', { name: '2024년 2월 20일 화요일' }));
@@ -279,30 +279,35 @@ const reviewOwnershipCases = [
     name: 'NativeSelect',
     controlled: () => <NativeSelect label="Ownership" value="" options={[{ value: '', label: 'Empty' }]} />,
     uncontrolled: () => <NativeSelect label="Ownership" options={[{ value: '', label: 'Empty' }]} />,
+    // @ts-expect-error
     conflict: () => <NativeSelect label="Ownership" value="" defaultValue="" options={[{ value: '', label: 'Empty' }]} />,
   },
   {
     name: 'Tabs',
     controlled: () => <Tabs aria-label="Ownership" value="" items={[]} />,
     uncontrolled: () => <Tabs aria-label="Ownership" items={[]} />,
+    // @ts-expect-error
     conflict: () => <Tabs aria-label="Ownership" value="" defaultValue="" items={[]} />,
   },
   {
     name: 'Calendar',
-    controlled: () => <Calendar value={null} />,
-    uncontrolled: () => <Calendar />,
-    conflict: () => <Calendar value={null} defaultValue={null} />,
+    controlled: () => <Calendar aria-label="Visit" value={null} />,
+    uncontrolled: () => <Calendar aria-label="Visit" />,
+    // @ts-expect-error
+    conflict: () => <Calendar aria-label="Visit" value={null} defaultValue={null} />,
   },
   {
     name: 'DateInput',
     controlled: () => <DateInput label="Ownership" value={null} />,
     uncontrolled: () => <DateInput label="Ownership" />,
+    // @ts-expect-error
     conflict: () => <DateInput label="Ownership" value={null} defaultValue={null} />,
   },
   {
     name: 'Modal',
     controlled: () => <Modal title="Ownership" open={false} />,
     uncontrolled: () => <Modal title="Ownership" />,
+    // @ts-expect-error
     conflict: () => <Modal title="Ownership" open={false} defaultOpen={false} />,
   },
 ];

@@ -16,13 +16,6 @@ title: 'Step indicator'
 - 정해진 순서대로만 진행해야 하면 `sequential`을, 단계를 건너뛰거나 자유로운 순서로 오갈 수 있으면 `adaptive`를 씁니다.
 - 선택 단계는 가능하면 필수 단계 뒤에 두고, '건너뛰기'처럼 분명한 레이블의 건너뛰기 수단을 함께 제공합니다.
 
-## 알아 둘 점 {#notes}
-
-- 각 단계의 `status`와 다음 단계로 넘어갈 수 있는지는 쓰는 쪽에서 정해 `steps`로 넘깁니다. 단계를 누르는 것만으로 그 단계의 입력이 끝난 것으로 처리되지는 않습니다.
-- 화면이 좁으면 단계 레이블을 숨기고 '3단계 중 2단계'처럼 전체 단계 수와 현재 단계를 보여 줍니다. 화면 낭독기에는 모든 단계가 그대로 전달됩니다.
-- 좁은 화면에서 이동할 수 있는 단계는 그 단계의 원이 링크나 버튼이 되므로, 초점이 보이지 않는 곳에 놓이지 않습니다.
-- 단계가 3개보다 적거나 7개보다 많으면 오류를 냅니다.
-
 ## 접근성 {#accessibility}
 
 - 단계를 '진행 단계'라는 이름의 순서 있는 목록으로 표시하므로 화면 낭독기가 전체 단계 수와 순서를 전달합니다.
@@ -41,7 +34,7 @@ title: 'Step indicator'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `steps` **필수** | `readonly {id: string; label: string; status: 'pending' \| 'current' \| 'complete'; href?: string; optional?: boolean}[]` | — | 단계 목록입니다. 각 단계의 `status`로 `pending`, `current`, `complete` 중 하나를 지정합니다. `href`를 주면 `mode`에 따라 그 단계가 링크가 되고, `optional`은 건너뛸 수 있는 선택 단계임을 나타냅니다. |
+| `steps` **필수** | `readonly {id: string; label: string; status: 'pending' \| 'current' \| 'complete'; href?: string; optional?: boolean}[]` | — | 단계 목록입니다. 각 단계의 `status`로 `pending`, `current`, `complete` 중 하나를 지정합니다. `href`를 주면 `mode`에 따라 그 단계가 링크가 되고, `optional`은 건너뛸 수 있는 선택 단계임을 나타냅니다. 3개에서 7개까지 넘길 수 있고, 벗어나면 오류가 납니다. `status`는 진행 상황에 맞춰 직접 갱신합니다. |
 | `mode` | `'sequential' \| 'adaptive'` | `"sequential"` | `sequential`은 순서대로 진행하는 절차로, `href`가 있는 완료 단계만 링크가 됩니다. `adaptive`는 `href`가 있는 단계라면 상태와 관계없이 링크가 됩니다. |
 | `onStepRequest` | `(detail: {id: string}) => void` | — | 사용자가 링크로 표시된 단계를 누르면 불리고, 그 단계의 `id`를 받습니다. 넘기면 링크의 기본 이동을 막으므로, 단계 이동을 직접 처리할 때만 넘깁니다. |
 

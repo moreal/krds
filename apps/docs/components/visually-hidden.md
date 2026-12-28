@@ -18,12 +18,6 @@ title: 'Visually hidden'
 
 - 간단한 이미지 설명이나 요소의 접근 가능한 이름에는 쓰지 않습니다. 대체 텍스트나 `aria-label` 같은 속성을 씁니다.
 
-## 알아 둘 점 {#notes}
-
-- `span` 요소로 렌더링합니다.
-- `interactive-overlay`로 겹친 입력은 `name`과 `value`, 폼 초기화 동작을 그대로 유지합니다.
-- 화면 크기가 바뀌거나 글자를 확대해도 겹친 컨트롤은 대체 요소와 같은 위치와 크기를 유지합니다.
-
 ## 접근성 {#accessibility}
 
 - 숨긴 텍스트는 `display: none`이나 `visibility: hidden`, 크기 0 없이 감추므로 화면 낭독기가 그대로 읽습니다.
@@ -36,9 +30,9 @@ title: 'Visually hidden'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `id` | `string` | — | 숨긴 요소의 `id`입니다. 다른 요소가 `aria-describedby`나 `aria-labelledby`로 이 텍스트를 참조할 때 씁니다. |
 | `lang` | `string` | — | 숨긴 텍스트의 언어입니다. 주변 콘텐츠와 언어가 다를 때 지정합니다. |
 | `content` | `string` | — | 화면 낭독기에 전달할 텍스트입니다. |
+| `id` | `string` | — | 숨긴 요소의 `id`입니다. 다른 요소가 `aria-describedby`나 `aria-labelledby`로 이 텍스트를 참조할 때 씁니다. |
 | `variant` | `'text' \| 'interactive-overlay' \| 'aria-association'` | `"text"` | 숨기는 방식입니다. `text`는 텍스트를 화면에서만 감추고, `interactive-overlay`는 실제 컨트롤을 눈에 보이는 대체 요소 위에 같은 크기로 투명하게 겹치며, `aria-association`은 다른 요소가 `id`로 참조할 텍스트를 둡니다. |
 
 속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).

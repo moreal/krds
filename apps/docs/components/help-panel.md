@@ -20,13 +20,6 @@ title: 'Help panel'
 - 도움말이 짧다면 `ContextualHelp`를 씁니다.
 - 작업 방법을 단계별로 안내하려면 `TutorialPanel`과 `CoachMark`를 씁니다.
 
-## 알아 둘 점 {#notes}
-
-- 넓은 화면에서는 주제 목록을 보여 주는 패널이 열린 채 시작합니다. 좁은 화면에서는 패널 열기 버튼만 보이고, 열면 모달로 나타나 배경 스크롤이 잠깁니다.
-- 패널 내용은 사용자가 도움말 버튼을 누르거나 패널 안에서 주제를 고를 때만 바뀝니다. 닫았다가 다시 열면 마지막으로 본 주제를 그대로 보여 줍니다.
-- `open`이나 `selectedTopicId`를 넘기면 제어 방식으로 동작하므로 콜백에서 값을 갱신해야 화면이 바뀝니다. 제어 속성과 같은 상태의 `default` 속성은 함께 쓰지 않습니다.
-- 패널을 열고 닫아도 본문에 입력 중이던 값은 그대로 남습니다.
-
 ## 접근성 {#accessibility}
 
 - 패널이 열리면 초점이 패널 자체로 이동하고, 닫히면 패널 열기 버튼으로 돌아갑니다.
@@ -51,7 +44,7 @@ title: 'Help panel'
 | `defaultOpen` | `boolean` | 넓은 화면 `true`, 좁은 화면 `false` | 직접 제어하지 않을 때 패널의 처음 열림 상태입니다. |
 | `onOpenChange` | `(detail: OpenChangeDetails) => void` | — | 사용자가 패널을 열거나 닫으려 할 때 불립니다. 바뀔 상태를 `{open}`으로 받습니다. |
 | `topics` **필수** | `readonly HelpTopic[]` | — | 도움말 주제 목록입니다. 주제마다 `id`, 제목 `title`, 본문 `content`, 관련 링크 `relatedLinks`를 넘깁니다. 주제마다 `title` 뒤에 '도움말'을 붙인 이름의 도움말 버튼이 생깁니다. |
-| `selectedTopicId` | `string \| null` | — | 패널에 표시할 주제의 `id`를 직접 제어합니다. `null`이면 주제 목록을 보여 줍니다. |
+| `selectedTopicId` | `string \| null` | — | 패널에 표시할 주제의 `id`를 직접 제어합니다. `null`이면 주제 목록을 보여 줍니다. `onTopicChange`와 함께 씁니다. |
 | `defaultSelectedTopicId` | `string \| null` | `null` | 직접 제어하지 않을 때 처음 표시할 주제의 `id`입니다. |
 | `onTopicChange` | `(detail: {id: string \| null}) => void` | — | 사용자가 도움말 버튼을 누르거나 패널 안에서 주제를 골라 주제를 바꾸려 할 때 불립니다. 바뀔 주제를 `{id}`로 받고, 주제 목록으로 돌아갈 때는 `id`가 `null`입니다. |
 | `mode` | `'help' \| 'tutorial'` | — | 따라하기 패널과 함께 쓸 때 어느 쪽을 보여 줄지 정합니다. `help` 또는 `tutorial`입니다. |

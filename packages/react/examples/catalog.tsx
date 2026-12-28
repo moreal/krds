@@ -118,7 +118,7 @@ export function ModalExample(){return <Modal title="확인" trigger={<button typ
 
 export function TabsExample(){return <Tabs label="안내" items={[{value:'overview',label:'개요',panel:<p>개요 내용</p>},{value:'details',label:'상세',panel:<p>상세 내용</p>}]}/>;}
 
-export function CalendarExample(){return <Calendar referenceDate="2024-02-15"/>;}
+export function CalendarExample(){return <Calendar label="방문 날짜" referenceDate="2024-02-15"/>;}
 
 export function DateInputExample(){return <DateInput label="방문일" name="visit" referenceDate="2024-02-15"/>;}
 
@@ -204,7 +204,7 @@ const LinkExampleProps = {"href": "/local/application", "label": "신청 안내"
 
 export function LinkExample(){return <Link {...LinkExampleProps}/>;}
 
-const FABExampleProps = {"label": "새 신청", "icon": "plus", "defaultExpanded": false} satisfies FABProps;
+const FABExampleProps = {"label": "새 신청", "icon": "plus"} satisfies FABProps;
 
 export function FABExample(){return <FAB {...FABExampleProps}/>;}
 
@@ -216,7 +216,7 @@ const CheckboxExampleProps = {"label": "이용약관 동의", "name": "consent",
 
 export function CheckboxExample(){return <Checkbox {...CheckboxExampleProps}/>;}
 
-const TagExampleProps = {"items": [{"id": "a", "label": "서울", "href": "/local/seoul"}, {"id": "b", "label": "부산", "href": "/local/busan"}], "mode": "static", "selectedIds": []} satisfies TagProps;
+const TagExampleProps = {"items": [{"id": "a", "label": "서울", "href": "/local/seoul"}, {"id": "b", "label": "부산", "href": "/local/busan"}], "mode": "static"} satisfies TagProps;
 
 export function TagExample(){return <Tag {...TagExampleProps}/>;}
 

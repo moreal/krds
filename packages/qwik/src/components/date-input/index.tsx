@@ -1,25 +1,24 @@
 import { useKrdsEnvironment } from '../../providers';
 import { $, component$, useConstant, sync$, useComputed$, useId, useOnDocument, useSignal, useTask$, useVisibleTask$, type JSXChildren, type QRL } from '@builder.io/qwik';
 import { isServer } from '@builder.io/qwik/build';
-import { assertDateModeUnchanged, type ValueChangeDetails } from '@unofficial-krds/contracts';
-import { attrs, controlMode, copyValue, dateConfig, emptyValue, endpoints, sameValue, states, textFor, validateValue, type DateValue, type Locale } from '../../internal/behavior';
+import { assertDateModeUnchanged, type DateRangeValue, type DateSelection } from '@unofficial-krds/contracts';
+import type { NativeContract } from '../../internal/catalog';
+import { attrs, controlMode, copyValue, dateConfig, emptyValue, endpoints, notifyDate, sameValue, states, textFor, validateValue, type DateValue, type Locale } from '../../internal/behavior';
 import { initializeKeyboardBoundary, preventDateEnter } from '../../internal/event-props';
 import { Calendar, type CalendarTranslations } from '../calendar';
 import { registerModalLayer } from '../../internal/modal-service';
 import { afterRender, restore } from '../../internal/catalog';
 import { dateFields, dateTranslations, draftComposing, editedSince, mirrorValidity, readDraft, sameDraft, validateDraft, type DateInputTranslations, type Validation } from './model';
 export type { DateInputTranslations } from './model';
-export interface DateInputProps {
+export type DateInputProps = NativeContract<DateSelection> & (
+    | { withCalendar?: true; referenceDate?: string; today?: string; returnFocusId?: string; calendarTranslations?: Partial<CalendarTranslations> }
+    | { withCalendar: false; referenceDate?: never; today?: never; returnFocusId?: never; calendarTranslations?: never }
+) & {
     id?: string;
-    mode?: 'single' | 'range';
-    value?: DateValue;
-    defaultValue?: DateValue;
-    onValueChange$?: QRL<(detail: ValueChangeDetails<DateValue>) => void>;
     label: JSXChildren;
     name?: string;
     form?: string;
     autocomplete?: string;
-    returnFocusId?: string;
     hint?: JSXChildren;
     error?: JSXChildren;
     invalid?: boolean;
@@ -29,11 +28,7 @@ export interface DateInputProps {
     max?: string;
     locale?: Locale;
     translations?: Partial<DateInputTranslations>;
-    calendarTranslations?: Partial<CalendarTranslations>;
-    withCalendar?: boolean;
-    referenceDate?: string;
-    today?: string;
-}
+};
 interface CommitOperation {
     id: number;
     revision: number;
@@ -115,7 +110,7 @@ export const DateInput = component$<DateInputProps>((props) => {
         try {
             if (!sameValue(value, committed.value)) {
                 if (!controlled) internal.value = copyValue(value);
-                await props.onValueChange$?.({ value: copyValue(value) });
+                await notifyDate(props, value);
             }
             await afterRender();
             const current = controlled ? props.value! : internal.value;
@@ -240,7 +235,7 @@ export const DateInput = component$<DateInputProps>((props) => {
   {range && <input type="hidden" name={props.name ? `${props.name}.end` : undefined} value={endpoints(committed.value)[1] ?? ''} disabled={props.disabled} {...{ form: props.form }}/>}
   {open.value && <dialog id={`${id}-popup`} aria-modal="true" aria-labelledby={`${id}-popup-title`} tabIndex={-1} {...attrs('date-input', 'popup', 'open')}>
    <h2 id={`${id}-popup-title`}>{t.value.calendarTitle}</h2>
-   <Calendar mode={range ? 'range' : 'single'} value={committed.value} label={t.value.calendarTitle} min={props.min} max={props.max} disabled={props.disabled} required={props.required} locale={props.locale ?? environment.locale} referenceDate={props.referenceDate} today={props.today} translations={{ startLabel: t.value.startLabel, endLabel: t.value.endLabel, ...props.calendarTranslations }} onConfirm$={async ({ value }) => { await commitValue(value); await close(); }} onCancel$={close}/>
+   <Calendar {...(range ? { mode: 'range' as const, value: committed.value as DateRangeValue } : { mode: 'single' as const, value: committed.value as string | null })} label={t.value.calendarTitle} min={props.min} max={props.max} disabled={props.disabled} required={props.required} locale={props.locale ?? environment.locale} referenceDate={props.referenceDate} today={props.today} translations={{ startLabel: t.value.startLabel, endLabel: t.value.endLabel, ...props.calendarTranslations }} onConfirm$={async ({ value }) => { await commitValue(value); await close(); }} onCancel$={close}/>
    <button type="button" onClick$={close}>{(props.locale ?? environment.locale) === 'ko-KR' ? '닫기' : 'Close'}</button>
   </dialog>}
  </>;

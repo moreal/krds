@@ -1,19 +1,16 @@
 import { createSignal, createUniqueId, flush, For, omit, onSettled, Show, untrack } from 'solid-js';
 import { isServer, type JSX } from '@solidjs/web';
-import type { SelectOption, ValueChangeDetails } from '@unofficial-krds/contracts';
+import type { AccessibleName, ControlledValue, SelectOption } from '@unofficial-krds/contracts';
 import { settleThenNotify, validateConfiguration } from '../../internal/catalog';
 
-export interface NativeSelectProps extends Omit<JSX.SelectHTMLAttributes<HTMLSelectElement>, 'children' | 'value' | 'size' | 'multiple'> {
+export type NativeSelectProps = ControlledValue<string> & AccessibleName<JSX.Element> & Omit<JSX.SelectHTMLAttributes<HTMLSelectElement>, 'children' | 'value' | 'size' | 'multiple'> & {
   options: SelectOption[];
-  value?: string;
-  defaultValue?: string;
   label?: JSX.Element;
   hint?: JSX.Element;
   error?: JSX.Element;
   invalid?: boolean;
   size?: 'small' | 'medium' | 'large';
-  onValueChange?: (details: ValueChangeDetails<string>) => void;
-}
+};
 
 export function NativeSelect(props: NativeSelectProps): JSX.Element {
   const native = omit(props, 'options', 'value', 'defaultValue', 'label', 'hint', 'error', 'invalid', 'size', 'id', 'disabled', 'onValueChange', 'onChange', 'ref', 'aria-describedby');

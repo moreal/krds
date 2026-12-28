@@ -1,23 +1,20 @@
 import { useKrdsEnvironment } from '../../providers';
 import { $, component$, useConstant, useComputed$, useId, useOnDocument, useSignal, useTask$, type JSXChildren, type QRL } from '@builder.io/qwik';
-import { assertDateModeUnchanged, calendarMonthGrid, parseIsoDate } from '@unofficial-krds/contracts';
-import type { ValueChangeDetails } from '@unofficial-krds/contracts';
-import { attrs, controlMode, copyValue, dateConfig, emptyValue, endpoints, interpolate, sameValue, validateValue, type DateValue, type Locale } from '../../internal/behavior';
+import { assertDateModeUnchanged, calendarMonthGrid, isCommittableDate, parseIsoDate } from '@unofficial-krds/contracts';
+import type { AccessibleName, DateDraft, DateSelection, ValueChangeDetails } from '@unofficial-krds/contracts';
+import type { NativeContract } from '../../internal/catalog';
+import { attrs, controlMode, copyValue, dateConfig, emptyValue, endpoints, interpolate, notifyDate, sameValue, validateValue, type DateValue, type Locale } from '../../internal/behavior';
 import { initializeKeyboardBoundary, preventCalendarNavigation } from '../../internal/event-props';
 import { afterRender } from '../../internal/catalog';
 import { calendarTranslations, dayName, dayState, initialMonth, monthTarget, navigationTarget, selectedDate, type CalendarTranslations } from './model';
 export type { CalendarTranslations } from './model';
-export interface CalendarProps {
-    id?: string;
-    mode?: 'single' | 'range';
-    value?: DateValue;
-    defaultValue?: DateValue;
-    onValueChange$?: QRL<(details: ValueChangeDetails<DateValue>) => void>;
-    onConfirm$?: QRL<(details: ValueChangeDetails<DateValue>) => void>;
-    onCancel$?: QRL<() => void>;
+export type CalendarProps = NativeContract<DateSelection> & AccessibleName<JSXChildren> & {
     label?: JSXChildren;
     'aria-label'?: string;
     'aria-labelledby'?: string;
+    id?: string;
+    onConfirm$?: QRL<(details: ValueChangeDetails<DateValue>) => void>;
+    onCancel$?: QRL<() => void>;
     min?: string;
     max?: string;
     disabled?: boolean;
@@ -26,7 +23,7 @@ export interface CalendarProps {
     translations?: Partial<CalendarTranslations>;
     referenceDate?: string;
     today?: string;
-}
+};
 export const Calendar = component$<CalendarProps>((props) => {
     const environment = useKrdsEnvironment();
     useOnDocument('qinit', initializeKeyboardBoundary);
@@ -41,7 +38,7 @@ export const Calendar = component$<CalendarProps>((props) => {
         throw new TypeError('Calendar requires a label');
     const config = useComputed$(() => dateConfig(props));
     const initial = copyValue(validateValue(props.value !== undefined ? props.value : (props.defaultValue !== undefined ? props.defaultValue : emptyValue(range)), range, config.value.min, config.value.max));
-    const internal = useSignal<DateValue>(initial), draft = useSignal<DateValue>(copyValue(initial)), month = useSignal(initialMonth(initial, config.value));
+    const internal = useSignal<DateValue>(initial), draft = useSignal<DateDraft>(copyValue(initial)), month = useSignal(initialMonth(initial, config.value));
     const committed = useComputed$(() => validateValue(controlled ? props.value! : internal.value, range, config.value.min, config.value.max));
     const t = useComputed$(() => calendarTranslations(props.locale ?? environment.locale, props.translations));
     useTask$(({ track }) => { const value = track(() => committed.value); draft.value = copyValue(value); month.value = initialMonth(value, config.value); });
@@ -67,13 +64,13 @@ export const Calendar = component$<CalendarProps>((props) => {
     });
     const canConfirm = useComputed$(() => { const [start, end] = endpoints(draft.value); return !props.disabled && (start === null ? !props.required : start >= config.value.min && start <= config.value.max && (!range || end !== null && end >= config.value.min && end <= config.value.max)); });
     const confirm = $(async () => {
-        if (!canConfirm.value)
-            return;
         const value = copyValue(draft.value);
+        if (!canConfirm.value || !isCommittableDate(value))
+            return;
         if (!sameValue(value, committed.value)) {
             if (!controlled)
                 internal.value = copyValue(value);
-            await props.onValueChange$?.({ value: copyValue(value) });
+            await notifyDate(props, value);
         }
         await props.onConfirm$?.({ value: copyValue(value) });
         if (controlled) {

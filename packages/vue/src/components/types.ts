@@ -2,6 +2,13 @@ import type { DateRangeValue, SelectOption, ValueChangeDetails, OpenChangeDetail
 export type { DateRangeValue, SelectOption, ValueChangeDetails, OpenChangeDetails };
 export type DateValue = string | null | DateRangeValue;
 export type DateMode = 'single' | 'range';
+export type DateSelectionProps =
+    | { mode?: 'single'; value?: string | null; modelValue?: never; defaultValue?: never; }
+    | { mode?: 'single'; value?: never; modelValue?: string | null; defaultValue?: never; }
+    | { mode?: 'single'; value?: never; modelValue?: never; defaultValue?: string | null; }
+    | { mode: 'range'; value?: DateRangeValue; modelValue?: never; defaultValue?: never; }
+    | { mode: 'range'; value?: never; modelValue?: DateRangeValue; defaultValue?: never; }
+    | { mode: 'range'; value?: never; modelValue?: never; defaultValue?: DateRangeValue; };
 export interface TabItem {
     value: string;
     label: string;

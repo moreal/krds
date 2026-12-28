@@ -6,7 +6,9 @@ export interface OpenChangeDetails { open: boolean; }
 export interface ValueChangeDetails<T> { value: T; }
 export interface SelectOption { value: string; label: string; disabled?: boolean; }
 export interface DateParts { year: number; month: number; day: number; }
-export interface DateRangeValue { start: string | null; end: string | null; }
+export type DateRangeValue = { start: string; end: string; } | { start: null; end: null; };
+export interface DateRangeDraft { start: string | null; end: string | null; }
+export type DateDraft = string | null | DateRangeDraft;
 export interface ComponentCoverage {
   componentId: string;
   framework: FrameworkId;

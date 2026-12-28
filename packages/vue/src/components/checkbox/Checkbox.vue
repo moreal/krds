@@ -3,9 +3,8 @@ import { controlContract } from '../control';
 import { computed, nextTick, ref, useId, watchEffect } from 'vue';
 import type { CheckboxContract } from '@unofficial-krds/contracts';
 import { useOwned, useNativeReset } from '../catalog-state';
-const p = withDefaults(defineProps<CheckboxContract & {
+const p = withDefaults(defineProps<CheckboxContract & ({ modelValue?: never; } | { modelValue?: boolean; checked?: never; defaultChecked?: never; }) & {
     form?: string;
-    modelValue?: boolean;
 }>(), { checked: undefined, modelValue: undefined, defaultChecked: undefined });
 controlContract(() => ({ value: p.checked, modelValue: p.modelValue, defaultValue: p.defaultChecked }));
 const emit = defineEmits<{

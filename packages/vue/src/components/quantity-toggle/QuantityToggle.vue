@@ -4,9 +4,8 @@ import { validateQuantityConfiguration } from './validation';
 import { computed, nextTick, onUpdated, ref, useId, watchEffect } from 'vue';
 import type { QuantityToggleContract } from '@unofficial-krds/contracts';
 import { useOwned, useNativeReset, type FormMember } from '../catalog-state';
-const p = defineProps<QuantityToggleContract & {
+const p = defineProps<QuantityToggleContract & ({ modelValue?: never; } | { modelValue?: number; value?: never; defaultValue?: never; }) & {
     form?: string;
-    modelValue?: number;
 }>();
 controlContract(() => ({ value: p.value, modelValue: p.modelValue, defaultValue: p.defaultValue }));
 const emit = defineEmits<{

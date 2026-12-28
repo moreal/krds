@@ -2,17 +2,16 @@ import { acquireDocumentLayer, claimLayerEscape } from '../../document-layer.js'
 import { useControlledMode } from '../../use-controlled-mode.js';
 import { useId, useLayoutEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
-import type { OpenChangeDetails } from '@unofficial-krds/contracts';
+import type { ControlledOpen } from '@unofficial-krds/contracts';
 import { useKrdsEnvironment, type KrdsLocale } from '../../providers/index.js';
-export interface ModalProps {
+export type ModalProps = ControlledOpen & {
   locale?: KrdsLocale;
   /** Native popup composition may reuse the modal lifetime with its own public CSS part. */
   contentAttributes?: { 'data-krds-component'?: string; 'data-krds-part'?: string; className?: string; style?: CSSProperties };
-  open?: boolean; defaultOpen?: boolean; onOpenChange?: (details: OpenChangeDetails) => void;
   title: ReactNode; titleId?: string; description?: ReactNode; descriptionId?: string; children?: ReactNode;
   actions?: ReactNode | ((close: () => void) => ReactNode); trigger?: ReactNode; closeOnOutsideClick?: boolean; showCloseButton?: boolean; closeLabel?: string; initialFocusId?: string; returnFocusId?: string; id?: string;
   /** DateInput owns its specialized entry policy while retaining modal trapping and restoration. */ onEntryFocus?: (dialog: HTMLElement) => void;
-}
+};
 const focusableSelector = 'button:not(:disabled),input:not(:disabled):not([type="hidden"]),select:not(:disabled),textarea:not(:disabled),a[href],[tabindex]';
 function usable(element: Element | null): element is HTMLElement {
   return element !== null && 'focus' in element && element.isConnected && !element.closest('[inert],[hidden]') && !element.matches(':disabled,[aria-disabled="true"]') && element.getClientRects().length > 0 && element.ownerDocument.defaultView?.getComputedStyle(element).visibility !== 'hidden';

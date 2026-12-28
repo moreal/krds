@@ -2,9 +2,9 @@
 import {controlOwnership} from './control-ownership.svelte.js';
 const generatedId = $props.id();
 import { tick, flushSync, untrack } from 'svelte';
-import { assertDateModeUnchanged, parseIsoDate } from '@unofficial-krds/contracts';
+import { assertDateModeUnchanged, dateRange, parseIsoDate } from '@unofficial-krds/contracts';
 import Calendar from './Calendar.svelte';
-import type { DateInputProps, DateValue } from './types.js';
+import type { DateInputProps, DateRangeValue, DateValue, ValueChangeDetails } from './types.js';
 import { bounds, empty, equal, texts, validateValue, dateDictionary, template } from './date-utils.js';
 import { context } from './context.js';
 import { focusables, registerModal, restoreFocus, topModal, ancestorChain } from './modal-state.js';
@@ -49,7 +49,7 @@ $effect(() => {
 });
 function validation(): ValidationResult {
     const [a, b] = draft;
-    const next = mode === 'single' ? (a || null) : { start: a || null, end: b || null };
+    const next = mode === 'single' ? (a || null) : dateRange(a, b);
     const result = (fields: FieldErrors): ValidationResult => ({
         value: next,
         error: fields.find(Boolean) ?? '',
@@ -115,7 +115,7 @@ function commit(next?: DateValue) {
         flushSync(() => {
             if (value === undefined)
                 local = result.value;
-            onValueChange?.({ value: result.value });
+            (onValueChange as ((details: ValueChangeDetails<DateValue>) => void) | undefined)?.({ value: result.value });
         });
     }
     draft = texts(committed);
@@ -221,7 +221,7 @@ function popupKey(event: KeyboardEvent) {
 {#snippet field(index:0|1)}<input bind:this={refs[index]} id={index===0?id:`${id}-end`} type="text" inputmode="numeric" {autocomplete} placeholder="YYYY-MM-DD" {form} {required} {disabled} value={draft[index]} aria-describedby={`${id}-hint${isInvalid?` ${id}-error`:''}`} aria-invalid={(index===0?firstInvalid:secondInvalid)?'true':undefined} data-krds-component="date-input" data-krds-part={mode==='single'?'control':index===0?'start-input':'end-input'} data-krds-state={[disabled&&'disabled',(index===0?firstInvalid:secondInvalid)&&'invalid'].filter(Boolean).join(' ')} oninput={event=>input(event,index)} onkeydown={key} oncompositionstart={()=>{composing=true;}} oncompositionend={event=>{draft[index]=event.currentTarget.value;composing=false;}} oninvalid={()=>showValidation(validation())} />{/snippet}
 {#snippet contents()}{#if mode==='range'}<label for={id} data-krds-component="date-input" data-krds-part="label" data-krds-state="">{t.startLabel}</label>{/if}{@render field(0)}{#if mode==='range'}<label for={`${id}-end`} data-krds-component="date-input" data-krds-part="label" data-krds-state="">{t.endLabel}</label>{@render field(1)}{/if}{#if withCalendar}<button bind:this={opener!} type="button" aria-label={mode==='range'?undefined:t.openCalendar} aria-labelledby={mode==='range'?`${id}-label ${id}-open-label`:undefined} aria-haspopup="dialog" aria-expanded={opened} aria-controls={`${id}-popup`} {disabled} data-krds-component="date-input" data-krds-part="trigger" data-krds-state={opened?'open':'closed'} onclick={()=>{if(!disabled&&!composing)opened=true;}}><span id={`${id}-open-label`}>{t.openCalendar}</span></button>{/if}<span id={`${id}-hint`} data-krds-component="date-input" data-krds-part="hint" data-krds-state="">{hint??t.formatHint}</span><span id={`${id}-error`} role="status" aria-live="polite" aria-atomic="true" data-krds-component="date-input" data-krds-part="error" data-krds-state="">{message}</span><input type="hidden" name={name?mode==='range'?`${name}.start`:name:undefined} value={texts(committed)[0]} {disabled} {form} />{#if mode==='range'}<input type="hidden" name={name?`${name}.end`:undefined} value={texts(committed)[1]} {disabled} {form} />{/if}{#if opened}<dialog dir={provider.direction} lang={(locale??provider.locale??'ko-KR').slice(0,2)} bind:this={popup!} id={`${id}-popup`} aria-modal="true" aria-labelledby={`${id}-popup-title`} tabindex="-1" data-krds-component="date-input" data-krds-part="popup" data-krds-state="open" onkeydown={popupKey} oncancel={event=>event.preventDefault()}>
 <h2 id={`${id}-popup-title`}>{t.calendarTitle}</h2>
-<Calendar {mode} value={committed} {min} {max} {disabled} {required} locale={locale??provider.locale} {referenceDate} {today} label={t.calendarTitle} onConfirm={({value:next})=>{commit(next);opened=false;}} onCancel={()=>{opened=false;}}/>
+<Calendar {...(mode==='range'?{mode,value:committed as DateRangeValue}:{mode,value:committed as string|null})} {min} {max} {disabled} {required} locale={locale??provider.locale} {referenceDate} {today} label={t.calendarTitle} onConfirm={({value:next})=>{commit(next);opened=false;}} onCancel={()=>{opened=false;}}/>
 <button type="button" onclick={()=>{opened=false;}}>{(locale??provider.locale)==='en-US'?'Close':'닫기'}</button>
 </dialog>{/if}{/snippet}
 {#if mode==='range'}<fieldset dir={provider.direction} bind:this={root!} data-krds-component="date-input" data-krds-part="root" data-krds-state={[disabled&&'disabled',isInvalid&&'invalid'].filter(Boolean).join(' ')} onfocusout={blur}><legend id={`${id}-label`} data-krds-component="date-input" data-krds-part="label" data-krds-state="">{label}</legend>{@render contents()}</fieldset>{:else}<div dir={provider.direction} bind:this={root!} data-krds-component="date-input" data-krds-part="root" data-krds-state={[disabled&&'disabled',isInvalid&&'invalid'].filter(Boolean).join(' ')} onfocusout={blur}><label for={id} data-krds-component="date-input" data-krds-part="label" data-krds-state="">{label}</label>{@render contents()}</div>{/if}

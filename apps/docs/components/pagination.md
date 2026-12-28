@@ -21,14 +21,6 @@ title: 'Pagination'
 - 목록을 주제나 범주로 나누려면 쓰지 않고, 별도 화면으로 구성해 `SideNavigation`으로 이동하게 합니다.
 - 스크롤하면 항목을 이어서 불러오는 무한 스크롤과 함께 쓰지 않습니다.
 
-## 알아 둘 점 {#notes}
-
-- 번호와 줄임표는 넓은 화면에서 최대 11개, 좁은 화면에서 최대 7개를 보여 줍니다. 첫 페이지와 마지막 페이지는 항상 표시하며 줄임표는 누를 수 없습니다.
-- 좁은 화면에서는 이전·다음 버튼이 번호 목록 위에 놓입니다.
-- `onPageChange`를 주지 않으면 번호 링크는 `hrefForPage`가 돌려준 주소로 이동하는 일반 링크로 동작합니다.
-- 데이터를 불러오고 `shown`, `total`, `pending`을 갱신하는 일은 쓰는 쪽에서 합니다. 불러오기에 실패하면 초점과 표시 개수는 그대로 남습니다.
-- 폼을 초기화하면 페이지 입력란에 입력하던 내용이 현재 페이지 번호로 돌아갑니다.
-
 ## 접근성 {#accessibility}
 
 - 전체를 이름이 있는 `nav` 영역으로 감싸고 번호를 목록으로 전달합니다.
@@ -50,13 +42,13 @@ title: 'Pagination'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `page` | `number` | — | 현재 페이지를 직접 제어합니다. 1부터 시작하며 `defaultPage`와 함께 쓸 수 없습니다. |
+| `page` | `number` | — | 현재 페이지를 직접 제어합니다. 1부터 시작합니다. |
 | `defaultPage` | `number` | `1` | 직접 제어하지 않을 때 처음 페이지입니다. |
 | `pageCount` **필수** | `number` | — | 전체 페이지 수입니다. |
 | `hrefForPage` **필수** | `(page: number) => string` | — | 페이지 번호를 받아 그 페이지의 주소를 돌려줍니다. 번호와 이전·다음 링크의 `href`로 쓰입니다. |
-| `onPageChange` | `(detail: {page: number}) => void` | — | 사용자가 번호, 이전·다음, 이동 버튼으로 다른 페이지를 요청하면 `{page}`를 받아 불립니다. `page`를 바깥에서 바꾸는 것으로는 불리지 않습니다. |
+| `onPageChange` | `(detail: {page: number}) => void` | — | 사용자가 번호, 이전·다음, 이동 버튼으로 다른 페이지를 요청하면 `{page}`를 받아 불립니다. `page`를 바깥에서 바꾸는 것으로는 불리지 않습니다. 넘기지 않으면 번호 링크는 `hrefForPage`가 돌려준 주소로 이동합니다. |
 | `variant` | `'number-links' \| 'direct-page' \| 'load-more'` | `"number-links"` | `number-links`는 번호 링크 목록, `direct-page`는 번호 링크 목록에 더해 페이지 번호 입력란과 이동 버튼, `load-more`는 더 보기 버튼을 보여 줍니다. |
-| `loadMore` | `{shown: number; total: number; pending: boolean; firstNewItemId?: string; onLoadMore: () => void}` | — | `load-more`에서 쓰는 설정입니다. `shown`과 `total`은 표시된 항목 수와 전체 항목 수, `pending`은 불러오는 중인지, `onLoadMore`는 버튼을 눌렀을 때 불리는 콜백, `firstNewItemId`는 새로 추가된 첫 항목의 `id`입니다. |
+| `loadMore` | `{shown: number; total: number; pending: boolean; firstNewItemId?: string; onLoadMore: () => void}` | — | `load-more`에서 쓰는 설정입니다. `shown`과 `total`은 표시된 항목 수와 전체 항목 수, `pending`은 불러오는 중인지, `onLoadMore`는 버튼을 눌렀을 때 불리는 콜백, `firstNewItemId`는 새로 추가된 첫 항목의 `id`입니다. 데이터를 불러오고 이 값들을 갱신하는 일은 직접 처리합니다. |
 
 속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
 

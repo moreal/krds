@@ -1,6 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { InjectionToken, inject, type Provider } from '@angular/core';
-import { parseIsoDate, type DateRangeValue } from '@unofficial-krds/contracts';
+import { isCommittableDate, parseIsoDate, type DateDraft, type DateRangeDraft, type DateRangeValue } from '@unofficial-krds/contracts';
 export type Locale = 'ko-KR' | 'en-US';
 export type DateValue = string | null | DateRangeValue;
 export interface KrdsEnvironment {
@@ -41,7 +41,7 @@ export class ControlMode {
 export type ValueOwner = 'forms' | 'host' | 'self';
 export function valueOwner(formsBound: boolean, hostValue: unknown): ValueOwner { return formsBound ? 'forms' : hostValue !== undefined ? 'host' : 'self'; }
 export function emptyDate(mode: 'single' | 'range'): DateValue { return mode === 'single' ? null : { start: null, end: null }; }
-export function dateFields(value: DateValue): [
+export function dateFields(value: DateDraft): [
     string,
     string
 ] {
@@ -54,21 +54,21 @@ export function checkBounds(min?: string, max?: string, reference = '2000-01-01'
     if (min && max && min > max)
         throw new RangeError('min exceeds max.');
 }
-export function checkDate(value: DateValue, mode: 'single' | 'range', min?: string, max?: string, partial = false): void {
+export function checkDate(value: DateDraft, mode: 'single' | 'range', min?: string, max?: string, partial = false): void {
     if (mode === 'single' ? value !== null && typeof value !== 'string' : !value || typeof value !== 'object' || !('start' in value) || !('end' in value))
         throw new TypeError('Date value does not match mode.');
     if (mode === 'range') {
-        const range = value as DateRangeValue;
+        const range = value as DateRangeDraft;
         if ([range.start, range.end].some(endpoint => endpoint !== null && typeof endpoint !== 'string')) throw new TypeError('Range endpoints must be strings or null.');
     }
-    const dates = mode === 'single' ? [value as string | null] : [(value as DateRangeValue).start, (value as DateRangeValue).end];
+    const dates = mode === 'single' ? [value as string | null] : [(value as DateRangeDraft).start, (value as DateRangeDraft).end];
     for (const date of dates) {
         if (date !== null && (!parseIsoDate(date) || min && date < min || max && date > max))
             throw new RangeError('Invalid or out-of-bounds date.');
     }
     if (mode === 'range') {
-        const { start, end } = value as DateRangeValue;
-        if (!partial && (start !== null) !== (end !== null) || start !== null && end !== null && start > end)
+        const { start, end } = value as DateRangeDraft;
+        if (!partial && !isCommittableDate(value) || start !== null && end !== null && start > end)
             throw new RangeError('A committed range must be complete and ordered.');
     }
 }

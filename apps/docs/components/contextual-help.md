@@ -20,11 +20,6 @@ title: 'Contextual help'
 - 작업을 마치는 데 꼭 필요한 정보는 여기에 숨기지 않습니다. 사용자가 도움말을 발견하지 못할 수 있으므로 인라인 도움말로 본문에 적거나 `HelpPanel`을 씁니다.
 - 아주 짧은 추가 정보를 덧붙일 때는 `Tooltip`이나 인라인 도움말을 씁니다.
 
-## 알아 둘 점 {#notes}
-
-- 화면 가장자리에서는 팝오버가 잘리지 않도록 방향을 뒤집거나 위치를 옮깁니다. 화면이 아주 작으면 내용을 스크롤합니다.
-- `open`과 `defaultOpen`은 함께 넘기지 않습니다. `open`을 넘겼다면 `onOpenChange`에서 받은 값을 반영해야 열리고 닫힙니다.
-
 ## 접근성 {#accessibility}
 
 - 아이콘 버튼은 `button`이며 열림 상태를 `aria-expanded`로 알립니다. 팝오버는 버튼 바로 뒤에 놓여 화면 낭독기가 순서대로 읽습니다.
@@ -45,7 +40,7 @@ title: 'Contextual help'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `open` | `boolean` | — | 팝오버의 열림 상태를 직접 제어할 때 넘깁니다. |
+| `open` | `boolean` | — | 팝오버의 열림 상태를 직접 제어할 때 넘깁니다. 넘기면 `onOpenChange`에서 받은 값으로 갱신해야 합니다. |
 | `defaultOpen` | `boolean` | `false` | 직접 제어하지 않을 때의 초기 열림 상태입니다. |
 | `onOpenChange` | `(detail: OpenChangeDetails) => void` | — | 사용자가 팝오버를 열거나 닫으려 할 때 불리며 `{open}`을 받습니다. |
 | `title` **필수** | `string` | — | 팝오버 제목입니다. |

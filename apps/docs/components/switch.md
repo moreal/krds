@@ -21,13 +21,6 @@ title: 'Toggle switch'
 - 선택지가 계층을 이루면 일부 선택 상태를 표시하는 `Checkbox` 목록을 씁니다.
 - 켜짐도 꺼짐도 아닌 기본 상태가 필요한 경우에는 쓰지 않습니다. 스위치는 항상 둘 중 한 상태를 가집니다.
 
-## 알아 둘 점 {#notes}
-
-- `checked`와 `defaultChecked`는 함께 쓰지 않습니다. `checked`를 넘기면 제어 방식, 넘기지 않으면 `defaultChecked`에서 시작해 컴포넌트가 상태를 관리합니다.
-- 제어 방식에서 `onCheckedChange`를 받고도 `checked`를 바꾸지 않으면 스위치는 이전 상태로 남습니다. 저장에 실패했을 때 화면이 실제 설정과 어긋나지 않게 할 수 있습니다.
-- `name`이 있으면 체크박스처럼 켜져 있을 때만 폼 데이터에 포함됩니다.
-- 폼을 초기화하면 `defaultChecked` 상태로 돌아갑니다. 제어 방식에서는 `checked` 값을 그대로 유지하며, 어느 쪽도 `onCheckedChange`를 부르지 않습니다.
-
 ## 접근성 {#accessibility}
 
 - `role="switch"`인 체크박스로 표시되어 화면 낭독기가 스위치임과 현재 켜짐 상태를 읽어 줍니다.

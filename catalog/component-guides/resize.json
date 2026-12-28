@@ -9,7 +9,7 @@
     {
       "name": "value",
       "default": null,
-      "description": "선택된 단계의 `id`를 직접 제어합니다. `defaultValue`와 함께 쓸 수 없습니다."
+      "description": "선택된 단계의 `id`를 직접 제어합니다. `onValueChange`에서 받은 값으로 갱신해야 합니다."
     },
     {
       "name": "defaultValue",
@@ -24,7 +24,7 @@
     {
       "name": "open",
       "default": null,
-      "description": "옵션 목록의 열림 상태를 직접 제어합니다. `defaultOpen`과 함께 쓸 수 없습니다."
+      "description": "옵션 목록의 열림 상태를 직접 제어합니다."
     },
     {
       "name": "defaultOpen",
@@ -67,8 +67,5 @@
     "확대했을 때 스크롤은 한 방향으로만 생기게 합니다. 이미지, 동영상, 표처럼 본래 가로로 넓은 콘텐츠는 예외입니다.",
     "배율은 CSS `transform`으로 화면만 키우지 말고, 콘텐츠가 다시 배치되는 반응형 레이아웃으로 적용합니다."
   ],
-  "notes": [
-    "`value`로 직접 제어할 때 `onValueChange`에서 값을 갱신하지 않으면 선택과 표시는 원래 단계로 남습니다.",
-    "브라우저나 기기의 확대 설정은 바꾸지 않습니다. 브라우저에서 200%, 400%로 확대했을 때도 화면이 문제없이 보이는지 함께 살핍니다."
-  ]
+  "notes": []
 }

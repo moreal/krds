@@ -1,3 +1,4 @@
+import type { DateDraft, DateRangeValue } from './types.js';
 export type DateMode = 'single' | 'range';
 
 /**
@@ -8,4 +9,12 @@ export type DateMode = 'single' | 'range';
 export function assertDateModeUnchanged(component: 'Calendar' | 'DateInput', mounted: DateMode | undefined, current: DateMode | undefined): void {
   const was = mounted ?? 'single', now = current ?? 'single';
   if (now !== was) throw new TypeError(`${component} date mode cannot change after mount (mounted ${was}, received ${now}).`);
+}
+
+export function isCommittableDate(value: DateDraft): value is string | null | DateRangeValue {
+  return value === null || typeof value === 'string' || (value.start === null) === (value.end === null);
+}
+
+export function dateRange(start: string, end: string): DateRangeValue {
+  return start && end ? { start, end } : { start: null, end: null };
 }

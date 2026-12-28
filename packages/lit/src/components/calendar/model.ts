@@ -1,13 +1,13 @@
-import { parseIsoDate } from '@unofficial-krds/contracts';
-import type { DateRangeValue } from '@unofficial-krds/contracts';
+import { isCommittableDate, parseIsoDate } from '@unofficial-krds/contracts';
+import type { DateDraft, DateRangeDraft, DateRangeValue } from '@unofficial-krds/contracts';
 export type DateValue = string | null | DateRangeValue;
 export function empty(mode: string): DateValue { return mode === 'range' ? { start: null, end: null } : null; }
-export function equal(a: DateValue, b: DateValue) { return JSON.stringify(a) === JSON.stringify(b); }
+export function equal(a: DateDraft, b: DateDraft) { return JSON.stringify(a) === JSON.stringify(b); }
 export function bounds(min?: string, max?: string) { for (const value of [min, max])
     if (value !== undefined && !parseIsoDate(value))
         throw new RangeError('Invalid date bound'); if (min && max && min > max)
     throw new RangeError('min exceeds max'); }
-export function validateValue(value: DateValue, mode: string, min?: string, max?: string, partial = false) {
+export function validateValue(value: DateDraft, mode: string, min?: string, max?: string, partial = false) {
     bounds(min, max);
     if (!['single', 'range'].includes(mode))
         throw new TypeError('Invalid date mode');
@@ -15,13 +15,13 @@ export function validateValue(value: DateValue, mode: string, min?: string, max?
         throw new TypeError('Single value must be date or null');
     if (mode === 'range' && (typeof value !== 'object' || value === null || !('start' in value) || !('end' in value)))
         throw new TypeError('Range value must contain start/end');
-    const entries = mode === 'single' ? [value as string | null] : [(value as DateRangeValue).start, (value as DateRangeValue).end];
+    const entries = mode === 'single' ? [value as string | null] : [(value as DateRangeDraft).start, (value as DateRangeDraft).end];
     for (const date of entries)
         if (date !== null && (typeof date !== 'string' || !parseIsoDate(date) || (min && date < min) || (max && date > max)))
             throw new RangeError('Invalid or out-of-bounds date');
     if (mode === 'range') {
-        const range = value as DateRangeValue;
-        if (!partial && !!range.start !== !!range.end)
+        const range = value as DateRangeDraft;
+        if (!partial && !isCommittableDate(value))
             throw new RangeError('Incomplete range');
         if (range.start && range.end && range.start > range.end)
             throw new RangeError('Reversed range');

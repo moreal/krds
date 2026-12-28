@@ -4,9 +4,10 @@ import type { TextListContract, TextListItem } from '@unofficial-krds/contracts'
 import { owned, validateConfiguration } from '../../internal/catalog';
 export type TextListProps = TextListContract & {
   renderItem?: (item: TextListItem) => JSX.Element;
-  /** Native ordered-list starting number. Ignored for unordered lists. */
-  start?: number;
-};
+} & (
+  | { ordered?: false; start?: never }
+  | { ordered: true; /** Native ordered-list starting number. */ start?: number }
+);
 export function TextList(props: TextListProps) {
   const validate = () => {
     const visit = (items: readonly TextListItem[], depth: number) => {

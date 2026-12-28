@@ -1,12 +1,12 @@
 import { Show, createEffect, createMemo, createSignal, createUniqueId, flush, onSettled, untrack } from 'solid-js';
 import type { JSX } from '@solidjs/web';
-import { assertDateModeUnchanged, parseIsoDate } from '@unofficial-krds/contracts';
+import { assertDateModeUnchanged, parseIsoDate, type DateSelection } from '@unofficial-krds/contracts';
 import { useKrdsEnvironment } from '../../providers';
 import { settleThenNotify, validateConfiguration } from '../../internal/catalog';
 import { Calendar } from '../calendar';
 import type { CalendarProps, CalendarTranslations } from '../calendar';
 import { copyValue, dateConfig, emptyValue, endpoints, interpolate, nonemptyDictionary, notifyValue, sameValue, validateValue } from '../calendar/model';
-import type { DateModeProps, DateValue } from '../calendar/model';
+import type { DateValue } from '../calendar/model';
 
 export interface DateInputTranslations {
   startLabel:string; endLabel:string; formatHint:string; openCalendar:string; calendarTitle:string;
@@ -17,13 +17,15 @@ const dictionaries: Record<'ko-KR'|'en-US',DateInputTranslations> = {
   'en-US': { startLabel:'Start date', endLabel:'End date', formatHint:'Enter YYYY-MM-DD, for example 2024-02-29', openCalendar:'Open calendar', calendarTitle:'Choose date', requiredError:'Enter a date', formatError:'Enter a valid date in YYYY-MM-DD format', incompleteRangeError:'Enter both start and end dates', orderError:'End date must not precede start date', minError:'Enter a date on or after {min}', maxError:'Enter a date on or before {max}' },
 };
 interface DateInputBaseProps {
-  id?:string; name?:string; form?:string; returnFocusId?:string; autocomplete?:JSX.InputHTMLAttributes<HTMLInputElement>['autocomplete'];
+  id?:string; name?:string; form?:string; autocomplete?:JSX.InputHTMLAttributes<HTMLInputElement>['autocomplete'];
   label:JSX.Element; hint?:JSX.Element; error?:JSX.Element; errorMessage?:JSX.Element; invalid?:boolean;
   required?:boolean; disabled?:boolean; min?:string; max?:string; locale?:'ko-KR'|'en-US';
-  translations?:Partial<DateInputTranslations>; calendarTranslations?:Partial<CalendarTranslations>;
-  withCalendar?:boolean; referenceDate?:string; today?:string; class?:string; style?:JSX.CSSProperties|string;
+  translations?:Partial<DateInputTranslations>; class?:string; style?:JSX.CSSProperties|string;
 }
-export type DateInputProps = DateInputBaseProps & DateModeProps;
+type DateInputCalendarProps =
+  | { withCalendar?:true; referenceDate?:string; today?:string; returnFocusId?:string; calendarTranslations?:Partial<CalendarTranslations> }
+  | { withCalendar:false; referenceDate?:never; today?:never; returnFocusId?:never; calendarTranslations?:never };
+export type DateInputProps = DateInputBaseProps & DateInputCalendarProps & DateSelection;
 interface Validation { message:string; fields:readonly number[]; value?:DateValue }
 
 export function DateInput(props: DateInputProps): JSX.Element {

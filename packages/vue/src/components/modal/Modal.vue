@@ -3,10 +3,11 @@ import { computed, nextTick, onMounted, onUnmounted, ref, useSlots, useId, watch
 import { controlContract } from '../control';
 import { useKrds } from '../context';
 import { enter, leave, top, focusables, usable, restore, type ModalEntry } from './stack';
-const p = withDefaults(defineProps<{
-    open?: boolean;
-    modelValue?: boolean;
-    defaultOpen?: boolean;
+const p = withDefaults(defineProps<(
+    | { open?: boolean; modelValue?: never; defaultOpen?: never; }
+    | { open?: never; modelValue?: boolean; defaultOpen?: never; }
+    | { open?: never; modelValue?: never; defaultOpen?: boolean; }
+) & {
     title?: string;
     description?: string;
     id?: string;

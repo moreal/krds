@@ -19,12 +19,6 @@ title: 'Link'
 
 - 폼 제출, 대화창 열기, 취소 같은 동작에는 링크 대신 `Button`을 씁니다.
 
-## 알아 둘 점 {#notes}
-
-- 문장 안에 넣은 링크는 글의 흐름을 따라 줄바꿈됩니다.
-- `disabled`인 링크는 `href` 없이 표시됩니다. 일시적으로 쓸 수 없는 목적지를 보여 줄 때만 씁니다.
-- `Space`로는 실행되지 않습니다. 버튼처럼 동작해야 하면 `Button`을 씁니다.
-
 ## 접근성 {#accessibility}
 
 - 실제 `<a href>` 요소로 표시하므로 화면 낭독기가 링크로 읽고, 새 탭에서 열기 같은 브라우저 기능도 그대로 동작합니다.
@@ -48,7 +42,7 @@ title: 'Link'
 | `label` **필수** | `string` | — | 링크에 표시할 텍스트입니다. 목적지를 설명하는 내용으로 씁니다. |
 | `target` | `string` | — | 링크를 열 위치입니다. `_blank`를 주면 새 창으로 열리고 레이블 뒤에 '(새 창)'을 표시합니다. |
 | `rel` | `string` | — | 현재 문서와 목적지의 관계입니다. `a` 요소의 `rel`과 같습니다. `target`이 `_blank`면 `noopener noreferrer`를 자동으로 더합니다. |
-| `disabled` | `boolean` | `false` | `true`면 사용할 수 없는 링크로 표시합니다. 이동하지 않고 키보드 초점도 받지 않습니다. |
+| `disabled` | `boolean` | `false` | `true`면 사용할 수 없는 링크로 표시합니다. 이동하지 않고 키보드 초점도 받지 않습니다. 일시적으로 쓸 수 없는 목적지에만 씁니다. |
 | `appearance` | `'basic' \| 'emphasis'` | `"basic"` | 강조 수준입니다. `basic`은 일반 링크, `emphasis`는 가장 중요한 링크에 씁니다. |
 | `size` | `Size` | `"medium"` | 글자 크기입니다. `small`, `medium`, `large` 가운데 고릅니다. 문장 안에 넣는 링크는 주변 글자와 같은 크기로 맞춥니다. |
 | `underline` | `boolean` | `true` | 밑줄 표시 여부입니다. 메뉴처럼 링크임이 분명한 곳에서만 `false`로 둡니다. |

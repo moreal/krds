@@ -1,9 +1,9 @@
 import { useId, useRef, useState, useLayoutEffect, useEffect } from 'react';
 import type { FileUploadContract, FileRecord, FileValidationFailure } from '@unofficial-krds/contracts';
 import { part, unique, useFormReset } from '../../catalog-utils.js';
-export interface FileUploadProps extends FileUploadContract {
+export type FileUploadProps = FileUploadContract & {
     variant?: 'button' | 'dropzone';
-}
+};
 /** Append one enabled committed store. The ephemeral chooser is deliberately unnamed, so unrelated same-name native fields and other uploaders remain intact. */
 export function appendFileUploadFormData(data: FormData, name: string, files: readonly FileRecord[], disabled = false) { if (!disabled)
     for (const record of files)

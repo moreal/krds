@@ -20,12 +20,6 @@ title: 'Text input'
 - 여러 줄의 입력이 예상되면 `Textarea`를 씁니다.
 - 답의 내용이나 양식이 정해져 있으면 `RadioGroup`, `Checkbox`, `NativeSelect`를 씁니다.
 
-## 알아 둘 점 {#notes}
-
-- `name`을 주면 값이 폼과 함께 제출됩니다. `disabled`이면 제출에서 빠지고 `readOnly`이면 포함됩니다.
-- 폼을 초기화하면 `defaultValue`로 돌아갑니다. `value`로 제어하는 경우에는 넘긴 값을 그대로 유지하며 `onValueChange`는 불리지 않습니다.
-- 유효성 검사 시점과 오류 문구는 직접 정합니다.
-
 ## 접근성 {#accessibility}
 
 - `label`이 입력과 연결되어 접근 가능한 이름이 되고, 레이블을 눌러도 입력에 초점이 갑니다.
@@ -45,7 +39,7 @@ title: 'Text input'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `value` | `string` | — | 입력 값입니다. 지정하면 값을 직접 관리하는 제어 방식이 되며 `defaultValue`와 함께 쓰지 않습니다. |
+| `value` | `string` | — | 입력 값입니다. 지정하면 값을 직접 관리하는 제어 방식이 됩니다. |
 | `defaultValue` | `string` | `""` | 처음 표시할 값입니다. 처음 한 번만 읽으며, 폼을 초기화하면 이 값으로 돌아갑니다. |
 | `onValueChange` | `(detail: ValueChangeDetails<string>) => void` | — | 사용자가 값을 바꿀 때 불리며 새 값을 `value`로 받습니다. 한글을 조합하는 도중에는 값을 덮어쓰지 않습니다. |
 | `id` | `string` | 자동 생성 | 입력 요소의 `id`입니다. 레이블이 이 `id`로 입력과 연결되며, 생략하면 자동으로 만듭니다. |

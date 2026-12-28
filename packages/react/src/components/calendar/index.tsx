@@ -1,8 +1,9 @@
 import { useControlledMode } from '../../use-controlled-mode.js';
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, daysInMonth, formatIsoDate, parseIsoDate, weekday, type ValueChangeDetails } from '@unofficial-krds/contracts';
+import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, daysInMonth, formatIsoDate, parseIsoDate, weekday, type AccessibleName, type DateDraft, type DateSelection, type ValueChangeDetails } from '@unofficial-krds/contracts';
 import { useKrdsEnvironment, type KrdsLocale } from '../../providers/index.js';
-import { clone, configuration, dictionary, empty, equal, notify, pair, text, validate, type DateModeProps, type DateValue } from './model.js';
+import { clone, configuration, dictionary, empty, equal, notify, pair, text, validate, type DateValue } from './model.js';
+export type { DateRangeValue } from '@unofficial-krds/contracts';
 export interface CalendarTranslations { previousMonth: string; nextMonth: string; today: string; clear: string; cancel: string; confirm: string; selected: string; unavailable: string; adjacentMonth: string; dateLabel: string; visibleDayLabel: string; monthLabel: string; startLabel: string; endLabel: string; weekdayNames: string[]; weekdayShortNames: string[]; monthNames: string[]; }
 const enMonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export function calendarTranslations(locale: KrdsLocale, overrides?: Partial<CalendarTranslations>): CalendarTranslations {
@@ -11,7 +12,7 @@ export function calendarTranslations(locale: KrdsLocale, overrides?: Partial<Cal
   for (const [names, length] of [[result.weekdayNames, 7], [result.weekdayShortNames, 7], [result.monthNames, 12]] as const) if (names.length !== length || names.some(name => !name.trim())) throw new TypeError('Calendar name arrays must be complete.');
   return result;
 }
-export type CalendarProps = DateModeProps & { min?: string; max?: string; referenceDate?: string; today?: string; disabled?: boolean; required?: boolean; locale?: KrdsLocale; translations?: Partial<CalendarTranslations>; label?: ReactNode; 'aria-label'?: string; 'aria-labelledby'?: string; id?: string; onConfirm?: (details: ValueChangeDetails<DateValue>) => void; onCancel?: () => void; /** Popup integration focuses a selected/first date after mount. */ autoFocus?: boolean; };
+export type CalendarProps = DateSelection & AccessibleName<ReactNode> & { label?: ReactNode; 'aria-label'?: string; 'aria-labelledby'?: string; min?: string; max?: string; referenceDate?: string; today?: string; disabled?: boolean; required?: boolean; locale?: KrdsLocale; translations?: Partial<CalendarTranslations>; id?: string; onConfirm?: (details: ValueChangeDetails<DateValue>) => void; onCancel?: () => void; /** Popup integration focuses a selected/first date after mount. */ autoFocus?: boolean; };
 export function Calendar(props: CalendarProps) {
   const controlled = useControlledMode(props.value, props.defaultValue, 'Calendar');
   const environment = useKrdsEnvironment(); const locale = props.locale ?? environment.locale;
@@ -20,7 +21,7 @@ export function Calendar(props: CalendarProps) {
   const [local, setLocal] = useState<DateValue>(() => clone(validate(props.defaultValue ?? empty(range), range, min, max)));
   const committed = validate(controlled ? props.value! : local, range, min, max);
   const firstMonth = (value: DateValue) => { const date = pair(value)[0] ?? referenceDate; return (date.slice(0, 7) < min.slice(0, 7) ? min : date.slice(0, 7) > max.slice(0, 7) ? max : date).slice(0, 7) + '-01'; };
-  const [draft, setDraft] = useState<DateValue>(() => clone(committed)); const [month, setMonth] = useState(() => firstMonth(committed));
+  const [draft, setDraft] = useState<DateDraft>(() => clone(committed)); const [month, setMonth] = useState(() => firstMonth(committed));
   const key = JSON.stringify(committed); const previous = useRef(key);
   const root = useRef<HTMLDivElement>(null); const pendingFocus = useRef<string | null>(null); const generatedId = useId(); const id = props.id ?? generatedId;
   useLayoutEffect(() => { if (previous.current !== key) { previous.current = key; setDraft(clone(committed)); setMonth(firstMonth(committed)); } });
@@ -73,7 +74,7 @@ export function Calendar(props: CalendarProps) {
       {props.today && <button {...attrs('today', !available(props.today) && 'disabled')} type="button" disabled={!available(props.today)} onClick={() => focusDate(props.today!)}>{t.today}</button>}
       {!props.required && <button {...attrs('clear', props.disabled && 'disabled')} type="button" disabled={props.disabled} onClick={() => setDraft(empty(range))}>{t.clear}</button>}
       <button {...attrs('cancel', props.disabled && 'disabled')} type="button" disabled={props.disabled} onClick={() => { setDraft(clone(committed)); props.onCancel?.(); }}>{t.cancel}</button>
-      <button {...attrs('confirm', !canConfirm && 'disabled')} type="button" disabled={!canConfirm} onClick={() => { if (!canConfirm) return; validate(draft, range, min, max); if (!equal(draft, committed)) { if (!controlled) setLocal(clone(draft)); notify(props, draft); } props.onConfirm?.({ value: clone(draft) }); if (controlled) { setDraft(clone(committed)); setMonth(firstMonth(committed)); } }}>{t.confirm}</button>
+      <button {...attrs('confirm', !canConfirm && 'disabled')} type="button" disabled={!canConfirm} onClick={() => { if (!canConfirm) return; const next = validate(draft, range, min, max); if (!equal(next, committed)) { if (!controlled) setLocal(clone(next)); notify(props, next); } props.onConfirm?.({ value: clone(next) }); if (controlled) { setDraft(clone(committed)); setMonth(firstMonth(committed)); } }}>{t.confirm}</button>
     </div>
   </div>;
 }

@@ -1,6 +1,7 @@
 import { useKrdsEnvironment } from '../../providers';
 import { $, component$, useComputed$, useId, useOnDocument, useSignal, useTask$, useVisibleTask$, type JSXChildren, type QRL } from '@builder.io/qwik';
-import type { ValueChangeDetails } from '@unofficial-krds/contracts';
+import type { AccessibleName, ControlledValue } from '@unofficial-krds/contracts';
+import type { NativeContract } from '../../internal/catalog';
 import { attrs, controlMode, states } from '../../internal/behavior';
 import { initializeKeyboardBoundary, markTabFocus, markTabPointer, preventTabNavigation } from '../../internal/event-props';
 export interface TabItem {
@@ -10,18 +11,15 @@ export interface TabItem {
     disabled?: boolean;
     id?: string;
 }
-export interface TabsProps {
-    id?: string;
-    items: readonly TabItem[];
+export type TabsProps = NativeContract<ControlledValue<string>> & AccessibleName<JSXChildren> & {
     label?: JSXChildren;
     'aria-label'?: string;
     'aria-labelledby'?: string;
-    value?: string;
-    defaultValue?: string;
-    onValueChange$?: QRL<(detail: ValueChangeDetails<string>) => void>;
+    id?: string;
+    items: readonly TabItem[];
     activationMode?: 'manual' | 'automatic';
     orientation?: 'horizontal' | 'vertical';
-}
+};
 function itemId(rootId: string, item: TabItem): string {
     return item.id ?? `${rootId}-tab-${Array.from(item.value).map(character => character.codePointAt(0)!.toString(16)).join('-')}`;
 }

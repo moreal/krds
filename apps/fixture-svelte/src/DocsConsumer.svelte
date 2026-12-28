@@ -1,8 +1,8 @@
 <script lang="ts">
 import { Button, NativeSelect, Modal, Tabs, Calendar, DateInput, KrdsProvider } from '@unofficial-krds/svelte';
-import type { DateValue, TabItem } from '@unofficial-krds/svelte';
+import type { TabItem } from '@unofficial-krds/svelte';
 let button = $state<HTMLButtonElement | null>(null);
-let date = $state<DateValue>(null);
+let date = $state<string | null>(null);
 let open = $state(false);
 const items: TabItem[] = [{ value: 'details', label: 'Details', content: 'Retained local panel' }];
 </script>

@@ -4,7 +4,7 @@ import { Modal, type ModalProps } from '@unofficial-krds/solid';
 
 function LocalModal(args: ModalProps) {
   const [open, setOpen] = createSignal(args.open ?? false);
-  return <><button type="button" onClick={() => setOpen(true)}>열기</button><button id="story-modal-next-task" type="button">다음 작업</button><Modal {...args} open={open()} onOpenChange={detail => setOpen(detail.open)} returnFocusId="story-modal-next-task" actions={<button type="button" onClick={() => setOpen(false)}>확인</button>}>{args.children ?? <p>변경 내용을 확인한 후 계속하세요.</p>}</Modal></>;
+  return <><button type="button" onClick={() => setOpen(true)}>열기</button><button id="story-modal-next-task" type="button">다음 작업</button><Modal {...args} defaultOpen={undefined} open={open()} onOpenChange={detail => setOpen(detail.open)} returnFocusId="story-modal-next-task" actions={<button type="button" onClick={() => setOpen(false)}>확인</button>}>{args.children ?? <p>변경 내용을 확인한 후 계속하세요.</p>}</Modal></>;
 }
 const meta = {
   id: 'krds-modal', title: 'KRDS/Modal', component: Modal,

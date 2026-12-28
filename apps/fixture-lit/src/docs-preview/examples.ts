@@ -321,6 +321,9 @@ export function mountLitExample(container: HTMLElement, id: string) {
  if (id === 'tutorial-panel') { delete state.running; delete state.activePanel; delete state.activeStepId; state.defaultRunning = false; state.defaultActivePanel = 'tutorial'; }
  if (id === 'bottom-sheet') { delete state.defaultOpen; }
  if (id === 'tag') delete state.selectedIds;
+ if (id === 'fab') delete state.defaultExpanded;
+ if (id === 'file-upload') delete state.maxFiles;
+ if (id === 'text-list') delete state.marker;
  if (id === 'image') delete state.failureSpecimen;
  if (id === 'pagination') { const template = String(record.initialState.hrefTemplate); delete state.hrefTemplate; state.hrefForPage = (page: number) => routeUrl(id, template.replace('/local/', '').replace('{page}', String(page)).replaceAll('/', '-').replace(/[?=]/g, '-')); }
  Object.assign(element, state);

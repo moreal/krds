@@ -3,7 +3,7 @@ import Button from '@unofficial-krds/svelte/button';
 import TutorialPanel from '@unofficial-krds/svelte/tutorial-panel';
 import { tick } from 'svelte';
 import type { TutorialPanelProps } from '@unofficial-krds/svelte';
-const props: TutorialPanelProps = { tasks: [{ id: 'apply', title: '예제 신청하기', steps: [{ id: 'one', title: '이름 입력', targetId: 'applicant-name', instruction: '신청인 이름을 입력하세요' }, { id: 'two', title: '신청 저장', targetId: 'save-application', instruction: '저장을 눌러 완료하세요' }] }], activeTaskId: 'apply', activeStepId: null, defaultOpen: true, defaultActivePanel: 'tutorial', startActionId: 'tutorial-start', fallbackFocusId: 'tutorial-fallback' };
+const props = { tasks: [{ id: 'apply', title: '예제 신청하기', steps: [{ id: 'one', title: '이름 입력', targetId: 'applicant-name', instruction: '신청인 이름을 입력하세요' }, { id: 'two', title: '신청 저장', targetId: 'save-application', instruction: '저장을 눌러 완료하세요' }] }], activeTaskId: 'apply', activeStepId: null, defaultOpen: true, defaultActivePanel: 'tutorial', startActionId: 'tutorial-start', fallbackFocusId: 'tutorial-fallback' } satisfies TutorialPanelProps;
 let running = $state(false);
 let step = $state<string | null>(null);
 const focusTarget = (id: string | null) => document.getElementById(id === 'one' ? 'applicant-name' : 'save-application')?.focus();

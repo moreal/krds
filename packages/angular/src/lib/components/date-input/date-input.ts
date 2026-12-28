@@ -1,6 +1,6 @@
 import { booleanAttribute, afterEveryRender, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, forwardRef, inject, Input, Output, signal, ViewChild, type OnInit, type OnChanges, type OnDestroy, type SimpleChanges } from '@angular/core';
 import { NG_VALUE_ACCESSOR, NG_VALIDATORS, type AbstractControl, type ControlValueAccessor, type ValidationErrors, type Validator } from '@angular/forms';
-import { assertDateModeUnchanged, parseIsoDate, type ValueChangeDetails } from '@unofficial-krds/contracts';
+import { assertDateModeUnchanged, dateRange, parseIsoDate, type ValueChangeDetails } from '@unofficial-krds/contracts';
 import { oneOf, checkBounds, checkDate, composing, ControlMode, dateFields, emptyDate, KRDS_ENVIRONMENT, same, type DateValue, type Locale } from '../../internal/behavior';
 import { dateTranslations, interpolate, type DateInputTranslations, type CalendarTranslations } from '../../internal/translations';
 import { Calendar } from '../calendar/calendar';
@@ -189,7 +189,7 @@ export class DateInput implements OnInit, OnChanges, OnDestroy, ControlValueAcce
         }
         return '';
     }
-    private draftValue(): DateValue { const [start, end] = this.raw(); return this.mode === 'single' ? start || null : { start: start || null, end: end || null }; }
+    private draftValue(): DateValue { const [start, end] = this.raw(); return this.mode === 'single' ? start || null : dateRange(start, end); }
     private invalidField(): 0 | 1 {
         if (this.mode === 'single') return 0;
         const [start, end] = this.raw();

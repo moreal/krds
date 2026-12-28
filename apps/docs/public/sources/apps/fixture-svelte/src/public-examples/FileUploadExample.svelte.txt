@@ -7,7 +7,6 @@ const props: FileUploadProps = {
   "files": [],
   "multiple": false,
   "accept": ".txt,.pdf",
-  "maxFiles": 3,
   "maxBytes": 1048576
 ,
 onFilesChange: () => {}

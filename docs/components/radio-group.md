@@ -21,13 +21,6 @@ title: 'Radio button'
 - 선택지가 7개를 넘고 사용자에게 익숙한 목록이면 `NativeSelect`나 콤보 상자를 먼저 검토합니다.
 - 모바일에서는 선택지를 보려고 화면 전체를 스크롤하게 되므로 `NativeSelect`나 콤보 상자를 먼저 검토합니다.
 
-## 알아 둘 점 {#notes}
-
-- 선택된 항목의 `value`가 `name`과 함께 제출됩니다. 아무것도 선택하지 않았으면 제출 값에 포함되지 않습니다.
-- 빈 문자열도 일반 선택지 값입니다. 선택하지 않은 상태는 `null`로만 나타냅니다.
-- 폼을 초기화하면 처음 선택 상태로 돌아갑니다. 이때 `onValueChange`는 불리지 않습니다.
-- `value`로 직접 제어할 때 `onValueChange`에서 값을 갱신하지 않으면 선택은 원래 값으로 되돌아갑니다.
-
 ## 접근성 {#accessibility}
 
 - `fieldset`과 `legend`로 그룹과 그룹 레이블의 관계를 전달하고, 실제 `input[type=radio]`를 씁니다.
@@ -49,7 +42,7 @@ title: 'Radio button'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `value` | `string \| null` | — | 선택된 값을 직접 제어합니다. `null`은 아무것도 선택하지 않은 상태입니다. `defaultValue`와 함께 쓸 수 없습니다. |
+| `value` | `string \| null` | — | 선택된 값을 직접 제어합니다. `null`은 아무것도 선택하지 않은 상태입니다. `onValueChange`에서 받은 값으로 갱신해야 선택이 바뀝니다. |
 | `defaultValue` | `string \| null` | `null` | 직접 제어하지 않을 때 처음 선택 값입니다. |
 | `onValueChange` | `(detail: ValueChangeDetails<string \| null>) => void` | — | 사용자가 다른 선택지를 고르면 `{value}`를 받아 불립니다. 이미 선택된 항목을 다시 누르거나 `value`를 바깥에서 바꿀 때는 불리지 않습니다. |
 | `id` | `string` | — | 그룹 전체를 감싸는 `fieldset`의 `id`입니다. |

@@ -1,16 +1,18 @@
-import { parseIsoDate } from '@unofficial-krds/contracts';
-import type { DateRangeValue } from '@unofficial-krds/contracts';
+import { isCommittableDate, parseIsoDate } from '@unofficial-krds/contracts';
+import type { QRL } from '@builder.io/qwik';
+import type { DateDraft, DateRangeValue, ValueChangeDetails } from '@unofficial-krds/contracts';
 export type DateValue = string | null | DateRangeValue;
 export type Locale = 'ko-KR' | 'en-US';
 export const attrs = (component: string, part: string, state = '') => ({ 'data-krds-component': component, 'data-krds-part': part, 'data-krds-state': state });
 export const states = (...values: (string | false | undefined | null)[]) => values.filter(Boolean).join(' ');
 export const emptyValue = (range: boolean): DateValue => range ? { start: null, end: null } : null;
-export const copyValue = (value: DateValue): DateValue => typeof value === 'object' && value !== null ? { ...value } : value;
-export const endpoints = (value: DateValue): [
+export const copyValue = <T extends DateDraft>(value: T): T => typeof value === 'object' && value !== null ? { ...value } : value;
+export const endpoints = (value: DateDraft): [
     string | null,
     string | null
 ] => typeof value === 'object' && value !== null ? [value.start, value.end] : [value, null];
-export const sameValue = (a: DateValue, b: DateValue) => endpoints(a).every((value, index) => value === endpoints(b)[index]);
+export const sameValue = (a: DateDraft, b: DateDraft) => endpoints(a).every((value, index) => value === endpoints(b)[index]);
+export const notifyDate = (props: { onValueChange$?: unknown }, value: DateValue) => (props.onValueChange$ as QRL<(details: ValueChangeDetails<DateValue>) => void> | undefined)?.({ value: copyValue(value) });
 export const textFor = (value: DateValue): [
     string,
     string

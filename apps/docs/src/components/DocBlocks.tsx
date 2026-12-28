@@ -23,7 +23,7 @@ export function DocBlocks(props: { blocks: DocBlock[]; demos?: NativeDemoRecord[
    case 'list': {
     const items=block.items.map(item=>({id:item.id,content:''}));
     const lookup=new Map(block.items.map(item=>[item.id,item.blocks]));
-    return <TextList ordered={block.ordered} start={block.start} marker={['dot','hollow','dash'][(props.listDepth??0)%3] as 'dot'|'hollow'|'dash'} items={items} renderItem={item=><DocBlocks blocks={lookup.get(item.id)!} listDepth={(props.listDepth??0)+1} />} />;
+    return <TextList {...(block.ordered?{ordered:true as const,start:block.start}:{marker:(['dot','hollow','dash'] as const)[(props.listDepth??0)%3]})} items={items} renderItem={item=><DocBlocks blocks={lookup.get(item.id)!} listDepth={(props.listDepth??0)+1} />} />;
    }
    case 'table': {
     const columns=block.headers.map((header,index)=>({id:`column-${index}`,label:text(header),kind:'text' as const}));

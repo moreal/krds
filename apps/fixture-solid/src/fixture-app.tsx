@@ -1,4 +1,5 @@
 import { FullCatalogFixture } from './full-catalog-fixture';
+import type { DateRangeValue } from '@unofficial-krds/solid';
 import { fullCatalogStoryCases } from '@unofficial-krds/test-contracts';
 import { createSignal, Match, onCleanup, onSettled, Show, Switch } from 'solid-js';
 import { Button, Calendar, DateInput, KrdsProvider, Modal, NativeSelect, Tabs } from '@unofficial-krds/solid';
@@ -55,10 +56,7 @@ export function FixtureApp(props: {
             void bridge.setState({ value: detail.value });
     };
     const singleDate = () => typeof state().value === 'string' ? String(state().value) : null;
-    const rangeDate = () => state().value as {
-        start: string | null;
-        end: string | null;
-    };
+    const rangeDate = () => state().value as DateRangeValue;
     const dateBound = (name: 'min' | 'max') => typeof state()[name] === 'string' ? String(state()[name]) : undefined;
     return (<KrdsProvider locale="ko-KR"><main>
       <h1>KRDS {props.componentId}</h1>

@@ -3,7 +3,6 @@ import { onMount } from 'svelte';
 import CatalogFixture from './CatalogFixture.svelte';
 import PatternHost from './examples/PatternHost.svelte';
 import { Button, NativeSelect, Modal, Tabs, Calendar, DateInput } from '@unofficial-krds/svelte';
-import type { DateValue } from '@unofficial-krds/svelte';
 import { fullCatalogScenarios } from '@unofficial-krds/test-contracts';
 import { createFixtureBridge } from '@unofficial-krds/test-contracts/driver';
 import type { FixtureBridge } from '@unofficial-krds/test-contracts';
@@ -42,7 +41,7 @@ function change(detail: {
 <Button disabled={Boolean(fixtureState.disabled)} onclick={()=>bridge.recordEvent('click',{})}>저장</Button>
  {:else if componentId==='native-select'}
  <form>
-<NativeSelect label="지역" options={[{value:'seoul',label:'서울'},{value:'busan',label:'부산'},{value:'blocked',label:'선택 불가',disabled:true}]} name="region" value={caseId==='form-reset'?undefined:fixtureState.value as string} defaultValue={caseId==='form-reset'?'seoul':undefined} onValueChange={change}/>
+<NativeSelect label="지역" options={[{value:'seoul',label:'서울'},{value:'busan',label:'부산'},{value:'blocked',label:'선택 불가',disabled:true}]} name="region" {...(caseId==='form-reset'?{defaultValue:'seoul'}:{value:fixtureState.value as string})} onValueChange={change}/>
 <Button type="reset">초기화</Button>
 </form>
  {:else if componentId==='modal'}
@@ -57,10 +56,10 @@ function change(detail: {
  {:else if componentId==='tabs'}
 <Tabs label="안내" value={fixtureState.value as string} activationMode={fixtureState.activationMode==='automatic'?'automatic':'manual'} items={[{value:'first',label:'첫 번째',content:'첫 번째 내용'},{value:'second',label:'두 번째',content:'두 번째 내용'},{value:'disabled',label:'비활성',disabled:true,content:'비활성 내용'}]} onValueChange={change}/>
  {:else if componentId==='calendar'}
-<Calendar label="날짜 선택" referenceDate="2024-02-15" value={fixtureState.value as DateValue} onValueChange={change}/>
+<Calendar label="날짜 선택" referenceDate="2024-02-15" value={fixtureState.value as string | null} onValueChange={change}/>
  {:else if componentId==='date-input'}
 <form>
-<DateInput label="날짜" name="date" referenceDate="2024-02-15" value={fixtureState.value as DateValue} onValueChange={change}/>
+<DateInput label="날짜" name="date" referenceDate="2024-02-15" value={fixtureState.value as string | null} onValueChange={change}/>
 <Button type="submit">제출</Button>
 <Button type="reset">초기화</Button>
 </form>

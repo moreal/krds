@@ -1,15 +1,11 @@
 <script setup lang="ts">
 import { controlContract, oneOf } from '../control';
-import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, daysInMonth, parseIsoDate, weekday } from '@unofficial-krds/contracts';
+import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, daysInMonth, isCommittableDate, parseIsoDate, weekday, type DateDraft } from '@unofficial-krds/contracts';
 import { computed, nextTick, ref, useId, watch } from 'vue';
 import { useKrds } from '../context';
 import { bounds, calendarWords, copy, dictionary, empty, ends, equal, interpolate, validate } from '../date-model';
-import type { CalendarTranslations, DateValue, DateMode } from '../types';
-const p = withDefaults(defineProps<{
-    mode?: DateMode;
-    value?: DateValue;
-    modelValue?: DateValue;
-    defaultValue?: DateValue;
+import type { CalendarTranslations, DateSelectionProps, DateValue } from '../types';
+const p = withDefaults(defineProps<DateSelectionProps & {
     min?: string;
     max?: string;
     disabled?: boolean;
@@ -49,7 +45,7 @@ const words = computed(() => { const w = dictionary(calendarWords((p.locale ?? c
     throw new TypeError('Complete weekday and month arrays required'); return w; });
 const local = ref<DateValue>(copy(p.defaultValue ?? empty(range)));
 const committed = computed(() => validate(!controlled ? local.value : p.modelValue !== undefined ? p.modelValue : p.value!, range, limits.value.min, limits.value.max));
-const tentative = ref<DateValue>(copy(committed.value));
+const tentative = ref<DateDraft>(copy(committed.value));
 function startMonth(v: DateValue) { const d = ends(v)[0] ?? p.referenceDate; return (d < limits.value.min ? limits.value.min : d > limits.value.max ? limits.value.max : d).slice(0, 7) + '-01'; }
 const month = ref(startMonth(committed.value));
 const root = ref<HTMLElement>();
@@ -66,8 +62,8 @@ function name(d: string) { const [a, b] = ends(tentative.value); return [interpo
 function choose(d: string) { if (unavailable(d))
     return; const [a, b] = ends(tentative.value); tentative.value = range ? (!a || b ? { start: d, end: null } : { start: d < a ? d : a, end: d < a ? a : d }) : d; month.value = d.slice(0, 7) + '-01'; }
 const complete = computed(() => { const [a, b] = ends(tentative.value); return !p.disabled && (!range || !!a === !!b) && (!p.required || !!a) && (!a || !unavailable(a)) && (!b || !unavailable(b)); });
-function confirm() { if (!complete.value)
-    return; const next = copy(tentative.value); if (!equal(next, committed.value)) {
+function confirm() { const next = copy(tentative.value); if (!complete.value || !isCommittableDate(next))
+    return; if (!equal(next, committed.value)) {
     if (!controlled)
         local.value = copy(next);
     emit('update:modelValue', copy(next));

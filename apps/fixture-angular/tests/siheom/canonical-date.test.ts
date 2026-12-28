@@ -4,7 +4,7 @@ import { render } from '@testing-library/angular';
 import { expect, test } from 'vitest';
 import { Calendar, DateInput, type DateValue } from '@unofficial-krds/angular';
 
-const invalidValues: { label: string; mode: 'single' | 'range'; value: DateValue }[] = [
+const invalidValues: { label: string; mode: 'single' | 'range'; value: string | { start: string | null; end: string | null } }[] = [
     { label: 'single empty string', mode: 'single', value: '' },
     { label: 'two empty endpoints', mode: 'range', value: { start: '', end: '' } },
     { label: 'empty start and absent end', mode: 'range', value: { start: '', end: null } },
@@ -27,7 +27,7 @@ class CanonicalFormHarness {
 }
 test.each(invalidValues)('Reactive Forms CVA rejects $label without a user notification', async ({ mode, value }) => {
     const view = await render(CanonicalFormHarness, { inputs: { mode } });
-    expect(() => view.fixture.componentInstance.control.setValue(value)).toThrow(RangeError);
+    expect(() => view.fixture.componentInstance.control.setValue(value as DateValue)).toThrow(RangeError);
     expect(view.fixture.componentInstance.changes).toEqual([]);
 });
 

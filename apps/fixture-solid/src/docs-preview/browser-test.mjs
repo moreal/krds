@@ -299,7 +299,7 @@ scenarios['file-upload'] = async ({ page, shot }) => {
   await shot('file-upload-removed');
   await input.setInputFiles({ name: 'bad.exe', mimeType: 'application/x-msdownload', buffer: Buffer.from('x') });
   await expect(page.locator('#preview-root')).toContainText('bad.exe: 허용하지 않는 파일 형식입니다.');
-  await expect(page.locator('#preview-root')).toContainText('0 / 3개');
+  await expect(part(page, 'file-upload', 'count')).toHaveText('0개');
 };
 scenarios['footer'] = async ({ page }) => {
   const f = page.getByRole('contentinfo');

@@ -16,15 +16,6 @@ title: 'Main menu'
 - 레이블만으로 내용을 알기 어려운 메뉴에는 `description`으로 설명을 덧붙입니다.
 - 하위 메뉴는 마우스를 올리는 것만으로 열리지 않습니다. 눌러서 엽니다.
 
-## 알아 둘 점 {#notes}
-
-- 넓은 화면에서는 최상위 메뉴를 모두 보여 줍니다. 하위 메뉴 영역은 화면 높이의 70%까지만 커지고, 넘치면 그 안에서 스크롤됩니다.
-- 넓은 화면에서 하위 메뉴가 펼쳐져 있을 때 메뉴 바깥을 누르면 하위 메뉴가 접힙니다.
-- 좁은 화면에서는 메뉴를 잘라 보여 주지 않고 메뉴 열기 버튼과 전체 화면 메뉴 레이어로 바꿉니다. 레이어가 열려 있는 동안 초점은 레이어 안에 머물고, 닫으면 메뉴 열기 버튼으로 돌아갑니다.
-- `expandedId`나 `mobileOpen`을 넘기면 제어 방식으로 동작하므로 콜백에서 값을 갱신해야 화면이 바뀝니다. 제어 속성과 같은 상태의 `default` 속성은 함께 쓰지 않습니다.
-- `Header`와 함께 쓸 때는 `Header`의 `navigationLabel`이 이 메뉴의 `label`이 됩니다.
-- 한글을 조합하는 중에 누른 `Escape`는 메뉴를 닫지 않습니다.
-
 ## 접근성 {#accessibility}
 
 - `<nav>` 영역에 `label`을 이름으로 붙이고, 제목과 중첩 목록으로 메뉴 계층을 전달합니다.
@@ -46,12 +37,12 @@ title: 'Main menu'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `label` | `string` | `"메인 메뉴"` | 내비게이션 영역의 이름입니다. 화면 낭독기가 이 이름으로 영역을 읽습니다. |
+| `label` | `string` | `"메인 메뉴"` | 내비게이션 영역의 이름입니다. 화면 낭독기가 이 이름으로 영역을 읽습니다. `Header` 안에서는 `Header`의 `navigationLabel`을 씁니다. |
 | `mobileTriggerId` | `string` | — | 좁은 화면에 나타나는 메뉴 열기 버튼의 `id`입니다. |
 | `mobileTriggerLabel` | `string` | `"전체 메뉴"` | 메뉴 열기 버튼의 이름입니다. |
 | `items` **필수** | `readonly NavigationItem[]` | — | 메뉴 항목 목록입니다. 항목마다 `id`와 `label`을 넘깁니다. `href`가 있는 항목은 링크가 되고, `children`이 있는 항목에는 하위 메뉴를 여는 버튼이 나옵니다. `description`은 항목 설명으로 표시합니다. |
 | `currentId` | `string` | — | 현재 페이지에 해당하는 항목의 `id`입니다. 그 항목을 현재 위치로 표시합니다. |
-| `expandedId` | `string \| null` | — | 펼쳐진 최상위 항목의 `id`를 직접 제어합니다. `null`이면 모두 접힌 상태입니다. |
+| `expandedId` | `string \| null` | — | 펼쳐진 최상위 항목의 `id`를 직접 제어합니다. `null`이면 모두 접힌 상태입니다. `onExpandedChange`와 함께 씁니다. |
 | `defaultExpandedId` | `string \| null` | `null` | 직접 제어하지 않을 때 처음 펼쳐 둘 항목의 `id`입니다. |
 | `onExpandedChange` | `(detail: {id: string \| null}) => void` | — | 사용자가 하위 메뉴를 펼치거나 접으려 할 때 불립니다. 펼칠 항목을 `{id}`로 받고, 모두 접을 때는 `id`가 `null`입니다. |
 | `mobileOpen` | `boolean` | — | 좁은 화면의 메뉴 레이어가 열려 있는지를 직접 제어합니다. `onMobileOpenChange`와 함께 씁니다. |

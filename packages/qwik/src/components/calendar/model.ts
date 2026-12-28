@@ -1,4 +1,4 @@
-import { addDays, addMonths, parseIsoDate, weekday } from '@unofficial-krds/contracts';
+import { addDays, addMonths, parseIsoDate, weekday, type DateDraft } from '@unofficial-krds/contracts';
 import { dictionary, endpoints, interpolate, states, type DateValue, type Locale } from '../../internal/behavior';
 export interface CalendarTranslations {
     previousMonth: string;
@@ -45,9 +45,9 @@ export function monthTarget(month: string, delta: number, min: string, max: stri
     const next = addMonths(target, 1), last = next ? addDays(next, -1)! : '9999-12-31';
     return target <= max && last >= min ? target : null;
 }
-export function selectedDate(date: string, draft: DateValue, range: boolean) { const [start, end] = endpoints(draft); return start !== null && (range ? date >= start && date <= (end ?? start) : date === start); }
+export function selectedDate(date: string, draft: DateDraft, range: boolean) { const [start, end] = endpoints(draft); return start !== null && (range ? date >= start && date <= (end ?? start) : date === start); }
 export interface DayOptions {
-    draft: DateValue;
+    draft: DateDraft;
     range: boolean;
     month: string;
     today?: string;

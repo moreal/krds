@@ -2,7 +2,7 @@ import { For, Show, createSignal, createUniqueId, flush } from 'solid-js';
 import type { FileUploadContract, FileRecord, FileValidationFailure } from '@unofficial-krds/contracts';
 import { dynamic } from '@solidjs/web';
 import { owned, keyedItems, resetField, validateConfiguration } from '../../internal/catalog';
-export interface FileUploadProps extends FileUploadContract {
+export type FileUploadProps = FileUploadContract & {
     variant?: 'button' | 'dropzone';
     description?: string;
 }

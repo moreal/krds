@@ -1,5 +1,5 @@
 import { booleanAttribute, afterEveryRender, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, inject, Input, Output, signal, ViewChild, type OnInit, type OnChanges, type SimpleChanges } from '@angular/core';
-import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, formatIsoDate, parseIsoDate, weekday, type DateRangeValue, type ValueChangeDetails } from '@unofficial-krds/contracts';
+import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, formatIsoDate, isCommittableDate, parseIsoDate, weekday, type DateDraft, type DateRangeValue, type ValueChangeDetails } from '@unofficial-krds/contracts';
 import { oneOf, checkBounds, checkDate, composing, ControlMode, dateFields, emptyDate, KRDS_ENVIRONMENT, same, type DateValue, type Locale } from '../../internal/behavior';
 import { calendarTranslations, interpolate, type CalendarTranslations } from '../../internal/translations';
 @Component({ selector: 'krds-calendar', standalone: true, host: { '[attr.id]': 'null' }, changeDetection: ChangeDetectionStrategy.OnPush,
@@ -63,7 +63,7 @@ export class Calendar implements OnInit, OnChanges {
     readonly canceled = new EventEmitter<void>();
     @ViewChild('root')
     root?: ElementRef<HTMLElement>;
-    readonly tentative = signal<DateValue>(null);
+    readonly tentative = signal<DateDraft>(null);
     readonly month = signal('2000-01-01');
     private readonly local = signal<DateValue>(null);
     private readonly controlMode = new ControlMode();
@@ -100,8 +100,8 @@ export class Calendar implements OnInit, OnChanges {
         this.tentative.set(emptyDate(this.mode)); }
     canConfirm(): boolean { try { checkDate(this.tentative(), this.mode, this.min, this.max); } catch { return false; } if (this.disabled)
         return false; const [start, end] = dateFields(this.tentative()); return !(this.required && !start) && !(this.mode === 'range' && !!start !== !!end); }
-    confirm(): void { if (!this.canConfirm())
-        return; const value = this.tentative(); if (!same(value, this.current())) {
+    confirm(): void { const value = this.tentative(); if (!this.canConfirm() || !isCommittableDate(value))
+        return; if (!same(value, this.current())) {
         if (this.value === undefined)
             this.local.set(value);
         this.valueChange.emit({ value });

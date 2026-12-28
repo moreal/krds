@@ -21,14 +21,6 @@ title: 'Table'
 - 데이터 사이의 복잡한 관계를 보여 주려면 막대그래프 같은 차트나 인포그래픽을 검토합니다.
 - 항목 선택이나 항목별 동작처럼 복잡한 상호작용이 필요하면 `StructuredList`를 씁니다.
 
-## 알아 둘 점 {#notes}
-
-- 개수, 비율, 용량 같은 양적 숫자 열은 `kind`를 `number`로, 텍스트와 날짜·우편번호 같은 명목 데이터 열은 `text`나 `date`로 지정합니다.
-- 행을 실제로 재정렬하는 일은 쓰는 쪽에서 합니다. `onSortChange`에서 `rows`를 다시 정렬하고 `sort`를 갱신해 넘깁니다.
-- 정렬 기능을 제공할 때 처음 상태는 첫 번째 열 기준으로 정렬된 상태로 둡니다.
-- 화면이 좁아 표가 다 들어가지 않으면 표 영역을 가로로 스크롤합니다. 데이터를 잘라 내거나 낱말 중간에서 줄바꿈하지 않습니다.
-- `rowHeaderColumnId`가 `columns`에 없는 `id`이면 오류를 냅니다.
-
 ## 접근성 {#accessibility}
 
 - 실제 `<table>`로 표시하고 `caption`, 열 헤더, 행 헤더를 연결하므로 화면 낭독기가 셀을 헤더와 함께 읽습니다.
@@ -49,12 +41,12 @@ title: 'Table'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `rowHeaderColumnId` | `string` | — | 행 제목으로 쓸 열의 `id`입니다. 지정하면 그 열의 셀을 행 헤더로 표시해, 화면 낭독기가 각 데이터 셀을 행 제목과 함께 읽습니다. |
+| `rowHeaderColumnId` | `string` | — | 행 제목으로 쓸 열의 `id`입니다. 지정하면 그 열의 셀을 행 헤더로 표시해, 화면 낭독기가 각 데이터 셀을 행 제목과 함께 읽습니다. `columns`에 없는 `id`이면 오류가 납니다. |
 | `caption` **필수** | `string` | — | 표의 제목이자 설명입니다. 표의 목적과 어떤 헤더로 구성되는지를 문장으로 적습니다. |
-| `columns` **필수** | `readonly TableColumn[]` | — | 열 정의 목록입니다. `label`은 열 헤더 문구이고, `kind`가 `number`인 열은 끝쪽(오른쪽)으로, `text`와 `date`인 열은 시작쪽(왼쪽)으로 정렬합니다. `sortable`이 `true`인 열은 `onSortChange`를 함께 넘겼을 때 헤더에 정렬 버튼이 생깁니다. |
+| `columns` **필수** | `readonly TableColumn[]` | — | 열 정의 목록입니다. `label`은 열 헤더 문구이고, `kind`가 `number`인 열은 끝쪽(오른쪽)으로, `text`와 `date`인 열은 시작쪽(왼쪽)으로 정렬합니다. `sortable`이 `true`인 열은 `onSortChange`를 함께 넘겼을 때 헤더에 정렬 버튼이 생깁니다. 우편번호처럼 양을 나타내지 않는 숫자는 `text`로 지정합니다. |
 | `rows` **필수** | `readonly {id: string; cells: Readonly<Record<string, string \| number \| null>>}[]` | — | 행 데이터 목록입니다. `cells`는 열 `id`를 키로 하는 값의 묶음이며, 값이 `null`인 셀에는 대시를 표시합니다. |
-| `sort` | `{columnId: string; direction: 'ascending' \| 'descending'}` | — | 현재 정렬 기준 열과 방향입니다. 해당 열 헤더에 정렬 방향을 표시합니다. 생략하면 어느 열도 정렬된 상태로 표시하지 않습니다. |
-| `onSortChange` | `(detail: {columnId: string; direction: 'ascending' \| 'descending'}) => void` | — | 사용자가 열 헤더의 정렬 버튼을 누르면 불리고, 요청한 `columnId`와 `direction`을 받습니다. 지금 오름차순으로 정렬된 열을 누르면 `descending`을, 그 밖에는 `ascending`을 요청합니다. 넘기지 않으면 정렬 버튼이 생기지 않습니다. |
+| `sort` | `{columnId: string; direction: 'ascending' \| 'descending'}` | — | 현재 정렬 기준 열과 방향입니다. 해당 열 헤더에 정렬 방향을 표시합니다. 생략하면 어느 열도 정렬된 상태로 표시하지 않습니다. 정렬을 제공한다면 처음에는 첫 번째 열을 기준으로 정렬해 둡니다. |
+| `onSortChange` | `(detail: {columnId: string; direction: 'ascending' \| 'descending'}) => void` | — | 사용자가 열 헤더의 정렬 버튼을 누르면 불리고, 요청한 `columnId`와 `direction`을 받습니다. 지금 오름차순으로 정렬된 열을 누르면 `descending`을, 그 밖에는 `ascending`을 요청합니다. 넘기지 않으면 정렬 버튼이 생기지 않습니다. 여기서 `rows`를 다시 정렬하고 `sort`를 갱신합니다. |
 
 속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 

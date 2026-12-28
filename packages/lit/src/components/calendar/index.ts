@@ -1,7 +1,7 @@
 import { html, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, parseIsoDate, weekday, daysInMonth, formatIsoDate } from '@unofficial-krds/contracts';
-import type { DateRangeValue } from '@unofficial-krds/contracts';
+import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, parseIsoDate, weekday, daysInMonth, formatIsoDate, isCommittableDate } from '@unofficial-krds/contracts';
+import type { DateDraft, DateRangeDraft, DateRangeValue } from '@unofficial-krds/contracts';
 import { KrdsElement, ValueState } from '../base.js';
 import { empty, equal, validateValue, translations, template, type DateValue, type CalendarTranslations } from './model.js';
 export class Calendar extends KrdsElement {
@@ -16,7 +16,7 @@ export class Calendar extends KrdsElement {
     declare referenceDate: string;
     declare today: string | undefined;
     declare translations: Partial<CalendarTranslations>;
-    declare private tentative: DateValue;
+    declare private tentative: DateDraft;
     declare private view: string;
     private state = new ValueState<DateValue>();
     private previous: DateValue | undefined;
@@ -49,7 +49,7 @@ export class Calendar extends KrdsElement {
         return; if (this.dateMode === 'single')
         this.tentative = date;
     else {
-        const range = this.tentative as DateRangeValue;
+        const range = this.tentative as DateRangeDraft;
         if (!range.start || range.end)
             this.tentative = { start: date, end: null };
         else
@@ -64,8 +64,8 @@ export class Calendar extends KrdsElement {
     catch {
         return false;
     } }
-    private confirm() { if (!this.canConfirm())
-        return; const value = structuredClone(this.tentative); if (!equal(value, this.committedValue)) {
+    private confirm() { const value = structuredClone(this.tentative); if (!this.canConfirm() || !isCommittableDate(value))
+        return; if (!equal(value, this.committedValue)) {
         this.state.set(value);
         this.emit('value-change', { value });
     } this.emit('confirm', { value }); this.requestUpdate(); }

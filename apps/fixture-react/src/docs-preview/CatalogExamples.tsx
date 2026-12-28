@@ -123,7 +123,7 @@ export function ModalExample(){return <Modal title="확인" trigger={<Button var
 
 export function TabsExample(){return <Tabs label="안내" items={[{value:'overview',label:'개요',panel:<p>개요 내용</p>},{value:'details',label:'상세',panel:<p>상세 내용</p>}]}/>;}
 
-export function CalendarExample(){return <Calendar referenceDate="2024-02-15"/>;}
+export function CalendarExample(){return <Calendar label="방문 날짜" referenceDate="2024-02-15"/>;}
 
 export function DateInputExample(){return <DateInput label="방문일" name="visit" referenceDate="2024-02-15"/>;}
 
@@ -211,7 +211,7 @@ const LinkExampleProps = {"href": localRoute('application'), "label": "신청 �
 
 export function LinkExample(){return <Link {...LinkExampleProps}/>;}
 
-const FABExampleProps = {"label": "새 신청", "icon": "plus", "defaultExpanded": false} satisfies FABProps;
+const FABExampleProps = {"label": "새 신청", "icon": "plus"} satisfies FABProps;
 
 export function FABExample(){const [count,setCount]=useState(0);return <><FAB {...FABExampleProps} onAction={()=>setCount(n=>n+1)}/><p role="status">새 신청 {count}건</p></>;}
 
@@ -223,7 +223,7 @@ const CheckboxExampleProps = {"label": "이용약관 동의", "name": "consent",
 
 export function CheckboxExample(){return <FormExample><Checkbox {...CheckboxExampleProps}/></FormExample>;}
 
-const TagExampleProps = {"items": [{"id": "a", "label": "서울", "href": localRoute('seoul')}, {"id": "b", "label": "부산", "href": localRoute('busan')}], "mode": "static", "selectedIds": []} satisfies TagProps;
+const TagExampleProps = {"items": [{"id": "a", "label": "서울", "href": localRoute('seoul')}, {"id": "b", "label": "부산", "href": localRoute('busan')}]} satisfies TagProps;
 
 export function TagExample(){const [ids,setIds]=useState<readonly string[]>([]);return <><Tag {...TagExampleProps} mode="toggle" selectedIds={ids} onSelectionChange={({ids})=>setIds(ids)}/><p role="status">선택 지역: {ids.map(id=>id==='a'?'서울':'부산').join(', ')||'없음'}</p></>;}
 

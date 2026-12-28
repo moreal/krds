@@ -1,18 +1,11 @@
-import { parseIsoDate } from '@unofficial-krds/contracts';
-import type { DateRangeValue, ValueChangeDetails } from '@unofficial-krds/contracts';
+import { isCommittableDate, parseIsoDate } from '@unofficial-krds/contracts';
+import type { DateDraft, DateRangeValue, DateSelection, ValueChangeDetails } from '@unofficial-krds/contracts';
 
 export type DateValue = string | null | DateRangeValue;
-export type DateModeProps = {
-  mode?: 'single'; value?: string | null; defaultValue?: string | null;
-  onValueChange?: (details: ValueChangeDetails<string | null>) => void;
-} | {
-  mode: 'range'; value?: DateRangeValue; defaultValue?: DateRangeValue;
-  onValueChange?: (details: ValueChangeDetails<DateRangeValue>) => void;
-};
 export const emptyValue = (range: boolean): DateValue => range ? { start: null, end: null } : null;
-export const copyValue = (value: DateValue): DateValue => typeof value === 'object' && value !== null ? { ...value } : value;
-export const endpoints = (value: DateValue): [string | null, string | null] => typeof value === 'object' && value !== null ? [value.start, value.end] : [value, null];
-export const sameValue = (a: DateValue, b: DateValue): boolean => endpoints(a).every((value, index) => value === endpoints(b)[index]);
+export const copyValue = <T extends DateDraft>(value: T): T => typeof value === 'object' && value !== null ? { ...value } : value;
+export const endpoints = (value: DateDraft): [string | null, string | null] => typeof value === 'object' && value !== null ? [value.start, value.end] : [value, null];
+export const sameValue = (a: DateDraft, b: DateDraft): boolean => endpoints(a).every((value, index) => value === endpoints(b)[index]);
 export function strictDate(value: string, name: string): string {
   if (typeof value !== 'string' || !parseIsoDate(value)) throw new RangeError(`${name} must be a strict Gregorian ISO date.`);
   return value;
@@ -29,7 +22,7 @@ export function validateValue(value: DateValue, range: boolean, min: string, max
   if (range) {
     if (typeof value !== 'object' || value === null || !('start' in value) || !('end' in value)) throw new TypeError('Range mode requires { start, end }.');
     if (value.start === null && value.end === null) return value;
-    if (value.start === null || value.end === null) throw new RangeError('A committed range must have both endpoints.');
+    if (!isCommittableDate(value)) throw new RangeError('A committed range must have both endpoints.');
     strictDate(value.start, 'start'); strictDate(value.end, 'end');
     if (value.start > value.end || value.start < min || value.end > max) throw new RangeError('Invalid or unavailable committed range.');
   } else {
@@ -38,7 +31,7 @@ export function validateValue(value: DateValue, range: boolean, min: string, max
   }
   return value;
 }
-export function notifyValue(props: DateModeProps, value: DateValue) {
+export function notifyValue(props: DateSelection, value: DateValue) {
   (props.onValueChange as ((details: ValueChangeDetails<DateValue>) => void) | undefined)?.({ value: copyValue(value) });
 }
 export function interpolate(text: string, values: Record<string, string | number>): string {
