@@ -32,8 +32,8 @@ export async function shellProof({ browser, browserName, origin, framework, regi
       await variants.selectOption('secondary'); await ready(page);
       assert.equal(new URL(page.url()).searchParams.get('example'), 'secondary'); assert.equal(new URL(page.url()).hash, '#button');
       const secondary = page.frameLocator('.native-demo iframe'); await secondary.getByRole('button', { name: '관심 목록에 담기', exact: true }).click(); await secondary.getByText('관심 목록 1건', { exact: true }).waitFor();
-      assert.match(await page.locator('.native-demo pre code').first().textContent(), /SecondaryButtonExample/);
-      await page.reload(); await ready(page); assert.equal(await page.getByLabel('예시', { exact: true }).inputValue(), 'secondary'); await secondary.getByText('관심 목록 0건', { exact: true }).waitFor(); assert.match(await page.locator('.native-demo pre code').first().textContent(), /SecondaryButtonExample/);
+      assert.match(await page.locator('.native-demo pre code').first().textContent(), /관심 목록에 담기/);
+      await page.reload(); await ready(page); assert.equal(await page.getByLabel('예시', { exact: true }).inputValue(), 'secondary'); await secondary.getByText('관심 목록 0건', { exact: true }).waitFor(); assert.match(await page.locator('.native-demo pre code').first().textContent(), /관심 목록에 담기/);
       await paintedScreenshot(page, resolve(dir, 'button-secondary.png'));
       lines.push('button/secondary: shared URL, reload restore, native result');
     }

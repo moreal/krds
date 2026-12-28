@@ -1,28 +1,19 @@
-import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Component, signal } from '@angular/core';
 import { TextInput } from '@unofficial-krds/angular/text-input';
-import { Button } from '@unofficial-krds/angular/button';
+import { FormExample } from './FormExample';
 
 @Component({
   selector: 'docs-text-input-example',
   standalone: true,
-  imports: [FormsModule, TextInput, Button],
+  imports: [TextInput, FormExample],
   template: `
-    <form #form="ngForm" (reset)="name = ''; submitted = ''">
-      <krds-text-input id="applicant" label="신청인 이름" name="applicant" [(ngModel)]="name" autocomplete="name"
-        status="error" errorId="name-error" [iconAction]="clear" />
-      <p id="name-error">신청인 이름을 입력하세요</p>
-      <div class="preview-actions">
-        <button krdsButton type="button" (click)="submitted = name">제출</button>
-      </div>
-      <p role="status">입력: {{ name || '없음' }} / 제출: {{ submitted || '없음' }}</p>
-      <div class="preview-actions">
-        <button krdsButton variant="secondary" type="reset">초기화</button>
-      </div>
-    </form>`,
+    <docs-form-example>
+      <krds-text-input label="신청인 이름" name="applicant" autocomplete="name" status="error" errorId="name-error" [iconAction]="help" />
+      <p id="name-error">신청인 이름을 입력하세요.</p>
+    </docs-form-example>
+    <p role="status">{{ note() }}</p>`,
 })
 export class TextInputExample {
-  name = '';
-  submitted = '';
-  readonly clear = { label: '입력 지우기', onAction: () => { this.name = ''; } };
+  readonly note = signal('');
+  readonly help = { label: '이름 입력 안내', onAction: () => this.note.set('이름 입력 안내를 열었습니다.') };
 }

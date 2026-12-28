@@ -52,21 +52,21 @@ test('Carousel: after a timer advance, focus entry pauses with a 재생 label, l
   try {
     const part = name => page.locator(`[data-krds-component="carousel"][data-krds-part="${name}"]`), play = part('play-pause'), root = part('root');
     const position = () => part('position').textContent().then(text => text.replace(/\s+/g, ' ').trim()), requests = () => page.locator('#requests').textContent();
-    await poll(() => play.textContent(), '정지', 'resumed autoplay label');
+    await poll(() => play.textContent(), '슬라이드 멈춤', 'resumed autoplay label');
     await page.clock.fastForward(6100);
     await poll(position, '2 / 3', 'timer advance');
     await page.keyboard.press('Tab');
     assert.equal(await play.evaluate(node => node === document.activeElement), true, 'Tab enters the play/pause control');
     await page.clock.runFor(100);
     await poll(() => root.getAttribute('data-krds-state'), 'paused', 'focus entry pauses');
-    await poll(() => play.textContent(), '재생', 'play/pause label after focus pause');
+    await poll(() => play.textContent(), '슬라이드 재생', 'play/pause label after focus pause');
     for (let i = 0; i < 6 && await root.evaluate(node => node.contains(document.activeElement)); i++) await page.keyboard.press('Tab');
     assert.equal(await root.evaluate(node => node.contains(document.activeElement)), false, 'focus left the carousel');
     await page.clock.fastForward(6500);
     assert.equal(await position(), '2 / 3', 'leaving does not restart');
     assert.equal(await requests(), '0', 'no passive playback callbacks');
     await play.focus(); await page.keyboard.press('Enter'); await page.clock.runFor(100);
-    await poll(() => play.textContent(), '정지', 'keyboard Play resumes');
+    await poll(() => play.textContent(), '슬라이드 멈춤', 'keyboard Play resumes');
     assert.equal(await requests(), '0', 'no same-intent duplicate callback');
     await page.clock.fastForward(6100);
     await poll(position, '3 / 3', 'position keeps updating after resumed advance');
@@ -82,7 +82,7 @@ test('Carousel: the multiple layout keeps two slides exposed from the first to t
   try {
     const exposure = () => page.locator('[data-krds-component="carousel"][data-krds-part="slide"]').evaluateAll(slides => slides.map(slide => !slide.hidden && !slide.inert ? 'on' : slide.hidden && slide.inert ? 'off' : 'partial').join(' '));
     await poll(exposure, 'on on off off', 'first position after resume');
-    const next = page.getByRole('button', { name: '다음 슬라이드', exact: true });
+    const next = page.getByRole('button', { name: '다음', exact: true });
     await next.click();
     await poll(exposure, 'off on on off', 'second position');
     await next.click(); await next.click();
@@ -94,7 +94,7 @@ test('Carousel: the multiple layout keeps two slides exposed from the first to t
 test('TutorialPanel: the stop action stays available after the running tutorial moves to the next step', async () => {
   const { page, errors, close } = await open('tutorial-panel');
   try {
-    const stop = page.getByRole('button', { name: '따라하기 중지', exact: true }), status = () => page.locator('#tutorial-status').textContent();
+    const stop = page.getByRole('button', { name: '그만 따라하기', exact: true }), status = () => page.locator('#tutorial-status').textContent();
     assert.equal(await stop.count(), 0, 'no stop action before start');
     await page.getByRole('button', { name: '따라하기 시작', exact: true }).click();
     await poll(status, '진행 중: name', 'start commits the first step');
@@ -355,8 +355,8 @@ test('latent: MainMenu drill title follows every drill after resume', async () =
       await menu.getByRole('button', { name: /^새 신청/ }).click();
       await menu.getByRole('button', { name: new RegExp(`^${round === 1 ? '서류' : '문의'} 안내`) }).click();
       await poll(() => title.textContent(), round === 1 ? '서류 안내' : '문의 안내', `round ${round}: drilled title`);
-      for (const label of ['새 신청', '신청']) { await menu.getByRole('button', { name: '이전 메뉴', exact: true }).click(); await poll(() => title.textContent(), label, `round ${round}: title after back to ${label}`); }
-      await menu.getByRole('button', { name: '이전 메뉴', exact: true }).click();
+      for (const label of ['새 신청', '신청']) { await menu.getByRole('button', { name: '이전화면', exact: true }).click(); await poll(() => title.textContent(), label, `round ${round}: title after back to ${label}`); }
+      await menu.getByRole('button', { name: '이전화면', exact: true }).click();
       await poll(() => title.count(), 0, `round ${round}: drill cleared`);
       assert.equal(await mutations(), 0, `round ${round}: no DOM churn after the drill round trip`);
     }
@@ -384,7 +384,7 @@ test('LanguageSwitcher: two languages link only to the other language and the dr
   try {
     const roots = page.locator('[data-krds-component="language-switcher"][data-krds-part="root"]');
     assert.deepEqual(await roots.nth(0).locator('a').evaluateAll(links => links.map(link => [link.textContent, link.lang])), [['English', 'en']]);
-    assert.deepEqual(await roots.nth(1).locator('[data-krds-part="trigger"]').evaluate(node => { const globe = node.firstElementChild; return [globe?.getAttribute('data-krds-part'), globe?.getAttribute('aria-hidden'), node.textContent]; }), ['globe', 'true', '언어: 한국어']);
+    assert.deepEqual(await roots.nth(1).locator('[data-krds-part="trigger"]').evaluate(node => { const globe = node.firstElementChild; return [globe?.getAttribute('data-krds-part'), globe?.getAttribute('aria-hidden'), node.textContent]; }), ['globe', 'true', '언어 변경 한국어']);
     assert.deepEqual(errors, []);
   } finally { await close(); }
 });

@@ -1,10 +1,11 @@
-import { html } from 'lit';
+import { css, html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { KrdsElement, ValueState, deepActive } from '../base.js';
 import { target } from '../catalog-support.js';
 import { AnchoredController } from '../../controllers/anchored-controller.js';
 import { restoreModalAware } from '../../controllers/surface-controller.js';
 export class Tooltip extends KrdsElement {
+    static override styles = [...KrdsElement.styles, css`:host{display:inline}`];
     static override properties = { open: { type: Boolean }, defaultOpen: { type: Boolean, attribute: 'default-open' }, text: { type: String }, relationship: { type: String }, triggerLabel: { type: String, attribute: 'trigger-label' }, triggerId: { type: String, attribute: 'trigger-id' }, textId: { type: String, attribute: 'text-id' }, placement: { type: String }, fallbackFocusId: { type: String, attribute: 'fallback-focus-id' }, touchToggle: { type: Boolean, attribute: 'touch-toggle' }, suppressed: { state: true } };
     declare open: boolean | undefined;
     declare defaultOpen: boolean | undefined;

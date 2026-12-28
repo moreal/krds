@@ -78,7 +78,7 @@ test('Pagination gives current page semantics and actual next href', () => {
 });
 test('StructuredList preserves missing metadata and selection names', () => {
     const host = mount('StructuredList', { items: [{ id: 'one', title: '항목', href: '#one', metadata: [{ label: '기간', value: null }] }], selection: { ids: [], onChange: () => { } } });
-    expect(host.textContent).toContain('—');
+    expect(host.textContent).toContain('-');
     expect(host.querySelector('input[type="checkbox"]')?.getAttribute('aria-label')).toContain('항목');
 });
 test('CriticalAlert presents high urgency and truthful detail destination', () => { const host = mount('CriticalAlert', { urgency: 'high', label: '긴급', message: '안내', details: { label: '자세히', href: '#detail', destinationTitle: '상세' } }); expect(host.querySelector('[role="banner"]')?.getAttribute('aria-label')).toBe('긴급'); expect(host.querySelector('[role="alert"]')).toBeNull(); expect(host.querySelector('a')?.getAttribute('href')).toBe('#detail'); });

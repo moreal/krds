@@ -1,10 +1,11 @@
-import { html, type TemplateResult } from 'lit';
+import { css, html, type TemplateResult } from 'lit';
 import { KrdsElement, ValueState } from '../base.js';
 import { target, usable } from '../catalog-support.js';
 import { AnchoredController } from '../../controllers/anchored-controller.js';
 import { restoreModalAware } from '../../controllers/surface-controller.js';
 export class ContextualHelp extends KrdsElement {
-    static override properties = { open: { type: Boolean }, defaultOpen: { type: Boolean, attribute: 'default-open' }, title: { type: String }, content: { attribute: false }, variant: { type: String }, placement: { type: String }, triggerLabel: { type: String, attribute: 'trigger-label' }, relatedId: { type: String, attribute: 'related-id' }, fallbackFocusId: { type: String, attribute: 'fallback-focus-id' } };
+    static override styles = [...KrdsElement.styles, css`:host{display:inline-flex}`];
+    static override properties = { open: { type: Boolean }, defaultOpen: { type: Boolean, attribute: 'default-open' }, title: { type: String }, content: {}, variant: { type: String }, placement: { type: String }, triggerLabel: { type: String, attribute: 'trigger-label' }, relatedId: { type: String, attribute: 'related-id' }, fallbackFocusId: { type: String, attribute: 'fallback-focus-id' } };
     declare open: boolean | undefined;
     declare defaultOpen: boolean | undefined;
     declare content: string | TemplateResult;

@@ -52,7 +52,7 @@ class ContextualHelpFixture extends LitElement {
         @stop=${(event: CustomEvent) => this.local.accept('stop', event.detail)}
         @return-request=${(event: CustomEvent) => this.local.accept('return-request', event.detail)}
       ></krds-contextual-help>`}
-      ${this.local.configurationError ? html`<p data-krds-host="configuration-error" role="alert">${this.local.configurationError}</p>` : ''}<button data-krds-host="outside-action" style=${this.local.host.removeTrigger ? '' : 'margin-block-start:28rem'} id=${this.local.host.fallbackFocusId ?? ''} type="button">${this.local.host.fallbackLabel ?? '다른 작업'}</button><p role="status" data-krds-host="result" aria-label="로컬 작업 결과">${this.local.result}</p>
+      ${this.local.configurationError ? html`<p data-krds-host="configuration-error" role="alert">${this.local.configurationError}</p>` : ''}<button data-krds-host="outside-action" style=${this.local.host.removeTrigger ? '' : 'display:block;margin-block-start:28rem'} id=${this.local.host.fallbackFocusId ?? ''} type="button">${this.local.host.fallbackLabel ?? '다른 작업'}</button><p role="status" data-krds-host="result" aria-label="로컬 작업 결과">${this.local.result}</p>
     </main>`;
     }
 }

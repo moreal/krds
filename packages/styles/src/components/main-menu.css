@@ -1,6 +1,6 @@
 /* KRDS-derived: frozen component.css lines 3854–5185. */
 /* Frozen .krds-main-menu (3911–3916): white band with light dividers above and below. */
-[data-krds-component="main-menu"][data-krds-part="root"] { --krds-main-menu-available-height: 70vh; position: relative; background: var(--krds-light-color-surface-white); color: var(--krds-light-color-text-basic); }
+[data-krds-component="main-menu"][data-krds-part="root"] { --unofficial-krds-main-menu-available-height: 70vh; position: relative; background: var(--krds-light-color-surface-white); color: var(--krds-light-color-text-basic); }
 [data-krds-component="main-menu"][data-krds-part="root"]:not([data-krds-layout="mobile"]) { border-block: var(--krds-number-1) solid var(--krds-light-color-divider-gray-light); }
 [data-krds-component="main-menu"][data-krds-part="list"] { display: flex; flex-wrap: wrap; gap: 0 var(--krds-gap-5); margin: 0; padding: 0; list-style: none; }
 [data-krds-component="main-menu"][data-krds-part="item"] { min-inline-size: 0; }
@@ -31,7 +31,7 @@
 [data-krds-component="main-menu"][data-krds-part="submenu"] [data-krds-component="main-menu"][data-krds-part="link"][aria-current], [data-krds-component="main-menu"][data-krds-part="submenu"] [data-krds-component="main-menu"][data-krds-part="trigger"][aria-expanded="true"] { background: var(--krds-light-color-action-secondary-selected); color: var(--krds-light-color-text-secondary); font-weight: 700; }
 [data-krds-component="main-menu"][data-krds-part="utilities"] { display: flex; flex-wrap: wrap; gap: var(--krds-gap-4); padding: var(--krds-padding-6); }
 /* Frozen header .btn-navi (3660–3690) opens the mobile menu: borderless bold text, size-height-6, radius medium1. */
-[data-krds-component="main-menu"][data-krds-part="mobile-trigger"], [data-krds-component="main-menu"][data-krds-part="back"], [data-krds-component="main-menu"][data-krds-part="close"] { display: inline-flex; align-items: center; justify-content: center; gap: var(--krds-gap-2); min-block-size: var(--krds-size-height-6); padding: 0 var(--krds-padding-5); border: 0; border-radius: var(--krds-radius-medium1); background: var(--krds-light-color-action-secondary); color: var(--krds-light-color-text-basic); font: inherit; font-size: var(--krds-pc-font-size-navigation-depth-medium-bold); font-weight: 700; cursor: pointer; }
+[data-krds-component="main-menu"][data-krds-part="mobile-trigger"], [data-krds-component="main-menu"][data-krds-part="back"], [data-krds-component="main-menu"][data-krds-part="close"] { display: inline-flex; align-items: center; justify-content: center; gap: var(--krds-gap-2); min-block-size: var(--krds-size-height-6); padding: 0 var(--krds-padding-5); border: 0; border-radius: var(--krds-radius-medium1); background: var(--krds-light-color-action-secondary); color: var(--krds-light-color-text-basic); font: inherit; font-size: var(--krds-pc-font-size-navigation-depth-medium-bold); font-weight: 700; line-height: 1.5; cursor: pointer; }
 [data-krds-component="main-menu"][data-krds-part="mobile-trigger"]:hover, [data-krds-component="main-menu"][data-krds-part="back"]:hover, [data-krds-component="main-menu"][data-krds-part="close"]:hover { background: var(--krds-light-color-action-secondary-hover); }
 [data-krds-component="main-menu"][data-krds-part="mobile-trigger"]:active, [data-krds-component="main-menu"][data-krds-part="back"]:active, [data-krds-component="main-menu"][data-krds-part="close"]:active { background: var(--krds-light-color-action-secondary-pressed); }
 /* Frozen .krds-main-menu-mobile .gnb-wrap (4547–4558): full-height white surface. */
@@ -58,7 +58,7 @@
     inset-inline: 0;
     margin-block-start: var(--krds-number-1);
     z-index: 50;
-    max-block-size: min(70vh, var(--krds-main-menu-available-height));
+    max-block-size: min(70vh, var(--unofficial-krds-main-menu-available-height));
     overflow-y: auto;
     overscroll-behavior-block: contain;
     scroll-padding-block: var(--krds-number-4);
@@ -73,3 +73,5 @@
 [data-krds-component="main-menu"][data-krds-part="mobile-content"] [data-krds-component="main-menu"][data-krds-part="submenu"] {
   padding-inline: 0;
 }
+dialog[data-krds-component="main-menu"][data-krds-part="mobile-content"] { margin: 0; border: 0; inline-size: 100%; max-inline-size: none; block-size: 100dvh; max-block-size: none; }
+[data-krds-component="main-menu"][data-krds-part="root"][data-krds-layout="mobile"]:not(:has(> :not([hidden]))) { display: none; }

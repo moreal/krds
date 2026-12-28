@@ -13,12 +13,13 @@ class HelpPanelStory extends LitElement {
     override render() {
         this.local.configure(this.recipe);
         const s = this.local.state;
-        return html `<main lang=${this.local.language} @click=${(event: MouseEvent) => this.local.localLink(event)} style="max-inline-size:64rem;margin:auto;padding:1rem;overflow-wrap:anywhere"><h1>로컬 HelpPanel 예제</h1><p>비공식 독립 로컬 예제</p><h2>컴포넌트 상태</h2>${!this.local.host.removeTopicTrigger ? html`<div>${s.topics.map((topic: { id: string; title: string }) => html`<button type="button" aria-label=${`${topic.title} 도움말`} @click=${() => this.querySelector('krds-help-panel')?.selectTopic(topic.id)}>${topic.title} 도움말</button>`)}</div>` : ''}
+        return html `<main lang=${this.local.language} @click=${(event: MouseEvent) => this.local.localLink(event)} style="max-inline-size:64rem;margin:auto;padding:1rem;overflow-wrap:anywhere"><h1>로컬 HelpPanel 예제</h1><p>비공식 독립 로컬 예제</p><h2>컴포넌트 상태</h2>
       <button id="panel-fallback" type="button">다음 신청 작업</button>
       <krds-help-panel
         .defaultOpen=${s.defaultOpen}
         .defaultSelectedTopicId=${s.defaultSelectedTopicId}
         .fallbackFocusId=${s.fallbackFocusId}
+        .hideTopicTriggers=${this.local.host.removeTopicTrigger === true}
         .mode=${s.mode}
         .open=${s.open}
         .topics=${s.topics}

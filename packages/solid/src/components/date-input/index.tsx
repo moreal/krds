@@ -13,7 +13,7 @@ export interface DateInputTranslations {
   requiredError:string; formatError:string; incompleteRangeError:string; orderError:string; minError:string; maxError:string;
 }
 const dictionaries: Record<'ko-KR'|'en-US',DateInputTranslations> = {
-  'ko-KR': { startLabel:'시작일', endLabel:'종료일', formatHint:'YYYY-MM-DD 형식으로 입력하세요. 예: 2024-02-29', openCalendar:'달력 열기', calendarTitle:'날짜 선택', requiredError:'날짜를 입력하세요', formatError:'YYYY-MM-DD 형식의 올바른 날짜를 입력하세요', incompleteRangeError:'시작일과 종료일을 모두 입력하세요', orderError:'종료일은 시작일보다 빠를 수 없습니다', minError:'{min} 이후 날짜를 입력하세요 (당일 포함)', maxError:'{max} 이전 날짜를 입력하세요 (당일 포함)' },
+  'ko-KR': { startLabel:'시작일', endLabel:'종료일', formatHint:'YYYY-MM-DD 형식으로 입력하세요. 예: 2024-02-29', openCalendar:'달력 열기', calendarTitle:'달력', requiredError:'날짜를 입력하세요', formatError:'YYYY-MM-DD 형식의 올바른 날짜를 입력하세요', incompleteRangeError:'시작일과 종료일을 모두 입력하세요', orderError:'종료일은 시작일보다 빠를 수 없습니다', minError:'{min} 이후 날짜를 입력하세요 (당일 포함)', maxError:'{max} 이전 날짜를 입력하세요 (당일 포함)' },
   'en-US': { startLabel:'Start date', endLabel:'End date', formatHint:'Enter YYYY-MM-DD, for example 2024-02-29', openCalendar:'Open calendar', calendarTitle:'Choose date', requiredError:'Enter a date', formatError:'Enter a valid date in YYYY-MM-DD format', incompleteRangeError:'Enter both start and end dates', orderError:'End date must not precede start date', minError:'Enter a date on or after {min}', maxError:'Enter a date on or before {max}' },
 };
 interface DateInputBaseProps {

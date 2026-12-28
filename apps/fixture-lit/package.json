@@ -9,7 +9,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build:local": "vite build",
     "contract": "node ../../tools/run-contract-tests.mjs --framework lit",
-    "docs-preview:local": "node src/docs-preview/write-definitions.mjs && vite build --config vite.docs-preview.config.ts",
+    "docs-preview:local": "vite build --config vite.docs-preview.config.ts",
     "test:docs-preview": "node src/docs-preview/verify.mjs"
   },
   "devDependencies": {

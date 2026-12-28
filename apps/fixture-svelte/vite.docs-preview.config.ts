@@ -1,9 +1,10 @@
 import { defineConfig, type Plugin } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
-import { readFileSync, existsSync, cpSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { resolve, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sha256 } from '../../tools/docs-previews/contract.mjs';
+import { copyLocalAssets } from '../../tools/docs-previews/local-assets.mjs';
 import { writeArtifactManifest } from '../../tools/docs-previews/manifest.mjs';
 import { portableSvelteHeadIds } from '../../tools/docs-previews/svelte-head.mjs';
 
@@ -33,7 +34,7 @@ const capture: Plugin = {
     captured.set(id, { id: id.replaceAll(root + '/', ''), sha256: sha256(code), originals, ...identity(id) });
   },
   writeBundle() {
-    cpSync(resolve(fixture, 'public/local-assets'), resolve(fixture, 'dist/docs-preview/local-assets'), {recursive:true, filter: source => !/intentional-missing-image\.svg$/.test(source)}); // declared absent references must really 404
+    copyLocalAssets({ root, outputDir: resolve(fixture, 'dist/docs-preview') });
     const inputs = [...captured.values()];
     const bindings = definitions.demos.flatMap(d => d.sources.map(s => ({
       componentId: d.componentId, exampleId: d.exampleId,

@@ -55,28 +55,28 @@ try{
   });
   await patch({state:'error',iconOnly:false,size:'medium'});
   await check('error-retry-supplied-name-status-and-size',async()=>{
-    await expect(page.getByRole('button',{name:'문서 읽기 다시 재생',exact:true})).toHaveText('문서 읽기 다시 재생');
+    await expect(page.getByRole('button',{name:'문서 읽기 재생',exact:true})).toHaveText('문서 읽기 재생');
     await expect(part('status')).toHaveText('읽기에 실패했습니다. 다시 시도하세요.');await expect(part('root')).toHaveAttribute('data-krds-size','medium');assert.deepEqual(await events(),[]);
   });
   const expected=action=>({name:'request',detail:{action,summary:'이 문서의 목적과 이용 순서',locale:'ko-KR'}});
   await check('retry-Enter-requests-play-once-and-reachable-controls',async()=>{
-    await page.getByRole('button',{name:'문서 읽기 다시 재생',exact:true}).press('Enter');
+    await page.getByRole('button',{name:'문서 읽기 재생',exact:true}).press('Enter');
     await expect(host('speech-state')).toHaveText('playing');await expect(host('speech-driver-active')).toHaveText('true');
     await expect(page.getByRole('button',{name:'문서 읽기 재생',exact:true})).toBeDisabled();
-    await expect(page.getByRole('button',{name:'문서 읽기 일시정지',exact:true})).toBeEnabled();await expect(page.getByRole('button',{name:'문서 읽기 중지',exact:true})).toBeEnabled();
+    await expect(page.getByRole('button',{name:'문서 읽기 일시정지',exact:true})).toBeEnabled();await expect(page.getByRole('button',{name:'문서 읽기 정지',exact:true})).toBeEnabled();
     await expect.poll(events).toEqual([expected('play')]);
   });
   await check('pause-Space-and-canonical-resume-name',async()=>{
     await page.getByRole('button',{name:'문서 읽기 일시정지',exact:true}).press('Space');
-    await expect(host('speech-state')).toHaveText('paused');await expect(page.getByRole('button',{name:'문서 읽기 다시 재생',exact:true})).toBeEnabled();
+    await expect(host('speech-state')).toHaveText('paused');await expect(page.getByRole('button',{name:'문서 읽기 재생',exact:true})).toBeEnabled();
     await expect.poll(events).toEqual([expected('play'),expected('pause')]);
   });
   await check('canonical-resume-requests-resume-once',async()=>{
-    await page.getByRole('button',{name:'문서 읽기 다시 재생',exact:true}).click();await expect(host('speech-state')).toHaveText('playing');
+    await page.getByRole('button',{name:'문서 읽기 재생',exact:true}).click();await expect(host('speech-state')).toHaveText('playing');
     await expect.poll(events).toEqual([expected('play'),expected('pause'),expected('resume')]);
   });
   await check('explicit-stop-restores-idle-functional-name-and-disposes-driver',async()=>{
-    await page.getByRole('button',{name:'문서 읽기 중지',exact:true}).click();await expect(host('speech-state')).toHaveText('idle');
+    await page.getByRole('button',{name:'문서 읽기 정지',exact:true}).click();await expect(host('speech-state')).toHaveText('idle');
     await expect(page.getByRole('button',{name:'문서 읽기 재생',exact:true})).toBeEnabled();await expect(host('speech-driver-active')).toHaveText('false');await expect(host('speech-driver-lifecycle')).toHaveText('disposed');
     await expect.poll(events).toEqual([expected('play'),expected('pause'),expected('resume'),expected('stop')]);
   });

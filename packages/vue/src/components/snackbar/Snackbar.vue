@@ -60,7 +60,7 @@ onUnmounted(() => {
 <p data-krds-component="snackbar" data-krds-part="message" data-krds-state="">{{message.text}}</p>
 <p v-if="message.error">{{message.error}}</p>
 </div>
-<a v-if="action?.kind==='link'" data-krds-component="snackbar" data-krds-part="action" data-krds-state="" :href="action.href" :target="action.target" :rel="action.target==='_blank'?[action.rel,'noopener noreferrer'].filter(Boolean).join(' '):action.rel">{{action.label}}{{action.target==='_blank'?' (새 창)':''}}</a>
+<a v-if="action?.kind==='link'" data-krds-component="snackbar" data-krds-part="action" data-krds-state="" :href="action.href" :target="action.target" :rel="action.target==='_blank'?[action.rel,'noopener noreferrer'].filter(Boolean).join(' '):action.rel">{{action.label}}{{action.target==='_blank'?' (새 창 열림)':''}}</a>
 <button v-else-if="action" type="button" data-krds-component="snackbar" data-krds-part="action" data-krds-state="" :disabled="message.actionPending" @click="requestAction()">{{p.action?.label}}</button>
 <button type="button" data-krds-component="snackbar" data-krds-part="close" data-krds-state="" aria-label="알림 닫기" @click="close">닫기</button>
 </div>

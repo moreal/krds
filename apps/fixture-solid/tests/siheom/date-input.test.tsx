@@ -99,11 +99,11 @@ test('calendar cancel preserves invalid draft; confirm commits once and returns 
   fireEvent.input(input, { target: { value: '잘못된 날짜' } }); flush(); enter(input);
   const trigger = screen.getByRole('button', { name: '달력 열기' });
   fireEvent.click(trigger); flush();
-  expect(await screen.findByRole('dialog', { name: '날짜 선택' })).toBeVisible();
+  expect(await screen.findByRole('dialog', { name: '달력' })).toBeVisible();
   fireEvent.click(screen.getByRole('button', { name: '취소' })); flush(); await Promise.resolve();
   expect(input.value).toBe('잘못된 날짜');
   fireEvent.click(trigger); flush();
-  await screen.findByRole('dialog', { name: '날짜 선택' });
+  await screen.findByRole('dialog', { name: '달력' });
   fireEvent.click(screen.getByRole('button', { name: /^2024년 2월 29일/ })); flush();
   fireEvent.click(screen.getByRole('button', { name: '확인' })); flush(); await Promise.resolve();
   expect(input.value).toBe('2024-02-29');
@@ -126,7 +126,7 @@ test('popup returns focus to explicit fallback when its opener disappears', asyn
   const [withCalendar,setWithCalendar]=createSignal(true);
   render(() => <><DateInput label="날짜" withCalendar={withCalendar()} returnFocusId="date-fallback" /><button id="date-fallback">다음 작업</button></>);
   fireEvent.click(screen.getByRole('button',{name:'달력 열기'})); flush();
-  await screen.findByRole('dialog',{name:'날짜 선택'});
+  await screen.findByRole('dialog',{name:'달력'});
   setWithCalendar(false); flush();
   fireEvent.click(screen.getByRole('button',{name:'취소'})); flush();
   await Promise.resolve();
@@ -159,12 +159,12 @@ test('popup Escape closes only the topmost dialog and ignores composing Escape',
   const Modal=(solid as any).Modal;
   render(() => <Modal title="바깥 대화상자" defaultOpen><DateInput label="날짜" /></Modal>);
   fireEvent.click(screen.getByRole('button',{name:'달력 열기'})); flush();
-  const popup=await screen.findByRole('dialog',{name:'날짜 선택'});
+  const popup=await screen.findByRole('dialog',{name:'달력'});
   fireEvent.keyDown(popup,{key:'Escape',isComposing:true}); flush();
   expect(popup).toBeVisible();
   fireEvent.keyDown(popup,{key:'Escape'}); flush();
   await Promise.resolve();
-  expect(screen.queryByRole('dialog',{name:'날짜 선택'})).toBeNull();
+  expect(screen.queryByRole('dialog',{name:'달력'})).toBeNull();
   expect(screen.getByRole('dialog',{name:'바깥 대화상자'})).toBeVisible();
 });
 

@@ -30,6 +30,10 @@ export interface DateInputTranslations {
 export interface CalendarTranslations {
     previousMonth: string;
     nextMonth: string;
+    yearSelect: string;
+    monthSelect: string;
+    yearLabel: string;
+    monthOptionLabel: string;
     today: string;
     clear: string;
     cancel: string;

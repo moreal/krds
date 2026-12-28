@@ -145,6 +145,7 @@
         "{workspaceRoot}/apps/docs/demo-acceptance.json",
         "{workspaceRoot}/catalog/**/*",
         "{workspaceRoot}/tools/docs-previews/**/*",
+        "{workspaceRoot}/apps/fixture-react/public/local-assets/**/*",
         "{workspaceRoot}/yarn.lock",
         "{workspaceRoot}/.yarnrc.yml",
         "{workspaceRoot}/compatibility/**/*",

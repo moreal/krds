@@ -26,7 +26,7 @@ export async function assertCatalogBoundary(page,fixture) {
       const headers=table.locator('thead tr').first().locator(':scope > th');await expect(headers).toHaveCount(s.columns.length);
       for(let column=0;column<s.columns.length;column++){await expect(headers.nth(column)).toContainText(s.columns[column].label);await expect(headers.nth(column)).toHaveAttribute('scope','col');}
       const rows=table.locator('tbody tr');await expect(rows).toHaveCount(s.rows.length);
-      for(let row=0;row<s.rows.length;row++){const cells=rows.nth(row).locator(':scope > th, :scope > td');await expect(cells).toHaveCount(s.columns.length);for(let column=0;column<s.columns.length;column++)await expect(cells.nth(column)).toHaveText(String(s.rows[row].cells[s.columns[column].id]??'—'));}
+      for(let row=0;row<s.rows.length;row++){const cells=rows.nth(row).locator(':scope > th, :scope > td');await expect(cells).toHaveCount(s.columns.length);for(let column=0;column<s.columns.length;column++)await expect(cells.nth(column)).toHaveText(String(s.rows[row].cells[s.columns[column].id]??'-'));}
       return;
     }
     case 'masthead': await assertMastheadPolicy(page,fixture);return;
@@ -51,7 +51,7 @@ export async function assertCatalogBoundary(page,fixture) {
     case 'contextual-help': await tag(role(page,'button',s.triggerLabel),'button');return;
     case 'tooltip': await tag(page.locator(`[id="${s.triggerId}"]`),'button');return;
     case 'tts': await tag(part(page,id,'play'),'button');return;
-    case 'file-upload': await tag(part(page,id,'file-input'),'input');await expect(part(page,id,'file-input')).toHaveAttribute('type','file');await tag(page.getByRole('button',{name:/^파일 선택(?:\s|$)/}),'button');return;
+    case 'file-upload': await tag(part(page,id,'file-input'),'input');await expect(part(page,id,'file-input')).toHaveAttribute('type','file');await tag(page.getByRole('button',{name:/^파일선택(?:\s|$)/}),'button');return;
     case 'language-switcher': if(s.options.length>2)await tag(part(page,id,'trigger'),'button');else await tag(role(page,'link',s.options.find(option=>option.locale!==s.currentLocale).nativeLabel),'a');return;
     case 'resize': await tag(part(page,id,'trigger'),'button');return;
     case 'accessible-media': await tag(part(page,id,'media'),s.media.kind==='audio'?'audio':'video');return;

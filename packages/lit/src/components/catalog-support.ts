@@ -1,5 +1,5 @@
 import { type PropertyValues, type PropertyDeclarations } from 'lit';
-import { KrdsElement, effectivelyInert, unique } from './base.js';
+import { KrdsElement, effectivelyInert, shadowFocusables, unique } from './base.js';
 import { FormControlController } from '../controllers/form-control-controller.js';
 export function target(host: Element, id: string, boundary?: Document | ShadowRoot): HTMLElement | null {
     const root = boundary ?? host.getRootNode() as Document | ShadowRoot;
@@ -13,9 +13,12 @@ export function target(host: Element, id: string, boundary?: Document | ShadowRo
 export function usable(element: HTMLElement | null): element is HTMLElement {
     return !!element && element.isConnected && !effectivelyInert(element) && !element.matches(':disabled,[hidden]') && !!element.getClientRects().length;
 }
-export function focusTarget(element: HTMLElement | null) {
+export function focusTarget(element: HTMLElement | null): boolean {
     if (!usable(element))
         return false;
+    const control = element.shadowRoot && !element.hasAttribute('tabindex') ? shadowFocusables(element.shadowRoot)[0] : undefined;
+    if (control)
+        return focusTarget(control);
     const temporary = !element.hasAttribute('tabindex') && !element.matches('button,input,textarea,select,a[href]');
     if (temporary) {
         element.tabIndex = -1;

@@ -34,6 +34,10 @@ CalendarTranslations는 로캘과 병합되는 부분 재정의, 비어 있지 �
 | --- | --- | --- |
 | previousMonth | 이전 달 | Previous month |
 | nextMonth | 다음 달 | Next month |
+| yearSelect | 연도 선택 | Select year |
+| monthSelect | 월 선택 | Select month |
+| yearLabel | {year}년 | {year} |
+| monthOptionLabel | {monthNumber}월 | {monthName} |
 | today | 오늘 | Today |
 | clear | 지우기 | Clear |
 | cancel | 취소 | Cancel |
@@ -51,6 +55,6 @@ CalendarTranslations는 로캘과 병합되는 부분 재정의, 비어 있지 �
 
 ## 구조와 인수 기준 {#structure-and-acceptance}
 
-순서: 이전/다음 달 컨트롤이 있는 제목, 요일·날짜 표, 선택적 오늘, 허용될 때 지우기, 취소와 확인. 파트: `root`, `header`, `heading`, `previous`, `next`, `table`, `weekday`, `cell`, `day`, `footer`, `today`, `clear`, `cancel`, `confirm`. 날짜 상태: `today`, `selected`, `range-start`, `range-end`, `in-range`, `outside-month`, `disabled`. 초점을 선택·오늘과 구별합니다. `selected`는 편집 중 임시 선택을 반영하며, 취소된 팝업은 커밋된 DateInput 표시를 갱신하지 않습니다. 컨트롤은 해당하는 경우 `disabled`를 노출합니다.
+순서: 이전 달 버튼, 연도와 월 선택, 다음 달 버튼, 달 제목, 요일·날짜 표, 선택적 오늘, 허용될 때 지우기, 취소와 확인. 파트: `root`, `header`, `heading`, `previous`, `next`, `switch`, `select`, `option`, `table`, `weekday`, `cell`, `day`, `footer`, `today`, `clear`, `cancel`, `confirm`. 날짜 상태: `today`, `selected`, `range-start`, `range-end`, `in-range`, `outside-month`, `disabled`. 초점을 선택·오늘과 구별합니다. `selected`는 편집 중 임시 선택을 반영하며, 취소된 팝업은 커밋된 DateInput 표시를 갱신하지 않습니다. 컨트롤은 해당하는 경우 `disabled`를 노출합니다.
 
 인수: 윤년과 세기 규칙, 월·연 경계, 경계 포함 한도와 사용 불가 날짜, 같은 날/역순 클릭 범위, 부분 범위의 확인 비활성, 지우기·취소·확인과 제어 요청 횟수, 이동 중 값 이벤트 없음, 명시적 today/referenceDate, 활성 버튼 전부의 순차 접근과 추가 화살표, 한국어 전체 날짜·요일·상태 이름, 팝업 초점 복귀 대 독립 사용 시 트랩 없음, 강제 색상 모드의 색 이외 상태 단서. 원천 기록, 명세, 테스트는 렌더러 커버리지로 계산하지 않습니다.

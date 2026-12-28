@@ -1,12 +1,11 @@
 import { Show, createSignal, onSettled } from 'solid-js';
 import { hostAccepted, type BackButtonContract } from '@unofficial-krds/contracts';
-import { owned, settleThenNotify } from '../../internal/catalog';
-import { Modal } from '../modal';
+import { owned, validateConfiguration } from '../../internal/catalog';
 
 export type BackButtonProps = BackButtonContract;
 export function BackButton(props: BackButtonProps) {
   const [pending, setPending] = createSignal(false);
-  const [confirm, setConfirm] = createSignal(false);
+  validateConfiguration(() => { if (props.dirty && (props.canGoBack || props.fallbackHref) && !props.requestConfirmation) throw new TypeError('Dirty navigation requires confirmation.'); });
   let alive = true;
   let generation = 0;
   onSettled(() => () => { alive = false; generation++; });
@@ -18,7 +17,6 @@ export function BackButton(props: BackButtonProps) {
       return;
     }
     event.preventDefault();
-    if (!props.requestConfirmation) { setConfirm(true); return; }
     const token = ++generation;
     setPending(true);
     const accepted = await hostAccepted(() => props.requestConfirmation!());
@@ -26,10 +24,7 @@ export function BackButton(props: BackButtonProps) {
     setPending(false);
     if (accepted) props.onBackRequest({ reason: 'confirmed' });
   };
-  return <>
-    <Show when={!props.canGoBack && props.fallbackHref} fallback={<button type="button" {...owned('back-button', 'root', pending() ? 'pending-confirmation' : '')} disabled={!props.canGoBack && !props.fallbackHref} aria-busy={pending() ? 'true' : undefined} onClick={event => void activate(event)}><span {...owned('back-button', 'icon')} aria-hidden="true">←</span><span {...owned('back-button', 'label')}>{props.label ?? '뒤로가기'}</span></button>}>
+  return <Show when={!props.canGoBack && props.fallbackHref} fallback={<button type="button" {...owned('back-button', 'root', pending() ? 'pending-confirmation' : '')} disabled={!props.canGoBack && !props.fallbackHref} aria-busy={pending() ? 'true' : undefined} onClick={event => void activate(event)}><span {...owned('back-button', 'icon')} aria-hidden="true">←</span><span {...owned('back-button', 'label')}>{props.label ?? '뒤로가기'}</span></button>}>
       <a {...owned('back-button', 'root', pending() ? 'pending-confirmation' : '')} href={props.fallbackHref} aria-busy={pending() ? 'true' : undefined} onClick={event => void activate(event, true)}>{props.label ?? '뒤로가기'}</a>
-    </Show>
-    <Modal title="변경사항을 버리시겠습니까?" open={confirm()} onOpenChange={({ open }) => setConfirm(open)} actions={<><button type="button" onClick={() => setConfirm(false)}>취소</button><button type="button" onClick={() => { if (confirm()) settleThenNotify(() => setConfirm(false), () => props.onBackRequest({ reason: 'confirmed' })); }}>나가기</button></>}>입력한 내용이 저장되지 않았습니다.</Modal>
-  </>;
+    </Show>;
 }

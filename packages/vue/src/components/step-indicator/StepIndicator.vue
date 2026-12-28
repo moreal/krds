@@ -19,6 +19,7 @@ const emit = defineEmits<{
 <a v-if="step.href&&(mode==='adaptive'||step.status==='complete')" data-krds-component="step-indicator" data-krds-part="label" data-krds-state="" :href="step.href">{{step.label}}</a>
 <button v-else-if="!step.href&&p.onStepRequest&&(mode==='adaptive'||step.status==='complete')" type="button" data-krds-component="step-indicator" data-krds-part="label" data-krds-state="" @click="emit('stepRequest',{id:step.id})">{{step.label}}</button>
 <span v-else data-krds-component="step-indicator" data-krds-part="label" data-krds-state="">{{step.label}}</span>
+<span v-if="step.optional">선택</span>
 <span data-krds-component="step-indicator" :data-krds-part="step.status==='complete'?'complete-indicator':'current-indicator'" data-krds-state="">{{step.status==='complete'?'완료':step.status==='current'?'현재 단계':'예정'}}</span>
 </li>
 </ol>

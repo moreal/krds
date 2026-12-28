@@ -10,7 +10,8 @@ export interface TabItem {
 }
 @Component({ selector: 'krds-tabs', standalone: true, host: { '[attr.id]': 'null' }, imports: [NgTemplateOutlet], changeDetection: ChangeDetectionStrategy.OnPush,
     template: `<div #root data-krds-component="tabs" data-krds-part="root">
-    <div role="tablist" data-krds-component="tabs" data-krds-part="list" [attr.aria-label]="label || null" [attr.aria-labelledby]="ariaLabelledby || null" [attr.aria-orientation]="orientation" [attr.data-krds-orientation]="orientation">
+    @if (label) { <div [id]="id + '-label'">{{label}}</div> }
+    <div role="tablist" data-krds-component="tabs" data-krds-part="list" [attr.aria-labelledby]="ariaLabelledby || (label ? id + '-label' : null)" [attr.aria-orientation]="orientation" [attr.data-krds-orientation]="orientation">
       @for (item of items; track item.value; let index = $index) {
         <button type="button" role="tab" data-krds-component="tabs" data-krds-part="trigger" [id]="tabId(index)" [attr.aria-controls]="panelId(index)" [attr.aria-selected]="current() === item.value" [disabled]="!!item.disabled" [tabIndex]="item.disabled ? -1 : 0" [attr.data-krds-state]="(current() === item.value ? 'selected ' : '') + (item.disabled ? 'disabled' : '')" (keydown)="navigate($event, index)" (pointerdown)="pointerStart()" (focus)="focused(item, $event)" (blur)="paired = null" (click)="clicked(item)">{{item.label}}</button>
       }

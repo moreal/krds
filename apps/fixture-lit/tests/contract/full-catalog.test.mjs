@@ -46,7 +46,7 @@ for (const engine of ['chromium', 'webkit']) {
           if (id === 'text-input' || id === 'textarea') { const input = host.getByRole('textbox'); await input.fill('갱신'); assert.deepEqual(await page.evaluate(() => [...new FormData(document.getElementById('catalog-form'))]), [[id === 'textarea' ? 'reason' : 'person', '갱신']]); await page.evaluate(() => document.getElementById('catalog-form').reset()); assert.equal(await input.inputValue(), id === 'textarea' ? '기본' : '김'); }
           if (id === 'range-slider') { await host.getByRole('slider').press('End'); assert.deepEqual(await page.evaluate(() => [...new FormData(document.getElementById('catalog-form'))]), [['amount', '10']]); }
           if (id === 'quantity-toggle') { await host.getByRole('button', { name: '수량 늘리기' }).click(); assert.deepEqual(await page.evaluate(() => [...new FormData(document.getElementById('catalog-form'))]), [['quantity', '3']]); }
-          if (id === 'carousel') { await host.getByRole('button', { name: '다음 슬라이드', exact: true }).click(); assert.equal(await host.getByText('다음 내용', { exact: true }).isVisible(), true); assert.equal(await host.getByText('첫 내용', { exact: true }).isVisible(), false); }
+          if (id === 'carousel') { await host.getByRole('button', { name: '다음', exact: true }).click(); assert.equal(await host.getByText('다음 내용', { exact: true }).isVisible(), true); assert.equal(await host.getByText('첫 내용', { exact: true }).isVisible(), false); }
           if (id === 'table') {
             assert.equal(await host.getByRole('button', { name: '신청자', exact: true }).count(), 0);
             await host.evaluate(async element => {

@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, lstatSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { frameworks as allFrameworks, readContained, sha256 } from './contract.mjs';
+import { localAssetsDirectory } from './local-assets.mjs';
 const json = (root, path) => JSON.parse(readContained(root, path));
 const fontFile = /\.(?:woff2?|ttf|otf|eot)$/i;
 const compiled = /\.(?:[cm]?js|css|html|map|json)$/i;
@@ -70,7 +71,7 @@ export function inventoryArtifact(framework, manifest, context) {
   if (sha256(bytes) !== file.sha256 || bytes.length !== file.size) throw new Error(`Stale native output: ${framework}/${file.path}`);
   const record = { ...file, rights: 'compiled-code' };
   const original = [...originals.values()].find(input => input.sha256 === file.sha256 && ['font-original', 'independent-specimen', 'krds-reference-adaptation'].includes(input.rights));
-  const asset = distribution.assets.find(entry => entry.sha256 === file.sha256 && entry.rightsStatus === 'verified' && entry.rights === 'independent' && [entry.sourcePath, ...entry.destinations].some(path => path.startsWith(`apps/fixture-${framework}/public/`)));
+  const asset = distribution.assets.find(entry => entry.sha256 === file.sha256 && entry.rightsStatus === 'verified' && entry.rights === 'independent' && [entry.sourcePath, ...entry.destinations].some(path => path.startsWith(`apps/fixture-${framework}/public/`) || path.startsWith(`${localAssetsDirectory}/`)));
   if (original) Object.assign(record, { rights: original.rights, sourcePath: original.path, ...(original.sourceId ? { sourceId: original.sourceId } : {}) });
   else if (asset && !fontFile.test(file.path)) {
    if (sha256(readContained(root, asset.sourcePath)) !== asset.sha256) throw new Error(`Unverified native media: ${asset.sourcePath}`);

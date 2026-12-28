@@ -56,7 +56,7 @@ root, list, item, link, previous, next, ellipsis, input, total, go, load-more, c
 
 ## 독립 로컬 표본 정책 {#independent-local-specimen-policy}
 
-독립 로컬 표본 이름: 번호/직접 이동은 “페이지 이동”, 더보기 탐색은 “결과 더보기”이며 결과를 덧붙이는 목적을 나타냅니다. 둘 다 이름 있는 탐색 랜드마크로 남고, 더보기 동작은 결과 목록 뒤의 실제 버튼으로 남습니다.
+독립 로컬 표본 이름: 번호/직접 이동은 “페이지 이동”, 더보기 탐색은 “결과 더 보기”이며 결과를 덧붙이는 목적을 나타냅니다. 둘 다 이름 있는 탐색 랜드마크로 남고, 더보기 동작은 결과 목록 뒤의 실제 버튼으로 남습니다.
 
 ## 필수 네이티브 스토리 {#required-native-stories}
 

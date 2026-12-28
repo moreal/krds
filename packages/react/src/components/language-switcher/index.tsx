@@ -12,9 +12,9 @@ export function LanguageSwitcher({ currentLocale, options, onLocaleRequest, open
     if (option.locale !== currentLocale)
         onLocaleRequest({ locale: option.locale, href: option.href });
     request(false);
-} }}>{option.nativeLabel}</a> <span id={`${id}-${option.locale}-description`} lang="ko">({option.translatedLabel}){option.separateService ? ' (새 창)' : ''}</span></li>)}</ul>; return <nav {...part('language-switcher', 'root')} aria-label="언어 선택" ref={root} onKeyDown={e => { if (e.key === 'Escape' && !e.nativeEvent.isComposing && state.current) {
+} }}>{option.nativeLabel}</a> <span id={`${id}-${option.locale}-description`} lang="ko">({option.translatedLabel}){option.separateService ? ' (새 창 열림)' : ''}</span></li>)}</ul>; return <nav {...part('language-switcher', 'root')} aria-label="언어 변경" ref={root} onKeyDown={e => { if (e.key === 'Escape' && !e.nativeEvent.isComposing && state.current) {
     e.preventDefault();
     request(false);
     queueMicrotask(() => { if (trigger.current?.getAttribute('aria-expanded')==='false')
         trigger.current?.focus(); });
-} }}>{options.length > 2 && <button {...part('language-switcher', 'trigger')} ref={trigger} type="button" aria-expanded={state.current} aria-controls={id} onClick={() => request(!state.current)}><span {...part('language-switcher', 'globe')} aria-hidden="true"></span>언어: <span {...part('language-switcher', 'current')}>{options.find(o => o.locale === currentLocale)?.nativeLabel ?? currentLocale}</span></button>}{list}</nav>; }
+} }}>{options.length > 2 && <button {...part('language-switcher', 'trigger')} ref={trigger} type="button" aria-expanded={state.current} aria-controls={id} onClick={() => request(!state.current)}><span {...part('language-switcher', 'globe')} aria-hidden="true"></span>언어 변경 <span {...part('language-switcher', 'current')}>{options.find(o => o.locale === currentLocale)?.nativeLabel ?? currentLocale}</span></button>}{list}</nav>; }

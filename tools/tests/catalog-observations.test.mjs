@@ -69,13 +69,13 @@ test('back requires a real visible host route effect, rejecting callbacks that l
   await check('back-button',back,backSetup,{bad:['host-no-op'],pattern:/toHaveText/});
 });
 
-const resize='<button type="button" id="trigger">화면 크기 기본</button><button type="button" id="choice" hidden>아주 크게</button><div data-krds-host="resize-content" style="font-size:20px">크기 변경 예제</div>';
-function resizeSetup(){const trigger=document.querySelector('#trigger'),choice=document.querySelector('#choice');trigger.onclick=()=>choice.hidden=false;choice.onclick=()=>{window.__events.push({name:'valueChange',detail:{value:'130'}});if(window.__inspectionMode!=='host-no-op')document.querySelector('div').style.fontSize='26px';choice.hidden=true;trigger.textContent='화면 크기 아주 크게';trigger.focus();};}
+const resize='<button type="button" id="trigger">화면크기 기본</button><button type="button" id="choice" hidden>아주 크게</button><div data-krds-host="resize-content" style="font-size:20px">크기 변경 예제</div>';
+function resizeSetup(){const trigger=document.querySelector('#trigger'),choice=document.querySelector('#choice');trigger.onclick=()=>choice.hidden=false;choice.onclick=()=>{window.__events.push({name:'valueChange',detail:{value:'130'}});if(window.__inspectionMode!=='host-no-op')document.querySelector('div').style.fontSize='26px';choice.hidden=true;trigger.textContent='화면크기 아주 크게';trigger.focus();};}
 test('resize measures actual scoped host text size and rejects decorative selection with no host scale change',async()=>{
   await check('resize',resize,resizeSetup,{bad:['host-no-op'],pattern:/toBeGreaterThan/});
 });
 
-const upload='<form><button type="button">파일 선택</button><input data-krds-component="file-upload" data-krds-part="file-input" type="file" name="documents" accept=".txt,.pdf"><ul data-krds-component="file-upload" data-krds-part="list"></ul><button type="submit">제출</button><button type="reset">초기화</button></form><output data-krds-host="upload-receipt"></output>';
+const upload='<form><button type="button">파일선택</button><input data-krds-component="file-upload" data-krds-part="file-input" type="file" name="documents" accept=".txt,.pdf"><ul data-krds-component="file-upload" data-krds-part="list"></ul><button type="submit">제출</button><button type="reset">초기화</button></form><output data-krds-host="upload-receipt"></output>';
 function uploadSetup(){
   const input=document.querySelector('input'),list=document.querySelector('ul'),form=document.querySelector('form'),receipt=document.querySelector('output');let committed=[],counter=0;
   input.onchange=()=>{const file=input.files[0];if(!file)return;committed=[file];const id='file-'+(++counter);list.textContent=file.name;window.__events.push({name:'filesChange',detail:{reason:'picker',addedIds:[id],removedIds:[],value:[{id,file:{name:file.name,size:file.size,type:file.type},status:'staged'}]}});input.value='';if(window.__inspectionMode==='auto-send')receipt.textContent=file.name;};
@@ -125,7 +125,7 @@ test('snackbar keeps controls outside its live text and waits for actual accepte
 });
 
 test('coach starts only by explicit action beside the actual target; automatic, remote-overlay and no-op presentations are rejected',async()=>{
-  const markup='<button id="tutorial-start" type="button">튜토리얼 시작</button><label for="applicant-name">이름</label><input id="applicant-name"><div id="applicant-name-after"><section data-krds-component="coach-mark" data-krds-part="popover" hidden><h2>이름 입력</h2><p>신청인 이름을 입력하세요</p><button type="button">그만보기</button></section></div>';
+  const markup='<button id="tutorial-start" type="button">따라하기 시작</button><label for="applicant-name">이름</label><input id="applicant-name"><div id="applicant-name-after"><section data-krds-component="coach-mark" data-krds-part="popover" hidden><h2>이름 입력</h2><p>신청인 이름을 입력하세요</p><button type="button">그만보기</button></section></div>';
   function setup(){const popup=document.querySelector('section');if(window.__inspectionMode==='auto-start')popup.hidden=false;if(window.__inspectionMode==='remote-overlay')document.body.append(popup);document.querySelector('#tutorial-start').onclick=()=>{window.__events.push({name:'openChange',detail:{open:true}});if(window.__inspectionMode!=='no-op')popup.hidden=false;};}
   await check('coach-mark',markup,setup,{bad:['auto-start','remote-overlay','no-op'],pattern:/toBeHidden|toBe|toBeVisible/});
 });
@@ -138,7 +138,7 @@ test('tooltip resolves the real description and accepted Escape suppression, rej
 
 
 test('carousel focus stops mounted timers and keeps hidden slides unavailable, rejecting stale advancement and passive callbacks',async()=>{
-  const markup='<section data-krds-component="carousel" data-krds-part="root"><button type="button" id="play">중지</button><button type="button" id="next">다음 슬라이드</button><div data-krds-part="slide">첫 번째 신청 안내</div><div data-krds-part="slide" hidden>두 번째 서류 안내</div><div data-krds-part="slide" hidden>세 번째 문의 안내</div></section><button type="button">다음 작업</button>';
-  function setup(){const root=document.querySelector('section'),slides=[...root.querySelectorAll('[data-krds-part=slide]')],play=document.querySelector('#play');let index=0;const render=()=>slides.forEach((slide,n)=>slide.hidden=n!==index);const timer=setInterval(()=>{index=(index+1)%3;render();window.__events.push({name:'indexChange',detail:{index,reason:'timer'}});},6000);root.addEventListener('focusin',event=>{if(!root.contains(event.relatedTarget)){play.textContent='재생';if(window.__inspectionMode!=='stale-timer')clearInterval(timer);if(window.__inspectionMode==='passive-event')window.__events.push({name:'playingChange',detail:{playing:false,reason:'focus'}});}});document.querySelector('#next').onclick=()=>{index=1;render();window.__events.push({name:'indexChange',detail:{index,reason:'next'}});};}
+  const markup='<section data-krds-component="carousel" data-krds-part="root"><button type="button" id="play">중지</button><button type="button" id="next">다음</button><div data-krds-part="slide">첫 번째 신청 안내</div><div data-krds-part="slide" hidden>두 번째 서류 안내</div><div data-krds-part="slide" hidden>세 번째 문의 안내</div></section><button type="button">다음 작업</button>';
+  function setup(){const root=document.querySelector('section'),slides=[...root.querySelectorAll('[data-krds-part=slide]')],play=document.querySelector('#play');let index=0;const render=()=>slides.forEach((slide,n)=>slide.hidden=n!==index);const timer=setInterval(()=>{index=(index+1)%3;render();window.__events.push({name:'indexChange',detail:{index,reason:'timer'}});},6000);root.addEventListener('focusin',event=>{if(!root.contains(event.relatedTarget)){play.textContent='슬라이드 재생';if(window.__inspectionMode!=='stale-timer')clearInterval(timer);if(window.__inspectionMode==='passive-event')window.__events.push({name:'playingChange',detail:{playing:false,reason:'focus'}});}});document.querySelector('#next').onclick=()=>{index=1;render();window.__events.push({name:'indexChange',detail:{index,reason:'next'}});};}
   await check('carousel',markup,setup,{bad:['stale-timer','passive-event'],pattern:/toEqual/});
 });

@@ -31,11 +31,12 @@ export function catalogRanges(bytes, symbol) {
   for (const helper of declared(text)) if (helper !== symbol && new RegExp(`\\b${helper}\\b`).test(main.text)) ranges.push(declaration(text, helper));
   return [...new Map(ranges.map(r => [r.start, r])).values()].sort((a, b) => a.start - b.start).map(r => range(bytes, r.start, r.end));
 }
-export function selectionRange(bytes, componentId) {
+export function selectionRange(bytes, componentId, exampleId) {
   const text = bytes.toString();
-  const match = new RegExp(`^  '${componentId}': .*,$`, 'm').exec(text);
-  if (!match) throw new Error(`selection entry not found: ${componentId}`);
-  return range(bytes, byteOffset(text, match.index) + 2, byteOffset(text, match.index + match[0].length));
+  const secondary = exampleId === 'secondary';
+  const match = (secondary ? /^export \{ SecondaryButtonExample \}.*$/m : new RegExp(`^  '${componentId}': .*,$`, 'm')).exec(text);
+  if (!match) throw new Error(`selection entry not found: ${componentId}/${exampleId}`);
+  return range(bytes, byteOffset(text, match.index) + (secondary ? 0 : 2), byteOffset(text, match.index + match[0].length));
 }
 const definitions = JSON.parse(readFileSync(file, 'utf8'));
 const catalog = readFileSync(resolve(here, 'CatalogExamples.tsx')), selection = readFileSync(resolve(here, 'examples.ts'));
@@ -46,7 +47,7 @@ for (const demo of definitions.demos) {
     if (source.path === `${dir}/main.tsx`) source.symbolOrBranch = 'render';
   }
   const index = sources.findIndex(source => source.role === 'example');
-  sources.splice(index + 1, 0, { path: `${dir}/examples.ts`, role: 'host', language: 'ts', symbolOrBranch: 'examples', ranges: [selectionRange(selection, demo.componentId)] });
+  sources.splice(index + 1, 0, { path: `${dir}/examples.ts`, role: 'host', language: 'ts', symbolOrBranch: 'examples', ranges: [selectionRange(selection, demo.componentId, demo.exampleId)] });
   demo.sources = sources;
 }
 const output = `${JSON.stringify(definitions, null, 2)}\n`;

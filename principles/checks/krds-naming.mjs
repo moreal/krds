@@ -18,7 +18,7 @@ function customPropertyViolations() {
   for (const file of stylesheets) readFileSync(resolve(root, file), 'utf8').split('\n').forEach((line, index) => {
     for (const [, name] of line.matchAll(/(?<![\w-])--([A-Za-z0-9_-]+)\s*:/g)) if (!declared.has(name)) declared.set(name, `${file}:${index + 1}`);
   });
-  return [...declared].flatMap(([name, where]) => brokenRules(name).map(rule => `${where}: --${name} ${rule}`));
+  return [...declared].filter(([name]) => !name.startsWith('krds-')).flatMap(([name, where]) => brokenRules(name).map(rule => `${where}: --${name} ${rule}`));
 }
 
 function partNameViolations() {

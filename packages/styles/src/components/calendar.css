@@ -2,13 +2,28 @@
 [data-krds-component="calendar"][data-krds-part="root"] { inline-size: min(100%, 38.4rem); border: var(--krds-number-1) solid var(--krds-light-color-border-secondary-light); border-radius: var(--krds-radius-xlarge2); background: var(--krds-light-color-surface-secondary-subtler); color: var(--krds-light-color-text-basic); }
 /* Frozen 11238–11247 (.calendar-head). */
 [data-krds-component="calendar"][data-krds-part="header"] { display: flex; align-items: center; justify-content: space-between; gap: var(--krds-gap-5); padding: var(--krds-padding-8); font-size: var(--krds-pc-font-size-heading-xsmall); font-weight: 700; }
-[data-krds-component="calendar"][data-krds-part="heading"] { flex: 1 1 auto; margin: 0; text-align: center; font-size: inherit; font-weight: 700; overflow-wrap: normal; word-break: keep-all; }
+/* Frozen .calendar-switch-wrap, .btn-cal-switch and .calendar-select: the year and month switches and their option lists. */
+[data-krds-component="calendar"][data-krds-internal="switch-wrap"] { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--krds-gap-2); }
+[data-krds-component="calendar"][data-krds-internal="drop-down"] { position: relative; }
+[data-krds-component="calendar"][data-krds-part="switch"] { display: flex; align-items: center; justify-content: center; gap: var(--krds-gap-2); min-block-size: var(--krds-size-height-6); padding: 0 var(--krds-padding-3); border: 0; border-radius: var(--krds-radius-medium1); background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; transition: background-color .4s ease-in-out; }
+[data-krds-component="calendar"][data-krds-part="switch"]::after { content: ""; flex: none; inline-size: var(--krds-size-height-2); block-size: var(--krds-size-height-2); background-color: currentColor; clip-path: polygon(20% 35%, 80% 35%, 50% 70%); }
+[data-krds-component="calendar"][data-krds-part="switch"]:not(:disabled):hover { background: var(--krds-light-color-action-secondary-hover); }
+[data-krds-component="calendar"][data-krds-part="switch"]:not(:disabled):is(:focus, :active, [data-krds-state~="open"]) { background: var(--krds-light-color-action-secondary-pressed); }
+[data-krds-component="calendar"][data-krds-part="switch"]:disabled { background: var(--krds-light-color-surface-white); color: var(--krds-light-color-text-disabled-on); cursor: default; }
+[data-krds-component="calendar"][data-krds-part="select"] { position: absolute; z-index: 10; inset-block-start: calc(100% + .4rem); left: 50%; box-sizing: border-box; min-inline-size: 14rem; max-block-size: calc(var(--krds-size-height-6) * 6 + var(--krds-padding-3) * 2); overflow: hidden auto; margin: 0; padding: var(--krds-padding-3); border: var(--krds-number-1) solid var(--krds-light-color-divider-gray-light); border-radius: var(--krds-radius-medium4); background: var(--krds-light-color-surface-white); box-shadow: 0 0 .2rem 0 var(--krds-light-color-alpha-shadow1), 0 .4rem .8rem 0 var(--krds-light-color-alpha-shadow2); list-style: none; transform: translateX(-50%); }
+[data-krds-component="calendar"][data-krds-part="option"] { display: flex; align-items: center; justify-content: center; inline-size: 100%; block-size: var(--krds-size-height-6); padding: 0; border: var(--krds-number-1) solid transparent; border-radius: var(--krds-radius-medium1); background: transparent; color: var(--krds-light-color-text-basic); font: inherit; font-size: var(--krds-pc-font-size-label-medium); font-weight: 400; font-variant-numeric: tabular-nums; cursor: pointer; }
+[data-krds-component="calendar"][data-krds-part="option"]:not(:disabled):hover { background: var(--krds-light-color-action-secondary-hover); }
+[data-krds-component="calendar"][data-krds-part="option"]:not(:disabled):is(:focus, :active) { background: var(--krds-light-color-action-secondary-pressed); }
+[data-krds-component="calendar"][data-krds-part="option"][data-krds-state~="selected"]:not(:disabled) { border-color: var(--krds-light-color-border-secondary); background: var(--krds-light-color-surface-white); color: var(--krds-light-color-text-secondary); }
+[data-krds-component="calendar"][data-krds-part="option"]:disabled { background: var(--krds-light-color-surface-white); color: var(--krds-light-color-text-disabled-on); cursor: default; }
+/* Frozen .calendar-tbl caption: the displayed month sits between the weekday row and the first week. */
+[data-krds-component="calendar"][data-krds-part="heading"] { position: absolute; inset-block-start: 4.6rem; inset-inline-start: var(--krds-gap-5); margin: 0; color: var(--krds-light-color-text-subtle); font-size: var(--krds-pc-font-size-heading-xxsmall); font-weight: 700; white-space: nowrap; }
 /* Private scroll wrapper keeps month navigation and footer actions in view. Frozen 11397–11399 (.calendar-table-wrap) inline padding. */
-[data-krds-component="calendar"][data-krds-internal="table-scroll"] { overflow-x: auto; overscroll-behavior-inline: contain; padding: var(--krds-number-3) var(--krds-gap-5); scroll-padding-inline: var(--krds-number-3); }
+[data-krds-component="calendar"][data-krds-internal="table-scroll"] { position: relative; overflow-x: auto; overscroll-behavior-inline: contain; padding: var(--krds-number-3) var(--krds-gap-5); scroll-padding-inline: var(--krds-number-3); }
 [data-krds-component="calendar"][data-krds-part="table"] { inline-size: 100%; table-layout: auto; border-collapse: collapse; }
 /* Frozen 11412–11423: seven equal columns, regular label-small weekday heads, 2px block padding per cell. */
 [data-krds-component="calendar"]:is([data-krds-part="weekday"], [data-krds-part="cell"]) { inline-size: 14.2857142857%; text-align: center; white-space: nowrap; overflow-wrap: normal; }
-[data-krds-component="calendar"][data-krds-part="weekday"] { padding: 0 0 var(--krds-padding-5); font-size: var(--krds-pc-font-size-label-small); font-weight: 400; }
+[data-krds-component="calendar"][data-krds-part="weekday"] { padding: 0 0 4.6rem; font-size: var(--krds-pc-font-size-label-small); font-weight: 400; }
 [data-krds-component="calendar"][data-krds-part="cell"] { padding: var(--krds-padding-1) 0; }
 /* Frozen 11424–11457 (td > button): 44px round target; hover and pressed fill the circle. */
 [data-krds-component="calendar"][data-krds-part="day"] { position: relative; display: flex; align-items: center; justify-content: center; inline-size: 4.4rem; block-size: 4.4rem; margin: 0 auto; padding: 0; border: 0; border-radius: var(--krds-radius-max); background: transparent; color: inherit; font: inherit; font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; overflow-wrap: normal; cursor: pointer; transition: background-color .4s ease-in-out; }
@@ -35,10 +50,7 @@
 [data-krds-component="calendar"]:is([data-krds-part="previous"], [data-krds-part="next"], [data-krds-part="today"], [data-krds-part="clear"], [data-krds-part="cancel"], [data-krds-part="confirm"]) { display: inline-flex; align-items: center; justify-content: center; flex: none; min-inline-size: var(--krds-size-height-6); min-block-size: var(--krds-size-height-6); padding: 0 var(--krds-padding-5); border: var(--krds-number-1) solid var(--krds-light-color-button-secondary-border); border-radius: var(--krds-radius-medium1); background: var(--krds-light-color-button-secondary-fill); color: var(--krds-light-color-text-primary); font: inherit; font-size: var(--krds-pc-font-size-label-small); font-weight: 400; cursor: pointer; }
 @media (forced-colors: active) { [data-krds-component="calendar"][data-krds-part="day"][data-krds-state~="selected"] { background: Canvas; color: ButtonText; border: var(--krds-number-2) solid ButtonText; } [data-krds-component="calendar"][data-krds-part="day"][data-krds-state~="today"]::after { forced-color-adjust: none; background: CanvasText; } }
 @media (max-width: 24rem) {
-  [data-krds-component="calendar"][data-krds-part="header"] { display: grid; grid-template-columns: 1fr 1fr; padding: var(--krds-padding-5); }
-  [data-krds-component="calendar"][data-krds-part="heading"] { grid-column: 1 / -1; grid-row: 1; text-align: center; }
-  [data-krds-component="calendar"][data-krds-part="previous"] { grid-column: 1; grid-row: 2; justify-self: start; }
-  [data-krds-component="calendar"][data-krds-part="next"] { grid-column: 2; grid-row: 2; justify-self: end; }
+  [data-krds-component="calendar"][data-krds-part="header"] { gap: var(--krds-gap-2); padding: var(--krds-padding-5); }
   [data-krds-component="calendar"][data-krds-internal="table-scroll"] { padding-inline: var(--krds-number-3); }
   [data-krds-component="calendar"][data-krds-part="footer"] { padding: var(--krds-padding-5); }
 }
@@ -61,6 +73,9 @@
 @media (max-width: 767px) {
   [data-krds-component="calendar"][data-krds-part="header"] { font-size: var(--krds-mobile-font-size-heading-xsmall); }
   [data-krds-component="calendar"][data-krds-part="weekday"] { font-size: var(--krds-mobile-font-size-label-small); }
+  [data-krds-component="calendar"][data-krds-part="option"] { font-size: var(--krds-mobile-font-size-label-medium); }
   [data-krds-component="calendar"]:is([data-krds-part="previous"], [data-krds-part="next"], [data-krds-part="today"], [data-krds-part="clear"], [data-krds-part="cancel"], [data-krds-part="confirm"]) { font-size: var(--krds-mobile-font-size-label-small); }
 }
 @media (forced-colors: active) { [data-krds-component="calendar"]:is([data-krds-part="previous"], [data-krds-part="next"], [data-krds-part="today"], [data-krds-part="clear"], [data-krds-part="cancel"], [data-krds-part="confirm"]) { border-color: ButtonText; } [data-krds-component="calendar"]:is([data-krds-part="previous"], [data-krds-part="next"], [data-krds-part="today"], [data-krds-part="clear"], [data-krds-part="cancel"], [data-krds-part="confirm"]):disabled { border-color: GrayText; color: GrayText; } }
+@media (forced-colors: active) { [data-krds-component="calendar"][data-krds-part="switch"]::after { background-color: ButtonText; } [data-krds-component="calendar"][data-krds-part="option"][data-krds-state~="selected"] { border-color: Highlight; } [data-krds-component="calendar"][data-krds-part="option"]:disabled, [data-krds-component="calendar"][data-krds-part="switch"]:disabled { color: GrayText; } }
+@media (prefers-reduced-motion: reduce) { [data-krds-component="calendar"][data-krds-part="switch"] { transition: none; } }

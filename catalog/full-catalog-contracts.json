@@ -6494,7 +6494,7 @@
         "Linked external code examples are referenced but not embedded/read as a separate file in this preparation: L1498 `../../code/carousel.html`, L1636 `../../code/carousel_banner.html`. Do not infer unseen contents.",
         "14 guide image references occur in the detail; their embedded pixel diagrams were not visually inspected. Textual structure/guidance was read; exact visual measurements/assets need later visual/provenance review."
       ],
-      "recordedIndependentResolution": "The accepted independent initializers are autoplay=false, intervalMs=6000, loop=false and defaultIndex=0. Mandatory local focus/hover/visibility/reduced-motion inhibition takes precedence over controlled playback intent; source evidence is preserved. When committed intent remains true but actual advancement is inhibited, separate stop-intent button named 자동 재생 중지 requests false and latches manual stop; primary actual-state Play/Pause remains truthful, no stale-label capture."
+      "recordedIndependentResolution": "The accepted independent initializers are autoplay=false, intervalMs=6000, loop=false and defaultIndex=0. Mandatory local focus/hover/visibility/reduced-motion inhibition takes precedence over controlled playback intent; source evidence is preserved. When committed intent remains true but actual advancement is inhibited, separate stop-intent button named 슬라이드 멈춤 requests false and latches manual stop; primary actual-state Play/Pause remains truthful, no stale-label capture."
     },
     {
       "id": "table",

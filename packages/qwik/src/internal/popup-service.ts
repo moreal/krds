@@ -5,7 +5,7 @@ export function schedulePopupLeave(root:HTMLElement|undefined,close:()=>unknown)
 export function positionPopup(trigger:HTMLElement,popup:HTMLElement,placement:HelpPlacement='top'){
  const doc=trigger.ownerDocument,view=doc.defaultView;if(!view)return;const box=trigger.getBoundingClientRect(),gap=8,padding=8,width=view.innerWidth,height=view.innerHeight;
  const preferred=placement.startsWith('top')?'top':'bottom',above=Math.max(0,box.top-gap-padding),below=Math.max(0,height-box.bottom-gap-padding);
- Object.assign(popup.style,{position:'fixed',right:'auto',bottom:'auto',insetInlineEnd:'auto',insetBlockEnd:'auto',transform:'none',maxWidth:`${Math.max(1,width-padding*2)}px`,maxHeight:`${Math.max(1,height-padding*2)}px`,overflow:'auto'});
+ Object.assign(popup.style,{position:'fixed',right:'auto',bottom:'auto',insetInlineEnd:'auto',insetBlockEnd:'auto',transform:'none',maxWidth:`min(36rem, calc(100vw - 3.2rem), ${Math.max(1,width-padding*2)}px)`,maxHeight:`${Math.max(1,height-padding*2)}px`,overflow:'auto'});
  const required=popup.getBoundingClientRect().height,side=(preferred==='top'?above:below)<required&&(preferred==='top'?below:above)>(preferred==='top'?above:below)?(preferred==='top'?'bottom':'top'):preferred,space=side==='top'?above:below;
  popup.style.maxHeight=`${Math.max(1,space)}px`;const rect=popup.getBoundingClientRect(),ideal=placement.endsWith('start')?box.left:placement.endsWith('end')?box.right-rect.width:box.left+(box.width-rect.width)/2;
  popup.style.left=`${Math.max(padding,Math.min(ideal,width-rect.width-padding))}px`;

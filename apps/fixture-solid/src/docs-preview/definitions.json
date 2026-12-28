@@ -18,18 +18,18 @@
           "symbolOrBranch": "AccessibleMediaExample",
           "ranges": [
             {
-              "start": 1382,
-              "end": 1703,
-              "sha256": "11c17cdab2b96d5bc68cceb56f67fc5793ff8398c3be5fb57319ff840447616a",
-              "startLine": 19,
-              "endLine": 19
+              "start": 810,
+              "end": 1179,
+              "sha256": "787258ceb3352415de71dcffb3095f655c83208700d48d3e11978b358529b2ae",
+              "startLine": 12,
+              "endLine": 12
             },
             {
-              "start": 14098,
-              "end": 14198,
+              "start": 13083,
+              "end": 13183,
               "sha256": "2d7c0e039ee3eb0e8645d461b371bb6c0320d53a36f856f0b0656addbb1c68c8",
-              "startLine": 68,
-              "endLine": 68
+              "startLine": 61,
+              "endLine": 61
             }
           ]
         },
@@ -40,11 +40,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 386,
-              "end": 438,
+              "start": 325,
+              "end": 377,
               "sha256": "d8a4c8014c08257f56f5477027819aa018115d7b78ac02a41c2a301b3eb29a69",
-              "startLine": 10,
-              "endLine": 10
+              "startLine": 9,
+              "endLine": 9
             }
           ]
         },
@@ -55,7 +55,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -79,18 +79,18 @@
           "symbolOrBranch": "AccordionExample",
           "ranges": [
             {
-              "start": 1704,
-              "end": 2008,
+              "start": 1180,
+              "end": 1484,
               "sha256": "e24a25a079e3ab3d5af8dfe563693059d8b48517d046972f9a11ce5283fe30fb",
-              "startLine": 20,
-              "endLine": 20
+              "startLine": 13,
+              "endLine": 13
             },
             {
-              "start": 14199,
-              "end": 14281,
+              "start": 13184,
+              "end": 13266,
               "sha256": "b59432ba393920cfcd016dbbd9175fb88db3f5462716a56a3e00eecfd9420f8b",
-              "startLine": 69,
-              "endLine": 69
+              "startLine": 62,
+              "endLine": 62
             }
           ]
         },
@@ -101,11 +101,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 441,
-              "end": 480,
+              "start": 380,
+              "end": 419,
               "sha256": "5467913cf915574db28a2cafcd2b55ea6bd4e790d329c48e0246cc52f9ed0511",
-              "startLine": 11,
-              "endLine": 11
+              "startLine": 10,
+              "endLine": 10
             }
           ]
         },
@@ -116,7 +116,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -140,25 +140,11 @@
           "symbolOrBranch": "BackButtonExample",
           "ranges": [
             {
-              "start": 578,
-              "end": 685,
-              "sha256": "c3fdaa27af04224ae3ed5b0518265add5c07e5caf585086425b3e84156115041",
-              "startLine": 11,
-              "endLine": 11
-            },
-            {
-              "start": 13603,
-              "end": 13763,
-              "sha256": "944485b143f1449ff4f10fdea953641ce0d107ec2eb23460912e2c98f136b2d1",
-              "startLine": 64,
-              "endLine": 64
-            },
-            {
-              "start": 25107,
-              "end": 25344,
-              "sha256": "daf17ef7820a85b7f3d2cca2eb51ffd59fb2c091c94473ac4593191b81945d55",
-              "startLine": 145,
-              "endLine": 145
+              "start": 22857,
+              "end": 23111,
+              "sha256": "6530c2613c60cc40a9752e05b930a1a6be5c9c19f68699e87f3968fedb2bfb5a",
+              "startLine": 133,
+              "endLine": 133
             }
           ]
         },
@@ -169,11 +155,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 483,
-              "end": 525,
+              "start": 422,
+              "end": 464,
               "sha256": "112d7201bd4128b71eca7ddc6753ad94cf18dbc8cd63e3db7d2bf4fabdf021b4",
-              "startLine": 12,
-              "endLine": 12
+              "startLine": 11,
+              "endLine": 11
             }
           ]
         },
@@ -184,7 +170,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -208,18 +194,18 @@
           "symbolOrBranch": "BadgeExample",
           "ranges": [
             {
-              "start": 2009,
-              "end": 2159,
+              "start": 1485,
+              "end": 1635,
               "sha256": "9a91a729adcc9453efad7b635c64e804638c333d8efd9af854d7da5e32d5c0d9",
-              "startLine": 21,
-              "endLine": 21
+              "startLine": 14,
+              "endLine": 14
             },
             {
-              "start": 14282,
-              "end": 14352,
+              "start": 13267,
+              "end": 13337,
               "sha256": "06bb2775c66ce8222c32567b70da52562d355c29084fb9956e19a5ef71743b16",
-              "startLine": 70,
-              "endLine": 70
+              "startLine": 63,
+              "endLine": 63
             }
           ]
         },
@@ -230,11 +216,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 528,
-              "end": 559,
+              "start": 467,
+              "end": 498,
               "sha256": "7bc8652bbb611c426517ccc18ac698c01393a134873d75e4241e9596da87944d",
-              "startLine": 13,
-              "endLine": 13
+              "startLine": 12,
+              "endLine": 12
             }
           ]
         },
@@ -245,7 +231,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -269,18 +255,18 @@
           "symbolOrBranch": "BottomSheetExample",
           "ranges": [
             {
-              "start": 2441,
-              "end": 2609,
+              "start": 1907,
+              "end": 2075,
               "sha256": "5124e37bf9bd4a06a910719ebbf41811ce9b15ca4873a5f31094003c0dca0cba",
-              "startLine": 23,
-              "endLine": 23
+              "startLine": 16,
+              "endLine": 16
             },
             {
-              "start": 25345,
-              "end": 26071,
-              "sha256": "f7c49c93b0c1e46cc90078ea5d752610e3df11bce3714f6090c471225162d7e8",
-              "startLine": 146,
-              "endLine": 150
+              "start": 23112,
+              "end": 23890,
+              "sha256": "fb63223d27f8662cc034c9d181fd0d5d425ac4c7f1b756ce314fe45d32cca225",
+              "startLine": 134,
+              "endLine": 138
             }
           ]
         },
@@ -291,11 +277,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 562,
-              "end": 606,
+              "start": 501,
+              "end": 545,
               "sha256": "edbeb9f614ebba715ca705e1b3454447f825de6062939623bade34712d63e375",
-              "startLine": 14,
-              "endLine": 14
+              "startLine": 13,
+              "endLine": 13
             }
           ]
         },
@@ -306,7 +292,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -330,18 +316,18 @@
           "symbolOrBranch": "BreadcrumbExample",
           "ranges": [
             {
-              "start": 2160,
-              "end": 2440,
-              "sha256": "6b65ca07a4c2c65b8e2f23a5844be0f73b5a8a1b742a5ba24869ffc5ce80a8ac",
-              "startLine": 22,
-              "endLine": 22
+              "start": 1636,
+              "end": 1906,
+              "sha256": "e746f7bc655066eae6e21b788720891efabaf963e738593d112cf17925d89701",
+              "startLine": 15,
+              "endLine": 15
             },
             {
-              "start": 14353,
-              "end": 14438,
+              "start": 13338,
+              "end": 13423,
               "sha256": "70893a04dff6d31f023ea8e7a77435f4ed5a210a33345d4cc5a88bbc883baed7",
-              "startLine": 71,
-              "endLine": 71
+              "startLine": 64,
+              "endLine": 64
             }
           ]
         },
@@ -352,11 +338,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 609,
-              "end": 650,
+              "start": 548,
+              "end": 589,
               "sha256": "4ea78665cc6026d7d361c40b286d2100a1dbbe896a29c276338317e61e906645",
-              "startLine": 15,
-              "endLine": 15
+              "startLine": 14,
+              "endLine": 14
             }
           ]
         },
@@ -367,7 +353,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -397,11 +383,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 653,
-              "end": 677,
+              "start": 592,
+              "end": 616,
               "sha256": "ecf5eec26e9e4711b5dac1113ddd8ad09c1c55f29fd713341fa2bac95f25ab77",
-              "startLine": 16,
-              "endLine": 16
+              "startLine": 15,
+              "endLine": 15
             }
           ]
         },
@@ -412,7 +398,52 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "solid",
+      "componentId": "button",
+      "exampleId": "secondary",
+      "status": "playable",
+      "acceptanceId": "button-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-solid/src/docs-preview/SecondaryButtonExample.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "SecondaryButtonExample"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/examples.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "examples",
+          "ranges": [
+            {
+              "start": 2556,
+              "end": 2622,
+              "sha256": "48ddc64cf38a72d090471f3087c73805406ecffc7ece0d7c56f5f560ceae7fc2",
+              "startLine": 65,
+              "endLine": 65
+            }
+          ]
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -426,7 +457,7 @@
       "status": "playable",
       "acceptanceId": "calendar-default",
       "classification": "interactive",
-      "minHeight": 738,
+      "minHeight": 674,
       "layout": "inline",
       "sources": [
         {
@@ -442,11 +473,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 680,
-              "end": 708,
+              "start": 619,
+              "end": 647,
               "sha256": "9fb0ac91c31d7914dd038d05c87d76e56f93da99aade533b2743a9b74692563a",
-              "startLine": 17,
-              "endLine": 17
+              "startLine": 16,
+              "endLine": 16
             }
           ]
         },
@@ -457,7 +488,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -481,18 +512,18 @@
           "symbolOrBranch": "CarouselExample",
           "ranges": [
             {
-              "start": 2610,
-              "end": 3005,
+              "start": 2076,
+              "end": 2471,
               "sha256": "30df97537e259c3574eef38056ede9334f04051857fec2a844fe73372cbcabea",
-              "startLine": 24,
-              "endLine": 24
+              "startLine": 17,
+              "endLine": 17
             },
             {
-              "start": 18209,
-              "end": 18447,
+              "start": 17243,
+              "end": 17481,
               "sha256": "81ae5188a1ae71808732eb26b0a142cc7bc1dfcc77ee901a812c141795b2ed68",
-              "startLine": 97,
-              "endLine": 97
+              "startLine": 90,
+              "endLine": 90
             }
           ]
         },
@@ -503,11 +534,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 711,
-              "end": 748,
+              "start": 650,
+              "end": 687,
               "sha256": "43d3a06da534c6b97d31ce41fc34e636c10729626c6ec65e2fa0191a05753e63",
-              "startLine": 18,
-              "endLine": 18
+              "startLine": 17,
+              "endLine": 17
             }
           ]
         },
@@ -518,7 +549,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -542,25 +573,25 @@
           "symbolOrBranch": "CheckboxExample",
           "ranges": [
             {
-              "start": 686,
-              "end": 1380,
-              "sha256": "ad5f2062cfd7f9f8089d2a5a4b52c1f6f508cede563c01ac83ff04449403226c",
-              "startLine": 12,
-              "endLine": 17
+              "start": 128,
+              "end": 808,
+              "sha256": "2dde5d1971583b45bf04bb4aa307af48b661016e1fa7d476f068c9b043caaac9",
+              "startLine": 5,
+              "endLine": 10
             },
             {
-              "start": 3006,
-              "end": 3174,
+              "start": 2472,
+              "end": 2640,
               "sha256": "52ff77a557131efcd95187612a33d3f09ff5c4f9de53ebd2a93bb066a66d6af1",
-              "startLine": 25,
-              "endLine": 25
+              "startLine": 18,
+              "endLine": 18
             },
             {
-              "start": 18756,
-              "end": 18862,
+              "start": 17790,
+              "end": 17896,
               "sha256": "54d842881c7d5c9d69328a5b335fa6c30fb159570247b546ca2a1ef2d8b66301",
-              "startLine": 100,
-              "endLine": 100
+              "startLine": 93,
+              "endLine": 93
             }
           ]
         },
@@ -571,11 +602,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 751,
-              "end": 788,
+              "start": 690,
+              "end": 727,
               "sha256": "165b7612182a2dc658f0f5bafb297a1075cf99121f4869ca7249a1e51d87d90a",
-              "startLine": 19,
-              "endLine": 19
+              "startLine": 18,
+              "endLine": 18
             }
           ]
         },
@@ -586,7 +617,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -610,18 +641,18 @@
           "symbolOrBranch": "CoachMarkExample",
           "ranges": [
             {
-              "start": 12115,
-              "end": 12585,
-              "sha256": "cee97ea6eb687804fade3b52fe6bd68fa6f8603c82f528288b8b10adefed0367",
-              "startLine": 59,
-              "endLine": 59
+              "start": 11722,
+              "end": 12054,
+              "sha256": "92fb1bdf6a10bec87c9f746286f04a26c77cbd7f44bf0844beb0bb52106551ef",
+              "startLine": 52,
+              "endLine": 52
             },
             {
-              "start": 22560,
-              "end": 23243,
-              "sha256": "a0e4b6063b7c405e050fe34231324bef2b11e0c10872fbaebc49c411d3a6eef9",
-              "startLine": 122,
-              "endLine": 125
+              "start": 20836,
+              "end": 21303,
+              "sha256": "c9fa5ae856b8da4949312c4eb8114e9f71fd855bdc72e29bd3de0e7782ce9f8c",
+              "startLine": 112,
+              "endLine": 115
             }
           ]
         },
@@ -632,11 +663,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 791,
-              "end": 831,
+              "start": 730,
+              "end": 770,
               "sha256": "35497209b37079e304e99ff929d0d6bb52b41618fd240a4d60da68aff2d2e18b",
-              "startLine": 20,
-              "endLine": 20
+              "startLine": 19,
+              "endLine": 19
             }
           ]
         },
@@ -647,7 +678,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -671,18 +702,18 @@
           "symbolOrBranch": "ContextualHelpExample",
           "ranges": [
             {
-              "start": 3175,
-              "end": 3454,
+              "start": 2641,
+              "end": 2920,
               "sha256": "65840d00ed25f6accfdca7121e75eea38ebf23a4679e68c7638565eaf3f65df1",
-              "startLine": 26,
-              "endLine": 26
+              "startLine": 19,
+              "endLine": 19
             },
             {
-              "start": 14675,
-              "end": 14772,
+              "start": 13660,
+              "end": 13757,
               "sha256": "75b370c8972e65c8e75d84c3f8332b20ef7a8c5b58ddb4bc9cd00a3274c4168f",
-              "startLine": 74,
-              "endLine": 74
+              "startLine": 67,
+              "endLine": 67
             }
           ]
         },
@@ -693,11 +724,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 834,
-              "end": 884,
+              "start": 773,
+              "end": 823,
               "sha256": "1f8622b60a8d4124c755eabb737d26911199af3a45ec58e61864c7f655de3268",
-              "startLine": 21,
-              "endLine": 21
+              "startLine": 20,
+              "endLine": 20
             }
           ]
         },
@@ -708,7 +739,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -732,18 +763,18 @@
           "symbolOrBranch": "CriticalAlertExample",
           "ranges": [
             {
-              "start": 3455,
-              "end": 3752,
-              "sha256": "4468b329a15aabdacc2626bb71aba31e49eb554cb205c129bc6afbc679ccd308",
-              "startLine": 27,
-              "endLine": 27
+              "start": 2921,
+              "end": 3213,
+              "sha256": "099224eb8cbef6db046eb3ad2412c1ae1a36381a5b031dfe539a0b4eca1e7acf",
+              "startLine": 20,
+              "endLine": 20
             },
             {
-              "start": 14439,
-              "end": 14533,
+              "start": 13424,
+              "end": 13518,
               "sha256": "7903c3ad07ed2d6430eee2434dfb3078a9a0d6686625b12a3403876daf692636",
-              "startLine": 72,
-              "endLine": 72
+              "startLine": 65,
+              "endLine": 65
             }
           ]
         },
@@ -754,11 +785,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 887,
-              "end": 935,
+              "start": 826,
+              "end": 874,
               "sha256": "8a3752f766b5ab7e6ab3673b670178655593cefa636023d24dfb6a4b583274ee",
-              "startLine": 22,
-              "endLine": 22
+              "startLine": 21,
+              "endLine": 21
             }
           ]
         },
@@ -769,7 +800,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -783,7 +814,7 @@
       "status": "playable",
       "acceptanceId": "date-input-default",
       "classification": "interactive",
-      "minHeight": 328,
+      "minHeight": 272,
       "layout": "inline",
       "sources": [
         {
@@ -799,11 +830,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 938,
-              "end": 969,
+              "start": 877,
+              "end": 908,
               "sha256": "c8835fd9318d3f0f3f7cace4b4eca1b18801372c2cd6379584c78604023c0664",
-              "startLine": 23,
-              "endLine": 23
+              "startLine": 22,
+              "endLine": 22
             }
           ]
         },
@@ -814,7 +845,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -838,18 +869,18 @@
           "symbolOrBranch": "DisclosureExample",
           "ranges": [
             {
-              "start": 3753,
-              "end": 3890,
+              "start": 3214,
+              "end": 3351,
               "sha256": "830b0c2a6ce5dca128ca06f180da482ed333addd35e3ee2395284629c99f76b5",
-              "startLine": 28,
-              "endLine": 28
+              "startLine": 21,
+              "endLine": 21
             },
             {
-              "start": 14534,
-              "end": 14674,
+              "start": 13519,
+              "end": 13659,
               "sha256": "c0bc8ac2cbcabfe823ea8a0cc3bbb24b8d9960c95eaedaa3a73fa7c2997c0a58",
-              "startLine": 73,
-              "endLine": 73
+              "startLine": 66,
+              "endLine": 66
             }
           ]
         },
@@ -860,11 +891,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 972,
-              "end": 1013,
+              "start": 911,
+              "end": 952,
               "sha256": "e38ef37b056268fed7d7691afb5fcd69d28b834db5b6f0ac8844a7f4564d6bc9",
-              "startLine": 24,
-              "endLine": 24
+              "startLine": 23,
+              "endLine": 23
             }
           ]
         },
@@ -875,7 +906,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -899,18 +930,18 @@
           "symbolOrBranch": "FABExample",
           "ranges": [
             {
-              "start": 3891,
-              "end": 3969,
+              "start": 3352,
+              "end": 3430,
               "sha256": "7f3309511c6bf8328dd50a957e5c9f3639020ba980ec0f06f25b8ccfd7d08a01",
-              "startLine": 29,
-              "endLine": 29
+              "startLine": 22,
+              "endLine": 22
             },
             {
-              "start": 18448,
-              "end": 18642,
+              "start": 17482,
+              "end": 17676,
               "sha256": "0caf69c95699c074b978b48e3ed9c125ff0d6ca5a3c2a01635517b00c245bea3",
-              "startLine": 98,
-              "endLine": 98
+              "startLine": 91,
+              "endLine": 91
             }
           ]
         },
@@ -921,11 +952,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1016,
-              "end": 1043,
+              "start": 955,
+              "end": 982,
               "sha256": "cedf9d46a085e177915e27e11ac8f9e3a760e41c9892dd038a2aaa450ccd167a",
-              "startLine": 25,
-              "endLine": 25
+              "startLine": 24,
+              "endLine": 24
             }
           ]
         },
@@ -936,7 +967,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -960,18 +991,18 @@
           "symbolOrBranch": "FaviconExample",
           "ranges": [
             {
-              "start": 3970,
-              "end": 4152,
-              "sha256": "69f0fceba956c52a615821104631287c612207951a5a95382c966da944b8a5c2",
-              "startLine": 30,
-              "endLine": 30
+              "start": 3431,
+              "end": 3718,
+              "sha256": "b1b64780ca922b3e41c34156444f6441d471bbab6ea55fc300ea2bb2b4787845",
+              "startLine": 23,
+              "endLine": 23
             },
             {
-              "start": 17091,
-              "end": 17346,
-              "sha256": "5eccdd7eda233ea9ec49b51fefc1dacaa41e03615f4aaefc7d347f5871cba9e9",
-              "startLine": 91,
-              "endLine": 91
+              "start": 16084,
+              "end": 16390,
+              "sha256": "a1ad0d7e53e0e158b4b4b64271122c7533a8ee51e036e3e7859ef22620be20c0",
+              "startLine": 84,
+              "endLine": 84
             }
           ]
         },
@@ -982,11 +1013,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1046,
-              "end": 1081,
+              "start": 985,
+              "end": 1020,
               "sha256": "dd893ad7d1fa9aec6878a4ed85c5bbcbcadb690d0023739bf8d32344aec55f18",
-              "startLine": 26,
-              "endLine": 26
+              "startLine": 25,
+              "endLine": 25
             }
           ]
         },
@@ -997,7 +1028,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1011,7 +1042,7 @@
       "status": "playable",
       "acceptanceId": "file-upload-default",
       "classification": "interactive",
-      "minHeight": 557,
+      "minHeight": 559,
       "layout": "inline",
       "sources": [
         {
@@ -1021,18 +1052,25 @@
           "symbolOrBranch": "FileUploadExample",
           "ranges": [
             {
-              "start": 12586,
-              "end": 12758,
-              "sha256": "f44d962ac9327dea4c8a34b8425d9c23b66716e5ce4171c297304061a94bdde6",
-              "startLine": 60,
-              "endLine": 60
+              "start": 12055,
+              "end": 12241,
+              "sha256": "904bb68eb846416ca8560c156321bde67ab7eceb85654dc7fce3becdf6c35346",
+              "startLine": 53,
+              "endLine": 53
             },
             {
-              "start": 23651,
-              "end": 24336,
-              "sha256": "1cdd62e300898ff198d81292a4267cd45b953ae608fe0d398cc21897dfd88f0e",
-              "startLine": 130,
-              "endLine": 135
+              "start": 21711,
+              "end": 21853,
+              "sha256": "d30185501a7794ada9e88cfa616e7202ef039450f63d2cb318a4be47383228a6",
+              "startLine": 120,
+              "endLine": 120
+            },
+            {
+              "start": 21854,
+              "end": 22214,
+              "sha256": "7b32ecb10e1c5ee62bd53f1ba57e33d8daf21a5d5dbfffc13a728d93d9dc143c",
+              "startLine": 121,
+              "endLine": 124
             }
           ]
         },
@@ -1043,11 +1081,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1084,
-              "end": 1126,
+              "start": 1023,
+              "end": 1065,
               "sha256": "662007b0d9df79014768784d1676598bb53f498d63bc78549cd12590bdcec4c0",
-              "startLine": 27,
-              "endLine": 27
+              "startLine": 26,
+              "endLine": 26
             }
           ]
         },
@@ -1058,7 +1096,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1082,18 +1120,18 @@
           "symbolOrBranch": "FooterExample",
           "ranges": [
             {
-              "start": 4153,
-              "end": 4881,
-              "sha256": "801ad8ad1bdb904038d0aa5f9d35252098bf2c0157a763302446077b4e2ca740",
-              "startLine": 31,
-              "endLine": 31
+              "start": 3719,
+              "end": 4526,
+              "sha256": "dc169e46c014f1fc053aa06130fa13f40b7d55b2602d88f4c737239b5de8c25e",
+              "startLine": 24,
+              "endLine": 24
             },
             {
-              "start": 14773,
-              "end": 14846,
+              "start": 13758,
+              "end": 13831,
               "sha256": "194974ff6b156739fd0ed2b48e06a278cbb40c3dcc78ea4f3946ba31b8edd9df",
-              "startLine": 75,
-              "endLine": 75
+              "startLine": 68,
+              "endLine": 68
             }
           ]
         },
@@ -1104,11 +1142,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1129,
-              "end": 1162,
+              "start": 1068,
+              "end": 1101,
               "sha256": "21ba7f67e31ddcb6ab55e24e0a4d7ea740b6fb293cd47dfb86cbc1968371047d",
-              "startLine": 28,
-              "endLine": 28
+              "startLine": 27,
+              "endLine": 27
             }
           ]
         },
@@ -1119,7 +1157,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1133,7 +1171,7 @@
       "status": "playable",
       "acceptanceId": "header-default",
       "classification": "interactive",
-      "minHeight": 811,
+      "minHeight": 1200,
       "layout": "inline",
       "sources": [
         {
@@ -1143,18 +1181,18 @@
           "symbolOrBranch": "HeaderExample",
           "ranges": [
             {
-              "start": 4882,
-              "end": 5543,
-              "sha256": "c92288483cc8ae95cab83f1780764cc6fa86cdf0a7decc0e642937ea52c030a4",
-              "startLine": 32,
-              "endLine": 32
+              "start": 4527,
+              "end": 5205,
+              "sha256": "4b77fbfbf16711472907d68e5caedddd8a8c06ab36dded449bd8657385f1bcc8",
+              "startLine": 25,
+              "endLine": 25
             },
             {
-              "start": 14847,
-              "end": 15181,
-              "sha256": "07b1f3f4c3fd331fee07820664dff28a8418defd6c26550fe185d7aa00603e99",
-              "startLine": 76,
-              "endLine": 76
+              "start": 13832,
+              "end": 14172,
+              "sha256": "b219eb00d49ea942ae5e2545b2e5003a5d027e793b8739c6e66f80de1c69d6ce",
+              "startLine": 69,
+              "endLine": 69
             }
           ]
         },
@@ -1165,11 +1203,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1165,
-              "end": 1198,
+              "start": 1104,
+              "end": 1137,
               "sha256": "877576715d6fe73d3134d731f3180229a8c0ca74ef00cadfa9003b6077474e5a",
-              "startLine": 29,
-              "endLine": 29
+              "startLine": 28,
+              "endLine": 28
             }
           ]
         },
@@ -1180,7 +1218,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1204,18 +1242,18 @@
           "symbolOrBranch": "HelpPanelExample",
           "ranges": [
             {
-              "start": 578,
-              "end": 685,
-              "sha256": "c3fdaa27af04224ae3ed5b0518265add5c07e5caf585086425b3e84156115041",
-              "startLine": 11,
-              "endLine": 11
+              "start": 11345,
+              "end": 11721,
+              "sha256": "fabe9cdf6048b8e977bf7f74ffa52379be8bc2abe5215a47bfd0b6b272cbbc1c",
+              "startLine": 51,
+              "endLine": 51
             },
             {
-              "start": 20387,
-              "end": 20925,
-              "sha256": "b15b5c30e0e1ae8219f04300ae54e8f03aa9d148919737db9de4c07548864d80",
-              "startLine": 111,
-              "endLine": 113
+              "start": 19553,
+              "end": 19635,
+              "sha256": "51bd4782962d8298c500fbd92391b40cfc3871ab651986047d404088aa666103",
+              "startLine": 105,
+              "endLine": 105
             }
           ]
         },
@@ -1226,11 +1264,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1201,
-              "end": 1241,
+              "start": 1140,
+              "end": 1180,
               "sha256": "fd172932b934de9c6b81100e79b96a9b5623dd21bf7f831512a7654265c805f3",
-              "startLine": 30,
-              "endLine": 30
+              "startLine": 29,
+              "endLine": 29
             }
           ]
         },
@@ -1241,7 +1279,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1265,18 +1303,18 @@
           "symbolOrBranch": "IdentifierExample",
           "ranges": [
             {
-              "start": 5544,
-              "end": 5819,
-              "sha256": "eb4a36f5a77ac4c049b482182ae734c14150dfee69c6886ea95229f6f469b714",
-              "startLine": 33,
-              "endLine": 33
+              "start": 5206,
+              "end": 5528,
+              "sha256": "8f497c9557ebca5a734de6594c2357651e2f7defd49830eccf0526d2b139b009",
+              "startLine": 26,
+              "endLine": 26
             },
             {
-              "start": 15182,
-              "end": 15362,
+              "start": 14173,
+              "end": 14353,
               "sha256": "614aa9a17f42beaf6ce31a78e08f09a81e40ba0205ed55f40ba26a18143183ed",
-              "startLine": 77,
-              "endLine": 77
+              "startLine": 70,
+              "endLine": 70
             }
           ]
         },
@@ -1287,11 +1325,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1244,
-              "end": 1285,
+              "start": 1183,
+              "end": 1224,
               "sha256": "d0551b2ad1a9505bda29ee2b559d8da48a68cd88bac4d0daef41b98e192bb946",
-              "startLine": 31,
-              "endLine": 31
+              "startLine": 30,
+              "endLine": 30
             }
           ]
         },
@@ -1302,7 +1340,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1316,7 +1354,7 @@
       "status": "playable",
       "acceptanceId": "image-default",
       "classification": "static",
-      "minHeight": 859,
+      "minHeight": 875,
       "layout": "inline",
       "sources": [
         {
@@ -1326,25 +1364,25 @@
           "symbolOrBranch": "ImageExample",
           "ranges": [
             {
-              "start": 5820,
-              "end": 6036,
-              "sha256": "b21209ee3ee43b7668a9dc61b2701884fa38c2af36214d440a79627e9a69abdb",
-              "startLine": 34,
-              "endLine": 34
+              "start": 5529,
+              "end": 5739,
+              "sha256": "1d1ecd27d7378f4caef75df25aa2a38bc510b267fcd9671905a5af9c830f35f5",
+              "startLine": 27,
+              "endLine": 27
             },
             {
-              "start": 6037,
-              "end": 6261,
-              "sha256": "4fedaeb1705a08764bbdfc7d90e3056ae966487f02c35b013ea830a1a865e424",
-              "startLine": 35,
-              "endLine": 35
+              "start": 5740,
+              "end": 5958,
+              "sha256": "7abef438007bf560ed716c180d8f529f66b359444d807743284602c91d7d81d0",
+              "startLine": 28,
+              "endLine": 28
             },
             {
-              "start": 15363,
-              "end": 15472,
-              "sha256": "973411af47bae346a287a848ff1de574e7d8d6ca49f08f6ec6e315af34fcca64",
-              "startLine": 78,
-              "endLine": 78
+              "start": 14354,
+              "end": 14491,
+              "sha256": "1640c4593b5c262a0c3d6bc061f4476c87c174d8e7d032f0b087393bfd75ffe6",
+              "startLine": 71,
+              "endLine": 71
             }
           ]
         },
@@ -1355,11 +1393,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1288,
-              "end": 1319,
+              "start": 1227,
+              "end": 1258,
               "sha256": "c0305e36f2f87fc2a8f337262d3b67f34054a7fa4f2cd2dd7658e8a8338b6f65",
-              "startLine": 32,
-              "endLine": 32
+              "startLine": 31,
+              "endLine": 31
             }
           ]
         },
@@ -1370,7 +1408,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1384,7 +1422,7 @@
       "status": "playable",
       "acceptanceId": "in-page-navigation-default",
       "classification": "interactive",
-      "minHeight": 1147,
+      "minHeight": 1200,
       "layout": "inline",
       "sources": [
         {
@@ -1394,18 +1432,18 @@
           "symbolOrBranch": "InPageNavigationExample",
           "ranges": [
             {
-              "start": 6262,
-              "end": 6506,
+              "start": 5959,
+              "end": 6203,
               "sha256": "7687e8aea3373b93d678dce54adfad815b4a7016859663d0436d94f229f485ea",
-              "startLine": 36,
-              "endLine": 36
+              "startLine": 29,
+              "endLine": 29
             },
             {
-              "start": 17347,
-              "end": 17950,
-              "sha256": "731368e31cc892f3da818357247c13f65cbee720f5d6888fd8dc3debca882e1a",
-              "startLine": 92,
-              "endLine": 95
+              "start": 16391,
+              "end": 16994,
+              "sha256": "fc12c6e3ad4d4a401bfb716a0f42101e62f601a0bdf58edefbbce0ca45bfc3bd",
+              "startLine": 85,
+              "endLine": 88
             }
           ]
         },
@@ -1416,11 +1454,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1322,
-              "end": 1377,
+              "start": 1261,
+              "end": 1316,
               "sha256": "13119689096dc596db8f487b44bd2d630b3dd0543acb0b6a8f27d18bf5497d79",
-              "startLine": 33,
-              "endLine": 33
+              "startLine": 32,
+              "endLine": 32
             }
           ]
         },
@@ -1431,7 +1469,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1455,18 +1493,18 @@
           "symbolOrBranch": "LanguageSwitcherExample",
           "ranges": [
             {
-              "start": 12759,
-              "end": 13071,
-              "sha256": "a2df5d80326ade0cf811f9089e8c9f2db6c80d23c70c4e3d6a07a973ee352bcc",
-              "startLine": 61,
-              "endLine": 61
+              "start": 12242,
+              "end": 12544,
+              "sha256": "4a74e6f10042b328b08783bf0cfc888d612b6b52678d8235bfccfb5a8b2a116a",
+              "startLine": 54,
+              "endLine": 54
             },
             {
-              "start": 24337,
-              "end": 24657,
+              "start": 22215,
+              "end": 22535,
               "sha256": "9465ed8982f3668cf3c18252e00761e9f50e8f111a8a1c6fd292f8f22c3bb2a2",
-              "startLine": 136,
-              "endLine": 139
+              "startLine": 125,
+              "endLine": 128
             }
           ]
         },
@@ -1477,11 +1515,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1380,
-              "end": 1434,
+              "start": 1319,
+              "end": 1373,
               "sha256": "83cac98743f73a69add16d09f54a51a4edb047ccb32ffb7bc4f7f5c4177c24f7",
-              "startLine": 34,
-              "endLine": 34
+              "startLine": 33,
+              "endLine": 33
             }
           ]
         },
@@ -1492,7 +1530,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1516,18 +1554,18 @@
           "symbolOrBranch": "LinkExample",
           "ranges": [
             {
-              "start": 6507,
-              "end": 6669,
-              "sha256": "01421208a6b541a72f70fe2a670a8e0d07e0a88bd6c02b060484a1de3c709868",
-              "startLine": 37,
-              "endLine": 37
+              "start": 6204,
+              "end": 6361,
+              "sha256": "492367c05340000e9e195314d657a7862f5a42bfc6a1a7c0959820fa57a2688b",
+              "startLine": 30,
+              "endLine": 30
             },
             {
-              "start": 15473,
-              "end": 15540,
+              "start": 14492,
+              "end": 14559,
               "sha256": "800583cea7663f1f2c16788b8d8b9b409488da6a6176bcd0d918a0ad2d42a1a0",
-              "startLine": 79,
-              "endLine": 79
+              "startLine": 72,
+              "endLine": 72
             }
           ]
         },
@@ -1538,11 +1576,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1437,
-              "end": 1466,
+              "start": 1376,
+              "end": 1405,
               "sha256": "84dfb9c52a3543c6f9fda9c871ca1f6511ab14708989a0c3db1fa805f353f20a",
-              "startLine": 35,
-              "endLine": 35
+              "startLine": 34,
+              "endLine": 34
             }
           ]
         },
@@ -1553,7 +1591,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1577,18 +1615,18 @@
           "symbolOrBranch": "MainMenuExample",
           "ranges": [
             {
-              "start": 6670,
-              "end": 6940,
-              "sha256": "da555f548331fb14120df360e84f951a90463db716404aa5592de6b3bc991a0e",
-              "startLine": 38,
-              "endLine": 38
+              "start": 6362,
+              "end": 6617,
+              "sha256": "a73f014bc1ca603bd21c244cb75d95a95bad56f58ea4d70f948208f800767e09",
+              "startLine": 31,
+              "endLine": 31
             },
             {
-              "start": 15541,
-              "end": 15620,
+              "start": 14560,
+              "end": 14639,
               "sha256": "c1817ca46ff56c194f1c872bd9abc396434dcc6e845bf6b046187a15f2f9826c",
-              "startLine": 80,
-              "endLine": 80
+              "startLine": 73,
+              "endLine": 73
             }
           ]
         },
@@ -1599,11 +1637,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1469,
-              "end": 1507,
+              "start": 1408,
+              "end": 1446,
               "sha256": "9a5ae005c5b728d01ed5e38b59315962da58d598c884a3e003d1330ae90cd741",
-              "startLine": 36,
-              "endLine": 36
+              "startLine": 35,
+              "endLine": 35
             }
           ]
         },
@@ -1614,7 +1652,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1638,18 +1676,18 @@
           "symbolOrBranch": "MastheadExample",
           "ranges": [
             {
-              "start": 6941,
-              "end": 7017,
+              "start": 6618,
+              "end": 6694,
               "sha256": "256c791a612fed87ea86989e420d93e2b24773627578a298c763279d2b328dce",
-              "startLine": 39,
-              "endLine": 39
+              "startLine": 32,
+              "endLine": 32
             },
             {
-              "start": 15621,
-              "end": 16008,
+              "start": 14640,
+              "end": 15027,
               "sha256": "a35ed78908a9e437a1ab5961f0e8e8d83cc1c1ba56035955ee9fddf19407e751",
-              "startLine": 81,
-              "endLine": 81
+              "startLine": 74,
+              "endLine": 74
             }
           ]
         },
@@ -1660,11 +1698,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1510,
-              "end": 1547,
+              "start": 1449,
+              "end": 1486,
               "sha256": "91a3bfc9a34271869dfcbfb4991ad988045c9f4f8cd23027fd4012e4b74b8f66",
-              "startLine": 37,
-              "endLine": 37
+              "startLine": 36,
+              "endLine": 36
             }
           ]
         },
@@ -1675,7 +1713,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1705,11 +1743,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1550,
-              "end": 1572,
+              "start": 1489,
+              "end": 1511,
               "sha256": "e53a3d47bbbd9540f509fdc82c53c82f9763ae01830ccdef09a04fae617e0383",
-              "startLine": 38,
-              "endLine": 38
+              "startLine": 37,
+              "endLine": 37
             }
           ]
         },
@@ -1720,7 +1758,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1734,14 +1772,30 @@
       "status": "playable",
       "acceptanceId": "native-select-default",
       "classification": "interactive",
-      "minHeight": 284,
+      "minHeight": 242,
       "layout": "inline",
       "sources": [
         {
-          "path": "apps/fixture-solid/src/docs-preview/NativeSelectExample.tsx",
+          "path": "apps/fixture-solid/src/docs-preview/CatalogExamples.tsx",
           "role": "example",
           "language": "tsx",
-          "symbolOrBranch": "NativeSelectExample"
+          "symbolOrBranch": "NativeSelectExample",
+          "ranges": [
+            {
+              "start": 128,
+              "end": 808,
+              "sha256": "2dde5d1971583b45bf04bb4aa307af48b661016e1fa7d476f068c9b043caaac9",
+              "startLine": 5,
+              "endLine": 10
+            },
+            {
+              "start": 25267,
+              "end": 25497,
+              "sha256": "3df3468bd809bf3920f13ab04c633a9770743ec183c064cad763b89a59310be2",
+              "startLine": 149,
+              "endLine": 149
+            }
+          ]
         },
         {
           "path": "apps/fixture-solid/src/docs-preview/examples.ts",
@@ -1750,11 +1804,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1575,
-              "end": 1612,
-              "sha256": "970268fc791c9de0922a62e62e603d1855e168af89b51a12d833b6043f2af4e9",
-              "startLine": 39,
-              "endLine": 39
+              "start": 1514,
+              "end": 1560,
+              "sha256": "a643b5260501c8d83abc38ddfb7730fc060aabbd940c252ecd7dcd216547e575",
+              "startLine": 38,
+              "endLine": 38
             }
           ]
         },
@@ -1765,7 +1819,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1789,18 +1843,11 @@
           "symbolOrBranch": "PaginationExample",
           "ranges": [
             {
-              "start": 578,
-              "end": 685,
-              "sha256": "c3fdaa27af04224ae3ed5b0518265add5c07e5caf585086425b3e84156115041",
-              "startLine": 11,
-              "endLine": 11
-            },
-            {
-              "start": 17951,
-              "end": 18208,
-              "sha256": "0cba1c270e0ce7c60c0857706a7c8ce039a99d0c7531bfa6017ae759db3f46f5",
-              "startLine": 96,
-              "endLine": 96
+              "start": 16995,
+              "end": 17242,
+              "sha256": "9215fe644d0164ba52ec4b2995643103a4b1cd96ed277f2f83d7c0fe91961397",
+              "startLine": 89,
+              "endLine": 89
             }
           ]
         },
@@ -1811,11 +1858,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1615,
-              "end": 1656,
+              "start": 1563,
+              "end": 1604,
               "sha256": "1f562d32a213630c063d7e3b4eee1fcff0b7c3b97e2c120c8b343227f579131a",
-              "startLine": 40,
-              "endLine": 40
+              "startLine": 39,
+              "endLine": 39
             }
           ]
         },
@@ -1826,7 +1873,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1850,25 +1897,25 @@
           "symbolOrBranch": "QuantityToggleExample",
           "ranges": [
             {
-              "start": 686,
-              "end": 1380,
-              "sha256": "ad5f2062cfd7f9f8089d2a5a4b52c1f6f508cede563c01ac83ff04449403226c",
-              "startLine": 12,
-              "endLine": 17
+              "start": 128,
+              "end": 808,
+              "sha256": "2dde5d1971583b45bf04bb4aa307af48b661016e1fa7d476f068c9b043caaac9",
+              "startLine": 5,
+              "endLine": 10
             },
             {
-              "start": 7018,
-              "end": 7191,
+              "start": 6695,
+              "end": 6868,
               "sha256": "7fc7960630110eb901eeaf00b3ffe4e8d8f32bf5a12beba0c19b534c6fd3b0c3",
-              "startLine": 40,
-              "endLine": 40
+              "startLine": 33,
+              "endLine": 33
             },
             {
-              "start": 19532,
-              "end": 19656,
+              "start": 18582,
+              "end": 18706,
               "sha256": "b40685187c3741e866e4f2487b80ee95575c6a4bfdb513ba6543421e8d83a677",
-              "startLine": 105,
-              "endLine": 105
+              "startLine": 98,
+              "endLine": 98
             }
           ]
         },
@@ -1879,11 +1926,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1659,
-              "end": 1709,
+              "start": 1607,
+              "end": 1657,
               "sha256": "2926036d5ebd81b7f6e88e34f13e3d45f7e0f7d35111581a4bd3604a40f3d57b",
-              "startLine": 41,
-              "endLine": 41
+              "startLine": 40,
+              "endLine": 40
             }
           ]
         },
@@ -1894,7 +1941,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1918,25 +1965,25 @@
           "symbolOrBranch": "RadioGroupExample",
           "ranges": [
             {
-              "start": 686,
-              "end": 1380,
-              "sha256": "ad5f2062cfd7f9f8089d2a5a4b52c1f6f508cede563c01ac83ff04449403226c",
-              "startLine": 12,
-              "endLine": 17
+              "start": 128,
+              "end": 808,
+              "sha256": "2dde5d1971583b45bf04bb4aa307af48b661016e1fa7d476f068c9b043caaac9",
+              "startLine": 5,
+              "endLine": 10
             },
             {
-              "start": 7192,
-              "end": 7501,
+              "start": 6869,
+              "end": 7178,
               "sha256": "86dae7e9c2ef4efe1e74ada92e498be4eccf3971422d83681c2e34e78e874e90",
-              "startLine": 41,
-              "endLine": 41
+              "startLine": 34,
+              "endLine": 34
             },
             {
-              "start": 18643,
-              "end": 18755,
+              "start": 17677,
+              "end": 17789,
               "sha256": "8d93da65f1d6e8f19ab6849c7d55b91d955df65c070e7591f9df3bbf81f5affe",
-              "startLine": 99,
-              "endLine": 99
+              "startLine": 92,
+              "endLine": 92
             }
           ]
         },
@@ -1947,11 +1994,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1712,
-              "end": 1754,
+              "start": 1660,
+              "end": 1702,
               "sha256": "7e99d2a024601b217cd728eb302bc7126238da098d7561ece73e0b4b86f8830f",
-              "startLine": 42,
-              "endLine": 42
+              "startLine": 41,
+              "endLine": 41
             }
           ]
         },
@@ -1962,7 +2009,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1986,25 +2033,25 @@
           "symbolOrBranch": "RangeSliderExample",
           "ranges": [
             {
-              "start": 686,
-              "end": 1380,
-              "sha256": "ad5f2062cfd7f9f8089d2a5a4b52c1f6f508cede563c01ac83ff04449403226c",
-              "startLine": 12,
-              "endLine": 17
+              "start": 128,
+              "end": 808,
+              "sha256": "2dde5d1971583b45bf04bb4aa307af48b661016e1fa7d476f068c9b043caaac9",
+              "startLine": 5,
+              "endLine": 10
             },
             {
-              "start": 7502,
-              "end": 7654,
+              "start": 7179,
+              "end": 7331,
               "sha256": "622ed38b80b65ad5d93540488fb0a0b34b7ad54cc085aa948d91f974506a8681",
-              "startLine": 42,
-              "endLine": 42
+              "startLine": 35,
+              "endLine": 35
             },
             {
-              "start": 19416,
-              "end": 19531,
+              "start": 18466,
+              "end": 18581,
               "sha256": "6fc3ddfd10fb70faf4d06886243bc005d4095253daa2aac571e0fa4eff247b18",
-              "startLine": 104,
-              "endLine": 104
+              "startLine": 97,
+              "endLine": 97
             }
           ]
         },
@@ -2015,11 +2062,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1757,
-              "end": 1801,
+              "start": 1705,
+              "end": 1749,
               "sha256": "d3d6a39beaadd7e91ea6aa6d84362320c1f992608778268ab3752194e6399a38",
-              "startLine": 43,
-              "endLine": 43
+              "startLine": 42,
+              "endLine": 42
             }
           ]
         },
@@ -2030,7 +2077,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2054,18 +2101,11 @@
           "symbolOrBranch": "ResizeExample",
           "ranges": [
             {
-              "start": 13072,
-              "end": 13400,
-              "sha256": "74ac89a568ec1aa4ac3d15a296b056e70990d650713b2f46fa22a8b47d80741a",
-              "startLine": 62,
-              "endLine": 62
-            },
-            {
-              "start": 24658,
-              "end": 25106,
-              "sha256": "63e846630d3a4f2447645784de9b851e3d293cdb29ea657bcd0bdb8394d156f9",
-              "startLine": 140,
-              "endLine": 144
+              "start": 22536,
+              "end": 22856,
+              "sha256": "1bc09672780e62b07bc15237ddd53d99bf7b17c014eba90d491c3772c8021e6e",
+              "startLine": 129,
+              "endLine": 132
             }
           ]
         },
@@ -2076,11 +2116,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1804,
-              "end": 1837,
+              "start": 1752,
+              "end": 1785,
               "sha256": "c91dc33068cdb8decb2073a50316a3f76b3b66792f4f452a93a1c74c10329abb",
-              "startLine": 44,
-              "endLine": 44
+              "startLine": 43,
+              "endLine": 43
             }
           ]
         },
@@ -2091,7 +2131,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2115,18 +2155,18 @@
           "symbolOrBranch": "SideNavigationExample",
           "ranges": [
             {
-              "start": 7655,
-              "end": 8117,
-              "sha256": "25ad91d1ece6577117d30f9b7e3ed1b3c20453133a583de33c2dbd92097fe862",
-              "startLine": 43,
-              "endLine": 43
+              "start": 7332,
+              "end": 7774,
+              "sha256": "79806967e4ec4388dba84692d2f67762cda5a84e32ad8cc7efef2b2143bf7b9c",
+              "startLine": 36,
+              "endLine": 36
             },
             {
-              "start": 16009,
-              "end": 16106,
+              "start": 15028,
+              "end": 15125,
               "sha256": "911f9e726cb350ddf0157a2d1d0e6937a4952339effd4bd924c07477e091ce61",
-              "startLine": 82,
-              "endLine": 82
+              "startLine": 75,
+              "endLine": 75
             }
           ]
         },
@@ -2137,11 +2177,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1840,
-              "end": 1890,
+              "start": 1788,
+              "end": 1838,
               "sha256": "bcf1863b07344a95bad0a26aa97c4fee251b47da19490d7a896c99e6e63b9d21",
-              "startLine": 45,
-              "endLine": 45
+              "startLine": 44,
+              "endLine": 44
             }
           ]
         },
@@ -2152,7 +2192,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2166,7 +2206,7 @@
       "status": "playable",
       "acceptanceId": "skip-link-default",
       "classification": "interactive",
-      "minHeight": 268,
+      "minHeight": 300,
       "layout": "inline",
       "sources": [
         {
@@ -2176,18 +2216,18 @@
           "symbolOrBranch": "SkipLinkExample",
           "ranges": [
             {
-              "start": 8118,
-              "end": 8286,
+              "start": 7775,
+              "end": 7943,
               "sha256": "1a1f7ddb23f07d52c8ebe74fb86616761e0e3030a1d288a307850959658a826c",
-              "startLine": 44,
-              "endLine": 44
+              "startLine": 37,
+              "endLine": 37
             },
             {
-              "start": 16107,
-              "end": 16381,
-              "sha256": "7a1051a7561f370104800e973a0d492e0365ea9c76337616d0ae32c8c0f68cda",
-              "startLine": 83,
-              "endLine": 83
+              "start": 15126,
+              "end": 15387,
+              "sha256": "a514b1ea2eafe1b4b90a1a789c8e0d5bd1b96df20148cc36f2f41ceda5f140f6",
+              "startLine": 76,
+              "endLine": 76
             }
           ]
         },
@@ -2198,11 +2238,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1893,
-              "end": 1931,
+              "start": 1841,
+              "end": 1879,
               "sha256": "cfe41ba03ac3bc41f053d720cd16c1ff8e54cb5d730558684ac019bf353fee9a",
-              "startLine": 46,
-              "endLine": 46
+              "startLine": 45,
+              "endLine": 45
             }
           ]
         },
@@ -2213,7 +2253,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2237,18 +2277,18 @@
           "symbolOrBranch": "SnackbarExample",
           "ranges": [
             {
-              "start": 13764,
-              "end": 13944,
+              "start": 12749,
+              "end": 12929,
               "sha256": "f00868446b14cb15fa2a84489abc3561b679f219860c7b0ad368c1f4b24da45d",
-              "startLine": 65,
-              "endLine": 65
+              "startLine": 58,
+              "endLine": 58
             },
             {
-              "start": 26687,
-              "end": 27473,
-              "sha256": "3dce09be89c8c28ee691f56ac8041ef6302ce951b265953626de437a3985e848",
-              "startLine": 156,
-              "endLine": 160
+              "start": 24493,
+              "end": 25266,
+              "sha256": "d15665c71aa48639520aab6fa29376a21f22ff2e411b2dc74ae5ca470a4aca0a",
+              "startLine": 144,
+              "endLine": 148
             }
           ]
         },
@@ -2259,11 +2299,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1934,
-              "end": 1971,
+              "start": 1882,
+              "end": 1919,
               "sha256": "5c39111b0354eb092f1b649929f8e60812d94531325b9839a595e7075714ccaa",
-              "startLine": 47,
-              "endLine": 47
+              "startLine": 46,
+              "endLine": 46
             }
           ]
         },
@@ -2274,7 +2314,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2298,18 +2338,18 @@
           "symbolOrBranch": "SpinnerExample",
           "ranges": [
             {
-              "start": 8287,
-              "end": 8486,
+              "start": 7944,
+              "end": 8143,
               "sha256": "49220514fa2b8ae8c593337c1a027cf30af468b09db67177328b5c7593b6d08b",
-              "startLine": 45,
-              "endLine": 45
+              "startLine": 38,
+              "endLine": 38
             },
             {
-              "start": 20088,
-              "end": 20386,
-              "sha256": "8181314707b3818b94a374fe87119367e16fa24328193eb5af8e7ac6893791bd",
-              "startLine": 110,
-              "endLine": 110
+              "start": 19239,
+              "end": 19552,
+              "sha256": "710718e4ac7beccf35b2ed88f88092908bfce4664e686b61b4ef948135f63a47",
+              "startLine": 104,
+              "endLine": 104
             }
           ]
         },
@@ -2320,11 +2360,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 1974,
-              "end": 2009,
+              "start": 1922,
+              "end": 1957,
               "sha256": "3fb33c85d9f4e99215bab941e581361f2b6fb30cd609ee2dfb49ad8b05746b79",
-              "startLine": 48,
-              "endLine": 48
+              "startLine": 47,
+              "endLine": 47
             }
           ]
         },
@@ -2335,7 +2375,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2359,18 +2399,18 @@
           "symbolOrBranch": "StepIndicatorExample",
           "ranges": [
             {
-              "start": 8487,
-              "end": 8760,
+              "start": 8144,
+              "end": 8417,
               "sha256": "a31bd35ff26ef3912a7786171072d5185d074112a956a14df1b41fd64a0cf654",
-              "startLine": 46,
-              "endLine": 46
+              "startLine": 39,
+              "endLine": 39
             },
             {
-              "start": 16382,
-              "end": 16476,
+              "start": 15388,
+              "end": 15482,
               "sha256": "708be70dab30040a2c3193fde7327ca7124e16f04a403d1df37449803bbec368",
-              "startLine": 84,
-              "endLine": 84
+              "startLine": 77,
+              "endLine": 77
             }
           ]
         },
@@ -2381,11 +2421,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 2012,
-              "end": 2060,
+              "start": 1960,
+              "end": 2008,
               "sha256": "a5eda32098034631220baaba1c02476ca0a6eb5496cb0d57e4534797c8c99261",
-              "startLine": 49,
-              "endLine": 49
+              "startLine": 48,
+              "endLine": 48
             }
           ]
         },
@@ -2396,7 +2436,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2420,18 +2460,18 @@
           "symbolOrBranch": "StructuredListExample",
           "ranges": [
             {
-              "start": 8761,
-              "end": 9184,
-              "sha256": "95f9b0f443c0067438d04fcdd84864d37c44996ae732bb7264cac18dd067e76c",
-              "startLine": 47,
-              "endLine": 47
+              "start": 8418,
+              "end": 8831,
+              "sha256": "a797c240b5201c2e700eaf19749b392c4b4a1622cfb83293f77ba9e7d8f6ee3f",
+              "startLine": 40,
+              "endLine": 40
             },
             {
-              "start": 16477,
-              "end": 16574,
+              "start": 15483,
+              "end": 15580,
               "sha256": "4c4d84ad5996ec206f2414f488a0e3e1ad6539be8362d809122fe1b0549c8ecd",
-              "startLine": 85,
-              "endLine": 85
+              "startLine": 78,
+              "endLine": 78
             }
           ]
         },
@@ -2442,11 +2482,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 2063,
-              "end": 2113,
+              "start": 2011,
+              "end": 2061,
               "sha256": "73b7d34965cbc7ed37b510fe53e8f743c9bb7905132bd8276bfd34e6c6ed2596",
-              "startLine": 50,
-              "endLine": 50
+              "startLine": 49,
+              "endLine": 49
             }
           ]
         },
@@ -2457,7 +2497,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2481,25 +2521,25 @@
           "symbolOrBranch": "SwitchExample",
           "ranges": [
             {
-              "start": 686,
-              "end": 1380,
-              "sha256": "ad5f2062cfd7f9f8089d2a5a4b52c1f6f508cede563c01ac83ff04449403226c",
-              "startLine": 12,
-              "endLine": 17
+              "start": 128,
+              "end": 808,
+              "sha256": "2dde5d1971583b45bf04bb4aa307af48b661016e1fa7d476f068c9b043caaac9",
+              "startLine": 5,
+              "endLine": 10
             },
             {
-              "start": 9185,
-              "end": 9330,
+              "start": 8832,
+              "end": 8977,
               "sha256": "d1c730d093f5d3938302f32ccf461bcfb2e7bc5028c26ee4d1a1d8b0010ce07a",
-              "startLine": 48,
-              "endLine": 48
+              "startLine": 41,
+              "endLine": 41
             },
             {
-              "start": 18863,
-              "end": 18963,
+              "start": 17897,
+              "end": 17997,
               "sha256": "ba4b6d07bdfba75b9679989c9990308b1ddfc124ecc9f2aed7239a75edd54d74",
-              "startLine": 101,
-              "endLine": 101
+              "startLine": 94,
+              "endLine": 94
             }
           ]
         },
@@ -2510,11 +2550,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 2116,
-              "end": 2149,
+              "start": 2064,
+              "end": 2097,
               "sha256": "64bb29a76766c6a8bdc439e4cd60ece90de9db4736b0231a55a75d940cd8f06c",
-              "startLine": 51,
-              "endLine": 51
+              "startLine": 50,
+              "endLine": 50
             }
           ]
         },
@@ -2525,7 +2565,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2549,18 +2589,18 @@
           "symbolOrBranch": "TabBarExample",
           "ranges": [
             {
-              "start": 9331,
-              "end": 9660,
-              "sha256": "d542ddec99e3f818063f768431e61419454a4d05e42506142e041ed1a37ea4e9",
-              "startLine": 49,
-              "endLine": 49
+              "start": 8978,
+              "end": 9292,
+              "sha256": "252b4ee9fdf24bc4a516aecdf1d2fb2194f8869ce360d4c3001e585afb293efc",
+              "startLine": 42,
+              "endLine": 42
             },
             {
-              "start": 16575,
-              "end": 16648,
+              "start": 15581,
+              "end": 15654,
               "sha256": "c09eba920c21c7ef66b86d60586e64cca020ed10983f2961642353210022c94f",
-              "startLine": 86,
-              "endLine": 86
+              "startLine": 79,
+              "endLine": 79
             }
           ]
         },
@@ -2571,11 +2611,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 2152,
-              "end": 2186,
+              "start": 2100,
+              "end": 2134,
               "sha256": "923281e766a7908f56a1b8301a9e2ea995281536cf5cfc9f3be329d8d52c0184",
-              "startLine": 52,
-              "endLine": 52
+              "startLine": 51,
+              "endLine": 51
             }
           ]
         },
@@ -2586,7 +2626,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2610,18 +2650,18 @@
           "symbolOrBranch": "TableExample",
           "ranges": [
             {
-              "start": 9661,
-              "end": 9986,
-              "sha256": "5f276caa81438aec7173d7f3fa51890b83a340387edf0d2ba7bae92f11d6df96",
-              "startLine": 50,
-              "endLine": 50
+              "start": 9293,
+              "end": 9647,
+              "sha256": "017d7115e9361ba29d2e2a86549fcd5c040dd1270ad793667bd8bac8c6dbd2e0",
+              "startLine": 43,
+              "endLine": 43
             },
             {
-              "start": 16649,
-              "end": 16719,
+              "start": 15655,
+              "end": 15725,
               "sha256": "811e455e4b6553271bf014892a9a7219bbebef7d8c94d2348dcc29aa044b2bb7",
-              "startLine": 87,
-              "endLine": 87
+              "startLine": 80,
+              "endLine": 80
             }
           ]
         },
@@ -2632,11 +2672,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 2189,
-              "end": 2220,
+              "start": 2137,
+              "end": 2168,
               "sha256": "a751d0a27fe7b1177d433722ae941c4c424accf0fa95bafd0e8a7e6f0622fb86",
-              "startLine": 53,
-              "endLine": 53
+              "startLine": 52,
+              "endLine": 52
             }
           ]
         },
@@ -2647,7 +2687,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2661,7 +2701,7 @@
       "status": "playable",
       "acceptanceId": "tabs-default",
       "classification": "interactive",
-      "minHeight": 287,
+      "minHeight": 244,
       "layout": "inline",
       "sources": [
         {
@@ -2677,11 +2717,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 2223,
-              "end": 2243,
+              "start": 2171,
+              "end": 2191,
               "sha256": "ae3cc48580fa634a2b4caff3b7afba5c0c06a83c51465505f3845a9e13698b0c",
-              "startLine": 54,
-              "endLine": 54
+              "startLine": 53,
+              "endLine": 53
             }
           ]
         },
@@ -2692,7 +2732,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2716,18 +2756,18 @@
           "symbolOrBranch": "TagExample",
           "ranges": [
             {
-              "start": 578,
-              "end": 685,
-              "sha256": "c3fdaa27af04224ae3ed5b0518265add5c07e5caf585086425b3e84156115041",
-              "startLine": 11,
-              "endLine": 11
+              "start": 18707,
+              "end": 18874,
+              "sha256": "d8f15ab65ea93953f403f62f4796f65434b204554413964b5ff65c8093f83f4f",
+              "startLine": 99,
+              "endLine": 99
             },
             {
-              "start": 19657,
-              "end": 20087,
-              "sha256": "465959f91e03a4062d1b93801c5ed9938dede241968a650850d8132bede38c38",
-              "startLine": 106,
-              "endLine": 109
+              "start": 18875,
+              "end": 19238,
+              "sha256": "767cc49ba87df05e06ae8bc178a5b3c23f020a73cbbeabb2db11b433924645b4",
+              "startLine": 100,
+              "endLine": 103
             }
           ]
         },
@@ -2738,11 +2778,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 2246,
-              "end": 2273,
+              "start": 2194,
+              "end": 2221,
               "sha256": "5e151913c2016f8ae766e12e003a2b93d717ea187c23485e7f57cc238d20075d",
-              "startLine": 55,
-              "endLine": 55
+              "startLine": 54,
+              "endLine": 54
             }
           ]
         },
@@ -2753,7 +2793,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2767,7 +2807,7 @@
       "status": "playable",
       "acceptanceId": "text-input-default",
       "classification": "interactive",
-      "minHeight": 376,
+      "minHeight": 333,
       "layout": "inline",
       "sources": [
         {
@@ -2777,25 +2817,25 @@
           "symbolOrBranch": "TextInputExample",
           "ranges": [
             {
-              "start": 686,
-              "end": 1380,
-              "sha256": "ad5f2062cfd7f9f8089d2a5a4b52c1f6f508cede563c01ac83ff04449403226c",
-              "startLine": 12,
-              "endLine": 17
+              "start": 128,
+              "end": 808,
+              "sha256": "2dde5d1971583b45bf04bb4aa307af48b661016e1fa7d476f068c9b043caaac9",
+              "startLine": 5,
+              "endLine": 10
             },
             {
-              "start": 10160,
-              "end": 10383,
+              "start": 9811,
+              "end": 10034,
               "sha256": "1ce0fb45da84f52efcb7b8780a81f4438bd0fd7bbfdec81b08134c803bfcfa18",
-              "startLine": 52,
-              "endLine": 52
+              "startLine": 45,
+              "endLine": 45
             },
             {
-              "start": 19071,
-              "end": 19415,
-              "sha256": "f47079e8a69111098f15bc983966b83de69b71547511781d8235438d4c855b3b",
-              "startLine": 103,
-              "endLine": 103
+              "start": 18105,
+              "end": 18465,
+              "sha256": "4b75af3a75de9202f33fd27c908561cdd2a0f8649b47a607bc41ff36b70488fb",
+              "startLine": 96,
+              "endLine": 96
             }
           ]
         },
@@ -2806,11 +2846,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 2276,
-              "end": 2316,
+              "start": 2224,
+              "end": 2264,
               "sha256": "61615d692e3892fe027ff8ce14da699c379207332aa185630f6f5421d49d5533",
-              "startLine": 56,
-              "endLine": 56
+              "startLine": 55,
+              "endLine": 55
             }
           ]
         },
@@ -2821,7 +2861,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2845,18 +2885,18 @@
           "symbolOrBranch": "TextListExample",
           "ranges": [
             {
-              "start": 10384,
-              "end": 10561,
+              "start": 10035,
+              "end": 10212,
               "sha256": "f7102b8229565c9e5699d696f5f93a8766de2226508ecf6565c9fe319167481a",
-              "startLine": 53,
-              "endLine": 53
+              "startLine": 46,
+              "endLine": 46
             },
             {
-              "start": 16720,
-              "end": 16799,
+              "start": 15726,
+              "end": 15805,
               "sha256": "c6933333c7d1f57a61656558357aa8b6f47667017365ca9cddd2dd1e4a15fd33",
-              "startLine": 88,
-              "endLine": 88
+              "startLine": 81,
+              "endLine": 81
             }
           ]
         },
@@ -2867,11 +2907,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 2319,
-              "end": 2357,
+              "start": 2267,
+              "end": 2305,
               "sha256": "4904839b47ed8557101d5eb8068dc01b510024f2b2e29aa417f81a5d3a222d19",
-              "startLine": 57,
-              "endLine": 57
+              "startLine": 56,
+              "endLine": 56
             }
           ]
         },
@@ -2882,7 +2922,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2906,25 +2946,25 @@
           "symbolOrBranch": "TextareaExample",
           "ranges": [
             {
-              "start": 686,
-              "end": 1380,
-              "sha256": "ad5f2062cfd7f9f8089d2a5a4b52c1f6f508cede563c01ac83ff04449403226c",
-              "startLine": 12,
-              "endLine": 17
+              "start": 128,
+              "end": 808,
+              "sha256": "2dde5d1971583b45bf04bb4aa307af48b661016e1fa7d476f068c9b043caaac9",
+              "startLine": 5,
+              "endLine": 10
             },
             {
-              "start": 10562,
-              "end": 10724,
+              "start": 10213,
+              "end": 10375,
               "sha256": "9b1355b099349acee45982c0c63e2861a8a94516e05eb1aea67ee75b4baa6239",
-              "startLine": 54,
-              "endLine": 54
+              "startLine": 47,
+              "endLine": 47
             },
             {
-              "start": 18964,
-              "end": 19070,
+              "start": 17998,
+              "end": 18104,
               "sha256": "c03ded2bed25e44b5520301a487c62e856ec38bc35bcceac1bbcbddd56dbfa23",
-              "startLine": 102,
-              "endLine": 102
+              "startLine": 95,
+              "endLine": 95
             }
           ]
         },
@@ -2935,11 +2975,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 2360,
-              "end": 2397,
+              "start": 2308,
+              "end": 2345,
               "sha256": "b18c5a52d1896ad89d5c5130280eb2eec8319276aca470548c2811652273d354",
-              "startLine": 58,
-              "endLine": 58
+              "startLine": 57,
+              "endLine": 57
             }
           ]
         },
@@ -2950,7 +2990,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2974,18 +3014,18 @@
           "symbolOrBranch": "ToastExample",
           "ranges": [
             {
-              "start": 13945,
-              "end": 14017,
+              "start": 12930,
+              "end": 13002,
               "sha256": "407c1d091d2c38b6da29aa7aa73eb0f0974e39e99af77a0bde63d90debf6498b",
-              "startLine": 66,
-              "endLine": 66
+              "startLine": 59,
+              "endLine": 59
             },
             {
-              "start": 26072,
-              "end": 26686,
-              "sha256": "19fb154f24a3c838ef0ff9735b67cc69296e52c46866132ed5665e6b9c7ed7f6",
-              "startLine": 151,
-              "endLine": 155
+              "start": 23891,
+              "end": 24492,
+              "sha256": "94c2920beb7e041b9a353a8568a38792f8698fa8fbde6175ba84127812f34231",
+              "startLine": 139,
+              "endLine": 143
             }
           ]
         },
@@ -2996,11 +3036,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 2400,
-              "end": 2431,
+              "start": 2348,
+              "end": 2379,
               "sha256": "1fe317944c39dab6ccd5b29294079390b66b3953542ed1e49a1f6988c2dae953",
-              "startLine": 59,
-              "endLine": 59
+              "startLine": 58,
+              "endLine": 58
             }
           ]
         },
@@ -3011,7 +3051,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -3035,18 +3075,18 @@
           "symbolOrBranch": "TooltipExample",
           "ranges": [
             {
-              "start": 10725,
-              "end": 10986,
+              "start": 10376,
+              "end": 10637,
               "sha256": "13aec256c0f8690c8f7f71c95e1e8465ac4b0f9cd292ff3bc2ab88a884e525a2",
-              "startLine": 55,
-              "endLine": 55
+              "startLine": 48,
+              "endLine": 48
             },
             {
-              "start": 16800,
-              "end": 16876,
+              "start": 15806,
+              "end": 15882,
               "sha256": "df285d5ae7b3a9ee084104e06123a33947cef50ec1208146039b0074e861f878",
-              "startLine": 89,
-              "endLine": 89
+              "startLine": 82,
+              "endLine": 82
             }
           ]
         },
@@ -3057,11 +3097,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 2434,
-              "end": 2469,
+              "start": 2382,
+              "end": 2417,
               "sha256": "73f4ec8ffe9b56d46319dcecc3578a2f405ecb727e4dda50c612348452082823",
-              "startLine": 60,
-              "endLine": 60
+              "startLine": 59,
+              "endLine": 59
             }
           ]
         },
@@ -3072,7 +3112,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -3096,18 +3136,18 @@
           "symbolOrBranch": "TTSExample",
           "ranges": [
             {
-              "start": 13401,
-              "end": 13602,
+              "start": 12546,
+              "end": 12747,
               "sha256": "f8dec045cafb8664c81d6917b264450e136c4386c2685e89bd510b9108eae8a9",
-              "startLine": 63,
-              "endLine": 63
+              "startLine": 56,
+              "endLine": 56
             },
             {
-              "start": 23244,
-              "end": 23650,
+              "start": 21304,
+              "end": 21710,
               "sha256": "382d7be20a036c3b41ac1baead26a2ecf59ebd2325708ecd8bf6e70fbb304219",
-              "startLine": 126,
-              "endLine": 129
+              "startLine": 116,
+              "endLine": 119
             }
           ]
         },
@@ -3118,11 +3158,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 2472,
-              "end": 2499,
+              "start": 2420,
+              "end": 2447,
               "sha256": "521537aeaecc62945b7bb05c10f4991292076cb499f67006d28ce348a38e640e",
-              "startLine": 61,
-              "endLine": 61
+              "startLine": 60,
+              "endLine": 60
             }
           ]
         },
@@ -3133,7 +3173,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -3157,18 +3197,25 @@
           "symbolOrBranch": "TutorialPanelExample",
           "ranges": [
             {
-              "start": 11150,
-              "end": 11638,
-              "sha256": "367e48eeab3e116385175d762d8f9b93288140420482c1b06661b94a9371db78",
-              "startLine": 57,
-              "endLine": 57
+              "start": 10801,
+              "end": 11344,
+              "sha256": "f2dc820cdb2208e0cb556902a688950ca525af89d32648deb39cd6b43a8ed060",
+              "startLine": 50,
+              "endLine": 50
             },
             {
-              "start": 20926,
-              "end": 22559,
-              "sha256": "eb18f81054666178a39dc1eb55342e16f08fa1b3ec00b279028710a42c4dd93a",
-              "startLine": 114,
-              "endLine": 121
+              "start": 19636,
+              "end": 19825,
+              "sha256": "2a128f8af99a4bb95e3f31e6ba3f5e22a7c8bb6e07447ed2a88d2c61161e1120",
+              "startLine": 106,
+              "endLine": 106
+            },
+            {
+              "start": 19826,
+              "end": 20835,
+              "sha256": "38c6ed9735d3c817ac7ef9ab35d949621d625391d79643a03fdc0ef8a90f6c4a",
+              "startLine": 107,
+              "endLine": 111
             }
           ]
         },
@@ -3179,11 +3226,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 2502,
-              "end": 2550,
+              "start": 2450,
+              "end": 2498,
               "sha256": "faa0a756699d8080e89a20fd8cb7e968089c845bc91268579af68185a45345ab",
-              "startLine": 62,
-              "endLine": 62
+              "startLine": 61,
+              "endLine": 61
             }
           ]
         },
@@ -3194,7 +3241,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -3218,18 +3265,18 @@
           "symbolOrBranch": "VisuallyHiddenExample",
           "ranges": [
             {
-              "start": 10987,
-              "end": 11149,
+              "start": 10638,
+              "end": 10800,
               "sha256": "7dfdba422243f9d6c60c93c30f5fd88ca842486cb254bcca1dcc4fabd3fe0d71",
-              "startLine": 56,
-              "endLine": 56
+              "startLine": 49,
+              "endLine": 49
             },
             {
-              "start": 16877,
-              "end": 17090,
-              "sha256": "ac5038877b8086983d2faaaba77974a2abdcc1545eba948aa6c0753204a8a273",
-              "startLine": 90,
-              "endLine": 90
+              "start": 15883,
+              "end": 16083,
+              "sha256": "74b15b657c56facc61afc635377d7b2ca49d5dc0f0bded1221b8c3d8c106e5ca",
+              "startLine": 83,
+              "endLine": 83
             }
           ]
         },
@@ -3240,11 +3287,11 @@
           "symbolOrBranch": "examples",
           "ranges": [
             {
-              "start": 2553,
-              "end": 2603,
+              "start": 2501,
+              "end": 2551,
               "sha256": "49c13da396bd4f0673094021aaefaee64c07a09266976091e34bed9fa6ee2330",
-              "startLine": 63,
-              "endLine": 63
+              "startLine": 62,
+              "endLine": 62
             }
           ]
         },
@@ -3255,7 +3302,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-solid/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"

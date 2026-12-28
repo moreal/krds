@@ -75,7 +75,7 @@ describe('native review handoff refinements',()=>{
   expect(story('krds-identifier--light').state.logo.alt).toBe('독립 예제 운영기관');
   expect(story('krds-main-menu--desktop-links').expected.map((entry:{role:string})=>entry.role)).not.toContain('button');
   expect(story('krds-carousel--single-item').expected.map((entry:{role:string})=>entry.role)).not.toContain('button');
-  expect(story('krds-carousel--reduced-motion').expected[0].name).toBe('재생');
+  expect(story('krds-carousel--reduced-motion').expected[0].name).toBe('슬라이드 재생');
   expect(story('krds-table--row-headers').state.rowHeaderColumnId).toBe('name');
   const parent=story('krds-breadcrumb--missing-parent-href');expect(parent.state.items[0].label).toBe('상위 분류');expect(parent.state.currentItem.id).toBe('detail');
   expect(story('krds-coach-mark--single').expected[1].name).toBe('확인');expect(story('krds-coach-mark--single').host.targetVerifier).toContain('real-native-action');
@@ -108,7 +108,7 @@ describe('COMMON independent review closures',()=>{
   const single=story('krds-carousel--single-item');expect(single.actions.join(' ')).not.toContain('Press Play');expect(single.actions.join(' ')).toContain('absence');
   const timer=scenario('carousel',11);expect(timer.host.initialFocusOutside).toBe(true);expect(timer.host.initialPointerOutside).toBe(true);expect(timer.host.hoverInhibited).toBe(false);expect(timer.host.focusStopLatched).toBe(false);expect(timer.actions.join(' ')).toContain('reason:"timer"');expect(timer.actions.join(' ')).not.toContain('Focus slide link');
   expect(fullCatalogDefinitions.carousel.parts).toContain('stop-intent');expect(fullCatalogPartStates.carousel['stop-intent']).toEqual(['paused','disabled']);
-  expect(scenario('carousel',10).host.trustedActivationRequired).toBe(true);expect(scenario('carousel',10).actions.join(' ')).toContain('자동 재생 중지');
+  expect(scenario('carousel',10).host.trustedActivationRequired).toBe(true);expect(scenario('carousel',10).actions.join(' ')).toContain('슬라이드 멈춤');
  });
  it('supplies real distinct linked coordinator states and exposure/focus destinations before Stop',()=>{
   const ordinary=story('krds-coach-mark--multi-step'),fold=story('krds-coach-mark--stop-hidden-panel'),help=story('krds-coach-mark--stop-help-tab');

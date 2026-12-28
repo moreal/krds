@@ -26,7 +26,7 @@ test('the dropdown trigger leads with a decorative globe that the shared CSS dra
   const globe = trigger.firstElementChild as HTMLElement;
   expect(globe.dataset).toMatchObject({ krdsComponent: 'language-switcher', krdsPart: 'globe' });
   expect(globe.getAttribute('aria-hidden')).toBe('true');
-  expect(trigger.textContent).toBe('언어: 한국어');
+  expect(trigger.textContent).toBe('언어 변경 한국어');
   const drawn = () => { const ring = getComputedStyle(globe, '::before'), meridian = getComputedStyle(globe, '::after'); const box = globe.getBoundingClientRect(); return { square: box.width > 0 && box.width === box.height, ring: [ring.borderTopStyle, ring.borderTopColor, ring.backgroundImage.startsWith('linear-gradient')], meridian: [meridian.borderTopStyle, meridian.borderTopColor] }; };
   const color = getComputedStyle(trigger).color;
   expect(drawn()).toEqual({ square: true, ring: ['solid', color, true], meridian: ['solid', color] });

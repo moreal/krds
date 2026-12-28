@@ -14,7 +14,7 @@
     {
       "name": "variant",
       "default": "`\"list\"`",
-      "description": "`list`는 항목을 목록으로, `table`은 표로 표시합니다."
+      "description": "`list`는 항목을 카드 목록으로 표시합니다. `table`은 제목, `metadata`의 각 `label`, 태그를 열로 나눈 표로 표시하고, 화면이 좁으면 표만 가로로 스크롤합니다."
     },
     {
       "name": "toolbar",

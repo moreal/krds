@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sha256, type Definitions } from '../../tools/docs-previews/contract.mjs';
+import { copyLocalAssets } from '../../tools/docs-previews/local-assets.mjs';
 import { writeArtifactManifest } from '../../tools/docs-previews/manifest.mjs';
 
 const fixture = dirname(fileURLToPath(import.meta.url));
@@ -23,14 +24,6 @@ function identity(id: string) {
   }
   return { package: 'vite', version: '8.3.8' };
 }
-const specimens = ['specimen-logo.svg', 'specimen-landscape.svg', 'example-landscape.svg', 'specimen-icon-light.svg', 'specimen-icon-dark.svg', 'specimen-audio.wav'];
-const localAssets: Plugin = {
-  name: 'vue-docs-local-assets',
-  generateBundle() {
-    for (const name of specimens)
-      this.emitFile({ type: 'asset', fileName: `local-assets/${name}`, source: readFileSync(resolve(fixture, 'public/local-assets', name)) });
-  },
-};
 const capture: Plugin = {
   name: 'vue-docs-captured-inputs', enforce: 'pre',
   transform(code, id) {
@@ -40,6 +33,7 @@ const capture: Plugin = {
     captured.set(id, { id: id.replaceAll(root + '/', ''), sha256: sha256(code), originals, ...identity(id) });
   },
   writeBundle() {
+    copyLocalAssets({ root, outputDir: resolve(fixture, 'dist/docs-preview') });
     const inputs = [...captured.values()];
     const bindings = definitions.demos.flatMap(d => (d.sources ?? []).map(s => ({
       componentId: d.componentId, exampleId: d.exampleId,
@@ -52,4 +46,4 @@ const capture: Plugin = {
   },
 };
 export default defineConfig({ root: resolve(fixture, 'src/docs-preview'), base: '/krds/previews/vue/', publicDir: false,
-  plugins: [localAssets, capture, vue()], build: { outDir: resolve(fixture, 'dist/docs-preview'), emptyOutDir: true } });
+  plugins: [capture, vue()], build: { outDir: resolve(fixture, 'dist/docs-preview'), emptyOutDir: true } });

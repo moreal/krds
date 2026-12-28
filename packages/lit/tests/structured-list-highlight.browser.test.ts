@@ -10,6 +10,6 @@ test('StructuredList marks highlight terms in titles and metadata without changi
   expect([...root.querySelectorAll('mark[data-krds-component="structured-list"][data-krds-part="mark"][part="mark"]')].map(mark => mark.textContent)).toEqual(['접근성', '접근성']);
   expect(root.querySelector('a')?.textContent).toBe('접근성 점검 가이드');
   expect(root.querySelector('input[type="checkbox"]')?.getAttribute('aria-label')).toBe('접근성 점검 가이드 선택');
-  expect(root.textContent).toContain('—');
+  expect(root.textContent).toContain('-');
   expect((await mount({ items: [{ id: 'two', title: '접근성', metadata: [] }] })).querySelector('mark')).toBeNull();
 });

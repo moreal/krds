@@ -298,7 +298,7 @@ export function CatalogExample({ componentId, initialState, host: initialHost = 
                 commit({ message: null }); }}/></>;
             break;
         case 'tab-bar':
-            content = <><K.TabBar {...data as K.TabBarProps} menuAction={host.menuAction || data.menuAction ? { label: '전체 메뉴', onRequest: () => commit({ menuOpen: true }) } : undefined}/><K.Modal open={!!data.menuOpen} title="전체 메뉴" onOpenChange={d => commit({ menuOpen: d.open })}>로컬 전체 메뉴</K.Modal><div style={{ height: host.pageHeight ?? 1000 }}/><button type="button" data-krds-host="last-content-action">마지막 작업</button></>;
+            content = <><K.TabBar {...data as K.TabBarProps} menuAction={host.menuAction || data.menuAction ? { label: '전체메뉴', onRequest: () => commit({ menuOpen: true }) } : undefined}/><K.Modal open={!!data.menuOpen} title="전체메뉴" onOpenChange={d => commit({ menuOpen: d.open })}>로컬 전체메뉴</K.Modal><div style={{ height: host.pageHeight ?? 1000 }}/><button type="button" data-krds-host="last-content-action">마지막 작업</button></>;
             break;
         default: content = <p role="note">Component not implemented: {componentId}</p>;
     }

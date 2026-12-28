@@ -14,11 +14,11 @@
 
 ## 마크업 구조와 순서 {#native-structure-and-mandatory-ordering}
 
-레이블/컨테이너에 선택적 선행 체크 아이콘 또는 후행 삭제 아이콘이 붙습니다. 그룹은 대화형 또는 비대화형 중 하나로 통일합니다. 일괄 액션은 그룹 우측에, 더 보기 컨트롤은 선택적으로 둡니다. 필터링/삭제에는 실제 버튼을, 탐색 예시에만 실제 링크를 사용합니다.
+레이블/컨테이너에 선택적 선행 체크 아이콘 또는 후행 삭제 아이콘이 붙습니다. 그룹은 대화형 또는 비대화형 중 하나로 통일합니다. 일괄 액션은 그룹 우측에 두며, 공식 정의가 “전체 그룹에 대해 한 번에 동일한 동작”이므로 태그마다 삭제 버튼이 있는 `removable`에서만 전체 삭제로 제공합니다. 더 보기 컨트롤은 선택적으로 둡니다. 필터링/삭제에는 실제 버튼을, 탐색 예시에만 실제 링크를 사용합니다.
 
 ## API와 기본값 {#plain-semantic-api}
 
-독립 API: items {id,label,href?}[], mode=static|toggle|removable|add-filter|link, selectedIds/onSelectionChange, onRemove({id}), onAdd({id}), onClear(), appliedBarId. mode가 의미를 결정합니다. toggle은 aria-pressed를 사용합니다. 삭제 이름은 “[label] 옵션 삭제”, 추가 이름은 “[label] 필터 옵션 추가”입니다.
+독립 API: items {id,label,href?}[], mode=static|toggle|removable|add-filter|link, selectedIds/onSelectionChange, onRemove({id}), onAdd({id}), onClear(), appliedBarId, visibleCount. visibleCount보다 태그가 많으면 나머지를 숨기고 aria-expanded를 가진 더 보기 버튼을 둡니다. mode가 의미를 결정합니다. toggle은 aria-pressed를 사용합니다. 삭제 이름은 “[label] 옵션 삭제”, 추가 이름은 “[label] 필터 옵션 추가”입니다.
 
 공통 상태 정책은 [현재 파일럿 규약](./README.md)을 따릅니다. 값/open이 정의되면 제어, 없으면 비제어입니다. 제어 값과 기본값을 함께 주거나 mode를 바꾸는 것은 잘못된 사용입니다. 기본값은 한 번만 읽습니다. 사용자 동작은 일반 의미 요청을 한 번 내보냅니다. disabled, no-op, 마운트, 하이드레이션, prop 갱신, 폼 리셋은 사용자 변경 콜백을 내지 않습니다. 제어 거부는 확정된 UI/초점 상태를 유지하고, 취소된 리셋은 아무것도 하지 않습니다. 취소되지 않은 리셋은 비제어 기준선을 복원하며 제어 prop이 계속 우선합니다. 추가 필드는 렌더러/머신 객체를 노출하지 않습니다.
 

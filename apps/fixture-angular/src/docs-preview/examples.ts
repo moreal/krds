@@ -110,3 +110,5 @@ export const examples: Readonly<Record<string, Type<unknown>>> = {
   'tutorial-panel': TutorialPanelExample,
   'visually-hidden': VisuallyHiddenExample,
 };
+
+export { SecondaryButtonExample } from './SecondaryButtonExample';

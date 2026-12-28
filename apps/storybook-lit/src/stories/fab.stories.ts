@@ -15,7 +15,7 @@ class FabStory extends LitElement {
         const s = this.local.state;
         return html `<main lang=${this.local.language} @click=${(event: MouseEvent) => this.local.localLink(event)} style="max-inline-size:64rem;margin:auto;padding:1rem;overflow-wrap:anywhere"><h1>로컬 Fab 예제</h1><p>비공식 독립 로컬 예제</p><h2>컴포넌트 상태</h2>
       
-      ${this.local.host.tabBarHeight > 0 ? html`<krds-tab-bar .items=${[{ id: 'home', label: '홈', href: '/local/home', icon: '⌂' }, { id: 'guide', label: '안내', href: '/local/guide', icon: '☰' }]} .currentId=${'home'}></krds-tab-bar>` : ''}<krds-fab .showLabel=${s.showLabel ?? true} style=${`--krds-bottom-clearance:${this.local.host.tabBarHeight ?? 0}px;--krds-fab-bottom:${(this.local.host.tabBarHeight ?? 0) + 16}px`}
+      ${this.local.host.tabBarHeight > 0 ? html`<krds-tab-bar .items=${[{ id: 'home', label: '홈', href: '/local/home', icon: '⌂' }, { id: 'guide', label: '안내', href: '/local/guide', icon: '☰' }]} .currentId=${'home'}></krds-tab-bar>` : ''}<krds-fab .showLabel=${s.showLabel ?? true} style=${`--unofficial-krds-bottom-clearance:${this.local.host.tabBarHeight ?? 0}px;--unofficial-krds-fab-bottom:${(this.local.host.tabBarHeight ?? 0) + 16}px`}
         .actions=${s.actions?.map((action: Record<string, unknown>) => ({ ...action, onAction: () => { this.local.result = String(action.label) + ' 완료'; this.requestUpdate(); } }))}
         .defaultExpanded=${s.defaultExpanded}
         .icon=${s.icon}

@@ -47,7 +47,7 @@ test('FileUpload keeps one keyboard/AT file control: the visible picker opens th
       const tabbable = [...node.querySelectorAll('a[href],button,input,select,textarea,[tabindex]')].filter(element => element.tabIndex >= 0 && !element.disabled && !element.closest('[hidden]'));
       return { type: input.type, tabIndex: input.tabIndex, hidden: input.getAttribute('aria-hidden'), onlyPicker: tabbable.length === 1 && tabbable[0] === picker, pickerText: picker.textContent, pickerNamed: picker.hasAttribute('aria-labelledby') || picker.hasAttribute('aria-label'), label: (label => ({ tag: label.localName, text: label.textContent, names: node.getAttribute('aria-labelledby') === label.id }))(node.querySelector('[data-krds-part="label"]')), role: node.getAttribute('role'), described: picker.getAttribute('aria-describedby').split(' ').map(id => document.getElementById(id)?.textContent), help: node.querySelector('[data-krds-part="help"]').textContent };
     });
-    assert.deepEqual(facts, { type: 'file', tabIndex: -1, hidden: 'true', onlyPicker: true, pickerText: '파일 선택', pickerNamed: false, label: { tag: 'p', text: '첨부 서류', names: true }, role: 'group', described: [facts.help], help: facts.help });
+    assert.deepEqual(facts, { type: 'file', tabIndex: -1, hidden: 'true', onlyPicker: true, pickerText: '파일선택', pickerNamed: false, label: { tag: 'p', text: '첨부 서류', names: true }, role: 'group', described: [facts.help], help: facts.help });
     await page.getByRole('button', { name: 'Before', exact: true }).focus();
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-krds-part')), 'picker');
@@ -102,7 +102,7 @@ test('TutorialPanel task view lists only the active task; the first resumed back
   const { page, close } = await open('tutorial-task-view');
   try {
     assert.deepEqual(await listedTasks(page), ['예제 신청하기']);
-    assert.deepEqual(await page.locator('[data-krds-component="tutorial-panel"][data-krds-part="back"]').allTextContents(), ['작업 목록']);
+    assert.deepEqual(await page.locator('[data-krds-component="tutorial-panel"][data-krds-part="back"]').allTextContents(), ['이전으로 돌아가기']);
     await page.locator('[data-krds-component="tutorial-panel"][data-krds-part="back"]').click();
     await page.waitForFunction(() => document.getElementById('task-changes')?.textContent === 'null');
     assert.deepEqual(await listedTasks(page), ['예제 신청하기', '신청 내역 확인']);
@@ -190,21 +190,6 @@ test('BackButton fallback link with unsaved input warns before leaving on the fi
       await link(page).click();
       await page.waitForFunction(() => document.getElementById('back-log')?.textContent === 'asked');
       assert.equal(new URL(page.url()).pathname, '/back-button-dirty-fallback.html', 'a rejected host confirmation keeps the page');
-    } finally { await close(); }
-  }
-  {
-    const { page, close } = await open('back-button-dirty-fallback-built-in');
-    try {
-      await link(page).click();
-      const dialog = page.getByRole('dialog', { name: '작성 중인 내용이 있습니다' });
-      await dialog.waitFor();
-      assert.equal(new URL(page.url()).pathname, '/back-button-dirty-fallback-built-in.html', 'the built-in warning holds the link');
-      await dialog.getByRole('button', { name: '취소' }).click();
-      await dialog.waitFor({ state: 'detached' });
-      assert.equal(await page.locator('#back-log').textContent(), '', 'cancel requests no navigation');
-      await link(page).click();
-      await page.getByRole('dialog', { name: '작성 중인 내용이 있습니다' }).getByRole('button', { name: '확인' }).click();
-      await page.waitForFunction(() => document.getElementById('back-log')?.textContent === 'confirmed');
     } finally { await close(); }
   }
 });

@@ -23,7 +23,7 @@ test('FileUpload keeps one keyboard/AT file control: the visible picker opens th
     expect(input.tabIndex).toBe(-1);
     expect(input.getAttribute('aria-hidden')).toBe('true');
     expect(tabbable(root)).toEqual([picker]);
-    expect(picker.textContent).toBe('파일 선택');
+    expect(picker.textContent).toBe('파일선택');
     expect(picker.hasAttribute('aria-labelledby'), 'picker name is exactly its own visible text').toBe(false);
     expect(picker.hasAttribute('aria-label')).toBe(false);
     const label = root.querySelector<HTMLElement>('[data-krds-part="label"]')!;
@@ -64,15 +64,14 @@ test('TutorialPanel inner controls carry shared tab/start/step parts', async () 
     const host = fixture.nativeElement as HTMLElement;
     const part = (name: string) => [...host.querySelectorAll<HTMLElement>(`[data-krds-component="tutorial-panel"][data-krds-part="${name}"]`)];
     expect(part('start').map(node => [node.tagName, node.id])).toEqual([['BUTTON', 'tutorial-start']]);
-    const disclosure = host.querySelector<HTMLButtonElement>('button[aria-controls$="-apply-steps"]')!;
-    const steps = () => document.getElementById(disclosure.getAttribute('aria-controls')!);
-    expect([disclosure.getAttribute('aria-expanded'), steps()?.getAttribute('data-krds-part'), steps()?.hidden], 'active task starts expanded without interaction').toEqual(['true', 'step-list', false]);
+    const disclosure = part('task-toggle')[0]!;
+    const facts = () => [disclosure.tagName, (disclosure.parentElement as HTMLDetailsElement).open, disclosure.nextElementSibling?.getAttribute('data-krds-part')];
+    expect(facts(), 'active task starts expanded without interaction').toEqual(['SUMMARY', true, 'step-list']);
     expect(host.querySelectorAll('[data-krds-component="tutorial-panel"][data-krds-part="back"]').length, 'back control while a task view is active').toBe(1);
-    disclosure.click(); fixture.detectChanges(); await tick();
-    expect([disclosure.getAttribute('aria-expanded'), steps()?.getAttribute('data-krds-part'), steps()?.hidden], 'collapsed list stays in the DOM so aria-controls never dangles').toEqual(['false', 'step-list', true]);
-    expect(host.querySelectorAll('[data-krds-component="tutorial-panel"][data-krds-part="back"]').length, 'no back control on the overview').toBe(0);
-    disclosure.click(); fixture.detectChanges(); await tick();
-    expect(disclosure.getAttribute('aria-expanded')).toBe('true');
+    const requests: (string | null)[] = [];
+    const subscription = fixture.componentInstance.taskChange.subscribe(detail => { requests.push(detail.id); });
+    disclosure.click(); fixture.detectChanges(); await tick(); subscription.unsubscribe();
+    expect([requests, facts()], 'the host decides whether the task collapses').toEqual([[null], ['SUMMARY', true, 'step-list']]);
     expect(part('task-toggle')).toEqual([disclosure]);
     expect(part('step').map(node => [node.tagName, node.getAttribute('data-krds-state'), node.getAttribute('aria-current')])).toEqual([['BUTTON', '', null], ['BUTTON', 'current', 'step']]);
     const tabs = part('tab');
@@ -98,7 +97,7 @@ test('TutorialPanel overview lists every task without back; the task view replac
   fixture.detectChanges(); document.body.append(fixture.nativeElement); await tick(); fixture.detectChanges();
   try {
     const host = fixture.nativeElement as HTMLElement;
-    const listed = () => [...host.querySelectorAll('[data-krds-component="tutorial-panel"][data-krds-part="task-list"] > [data-krds-part="task"] > h3')].map(node => node.textContent?.trim());
+    const listed = () => [...host.querySelectorAll('[data-krds-component="tutorial-panel"][data-krds-part="task-list"] > [data-krds-part="task"] [data-krds-part="task-toggle"]')].map(node => node.textContent?.trim());
     const back = () => [...host.querySelectorAll<HTMLButtonElement>('[data-krds-component="tutorial-panel"][data-krds-part="back"]')];
     expect(listed(), 'overview lists all tasks').toEqual(['예제 신청하기', '신청 내역 확인']);
     expect(back(), 'no back on the overview').toEqual([]);
@@ -107,7 +106,7 @@ test('TutorialPanel overview lists every task without back; the task view replac
     expect(back()).toEqual([]);
     fixture.componentRef.setInput('activeStepId', 'two'); fixture.detectChanges(); await tick(); fixture.detectChanges();
     expect(listed(), 'task view lists only the active task').toEqual(['예제 신청하기']);
-    expect(back().map(node => node.textContent?.trim()), 'one back control labelled 작업 목록 in the task view').toEqual(['작업 목록']);
+    expect(back().map(node => node.textContent?.trim()), 'one back control labelled 이전으로 돌아가기 in the task view').toEqual(['이전으로 돌아가기']);
     await userEvent.click(back()[0]!); fixture.detectChanges(); await tick(); fixture.detectChanges();
     expect(changes).toEqual([{ id: null }]);
     expect(listed(), 'back returns to the full overview').toEqual(['예제 신청하기', '신청 내역 확인']);

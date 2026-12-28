@@ -3,6 +3,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sha256 } from '../../tools/docs-previews/contract.mjs';
+import { copyLocalAssets } from '../../tools/docs-previews/local-assets.mjs';
 import { writeArtifactManifest } from '../../tools/docs-previews/manifest.mjs';
 
 const fixture = dirname(fileURLToPath(import.meta.url));
@@ -31,6 +32,7 @@ const capture: Plugin = {
     captured.set(id, { id: id.replaceAll(root + '/', ''), sha256: sha256(code), originals, ...identity(id) });
   },
   writeBundle() {
+    copyLocalAssets({ root, outputDir: resolve(fixture, 'dist/docs-preview') });
     const inputs = [...captured.values()];
     const bindings = definitions.demos.flatMap(d => d.sources.map(s => ({
       componentId: d.componentId, exampleId: d.exampleId,
@@ -42,11 +44,5 @@ const capture: Plugin = {
       modules: { identity: { package: '@unofficial-krds/lit', version: '0.1.0', renderer: 'lit@3.3.3', compiler: 'vite@8.3.8' }, inputs } });
   },
 };
-const deployLocalImage: Plugin = {
-  name: 'lit-docs-local-image',
-  generateBundle() {
-    this.emitFile({ type: 'asset', fileName: 'local-assets/example-landscape.svg', source: readFileSync(resolve(fixture, 'public/local-assets/example-landscape.svg')) });
-  },
-};
 export default defineConfig({ root: resolve(fixture, 'src/docs-preview'), base: '/krds/previews/lit/', publicDir: false,
-  plugins: [capture, deployLocalImage], build: { outDir: resolve(fixture, 'dist/docs-preview'), emptyOutDir: true } });
+  plugins: [capture], build: { outDir: resolve(fixture, 'dist/docs-preview'), emptyOutDir: true } });

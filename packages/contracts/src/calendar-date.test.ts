@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addDays, addMonths, calendarMonthGrid, daysInMonth, weekday } from './index.js';
+import { addDays, addMonths, calendarMonthGrid, calendarSwitchOptions, daysInMonth, listboxTarget, weekday } from './index.js';
 import type { DateParts } from './types.js';
 
 describe('Gregorian month lengths', () => {
@@ -110,5 +110,37 @@ describe('fixed Sunday-first month grid', () => {
   });
   it('rejects date parts rather than coercing the string-only reference date', () => {
     expect(() => calendarMonthGrid({ year: 2024, month: 2, day: 1 } as unknown as string)).toThrow(RangeError);
+  });
+});
+
+describe('calendar year and month switches', () => {
+  it('calendar switches offer the years and months the calendar can display', () => {
+    const years = calendarSwitchOptions('year', '2024-02-01', '2023-06-10', '2025-01-20');
+    expect(years).toEqual([
+      { date: '2023-06-01', selected: false, disabled: false },
+      { date: '2024-02-01', selected: true, disabled: false },
+      { date: '2025-01-01', selected: false, disabled: false }
+    ]);
+    const months = calendarSwitchOptions('month', '2023-07-15', '2023-06-10', '2025-01-20');
+    expect(months.length).toBe(12);
+    expect(months.filter(option => option.disabled).map(option => option.date)).toEqual(['2023-01-01', '2023-02-01', '2023-03-01', '2023-04-01', '2023-05-01']);
+    expect(months.filter(option => option.selected).map(option => option.date)).toEqual(['2023-07-01']);
+  });
+  it('the year switch stays within a century of the displayed month and the supported years', () => {
+    const years = calendarSwitchOptions('year', '2024-02-29');
+    expect(years.length).toBe(201);
+    expect(years[0]!.date).toBe('1924-02-01');
+    expect(years.at(-1)!.date).toBe('2124-02-01');
+    expect(calendarSwitchOptions('year', '0001-01-01')[0]!.date).toBe('0001-01-01');
+    expect(calendarSwitchOptions('year', '9999-12-01').at(-1)!.date).toBe('9999-12-01');
+  });
+  it('listbox keys stop at both ends and ignore other keys', () => {
+    expect(listboxTarget('ArrowDown', 2, 3)).toBe(2);
+    expect(listboxTarget('ArrowDown', -1, 3)).toBe(0);
+    expect(listboxTarget('ArrowUp', 0, 3)).toBe(0);
+    expect(listboxTarget('Home', 2, 3)).toBe(0);
+    expect(listboxTarget('End', 0, 3)).toBe(2);
+    expect(listboxTarget('Enter', 0, 3)).toBe(null);
+    expect(listboxTarget('Home', 0, 0)).toBe(null);
   });
 });

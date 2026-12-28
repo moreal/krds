@@ -109,8 +109,10 @@ function key(e: KeyboardEvent) { if (e.key === 'Enter' && !e.isComposing && e.ke
     e.preventDefault();
     void commit();
 } }
-function blur() { queueMicrotask(() => { const active = context.document()?.activeElement; if (!composing.value && !root.value?.contains(active ?? null) && !popup.value)
-    void commit(); }); }
+function blur(event: FocusEvent) {
+    if (composing.value || popup.value || root.value?.contains(event.relatedTarget as Node | null)) return;
+    void commit();
+}
 function compositionEnd(index: number, e: CompositionEvent) { raw.value[index] = (e.target as HTMLInputElement).value; composing.value = false; }
 async function open() { if (p.disabled || composing.value)
     return; popup.value = true; await nextTick(); await calendar.value?.focusInitial(); }

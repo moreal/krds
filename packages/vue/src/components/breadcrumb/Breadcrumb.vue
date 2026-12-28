@@ -17,7 +17,7 @@ const visible = computed(() => omitted.value.length ? p.items.slice(-(limit.valu
 <nav aria-label="브레드크럼" data-krds-part="root" data-krds-component="breadcrumb" data-krds-state="">
 <ol data-krds-part="list" data-krds-component="breadcrumb" data-krds-state="">
 <li data-krds-part="item" data-krds-component="breadcrumb" data-krds-state="">
-<a data-krds-part="home" :href="home.href" :target="home.target" :rel="home.target==='_blank'?[home.rel,'noopener noreferrer'].filter(Boolean).join(' '):home.rel" data-krds-component="breadcrumb" data-krds-state="">{{home.label}}<span v-if="home.target==='_blank'"> (새 창)</span>
+<a data-krds-part="home" :href="home.href" :target="home.target" :rel="home.target==='_blank'?[home.rel,'noopener noreferrer'].filter(Boolean).join(' '):home.rel" data-krds-component="breadcrumb" data-krds-state="">{{home.label}}<span v-if="home.target==='_blank'"> (새 창 열림)</span>
 </a>
 </li>
 <li v-if="omitted.length" data-krds-part="item" data-krds-component="breadcrumb" data-krds-state="">

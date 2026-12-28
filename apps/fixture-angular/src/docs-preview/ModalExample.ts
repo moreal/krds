@@ -1,21 +1,16 @@
 import { Component, signal } from '@angular/core';
-import { Modal } from '@unofficial-krds/angular/modal';
 import { Button } from '@unofficial-krds/angular/button';
+import { Modal } from '@unofficial-krds/angular/modal';
 
 @Component({
   selector: 'docs-modal-example',
   standalone: true,
-  imports: [Modal, Button],
+  imports: [Button, Modal],
   template: `
-    <button krdsButton id="modal-trigger" (click)="open.set(true)">모달 열기</button>
-    <krds-modal id="preview-modal" title="신청 확인" description="입력한 내용을 확인하세요."
-      [open]="open()" (openChange)="open.set($event.open)" returnFocusId="modal-trigger" initialFocusId="modal-confirm">
-      <p>로컬 예제 신청입니다.</p>
-      <button krdsButton krdsModalActions id="modal-confirm" (click)="confirmed.set(true); open.set(false)">확인</button>
-    </krds-modal>
-    <p role="status">{{ confirmed() ? '확인했습니다.' : '확인 전입니다.' }}</p>`,
+    <button krdsButton id="modal-opener" variant="secondary" size="small" aria-haspopup="dialog" [attr.aria-expanded]="open()"
+      (click)="open.set(true)">열기</button>
+    <krds-modal id="confirm-modal" title="확인" returnFocusId="modal-opener" [open]="open()" (openChange)="open.set($event.open)"><p>변경 내용을 확인하세요.</p></krds-modal>`,
 })
 export class ModalExample {
   readonly open = signal(false);
-  readonly confirmed = signal(false);
 }

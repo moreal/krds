@@ -1,0 +1,273 @@
+{
+  "policy": "Default texts every adapter shows. \"official\" texts are KRDS wording taken as it is; \"ours\" are texts KRDS does not define, kept short and free to replace when KRDS defines them.",
+  "official": [
+    {
+      "component": "carousel",
+      "source": "kit-carousel-banner",
+      "texts": [
+        "이전",
+        "다음",
+        "슬라이드 재생",
+        "슬라이드 멈춤"
+      ]
+    },
+    {
+      "component": "tts",
+      "source": "kit-tts",
+      "texts": [
+        "재생"
+      ]
+    },
+    {
+      "component": "tts",
+      "source": "upstream/krds/raw/components/component_08_06.html",
+      "texts": [
+        "일시정지",
+        "정지"
+      ]
+    },
+    {
+      "component": "help-panel",
+      "source": "kit-help-panel",
+      "texts": [
+        "도움말",
+        "도움말 접어두기"
+      ]
+    },
+    {
+      "component": "tutorial-panel",
+      "source": "kit-tutorial-panel",
+      "texts": [
+        "도움말",
+        "도움말 접어두기",
+        "도움",
+        "따라하기",
+        "이전으로 돌아가기",
+        "그만 따라하기"
+      ]
+    },
+    {
+      "component": "coach-mark",
+      "source": "kit-coach-mark",
+      "texts": [
+        "그만보기",
+        "다음"
+      ]
+    },
+    {
+      "component": "coach-mark",
+      "source": "upstream/krds/raw/components/component_08_04.html",
+      "texts": [
+        "이전"
+      ]
+    },
+    {
+      "component": "main-menu",
+      "source": "kit-main-menu-mobile",
+      "texts": [
+        "전체메뉴",
+        "전체메뉴 닫기",
+        "이전화면"
+      ]
+    },
+    {
+      "component": "header",
+      "source": "kit-header",
+      "texts": [
+        "전체메뉴"
+      ]
+    },
+    {
+      "component": "resize",
+      "source": "kit-resize",
+      "texts": [
+        "화면크기",
+        "초기화"
+      ]
+    },
+    {
+      "component": "language-switcher",
+      "source": "kit-language-switcher",
+      "texts": [
+        "언어 변경"
+      ]
+    },
+    {
+      "component": "file-upload",
+      "source": "kit-file-upload",
+      "texts": [
+        "첨부할 파일을 여기에 끌어다 놓거나, 파일 선택 버튼을 눌러 파일을 직접 선택해주세요.",
+        "파일선택",
+        "업로드 중",
+        "업로드 완료",
+        "등록 가능한 파일 용량을 초과하였습니다.",
+        "삭제",
+        "다운로드",
+        "바로보기",
+        "전체 파일 삭제"
+      ]
+    },
+    {
+      "component": "pagination",
+      "source": "kit-pagination",
+      "texts": [
+        "이전",
+        "다음"
+      ]
+    },
+    {
+      "component": "structured-list",
+      "source": "kit-structured-list-table",
+      "texts": [
+        "선택",
+        "제목"
+      ]
+    },
+    {
+      "component": "tag",
+      "source": "upstream/krds/raw/components/component_06_04.html",
+      "texts": [
+        "더 보기"
+      ]
+    },
+    {
+      "component": "modal",
+      "source": "kit-modal",
+      "texts": [
+        "닫기"
+      ]
+    },
+    {
+      "component": "masthead",
+      "source": "kit-masthead",
+      "texts": [
+        "이 누리집은 대한민국 공식 전자정부 누리집입니다."
+      ]
+    },
+    {
+      "component": "step-indicator",
+      "source": "upstream/krds/raw/components/component_07_01.html",
+      "texts": [
+        "현재 단계"
+      ]
+    },
+    {
+      "component": "date-input",
+      "source": "kit-calendar",
+      "texts": [
+        "달력"
+      ]
+    },
+    {
+      "component": "in-page-navigation",
+      "source": "kit-in-page-navigation",
+      "texts": [
+        "이 페이지의 구성"
+      ]
+    },
+    {
+      "component": "link",
+      "source": "kit-link",
+      "texts": [
+        "새 창 열림"
+      ]
+    },
+    {
+      "component": "calendar",
+      "source": "kit-calendar",
+      "texts": [
+        "연도 선택",
+        "월 선택"
+      ]
+    }
+  ],
+  "ours": [
+    {
+      "component": "file-upload",
+      "texts": [
+        "등록할 수 없는 파일 형식입니다.",
+        "등록 가능한 파일 개수를 초과하였습니다.",
+        "파일은 한 개만 등록할 수 있습니다.",
+        "선택됨",
+        "모든 형식"
+      ]
+    },
+    {
+      "component": "structured-list",
+      "texts": [
+        "태그",
+        "작업",
+        "조회 결과가 없습니다."
+      ]
+    },
+    {
+      "component": "coach-mark",
+      "texts": [
+        "대상을 찾을 수 없습니다. 따라하기를 중지하거나 화면을 확인하세요."
+      ]
+    },
+    {
+      "component": "tutorial-panel",
+      "texts": [
+        "지원 패널"
+      ]
+    },
+    {
+      "component": "table",
+      "texts": [
+        "표 왼쪽으로 이동",
+        "표 오른쪽으로 이동"
+      ]
+    },
+    {
+      "component": "in-page-navigation",
+      "texts": [
+        "펼치기",
+        "접기"
+      ]
+    },
+    {
+      "component": "side-navigation",
+      "texts": [
+        "펼치기",
+        "접기"
+      ]
+    },
+    {
+      "component": "tag",
+      "texts": [
+        "전체 삭제",
+        "접기"
+      ]
+    },
+    {
+      "component": "accessible-media",
+      "texts": [
+        "원고 읽기",
+        "미디어를 재생할 수 없습니다. 원고를 확인하세요."
+      ]
+    },
+    {
+      "component": "step-indicator",
+      "texts": [
+        "완료",
+        "예정",
+        "선택"
+      ]
+    },
+    {
+      "component": "tts",
+      "texts": [
+        "음성 읽기를 지원하지 않습니다.",
+        "읽기에 실패했습니다. 다시 시도하세요."
+      ]
+    },
+    {
+      "component": "pagination",
+      "texts": [
+        "결과 더 보기",
+        "사이의 페이지를 입력하세요."
+      ]
+    }
+  ]
+}

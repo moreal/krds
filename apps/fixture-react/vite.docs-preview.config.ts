@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sha256 } from '../../tools/docs-previews/contract.mjs';
+import { copyLocalAssets } from '../../tools/docs-previews/local-assets.mjs';
 import { writeArtifactManifest } from '../../tools/docs-previews/manifest.mjs';
 
 const fixture = dirname(fileURLToPath(import.meta.url));
@@ -32,6 +33,7 @@ const capture: Plugin = {
     captured.set(id, { id: id.replaceAll(root + '/', ''), sha256: sha256(code), originals, ...identity(id) });
   },
   writeBundle() {
+    copyLocalAssets({ root, outputDir: resolve(fixture, 'dist/docs-preview') });
     const inputs = [...captured.values()];
     const bindings = definitions.demos.flatMap(d => d.sources.map(s => ({
       componentId: d.componentId, exampleId: d.exampleId,
@@ -43,9 +45,5 @@ const capture: Plugin = {
       modules: { identity: { package: '@unofficial-krds/react', version: '0.1.0', renderer: 'react-dom@19.3.1', compiler: '@vitejs/plugin-react@6.1.2' }, inputs } });
   },
 };
-const landscape: Plugin = {
-  name: 'react-docs-served-landscape',
-  generateBundle() { this.emitFile({ type: 'asset', fileName: 'local-assets/example-landscape.svg', source: readFileSync(resolve(fixture, 'public/local-assets/example-landscape.svg')) }); },
-};
 export default defineConfig({ root: resolve(fixture, 'src/docs-preview'), base: '/krds/previews/react/', publicDir: false,
-  plugins: [capture, landscape, react()], build: { outDir: resolve(fixture, 'dist/docs-preview'), emptyOutDir: true } });
+  plugins: [capture, react()], build: { outDir: resolve(fixture, 'dist/docs-preview'), emptyOutDir: true } });

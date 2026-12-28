@@ -204,3 +204,19 @@ test('full-page return navigates to the preserved .html component route (astro b
  assert.deepEqual(assigned,['/krds/components/tabs.html']);
  host.dispose();
 });
+test('a followed local link shows its destination above the return button',()=>{
+ const listeners=new Map(),row=[];
+ const element=()=>{const node={dataset:{},style:{},setAttribute(name,value){this[name]=value},append(){},addEventListener(){},before(...nodes){row.push(...nodes)},remove(){const at=row.indexOf(node);if(at>=0)row.splice(at,1)}};return node};
+ const location={search:'?component=link&example=default',origin:'https://local',hash:''};
+ globalThis.document={documentElement:{dataset:{}},createElement:element};
+ globalThis.ResizeObserver=class{observe(){}disconnect(){}};
+ globalThis.window={location,addEventListener:(name,fn)=>listeners.set(name,fn),removeEventListener:name=>listeners.delete(name),requestAnimationFrame:()=>1,cancelAnimationFrame(){}};window.parent=window;
+ const host=createPreviewHost({framework:'react',root:{append(){},addEventListener(){},removeEventListener(){}}});host.ready();
+ const follow=hash=>{location.hash=hash;listeners.get('hashchange')();return row.map(node=>node.textContent)};
+ assert.deepEqual(follow('#main-content'),[]);
+ assert.deepEqual(follow('#local-home'),['로컬 예제 목적지: home']);
+ assert.deepEqual(follow('#local-support'),['로컬 예제 목적지: support']);
+ assert.equal(row[0].role,'status');
+ assert.deepEqual(follow(''),[]);
+ host.dispose();assert.equal(listeners.size,0);
+});

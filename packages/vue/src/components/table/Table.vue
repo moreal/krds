@@ -50,9 +50,9 @@ function requestSort(columnId: string) {
 <tbody data-krds-part="body" data-krds-component="table" data-krds-state="">
 <tr v-for="row in rows" :key="row.id" data-krds-part="row" data-krds-component="table" data-krds-state="">
 <template v-for="column in columns" :key="column.id">
-<th v-if="column.id===rowHeaderColumnId" :id="`${id}-row-${row.id}`" scope="row" :headers="`${id}-col-${column.id}`" data-krds-part="header-cell" data-krds-component="table" data-krds-state="">{{row.cells[column.id]??'—'}}</th>
+<th v-if="column.id===rowHeaderColumnId" :id="`${id}-row-${row.id}`" scope="row" :headers="`${id}-col-${column.id}`" data-krds-part="header-cell" data-krds-component="table" data-krds-state="">{{row.cells[column.id]??'-'}}</th>
 <td v-else data-krds-part="cell" :headers="[`${id}-col-${column.id}`,rowHeaderColumnId?`${id}-row-${row.id}`:''].filter(Boolean).join(' ')" :style="{textAlign:column.kind==='number'?'end':'start'}" data-krds-component="table" data-krds-state="">
-<slot :name="column.id" :row="row">{{row.cells[column.id]??'—'}}</slot>
+<slot :name="column.id" :row="row">{{row.cells[column.id]??'-'}}</slot>
 </td>
 </template>
 </tr>

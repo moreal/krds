@@ -5,7 +5,8 @@ import { StepIndicator } from '@unofficial-krds/angular/step-indicator';
   selector: 'docs-step-indicator-example',
   standalone: true,
   imports: [StepIndicator],
-  template: `<krds-step-indicator [steps]="steps" mode="sequential" />`,
+  template: `
+    <krds-step-indicator [steps]="steps" mode="sequential" />`,
 })
 export class StepIndicatorExample {
   readonly steps = [

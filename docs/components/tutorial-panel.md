@@ -13,7 +13,7 @@ title: 'Tutorial panel'
 - 여러 세부 단계를 거치거나 복잡한 입력이 필요한 과업을, 화면을 따라가며 단계별로 안내할 때 씁니다.
 - 열기 버튼과 패널은 본문 바로 다음에 둡니다.
 - 사용자가 스크롤하지 않고 훑어볼 수 있도록 내용을 간결하게 씁니다. 패널 안의 링크는 새 창으로 엽니다.
-- 사용자가 따라하기 중지 버튼을 누르기 전에는 따라하기를 끝내거나 내용을 바꾸지 않습니다.
+- 사용자가 그만 따라하기 버튼을 누르기 전에는 따라하기를 끝내거나 내용을 바꾸지 않습니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
@@ -50,10 +50,10 @@ title: 'Tutorial panel'
 | `defaultRunning` | `boolean` | `false` | 처음부터 따라하기를 진행 중인 상태로 둘지 정합니다. 처음 한 번만 읽습니다. |
 | `activePanel` | `'help' \| 'tutorial'` | — | 도움말(`help`)과 튜토리얼(`tutorial`) 탭 중 선택된 탭입니다. 지정하면 직접 관리하는 제어 방식이 됩니다. |
 | `defaultActivePanel` | `'help' \| 'tutorial'` | `"tutorial"` | 처음 선택할 탭입니다. `help` 또는 `tutorial`이며 처음 한 번만 읽습니다. |
-| `onTaskChange` | `(detail: {id: string \| null}) => void` | — | 사용자가 과업을 고르거나 작업 목록 버튼으로 개요로 돌아가려 할 때 불립니다. 선택할 과업의 `id`를 받으며, 개요로 돌아갈 때는 `null`을 받습니다. |
+| `onTaskChange` | `(detail: {id: string \| null}) => void` | — | 사용자가 과업을 고르거나 '이전으로 돌아가기' 버튼으로 개요로 돌아가려 할 때 불립니다. 선택할 과업의 `id`를 받으며, 개요로 돌아갈 때는 `null`을 받습니다. |
 | `onStepChange` | `(detail: {id: string \| null}) => void` | — | 사용자가 단계를 고를 때 불리며 선택할 단계의 `id`를 받습니다. |
 | `onActivePanelChange` | `(detail: ValueChangeDetails<'help' \| 'tutorial'>) => void` | — | 사용자가 도움말·튜토리얼 탭을 전환하려 할 때 불리며 새 탭을 `value`로 받습니다. |
-| `onStop` | `(detail: TutorialStopDetails) => void` | — | 사용자가 따라하기 중지 버튼을 누를 때 한 번 불립니다. 중단 이유인 `reason`, `running: false`, 그리고 돌아갈 위치를 담은 `returnTo`(따라하기 탭, 패널 열림, `startActionId`)를 받습니다. |
+| `onStop` | `(detail: TutorialStopDetails) => void` | — | 사용자가 그만 따라하기 버튼을 누를 때 한 번 불립니다. 중단 이유인 `reason`, `running: false`, 그리고 돌아갈 위치를 담은 `returnTo`(따라하기 탭, 패널 열림, `startActionId`)를 받습니다. |
 | `startActionId` **필수** | `string` | — | 따라하기 시작 버튼의 `id`입니다. 따라하기를 중단하면 초점이 이 버튼으로 돌아갑니다. |
 | `fallbackFocusId` | `string` | — | 중단한 뒤 시작 버튼이 화면에 없거나 쓸 수 없을 때 대신 초점을 받을 요소의 `id`입니다. |
 

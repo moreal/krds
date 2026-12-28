@@ -37,7 +37,7 @@ export const recipes = [
   ['text-input', { label: '성명', name: 'person', defaultValue: '김', autocomplete: 'name' }, '성명'],
   ['file-upload', { label: '증빙 서류', name: 'evidence', files: [], multiple: true }, '증빙 서류'],
   ['language-switcher', { currentLocale: 'ko', options: [{ locale: 'en', nativeLabel: 'English', translatedLabel: '영어', href: '#en' }, { locale: 'ko', nativeLabel: '한국어', translatedLabel: '한국어', href: '#ko' }] }, 'English'],
-  ['resize', {}, '화면 크기'],
+  ['resize', {}, '화면크기'],
   ['accessible-media', { title: '안내 음성', media: { kind: 'audio', src: '/sample.wav', type: 'audio/wav' }, transcript: { content: '로컬 안내 원문' } }, '로컬 안내 원문'],
   ['visually-hidden', { content: '보조 설명' }, '보조 설명'],
   ['range-slider', { label: '금액', name: 'amount', min: 0, max: 10, step: 0.5, defaultValue: 2 }, '금액'],

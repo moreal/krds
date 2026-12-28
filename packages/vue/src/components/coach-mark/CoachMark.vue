@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, useId, watch, nextTick, onMounted, onUnmounted } from 'vue';
-import { hostAccepted, type CoachMarkContract, type TutorialStopDetails } from '@unofficial-krds/contracts';
+import { coachPosition, hostAccepted, type CoachMarkContract, type TutorialStopDetails } from '@unofficial-krds/contracts';
 import { useOwned, restoreStop } from '../catalog-state';
 const p = withDefaults(defineProps<CoachMarkContract & {
     returnPanelOpenerId?: string;
@@ -27,6 +27,7 @@ const step = useOwned(() => p.stepId, () => p.defaultStepId, p.steps[0]?.id ?? '
 const current = computed(() => p.steps.find(x => x.id === step.value.value));
 const boundary = ref<HTMLElement>(), target = ref<HTMLElement>(), missing = ref(false), pending = ref(false), heading = ref<HTMLElement>();
 const rect = ref({ left: 0, top: 0, width: 0, height: 0 });
+const presentation = ref<HTMLElement>(), offset = ref({ left: 0, top: 0, maxHeight: 0 });
 defineOptions({ inheritAttrs: false });
 const uid = useId();
 const ready = computed(() => !!target.value && !!boundary.value);
@@ -68,6 +69,14 @@ function measure() {
         return;
     const box = target.value.getBoundingClientRect();
     rect.value = { left: box.left, top: box.top, width: box.width, height: box.height };
+    void nextTick(place);
+}
+function place() {
+    const panel = presentation.value;
+    if (!panel)
+        return;
+    const { left, top, height } = rect.value;
+    offset.value = coachPosition({ left, top, bottom: top + height }, { width: panel.offsetWidth, height: panel.scrollHeight }, { width: innerWidth, height: innerHeight });
 }
 function resolve() {
     if (!mounted || !state.value.value)
@@ -175,7 +184,7 @@ onUnmounted(() => { mounted = false; observer?.disconnect(); unbind(); document.
 </script>
 <template>
 <Teleport v-if="state.value.value&&(ready||missing)" :to="boundary" :disabled="!boundary">
-<div v-bind="$attrs" data-krds-component="coach-mark" data-krds-part="root" :data-krds-state="!ready?'open missing-target':pending?'open waiting':'open current-step'">
+<div v-bind="$attrs" ref="presentation" :style="ready?{position:'fixed',left:`${offset.left}px`,top:`${offset.top}px`,maxHeight:offset.maxHeight?`${offset.maxHeight}px`:undefined,overflow:'auto'}:undefined" data-krds-component="coach-mark" data-krds-part="root" :data-krds-state="!ready?'open missing-target':pending?'open waiting':'open current-step'">
 <div v-if="target" data-krds-part="spotlight" data-krds-state="" aria-hidden="true" :style="{left:`${rect.left}px`,top:`${rect.top}px`,width:`${rect.width}px`,height:`${rect.height}px`}" data-krds-component="coach-mark"/>
 <div data-krds-component="coach-mark" data-krds-part="popover" :data-krds-state="!ready?'missing-target':pending?'waiting':''" role="region" :aria-labelledby="titleId">
 <h3 :id="titleId" ref="heading" tabindex="-1" data-krds-part="title" data-krds-component="coach-mark" data-krds-state="">{{current?.title}}</h3>
