@@ -67,7 +67,7 @@ test('job budgets keep collection time and never start a worker that cannot cove
 
 test('workers have independent fresh exact-SHA checkout, immutable setup and unique always artifacts', () => {
   const matrix = workflow.jobs['native-stable'].strategy;
-  assert.deepEqual(matrix, {'fail-fast': false, 'max-parallel': 7, matrix: {framework: stable, include: ['lit', 'qwik'].map(framework => ({framework, browsers: 'chromium webkit'}))}});
+  assert.deepEqual(matrix, {'fail-fast': false, 'max-parallel': 7, matrix: {framework: stable, include: ['lit', 'qwik'].map(framework => ({framework, browsers: '--with-deps chromium webkit'}))}});
   const names = new Set();
   for (const id of families) {
     assert.equal(workflow.jobs[id].needs, 'select-and-check');
@@ -85,7 +85,7 @@ test('workers have independent fresh exact-SHA checkout, immutable setup and uni
     assert.ok(command['timeout-minutes'] > 0 && command['timeout-minutes'] < timeouts[id]);
     assert.ok(!runs(id).includes('selection.mjs'));
     const browsers = steps(id).find(s => s.run?.includes('playwright install'));
-    assert.equal(browsers.run.trim(), 'node tools/yarn.mjs exec playwright install --with-deps '+(id === 'native-stable' ? expr("matrix.browsers || 'chromium'") : 'chromium'));
+    assert.equal(browsers.run.trim(), 'node tools/yarn.mjs exec playwright install '+(id === 'native-stable' ? expr("matrix.browsers || 'chromium'") : 'chromium'));
     assert.equal(browsers['timeout-minutes'], 12);
     assert.equal(browsers.env, undefined, 'Browser cache must inherit the one workflow path');
     const upload = action(id, 'actions/upload-artifact@v4');
@@ -125,8 +125,9 @@ test('pull requests reuse results of unchanged tasks while main and manual runs 
     assert.deepEqual(run.env, {CI_TASK_CACHE_DIRECTORY: restore.with.path, CI_TASK_CACHE_REUSE: expr(pullRequest)});
     assert.equal(save.if, expr(`always() && hashFiles('${save.with.path}/**') != ''`), 'Passing tasks stay reusable when another task fails');
     assert.equal(save.with.path, restore.with.path);
-    assert.equal(save.with.key, `task-results-${worker}-${expr('github.run_id')}-${expr('github.run_attempt')}`);
-    assert.equal(restore.with['restore-keys'], `task-results-${worker}-`);
+    const prefix = `task-results-${worker}-${expr("hashFiles('.github/workflows/ci.yml')")}-`;
+    assert.equal(save.with.key, `${prefix}${expr('github.run_id')}-${expr('github.run_attempt')}`);
+    assert.equal(restore.with['restore-keys'], prefix, 'Results from another CI environment are not reused');
     assert.ok(steps(id).indexOf(restore) < steps(id).indexOf(run) && steps(id).indexOf(run) < steps(id).indexOf(save));
   }
 });

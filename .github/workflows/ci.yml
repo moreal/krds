@@ -136,8 +136,8 @@ jobs:
       matrix:
         framework: [react, solid, svelte, vue, lit, qwik, angular]
         include:
-          - {framework: lit, browsers: chromium webkit}
-          - {framework: qwik, browsers: chromium webkit}
+          - {framework: lit, browsers: --with-deps chromium webkit}
+          - {framework: qwik, browsers: --with-deps chromium webkit}
     env:
       CI_WORKER_ID: stable-${{ matrix.framework }}
     steps:
@@ -184,15 +184,15 @@ jobs:
       - name: Install the pinned Playwright browser builds
         timeout-minutes: 12
         run: |
-          node tools/yarn.mjs exec playwright install --with-deps ${{ matrix.browsers || 'chromium' }}
+          node tools/yarn.mjs exec playwright install ${{ matrix.browsers || 'chromium' }}
       - name: Restore results of tasks whose inputs did not change
         if: github.event_name == 'pull_request'
         timeout-minutes: 2
         uses: actions/cache/restore@v4
         with:
           path: .nx/cache/ci-tasks
-          key: task-results-stable-${{ matrix.framework }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: task-results-stable-${{ matrix.framework }}-
+          key: task-results-stable-${{ matrix.framework }}-${{ hashFiles('.github/workflows/ci.yml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: task-results-stable-${{ matrix.framework }}-${{ hashFiles('.github/workflows/ci.yml') }}-
       - name: Run assigned targets within remaining job budget
         env:
           CI_TASK_CACHE_DIRECTORY: .nx/cache/ci-tasks
@@ -209,7 +209,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .nx/cache/ci-tasks
-          key: task-results-stable-${{ matrix.framework }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: task-results-stable-${{ matrix.framework }}-${{ hashFiles('.github/workflows/ci.yml') }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Collect diagnostic fallback
         timeout-minutes: 1
         if: always()
@@ -278,15 +278,15 @@ jobs:
       - name: Install the pinned Playwright browser builds
         timeout-minutes: 12
         run: |
-          node tools/yarn.mjs exec playwright install --with-deps chromium
+          node tools/yarn.mjs exec playwright install chromium
       - name: Restore results of tasks whose inputs did not change
         if: github.event_name == 'pull_request'
         timeout-minutes: 2
         uses: actions/cache/restore@v4
         with:
           path: .nx/cache/ci-tasks
-          key: task-results-shared-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: task-results-shared-
+          key: task-results-shared-${{ hashFiles('.github/workflows/ci.yml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: task-results-shared-${{ hashFiles('.github/workflows/ci.yml') }}-
       - name: Run assigned targets within remaining job budget
         env:
           CI_TASK_CACHE_DIRECTORY: .nx/cache/ci-tasks
@@ -303,7 +303,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .nx/cache/ci-tasks
-          key: task-results-shared-${{ github.run_id }}-${{ github.run_attempt }}
+          key: task-results-shared-${{ hashFiles('.github/workflows/ci.yml') }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Collect diagnostic fallback
         timeout-minutes: 1
         if: always()
@@ -372,15 +372,15 @@ jobs:
       - name: Install the pinned Playwright browser builds
         timeout-minutes: 12
         run: |
-          node tools/yarn.mjs exec playwright install --with-deps chromium
+          node tools/yarn.mjs exec playwright install chromium
       - name: Restore results of tasks whose inputs did not change
         if: github.event_name == 'pull_request'
         timeout-minutes: 2
         uses: actions/cache/restore@v4
         with:
           path: .nx/cache/ci-tasks
-          key: task-results-docs-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: task-results-docs-
+          key: task-results-docs-${{ hashFiles('.github/workflows/ci.yml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: task-results-docs-${{ hashFiles('.github/workflows/ci.yml') }}-
       - name: Run assigned targets within remaining job budget
         env:
           CI_TASK_CACHE_DIRECTORY: .nx/cache/ci-tasks
@@ -397,7 +397,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .nx/cache/ci-tasks
-          key: task-results-docs-${{ github.run_id }}-${{ github.run_attempt }}
+          key: task-results-docs-${{ hashFiles('.github/workflows/ci.yml') }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Collect diagnostic fallback
         timeout-minutes: 1
         if: always()
