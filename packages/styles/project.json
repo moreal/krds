@@ -18,8 +18,8 @@
         "command": "node tools/yarn.mjs workspace @unofficial-krds/styles build:local"
       },
       "inputs": [
-        "default",
-        "^default",
+        "production",
+        "^production",
         "{workspaceRoot}/specs/components/*.md",
         "{workspaceRoot}/packages/contracts/src/full-catalog.ts"
       ]
@@ -41,7 +41,7 @@
       ],
       "inputs": [
         "default",
-        "^default",
+        "^production",
         "{workspaceRoot}/specs/components/*.md",
         "{workspaceRoot}/packages/contracts/src/full-catalog.ts"
       ]

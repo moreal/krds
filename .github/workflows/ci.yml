@@ -81,7 +81,7 @@ jobs:
         env:
           CI_REQUIRE_PROCESS_DISCOVERY: '1'
         run: |
-          node tools/yarn.mjs exec node --test tools/ci/selection.test.mjs tools/ci/release-integration.test.mjs tools/ci/release-phases.test.mjs tools/ci/parallel-ci.test.mjs tools/ci/process-runner.test.mjs tools/ci/portability.test.mjs tools/ci/workflow.test.mjs
+          node tools/yarn.mjs exec node --test tools/ci/selection.test.mjs tools/ci/release-integration.test.mjs tools/ci/release-phases.test.mjs tools/ci/parallel-ci.test.mjs tools/ci/task-cache.test.mjs tools/ci/task-inputs.test.mjs tools/ci/process-runner.test.mjs tools/ci/portability.test.mjs tools/ci/workflow.test.mjs
       - name: Check actual affected propagation for eight change classes
         timeout-minutes: 3
         run: |
@@ -182,13 +182,31 @@ jobs:
         timeout-minutes: 12
         run: |
           node tools/yarn.mjs exec playwright install --with-deps chromium firefox webkit
+      - name: Restore results of tasks whose inputs did not change
+        if: github.event_name == 'pull_request'
+        timeout-minutes: 2
+        uses: actions/cache/restore@v4
+        with:
+          path: .nx/cache/ci-tasks
+          key: task-results-stable-${{ matrix.framework }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: task-results-stable-${{ matrix.framework }}-
       - name: Run assigned targets within remaining job budget
+        env:
+          CI_TASK_CACHE_DIRECTORY: .nx/cache/ci-tasks
+          CI_TASK_CACHE_REUSE: ${{ github.event_name == 'pull_request' }}
         timeout-minutes: 57
         run: |
           elapsed_ms=$(( $(date +%s) * 1000 - CI_JOB_STARTED_MS ))
           budget_ms=$(( 60 * 60000 - elapsed_ms - CI_COLLECTION_RESERVE_MS ))
           test "$budget_ms" -gt "$CI_WORKER_RESERVE_MS"
           node tools/yarn.mjs exec node tools/ci/run-targets.mjs --manifest test-results/ci/manifest.json --worker "$CI_WORKER_ID" --budget-ms "$budget_ms"
+      - name: Keep the results of passing tasks
+        if: ${{ always() && hashFiles('.nx/cache/ci-tasks/**') != '' }}
+        timeout-minutes: 2
+        uses: actions/cache/save@v4
+        with:
+          path: .nx/cache/ci-tasks
+          key: task-results-stable-${{ matrix.framework }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Collect diagnostic fallback
         timeout-minutes: 1
         if: always()
@@ -258,13 +276,31 @@ jobs:
         timeout-minutes: 12
         run: |
           node tools/yarn.mjs exec playwright install --with-deps chromium firefox webkit
+      - name: Restore results of tasks whose inputs did not change
+        if: github.event_name == 'pull_request'
+        timeout-minutes: 2
+        uses: actions/cache/restore@v4
+        with:
+          path: .nx/cache/ci-tasks
+          key: task-results-shared-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: task-results-shared-
       - name: Run assigned targets within remaining job budget
+        env:
+          CI_TASK_CACHE_DIRECTORY: .nx/cache/ci-tasks
+          CI_TASK_CACHE_REUSE: ${{ github.event_name == 'pull_request' }}
         timeout-minutes: 37
         run: |
           elapsed_ms=$(( $(date +%s) * 1000 - CI_JOB_STARTED_MS ))
           budget_ms=$(( 40 * 60000 - elapsed_ms - CI_COLLECTION_RESERVE_MS ))
           test "$budget_ms" -gt "$CI_WORKER_RESERVE_MS"
           node tools/yarn.mjs exec node tools/ci/run-targets.mjs --manifest test-results/ci/manifest.json --worker "$CI_WORKER_ID" --budget-ms "$budget_ms"
+      - name: Keep the results of passing tasks
+        if: ${{ always() && hashFiles('.nx/cache/ci-tasks/**') != '' }}
+        timeout-minutes: 2
+        uses: actions/cache/save@v4
+        with:
+          path: .nx/cache/ci-tasks
+          key: task-results-shared-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Collect diagnostic fallback
         timeout-minutes: 1
         if: always()
@@ -334,13 +370,31 @@ jobs:
         timeout-minutes: 12
         run: |
           node tools/yarn.mjs exec playwright install --with-deps chromium firefox webkit
+      - name: Restore results of tasks whose inputs did not change
+        if: github.event_name == 'pull_request'
+        timeout-minutes: 2
+        uses: actions/cache/restore@v4
+        with:
+          path: .nx/cache/ci-tasks
+          key: task-results-docs-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: task-results-docs-
       - name: Run assigned targets within remaining job budget
+        env:
+          CI_TASK_CACHE_DIRECTORY: .nx/cache/ci-tasks
+          CI_TASK_CACHE_REUSE: ${{ github.event_name == 'pull_request' }}
         timeout-minutes: 57
         run: |
           elapsed_ms=$(( $(date +%s) * 1000 - CI_JOB_STARTED_MS ))
           budget_ms=$(( 60 * 60000 - elapsed_ms - CI_COLLECTION_RESERVE_MS ))
           test "$budget_ms" -gt "$CI_WORKER_RESERVE_MS"
           node tools/yarn.mjs exec node tools/ci/run-targets.mjs --manifest test-results/ci/manifest.json --worker "$CI_WORKER_ID" --budget-ms "$budget_ms"
+      - name: Keep the results of passing tasks
+        if: ${{ always() && hashFiles('.nx/cache/ci-tasks/**') != '' }}
+        timeout-minutes: 2
+        uses: actions/cache/save@v4
+        with:
+          path: .nx/cache/ci-tasks
+          key: task-results-docs-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Collect diagnostic fallback
         timeout-minutes: 1
         if: always()

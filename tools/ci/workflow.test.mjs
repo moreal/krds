@@ -114,6 +114,23 @@ test('workers have independent fresh exact-SHA checkout, immutable setup and uni
   for (const id of Object.keys(timeouts)) for (const step of steps(id)) assert.ok(step['timeout-minutes'] > 0, id+':'+(step.name ?? step.uses));
 });
 
+test('pull requests reuse results of unchanged tasks while main and manual runs repeat every task', () => {
+  const pullRequest = "github.event_name == 'pull_request'";
+  for (const id of families) {
+    const worker = id === 'native-stable' ? 'stable-'+expr('matrix.framework') : id.slice(7);
+    const restore = action(id, 'actions/cache/restore@v4');
+    const run = steps(id).find(s => s.run?.includes('tools/ci/run-targets.mjs'));
+    const save = action(id, 'actions/cache/save@v4');
+    assert.equal(restore.if, pullRequest);
+    assert.deepEqual(run.env, {CI_TASK_CACHE_DIRECTORY: restore.with.path, CI_TASK_CACHE_REUSE: expr(pullRequest)});
+    assert.equal(save.if, expr(`always() && hashFiles('${save.with.path}/**') != ''`), 'Passing tasks stay reusable when another task fails');
+    assert.equal(save.with.path, restore.with.path);
+    assert.equal(save.with.key, `task-results-${worker}-${expr('github.run_id')}-${expr('github.run_attempt')}`);
+    assert.equal(restore.with['restore-keys'], `task-results-${worker}-`);
+    assert.ok(steps(id).indexOf(restore) < steps(id).indexOf(run) && steps(id).indexOf(run) < steps(id).indexOf(save));
+  }
+});
+
 test('mandatory final job collects only worker artifacts and passes exact needs evidence to aggregator', () => {
   const job = workflow.jobs['native-ci-result'];
   assert.equal(job.if, 'always()');

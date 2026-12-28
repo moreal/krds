@@ -59,14 +59,13 @@
       "options": {
         "command": "node tools/yarn.mjs test:stories --framework vue"
       },
-      "cache": false,
       "dependsOn": [
         "storybook-build",
         "^build"
       ],
       "inputs": [
-        "default",
-        "^default",
+        "production",
+        "^production",
         "{workspaceRoot}/catalog/story-cases.json",
         "{workspaceRoot}/catalog/story-coverage.json",
         "{workspaceRoot}/compatibility/testing.json",

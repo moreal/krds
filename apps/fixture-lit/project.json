@@ -44,8 +44,7 @@
       "dependsOn": [
         "build",
         "^build"
-      ],
-      "cache": false
+      ]
     },
     "lint": {
       "executor": "nx:run-commands",
@@ -58,14 +57,13 @@
       "options": {
         "command": "node tools/yarn.mjs test:contract --framework lit && node tools/yarn.mjs test:contract --framework lit --catalog --automated"
       },
-      "cache": false,
       "dependsOn": [
         "build",
         "^build"
       ],
       "inputs": [
-        "default",
-        "^default",
+        "production",
+        "^production",
         "{workspaceRoot}/catalog/fixture-cases.json",
         "{workspaceRoot}/specs/components/**/*",
         "{workspaceRoot}/playwright.config.ts",
@@ -88,7 +86,6 @@
       "options": {
         "command": "node tools/yarn.mjs workspace @unofficial-krds/fixture-lit test:docs-preview"
       },
-      "cache": false,
       "dependsOn": [
         "docs-preview",
         "^build"

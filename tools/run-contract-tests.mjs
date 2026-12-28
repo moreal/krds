@@ -1,3 +1,4 @@
+import {availableParallelism} from 'node:os';
 import {join} from 'node:path';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {summarizeContract} from './testing/results.mjs';
@@ -17,7 +18,7 @@ try {
       const navigation=options.catalog?{ledger:join(frameworkDirectory,'navigation-responses.ndjson'),snapshot:join(frameworkDirectory,'navigation-artifact.json')}:null;
       server=await serveProduction(await fixtureDist(framework),{fixture:true,...(navigation?{responseLedger:navigation.ledger}:{})});
       if(navigation)await writeFile(navigation.snapshot,JSON.stringify(server.snapshot,null,2)+'\n');
-      const result=await runSelected(['exec','playwright','test','--config',join(root,options.catalog?'tools/testing/catalog.config.ts':'playwright.config.ts'),'--project',options.browser],{browserName:options.browser,...(options.catalog?{timeoutMs:1800000}:{}),env:{KRDS_FRAMEWORK:framework,KRDS_FIXTURE_ORIGIN:server.origin,KRDS_REPORT_DIR:frameworkDirectory,KRDS_TEST_MODE:report.mode,KRDS_COMPONENT:options.component??'',KRDS_CASE:options.caseId??'',KRDS_CATALOG_RETRIES:options.automated?'2':'0',KRDS_SKIP_NATIVE_VISIBILITY:options.automated?'1':'0',...(navigation?{KRDS_NAVIGATION_LEDGER:navigation.ledger,KRDS_NAVIGATION_SNAPSHOT:navigation.snapshot}:{})},log:join(frameworkDirectory,'command.log')});
+      const result=await runSelected(['exec','playwright','test','--config',join(root,options.catalog?'tools/testing/catalog.config.ts':'playwright.config.ts'),'--project',options.browser],{browserName:options.browser,...(options.catalog?{timeoutMs:1800000}:{}),env:{KRDS_FRAMEWORK:framework,KRDS_FIXTURE_ORIGIN:server.origin,KRDS_REPORT_DIR:frameworkDirectory,KRDS_TEST_MODE:report.mode,KRDS_COMPONENT:options.component??'',KRDS_CASE:options.caseId??'',KRDS_CATALOG_RETRIES:options.automated?'2':'0',KRDS_CATALOG_WORKERS:options.automated?String(Math.min(4,availableParallelism())):'1',KRDS_SKIP_NATIVE_VISIBILITY:options.automated?'1':'0',...(navigation?{KRDS_NAVIGATION_LEDGER:navigation.ledger,KRDS_NAVIGATION_SNAPSHOT:navigation.snapshot}:{})},log:join(frameworkDirectory,'command.log')});
       const document=JSON.parse(await readFile(join(frameworkDirectory,'playwright.json'),'utf8'));
       const measured=(options.catalog?summarizeCatalogContract:summarizeContract)(document);
       const retried=[];(function visit(suite){for(const spec of suite.specs??[])for(const test of spec.tests??[])if((test.results?.length??0)>1&&test.results.at(-1).status==='passed')retried.push(spec.title);for(const child of suite.suites??[])visit(child);})({suites:document.suites??[]});

@@ -50,14 +50,13 @@
       "options": {
         "command": "node tools/yarn.mjs test:contract --framework vue && node tools/yarn.mjs test:contract --framework vue --catalog --automated"
       },
-      "cache": false,
       "dependsOn": [
         "build",
         "^build"
       ],
       "inputs": [
-        "default",
-        "^default",
+        "production",
+        "^production",
         "{workspaceRoot}/catalog/fixture-cases.json",
         "{workspaceRoot}/compatibility/testing.json",
         "{workspaceRoot}/playwright.config.ts",
@@ -71,14 +70,13 @@
       "options": {
         "command": "node tools/yarn.mjs test:siheom --framework vue"
       },
-      "cache": false,
       "dependsOn": [
         "build",
         "^build"
       ],
       "inputs": [
         "default",
-        "^default",
+        "^production",
         "{workspaceRoot}/catalog/fixture-cases.json",
         "{workspaceRoot}/compatibility/testing.json",
         "{workspaceRoot}/playwright.config.ts",
@@ -101,7 +99,6 @@
       "options": {
         "command": "node tools/yarn.mjs workspace @unofficial-krds/fixture-vue test:docs-preview"
       },
-      "cache": false,
       "dependsOn": [
         "docs-preview",
         "^build"

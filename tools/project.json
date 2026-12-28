@@ -10,7 +10,8 @@
       "executor": "nx:run-commands",
       "options": {
         "command": "node tools/build.mjs"
-      }
+      },
+      "cache": false
     },
     "typecheck": {
       "executor": "nx:run-commands",
@@ -22,7 +23,8 @@
       "executor": "nx:run-commands",
       "options": {
         "command": "node --test tools/check-workspace.test.mjs tools/check-coverage.test.mjs"
-      }
+      },
+      "cache": false
     },
     "lint": {
       "executor": "nx:run-commands",

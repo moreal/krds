@@ -59,7 +59,6 @@
       "options": {
         "command": "node tools/yarn.mjs test:stories --framework angular"
       },
-      "cache": false,
       "dependsOn": [
         "storybook-build",
         "^build"

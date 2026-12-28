@@ -25,7 +25,7 @@ test('docs-preview cache inputs name real files and cover every preview input fa
  assert.deepEqual(target.dependsOn, ['^build']);
  for (const input of target.inputs.filter(value => typeof value === 'string' && value.startsWith('{workspaceRoot}/') && !value.includes('*'))) assert.ok(existsSync(join(root, input.slice('{workspaceRoot}/'.length))), `${input} must exist`);
  for (const required of [
-  'default', '^default',
+  'production', '^production',
   '{workspaceRoot}/apps/docs/demo-acceptance.json',
   '{workspaceRoot}/catalog/**/*',
   '{workspaceRoot}/tools/docs-previews/**/*',
@@ -33,6 +33,7 @@ test('docs-preview cache inputs name real files and cover every preview input fa
   '{workspaceRoot}/compliance/**/*', '{workspaceRoot}/upstream/krds/manifest.json',
   '{workspaceRoot}/packages/styles/**/*', '{workspaceRoot}/packages/fonts/**/*', '{workspaceRoot}/packages/assets/**/*',
  ]) assert.ok(target.inputs.includes(required), `docs-preview input ${required}`);
+ assert.deepEqual(nx.namedInputs.production, ['default', '!{projectRoot}/tests/**/*', '!{projectRoot}/src/**/*.test.*'], 'only test files are left out of a build');
  assert.ok(nx.namedInputs.default.includes('!{projectRoot}/dist/**/*'), 'outputs never feed their own hash');
 });
 

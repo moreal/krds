@@ -43,7 +43,6 @@
       "options": {
         "command": "node tools/yarn.mjs workspace @unofficial-krds/fixture-qwik test"
       },
-      "cache": false,
       "dependsOn": [
         "build",
         "^build"
@@ -60,14 +59,13 @@
       "options": {
         "command": "node tools/yarn.mjs test:contract --framework qwik && node tools/yarn.mjs test:contract --framework qwik --catalog --automated"
       },
-      "cache": false,
       "dependsOn": [
         "build",
         "^build"
       ],
       "inputs": [
-        "default",
-        "^default",
+        "production",
+        "^production",
         "{workspaceRoot}/catalog/fixture-cases.json",
         "{workspaceRoot}/catalog/story-cases.json",
         "{workspaceRoot}/compatibility/testing.json",
@@ -83,13 +81,12 @@
       "options": {
         "command": "node tools/yarn.mjs test:siheom --framework qwik"
       },
-      "cache": false,
       "dependsOn": [
         "^build"
       ],
       "inputs": [
         "default",
-        "^default",
+        "^production",
         "{workspaceRoot}/catalog/fixture-cases.json",
         "{workspaceRoot}/catalog/story-cases.json",
         "{workspaceRoot}/compatibility/testing.json",
@@ -114,7 +111,6 @@
       "options": {
         "command": "node tools/yarn.mjs workspace @unofficial-krds/fixture-qwik test:docs-preview"
       },
-      "cache": false,
       "dependsOn": [
         "docs-preview",
         "^build"

@@ -30,7 +30,14 @@
       "executor": "nx:run-commands",
       "options": {
         "command": "node tools/yarn.mjs workspace @unofficial-krds/svelte test"
-      }
+      },
+      "inputs": [
+        "default",
+        "^production",
+        "{workspaceRoot}/apps/fixture-svelte/**/*",
+        "!{workspaceRoot}/apps/fixture-svelte/dist/**/*",
+        "{workspaceRoot}/packages/test-contracts/**/*"
+      ]
     },
     "lint": {
       "executor": "nx:run-commands",

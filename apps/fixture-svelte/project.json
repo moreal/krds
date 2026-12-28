@@ -39,7 +39,6 @@
       "options": {
         "command": "node tools/yarn.mjs workspace @unofficial-krds/fixture-svelte test"
       },
-      "cache": false,
       "dependsOn": [
         "build",
         "^build"
@@ -56,14 +55,13 @@
       "options": {
         "command": "node tools/yarn.mjs workspace @unofficial-krds/fixture-svelte contract"
       },
-      "cache": false,
       "dependsOn": [
         "build",
         "^build"
       ],
       "inputs": [
-        "default",
-        "^default",
+        "production",
+        "^production",
         "{workspaceRoot}/catalog/fixture-cases.json",
         "{workspaceRoot}/compatibility/testing.json",
         "{workspaceRoot}/playwright.config.ts",
@@ -76,14 +74,13 @@
       "options": {
         "command": "node tools/yarn.mjs workspace @unofficial-krds/fixture-svelte siheom"
       },
-      "cache": false,
       "dependsOn": [
         "build",
         "^build"
       ],
       "inputs": [
         "default",
-        "^default",
+        "^production",
         "{workspaceRoot}/compatibility/testing.json",
         "{workspaceRoot}/tools/run-siheom-tests.mjs"
       ]
@@ -103,7 +100,6 @@
       "options": {
         "command": "node tools/yarn.mjs workspace @unofficial-krds/fixture-svelte test:docs-preview"
       },
-      "cache": false,
       "dependsOn": [
         "docs-preview",
         "^build"
