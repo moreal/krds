@@ -5,7 +5,8 @@ import { Tooltip } from '../src/index';
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 const cleanup: (() => void)[] = [];
 afterEach(() => { for (const callback of cleanup.splice(0)) callback(); });
-function mount() { const host = document.createElement('div'); document.body.append(host); const root = createRoot(host, { onUncaughtError: () => {} }); cleanup.push(() => { act(() => root.unmount()); host.remove(); }); return { host, root }; }
+const placeAwayFromRestingPointer = (host: HTMLElement) => { host.style.padding = '100px'; };
+function mount() { const host = document.createElement('div'); placeAwayFromRestingPointer(host); document.body.append(host); const root = createRoot(host, { onUncaughtError: () => {} }); cleanup.push(() => { act(() => root.unmount()); host.remove(); }); return { host, root }; }
 
 // KRDS component_08_05 L1145-1156: every trigger needs its own functional name, not just the ⓘ glyph.
 test('Tooltip rejects a default description trigger without a trigger label', async () => {

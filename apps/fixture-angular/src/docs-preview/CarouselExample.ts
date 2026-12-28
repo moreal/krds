@@ -6,13 +6,8 @@ import { Carousel } from '@unofficial-krds/angular/carousel';
   standalone: true,
   imports: [Carousel],
   template: `
-    <a id="carousel-before" href="#carousel-region">캐러셀로 이동</a>
-    <div id="carousel-region">
-      <krds-carousel [items]="items" [defaultIndex]="0" layout="single" [autoplay]="true" [intervalMs]="6000"
-        [loop]="false" (playingChange)="requests.set(requests() + 1)" />
-    </div>
-    <p role="status">자동 재생 요청 {{ requests() }}회</p>
-    <a id="carousel-after" href="#carousel-region">캐러셀 다음 내용</a>`,
+    <krds-carousel [items]="items" [autoplay]="true" [intervalMs]="6000" (playingChange)="requests.set(requests() + 1)" />
+    <p role="status">자동 재생 요청 {{ requests() }}회</p>`,
 })
 export class CarouselExample {
   readonly requests = signal(0);

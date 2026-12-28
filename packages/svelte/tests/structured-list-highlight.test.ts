@@ -9,6 +9,6 @@ test('StructuredList marks highlight terms in titles and metadata without changi
   expect([...host.querySelectorAll('mark[data-krds-component="structured-list"][data-krds-part="mark"]')].map(mark => mark.textContent)).toEqual(['접근성', '접근성']);
   expect(host.querySelector('a')?.textContent).toBe('접근성 점검 가이드');
   expect(host.querySelector('input[type="checkbox"]')?.getAttribute('aria-label')).toBe('접근성 점검 가이드 선택');
-  expect(host.textContent).toContain('—');
+  expect(host.textContent).toContain('-');
   expect((await show({ items: [{ id: 'two', title: '접근성', metadata: [] }] })).querySelector('mark')).toBeNull();
 });

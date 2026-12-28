@@ -3,6 +3,7 @@ import { resolve, dirname, relative } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { sha256 } from '../../../../tools/docs-previews/contract.mjs';
+import { copyLocalAssets } from '../../../../tools/docs-previews/local-assets.mjs';
 import { writeArtifactManifest } from '../../../../tools/docs-previews/manifest.mjs';
 const fixture=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
 const root=resolve(fixture,'../..');
@@ -30,6 +31,7 @@ for(const [output,record] of Object.entries(stats.outputs)){
  }
 }
 for(const [path,bytes] of snapshots)if(sha256(bytes)!==sha256(readFileSync(resolve(root,path))))throw new Error(`Source changed during Angular compilation: ${path}`);
-const bindings=definitions.demos.flatMap(d=>d.sources.map(s=>({componentId:d.componentId,exampleId:d.exampleId,hostPath:'apps/fixture-angular/src/docs-preview/main.ts',sourcePath:s.path,symbolOrBranch:s.symbolOrBranch,sha256:sha256(snapshots.get(s.path)),entryUrl:`/krds/previews/angular/index.html?component=${d.componentId}&example=default`})));
+const bindings=definitions.demos.flatMap(d=>d.sources.map(s=>({componentId:d.componentId,exampleId:d.exampleId,hostPath:'apps/fixture-angular/src/docs-preview/main.ts',sourcePath:s.path,symbolOrBranch:s.symbolOrBranch,sha256:sha256(snapshots.get(s.path)),entryUrl:`/krds/previews/angular/index.html?component=${d.componentId}&example=${d.exampleId}`})));
 rmSync(resolve(outputDir,'browser-stats.json'));
+copyLocalAssets({root,outputDir});
 writeArtifactManifest({framework:'angular',root,outputDir,definitions,bindings,modules:{identity:{package:'@unofficial-krds/angular',version:'0.1.0',renderer:'@angular/platform-browser@22.2.4',compiler:'@angular/build@22.2.5'},inputs}});

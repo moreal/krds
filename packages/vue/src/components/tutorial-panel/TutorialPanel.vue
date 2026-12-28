@@ -88,26 +88,26 @@ const visibleTasks = computed(() => viewTask.value ? [viewTask.value] : p.tasks)
 </script>
 <template>
 <div data-krds-host-shell="tutorial-panel" :data-krds-state="`${state.value.value?'open':'closed'} ${running.value.value?'running':'idle'}`">
-<button ref="opener" :id="openerId" type="button" data-krds-part="opener" :aria-expanded="state.value.value" @click="state.request(true)" data-krds-component="tutorial-panel" data-krds-state="">튜토리얼 열기</button>
+<button ref="opener" :id="openerId" type="button" data-krds-part="opener" :aria-expanded="state.value.value" @click="state.request(true)" data-krds-component="tutorial-panel" data-krds-state="">도움말</button>
 <Teleport to="body" :disabled="!layer.narrow.value">
 <div v-if="state.value.value" ref="portal">
 <component :is="layer.narrow.value?'div':'aside'" :id="id" ref="dialog" tabindex="-1" :role="layer.narrow.value?'dialog':'complementary'" :aria-modal="layer.narrow.value?'true':undefined" :aria-labelledby="`${id}-title`" data-krds-part="root" data-krds-component="tutorial-panel" :data-krds-layout="layer.narrow.value?'narrow-modal':'desktop'" :data-krds-state="`${state.value.value?'open':'closed'} ${running.value.value?'running':'idle'}`">
 <div data-krds-part="header" data-krds-component="tutorial-panel" data-krds-state="">
 <h2 :id="`${id}-title`" data-krds-part="title" data-krds-component="tutorial-panel" data-krds-state="">따라하기</h2>
-<button type="button" data-krds-part="close" @click="state.request(false)" data-krds-component="tutorial-panel" data-krds-state="">튜토리얼 닫기</button>
+<button type="button" data-krds-part="close" @click="state.request(false)" data-krds-component="tutorial-panel" data-krds-state="">도움말 접어두기</button>
 </div>
 <div role="tablist" aria-label="지원 패널" data-krds-part="tabs" data-krds-component="tutorial-panel" data-krds-state="">
-<button :id="`${id}-help-tab`" role="tab" type="button" data-krds-component="tutorial-panel" data-krds-part="tab" :data-krds-state="active.value.value==='help'?'selected':''" :aria-controls="`${id}-help`" :aria-selected="active.value.value==='help'" @click="active.request('help')">도움말</button>
-<button :id="`${id}-tutorial-tab`" role="tab" type="button" data-krds-component="tutorial-panel" data-krds-part="tab" :data-krds-state="active.value.value==='tutorial'?'selected':''" :aria-controls="`${id}-tutorial`" :aria-selected="active.value.value==='tutorial'" @click="active.request('tutorial')">튜토리얼</button>
+<button :id="`${id}-help-tab`" role="tab" type="button" data-krds-component="tutorial-panel" data-krds-part="tab" :data-krds-state="active.value.value==='help'?'selected':''" :aria-controls="`${id}-help`" :aria-selected="active.value.value==='help'" @click="active.request('help')">도움</button>
+<button :id="`${id}-tutorial-tab`" role="tab" type="button" data-krds-component="tutorial-panel" data-krds-part="tab" :data-krds-state="active.value.value==='tutorial'?'selected':''" :aria-controls="`${id}-tutorial`" :aria-selected="active.value.value==='tutorial'" @click="active.request('tutorial')">따라하기</button>
 </div>
 <section :id="`${id}-help`" role="tabpanel" :aria-labelledby="`${id}-help-tab`" :hidden="active.value.value!=='help'">
 <slot name="help">
-<p>진행 중에도 도움말을 확인할 수 있습니다.</p>
+<p>도움말을 확인하세요.</p>
 </slot>
 </section>
 <section :id="`${id}-tutorial`" role="tabpanel" :aria-labelledby="`${id}-tutorial-tab`" :hidden="active.value.value!=='tutorial'">
-<button v-if="startActionPresent!==false" :id="startActionId" type="button" data-krds-component="tutorial-panel" data-krds-part="start" data-krds-state="" @click="start">따라하기 시작</button>
-<button v-if="viewTask" type="button" data-krds-part="back" @click="emit('taskChange',{id:null})" data-krds-component="tutorial-panel" data-krds-state="">작업 목록</button>
+<button v-if="startActionPresent!==false" :id="startActionId" type="button" data-krds-component="tutorial-panel" data-krds-part="start" data-krds-state="" :disabled="running.value.value||!tasks.some(task=>task.steps.length)" @click="start">따라하기 시작</button>
+<button v-if="viewTask" type="button" data-krds-part="back" @click="emit('taskChange',{id:null})" data-krds-component="tutorial-panel" data-krds-state="">이전으로 돌아가기</button>
 <ul data-krds-part="task-list" data-krds-component="tutorial-panel" data-krds-state="">
 <li v-for="item in visibleTasks" :key="item.id" data-krds-part="task" data-krds-component="tutorial-panel" data-krds-state="">
 <details :open="item.id===activeTaskId">
@@ -122,7 +122,7 @@ const visibleTasks = computed(() => viewTask.value ? [viewTask.value] : p.tasks)
 </li>
 </ul>
 </section>
-<button v-if="running.value.value" type="button" data-krds-part="stop" @click="stop" data-krds-component="tutorial-panel" data-krds-state="">따라하기 중지</button>
+<button v-if="running.value.value" type="button" data-krds-part="stop" @click="stop" data-krds-component="tutorial-panel" data-krds-state="">그만 따라하기</button>
 </component>
 </div>
 </Teleport>

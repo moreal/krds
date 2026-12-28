@@ -70,6 +70,193 @@
       "usedBy": [
         "krds-naming"
       ]
+    },
+    {
+      "id": "kit-calendar",
+      "url": "https://raw.githubusercontent.com/KRDS-uiux/krds-uiux/d6bb184c823e4757f05807ea4646a23e3133b6e6/html/code/calendar.html",
+      "title": "KRDS HTML Component Kit 1.1.0 · calendar.html",
+      "retrievedAt": "2026-12-28",
+      "sha256": "0cfdf190c13d4b28994884964a85e65ce544dd593fd339e8894d8e7d70321c1d",
+      "bytes": 9055,
+      "usedBy": [
+        "krds-definition-first"
+      ]
+    },
+    {
+      "id": "kit-carousel-banner",
+      "url": "https://raw.githubusercontent.com/KRDS-uiux/krds-uiux/d6bb184c823e4757f05807ea4646a23e3133b6e6/html/code/carousel_banner.html",
+      "title": "KRDS HTML Component Kit 1.1.0 · carousel_banner.html",
+      "retrievedAt": "2026-12-28",
+      "sha256": "d727ed2fb42feec20bd44e331a11a8a4e1b097cc2397d45e0a9a408a45cfe46b",
+      "bytes": 4771,
+      "usedBy": [
+        "krds-definition-first"
+      ]
+    },
+    {
+      "id": "kit-coach-mark",
+      "url": "https://raw.githubusercontent.com/KRDS-uiux/krds-uiux/d6bb184c823e4757f05807ea4646a23e3133b6e6/html/code/coach_mark.html",
+      "title": "KRDS HTML Component Kit 1.1.0 · coach_mark.html",
+      "retrievedAt": "2026-12-28",
+      "sha256": "7ce9fa30fda7d8b6f254ee22c0f20c5225509c49a6e8d4c379f00f0b4ad7b459",
+      "bytes": 879,
+      "usedBy": [
+        "krds-definition-first"
+      ]
+    },
+    {
+      "id": "kit-file-upload",
+      "url": "https://raw.githubusercontent.com/KRDS-uiux/krds-uiux/d6bb184c823e4757f05807ea4646a23e3133b6e6/html/code/file_upload.html",
+      "title": "KRDS HTML Component Kit 1.1.0 · file_upload.html",
+      "retrievedAt": "2026-12-28",
+      "sha256": "58aff633a43c1729f1f1410e95359b1da0ed52c2cb665932ed59eca62ae823c0",
+      "bytes": 3084,
+      "usedBy": [
+        "krds-definition-first"
+      ]
+    },
+    {
+      "id": "kit-header",
+      "url": "https://raw.githubusercontent.com/KRDS-uiux/krds-uiux/d6bb184c823e4757f05807ea4646a23e3133b6e6/html/code/header.html",
+      "title": "KRDS HTML Component Kit 1.1.0 · header.html",
+      "retrievedAt": "2026-12-28",
+      "sha256": "b05163786f4edce6c6d5e3a3a5d9107b3730343fc38527d3c7bd042294a38a95",
+      "bytes": 17310,
+      "usedBy": [
+        "krds-definition-first"
+      ]
+    },
+    {
+      "id": "kit-help-panel",
+      "url": "https://raw.githubusercontent.com/KRDS-uiux/krds-uiux/d6bb184c823e4757f05807ea4646a23e3133b6e6/html/code/help_panel.html",
+      "title": "KRDS HTML Component Kit 1.1.0 · help_panel.html",
+      "retrievedAt": "2026-12-28",
+      "sha256": "66480cbf3d8d51b6addadcf46af29bca11794106aa6f6f85de86c16c42d23d61",
+      "bytes": 8520,
+      "usedBy": [
+        "krds-definition-first"
+      ]
+    },
+    {
+      "id": "kit-in-page-navigation",
+      "url": "https://raw.githubusercontent.com/KRDS-uiux/krds-uiux/d6bb184c823e4757f05807ea4646a23e3133b6e6/html/code/in_page_navigation.html",
+      "title": "KRDS HTML Component Kit 1.1.0 · in_page_navigation.html",
+      "retrievedAt": "2026-12-28",
+      "sha256": "a5649668e47a4423de56648d1b3132b51a76056769d8aac79f63a5faf5fce90a",
+      "bytes": 1100,
+      "usedBy": [
+        "krds-definition-first"
+      ]
+    },
+    {
+      "id": "kit-language-switcher",
+      "url": "https://raw.githubusercontent.com/KRDS-uiux/krds-uiux/d6bb184c823e4757f05807ea4646a23e3133b6e6/html/code/language_switcher.html",
+      "title": "KRDS HTML Component Kit 1.1.0 · language_switcher.html",
+      "retrievedAt": "2026-12-28",
+      "sha256": "f2503f84c914ee19e35583c157545ce86e0dc5d46ffc0292d3adccc53c726c46",
+      "bytes": 755,
+      "usedBy": [
+        "krds-definition-first"
+      ]
+    },
+    {
+      "id": "kit-link",
+      "url": "https://raw.githubusercontent.com/KRDS-uiux/krds-uiux/d6bb184c823e4757f05807ea4646a23e3133b6e6/html/code/link.html",
+      "title": "KRDS HTML Component Kit 1.1.0 · link.html",
+      "retrievedAt": "2026-12-28",
+      "sha256": "589a63f3b50efa13779fdf5b212de07e8d213c22200f970103294d85a93d0f33",
+      "bytes": 749,
+      "usedBy": [
+        "krds-definition-first"
+      ]
+    },
+    {
+      "id": "kit-main-menu-mobile",
+      "url": "https://raw.githubusercontent.com/KRDS-uiux/krds-uiux/d6bb184c823e4757f05807ea4646a23e3133b6e6/html/code/main_menu_mobile.html",
+      "title": "KRDS HTML Component Kit 1.1.0 · main_menu_mobile.html",
+      "retrievedAt": "2026-12-28",
+      "sha256": "ac214b2c34e9fbd5b86824a7d0f41a3e7e68064aacb9db9f6af1648bdbbed939",
+      "bytes": 5845,
+      "usedBy": [
+        "krds-definition-first"
+      ]
+    },
+    {
+      "id": "kit-masthead",
+      "url": "https://raw.githubusercontent.com/KRDS-uiux/krds-uiux/d6bb184c823e4757f05807ea4646a23e3133b6e6/html/code/masthead.html",
+      "title": "KRDS HTML Component Kit 1.1.0 · masthead.html",
+      "retrievedAt": "2026-12-28",
+      "sha256": "8c2dc7933a7cda52f8e11d2ae7ff3854638331d83a2967409f0e9a17993e9765",
+      "bytes": 278,
+      "usedBy": [
+        "krds-definition-first"
+      ]
+    },
+    {
+      "id": "kit-modal",
+      "url": "https://raw.githubusercontent.com/KRDS-uiux/krds-uiux/d6bb184c823e4757f05807ea4646a23e3133b6e6/html/code/modal.html",
+      "title": "KRDS HTML Component Kit 1.1.0 · modal.html",
+      "retrievedAt": "2026-12-28",
+      "sha256": "b5f8bd794adcb9139736b3854986cda772c32ece6ffd16b675512d7eb2ac6adf",
+      "bytes": 5028,
+      "usedBy": [
+        "krds-definition-first"
+      ]
+    },
+    {
+      "id": "kit-pagination",
+      "url": "https://raw.githubusercontent.com/KRDS-uiux/krds-uiux/d6bb184c823e4757f05807ea4646a23e3133b6e6/html/code/pagination.html",
+      "title": "KRDS HTML Component Kit 1.1.0 · pagination.html",
+      "retrievedAt": "2026-12-28",
+      "sha256": "179a8f76f6feae1d6e0cecc4456cccec4c7cb8795729fce538e3e62213b68a56",
+      "bytes": 659,
+      "usedBy": [
+        "krds-definition-first"
+      ]
+    },
+    {
+      "id": "kit-resize",
+      "url": "https://raw.githubusercontent.com/KRDS-uiux/krds-uiux/d6bb184c823e4757f05807ea4646a23e3133b6e6/html/code/resize.html",
+      "title": "KRDS HTML Component Kit 1.1.0 · resize.html",
+      "retrievedAt": "2026-12-28",
+      "sha256": "81ad0876c5eb09e8ffdede8e4d5f3fec0a9265266e747b2acef000e473b847f2",
+      "bytes": 992,
+      "usedBy": [
+        "krds-definition-first"
+      ]
+    },
+    {
+      "id": "kit-structured-list-table",
+      "url": "https://raw.githubusercontent.com/KRDS-uiux/krds-uiux/d6bb184c823e4757f05807ea4646a23e3133b6e6/html/code/structured_list_table.html",
+      "title": "KRDS HTML Component Kit 1.1.0 · structured_list_table.html",
+      "retrievedAt": "2026-12-28",
+      "sha256": "7c1dccb373fcfa851413984f41d4248b0168bdea37af4bcbaa4bf86d61485388",
+      "bytes": 6577,
+      "usedBy": [
+        "krds-definition-first"
+      ]
+    },
+    {
+      "id": "kit-tts",
+      "url": "https://raw.githubusercontent.com/KRDS-uiux/krds-uiux/d6bb184c823e4757f05807ea4646a23e3133b6e6/html/code/tts.html",
+      "title": "KRDS HTML Component Kit 1.1.0 · tts.html",
+      "retrievedAt": "2026-12-28",
+      "sha256": "fc840974f8cf2f541ea95ad6b8c996acde50f92f5d052c8ef619c74896e01928",
+      "bytes": 1626,
+      "usedBy": [
+        "krds-definition-first"
+      ]
+    },
+    {
+      "id": "kit-tutorial-panel",
+      "url": "https://raw.githubusercontent.com/KRDS-uiux/krds-uiux/d6bb184c823e4757f05807ea4646a23e3133b6e6/html/code/tutorial_panel.html",
+      "title": "KRDS HTML Component Kit 1.1.0 · tutorial_panel.html",
+      "retrievedAt": "2026-12-28",
+      "sha256": "8504b7c2d4d0e510c1f3fad23d065b065ab6a9e964fce65fce15c4797bf48bfd",
+      "bytes": 8520,
+      "usedBy": [
+        "krds-definition-first"
+      ]
     }
   ]
 }

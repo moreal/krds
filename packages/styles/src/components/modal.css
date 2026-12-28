@@ -8,8 +8,8 @@
  * The actions clearance (content padding, actions padding, a sized button and the fade) is the block-end scroll padding: page steps and a focused
  * control stay clear of the sticky actions. The block-start scroll padding keeps a focus ring inside the scrollport. */
 [data-krds-component="modal"][data-krds-part="content"] {
-  --krds-modal-actions-clearance: calc(var(--krds-padding-10) + var(--krds-padding-6) + var(--krds-size-height-7) + var(--krds-number-12));
-  --krds-modal-surface: var(--krds-light-color-surface-white-subtler);
+  --unofficial-krds-modal-actions-clearance: calc(var(--krds-padding-10) + var(--krds-padding-6) + var(--krds-size-height-7) + var(--krds-number-12));
+  --krds-modal--wrap-color-surface: var(--krds-light-color-surface-white-subtler);
   position: fixed;
   inset: 50% auto auto 50%;
   transform: translate(-50%, -50%);
@@ -17,12 +17,12 @@
   max-block-size: calc(100dvh - var(--krds-gap-5));
   overflow: auto;
   overscroll-behavior: contain;
-  scroll-padding-block: var(--krds-number-3) var(--krds-modal-actions-clearance);
+  scroll-padding-block: var(--krds-number-3) var(--unofficial-krds-modal-actions-clearance);
   padding: var(--krds-padding-10);
   padding-block-start: calc(var(--krds-gap-7) + var(--krds-size-height-7) + var(--krds-gap-3));
   border: var(--krds-number-1) solid var(--krds-light-color-border-gray);
   border-radius: var(--krds-radius-xlarge1);
-  background: var(--krds-modal-surface);
+  background: var(--krds-modal--wrap-color-surface);
   color: var(--krds-light-color-text-basic);
   box-shadow: 0 0 .2rem 0 var(--krds-light-color-alpha-shadow2), 0 1.6rem 2.4rem 0 var(--krds-light-color-alpha-shadow3);
   font-size: var(--krds-pc-font-size-body-medium);
@@ -51,8 +51,8 @@
   justify-content: flex-end;
   gap: var(--krds-gap-3);
   padding-block-start: var(--krds-padding-6);
-  background: var(--krds-modal-surface);
-  box-shadow: 0 var(--krds-padding-10) 0 0 var(--krds-modal-surface);
+  background: var(--krds-modal--wrap-color-surface);
+  box-shadow: 0 var(--krds-padding-10) 0 0 var(--krds-modal--wrap-color-surface);
 }
 /* Guide L997-1000: a fade at the bottom of the scrolling content cues more to read; the frozen kit has none. It sits above the actions, follows the
  * content's scroll position and clears at the end. With no overflow the scroll timeline is inactive and the fade stays hidden; a browser without
@@ -63,14 +63,14 @@
   inset-inline: 0;
   inset-block-end: 100%;
   block-size: var(--krds-number-12);
-  background: linear-gradient(transparent, var(--krds-modal-surface));
+  background: linear-gradient(transparent, var(--krds-modal--wrap-color-surface));
   pointer-events: none;
   opacity: 0;
   animation: krds-modal-scroll-cue linear both;
   animation-timeline: scroll(nearest block);
 }
 @keyframes krds-modal-scroll-cue { from, 90% { opacity: 1; } to { opacity: 0; } }
-[data-krds-component="modal"][data-krds-part="actions"] * { scroll-margin-block-end: calc(-1 * var(--krds-modal-actions-clearance)); }
+[data-krds-component="modal"][data-krds-part="actions"] * { scroll-margin-block-end: calc(-1 * var(--unofficial-krds-modal-actions-clearance)); }
 [data-krds-component="modal"][data-krds-part="actions"] > * { min-inline-size: 7.8rem; }
 /* KRDS frozen component.css lines 1818-1823 (.btn-close absolute at top/right --krds-modal--btn-close-position gap-7, z-index above the content) and 1934-1937 (mobile gap-6):
  * the close stays after the actions in DOM order but is placed at the content's top inline-end corner; it remains a visibly bordered, labelled control. */
@@ -104,7 +104,7 @@
   [data-krds-component="modal"][data-krds-part="close"] { inset-block-start: var(--krds-gap-6); inset-inline-end: var(--krds-gap-6); }
 }
 @media (forced-colors: active) {
-  [data-krds-component="modal"][data-krds-part="content"] { --krds-modal-surface: Canvas; color: CanvasText; }
+  [data-krds-component="modal"][data-krds-part="content"] { --krds-modal--wrap-color-surface: Canvas; color: CanvasText; }
   [data-krds-component="modal"][data-krds-part="close"] { border-color: ButtonText; }
   /* Forced colours drop box shadows; this one only covers the content padding under the actions, so keep it in Canvas. */
   [data-krds-component="modal"][data-krds-part="actions"] { forced-color-adjust: none; }

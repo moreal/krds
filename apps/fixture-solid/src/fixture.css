@@ -10,4 +10,4 @@ main form { display: grid; gap: 2.4rem; }
 
 [data-krds-host="bottom-layout"] [data-krds-component="fab"][data-krds-part="root"],
 [data-krds-host="bottom-layout"] [data-krds-component="toast"][data-krds-part="root"],
-[data-krds-host="bottom-layout"] [data-krds-component="snackbar"][data-krds-part="root"] { inset-block-end: calc(var(--krds-host-navigation-height, 0px) + 1rem + env(safe-area-inset-bottom, 0px)); }
+[data-krds-host="bottom-layout"] [data-krds-component="snackbar"][data-krds-part="root"] { inset-block-end: calc(var(--unofficial-krds-host-navigation-height, 0px) + 1rem + env(safe-area-inset-bottom, 0px)); }

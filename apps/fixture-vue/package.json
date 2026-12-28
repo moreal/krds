@@ -14,7 +14,7 @@
     "test:consumer": "node tests/ssr-consumer.mjs",
     "test:visual": "node tests/visual-inspect.mjs",
     "docs-preview:local": "vite build --config vite.docs-preview.config.ts",
-    "test:docs-preview": "node src/docs-preview/browser-test.mjs"
+    "test:docs-preview": "node ../../tools/docs-previews/native-acceptance.mjs vue"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

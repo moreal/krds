@@ -21,7 +21,7 @@ export function restoreModalAware(host: LitElement, candidates: readonly (HTMLEl
     focusTarget(host.ownerDocument.body);
 }
 export class SurfaceController implements ReactiveController {
-    private dialog: HTMLDialogElement | null = null;
+    private surface: HTMLElement | null = null;
     private active = false;
     private modal = false;
     private opener: HTMLElement | null = null;
@@ -32,16 +32,16 @@ export class SurfaceController implements ReactiveController {
         onClose: () => void;
         preferredReturn?: () => HTMLElement | null;
         fallback?: () => HTMLElement | null;
-        openerFallback?: () => HTMLElement | null; initialFocus?: () => HTMLElement | null | undefined; suppressEntryFocus?: () => boolean;
+        openerFallback?: () => HTMLElement | null; initialFocus?: () => HTMLElement | null | undefined; suppressEntryFocus?: () => boolean; surface?: () => HTMLElement | null;
     }) { host.addController(this); }
     hostUpdated() {
-        const dialog = this.host.renderRoot.querySelector('dialog');
+        const surface = this.options.surface ? this.options.surface() : this.host.renderRoot.querySelector('dialog');
         const open = this.options.open();
         const modal = this.options.modal();
-        if (this.active && (!open || dialog !== this.dialog || modal !== this.modal))
+        if (this.active && (!open || surface !== this.surface || modal !== this.modal))
             this.close(!open);
-        this.dialog = dialog;
-        if (open && dialog && !this.active) {
+        this.surface = surface;
+        if (open && surface && !this.active) {
             const active = deepActive(this.host.ownerDocument);
             this.opener = active instanceof HTMLElement && active !== this.host.ownerDocument.body ? active : null;
             this.modal = modal;
@@ -49,20 +49,18 @@ export class SurfaceController implements ReactiveController {
             const preferred = this.options.preferredReturn?.();
             if (modal && !this.options.suppressEntryFocus?.() && usable(preferred ?? null))
                 preferred!.focus();
-            dialog.addEventListener('cancel', this.cancel);
-            dialog.addEventListener('keydown', this.key);
-            if (dialog.open)
-                dialog.close();
-            if (modal) {
-                activateModal(dialog);
+            surface.addEventListener('cancel', this.cancel);
+            surface.addEventListener('keydown', this.key);
+            if (surface instanceof HTMLDialogElement) {
+                if (surface.open) surface.close();
+                if (modal) activateModal(surface);
+                else surface.show();
             }
-            else
-                dialog.show();
             if (modal && !this.options.suppressEntryFocus?.()) {
                 try {
                     const requested = this.options.initialFocus?.();
-                    const initial = requested === undefined ? dialog : requested;
-                    if (!initial || initial !== dialog && initial !== shadowFocusables(dialog)[0]) throw new TypeError('initialFocusId must identify the dialog or its first interactive element');
+                    const initial = requested === undefined ? surface : requested;
+                    if (!initial || initial !== surface && initial !== shadowFocusables(surface)[0]) throw new TypeError('initialFocusId must identify the dialog or its first interactive element');
                     initial.focus();
                 } catch (error) {
                     this.close(false);
@@ -71,23 +69,23 @@ export class SurfaceController implements ReactiveController {
             }
         }
     }
-    private cancel = (event: Event) => { event.preventDefault(); if (!this.modal || this.dialog === topModal(this.host.ownerDocument)) this.options.onClose(); };
+    private cancel = (event: Event) => { event.preventDefault(); if (!this.modal || this.surface === topModal(this.host.ownerDocument)) this.options.onClose(); };
     private key = (event: KeyboardEvent) => {
-        if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || this.modal && this.dialog !== topModal(this.host.ownerDocument))
+        if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || this.modal && this.surface !== topModal(this.host.ownerDocument))
             return;
         if (event.key === 'Escape') {
             event.preventDefault();
             event.stopPropagation();
             this.options.onClose();
         }
-        if (event.key === 'Tab' && this.modal && this.dialog) trapComposedTab(event, this.host.ownerDocument, this.dialog);
+        if (event.key === 'Tab' && this.modal && this.surface) trapComposedTab(event, this.host.ownerDocument, this.surface);
     };
     private close(restore: boolean) {
-        this.dialog?.removeEventListener('cancel', this.cancel);
-        this.dialog?.removeEventListener('keydown', this.key);
-        if (this.dialog) {
-            if (this.modal) deactivateModal(this.dialog);
-            else this.dialog.close();
+        this.surface?.removeEventListener('cancel', this.cancel);
+        this.surface?.removeEventListener('keydown', this.key);
+        if (this.surface instanceof HTMLDialogElement) {
+            if (this.modal) deactivateModal(this.surface);
+            else this.surface.close();
         }
         this.active = false;
         if (restore) restoreModalAware(this.host, [this.options.preferredReturn?.() ?? null, this.options.fallback?.() ?? null, this.opener, this.options.openerFallback?.() ?? null]);

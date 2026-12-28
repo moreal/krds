@@ -41,7 +41,7 @@ test('tooltip label exists before opening and hover Escape focuses the trigger w
 });
 test('carousel keeps hidden slides out of the accessibility tree and navigation stops playback intent', async () => {
  const events:unknown[]=[];render((catalog as any).Carousel,{props:{items:[{id:'a',label:'First',content:'First content'},{id:'b',label:'Second',content:'Second content'}],onIndexChange:(e:unknown)=>events.push(e)}});
- expect(screen.getByText('Second content').closest('[hidden]')).toBeTruthy();screen.getByRole('button',{name:'다음 슬라이드'}).click();await nextTick();expect(events).toEqual([{index:1,reason:'next'}]);expect(screen.getByText('First content').closest('[hidden]')).toBeTruthy();
+ expect(screen.getByText('Second content').closest('[hidden]')).toBeTruthy();screen.getByRole('button',{name:'다음'}).click();await nextTick();expect(events).toEqual([{index:1,reason:'next'}]);expect(screen.getByText('First content').closest('[hidden]')).toBeTruthy();
 });
 test('snackbar link action stays a genuine anchor and close request does not locally hide controlled content', async () => {
  const events:unknown[]=[];render((catalog as any).Snackbar,{props:{message:{id:'a',title:'Saved',text:'Saved result'},action:{kind:'link',id:'visit',label:'Visit',href:'/local/result'},onDismiss:(e:unknown)=>events.push(e)}});expect(screen.getByRole('link',{name:'Visit'}).getAttribute('href')).toBe('/local/result');screen.getByRole('button',{name:'알림 닫기'}).click();await nextTick();expect(screen.getByRole('status').textContent).toContain('Saved result');expect(events).toMatchObject([{id:'a',reason:'close',generation:1}]);
@@ -55,7 +55,7 @@ test('favicon inserts actual document head links and removes only its own nodes'
 });
 test('controlled carousel exposes a distinct trusted Stop intent command while actual movement is inhibited', async()=>{
  const events:unknown[]=[];render(catalog.Carousel,{props:{items:[{id:'a',label:'First',content:'First'},{id:'b',label:'Second',content:'Second'}],playing:true,index:0,onPlayingChange:(e:unknown)=>events.push(e)}});
- screen.getByRole('button',{name:'다음 슬라이드'}).focus();await nextTick();expect(screen.getByRole('button',{name:'재생'})).toBeTruthy();screen.getByRole('button',{name:'자동 재생 중지'}).click();await nextTick();expect(events).toEqual([{playing:false,reason:'stop'}]);expect(screen.getAllByText('First')[0]!.closest('[hidden]')).toBeNull();
+ screen.getByRole('button',{name:'다음'}).focus();await nextTick();expect(screen.getByRole('button',{name:'슬라이드 재생'})).toBeTruthy();screen.getByRole('button',{name:'슬라이드 멈춤'}).click();await nextTick();expect(events).toEqual([{playing:false,reason:'stop'}]);expect(screen.getAllByText('First')[0]!.closest('[hidden]')).toBeNull();
 });
 test('Tutorial Start is one atomic request and repeated Start while running is a no-op',async()=>{
  const events:unknown[]=[];render(catalog.TutorialPanel,{props:{defaultOpen:true,defaultRunning:false,activeTaskId:'apply',activeStepId:'one',startActionId:'start-once',tasks:[{id:'apply',title:'Apply',steps:[{id:'one',title:'Name',targetId:'name',instruction:'Type name'}]}],onStart:(e:unknown)=>events.push(e)}});
@@ -71,7 +71,7 @@ test('Toast timeout requests dismissal once and leaves rejected host-owned conte
 });
 
 test('speech custom labels name retry and icon controls without losing their functional name',async()=>{
- const events:unknown[]=[];render(catalog.TTS,{props:{summary:'Help summary',locale:'ko-KR',state:'error',label:'신청 도움말',iconOnly:true,onRequest:(e:unknown)=>events.push(e)}});const retry=screen.getByRole('button',{name:'신청 도움말 다시 재생'});expect(retry.querySelector('span[aria-hidden=true]')?.textContent).toBe('▶');retry.click();expect(events).toEqual([{action:'play',summary:'Help summary',locale:'ko-KR'}]);
+ const events:unknown[]=[];render(catalog.TTS,{props:{summary:'Help summary',locale:'ko-KR',state:'error',label:'신청 도움말',iconOnly:true,onRequest:(e:unknown)=>events.push(e)}});const retry=screen.getByRole('button',{name:'신청 도움말 재생'});expect(retry.querySelector('span[aria-hidden=true]')?.textContent).toBe('▶');retry.click();expect(events).toEqual([{action:'play',summary:'Help summary',locale:'ko-KR'}]);
 });
 test('public input status and size and explicit navigation underline are honored',()=>{
  render(catalog.TextInput,{props:{label:'Success',status:'success',size:'large'}});const input=screen.getByRole('textbox');expect(input.hasAttribute('data-krds-size')).toBe(false);expect(input.parentElement?.getAttribute('data-krds-size')).toBe('large');expect(input.parentElement?.getAttribute('data-krds-status')).toBe('success');render(catalog.Link,{props:{href:'/local/help',label:'Help',underline:false}});expect((screen.getByRole('link',{name:'Help'}) as HTMLElement).style.textDecorationLine).toBe('none');

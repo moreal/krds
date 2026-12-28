@@ -5,6 +5,7 @@ import { Badge } from '@unofficial-krds/angular/badge';
   selector: 'docs-badge-example',
   standalone: true,
   imports: [Badge],
-  template: `<p>신청 상태 <krds-badge label="진행 중" appearance="outline" tone="information" size="medium" /></p>`,
+  template: `
+    <krds-badge label="진행 중" appearance="outline" tone="information" />`,
 })
 export class BadgeExample {}

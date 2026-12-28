@@ -57,7 +57,7 @@ title: 'Text input'
 | `minLength` | `number` | — | 입력해야 하는 최소 글자 수입니다. |
 | `maxLength` | `number` | — | 입력할 수 있는 최대 글자 수입니다. |
 | `pattern` | `string` | — | 값이 따라야 하는 정규식입니다. 브라우저 유효성 검사에 쓰입니다. |
-| `status` | `'default' \| 'error' \| 'success'` | `"default"`, `invalid`이면 `"error"` | `error` 또는 `success`로 두면 오류·성공 상태를 표시합니다. `error`는 `invalid`를 준 것과 같이 `aria-invalid`도 함께 알립니다. |
+| `status` | `'default' \| 'error' \| 'success'` | `"default"`, `invalid`이면 `"error"` | `error` 또는 `success`로 두면 오류·성공 상태를 표시합니다. 상태를 설명하는 문구는 넣지 않으므로 직접 제공합니다. `error`는 `invalid`를 준 것과 같이 `aria-invalid`도 함께 알립니다. |
 | `size` | `Size` | `"medium"` | 입력의 크기입니다. `small`, `medium`, `large` 중 하나입니다. |
 | `iconAction` | `{label: string; onAction: () => void}` | — | 입력 안에 아이콘 버튼을 추가합니다. `label`은 버튼의 접근 가능한 이름이고, `onAction`은 버튼을 누를 때 불립니다. 이 버튼은 폼을 제출하지 않으며 `disabled`이면 함께 비활성화됩니다. |
 

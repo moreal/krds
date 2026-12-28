@@ -20,10 +20,10 @@ Users write these names in their own stylesheets. KRDS names are predictable bec
 
 ## Scope
 
-- CSS custom properties declared in `packages/styles/src` and `apps/docs/src`.
+- CSS custom properties we coin in `packages/styles/src` and `apps/docs/src`: `--unofficial-krds-*` and `--docs-*`. The `--krds-*` namespace belongs to KRDS; see [krds-definition-first](krds-definition-first.md).
 - Component and part names in `packages/styles/src/parts.json`.
 
-Not covered: tokens in `packages/tokens`, which are the official KRDS names taken as they are, and names inside `upstream/`.
+Not covered: official KRDS names, which are taken as they are even where they abbreviate (`--krds-step--padding-txt-top`), and names inside `upstream/`.
 
 ## How to judge
 
@@ -39,4 +39,4 @@ A reviewer still has to decide whether a name describes a role or a look, and wh
 
 ## Where to fix
 
-Rename at the declaration and every use in the same change. A `--krds-*` property in `packages/styles` is public API: renaming it is a breaking change for users, so ask before doing it. A `--docs-*` property is private to the docs site and can be renamed freely.
+Rename at the declaration and every use in the same change. An `--unofficial-krds-*` property in `packages/styles` is public API: renaming it is a breaking change for users, so ask before doing it. A `--docs-*` property is private to the docs site and can be renamed freely.

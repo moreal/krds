@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { Link } from '@unofficial-krds/vue';
-
 </script>
-<template><div><Link href="#local-help" label="도움말"/></div></template>
+
+<template>
+  <Link href="#local-application" label="신청 안내" underline />
+</template>

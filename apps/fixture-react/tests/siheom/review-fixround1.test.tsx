@@ -95,7 +95,7 @@ test('F8 accepted Snackbar close returns to the actual usable initiating control
 });
 test('F8 replacing a focused Snackbar action restores its origin and names new-window links',async()=>{
  function Example(){const [shown,setShown]=useState(false),[linked,setLinked]=useState(false);return <><button onClick={()=>setShown(true)}>작업 시작</button><K.Snackbar message={shown?{id:'action',title:'진행',text:'안내'}:null} action={linked?{kind:'link',id:'link',label:'자세히',href:'/local/details',target:'_blank'}:{kind:'button',id:'do',label:'실행'}} onAction={()=>setLinked(true)} onDismiss={()=>setShown(false)}/></>;}
- render(<Example/>);const origin=screen.getByRole('button',{name:'작업 시작'});await userEvent.click(origin);await userEvent.click(screen.getByRole('button',{name:'실행'}));await waitFor(()=>expect(origin).toHaveFocus());expect(screen.getByRole('link',{name:'자세히 (새 창)'})).toHaveAttribute('rel',expect.stringContaining('noopener'));
+ render(<Example/>);const origin=screen.getByRole('button',{name:'작업 시작'});await userEvent.click(origin);await userEvent.click(screen.getByRole('button',{name:'실행'}));await waitFor(()=>expect(origin).toHaveFocus());expect(screen.getByRole('link',{name:'자세히 (새 창 열림)'})).toHaveAttribute('rel',expect.stringContaining('noopener'));
 });
 
 afterEach(()=>document.querySelectorAll('[data-review-late-target]').forEach(node=>node.remove()));
@@ -107,7 +107,7 @@ test('F12 passive section tracking binds a late mounted target and its same-ID r
 
 const tutorialTasks=[{id:'valid',title:'실제 작업',steps:[{id:'step',title:'실제 단계',instruction:'실제 안내',targetId:'real-target'}]}];
 test('F13 ordinary desktop Tutorial open enters the panel and accepted Close returns to its opener',async()=>{
- render(<K.TutorialPanel tasks={tutorialTasks} activeTaskId={null} activeStepId={null} defaultOpen={false} startActionId="tutorial-start"/>);const opener=screen.getByRole('button',{name:'튜토리얼 열기'});await userEvent.click(opener);const panel=screen.getByRole('complementary',{name:'따라하기'});await waitFor(()=>expect(panel).toHaveFocus());await userEvent.click(within(panel).getByRole('button',{name:'튜토리얼 닫기'}));await waitFor(()=>expect(opener).toHaveFocus());
+ render(<K.TutorialPanel tasks={tutorialTasks} activeTaskId={null} activeStepId={null} defaultOpen={false} startActionId="tutorial-start"/>);const opener=screen.getByRole('button',{name:'도움말'});await userEvent.click(opener);const panel=screen.getByRole('complementary',{name:'따라하기'});await waitFor(()=>expect(panel).toHaveFocus());await userEvent.click(within(panel).getByRole('button',{name:'도움말 접어두기'}));await waitFor(()=>expect(opener).toHaveFocus());
 });
 for(const selected of [null,'empty'])test(`F14 Tutorial Start finds a real task after empty selection ${selected}`,async()=>{
  const start=vi.fn();render(<K.TutorialPanel tasks={[{id:'empty',title:'빈 작업',steps:[]},...tutorialTasks]} activeTaskId={selected} activeStepId={null} startActionId={`available-start-${selected}`} onStart={start}/>);await userEvent.click(screen.getByRole('button',{name:'따라하기 시작'}));expect(start).toHaveBeenCalledExactlyOnceWith({taskId:'valid',stepId:'step'});
@@ -135,7 +135,7 @@ test('F11 hiding the active tag through visibleCount repairs keyboard entry and 
  const items=[{id:'a',label:'가'},{id:'b',label:'나'},{id:'c',label:'다'}];const view=render(<K.Tag mode="toggle" items={items} visibleCount={3}/>);act(()=>screen.getByRole('button',{name:'다'}).focus());view.rerender(<K.Tag mode="toggle" items={items} visibleCount={1}/>);await waitFor(()=>expect(screen.getByRole('button',{name:'가'})).toHaveFocus());expect(screen.getByRole('button',{name:'가'})).toHaveAttribute('tabindex','0');
 });
 test('F13 a rejected controlled Tutorial close retains focused Close without restoration',async()=>{
- render(<K.TutorialPanel tasks={tutorialTasks} activeTaskId={null} activeStepId={null} open startActionId="rejected-tutorial-start" onOpenChange={()=>{}}/>);const close=screen.getByRole('button',{name:'튜토리얼 닫기'});await userEvent.click(close);expect(close).toHaveFocus();expect(screen.getByRole('complementary',{name:'따라하기'})).toBeVisible();
+ render(<K.TutorialPanel tasks={tutorialTasks} activeTaskId={null} activeStepId={null} open startActionId="rejected-tutorial-start" onOpenChange={()=>{}}/>);const close=screen.getByRole('button',{name:'도움말 접어두기'});await userEvent.click(close);expect(close).toHaveFocus();expect(screen.getByRole('complementary',{name:'따라하기'})).toBeVisible();
 });
 for(const placement of ['top-start','top','top-end','bottom-start','bottom','bottom-end'] as const)test(`F16 ${placement} uses one actual collision-aware alignment`,async()=>{
  render(<div style={{marginLeft:400,marginTop:350}}><K.ContextualHelp title="정렬" content="안내 내용" triggerLabel="위치 안내" placement={placement} defaultOpen/></div>);

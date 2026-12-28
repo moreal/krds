@@ -31,14 +31,14 @@ describe('reviewed catalog data policy', () => {
 
   it('names the actual load-more purpose and closed outline disclosure', () => {
     for (const id of ['load-more', 'load-failure']) {
-      expect(story(`pagination--${id}`).expected).toEqual([{ role: 'navigation', name: '결과 더보기' }]);
+      expect(story(`pagination--${id}`).expected).toEqual([{ role: 'navigation', name: '결과 더 보기' }]);
     }
     expect(story('pagination--number-links').expected).toEqual([{ role: 'navigation', name: '페이지 이동' }]);
     expect(story('in-page-navigation--mobile-disclosure').expected).toContainEqual({ role: 'button', name: '구성 펼치기' });
   });
 
   it('requires the language dropdown button without inventing a landmark', () => {
-    expect(story('language-switcher--dropdown').expected).toEqual([{ role: 'button', name: '언어: 한국어' }]);
+    expect(story('language-switcher--dropdown').expected).toEqual([{ role: 'button', name: '언어 변경 한국어' }]);
   });
 
   it('associates each alternative-information region with its supplied media title', () => {

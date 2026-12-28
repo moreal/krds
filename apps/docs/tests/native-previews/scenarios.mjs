@@ -34,7 +34,7 @@ export async function exercise(p, id, hooks = {}) {
   const tabKey = page.context().browser()?.browserType().name() === 'webkit' ? 'Alt+Tab' : 'Tab';
   const focusFrame = async () => { if (p.frameElement) await (await p.frameElement()).focus(); await p.evaluate(() => { document.activeElement?.blur?.(); document.body.tabIndex = -1; document.body.focus(); document.body.removeAttribute('tabindex'); }); };
   const openMobile = async () => {
-    const t = p.locator('[data-krds-part="mobile-trigger"], [data-krds-part="menu-trigger"]').or(p.getByRole('button', { name: /^(전체 메뉴|메뉴)$/ })).first();
+    const t = p.locator('[data-krds-part="mobile-trigger"], [data-krds-part="menu-trigger"]').or(p.getByRole('button', { name: /^(전체메뉴|메뉴)$/ })).first();
     if (await t.isVisible().catch(() => false) && (await t.getAttribute('aria-expanded')) !== 'true') await t.click();
   };
   const pin = async (selector, candidates) => { const all = p.locator(candidates); const i = await all.evaluateAll((ns, sel) => ns.findIndex(n => n.matches(sel)), selector); assert.ok(i >= 0, `${id}: no element matching ${selector}`); return all.nth(i); };
@@ -42,7 +42,7 @@ export async function exercise(p, id, hooks = {}) {
   const visibleText = async (text, root = body) => expect(root.getByText(text).first()).toBeVisible();
   const formResult = async expected => {
     const submit = button('입력 확인', true);
-    if (await submit.count()) { await submit.click(); await expect(p.getByLabel('입력 결과').first(), `${id}: local form result`).toContainText(expected); }
+    if (await submit.count()) { await submit.click(); await expect(p.getByLabel('입력 결과').first(), `${id}: local form result`).toContainText(expected); await hooks.submitted?.(); }
   };
   const formReset = async check => { const reset = button(/^(입력 초기화|예제 초기화)$/); if (await reset.count()) { await reset.click(); await check(); } };
   switch (id) {
@@ -107,16 +107,16 @@ export async function exercise(p, id, hooks = {}) {
     }
     case 'resize': {
       const size = async () => { await ensureDeep(p); return p.evaluate(() => window.__krdsDeep.all('body *:not(script):not(style), :host *').filter(n => n.tagName !== 'SCRIPT' && n.tagName !== 'STYLE').reduce((sum, n) => sum + (parseFloat(getComputedStyle(n).fontSize) || 0), 0)); };
-      const before = await size(); const t = part(id, 'trigger').or(button(/화면 크기/)).first(); await t.click(); await expect(t).toHaveAttribute('aria-expanded', 'true'); await hooks.shot?.('expanded');
+      const before = await size(); const t = part(id, 'trigger').or(button(/화면크기/)).first(); await t.click(); await expect(t).toHaveAttribute('aria-expanded', 'true'); await hooks.shot?.('expanded');
       const controls = await t.getAttribute('aria-controls');
       const options = controls ? p.locator(`[id="${controls}"]`).locator('button, [role=menuitemradio], [role=option]') : p.getByRole('listitem').getByRole('button');
-      await options.last().click();
+      await options.filter({ hasText: '%' }).last().click();
       await expect.poll(size, { message: 'resize enlarges example text' }).toBeGreaterThan(before); await changed(); break;
     }
     case 'tts': {
       await expect(p.getByRole('note').first()).toContainText('시뮬레이션');
       await expectChange(() => button(/재생/).click(), 'TTS play'); await changed();
-      const pause = button(/일시\s?정지/); if (await pause.count()) await expectChange(() => pause.click(), 'TTS pause'); break;
+      const pause = button(/일시\s?정지/); await expect(pause).toBeEnabled(); await expectChange(() => pause.click(), 'TTS pause'); break;
     }
     case 'tooltip': {
       const c = part(id, 'trigger').or(example('button')).first(); const popup = p.locator('[role=tooltip], [data-krds-component="tooltip"][data-krds-part="popup"]').first();
@@ -136,8 +136,8 @@ export async function exercise(p, id, hooks = {}) {
     case 'bottom-sheet': {
       const dialog = p.getByRole('dialog').first();
       if (!(await dialog.isVisible())) { await button(/열기|선택/).click(); await expect(dialog).toBeVisible(); }
-      const radios = dialog.locator('input[type=radio]'); const ri = await radios.evaluateAll(ns => ns.findIndex(n => !n.checked)); const r = radios.nth(ri); const label = (await r.evaluate(n => n.labels?.[0]?.textContent ?? n.getAttribute('aria-label') ?? n.value)).trim();
-      try { await r.check({ timeout: 3000 }); } catch { hooks.note?.({ radioInputClickIgnored: true }); await dialog.getByText(label, { exact: true }).first().click(); }
+      const radios = p.getByRole('radio'); const ri = await radios.evaluateAll(ns => ns.findIndex(n => !n.checked)); const r = radios.nth(ri); const label = (await r.evaluate(n => n.labels?.[0]?.textContent ?? n.getAttribute('aria-label') ?? n.value)).trim();
+      try { await r.check({ timeout: 3000 }); } catch { hooks.note?.({ radioInputClickIgnored: true }); await p.getByText(label, { exact: true }).first().click(); }
       await expect(r).toBeChecked(); await changed();
       await dialog.getByRole('button', { name: '닫기', exact: true }).click(); await expect(dialog).toBeHidden();
       await expect(p.locator('[role=status], output').filter({ hasText: label }).first()).toBeVisible(); break;
@@ -146,16 +146,16 @@ export async function exercise(p, id, hooks = {}) {
       const root = part(id, 'root').first();
       if (!(await root.isVisible())) await part(id, 'opener').or(button(/도움말.*열기/)).first().click();
       await expect(root).toBeVisible();
-      const topic = root.getByRole('button').filter({ hasNotText: /닫기/ }).first();
+      const topic = root.getByRole('button').filter({ hasNotText: /접어두기|닫기/ }).first();
       await expectChange(() => topic.click(), 'help topic'); await changed();
-      await root.getByRole('button', { name: /도움말 닫기|닫기/ }).first().click(); await expect(root).toBeHidden(); break;
+      await root.getByRole('button', { name: /도움말 접어두기|닫기/ }).first().click(); await expect(root).toBeHidden(); break;
     }
     case 'coach-mark': await expect(part(id, 'popover')).toBeHidden(); await button(/따라하기 시작|시작/).click(); await expect(part(id, 'popover').first()).toBeVisible(); await changed(); break;
     case 'tutorial-panel': {
       const target = p.getByText(/현재 대상/).first(); const before = await target.textContent();
-      const start = button('따라하기 시작', true); if (!(await start.isVisible().catch(() => false))) await button(/튜토리얼 열기/).click();
+      const start = button('따라하기 시작', true); if (!(await start.isVisible().catch(() => false))) await button(/도움말/).click();
       await start.click(); await expect.poll(() => target.textContent(), { message: 'tutorial starts on a named target' }).not.toBe(before); await changed();
-      const stop = button(/따라하기 중지/); if (await stop.count()) { await stop.click(); await expect(target).toHaveText(before); } break;
+      const stop = button(/그만 따라하기/); if (await stop.count()) { await stop.click(); await expect(target).toHaveText(before); } break;
     }
     case 'toast': { await expectChange(() => button(/저장|알림/).click(), 'toast trigger'); await expect(part(id, 'root').first()).toBeVisible(); await changed(); break; }
     case 'snackbar': {
@@ -167,7 +167,7 @@ export async function exercise(p, id, hooks = {}) {
     case 'file-upload': {
       await p.locator('input[type=file]').first().setInputFiles({ name: 'proof.txt', mimeType: 'text/plain', buffer: Buffer.from('independent local example') });
       await visibleText('proof.txt'); await changed();
-      await p.getByRole('button', { name: /삭제|제거/ }).first().click(); await expect(p.getByText('proof.txt')).toHaveCount(0); break;
+      await p.getByRole('button', { name: /proof\.txt (삭제|제거)/ }).first().click(); await expect(p.getByText('proof.txt')).toHaveCount(0); break;
     }
     case 'back-button': { const b = p.locator('[data-krds-component="back-button"]').getByRole('button').or(p.locator('button[data-krds-component="back-button"]')).or(button(/뒤로|이전/)).first(); await expectChange(() => b.click(), 'back request'); await changed(); break; }
     case 'pagination': {
@@ -179,7 +179,7 @@ export async function exercise(p, id, hooks = {}) {
     case 'carousel': {
       const position = async () => { await ensureDeep(p); return p.evaluate(() => { const D = window.__krdsDeep; const slide = D.all('[data-krds-part="slide"][aria-current="true"], [data-krds-part="slide"][aria-current="page"]')[0]; return slide?.getAttribute('aria-label') ?? /(\d+) \/ \d+/.exec(D.text(document.body))?.[1] ?? null; }); };
       assert.ok(await position(), 'carousel exposes a current position');
-      const before = await position(); await page.clock.fastForward(6100); if ((await position()) === before) await page.clock.fastForward(6100); await expect.poll(position, { message: 'carousel advances' }).not.toBe(before); await changed(); break;
+      const before = await position(); await page.clock.fastForward(6100); const advanced = await expect.poll(position, { timeout: 1000 }).not.toBe(before).then(() => true, () => false); if (!advanced) await page.clock.fastForward(6100); await expect.poll(position, { message: 'carousel advances' }).not.toBe(before); await changed(); break;
     }
     case 'skip-link': {
       await focusFrame(); await keyboard.press(tabKey); const link = p.getByRole('link', { name: /본문/ }).first(); await expect(link).toBeFocused();
@@ -241,7 +241,7 @@ export async function exercise(p, id, hooks = {}) {
       assert.equal(loadedUrl.origin, frameUrl.origin, 'loaded image is a same-origin served file');
       const framework = /^\/krds\/previews\/([^/]+)\//.exec(frameUrl.pathname)?.[1];
       assert.ok(framework && loadedUrl.pathname.startsWith(`/krds/previews/${framework}/`), `loaded image is served by this framework's artifact: ${loadedUrl.pathname}`);
-      assert.equal((await p.page().request.get(loadedUrl.href)).status(), 200, 'loaded image file responds 200');
+      assert.equal((await page.request.get(loadedUrl.href)).status(), 200, 'loaded image file responds 200');
       const specimen = p.locator(`img[alt="${state.failureSpecimen.alt}"]`).first(); await expect(specimen).toBeAttached();
       await expect.poll(() => specimen.evaluate(e => e.complete), { message: 'failure specimen settled' }).toBe(true);
       const failure = await specimen.evaluate(e => ({ naturalWidth: e.naturalWidth, path: new URL(e.currentSrc || e.src).pathname, alt: e.getAttribute('alt') }));

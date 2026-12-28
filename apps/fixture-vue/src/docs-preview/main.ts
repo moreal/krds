@@ -1,8 +1,9 @@
-import { createApp, onMounted, onUnmounted, h, ref } from 'vue';
+import { createApp, onMounted, onUnmounted, h } from 'vue';
 import '@unofficial-krds/styles/reset.css';
 import '@unofficial-krds/styles/fonts.css';
+import '@unofficial-krds/styles/base.css';
 import '@unofficial-krds/styles/all.css';
-import './preview.css';
+import '../../../../tools/docs-previews/preview.css';
 import { createPreviewHost } from '../../../../tools/docs-previews/host';
 import AccessibleMediaExample from './AccessibleMediaExample.vue';
 import AccordionExample from './AccordionExample.vue';
@@ -11,6 +12,7 @@ import BadgeExample from './BadgeExample.vue';
 import BottomSheetExample from './BottomSheetExample.vue';
 import BreadcrumbExample from './BreadcrumbExample.vue';
 import ButtonExample from './ButtonExample.vue';
+import SecondaryButtonExample from './SecondaryButtonExample.vue';
 import CalendarExample from './CalendarExample.vue';
 import CarouselExample from './CarouselExample.vue';
 import CheckboxExample from './CheckboxExample.vue';
@@ -112,5 +114,24 @@ const examples={'accessible-media':AccessibleMediaExample,
 'tts':TtsExample,
 'tutorial-panel':TutorialPanelExample,
 'visually-hidden':VisuallyHiddenExample};
-const root=document.getElementById('preview-root')!; const params=new URLSearchParams(location.search);const id=params.get('component');const host=createPreviewHost({framework:'vue',root});const Example=examples[id as keyof typeof examples];
-if(!host||!Example||params.get('example')!=='default'){root.textContent='지원하지 않는 예제입니다.';host?.error('Unknown Vue example');}else{const app=createApp({setup(){const destination=ref(location.hash);const navigate=()=>destination.value=location.hash;addEventListener('hashchange',navigate);onMounted(()=>host.ready());onUnmounted(()=>{removeEventListener('hashchange',navigate);host.dispose();});return()=>h('div',[h(Example),destination.value.startsWith('#local-') ? h('section',{id:destination.value.slice(1),tabindex:-1,'aria-label':'로컬 목적지'},[h('h2','로컬 목적지'),h('p',destination.value.slice(7))]):null]);}});app.mount(root);addEventListener('pagehide',()=>app.unmount(),{once:true});}
+const root = document.getElementById('preview-root')!;
+const params = new URLSearchParams(location.search);
+const componentId = params.get('component');
+const exampleId = params.get('example');
+const host = createPreviewHost({ framework: 'vue', root });
+const Example = componentId === 'button' && exampleId === 'secondary' ? SecondaryButtonExample
+  : exampleId === 'default' ? examples[componentId as keyof typeof examples] : undefined;
+if (!host || !Example) {
+  root.textContent = '지원하지 않는 예제입니다.';
+  host?.error('Unknown Vue example');
+} else {
+  const app = createApp({
+    setup() {
+      onMounted(() => host.ready());
+      onUnmounted(() => host.dispose());
+      return () => h(Example);
+    },
+  });
+  app.mount(root);
+  addEventListener('pagehide', () => app.unmount(), { once: true });
+}

@@ -1,19 +1,20 @@
 import { renderToString } from '@builder.io/qwik/server';
 import { manifest } from '@qwik-client-manifest';
-import { examples } from './examples';
+import { examples, SecondaryButtonExample } from './examples';
 import { PreviewHost } from './host';
 import { instanceId } from '../../../../tools/docs-previews/qwik-manifest.mjs';
 import '@unofficial-krds/styles/reset.css';
 import '@unofficial-krds/styles/fonts.css';
 import '@unofficial-krds/styles/base.css';
 import '@unofficial-krds/styles/all.css';
-import './preview.css';
+import '../../../../tools/docs-previews/preview.css';
 
 const base = '/krds/previews/qwik/';
 
 export async function render(componentId: string, exampleId: string) {
-  if (!Object.hasOwn(examples, componentId) || exampleId !== 'default') throw new Error(`Unknown preview identity ${componentId}/${exampleId}`);
-  const Example = examples[componentId];
+  const Example = componentId === 'button' && exampleId === 'secondary' ? SecondaryButtonExample
+    : exampleId === 'default' && Object.hasOwn(examples, componentId) ? examples[componentId] : undefined;
+  if (!Example) throw new Error(`Unknown preview identity ${componentId}/${exampleId}`);
   const styles = Object.entries(manifest.assets ?? {}).filter(([, asset]) => asset.name?.endsWith('.css')).map(([key]) => key);
   // Qwik assigns a fresh random `q:instance` on every render and ignores a supplied one; it names
   // the container and its inline function table (`qFuncs_<id>`). The prerendered document must

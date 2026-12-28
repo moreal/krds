@@ -25,5 +25,5 @@ test('the dropdown trigger leads with a decorative globe', async () => {
   const globe = trigger.firstElementChild as HTMLElement;
   expect(globe.dataset).toMatchObject({ krdsComponent: 'language-switcher', krdsPart: 'globe' });
   expect(globe.getAttribute('aria-hidden')).toBe('true');
-  expect(trigger.textContent).toBe('언어: 한국어');
+  expect(trigger.textContent).toBe('언어 변경 한국어');
 });

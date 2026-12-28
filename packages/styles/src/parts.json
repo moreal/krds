@@ -159,6 +159,9 @@
         "heading",
         "previous",
         "next",
+        "switch",
+        "select",
+        "option",
         "table",
         "weekday",
         "cell",
@@ -195,6 +198,13 @@
           "disabled"
         ],
         "confirm": [
+          "disabled"
+        ],
+        "switch": [
+          "open"
+        ],
+        "option": [
+          "selected",
           "disabled"
         ]
       }
@@ -1579,6 +1589,9 @@
         "status",
         "progress",
         "remove",
+        "download",
+        "view",
+        "remove-all",
         "error"
       ],
       "states": {
@@ -1626,6 +1639,9 @@
         ],
         "error": [
           "error"
+        ],
+        "remove-all": [
+          "disabled"
         ]
       },
       "presentation": {
@@ -1672,7 +1688,9 @@
         "current",
         "list",
         "option",
-        "scale-icon"
+        "scale-icon",
+        "footer",
+        "reset"
       ],
       "states": {
         "root": [

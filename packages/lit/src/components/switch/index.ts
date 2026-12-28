@@ -1,8 +1,9 @@
-import { html, type PropertyValues } from 'lit';
+import { css, html, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { ValueState } from '../base.js';
 import { FormElement } from '../catalog-support.js';
 export class Switch extends FormElement {
+    static override styles = [...FormElement.styles, css`:host{display:inline-grid}`];
     static formAssociated = true;
     static override properties = { checked: { type: Boolean }, defaultChecked: { type: Boolean, attribute: 'default-checked' }, value: { type: String }, size: { type: String } };
     declare checked: boolean | undefined;

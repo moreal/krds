@@ -134,12 +134,12 @@ watch(expanded.value, value => {
 <template v-if="$slots['mobile-trigger']">
 <slot v-if="narrow" name="mobile-trigger" :open="mobile.value.value" :open-menu="()=>mobile.request(true)"/>
 </template>
-<button v-else :id="mobileTriggerId" type="button" data-krds-component="main-menu" data-krds-part="mobile-trigger" data-krds-state="" :hidden="!narrow" :aria-expanded="mobile.value.value" :aria-controls="`${id}-mobile`" @click="mobile.request(true)">{{mobileTriggerLabel??'전체 메뉴'}}</button>
+<button v-else :id="mobileTriggerId" type="button" data-krds-component="main-menu" data-krds-part="mobile-trigger" data-krds-state="" :hidden="!narrow" :aria-expanded="mobile.value.value" :aria-controls="`${id}-mobile`" @click="mobile.request(true)">{{mobileTriggerLabel??'전체메뉴'}}</button>
 </template>
 <template v-if="!narrow">
-<label v-if="query!==undefined">메뉴 검색<input type="search" data-krds-component="main-menu" data-krds-part="search" data-krds-state="" :value="query" @input="emit('queryChange',{value:($event.target as HTMLInputElement).value})"/>
+<label v-if="query!==undefined">찾고자 하는 메뉴명 입력<input type="search" placeholder="찾고자 하는 메뉴명을 입력해 주세요" data-krds-component="main-menu" data-krds-part="search" data-krds-state="" :value="query" @input="emit('queryChange',{value:($event.target as HTMLInputElement).value})"/>
 </label>
-<button v-if="context.label" type="button" data-krds-component="main-menu" data-krds-part="back" data-krds-state="" @click="mobileBack">이전 메뉴</button>
+<button v-if="context.label" type="button" data-krds-component="main-menu" data-krds-part="back" data-krds-state="" @click="mobileBack">이전화면</button>
 <h3 v-if="context.label" data-krds-component="main-menu" data-krds-part="submenu-title" data-krds-state="">{{context.label}}</h3>
 <p v-if="context.label&&context.description" data-krds-component="main-menu" data-krds-part="description" data-krds-state="">{{context.description}}</p>
 <ul data-krds-component="main-menu" data-krds-part="list" data-krds-state="">
@@ -148,9 +148,9 @@ watch(expanded.value, value => {
 </template>
 <Teleport v-if="mobileLayerOpen" to="body">
 <div ref="panel" :id="`${id}-mobile`" role="dialog" aria-modal="true" :aria-label="label??'메인 메뉴'" tabindex="-1" data-krds-component="main-menu" data-krds-part="mobile-content" data-krds-state="mobile-open">
-<button type="button" data-krds-component="main-menu" data-krds-part="close" data-krds-state="" @click="mobile.request(false)">메뉴 닫기</button>
-<button type="button" data-krds-component="main-menu" data-krds-part="back" data-krds-state="" :hidden="!expanded.value.value" @click="mobileBack">이전 메뉴</button>
-<label v-if="query!==undefined">메뉴 검색<input type="search" data-krds-component="main-menu" data-krds-part="search" data-krds-state="" :value="query" @input="emit('queryChange',{value:($event.target as HTMLInputElement).value})"/>
+<button type="button" data-krds-component="main-menu" data-krds-part="close" data-krds-state="" @click="mobile.request(false)">전체메뉴 닫기</button>
+<button type="button" data-krds-component="main-menu" data-krds-part="back" data-krds-state="" :hidden="!expanded.value.value" @click="mobileBack">이전화면</button>
+<label v-if="query!==undefined">찾고자 하는 메뉴명 입력<input type="search" placeholder="찾고자 하는 메뉴명을 입력해 주세요" data-krds-component="main-menu" data-krds-part="search" data-krds-state="" :value="query" @input="emit('queryChange',{value:($event.target as HTMLInputElement).value})"/>
 </label>
 <h3 v-if="context.label" data-krds-component="main-menu" data-krds-part="submenu-title" data-krds-state="">{{context.label}}</h3>
 <p v-if="context.label&&context.description" data-krds-component="main-menu" data-krds-part="description" data-krds-state="">{{context.description}}</p>

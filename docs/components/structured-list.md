@@ -41,7 +41,7 @@ title: 'Structured list'
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
 | `items` **필수** | `readonly StructuredListItem[]` | — | 표시할 항목 목록입니다. 항목마다 `title`과 `metadata`(`label`과 `value` 쌍의 배열)가 필요하고, `href`를 주면 제목이 링크가 됩니다. `image`는 미리보기 이미지, `tags`는 태그 목록입니다. |
-| `variant` | `'list' \| 'table'` | `"list"` | `list`는 항목을 목록으로, `table`은 표로 표시합니다. |
+| `variant` | `'list' \| 'table'` | `"list"` | `list`는 항목을 카드 목록으로 표시합니다. `table`은 제목, `metadata`의 각 `label`, 태그를 열로 나눈 표로 표시하고, 화면이 좁으면 표만 가로로 스크롤합니다. |
 | `toolbar` | `readonly {id: string; label: string; disabled?: boolean}[]` | — | 목록 위 도구 막대에 놓을 버튼 목록입니다. `disabled`인 버튼은 누를 수 없습니다. |
 | `selection` | `{ids: readonly string[]; onChange: (detail: {ids: readonly string[]}) => void}` | — | 넘기면 항목마다 선택 체크박스를 표시합니다. `ids`는 현재 선택된 항목이고, 사용자가 체크박스를 바꾸면 `onChange`가 새 `ids` 배열을 받아 불립니다. 받은 값으로 `ids`를 갱신해야 화면에 반영됩니다. |
 | `sort` | `{key: string; direction: 'ascending' \| 'descending'; onChange: (detail: {key: string; direction: 'ascending' \| 'descending'}) => void}` | — | 넘기면 도구 막대에 현재 방향을 보여 주는 정렬 버튼을 표시합니다. `key`와 `direction`은 현재 정렬 상태이고, 버튼을 누르면 `onChange`가 같은 `key`와 반대 방향의 `direction`을 받아 불립니다. 받은 값으로 갱신해야 화면에 반영됩니다. |

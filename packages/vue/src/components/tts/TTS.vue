@@ -2,7 +2,7 @@
 import { computed, onUnmounted } from 'vue';
 import type { TTSContract } from '@unofficial-krds/contracts';
 const p = defineProps<TTSContract>();
-const playLabel = computed(() => `${p.label} ${p.state === 'paused' || p.state === 'error' ? '다시 재생' : '재생'}`);
+const playLabel = computed(() => `${p.label} 재생`);
 const emit = defineEmits<{
     request: [
         detail: {
@@ -29,9 +29,9 @@ onUnmounted(() => {
 <span v-if="iconOnly" aria-hidden="true">Ⅱ</span>
 <template v-else>{{label}} 일시정지</template>
 </button>
-<button type="button" :aria-label="`${label} 중지`" data-krds-part="stop" @click="request('stop')" data-krds-component="tts" data-krds-state="">
+<button type="button" :aria-label="`${label} 정지`" data-krds-part="stop" @click="request('stop')" data-krds-component="tts" data-krds-state="">
 <span v-if="iconOnly" aria-hidden="true">■</span>
-<template v-else>{{label}} 중지</template>
+<template v-else>{{label}} 정지</template>
 </button>
 </template>
 <span data-krds-part="status" role="status" data-krds-state="" data-krds-component="tts">{{state==='unsupported'?'음성 읽기를 지원하지 않습니다.':state==='error'?'읽기에 실패했습니다. 다시 시도하세요.':state==='playing'?'읽는 중':state==='paused'?'일시정지':''}}</span>

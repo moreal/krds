@@ -1,10 +1,9 @@
 <script lang="ts">
 import Button from '@unofficial-krds/svelte/button';
 import Modal from '@unofficial-krds/svelte/modal';
+let open = $state(false);
 </script>
-<Modal title="확인">
-  {#snippet trigger({ open, expanded, controls })}
-    <Button variant="secondary" aria-haspopup="dialog" aria-expanded={expanded} aria-controls={controls} onclick={open}>열기</Button>
-  {/snippet}
-  변경 내용을 확인하세요.
+<Button id="modal-opener" variant="secondary" size="small" aria-haspopup="dialog" aria-expanded={open} onclick={() => open = true}>열기</Button>
+<Modal title="확인" {open} returnFocusId="modal-opener" onOpenChange={(detail) => open = detail.open}>
+  <p>변경 내용을 확인하세요.</p>
 </Modal>

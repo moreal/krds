@@ -85,7 +85,7 @@ for (const engine of ['chromium', 'webkit']) {
       if (evidenceDirectory) await writeFile(join(evidenceDirectory, `${engine}-before.json`), JSON.stringify(before, null, 2));
       assert.equal(before.unregistered, true);
       assert.notEqual(before.triggerDisplay, 'inline-block', 'component CSS must select the raw SSR trigger (not the browser default button box)');
-      assert.equal(before.spinnerDisplay, 'inline-flex', 'component CSS must select the raw SSR state');
+      assert.equal(before.spinnerDisplay, 'flex', 'component CSS must select the raw SSR state (its inline host makes the root a block-level flex box)');
       assert.equal(before.previousState, 'disabled', 'the first page keeps a disabled previous link');
       assert.equal(before.nextState, '');
       assert.equal(before.checked, true);

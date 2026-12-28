@@ -253,7 +253,7 @@ onUnmounted(() => { unsubscribeSpeech(); speechDriver?.dispose(); confirmResolve
 </Carousel>
 <Table v-else-if="componentId==='table'" v-bind="s as Contracts.TableContract" @sort-change="onSort">
 <template v-for="column in s.columns" #[column.id]="{row}">
-<span :style="{whiteSpace:host.layout==='narrow-scroll'?'nowrap':undefined}">{{row.cells[column.id]??'—'}}</span>
+<span :style="{whiteSpace:host.layout==='narrow-scroll'?'nowrap':undefined}">{{row.cells[column.id]??'-'}}</span>
 </template>
 </Table>
 <TextList v-else-if="componentId==='text-list'" v-bind="s as Contracts.TextListContract"/>
@@ -354,7 +354,7 @@ onUnmounted(() => { unsubscribeSpeech(); speechDriver?.dispose(); confirmResolve
 <button v-if="componentId==='visually-hidden'&&host.visibleControlLabel" type="button" :aria-describedby="s.id">{{host.visibleControlLabel}}</button>
 <div v-if="s.descriptionId" :id="s.descriptionId">{{host.descriptionText??host.description??'복잡한 이미지의 상세 설명'}}</div>
 <section data-krds-host="first-added-result" v-if="appended&&s.loadMore?.firstNewItemId" :id="s.loadMore.firstNewItemId" tabindex="-1">새로운 항목</section>
-<Modal :open="menuOpen" title="전체 메뉴" @open-change="menuOpen=$event.open">
+<Modal :open="menuOpen" title="전체메뉴" @open-change="menuOpen=$event.open">
 <MainMenu :items="[{id:'home',label:'홈',href:'/local/home'},{id:'apply',label:'신청',href:'/local/apply'}]"/>
 </Modal>
 <Modal :open="confirmation" :title="host.confirmationDialog?.title??'작성 중인 내용이 있습니다'" :description="host.confirmationDialog?.description??'이전 화면으로 이동하면 입력 내용이 사라질 수 있습니다.'" @open-change="answer(false)">

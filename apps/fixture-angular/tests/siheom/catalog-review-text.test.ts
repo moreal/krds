@@ -12,8 +12,8 @@ test('S8 canceled reset preserves composing drafts; accepted native reset clears
 });
 @Component({standalone:true,imports:[TextInput,Textarea],template:`<krds-text-input id="reject-input" label="반려 이름" value="원래" status="success" (valueChange)="edits.push($event.value)"/><krds-textarea id="reject-area" label="반려 사유" value="원래" (valueChange)="areaEdits.push($event.value)"/>`})
 class RejectedText{readonly edits:string[]=[];readonly areaEdits:string[]=[];}
-test('S8 rejected IME completion plus its trailing input emits one semantic request and exposes noncolor success state',async()=>{
+test('S8 rejected IME completion plus its trailing input emits one semantic request and exposes the success state',async()=>{
  const view=await render(RejectedText);const instance=view.fixture.componentInstance;const fields=screen.getAllByRole('textbox') as (HTMLInputElement|HTMLTextAreaElement)[];
  for(const field of fields){composition(field,'완료');field.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true,data:'완료'}));field.value='완료';field.dispatchEvent(new InputEvent('input',{bubbles:true,data:'료',inputType:'insertText'}));view.fixture.detectChanges();expect(field.value).toBe('원래');}
- expect(instance.edits).toEqual(['완료']);expect(instance.areaEdits).toEqual(['완료']);const root=fields[0].closest('[data-krds-part="root"]')!;expect(root).toHaveAttribute('data-krds-state','success');expect(screen.getByText('확인되었습니다.')).toBeVisible();
+ expect(instance.edits).toEqual(['완료']);expect(instance.areaEdits).toEqual(['완료']);const root=fields[0].closest('[data-krds-part="root"]')!;expect(root).toHaveAttribute('data-krds-state','success');
 });

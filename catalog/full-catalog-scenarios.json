@@ -6448,13 +6448,13 @@
         "localOnly": true,
         "acceptChanges": false,
         "fakeClock": true,
-        "stopIntentLabel": "자동 재생 중지",
+        "stopIntentLabel": "슬라이드 멈춤",
         "trustedActivationRequired": true
       },
       "actions": [
         "Mount committed playing=true/index=0 with no initial inhibition and host declining playing=false",
         "Move pointer onto playback control or Tab into it: actual motion pauses and primary truthfully becomes 재생",
-        "Activate the distinct actual 자동 재생 중지 button by trusted pointer click or keyboard",
+        "Activate the distinct actual 슬라이드 멈춤 button by trusted pointer click or keyboard",
         "Observe one onPlayingChange({playing:false,reason:\"stop\"}) request while committed intent stays true",
         "Leave hover/focus and advance clock; manual-stop latch prevents all advancement despite rejected Stop"
       ],
@@ -6462,7 +6462,7 @@
       "assertions": [
         {
           "kind": "semantic",
-          "condition": "Actual primary label changes to 재생 when hover/focus inhibits; a separate stop-intent control remains explicitly named 자동 재생 중지."
+          "condition": "Actual primary label changes to 재생 when hover/focus inhibits; a separate stop-intent control remains explicitly named 슬라이드 멈춤."
         },
         {
           "kind": "semantic",
@@ -22130,7 +22130,7 @@
         ],
         "currentId": "home",
         "menuAction": {
-          "label": "전체 메뉴"
+          "label": "전체메뉴"
         }
       },
       "host": {
@@ -22374,7 +22374,7 @@
         ],
         "currentId": "home",
         "menuAction": {
-          "label": "전체 메뉴"
+          "label": "전체메뉴"
         }
       },
       "host": {

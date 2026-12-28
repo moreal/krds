@@ -14,11 +14,11 @@
 
 ## 마크업 구조와 순서 {#native-structure-and-mandatory-ordering}
 
-순서는 다음과 같습니다. 섹션 레이블/제목, 선택 설명, 유형·크기·개수 제약, 실제 파일 선택 컨트롤, 선택 드롭 영역, 개수, 파일 레코드(이름/확장자/크기/상태/삭제). 단일 파일은 p로, 다중 파일은 ul/li로 묶습니다. 삭제 버튼은 해당 파일 텍스트로 설명합니다. 긴 파일 이름은 시각적으로 한 줄로 두고 접근 가능한 이름에는 전체를 담습니다.
+순서는 다음과 같습니다. 섹션 레이블/제목, 선택 설명, 유형·크기·개수 제약, 실제 파일 선택 컨트롤, 선택 드롭 영역, 개수, 파일 레코드(이름/확장자/크기/상태/삭제), 저장된 파일(이름/크기/다운로드/바로보기), 전체 파일 삭제. 단일 파일은 p로, 다중 파일은 ul/li로 묶습니다. 삭제 버튼은 해당 파일 텍스트로 설명합니다. 긴 파일 이름은 시각적으로 한 줄로 두고 접근 가능한 이름에는 전체를 담습니다.
 
 ## API와 기본값 {#plain-semantic-api}
 
-**제어 전용 확정 파일 집합**을 씁니다. 필수 `files: readonly FileRecord[]`는 처음에 `[]`로 명시해 전달합니다. defaultFiles나 비제어 기준선(비어 있지 않은/빈)은 없습니다. `FileRecord={id:string,file:File,status:staged|uploading|success|error,progress?:number,error?:string}`는 고유하고 안정적인 ID와 실제 불변 File 핸들을 가집니다. 경로명이나 렌더러·머신 객체는 담지 않습니다. 다른 prop은 multiple=false, accept?, maxFiles?, maxBytes?, disabled=false, name입니다. 보관된 브라우저 File은 의도적으로 지원하는 네이티브 파일 데이터입니다. 콜백은 네이티브 Event 객체를 전달하지 않습니다. 파일 변경·삭제는 호스트가 새 files prop을 줄 때만 일어납니다. 마운트·하이드레이션·prop·리셋·재조정은 사용자 변경 콜백을 내지 않습니다.
+**제어 전용 확정 파일 집합**을 씁니다. 필수 `files: readonly FileRecord[]`는 처음에 `[]`로 명시해 전달합니다. defaultFiles나 비제어 기준선(비어 있지 않은/빈)은 없습니다. `FileRecord={id:string,file:File,status:staged|uploading|success|error,progress?:number,error?:string}`는 고유하고 안정적인 ID와 실제 불변 File 핸들을 가집니다. 경로명이나 렌더러·머신 객체는 담지 않습니다. 다른 prop은 `storedFiles?: readonly StoredFile[]`(`{id,name,size,downloadHref?,viewHref?}`, 서비스에 이미 저장된 파일이며 확정 파일 집합과 제출에는 들어가지 않고 개수와 maxFiles에는 포함), multiple=false, accept?, maxFiles?, maxBytes?, disabled=false, name입니다. 보관된 브라우저 File은 의도적으로 지원하는 네이티브 파일 데이터입니다. 콜백은 네이티브 Event 객체를 전달하지 않습니다. 파일 변경·삭제는 호스트가 새 files prop을 줄 때만 일어납니다. 마운트·하이드레이션·prop·리셋·재조정은 사용자 변경 콜백을 내지 않습니다.
 
 수용된 후보 선택·삭제 요청은 `onFilesChange({value:FileRecord[],reason:picker|drop|remove,addedIds:string[],removedIds:string[]})`만 한 번 호출합니다. 여기에는 **요청된 최종 집합 전체**를 담습니다. 삭제도 같은 이벤트를 쓰며 별도 onRemove 요청은 없습니다. 검증에서 거부된 후보는 별도 `onFilesRejected({rejected:{file,code,message}[]})`로 한 번 보고하고, 연결된 오류를 화면에 표시합니다. 이는 검증 피드백이지 값 변경 알림이 아닙니다. 유효한 후보가 요청 집합을 바꾸지 않으면 onFilesChange를 내지 않습니다. 제어 호스트는 유효한 요청도 거절할 수 있습니다. 이때 표시, 개수, 실제 제출 집합, 보관된 미리보기는 확정된 파일 기준을 유지합니다. 낙관적 삭제·추가가 FormData로 새어 나가서는 안 됩니다.
 
@@ -44,7 +44,7 @@ multiple=true일 때 선택기 선택과 드롭은 유효한 후보를 전달된
 
 ## 파트와 상태 속성 {#stable-parts-and-states}
 
-root, label, description, help, picker, file-input, dropzone, count, list, item, filename, size, status, progress, remove, error; staged,drag-over,uploading,success,error,disabled.
+root, label, description, help, picker, file-input, dropzone, count, list, item, filename, size, status, progress, remove, download, view, remove-all, error; staged,drag-over,uploading,success,error,disabled.
 
 렌더링된 모든 소유 파트는 `data-krds-component="file-upload"`, `data-krds-part` 토큰 하나, 공백으로 구분한 `data-krds-state` 집합을 씁니다. 네이티브/ARIA 상태가 우선합니다. 위 나열은 파트/상태 어휘이며 `packages/contracts/src/full-catalog.ts`에 고정되어 있습니다. 자산 전용 Favicon에는 런타임 파트가 없습니다.
 

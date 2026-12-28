@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sha256 } from '../../tools/docs-previews/contract.mjs';
+import { copyLocalAssets } from '../../tools/docs-previews/local-assets.mjs';
 import { writeArtifactManifest } from '../../tools/docs-previews/manifest.mjs';
 
 const fixture = dirname(fileURLToPath(import.meta.url));
@@ -32,6 +33,7 @@ const capture: Plugin = {
     captured.set(id, { id: id.replaceAll(root + '/', ''), sha256: sha256(code), originals, ...identity(id) });
   },
   writeBundle() {
+    copyLocalAssets({ root, outputDir: resolve(fixture, 'dist/docs-preview') });
     const inputs = [...captured.values()];
     const bindings = definitions.demos.flatMap(d => d.sources.map(s => ({
       componentId: d.componentId, exampleId: d.exampleId,
@@ -43,11 +45,5 @@ const capture: Plugin = {
       modules: { identity: { package: '@unofficial-krds/solid', version: '0.1.0', renderer: '@solidjs/web@2.0.4', compiler: '@solidjs/vite-plugin@3.0.1' }, inputs } });
   },
 };
-const servedAssets: Plugin = {
-  name: 'solid-docs-served-assets',
-  generateBundle() {
-    this.emitFile({ type: 'asset', fileName: 'local-assets/example-landscape.svg', source: readFileSync(resolve(fixture, 'public/local-assets/example-landscape.svg')) });
-  },
-};
 export default defineConfig({ root: resolve(fixture, 'src/docs-preview'), base: '/krds/previews/solid/', publicDir: false,
-  plugins: [capture, servedAssets, solid()], build: { outDir: resolve(fixture, 'dist/docs-preview'), emptyOutDir: true } });
+  plugins: [capture, solid()], build: { outDir: resolve(fixture, 'dist/docs-preview'), emptyOutDir: true } });

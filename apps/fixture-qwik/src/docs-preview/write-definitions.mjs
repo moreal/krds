@@ -23,7 +23,7 @@ function rangeOf(symbol) {
   return { start: startByte, end: startByte + b.length, sha256: createHash('sha256').update(b).digest('hex'), startLine: text.slice(0, start).split('\n').length, endLine: text.slice(0, end).split('\n').length, text: slice };
 }
 const strip = ({ text: _text, ...range }) => range;
-const helpers = [['FormExample', /<FormExample\b/], ['LocalDestinations', /<LocalDestinations\b/]];
+const helpers = [['FormExample', /<FormExample\b/]];
 
 const definitions = JSON.parse(readFileSync(definitionsPath, 'utf8'));
 for (const demo of definitions.demos) {

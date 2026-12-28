@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { Favicon } from '@unofficial-krds/angular/favicon';
-import { localAsset } from './preview-data';
 
 @Component({
   selector: 'docs-favicon-example',
@@ -12,6 +11,6 @@ import { localAsset } from './preview-data';
     <img [src]="light.href" width="48" height="48" alt="로컬 예제 탭 아이콘 미리보기" />`,
 })
 export class FaviconExample {
-  readonly light = { href: localAsset('specimen-icon-light.svg'), type: 'image/svg+xml', sizes: 'any' };
-  readonly dark = { href: localAsset('specimen-icon-dark.svg'), type: 'image/svg+xml', sizes: 'any' };
+  readonly light = { href: '/krds/previews/angular/local-assets/specimen-icon-light.svg', type: 'image/svg+xml', sizes: 'any' };
+  readonly dark = { href: '/krds/previews/angular/local-assets/specimen-icon-dark.svg', type: 'image/svg+xml', sizes: 'any' };
 }

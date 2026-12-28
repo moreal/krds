@@ -96,6 +96,16 @@
         "command": "node tools/yarn.mjs workspace @unofficial-krds/docs test"
       }
     },
+    "docs-preview-test": {
+      "dependsOn": [
+        "build"
+      ],
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node tools/yarn.mjs workspace @unofficial-krds/docs test:previews:parity"
+      },
+      "cache": false
+    },
     "lint": {
       "executor": "nx:run-commands",
       "options": {

@@ -2584,11 +2584,11 @@
         },
         {
           "role": "button",
-          "name": "전체 메뉴"
+          "name": "전체메뉴"
         }
       ],
       "actions": [
-        "Activate actual 전체 메뉴 opener from the initially closed mobile state",
+        "Activate actual 전체메뉴 opener from the initially closed mobile state",
         "Activate the existing parent identified by supplied item ID inside the now open menu",
         "Traverse only visible real links; for drilldown use the actual branch/back controls",
         "Escape closes the accepted layer and restores the usable actual opener"
@@ -2679,11 +2679,11 @@
         },
         {
           "role": "button",
-          "name": "전체 메뉴"
+          "name": "전체메뉴"
         }
       ],
       "actions": [
-        "Activate actual 전체 메뉴 opener from the initially closed mobile state",
+        "Activate actual 전체메뉴 opener from the initially closed mobile state",
         "Activate the existing parent identified by supplied item ID inside the now open menu",
         "Traverse only visible real links; for drilldown use the actual branch/back controls",
         "Escape closes the accepted layer and restores the usable actual opener"
@@ -2786,11 +2786,11 @@
         },
         {
           "role": "button",
-          "name": "전체 메뉴"
+          "name": "전체메뉴"
         }
       ],
       "actions": [
-        "Activate actual 전체 메뉴 opener from the initially closed mobile state",
+        "Activate actual 전체메뉴 opener from the initially closed mobile state",
         "Activate the existing parent identified by supplied item ID inside the now open menu",
         "Traverse only visible real links; for drilldown use the actual branch/back controls",
         "Escape closes the accepted layer and restores the usable actual opener"
@@ -4580,7 +4580,7 @@
       "expected": [
         {
           "role": "navigation",
-          "name": "결과 더보기"
+          "name": "결과 더 보기"
         }
       ],
       "actions": [
@@ -4744,7 +4744,7 @@
       "expected": [
         {
           "role": "navigation",
-          "name": "결과 더보기"
+          "name": "결과 더 보기"
         }
       ],
       "actions": [
@@ -7108,11 +7108,11 @@
       "expected": [
         {
           "role": "button",
-          "name": "재생"
+          "name": "슬라이드 재생"
         },
         {
           "role": "button",
-          "name": "다음 슬라이드"
+          "name": "다음"
         }
       ],
       "actions": [
@@ -7193,11 +7193,11 @@
       "expected": [
         {
           "role": "button",
-          "name": "재생"
+          "name": "슬라이드 재생"
         },
         {
           "role": "button",
-          "name": "다음 슬라이드"
+          "name": "다음"
         }
       ],
       "actions": [
@@ -7278,11 +7278,11 @@
       "expected": [
         {
           "role": "button",
-          "name": "재생"
+          "name": "슬라이드 재생"
         },
         {
           "role": "button",
-          "name": "다음 슬라이드"
+          "name": "다음"
         }
       ],
       "actions": [
@@ -7363,11 +7363,11 @@
       "expected": [
         {
           "role": "button",
-          "name": "정지"
+          "name": "슬라이드 멈춤"
         },
         {
           "role": "button",
-          "name": "다음 슬라이드"
+          "name": "다음"
         }
       ],
       "actions": [
@@ -7448,11 +7448,11 @@
       "expected": [
         {
           "role": "button",
-          "name": "정지"
+          "name": "슬라이드 멈춤"
         },
         {
           "role": "button",
-          "name": "다음 슬라이드"
+          "name": "다음"
         }
       ],
       "actions": [
@@ -7602,11 +7602,11 @@
       "expected": [
         {
           "role": "button",
-          "name": "재생"
+          "name": "슬라이드 재생"
         },
         {
           "role": "button",
-          "name": "다음 슬라이드"
+          "name": "다음"
         }
       ],
       "actions": [
@@ -7687,11 +7687,11 @@
       "expected": [
         {
           "role": "button",
-          "name": "재생"
+          "name": "슬라이드 재생"
         },
         {
           "role": "button",
-          "name": "다음 슬라이드"
+          "name": "다음"
         }
       ],
       "actions": [
@@ -7773,11 +7773,11 @@
       "expected": [
         {
           "role": "button",
-          "name": "정지"
+          "name": "슬라이드 멈춤"
         },
         {
           "role": "button",
-          "name": "다음 슬라이드"
+          "name": "다음"
         }
       ],
       "actions": [
@@ -7859,11 +7859,11 @@
       "expected": [
         {
           "role": "button",
-          "name": "재생"
+          "name": "슬라이드 재생"
         },
         {
           "role": "button",
-          "name": "다음 슬라이드"
+          "name": "다음"
         }
       ],
       "actions": [
@@ -7931,7 +7931,7 @@
         "localOnly": true,
         "acceptChanges": false,
         "fakeClock": true,
-        "stopIntentLabel": "자동 재생 중지",
+        "stopIntentLabel": "슬라이드 멈춤",
         "trustedActivationRequired": true
       },
       "environment": {
@@ -7948,24 +7948,24 @@
       "expected": [
         {
           "role": "button",
-          "name": "정지"
+          "name": "슬라이드 멈춤"
         },
         {
           "role": "button",
-          "name": "다음 슬라이드"
+          "name": "다음"
         }
       ],
       "actions": [
         "Mount committed playing=true/index=0 with no initial inhibition and host declining playing=false",
         "Move pointer onto playback control or Tab into it: actual motion pauses and primary truthfully becomes 재생",
-        "Activate the distinct actual 자동 재생 중지 button by trusted pointer click or keyboard",
+        "Activate the distinct actual 슬라이드 멈춤 button by trusted pointer click or keyboard",
         "Observe one onPlayingChange({playing:false,reason:\"stop\"}) request while committed intent stays true",
         "Leave hover/focus and advance clock; manual-stop latch prevents all advancement despite rejected Stop"
       ],
       "assertions": [
         {
           "kind": "semantic",
-          "condition": "Actual primary label changes to 재생 when hover/focus inhibits; a separate stop-intent control remains explicitly named 자동 재생 중지."
+          "condition": "Actual primary label changes to 재생 when hover/focus inhibits; a separate stop-intent control remains explicitly named 슬라이드 멈춤."
         },
         {
           "kind": "semantic",
@@ -8038,11 +8038,11 @@
       "expected": [
         {
           "role": "button",
-          "name": "정지"
+          "name": "슬라이드 멈춤"
         },
         {
           "role": "button",
-          "name": "다음 슬라이드"
+          "name": "다음"
         }
       ],
       "actions": [
@@ -9538,7 +9538,7 @@
       "expected": [
         {
           "role": "link",
-          "name": "외부 예제 안내 (새 창)"
+          "name": "외부 예제 안내 (새 창 열림)"
         }
       ],
       "actions": [
@@ -13236,7 +13236,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "도움말 닫기"
+          "name": "도움말 접어두기"
         }
       ],
       "actions": [
@@ -13322,7 +13322,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "도움말 닫기"
+          "name": "도움말 접어두기"
         }
       ],
       "actions": [
@@ -13408,7 +13408,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "도움말 닫기"
+          "name": "도움말 접어두기"
         }
       ],
       "actions": [
@@ -13494,7 +13494,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "도움말 닫기"
+          "name": "도움말 접어두기"
         }
       ],
       "actions": [
@@ -13580,7 +13580,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "도움말 닫기"
+          "name": "도움말 접어두기"
         }
       ],
       "actions": [
@@ -13666,7 +13666,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "도움말 닫기"
+          "name": "도움말 접어두기"
         }
       ],
       "actions": [
@@ -13752,7 +13752,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "도움말 닫기"
+          "name": "도움말 접어두기"
         }
       ],
       "actions": [
@@ -13838,7 +13838,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "도움말 닫기"
+          "name": "도움말 접어두기"
         }
       ],
       "actions": [
@@ -13924,7 +13924,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "도움말 닫기"
+          "name": "도움말 접어두기"
         }
       ],
       "actions": [
@@ -14220,7 +14220,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "튜토리얼 열기"
+          "name": "도움말"
         }
       ],
       "actions": [
@@ -14616,7 +14616,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "튜토리얼 열기"
+          "name": "도움말"
         }
       ],
       "actions": [
@@ -15012,7 +15012,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "따라하기 중지"
+          "name": "그만 따라하기"
         }
       ],
       "actions": [
@@ -18299,7 +18299,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "음성 안내 다시 재생"
+          "name": "음성 안내 재생"
         }
       ],
       "actions": [
@@ -19420,7 +19420,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "파일 선택"
+          "name": "파일선택"
         }
       ],
       "actions": [
@@ -19511,7 +19511,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "파일 선택"
+          "name": "파일선택"
         }
       ],
       "actions": [
@@ -19602,7 +19602,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "파일 선택"
+          "name": "파일선택"
         }
       ],
       "actions": [
@@ -19693,7 +19693,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "파일 선택"
+          "name": "파일선택"
         }
       ],
       "actions": [
@@ -19784,7 +19784,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "파일 선택"
+          "name": "파일선택"
         }
       ],
       "actions": [
@@ -19875,7 +19875,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "파일 선택"
+          "name": "파일선택"
         }
       ],
       "actions": [
@@ -19973,7 +19973,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "파일 선택"
+          "name": "파일선택"
         }
       ],
       "actions": [
@@ -20071,7 +20071,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "파일 선택"
+          "name": "파일선택"
         }
       ],
       "actions": [
@@ -20162,7 +20162,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "파일 선택"
+          "name": "파일선택"
         }
       ],
       "actions": [
@@ -20253,7 +20253,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "파일 선택"
+          "name": "파일선택"
         }
       ],
       "actions": [
@@ -20343,7 +20343,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "파일 선택"
+          "name": "파일선택"
         }
       ],
       "actions": [
@@ -20440,7 +20440,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "파일 선택"
+          "name": "파일선택"
         }
       ],
       "actions": [
@@ -20537,7 +20537,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "파일 선택"
+          "name": "파일선택"
         }
       ],
       "actions": [
@@ -20634,7 +20634,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "파일 선택"
+          "name": "파일선택"
         }
       ],
       "actions": [
@@ -20731,7 +20731,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "파일 선택"
+          "name": "파일선택"
         }
       ],
       "actions": [
@@ -20887,7 +20887,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "언어: 한국어"
+          "name": "언어 변경 한국어"
         }
       ],
       "actions": [
@@ -21179,7 +21179,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "화면 크기 기본"
+          "name": "화면크기 기본"
         }
       ],
       "actions": [
@@ -21250,7 +21250,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "화면 크기 기본"
+          "name": "화면크기 기본"
         }
       ],
       "actions": [
@@ -21336,7 +21336,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "화면 크기 기본"
+          "name": "화면크기 기본"
         }
       ],
       "actions": [
@@ -21422,7 +21422,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "화면 크기 기본"
+          "name": "화면크기 기본"
         }
       ],
       "actions": [
@@ -21508,7 +21508,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "화면 크기 기본"
+          "name": "화면크기 기본"
         }
       ],
       "actions": [
@@ -21594,7 +21594,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "화면 크기 기본"
+          "name": "화면크기 기본"
         }
       ],
       "actions": [
@@ -21680,7 +21680,7 @@
       "expected": [
         {
           "role": "button",
-          "name": "화면 크기 기본"
+          "name": "화면크기 기본"
         }
       ],
       "actions": [
@@ -26564,7 +26564,7 @@
         ],
         "currentId": "home",
         "menuAction": {
-          "label": "전체 메뉴"
+          "label": "전체메뉴"
         }
       },
       "host": {

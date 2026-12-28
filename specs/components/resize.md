@@ -14,7 +14,7 @@
 
 ## 마크업 구조와 순서 {#native-structure-and-mandatory-ordering}
 
-이름 있는 화면 크기 컨트롤입니다. 설명 레이블이 있는 옵션과 현재 선택 값을 보여 줍니다. 공식 예시는 90%,100%,110%,130%,150%이며 옵션은 5개 이하입니다. 텍스트 레이블이 크기 아이콘/숫자와 함께 표시됩니다.
+이름 있는 화면 크기 컨트롤입니다. 목록 끝에는 구분선과 함께 100% 단계로 돌아가는 초기화 버튼이 있습니다(공식 키트 `resize.html`). 설명 레이블이 있는 옵션과 현재 선택 값을 보여 줍니다. 공식 예시는 90%,100%,110%,130%,150%이며 옵션은 5개 이하입니다. 텍스트 레이블이 크기 아이콘/숫자와 함께 표시됩니다.
 
 ## API와 기본값 {#plain-semantic-api}
 
@@ -40,7 +40,7 @@
 
 ## 파트와 상태 속성 {#stable-parts-and-states}
 
-root, trigger, current, list, option, scale-icon; open,closed,selected.
+root, trigger, current, list, option, scale-icon, footer, reset; open,closed,selected.
 
 렌더링되는 모든 소유 파트는 `data-krds-component="resize"`, 하나의 `data-krds-part` 토큰, 공백으로 구분한 `data-krds-state` 집합을 사용합니다. 네이티브/ARIA 상태가 기준입니다. 위 나열은 파트/상태 어휘이며 `packages/contracts/src/full-catalog.ts`에 고정되어 있습니다. 자산 전용 Favicon에는 런타임 파트가 없습니다.
 

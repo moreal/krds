@@ -158,7 +158,7 @@ const observers={
     const root=catalogRoot(page,'structured-list');await expect(root).toHaveCount(1);
     await expect(root.locator('[data-krds-part="item"]')).toHaveCount(s.items.length);
     expect(await root.evaluate(node => node.matches('ul,ol,table') || Boolean(node.querySelector('ul,ol,table')))).toBe(true);
-    for(const item of s.items){const link=root.getByRole('link',{name:item.title,exact:true});await anchor(link,item.href);for(const metadata of item.metadata)await expect(root).toContainText(metadata.value??'—');}
+    for(const item of s.items){const link=root.getByRole('link',{name:item.title,exact:true});await anchor(link,item.href);for(const metadata of item.metadata)await expect(root).toContainText(metadata.value??'-');}
     expect(await root.evaluate(node=>[...node.querySelectorAll('[data-krds-part="item"]')].every(item=>{const content=item.querySelector('[data-krds-part="content"]');return [...item.querySelectorAll('[data-krds-part="actions"]')].every(actions=>content&&(content.compareDocumentPosition(actions)&4));}))).toBe(true);await quiet(driver);
   },
   async 'critical-alert'(page,driver,{initialState:s}) {
@@ -183,10 +183,10 @@ const observers={
   },
   async carousel(page,driver,{initialState:s}) {
     const root=catalogRoot(page,'carousel');await expect(root).toHaveCount(1);
-    const next=role(page,'button','다음 슬라이드');await native(next,'button');await next.focus();
-    await visibleAfterClockAction(page,driver,role(page,'button','재생'));const before=await root.locator('[data-krds-part="slide"]').evaluateAll(nodes=>nodes.filter(node=>!node.hidden&&node.getAttribute('aria-hidden')!=='true').map(node=>node.textContent));expect(before).toHaveLength(1);
+    const next=role(page,'button','다음');await native(next,'button');await next.focus();
+    await visibleAfterClockAction(page,driver,role(page,'button','슬라이드 재생'));const before=await root.locator('[data-krds-part="slide"]').evaluateAll(nodes=>nodes.filter(node=>!node.hidden&&node.getAttribute('aria-hidden')!=='true').map(node=>node.textContent));expect(before).toHaveLength(1);
     await page.clock.fastForward((s.intervalMs??6000)*2);expect(await root.locator('[data-krds-part="slide"]').evaluateAll(nodes=>nodes.filter(node=>!node.hidden&&node.getAttribute('aria-hidden')!=='true').map(node=>node.textContent))).toEqual(before);
-    await page.keyboard.press('Tab');await page.clock.fastForward((s.intervalMs??6000)*2);await expect(role(page,'button','재생')).toBeVisible();
+    await page.keyboard.press('Tab');await page.clock.fastForward((s.intervalMs??6000)*2);await expect(role(page,'button','슬라이드 재생')).toBeVisible();
     await quiet(driver);
     await next.click();await visibleAfterClockAction(page,driver,page.getByText(s.items[1].content,{exact:true}));await expect(page.getByText(s.items[0].content,{exact:true})).toBeHidden();
     expect(await root.locator('[data-krds-part="slide"]').evaluateAll(nodes=>nodes.every(node=>node.hidden||node.getAttribute('aria-hidden')!=='true'||[...node.querySelectorAll('a,button,input')].every(control=>control.tabIndex<0)))).toBe(true);
@@ -195,7 +195,7 @@ const observers={
   async table(page,driver,{initialState:s}) {
     const table=role(page,'table',s.caption);await native(table,'table');await expect(table.locator(':scope > caption')).toHaveText(s.caption);await expect(table.locator(':scope > thead > tr > th')).toHaveCount(s.columns.length);await expect(table.locator(':scope > tbody > tr')).toHaveCount(s.rows.length);
     for(const column of s.columns)await expect(table.getByRole('columnheader',{name:column.label,exact:true})).toHaveAttribute('scope','col');
-    for(let index=0;index<s.rows.length;index++)for(let column=0;column<s.columns.length;column++)await expect(table.locator('tbody > tr').nth(index).locator(':scope > td').nth(column)).toHaveText(String(s.rows[index].cells[s.columns[column].id]??'—'));
+    for(let index=0;index<s.rows.length;index++)for(let column=0;column<s.columns.length;column++)await expect(table.locator('tbody > tr').nth(index).locator(':scope > td').nth(column)).toHaveText(String(s.rows[index].cells[s.columns[column].id]??'-'));
     await expect(table.getByRole('button')).toHaveCount(0);await quiet(driver);
   },
   async 'text-list'(page,driver,{initialState:s}) {
@@ -224,15 +224,15 @@ const observers={
   async 'step-indicator'(page,driver,{initialState:s}) {const root=catalogRoot(page,'step-indicator');const list=await ownedList(page,'step-indicator','ol');await expect(list.locator(':scope > li')).toHaveCount(s.steps.length);for(const step of s.steps){const item=root.getByRole('listitem').filter({hasText:step.label});await expect(item).toHaveCount(1);if(step.status==='current')await expect(item).toHaveAttribute('aria-current','step');if(step.status==='complete')await expect(item).toContainText('완료');}await quiet(driver);},
   async spinner(page,driver,{initialState:s}) {const progress=role(page,'progressbar',s.label);await expect(progress).toHaveAttribute('aria-valuemin','0');await expect(progress).toHaveAttribute('aria-valuemax','100');await expect(progress).toHaveAttribute('aria-valuenow',String(s.value));await driver.setState({value:70});await expect(progress).toHaveAttribute('aria-valuenow','70');await quiet(driver);},
   async 'help-panel'(page,driver,{initialState:s}) {
-    const root=catalogRoot(page,'help-panel');await expect(root).toBeVisible();await expect(role(page,'button','도움말 닫기')).toBeVisible();await expect(root).toContainText('도움말');
+    const root=catalogRoot(page,'help-panel');await expect(root).toBeVisible();await expect(role(page,'button','도움말 접어두기')).toBeVisible();await expect(root).toContainText('도움말');
     const topic=role(page,'button',s.topics[0].title);await topic.click();await expect(root).toContainText(s.topics[0].content);await expect(await panelPresentation(page,'help-panel')).toBeFocused();await nextEvent(driver,'topicChange',{id:s.topics[0].id});
   },
   async 'tutorial-panel'(page,driver,{initialState:s}) {
     const root=catalogRoot(page,'tutorial-panel');await expect(root).toBeVisible();
     const before=await page.evaluate(()=>window.__KRDS_FIXTURE__.getState());
-    const help=role(page,'tab','도움말');await help.click();await expect(help).toHaveAttribute('aria-selected','true');
-    const tutorial=role(page,'tab','튜토리얼');await tutorial.click();await expect(tutorial).toHaveAttribute('aria-selected','true');
-    await role(page,'button','튜토리얼 닫기').click();await expect(await panelPresentation(page,'tutorial-panel')).toBeHidden();await role(page,'button','튜토리얼 열기').click();await expect(root).toBeVisible();
+    const help=role(page,'tab','도움');await help.click();await expect(help).toHaveAttribute('aria-selected','true');
+    const tutorial=role(page,'tab','따라하기');await tutorial.click();await expect(tutorial).toHaveAttribute('aria-selected','true');
+    await role(page,'button','도움말 접어두기').click();await expect(await panelPresentation(page,'tutorial-panel')).toBeHidden();await role(page,'button','도움말').click();await expect(root).toBeVisible();
     const after=await page.evaluate(()=>window.__KRDS_FIXTURE__.getState());expect(after.activeTaskId).toBe(before.activeTaskId??s.activeTaskId);expect(after.activeStepId).toBe(before.activeStepId??s.activeStepId);
     await expect(root).toContainText(s.tasks[0].steps.find(step=>step.id===s.activeStepId)?.title??s.tasks[0].title);
   },
@@ -255,7 +255,7 @@ const observers={
   async tts(page,driver,{initialState:s}) {
     const play=role(page,'button',`${s.label??'음성 안내'} 재생`);await native(play,'button');await play.click();const detail={action:'play',summary:s.summary,locale:s.locale};await nextEvent(driver,'request',detail);
     const effect=page.locator('[data-krds-host="speech-state"]');await expect(effect).toContainText('playing');await expect(page.locator('[data-krds-host="speech-summary"]')).toHaveText(s.summary);
-    const pause=role(page,'button',`${s.label??'음성 안내'} 일시정지`);await expect(pause).toBeVisible();await pause.click();await expect(effect).toContainText('paused');await role(page,'button',`${s.label??'음성 안내'} 중지`).click();await expect(effect).toContainText('idle');
+    const pause=role(page,'button',`${s.label??'음성 안내'} 일시정지`);await expect(pause).toBeVisible();await pause.click();await expect(effect).toContainText('paused');await role(page,'button',`${s.label??'음성 안내'} 정지`).click();await expect(effect).toContainText('idle');
     await eventList(driver,[{name:'request',detail},{name:'request',detail:{...detail,action:'pause'}},{name:'request',detail:{...detail,action:'stop'}}]);
   },
   async textarea(page,driver,{initialState:s}) {
@@ -269,7 +269,7 @@ const observers={
   },
   async 'file-upload'(page,driver,{initialState:s,host}) {
     const input=part(page,'file-upload','file-input');await native(input,'input');await expect(input).toHaveAttribute('type','file');await expect(input).toHaveAttribute('accept',s.accept);
-    const picker=page.getByRole('button',{name:/^파일 선택(?:\s|$)/});await native(picker,'button');
+    const picker=page.getByRole('button',{name:/^파일선택(?:\s|$)/});await native(picker,'button');
     const material=host.fileFixtures[0];const bytes=Buffer.from(material.contents);await input.setInputFiles({name:material.name,mimeType:material.type,buffer:bytes});
     await expect(part(page,'file-upload','list')).toContainText(material.name);
     const selected=await driver.readEvents();expect(selected).toHaveLength(1);expect(selected[0].name).toBe('filesChange');expect(selected[0].detail).toMatchObject({reason:'picker',addedIds:[expect.any(String)],removedIds:[]});expect(selected[0].detail.value).toHaveLength(1);
@@ -289,8 +289,8 @@ const observers={
   },
   async resize(page,driver,{initialState:s}) {
     const content=page.locator('[data-krds-host="resize-content"]');await expect(content).toBeVisible();const before=await content.evaluate(node=>parseFloat(getComputedStyle(node).fontSize));
-    const trigger=role(page,'button','화면 크기 기본');await native(trigger,'button');await trigger.click();const choice=s.levels.at(-1);const option=role(page,'button',choice.label);await option.click();
-    await expect.poll(()=>content.evaluate(node=>parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThan(before);const after=await content.evaluate(node=>parseFloat(getComputedStyle(node).fontSize));expect(after/before).toBeCloseTo(choice.percent/100,2);await expect(role(page,'button',`화면 크기 ${choice.label}`)).toBeFocused();
+    const trigger=role(page,'button','화면크기 기본');await native(trigger,'button');await trigger.click();const choice=s.levels.at(-1);const option=role(page,'button',choice.label);await option.click();
+    await expect.poll(()=>content.evaluate(node=>parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThan(before);const after=await content.evaluate(node=>parseFloat(getComputedStyle(node).fontSize));expect(after/before).toBeCloseTo(choice.percent/100,2);await expect(role(page,'button',`화면크기 ${choice.label}`)).toBeFocused();
     expect((await driver.readEvents()).filter(event=>event.name==='valueChange')).toEqual([{name:'valueChange',detail:{value:choice.id}}]);
   },
   async 'accessible-media'(page,driver,{initialState:s}) {

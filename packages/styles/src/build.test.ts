@@ -200,9 +200,9 @@ test('tutorial panel root is viewport-bounded with an inner scrolling region and
   assert.equal(region['overflow-y'], 'auto');
   assert.equal(region['overscroll-behavior'], 'contain');
   assert.match(region.flex, /^1 1 /u);
-  assert.equal(region.background, 'var(--krds-tutorial-panel-scroll-covers), var(--krds-tutorial-panel-scroll-shadows)', 'scroll shadows show that more content is available');
-  assert.match(region['--krds-tutorial-panel-scroll-covers'] ?? '', /^(?=.*local)(?!.*scroll)/u);
-  assert.match(region['--krds-tutorial-panel-scroll-shadows'] ?? '', /^(?=.*scroll)(?!.*local)/u);
+  assert.equal(region.background, 'var(--unofficial-krds-tutorial-panel-scroll-covers), var(--unofficial-krds-tutorial-panel-scroll-shadows)', 'scroll shadows show that more content is available');
+  assert.match(region['--unofficial-krds-tutorial-panel-scroll-covers'] ?? '', /^(?=.*local)(?!.*scroll)/u);
+  assert.match(region['--unofficial-krds-tutorial-panel-scroll-shadows'] ?? '', /^(?=.*scroll)(?!.*local)/u);
   const fixedRows = decls(`${rootSel} > :is([data-krds-part="header"], [data-krds-part="tabs"], [data-krds-part="stop"])`);
   assert.equal(fixedRows.flex, 'none');
   assert.match(css, /@media \(max-height: 36rem\)\s*\{[^@]*\[data-krds-part="stop"\]\s*\{[^}]*position: sticky; inset-block-end: 0/u, 'short viewports keep the stop control reachable');

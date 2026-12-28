@@ -8,7 +8,7 @@
       "status": "playable",
       "acceptanceId": "accessible-media-default",
       "classification": "static",
-      "minHeight": 320,
+      "minHeight": 259,
       "layout": "inline",
       "sources": [
         {
@@ -18,11 +18,11 @@
           "symbolOrBranch": "AccessibleMediaExample",
           "ranges": [
             {
-              "start": 24307,
-              "end": 24629,
-              "sha256": "cb7e4b327eaf888ad7d8628147bab693dc91a83c7615c3d535a1ac8a0e29b33a",
-              "startLine": 291,
-              "endLine": 291
+              "start": 20162,
+              "end": 20524,
+              "sha256": "9e91a887b866d502a23b40902573a3fbb32aae3e37aeb732567551979b6adf06",
+              "startLine": 257,
+              "endLine": 257
             }
           ]
         },
@@ -39,7 +39,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -53,7 +53,7 @@
       "status": "playable",
       "acceptanceId": "accordion-default",
       "classification": "interactive",
-      "minHeight": 280,
+      "minHeight": 277,
       "layout": "inline",
       "sources": [
         {
@@ -63,11 +63,11 @@
           "symbolOrBranch": "AccordionExample",
           "ranges": [
             {
-              "start": 14787,
-              "end": 15085,
+              "start": 11546,
+              "end": 11844,
               "sha256": "ee8e1088fa0399740d24e853fdca6727a68c1916e2ae94f4de931288b0f20cb6",
-              "startLine": 187,
-              "endLine": 187
+              "startLine": 153,
+              "endLine": 153
             }
           ]
         },
@@ -84,7 +84,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -98,7 +98,7 @@
       "status": "playable",
       "acceptanceId": "back-button-default",
       "classification": "interactive",
-      "minHeight": 240,
+      "minHeight": 247,
       "layout": "inline",
       "sources": [
         {
@@ -108,11 +108,11 @@
           "symbolOrBranch": "BackButtonExample",
           "ranges": [
             {
-              "start": 24871,
-              "end": 25210,
-              "sha256": "bf44b015329cf9c9b2f9cc95c4ab6ee68bb166a72c81f01adc0f1a80b6e7c203",
-              "startLine": 295,
-              "endLine": 298
+              "start": 20770,
+              "end": 21039,
+              "sha256": "c2fc11d6b5b2096919ab29d4f328ef4e6c3d8623fbfab8b45d8f516d0446f3b9",
+              "startLine": 261,
+              "endLine": 264
             }
           ]
         },
@@ -129,7 +129,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -143,7 +143,7 @@
       "status": "playable",
       "acceptanceId": "badge-default",
       "classification": "static",
-      "minHeight": 257,
+      "minHeight": 240,
       "layout": "inline",
       "sources": [
         {
@@ -153,11 +153,11 @@
           "symbolOrBranch": "BadgeExample",
           "ranges": [
             {
-              "start": 14619,
-              "end": 14785,
-              "sha256": "380cf99f0b11aefebab1482df2b3048ef6fab20582e0a32ee887727e355c692d",
-              "startLine": 185,
-              "endLine": 185
+              "start": 11430,
+              "end": 11544,
+              "sha256": "7bce6305845dc2384979bbac7f4d9e0082b63957b93cc5b66bf981f49434e3c4",
+              "startLine": 151,
+              "endLine": 151
             }
           ]
         },
@@ -174,7 +174,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -198,11 +198,11 @@
           "symbolOrBranch": "BottomSheetExample",
           "ranges": [
             {
-              "start": 25212,
-              "end": 26069,
-              "sha256": "46fba06c03789b2532dd6aee8702074e2fd8522cf1f3768277305fea21ee4e1b",
-              "startLine": 300,
-              "endLine": 310
+              "start": 21041,
+              "end": 21924,
+              "sha256": "48ef0e1b3c8b4dd8e096c26fe434e548a93deca8f8a91360a34eea83ef813993",
+              "startLine": 266,
+              "endLine": 276
             }
           ]
         },
@@ -219,7 +219,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -243,18 +243,11 @@
           "symbolOrBranch": "BreadcrumbExample",
           "ranges": [
             {
-              "start": 10709,
-              "end": 11031,
-              "sha256": "35fc4b83c7029d6f4ed3234bc111fa3b4290e658dfb4d503ad95e6e7b77596d5",
-              "startLine": 136,
-              "endLine": 139
-            },
-            {
-              "start": 1320,
-              "end": 1623,
-              "sha256": "0ef746c3484ca513a6de93e97b049b42c399567f5638ccfa0ef956323a65c12f",
-              "startLine": 17,
-              "endLine": 17
+              "start": 8796,
+              "end": 9069,
+              "sha256": "d9ec0cf3f49e71f4ff4e732cce0fabc24c960ec73c0f52b2c69805fc676678c4",
+              "startLine": 121,
+              "endLine": 123
             }
           ]
         },
@@ -271,7 +264,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -295,11 +288,11 @@
           "symbolOrBranch": "ButtonExample",
           "ranges": [
             {
-              "start": 2438,
-              "end": 2708,
-              "sha256": "ab81908feb44c1959efdf6157981069a0d97e8b0b898a45b43023894635e8a70",
-              "startLine": 34,
-              "endLine": 37
+              "start": 1427,
+              "end": 1725,
+              "sha256": "7264574049212a4925bc5ff94d45e5b311b5efd354317aaeffc2a13bea59cf23",
+              "startLine": 24,
+              "endLine": 27
             }
           ]
         },
@@ -316,7 +309,52 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "button",
+      "exampleId": "secondary",
+      "status": "playable",
+      "acceptanceId": "button-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/examples.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "SecondaryButtonExample",
+          "ranges": [
+            {
+              "start": 1727,
+              "end": 1980,
+              "sha256": "9de5d42d8f9d4cf3f6237c449a4d31a46cc1ae47081651372623f60ebdf08454",
+              "startLine": 29,
+              "endLine": 32
+            }
+          ]
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -340,11 +378,11 @@
           "symbolOrBranch": "CalendarExample",
           "ranges": [
             {
-              "start": 5065,
-              "end": 5433,
-              "sha256": "0c9d744298d9cc531828ef39ad55085149d90206d15cd7a1f7cb59ea2baefe90",
-              "startLine": 70,
-              "endLine": 73
+              "start": 4133,
+              "end": 4447,
+              "sha256": "d95590c3d57df3d0746c4639f12e5c33469cb4b4898bd78b8331bd8fbdb76349",
+              "startLine": 65,
+              "endLine": 68
             }
           ]
         },
@@ -361,7 +399,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -385,11 +423,11 @@
           "symbolOrBranch": "CarouselExample",
           "ranges": [
             {
-              "start": 15477,
-              "end": 16032,
-              "sha256": "c486c4f01513d3278fd5e2351aaf0c53e4879f21a6fa4f70239adf1455a896e1",
-              "startLine": 195,
-              "endLine": 198
+              "start": 12252,
+              "end": 12784,
+              "sha256": "322435528fbb8a57211045d1f173151ba69bc700c3ab5f17c195b0d5990f5fb4",
+              "startLine": 160,
+              "endLine": 163
             }
           ]
         },
@@ -406,7 +444,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -420,7 +458,7 @@
       "status": "playable",
       "acceptanceId": "checkbox-default",
       "classification": "interactive",
-      "minHeight": 258,
+      "minHeight": 240,
       "layout": "inline",
       "sources": [
         {
@@ -430,18 +468,18 @@
           "symbolOrBranch": "CheckboxExample",
           "ranges": [
             {
-              "start": 3508,
-              "end": 3699,
-              "sha256": "32750a7ba4d9b7e1c39b85bcf631a17637d80ae4370ba1079a38099fbdbe250b",
-              "startLine": 53,
-              "endLine": 53
+              "start": 2826,
+              "end": 2972,
+              "sha256": "5500d6158b85b1b0fc386000bb20d99963f418d26202025df1613d5bf9f76790",
+              "startLine": 48,
+              "endLine": 48
             },
             {
-              "start": 1720,
-              "end": 2436,
-              "sha256": "b6743d9e27ffffaaf5fab780794baa54318dc8f4725fbb730daa287f1dd80f17",
-              "startLine": 20,
-              "endLine": 32
+              "start": 825,
+              "end": 1425,
+              "sha256": "931c3e2cee9045bbc060ba0e7cda9b127b5e0e407fc0f2563b0b6f21e52130dc",
+              "startLine": 11,
+              "endLine": 22
             }
           ]
         },
@@ -458,7 +496,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -482,11 +520,11 @@
           "symbolOrBranch": "CoachMarkExample",
           "ranges": [
             {
-              "start": 21549,
-              "end": 22531,
-              "sha256": "3587a3ea49c516d0a97969d07e87d37d34ff9fb3dfe317256384a9e1d280fccc",
-              "startLine": 255,
-              "endLine": 266
+              "start": 17705,
+              "end": 18532,
+              "sha256": "fe5b53c6cbc3beaf1c59678b2865c5c5b05fa089416e6af2bbb8429f243e734c",
+              "startLine": 220,
+              "endLine": 232
             }
           ]
         },
@@ -503,7 +541,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -517,7 +555,7 @@
       "status": "playable",
       "acceptanceId": "contextual-help-default",
       "classification": "interactive",
-      "minHeight": 320,
+      "minHeight": 240,
       "layout": "inline",
       "sources": [
         {
@@ -527,11 +565,11 @@
           "symbolOrBranch": "ContextualHelpExample",
           "ranges": [
             {
-              "start": 21278,
-              "end": 21547,
-              "sha256": "393d7262011d74062387e771e56e5f445793d3cd34fbfed6f565a960f3412221",
-              "startLine": 253,
-              "endLine": 253
+              "start": 17454,
+              "end": 17703,
+              "sha256": "b5103045833aee4e7bbb2d9d2f87ad92df0671e242eff704f79ee36dc9d2dd0c",
+              "startLine": 218,
+              "endLine": 218
             }
           ]
         },
@@ -548,7 +586,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -562,7 +600,7 @@
       "status": "playable",
       "acceptanceId": "critical-alert-default",
       "classification": "interactive",
-      "minHeight": 280,
+      "minHeight": 240,
       "layout": "inline",
       "sources": [
         {
@@ -572,18 +610,11 @@
           "symbolOrBranch": "CriticalAlertExample",
           "ranges": [
             {
-              "start": 14073,
-              "end": 14415,
-              "sha256": "30846083e76541229c6432f146f0e076a462b696215c11c42afafc435f6d2f3d",
-              "startLine": 178,
-              "endLine": 181
-            },
-            {
-              "start": 1320,
-              "end": 1623,
-              "sha256": "0ef746c3484ca513a6de93e97b049b42c399567f5638ccfa0ef956323a65c12f",
-              "startLine": 17,
-              "endLine": 17
+              "start": 10958,
+              "end": 11253,
+              "sha256": "820dd7c8654471550c23fa3ea08e905ec21ca355452a53c2b5259ee581a4deb6",
+              "startLine": 145,
+              "endLine": 147
             }
           ]
         },
@@ -600,7 +631,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -614,7 +645,7 @@
       "status": "playable",
       "acceptanceId": "date-input-default",
       "classification": "interactive",
-      "minHeight": 520,
+      "minHeight": 272,
       "layout": "inline",
       "sources": [
         {
@@ -624,11 +655,11 @@
           "symbolOrBranch": "DateInputExample",
           "ranges": [
             {
-              "start": 4676,
-              "end": 5063,
-              "sha256": "fae95a71cb5129f01a73ace470d95be1ed9fb4a7f875b9a8a67d86ccc32049d5",
-              "startLine": 65,
-              "endLine": 68
+              "start": 3806,
+              "end": 4131,
+              "sha256": "ffa9cb2a100f113ca1f04a5d0f68208e0f93084375e087358debb396c08539b0",
+              "startLine": 60,
+              "endLine": 63
             }
           ]
         },
@@ -645,7 +676,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -669,11 +700,11 @@
           "symbolOrBranch": "DisclosureExample",
           "ranges": [
             {
-              "start": 14417,
-              "end": 14617,
-              "sha256": "66005b3b32bb48536b257f25ba98b1ed0da7bd3420f2b60be3bb9b961a3f2bc1",
-              "startLine": 183,
-              "endLine": 183
+              "start": 11255,
+              "end": 11428,
+              "sha256": "0c3443a8351a53ce49261811a377fe7c77619b6c621531f81a08e3f5b21e5881",
+              "startLine": 149,
+              "endLine": 149
             }
           ]
         },
@@ -690,7 +721,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -704,7 +735,7 @@
       "status": "playable",
       "acceptanceId": "fab-default",
       "classification": "interactive",
-      "minHeight": 256,
+      "minHeight": 240,
       "layout": "inline",
       "sources": [
         {
@@ -714,11 +745,11 @@
           "symbolOrBranch": "FABExample",
           "ranges": [
             {
-              "start": 17165,
-              "end": 17404,
-              "sha256": "8ae52351454ca1f67d3fd4e9bfb289dee2c102e7ce5ffcee6110aab4bc24124e",
-              "startLine": 212,
-              "endLine": 215
+              "start": 13989,
+              "end": 14205,
+              "sha256": "df2235f94ccca6e4350b81f65988f471edd86736309056f5a483cab783ea3e19",
+              "startLine": 177,
+              "endLine": 180
             }
           ]
         },
@@ -735,7 +766,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -749,7 +780,7 @@
       "status": "playable",
       "acceptanceId": "favicon-default",
       "classification": "static",
-      "minHeight": 257,
+      "minHeight": 240,
       "layout": "inline",
       "sources": [
         {
@@ -759,11 +790,11 @@
           "symbolOrBranch": "FaviconExample",
           "ranges": [
             {
-              "start": 16557,
-              "end": 16959,
-              "sha256": "248652acf8820f8ff39aa950abe897d133bdacef0803ce13bbc6f0632e981545",
-              "startLine": 204,
-              "endLine": 208
+              "start": 13309,
+              "end": 13832,
+              "sha256": "e9cd95a5dcf5b48f926dedbc06307f505bb2d928b9ceaa7cf10437eda98bdea4",
+              "startLine": 169,
+              "endLine": 173
             }
           ]
         },
@@ -780,7 +811,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -794,7 +825,7 @@
       "status": "playable",
       "acceptanceId": "file-upload-default",
       "classification": "interactive",
-      "minHeight": 631,
+      "minHeight": 559,
       "layout": "inline",
       "sources": [
         {
@@ -804,11 +835,11 @@
           "symbolOrBranch": "FileUploadExample",
           "ranges": [
             {
-              "start": 6317,
-              "end": 7544,
-              "sha256": "48012ad85d87ccacd672b72be37f877734280dbe7f84e707490be4a068ca48a1",
-              "startLine": 89,
-              "endLine": 100
+              "start": 5254,
+              "end": 5789,
+              "sha256": "08a6b0fced86a6a4c329a5337766298c9976a97d46d94772ea83b566a4f58b9c",
+              "startLine": 82,
+              "endLine": 88
             }
           ]
         },
@@ -825,7 +856,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -839,7 +870,7 @@
       "status": "playable",
       "acceptanceId": "footer-default",
       "classification": "static",
-      "minHeight": 420,
+      "minHeight": 388,
       "layout": "inline",
       "sources": [
         {
@@ -849,18 +880,11 @@
           "symbolOrBranch": "FooterExample",
           "ranges": [
             {
-              "start": 9332,
-              "end": 9981,
-              "sha256": "9c841b813ba7383619078b74e67f49031ca23208aaab0670d9ad2169cb86513a",
-              "startLine": 120,
-              "endLine": 123
-            },
-            {
-              "start": 1320,
-              "end": 1623,
-              "sha256": "0ef746c3484ca513a6de93e97b049b42c399567f5638ccfa0ef956323a65c12f",
-              "startLine": 17,
-              "endLine": 17
+              "start": 7589,
+              "end": 8225,
+              "sha256": "1d309f8cbf379b66caab1f936792e70152c6888633b74120acd44086d8400ad6",
+              "startLine": 107,
+              "endLine": 109
             }
           ]
         },
@@ -877,7 +901,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -891,7 +915,7 @@
       "status": "playable",
       "acceptanceId": "header-default",
       "classification": "interactive",
-      "minHeight": 1131,
+      "minHeight": 1200,
       "layout": "inline",
       "sources": [
         {
@@ -901,18 +925,11 @@
           "symbolOrBranch": "HeaderExample",
           "ranges": [
             {
-              "start": 8381,
-              "end": 9330,
-              "sha256": "125fa29f6a91956b11787895ff4ab22b8d5ef9b9f8ed3331bd07e55eac10ac5f",
-              "startLine": 113,
-              "endLine": 118
-            },
-            {
-              "start": 1320,
-              "end": 1623,
-              "sha256": "0ef746c3484ca513a6de93e97b049b42c399567f5638ccfa0ef956323a65c12f",
-              "startLine": 17,
-              "endLine": 17
+              "start": 6666,
+              "end": 7587,
+              "sha256": "565fa5edabcfd2e41a47f12dda0ab8980cd90cb837566c0066909d00e921e8c2",
+              "startLine": 101,
+              "endLine": 105
             }
           ]
         },
@@ -929,7 +946,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -953,18 +970,11 @@
           "symbolOrBranch": "HelpPanelExample",
           "ranges": [
             {
-              "start": 18583,
-              "end": 19211,
-              "sha256": "ac37411c5066dde2769937248c04bc964c665a36b9ae7f74527300e9e8e500cd",
-              "startLine": 229,
-              "endLine": 233
-            },
-            {
-              "start": 1320,
-              "end": 1623,
-              "sha256": "0ef746c3484ca513a6de93e97b049b42c399567f5638ccfa0ef956323a65c12f",
-              "startLine": 17,
-              "endLine": 17
+              "start": 15460,
+              "end": 15828,
+              "sha256": "5967504a621106ed599fca740b8911c851d5d1cec8ce228fac1b595b9450f105",
+              "startLine": 196,
+              "endLine": 196
             }
           ]
         },
@@ -981,7 +991,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -995,7 +1005,7 @@
       "status": "playable",
       "acceptanceId": "identifier-default",
       "classification": "static",
-      "minHeight": 257,
+      "minHeight": 240,
       "layout": "inline",
       "sources": [
         {
@@ -1005,11 +1015,11 @@
           "symbolOrBranch": "IdentifierExample",
           "ranges": [
             {
-              "start": 8203,
-              "end": 8379,
+              "start": 6488,
+              "end": 6664,
               "sha256": "92a1b7737840e5669d32dc80f033aa2c099a660f5a43ff8879d0e662936c616f",
-              "startLine": 111,
-              "endLine": 111
+              "startLine": 99,
+              "endLine": 99
             }
           ]
         },
@@ -1026,7 +1036,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1040,7 +1050,7 @@
       "status": "playable",
       "acceptanceId": "image-default",
       "classification": "static",
-      "minHeight": 859,
+      "minHeight": 875,
       "layout": "inline",
       "sources": [
         {
@@ -1050,11 +1060,11 @@
           "symbolOrBranch": "ImageExample",
           "ranges": [
             {
-              "start": 15184,
-              "end": 15475,
-              "sha256": "14bda631b4928578c8b773e21f050e6c1e4f71cfcd0f304575ffafa39ef772de",
-              "startLine": 190,
-              "endLine": 193
+              "start": 11846,
+              "end": 12250,
+              "sha256": "bd2a42558a960f98d0211ebef02be600e7da3d112b12dff2a84fa075aec6ee62",
+              "startLine": 155,
+              "endLine": 158
             }
           ]
         },
@@ -1071,7 +1081,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1085,7 +1095,7 @@
       "status": "playable",
       "acceptanceId": "in-page-navigation-default",
       "classification": "interactive",
-      "minHeight": 1107,
+      "minHeight": 1200,
       "layout": "inline",
       "sources": [
         {
@@ -1095,11 +1105,11 @@
           "symbolOrBranch": "InPageNavigationExample",
           "ranges": [
             {
-              "start": 11840,
-              "end": 12592,
-              "sha256": "500b10887ceef3368dbaaaf3933b8ff27995220f3f54f71bb685a60ca2b63087",
-              "startLine": 152,
-              "endLine": 161
+              "start": 9499,
+              "end": 10271,
+              "sha256": "eac1a52f6c4bd78478f5abfee217a64588671236a1ba065fda4d61dbe95b44d6",
+              "startLine": 127,
+              "endLine": 136
             }
           ]
         },
@@ -1116,7 +1126,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1130,7 +1140,7 @@
       "status": "playable",
       "acceptanceId": "language-switcher-default",
       "classification": "interactive",
-      "minHeight": 280,
+      "minHeight": 247,
       "layout": "inline",
       "sources": [
         {
@@ -1140,11 +1150,11 @@
           "symbolOrBranch": "LanguageSwitcherExample",
           "ranges": [
             {
-              "start": 23374,
-              "end": 23912,
-              "sha256": "27e4c55f0ac7ff7dee89ae0d2d46c0003b490d642423c95ea15a04cb8d0f809f",
-              "startLine": 278,
-              "endLine": 284
+              "start": 19306,
+              "end": 19824,
+              "sha256": "d9a95128c3783d0961cbc47a75f0a13db98828970696e74ba4273b0a6c0a1f17",
+              "startLine": 244,
+              "endLine": 250
             }
           ]
         },
@@ -1161,7 +1171,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1185,18 +1195,11 @@
           "symbolOrBranch": "LinkExample",
           "ranges": [
             {
-              "start": 16961,
-              "end": 17163,
-              "sha256": "6b4b960cc0d529b0fc93eddaa8b6ac906926be5550cf44959d2eb53bb4f039df",
-              "startLine": 210,
-              "endLine": 210
-            },
-            {
-              "start": 1320,
-              "end": 1623,
-              "sha256": "0ef746c3484ca513a6de93e97b049b42c399567f5638ccfa0ef956323a65c12f",
-              "startLine": 17,
-              "endLine": 17
+              "start": 13834,
+              "end": 13987,
+              "sha256": "7feacf176235b1d0398f9939e6037712cf0766e5f3a0b400832ea13a945abc9d",
+              "startLine": 175,
+              "endLine": 175
             }
           ]
         },
@@ -1213,7 +1216,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1237,18 +1240,11 @@
           "symbolOrBranch": "MainMenuExample",
           "ranges": [
             {
-              "start": 10393,
-              "end": 10707,
-              "sha256": "dcc488ab8765221bc68a95d664750d83339087ba2b1038bc6a97126f98374721",
-              "startLine": 131,
-              "endLine": 134
-            },
-            {
-              "start": 1320,
-              "end": 1623,
-              "sha256": "0ef746c3484ca513a6de93e97b049b42c399567f5638ccfa0ef956323a65c12f",
-              "startLine": 17,
-              "endLine": 17
+              "start": 8587,
+              "end": 8794,
+              "sha256": "efab880d7dd9ed3229d32ccd578e26baf51ad27107d5231bf8da0e6881220146",
+              "startLine": 117,
+              "endLine": 119
             }
           ]
         },
@@ -1265,7 +1261,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1279,7 +1275,7 @@
       "status": "playable",
       "acceptanceId": "masthead-default",
       "classification": "static",
-      "minHeight": 280,
+      "minHeight": 261,
       "layout": "inline",
       "sources": [
         {
@@ -1289,11 +1285,11 @@
           "symbolOrBranch": "MastheadExample",
           "ranges": [
             {
-              "start": 7546,
-              "end": 7950,
+              "start": 5791,
+              "end": 6195,
               "sha256": "8f97ee97040e7ab8d3c7e778eca757868e6bc7c5e2f8db3a2299c4992b5bbfbf",
-              "startLine": 102,
-              "endLine": 107
+              "startLine": 90,
+              "endLine": 95
             }
           ]
         },
@@ -1310,7 +1306,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1334,11 +1330,11 @@
           "symbolOrBranch": "ModalExample",
           "ranges": [
             {
-              "start": 5435,
-              "end": 6071,
-              "sha256": "3cd87efa46174eab67b8c54656c926749fa77a0c0eeac50e0459e1d002edb5d4",
-              "startLine": 75,
-              "endLine": 85
+              "start": 4449,
+              "end": 4898,
+              "sha256": "0d51efbde4c813699a6a9c14d0bc45d24a8cbd5da03c722e475f6e0c2cc06084",
+              "startLine": 70,
+              "endLine": 76
             }
           ]
         },
@@ -1355,7 +1351,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1369,7 +1365,7 @@
       "status": "playable",
       "acceptanceId": "native-select-default",
       "classification": "interactive",
-      "minHeight": 314,
+      "minHeight": 242,
       "layout": "inline",
       "sources": [
         {
@@ -1379,18 +1375,18 @@
           "symbolOrBranch": "NativeSelectExample",
           "ranges": [
             {
-              "start": 3271,
-              "end": 3506,
+              "start": 2589,
+              "end": 2824,
               "sha256": "19a848334b96bca0eee4e05e6835fc71ab914287e335cb6f831b354e40f282df",
-              "startLine": 49,
-              "endLine": 51
+              "startLine": 44,
+              "endLine": 46
             },
             {
-              "start": 1720,
-              "end": 2436,
-              "sha256": "b6743d9e27ffffaaf5fab780794baa54318dc8f4725fbb730daa287f1dd80f17",
-              "startLine": 20,
-              "endLine": 32
+              "start": 825,
+              "end": 1425,
+              "sha256": "931c3e2cee9045bbc060ba0e7cda9b127b5e0e407fc0f2563b0b6f21e52130dc",
+              "startLine": 11,
+              "endLine": 22
             }
           ]
         },
@@ -1407,7 +1403,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1421,7 +1417,7 @@
       "status": "playable",
       "acceptanceId": "pagination-default",
       "classification": "interactive",
-      "minHeight": 280,
+      "minHeight": 240,
       "layout": "inline",
       "sources": [
         {
@@ -1431,11 +1427,11 @@
           "symbolOrBranch": "PaginationExample",
           "ranges": [
             {
-              "start": 12594,
-              "end": 13013,
-              "sha256": "4cf2bf61fe5523234fc41bbff060904015f1c5a4d37674914859d671054e0335",
-              "startLine": 163,
-              "endLine": 166
+              "start": 10273,
+              "end": 10568,
+              "sha256": "5787a86b762f81b9190f8524ebde79cdd76f9dde69a3c15256b84daad67af2d2",
+              "startLine": 138,
+              "endLine": 141
             }
           ]
         },
@@ -1452,7 +1448,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1466,7 +1462,7 @@
       "status": "playable",
       "acceptanceId": "quantity-toggle-default",
       "classification": "interactive",
-      "minHeight": 314,
+      "minHeight": 242,
       "layout": "inline",
       "sources": [
         {
@@ -1476,18 +1472,18 @@
           "symbolOrBranch": "QuantityToggleExample",
           "ranges": [
             {
-              "start": 4482,
-              "end": 4674,
+              "start": 3612,
+              "end": 3804,
               "sha256": "2f7494257f7d85d22f539598289fefb88b8daec5c3801736983ea63351756bc5",
-              "startLine": 63,
-              "endLine": 63
+              "startLine": 58,
+              "endLine": 58
             },
             {
-              "start": 1720,
-              "end": 2436,
-              "sha256": "b6743d9e27ffffaaf5fab780794baa54318dc8f4725fbb730daa287f1dd80f17",
-              "startLine": 20,
-              "endLine": 32
+              "start": 825,
+              "end": 1425,
+              "sha256": "931c3e2cee9045bbc060ba0e7cda9b127b5e0e407fc0f2563b0b6f21e52130dc",
+              "startLine": 11,
+              "endLine": 22
             }
           ]
         },
@@ -1504,7 +1500,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1518,7 +1514,7 @@
       "status": "playable",
       "acceptanceId": "radio-group-default",
       "classification": "interactive",
-      "minHeight": 378,
+      "minHeight": 306,
       "layout": "inline",
       "sources": [
         {
@@ -1528,18 +1524,18 @@
           "symbolOrBranch": "RadioGroupExample",
           "ranges": [
             {
-              "start": 3701,
-              "end": 4025,
+              "start": 2974,
+              "end": 3298,
               "sha256": "155ed06ccdbe53e531cf77fcae1493acafe13adf9c21773ddd8fc563756d10f9",
-              "startLine": 55,
-              "endLine": 57
+              "startLine": 50,
+              "endLine": 52
             },
             {
-              "start": 1720,
-              "end": 2436,
-              "sha256": "b6743d9e27ffffaaf5fab780794baa54318dc8f4725fbb730daa287f1dd80f17",
-              "startLine": 20,
-              "endLine": 32
+              "start": 825,
+              "end": 1425,
+              "sha256": "931c3e2cee9045bbc060ba0e7cda9b127b5e0e407fc0f2563b0b6f21e52130dc",
+              "startLine": 11,
+              "endLine": 22
             }
           ]
         },
@@ -1556,7 +1552,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1570,7 +1566,7 @@
       "status": "playable",
       "acceptanceId": "range-slider-default",
       "classification": "interactive",
-      "minHeight": 409,
+      "minHeight": 321,
       "layout": "inline",
       "sources": [
         {
@@ -1580,18 +1576,18 @@
           "symbolOrBranch": "RangeSliderExample",
           "ranges": [
             {
-              "start": 4305,
-              "end": 4480,
+              "start": 3435,
+              "end": 3610,
               "sha256": "7f2320404d5d5c007935672512010f23a38e36ae35326fa3c9b315ee72aac393",
-              "startLine": 61,
-              "endLine": 61
+              "startLine": 56,
+              "endLine": 56
             },
             {
-              "start": 1720,
-              "end": 2436,
-              "sha256": "b6743d9e27ffffaaf5fab780794baa54318dc8f4725fbb730daa287f1dd80f17",
-              "startLine": 20,
-              "endLine": 32
+              "start": 825,
+              "end": 1425,
+              "sha256": "931c3e2cee9045bbc060ba0e7cda9b127b5e0e407fc0f2563b0b6f21e52130dc",
+              "startLine": 11,
+              "endLine": 22
             }
           ]
         },
@@ -1608,7 +1604,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1622,7 +1618,7 @@
       "status": "playable",
       "acceptanceId": "resize-default",
       "classification": "interactive",
-      "minHeight": 320,
+      "minHeight": 240,
       "layout": "inline",
       "sources": [
         {
@@ -1632,11 +1628,11 @@
           "symbolOrBranch": "ResizeExample",
           "ranges": [
             {
-              "start": 23914,
-              "end": 24305,
-              "sha256": "87b1905545fbf6c5bd8fe2d80f7c395c0355f953eec156f98835557372827b79",
-              "startLine": 286,
-              "endLine": 289
+              "start": 19826,
+              "end": 20160,
+              "sha256": "bbe3f0db9f4aa76103e61c0ab86e4aaeaf929f8d298e4b7f6d7a10118063a479",
+              "startLine": 252,
+              "endLine": 255
             }
           ]
         },
@@ -1653,7 +1649,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1667,7 +1663,7 @@
       "status": "playable",
       "acceptanceId": "side-navigation-default",
       "classification": "interactive",
-      "minHeight": 493,
+      "minHeight": 451,
       "layout": "inline",
       "sources": [
         {
@@ -1677,18 +1673,11 @@
           "symbolOrBranch": "SideNavigationExample",
           "ranges": [
             {
-              "start": 11033,
-              "end": 11838,
-              "sha256": "5c94d57f0cc67ab61e81f5b48c5bd58da456bedf1480b79addc5b1039e251645",
-              "startLine": 141,
-              "endLine": 150
-            },
-            {
-              "start": 1320,
-              "end": 1623,
-              "sha256": "0ef746c3484ca513a6de93e97b049b42c399567f5638ccfa0ef956323a65c12f",
-              "startLine": 17,
-              "endLine": 17
+              "start": 9071,
+              "end": 9497,
+              "sha256": "a997d738dd7c622885a3cd6b5867a9821bc584e93c811b33f45dd89d58716320",
+              "startLine": 125,
+              "endLine": 125
             }
           ]
         },
@@ -1705,7 +1694,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1719,7 +1708,7 @@
       "status": "playable",
       "acceptanceId": "skip-link-default",
       "classification": "interactive",
-      "minHeight": 268,
+      "minHeight": 300,
       "layout": "inline",
       "sources": [
         {
@@ -1729,11 +1718,11 @@
           "symbolOrBranch": "SkipLinkExample",
           "ranges": [
             {
-              "start": 9983,
-              "end": 10391,
-              "sha256": "b86f664ed14d3cff55a6f0145a30bff85f2f6acc25cc9d692f6273c1cad60850",
-              "startLine": 125,
-              "endLine": 129
+              "start": 8227,
+              "end": 8585,
+              "sha256": "e80e3d204c674c4f8d43e0072a596c0a9682dc7111281f4d5dbd706076a71c1a",
+              "startLine": 111,
+              "endLine": 115
             }
           ]
         },
@@ -1750,7 +1739,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1764,7 +1753,7 @@
       "status": "playable",
       "acceptanceId": "snackbar-default",
       "classification": "interactive",
-      "minHeight": 280,
+      "minHeight": 240,
       "layout": "inline",
       "sources": [
         {
@@ -1774,11 +1763,11 @@
           "symbolOrBranch": "SnackbarExample",
           "ranges": [
             {
-              "start": 26695,
-              "end": 27581,
-              "sha256": "299495f5d8fa8138a66fa62ed6411c035c22f4f6347c079f6737ba9358007e1e",
-              "startLine": 322,
-              "endLine": 330
+              "start": 22533,
+              "end": 23335,
+              "sha256": "68db1346021fc6301d045d2dc922f3ca8ab88e98d393c5d63929af170e384cee",
+              "startLine": 288,
+              "endLine": 296
             }
           ]
         },
@@ -1795,7 +1784,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1809,7 +1798,7 @@
       "status": "playable",
       "acceptanceId": "spinner-default",
       "classification": "static",
-      "minHeight": 280,
+      "minHeight": 240,
       "layout": "inline",
       "sources": [
         {
@@ -1819,11 +1808,11 @@
           "symbolOrBranch": "SpinnerExample",
           "ranges": [
             {
-              "start": 18142,
-              "end": 18581,
-              "sha256": "0f02e0bb9c0a1c9f8c58bf0644f0c4bb1bcc2ef0b61e60fefb778c964ed4c167",
-              "startLine": 224,
-              "endLine": 227
+              "start": 15032,
+              "end": 15458,
+              "sha256": "cd5bc41bc325553cd789f2ded644fd58616daddc5bf2553f5c94942eb6db425c",
+              "startLine": 191,
+              "endLine": 194
             }
           ]
         },
@@ -1840,7 +1829,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1864,11 +1853,11 @@
           "symbolOrBranch": "StepIndicatorExample",
           "ranges": [
             {
-              "start": 17873,
-              "end": 18140,
+              "start": 14763,
+              "end": 15030,
               "sha256": "e6a899e6758a21192c01e42cd95f29d85ae18c27486d3b923679b228f721711b",
-              "startLine": 222,
-              "endLine": 222
+              "startLine": 189,
+              "endLine": 189
             }
           ]
         },
@@ -1885,7 +1874,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1899,7 +1888,7 @@
       "status": "playable",
       "acceptanceId": "structured-list-default",
       "classification": "static",
-      "minHeight": 470,
+      "minHeight": 347,
       "layout": "inline",
       "sources": [
         {
@@ -1909,18 +1898,11 @@
           "symbolOrBranch": "StructuredListExample",
           "ranges": [
             {
-              "start": 13015,
-              "end": 14071,
-              "sha256": "48d16dc6dfff0e77d869171981279aedb8df257bdaf48220678d64121b6b7cd8",
-              "startLine": 168,
-              "endLine": 176
-            },
-            {
-              "start": 1320,
-              "end": 1623,
-              "sha256": "0ef746c3484ca513a6de93e97b049b42c399567f5638ccfa0ef956323a65c12f",
-              "startLine": 17,
-              "endLine": 17
+              "start": 10570,
+              "end": 10956,
+              "sha256": "c62858611814dca797dca0bf17867fb63d06aeed172abe215f967804d88d5a13",
+              "startLine": 143,
+              "endLine": 143
             }
           ]
         },
@@ -1937,7 +1919,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -1951,7 +1933,7 @@
       "status": "playable",
       "acceptanceId": "switch-default",
       "classification": "interactive",
-      "minHeight": 307,
+      "minHeight": 240,
       "layout": "inline",
       "sources": [
         {
@@ -1961,18 +1943,18 @@
           "symbolOrBranch": "SwitchExample",
           "ranges": [
             {
-              "start": 4027,
-              "end": 4303,
-              "sha256": "1ddb486c955a0e9fcc85ddf8d4f54635c001dffba8d1b64b1fa849c766dc19b6",
-              "startLine": 59,
-              "endLine": 59
+              "start": 3300,
+              "end": 3433,
+              "sha256": "843130f8bec397ba2fe6e6bb924fe06f516af0acaf35f54c439561003b6314be",
+              "startLine": 54,
+              "endLine": 54
             },
             {
-              "start": 1720,
-              "end": 2436,
-              "sha256": "b6743d9e27ffffaaf5fab780794baa54318dc8f4725fbb730daa287f1dd80f17",
-              "startLine": 20,
-              "endLine": 32
+              "start": 825,
+              "end": 1425,
+              "sha256": "931c3e2cee9045bbc060ba0e7cda9b127b5e0e407fc0f2563b0b6f21e52130dc",
+              "startLine": 11,
+              "endLine": 22
             }
           ]
         },
@@ -1989,7 +1971,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2003,7 +1985,7 @@
       "status": "playable",
       "acceptanceId": "tab-bar-default",
       "classification": "interactive",
-      "minHeight": 966,
+      "minHeight": 240,
       "layout": "inline",
       "sources": [
         {
@@ -2013,18 +1995,11 @@
           "symbolOrBranch": "TabBarExample",
           "ranges": [
             {
-              "start": 27583,
-              "end": 28080,
-              "sha256": "43e0dd809dfeab09bc2a918f9737455a8f75c049cdddf3b3297f351ab2334d24",
-              "startLine": 332,
-              "endLine": 336
-            },
-            {
-              "start": 1320,
-              "end": 1623,
-              "sha256": "0ef746c3484ca513a6de93e97b049b42c399567f5638ccfa0ef956323a65c12f",
-              "startLine": 17,
-              "endLine": 17
+              "start": 23337,
+              "end": 23639,
+              "sha256": "e1c62c31ec4996dc1484ef7b344c0701baeed3449b8d2143abff84ae0c0b3562",
+              "startLine": 298,
+              "endLine": 298
             }
           ]
         },
@@ -2041,7 +2016,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2065,11 +2040,11 @@
           "symbolOrBranch": "TableExample",
           "ranges": [
             {
-              "start": 16034,
-              "end": 16372,
+              "start": 12786,
+              "end": 13124,
               "sha256": "63f78a0e3ace0a8fc11f31b6d85e92954cab8825b7b20d2e5e945dcb39557a53",
-              "startLine": 200,
-              "endLine": 200
+              "startLine": 165,
+              "endLine": 165
             }
           ]
         },
@@ -2086,7 +2061,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2110,11 +2085,11 @@
           "symbolOrBranch": "TabsExample",
           "ranges": [
             {
-              "start": 6073,
-              "end": 6315,
-              "sha256": "217fc4d824e5f62c35147622ee1311c1c0dfe4841c25ed42b16d068ddcab2d42",
-              "startLine": 87,
-              "endLine": 87
+              "start": 4900,
+              "end": 5108,
+              "sha256": "add493378ae3dd66e05fd6b82d211199215d0868c6b3f6b1199a2cadb7331d4c",
+              "startLine": 78,
+              "endLine": 78
             }
           ]
         },
@@ -2131,7 +2106,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2155,11 +2130,11 @@
           "symbolOrBranch": "TagExample",
           "ranges": [
             {
-              "start": 17406,
-              "end": 17871,
-              "sha256": "f80ba5afbc0f38268a793bffd2c44b973a1189fb5257358b4a566ddea5a261da",
-              "startLine": 217,
-              "endLine": 220
+              "start": 14376,
+              "end": 14761,
+              "sha256": "399d4520f1cb3eabfbfee1c87ee2782ce2026932983fbe33fc3459f272fc713e",
+              "startLine": 184,
+              "endLine": 187
             }
           ]
         },
@@ -2176,7 +2151,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2190,7 +2165,7 @@
       "status": "playable",
       "acceptanceId": "text-input-default",
       "classification": "interactive",
-      "minHeight": 348,
+      "minHeight": 333,
       "layout": "inline",
       "sources": [
         {
@@ -2200,18 +2175,18 @@
           "symbolOrBranch": "TextInputExample",
           "ranges": [
             {
-              "start": 2710,
-              "end": 3027,
-              "sha256": "4e40d040173ddfa7103420afb59c1c163fd637dc560f4f1f03d8e2fbcff18005",
-              "startLine": 39,
-              "endLine": 42
+              "start": 1982,
+              "end": 2452,
+              "sha256": "7f9df47fe2f66b5588d4ca42b0b1def37aa45ecb812d1737892a5c3da2bfa9ca",
+              "startLine": 34,
+              "endLine": 40
             },
             {
-              "start": 1720,
-              "end": 2436,
-              "sha256": "b6743d9e27ffffaaf5fab780794baa54318dc8f4725fbb730daa287f1dd80f17",
-              "startLine": 20,
-              "endLine": 32
+              "start": 825,
+              "end": 1425,
+              "sha256": "931c3e2cee9045bbc060ba0e7cda9b127b5e0e407fc0f2563b0b6f21e52130dc",
+              "startLine": 11,
+              "endLine": 22
             }
           ]
         },
@@ -2228,7 +2203,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2252,11 +2227,11 @@
           "symbolOrBranch": "TextListExample",
           "ranges": [
             {
-              "start": 16374,
-              "end": 16555,
+              "start": 13126,
+              "end": 13307,
               "sha256": "9c846d75486cf146f8820700309905ffd88a4aa4702017337fdf5d1c2f0e940f",
-              "startLine": 202,
-              "endLine": 202
+              "startLine": 167,
+              "endLine": 167
             }
           ]
         },
@@ -2273,7 +2248,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2287,7 +2262,7 @@
       "status": "playable",
       "acceptanceId": "textarea-default",
       "classification": "interactive",
-      "minHeight": 500,
+      "minHeight": 385,
       "layout": "inline",
       "sources": [
         {
@@ -2297,18 +2272,18 @@
           "symbolOrBranch": "TextareaExample",
           "ranges": [
             {
-              "start": 3029,
-              "end": 3269,
-              "sha256": "7e1e5c04aea19531a8f2918fe28479be326cdb90e19a35c1cfdefacb38688567",
-              "startLine": 44,
-              "endLine": 47
+              "start": 2454,
+              "end": 2587,
+              "sha256": "00d5869095df2c9dd8f0054a01cbc57396f5eae4088ac460a6497a3056480ace",
+              "startLine": 42,
+              "endLine": 42
             },
             {
-              "start": 1720,
-              "end": 2436,
-              "sha256": "b6743d9e27ffffaaf5fab780794baa54318dc8f4725fbb730daa287f1dd80f17",
-              "startLine": 20,
-              "endLine": 32
+              "start": 825,
+              "end": 1425,
+              "sha256": "931c3e2cee9045bbc060ba0e7cda9b127b5e0e407fc0f2563b0b6f21e52130dc",
+              "startLine": 11,
+              "endLine": 22
             }
           ]
         },
@@ -2325,7 +2300,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2339,7 +2314,7 @@
       "status": "playable",
       "acceptanceId": "toast-default",
       "classification": "interactive",
-      "minHeight": 280,
+      "minHeight": 240,
       "layout": "inline",
       "sources": [
         {
@@ -2349,11 +2324,11 @@
           "symbolOrBranch": "ToastExample",
           "ranges": [
             {
-              "start": 26071,
-              "end": 26693,
-              "sha256": "02f9baa0c7b17ebe0e388a80134f05604387b79ac7831212e1436c6c211aab06",
-              "startLine": 312,
-              "endLine": 320
+              "start": 21926,
+              "end": 22531,
+              "sha256": "af8fe98408a78a697bba7d3edac05d39249e5342e47ba57cb1b4931f4c1ba36c",
+              "startLine": 278,
+              "endLine": 286
             }
           ]
         },
@@ -2370,7 +2345,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2384,7 +2359,7 @@
       "status": "playable",
       "acceptanceId": "tooltip-default",
       "classification": "interactive",
-      "minHeight": 280,
+      "minHeight": 240,
       "layout": "inline",
       "sources": [
         {
@@ -2394,11 +2369,11 @@
           "symbolOrBranch": "TooltipExample",
           "ranges": [
             {
-              "start": 22533,
-              "end": 22780,
-              "sha256": "325adb636632a74053bc844f42b878124c907754f47d614b4be5353ade0b8d75",
-              "startLine": 268,
-              "endLine": 268
+              "start": 18534,
+              "end": 18761,
+              "sha256": "8e7fc0e61a5ee0ca88428cb31cd307372c746a42f62e86a4057efab5d901d58c",
+              "startLine": 234,
+              "endLine": 234
             }
           ]
         },
@@ -2415,7 +2390,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2429,7 +2404,7 @@
       "status": "playable",
       "acceptanceId": "tts-default",
       "classification": "interactive",
-      "minHeight": 257,
+      "minHeight": 240,
       "layout": "inline",
       "sources": [
         {
@@ -2439,11 +2414,11 @@
           "symbolOrBranch": "TTSExample",
           "ranges": [
             {
-              "start": 22782,
-              "end": 23372,
-              "sha256": "51d734eb6dd265eb86f49fc7815767dff8495eea92c817af9e546f9099010ce2",
-              "startLine": 270,
-              "endLine": 276
+              "start": 18763,
+              "end": 19304,
+              "sha256": "f653c1788119cd9b935f52f2317e6e9c09711534ba9ec24fb0cc08c6ef332cc9",
+              "startLine": 236,
+              "endLine": 242
             }
           ]
         },
@@ -2460,7 +2435,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2484,11 +2459,11 @@
           "symbolOrBranch": "TutorialPanelExample",
           "ranges": [
             {
-              "start": 19213,
-              "end": 21276,
-              "sha256": "ed55b235d98555ff311dd59ffdb0495e68a2e67b01f50593f6052093c052d66b",
-              "startLine": 235,
-              "endLine": 251
+              "start": 15830,
+              "end": 17452,
+              "sha256": "bac008229e4f46971b2ed18dccda5c75e38eff2905cf65d9ca877215b191a5de",
+              "startLine": 198,
+              "endLine": 216
             }
           ]
         },
@@ -2505,7 +2480,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"
@@ -2529,11 +2504,11 @@
           "symbolOrBranch": "VisuallyHiddenExample",
           "ranges": [
             {
-              "start": 24631,
-              "end": 24869,
-              "sha256": "2f2a448ce7fe75280c2372b80b7b9ed83ee15d2c7d29553fb7eefe151d889dae",
-              "startLine": 293,
-              "endLine": 293
+              "start": 20526,
+              "end": 20768,
+              "sha256": "e3e754fadffa891de4bab256ebd6945d53874bde9e5f5f90847191340970ffc1",
+              "startLine": 259,
+              "endLine": 259
             }
           ]
         },
@@ -2550,7 +2525,7 @@
           "symbolOrBranch": "render"
         },
         {
-          "path": "apps/fixture-qwik/src/docs-preview/preview.css",
+          "path": "tools/docs-previews/preview.css",
           "role": "style",
           "language": "css",
           "symbolOrBranch": "preview layout"

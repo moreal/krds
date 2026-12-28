@@ -374,6 +374,10 @@
       "reason": "Prop combinations rejected by type (2026-12-28): the example drops selectedIds from static tags."
     },
     {
+      "sourcePath": "apps/fixture-vue/src/CatalogExamples.vue",
+      "reason": "KRDS definition first (2026-12-28): the menu dialog title is 전체메뉴 and an empty table cell shows -, as KRDS writes them."
+    },
+    {
       "sourcePath": "apps/fixture-vue/src/ConsumerExample.vue",
       "reason": "Prop combinations rejected by type (2026-12-28): the example holds the single-date state as string | null instead of the DateValue union, because a range value no longer fits a single-date input."
     },

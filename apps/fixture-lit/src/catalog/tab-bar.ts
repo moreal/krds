@@ -46,7 +46,7 @@ class TabBarFixture extends LitElement {
         @locale-request=${(event: CustomEvent) => this.local.accept('locale-request', event.detail)}
         @stop=${(event: CustomEvent) => this.local.accept('stop', event.detail)}
         @return-request=${(event: CustomEvent) => this.local.accept('return-request', event.detail)}
-      ></krds-tab-bar><section style="min-block-size:140vh;padding-block-end:8rem"><h2>페이지 본문</h2><p>하단 메뉴 위에서도 모든 본문 작업을 사용할 수 있습니다.</p><button data-krds-host="last-content-action" type="button" style="margin-block-start:100vh">마지막 본문 작업</button></section><krds-modal .open=${!!s.menuOpen} .title=${'전체 메뉴'} .body=${html`<krds-main-menu .items=${s.items} .embedded=${true} label="전체 메뉴"></krds-main-menu>`} @open-change=${(event: CustomEvent) => { this.local.state = { ...this.local.state, menuOpen: event.detail.open }; this.requestUpdate(); }}></krds-modal>
+      ></krds-tab-bar><section style="min-block-size:140vh;padding-block-end:8rem"><h2>페이지 본문</h2><p>하단 메뉴 위에서도 모든 본문 작업을 사용할 수 있습니다.</p><button data-krds-host="last-content-action" type="button" style="margin-block-start:100vh">마지막 본문 작업</button></section><krds-modal .open=${!!s.menuOpen} .title=${'전체메뉴'} .body=${html`<krds-main-menu .items=${s.items} .embedded=${true} label="전체메뉴"></krds-main-menu>`} @open-change=${(event: CustomEvent) => { this.local.state = { ...this.local.state, menuOpen: event.detail.open }; this.requestUpdate(); }}></krds-modal>
       ${this.local.configurationError ? html`<p data-krds-host="configuration-error" role="alert">${this.local.configurationError}</p>` : ''}<button data-krds-host="outside-action" type="button">다른 작업</button><p role="status" data-krds-host="result" aria-label="로컬 작업 결과">${this.local.result}</p>
     </main>`;
     }

@@ -1,6 +1,7 @@
-import { html } from 'lit';
+import { css, html } from 'lit';
 import { KrdsElement } from '../base.js';
 export class Badge extends KrdsElement {
+    static override styles = [...KrdsElement.styles, css`:host{display:inline-flex}`];
     static override properties = { appearance: { type: String }, tone: { type: String }, size: { type: String }, numeric: { type: Boolean } };
     declare appearance: string;
     declare tone: string;

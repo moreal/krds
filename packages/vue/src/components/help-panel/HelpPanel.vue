@@ -73,7 +73,7 @@ function back() {
 </script>
 <template>
 <div data-krds-host-shell="help-panel" :data-krds-state="state.value.value?'open':'closed'" :data-krds-mode="mode??'help'">
-<button ref="opener" :id="openerId??`${id}-opener`" v-if="!hideOpener" type="button" data-krds-part="opener" :aria-expanded="state.value.value" :aria-controls="id" @click="state.request(true)" data-krds-component="help-panel" data-krds-state="">도움말 열기</button>
+<button ref="opener" :id="openerId??`${id}-opener`" v-if="!hideOpener" type="button" data-krds-part="opener" :aria-expanded="state.value.value" :aria-controls="id" @click="state.request(true)" data-krds-component="help-panel" data-krds-state="">도움말</button>
 <template v-if="!hideTopicTriggers">
 <button v-for="item in topics" :key="item.id" type="button" data-krds-part="topic-trigger" data-krds-state="" @click="choose(item.id,$event)" data-krds-component="help-panel">{{item.title}} 도움말</button>
 </template>
@@ -83,7 +83,7 @@ function back() {
 <div data-krds-part="header" data-krds-component="help-panel" data-krds-state="">
 <h2 :id="`${id}-title`" data-krds-part="title" data-krds-component="help-panel" data-krds-state="">도움말</h2>
 <slot name="tabs"/>
-<button type="button" data-krds-part="close" @click="state.request(false)" data-krds-component="help-panel" data-krds-state="">도움말 닫기</button>
+<button type="button" data-krds-part="close" @click="state.request(false)" data-krds-component="help-panel" data-krds-state="">도움말 접어두기</button>
 </div>
 <div data-krds-part="body" data-krds-state="" data-krds-component="help-panel">
 <article v-if="topic">
@@ -91,10 +91,10 @@ function back() {
 <p>{{topic.content}}</p>
 <ul data-krds-part="related" data-krds-component="help-panel" data-krds-state="">
 <li v-for="link in topic.relatedLinks" :key="link.href">
-<a :href="link.href" target="_blank" rel="noopener noreferrer">{{link.label}} (새 창)</a>
+<a :href="link.href" target="_blank" rel="noopener noreferrer">{{link.label}} (새 창 열림)</a>
 </li>
 </ul>
-<button type="button" @click="back">목록으로</button>
+<button type="button" @click="back">이전으로 돌아가기</button>
 </article>
 <ul v-else>
 <li v-for="item in topics" :key="item.id">

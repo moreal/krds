@@ -18,6 +18,12 @@ export const preventCalendarNavigation = sync$((event: KeyboardEvent) => {
     if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'].includes(event.key))
         event.preventDefault();
 });
+export const preventCalendarSwitchKeys = sync$((event: KeyboardEvent, element: HTMLElement) => {
+    if (event.isComposing || event.keyCode === 229 || !element.querySelector('[aria-expanded="true"]'))
+        return;
+    if (['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key))
+        event.preventDefault();
+});
 export const markTabPointer = sync$((event: PointerEvent, element: HTMLElement) => {
     delete element.dataset.krdsSkipClick;
     delete element.dataset.krdsPointer;

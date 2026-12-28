@@ -70,7 +70,7 @@ export function Snackbar({ message, action, onAction, onDismiss, durationMs = nu
         {message && <>
             <div role="status" aria-live="polite" aria-atomic="true">{message.icon && <span {...part('snackbar', 'icon')} aria-hidden="true">{message.icon}</span>}<strong {...part('snackbar', 'title')}>{message.title}</strong><p {...part('snackbar', 'message')}>{message.text}</p>{message.error && <p>{message.error}</p>}</div>
             {action && (action.kind === 'link'
-                ? <a {...part('snackbar', 'action')} href={action.href} target={action.target} rel={linkRel}>{action.label}{action.target === '_blank' && ' (새 창)'}</a>
+                ? <a {...part('snackbar', 'action')} href={action.href} target={action.target} rel={linkRel}>{action.label}{action.target === '_blank' && ' (새 창 열림)'}</a>
                 : <button {...part('snackbar', 'action')} type="button" disabled={message.actionPending} onClick={() => onAction?.({ id: message.id, generation: lifetime.generation, actionId: action.id })}>{action.label}</button>)}
             <button {...part('snackbar', 'close')} type="button" aria-label="알림 닫기" onClick={() => onDismiss({ id: message.id, reason: 'close', generation: lifetime.generation })}>닫기</button>
         </>}

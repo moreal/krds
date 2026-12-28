@@ -19,7 +19,7 @@ function pathTo(items: readonly NavigationItem[], id: string | null): readonly s
 function allIds(items: readonly NavigationItem[]): string[] {
     return items.flatMap(item => [item.id, ...allIds(item.children ?? [])]);
 }
-export function MainMenu({ items, currentId, expandedId, defaultExpandedId, onExpandedChange, mobileOpen, defaultMobileOpen, onMobileOpenChange, query = '', onQueryChange, mobileTriggerComponent = 'main-menu', mobileTriggerRef, label = '메인 메뉴', mobileTriggerId, mobileTriggerLabel = '전체 메뉴' }: MainMenuProps) {
+export function MainMenu({ items, currentId, expandedId, defaultExpandedId, onExpandedChange, mobileOpen, defaultMobileOpen, onMobileOpenChange, query = '', onQueryChange, mobileTriggerComponent = 'main-menu', mobileTriggerRef, label = '메인 메뉴', mobileTriggerId, mobileTriggerLabel = '전체메뉴' }: MainMenuProps) {
     const id = useId();
     const expanded = useValue<string | null>(expandedId, defaultExpandedId, null, 'MainMenu.expanded');
     const mobile = useValue(mobileOpen, defaultMobileOpen, false, 'MainMenu.mobile');
@@ -85,7 +85,7 @@ export function MainMenu({ items, currentId, expandedId, defaultExpandedId, onEx
         const previous = expanded.current;
         if (previous) requestExpanded(parentOf(previous), `${id}-${previous}-trigger`);
     };
-    const search = onQueryChange && <label>메뉴 검색<input {...part('main-menu', 'search')} type="search" value={query} onChange={event => onQueryChange({ value: event.currentTarget.value })}/></label>;
+    const search = onQueryChange && <label>찾고자 하는 메뉴명 입력<input {...part('main-menu', 'search')} type="search" placeholder="찾고자 하는 메뉴명을 입력해 주세요" value={query} onChange={event => onQueryChange({ value: event.currentTarget.value })}/></label>;
     const menu = <ul {...part('main-menu', 'list')}>{rowsOf(items)}</ul>;
     return <nav {...part('main-menu', 'root')} aria-label={label} data-krds-layout={narrow ? 'mobile' : 'desktop'} ref={root} onKeyDown={event => {
         if (event.key === 'Escape' && !event.defaultPrevented && !event.nativeEvent.isComposing && expanded.current) {
@@ -95,7 +95,7 @@ export function MainMenu({ items, currentId, expandedId, defaultExpandedId, onEx
     }}>
         <button {...part(mobileTriggerComponent, 'mobile-trigger')} ref={trigger} id={mobileTriggerId ?? `${id}-mobile-trigger`} type="button" hidden={!narrow || mobileTriggerRef !== undefined} aria-expanded={mobile.current} aria-controls={`${id}-mobile`} onClick={() => requestMobile(true)}>{mobileTriggerLabel}</button>
         {narrow ? <NativeLayer open={mobile.current} label={label} onEscape={() => requestMobile(false)} onReleased={() => { const opener = mobileTriggerRef?.current ?? trigger.current; focusSafe(document, opener?.id || undefined, undefined, opener); }}>
-            <div {...part('main-menu', 'mobile-content', 'mobile-open')} id={`${id}-mobile`}><button {...part('main-menu', 'close')} type="button" onClick={() => requestMobile(false)}>메뉴 닫기</button><button {...part('main-menu', 'back')} type="button" hidden={!expanded.current} onClick={retreat}>이전 메뉴</button>{search}{menu}</div>
+            <div {...part('main-menu', 'mobile-content', 'mobile-open')} id={`${id}-mobile`}><button {...part('main-menu', 'close')} type="button" onClick={() => requestMobile(false)}>전체메뉴 닫기</button><button {...part('main-menu', 'back')} type="button" hidden={!expanded.current} onClick={retreat}>이전화면</button>{search}{menu}</div>
         </NativeLayer> : <>{search}{menu}</>}
     </nav>;
 }

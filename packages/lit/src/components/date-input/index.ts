@@ -22,7 +22,7 @@ export interface DateInputTranslations {
     maxError: string;
 }
 function dictionary(locale: string, overrides: Partial<DateInputTranslations>): DateInputTranslations { const ko = locale === 'ko-KR'; if (!ko && locale !== 'en-US')
-    throw new TypeError('Unsupported locale'); const t = { startLabel: ko ? '시작일' : 'Start date', endLabel: ko ? '종료일' : 'End date', formatHint: ko ? 'YYYY-MM-DD 형식으로 입력하세요. 예: 2024-02-29' : 'Enter YYYY-MM-DD, for example 2024-02-29', openCalendar: ko ? '달력 열기' : 'Open calendar', calendarTitle: ko ? '날짜 선택' : 'Choose date', requiredError: ko ? '날짜를 입력하세요' : 'Enter a date', formatError: ko ? 'YYYY-MM-DD 형식의 올바른 날짜를 입력하세요' : 'Enter a valid date in YYYY-MM-DD format', incompleteRangeError: ko ? '시작일과 종료일을 모두 입력하세요' : 'Enter both start and end dates', orderError: ko ? '종료일은 시작일보다 빠를 수 없습니다' : 'End date must not precede start date', minError: ko ? '{min} 이후 날짜를 입력하세요 (당일 포함)' : 'Enter a date on or after {min}', maxError: ko ? '{max} 이전 날짜를 입력하세요 (당일 포함)' : 'Enter a date on or before {max}', ...overrides }; if (Object.values(t).some(value => !value.trim()))
+    throw new TypeError('Unsupported locale'); const t = { startLabel: ko ? '시작일' : 'Start date', endLabel: ko ? '종료일' : 'End date', formatHint: ko ? 'YYYY-MM-DD 형식으로 입력하세요. 예: 2024-02-29' : 'Enter YYYY-MM-DD, for example 2024-02-29', openCalendar: ko ? '달력 열기' : 'Open calendar', calendarTitle: ko ? '달력' : 'Choose date', requiredError: ko ? '날짜를 입력하세요' : 'Enter a date', formatError: ko ? 'YYYY-MM-DD 형식의 올바른 날짜를 입력하세요' : 'Enter a valid date in YYYY-MM-DD format', incompleteRangeError: ko ? '시작일과 종료일을 모두 입력하세요' : 'Enter both start and end dates', orderError: ko ? '종료일은 시작일보다 빠를 수 없습니다' : 'End date must not precede start date', minError: ko ? '{min} 이후 날짜를 입력하세요 (당일 포함)' : 'Enter a date on or after {min}', maxError: ko ? '{max} 이전 날짜를 입력하세요 (당일 포함)' : 'Enter a date on or before {max}', ...overrides }; if (Object.values(t).some(value => !value.trim()))
     throw new TypeError('Translation cannot be empty'); return t; }
 export class DateInput extends KrdsElement {
     static formAssociated = true;
@@ -145,8 +145,10 @@ export class DateInput extends KrdsElement {
         event.preventDefault();
         this.commit();
     } };
-    private groupBlur = () => { queueMicrotask(() => { if (!this.popup && !this.renderRoot.contains(this.shadowRoot?.activeElement ?? null))
-        this.commit(); }); };
+    private groupBlur = (event: FocusEvent) => {
+        if (this.popup || this.renderRoot.contains(event.relatedTarget as Node | null)) return;
+        this.commit();
+    };
     private accept = (event: CustomEvent<{
         value: DateValue;
     }>) => { event.stopPropagation(); const next = event.detail.value; if (!equal(next, this.committedValue)) {

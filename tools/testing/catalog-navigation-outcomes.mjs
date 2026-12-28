@@ -56,9 +56,9 @@ export const navigationOutcomes={
   },
   'tab-bar':{
     2:async(p,d,{initialState:s})=>{const item=s.items.find(item=>item.id===s.currentId),link=role(p,'link',item.label);await expect(link).toHaveAttribute('aria-current','page');await expect(link.locator('[data-krds-part="indicator"]')).toBeVisible();},
-    3:async(p)=>{await expect(root(p,'tab-bar').getByRole('link').first()).toHaveAccessibleName('홈');await expect(root(p,'tab-bar').getByRole('button').last()).toHaveAccessibleName('전체 메뉴');},
+    3:async(p)=>{await expect(root(p,'tab-bar').getByRole('link').first()).toHaveAccessibleName('홈');await expect(root(p,'tab-bar').getByRole('button').last()).toHaveAccessibleName('전체메뉴');},
     4:async(p,d,{initialState:s})=>{const links=root(p,'tab-bar').getByRole('link');await expect(links).toHaveCount(s.items.length);const widths=await links.evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().width));expect(Math.max(...widths)-Math.min(...widths)).toBeLessThanOrEqual(1);for(const item of s.items)await expect(role(p,'link',item.label)).toBeVisible();},
     5:async(p)=>{await p.evaluate(()=>scrollTo(0,700));const bar=await root(p,'tab-bar').boundingBox();expect(bar.y+bar.height).toBeCloseTo(p.viewportSize().height,0);const last=host(p,'last-content-action');await last.scrollIntoViewIfNeeded();expect((await last.boundingBox()).y+(await last.boundingBox()).height).toBeLessThanOrEqual(bar.y);},
-    6:async(p)=>{const menu=role(p,'button','전체 메뉴');await menu.click();await expect(p.getByRole('dialog')).toBeVisible();await p.keyboard.press('Escape');await expect(p.getByRole('dialog')).toBeHidden();await expect(menu).toBeFocused();},
+    6:async(p)=>{const menu=role(p,'button','전체메뉴');await menu.click();await expect(p.getByRole('dialog')).toBeVisible();await p.keyboard.press('Escape');await expect(p.getByRole('dialog')).toBeHidden();await expect(menu).toBeFocused();},
   },
 };

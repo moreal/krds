@@ -106,7 +106,7 @@ test('Korean visible day units match the intact full date name while English sta
   expect(screen.getByRole('button',{name:'Thursday, February 29, 2024, Today, Selected'}).textContent).toBe('day 29');
 });
 
-test('month table scroll area is keyboard reachable while heading navigation and actions remain outside', () => {
+test('month table scroll area is keyboard reachable while month switching and actions remain outside', () => {
   render(() => <Calendar label="날짜 선택" referenceDate="2024-02-15" />);
   const scroller=screen.getByRole('region',{name:'2024년 2월'});
   scroller.focus();
@@ -115,7 +115,8 @@ test('month table scroll area is keyboard reachable while heading navigation and
   expect(scroller.contains(table)).toBe(true);
   expect(table.querySelectorAll('tbody tr')).toHaveLength(6);
   expect(table.querySelectorAll('tbody td')).toHaveLength(42);
-  expect(scroller.contains(screen.getByRole('heading',{name:'2024년 2월'}))).toBe(false);
+  expect(scroller.contains(screen.getByRole('combobox',{name:'연도 선택'}))).toBe(false);
+  expect(scroller.contains(screen.getByRole('combobox',{name:'월 선택'}))).toBe(false);
   expect(scroller.contains(screen.getByRole('button',{name:'이전 달'}))).toBe(false);
   expect(scroller.contains(screen.getByRole('button',{name:'확인'}))).toBe(false);
 });

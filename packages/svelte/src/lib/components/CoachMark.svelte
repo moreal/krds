@@ -1,9 +1,9 @@
 <script lang="ts">
-import {untrack,tick,onMount,mount,unmount} from 'svelte';
+import {untrack,tick,onDestroy,onMount,mount,unmount} from 'svelte';
 import {hostAccepted,type CoachMarkContract} from '@unofficial-krds/contracts';
 import {owned,control,ignoredKey} from './catalog-state.svelte.js';
 import {claimCoach} from './coach-state.js';
-import {currentModal} from './modal-state.js';
+import {currentModal,restoreInContext} from './modal-state.js';
 import CoachPopover from './CoachPopover.svelte';
 let p:CoachMarkContract&{panelId?:string}=$props();
 const owner=Symbol('coach');let composing=$state(false);
@@ -17,8 +17,18 @@ const currentIndex=$derived(p.steps.findIndex(item=>item.id===committedStep));
 const current=$derived(p.steps.find(item=>item.id===committedStep));
 function stop(why:'stop'|'finish'|'target-removed'|'route-change'='stop'){
  if(p.onStop)p.onStop({reason:why,running:false,returnTo:{panel:'tutorial',open:true,startActionId:p.startActionId}});
- else open.request(false);
+ else{stopRequested=true;open.request(false);}
 }
+let stopRequested=false,wasOpen=false,alive=true;
+onDestroy(()=>{alive=false;});
+$effect(()=>{
+ const actual=committedOpen;
+ if(wasOpen&&!actual&&stopRequested){
+  stopRequested=false;
+  void tick().then(()=>{if(alive&&!open.value)restoreInContext(document,document.getElementById(p.startActionId),p.fallbackFocusId);});
+ }
+ wasOpen=actual;
+});
 function advance(delta:number,why:typeof reason){
  const index=p.steps.findIndex(item=>item.id===step.value);
  if(index+delta>=p.steps.length){stop('finish');return;}
