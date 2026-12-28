@@ -372,7 +372,7 @@ jobs:
       - name: Install the pinned Playwright browser builds
         timeout-minutes: 12
         run: |
-          node tools/yarn.mjs exec playwright install chromium
+          node tools/yarn.mjs exec playwright install --with-deps chromium
       - name: Restore results of tasks whose inputs did not change
         if: github.event_name == 'pull_request'
         timeout-minutes: 2

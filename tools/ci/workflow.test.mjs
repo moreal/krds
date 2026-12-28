@@ -85,7 +85,7 @@ test('workers have independent fresh exact-SHA checkout, immutable setup and uni
     assert.ok(command['timeout-minutes'] > 0 && command['timeout-minutes'] < timeouts[id]);
     assert.ok(!runs(id).includes('selection.mjs'));
     const browsers = steps(id).find(s => s.run?.includes('playwright install'));
-    assert.equal(browsers.run.trim(), 'node tools/yarn.mjs exec playwright install '+(id === 'native-stable' ? expr("matrix.browsers || 'chromium'") : 'chromium'));
+    assert.equal(browsers.run.trim(), 'node tools/yarn.mjs exec playwright install '+{'native-stable': expr("matrix.browsers || 'chromium'"), 'native-shared': 'chromium', 'native-docs': '--with-deps chromium'}[id]);
     assert.equal(browsers['timeout-minutes'], 12);
     assert.equal(browsers.env, undefined, 'Browser cache must inherit the one workflow path');
     const upload = action(id, 'actions/upload-artifact@v4');
