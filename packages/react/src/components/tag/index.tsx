@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type FocusEvent } from 'react';
 import type { TagContract } from '@unofficial-krds/contracts';
 import { part, usable } from '../../catalog-utils.js';
 export type TagProps = TagContract;
-export function Tag({ items, mode = 'static', selectedIds = [], onSelectionChange, onRemove, onAdd, onClear, appliedBarId, visibleCount = items.length }: TagProps) { const root = useRef<HTMLDivElement>(null); const list = useRef<HTMLUListElement>(null); const [active, setActive] = useState(items.find(i => !i.disabled)?.id); const [more, setMore] = useState(false); const pending = useRef<{
+export function Tag({ items, mode = 'static', selectedIds = [], onSelectionChange, onRemove, onAdd, onClear, appliedBarId, visibleCount = items.length }: TagProps) { const root = useRef<HTMLDivElement>(null); const list = useRef<HTMLUListElement>(null); const clearing = useRef(false); const [active, setActive] = useState(items.find(i => !i.disabled)?.id); const [more, setMore] = useState(false); const pending = useRef<{
     id: string;
     previous?: string;
     next?: string;
@@ -11,6 +11,12 @@ export function Tag({ items, mode = 'static', selectedIds = [], onSelectionChang
     const focusedControl = useRef<HTMLElement | null>(null);
     const roving = visible.some(item => item.id === active && !item.disabled) ? active : visible.find(item => !item.disabled)?.id;
     useLayoutEffect(() => {
+        if (clearing.current && !items.length) {
+            clearing.current = false;
+            const doc = root.current?.ownerDocument;
+            if (doc?.activeElement === doc?.body) list.current?.focus();
+            return;
+        }
         const removed = pending.current;
         const controls = [...root.current?.querySelectorAll<HTMLElement>('[data-tag-control]:not(:disabled):not([aria-disabled="true"])') ?? []];
         if (removed && !items.some(item => item.id === removed.id)) {
@@ -41,4 +47,4 @@ export function Tag({ items, mode = 'static', selectedIds = [], onSelectionChang
     const index = items.findIndex(i => i.id === item.id);
     pending.current = { id: item.id, previous: items.slice(0, index).reverse().find(i => !i.disabled)?.id, next: items.slice(index + 1).find(i => !i.disabled)?.id };
     onRemove?.({ id: item.id });
-}}>×</button>}</>}</li>; })}</ul>{items.length > visibleCount && <button {...part('tag', 'more', more ? 'expanded' : '')} type="button" aria-expanded={more} onClick={() => setMore(!more)}>{more ? '접기' : '더 보기'}</button>}{onClear && items.length > 0 && ['toggle', 'removable', 'add-filter'].includes(mode) && <button {...part('tag', 'clear')} type="button" onClick={onClear}>전체 삭제</button>}</div>; }
+}}>×</button>}</>}</li>; })}</ul>{items.length > visibleCount && <button {...part('tag', 'more', more ? 'expanded' : '')} type="button" aria-expanded={more} onClick={() => setMore(!more)}>{more ? '접기' : '더 보기'}</button>}{mode === 'removable' && onClear && items.length > 0 && <button {...part('tag', 'clear')} type="button" onClick={() => { clearing.current = true; onClear(); }}>전체 삭제</button>}</div>; }

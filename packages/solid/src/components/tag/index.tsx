@@ -11,10 +11,15 @@ export function Tag(props: TagProps) {
   const [active, setActive] = createSignal(untrack(() => props.items.find(item => !item.disabled)?.id));
   let list!: HTMLUListElement; onSettled(()=>{const entry=(event:KeyboardEvent)=>{if(event.key==='Tab'&&!list.contains(event.target as Node))setActive(visible().find(item=>!item.disabled)?.id);};document.addEventListener('keydown',entry,true);return ()=>document.removeEventListener('keydown',entry,true);});
   let pending: { id: string; order: string[] } | undefined;
+  let clearing = false;
   let armed: HTMLButtonElement | undefined;
   const control = (id: string) => document.getElementById(`${uid}-${id}`);
   createEffect(() => ({ eligible: visible().filter(item => !item.disabled).map(item => item.id), ids: props.items.map(item => item.id), active: active() }), ({ eligible, ids, active }) => {
     if (!eligible.includes(active ?? '')) setActive(eligible[0]);
+    if (clearing && !ids.length) {
+      clearing = false;
+      queueMicrotask(() => { if (document.activeElement === document.body) focusTarget(list); });
+    }
     if (pending && !ids.includes(pending.id)) {
       const { id, order } = pending;
       pending = undefined;
@@ -66,6 +71,6 @@ export function Tag(props: TagProps) {
       </Show>
     </li>}</For></ul>
     <Show when={props.visibleCount !== undefined && props.items.length > props.visibleCount}><button type="button" {...owned('tag', 'more', more() ? 'expanded' : '')} aria-expanded={more() ? 'true' : 'false'} onClick={() => setMore(value => !value)}>{more() ? '접기' : '더 보기'}</button></Show>
-    <Show when={props.onClear && props.items.length && ['toggle', 'removable', 'add-filter'].includes(props.mode ?? 'static')}><button type="button" {...owned('tag', 'clear')} onClick={() => props.onClear?.()}>전체 삭제</button></Show>
+    <Show when={props.mode === 'removable' && props.onClear && props.items.length}><button type="button" {...owned('tag', 'clear')} onClick={() => { clearing = true; props.onClear?.(); }}>전체 삭제</button></Show>
   </div>;
 }

@@ -43,7 +43,7 @@
     {
       "name": "onClear",
       "default": null,
-      "description": "전체 삭제 버튼을 눌렀을 때 불립니다. 이 콜백을 주면 `toggle`, `removable`, `add-filter` 모드에서 태그가 하나 이상 있을 때 전체 삭제 버튼이 나타납니다."
+      "description": "전체 삭제 버튼을 눌렀을 때 불립니다. 이 콜백을 주면 `removable` 모드에서 태그가 하나 이상 있을 때 전체 삭제 버튼이 나타납니다. 태그가 모두 사라지면 초점이 태그 목록으로 이동합니다."
     },
     {
       "name": "appliedBarId",

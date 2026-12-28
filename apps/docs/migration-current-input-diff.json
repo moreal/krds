@@ -484,7 +484,7 @@
     {
       "sourcePath": "specs/components/tag.md",
       "before": "0b7a11c261af17dcf2727e679111e069bcb3cf6d3b641053b371f4630b996083",
-      "after": "0b39a00f1185c1b750e765fd76513e5e4ed9af324aee00ed8f7bd131080cb184",
+      "after": "210282c595a7722efec6852c02a5684ffc1b0421915ef9ca2e20e10c2abc2570",
       "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed. siheom (2026-12-07): the testing paragraph names only Lit as lacking a supported siheom adapter; SolidJS behavior tests use the shared siheom path through the patched @siheom/solid."
     },
     {

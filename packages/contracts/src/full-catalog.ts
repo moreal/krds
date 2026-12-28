@@ -46,9 +46,9 @@ export interface TagItem { id: string; label: string; href?: string; disabled?: 
 export interface LinkTagItem extends TagItem { href: string; }
 export type TagContract = (
   | { items: readonly TagItem[]; mode?: 'static'; selectedIds?: never; onSelectionChange?: never; onRemove?: never; onAdd?: never; onClear?: never; appliedBarId?: never; }
-  | { items: readonly TagItem[]; mode: 'toggle'; selectedIds?: readonly string[]; onSelectionChange?: (detail: {ids: readonly string[]}) => void; onRemove?: never; onAdd?: never; onClear?: () => void; appliedBarId?: never; }
+  | { items: readonly TagItem[]; mode: 'toggle'; selectedIds?: readonly string[]; onSelectionChange?: (detail: {ids: readonly string[]}) => void; onRemove?: never; onAdd?: never; onClear?: never; appliedBarId?: never; }
   | { items: readonly TagItem[]; mode: 'removable'; selectedIds?: never; onSelectionChange?: never; onRemove?: (detail: {id: string}) => void; onAdd?: never; onClear?: () => void; appliedBarId?: never; }
-  | { items: readonly TagItem[]; mode: 'add-filter'; selectedIds?: never; onSelectionChange?: never; onRemove?: never; onAdd?: (detail: {id: string}) => void; onClear?: () => void; appliedBarId?: string; }
+  | { items: readonly TagItem[]; mode: 'add-filter'; selectedIds?: never; onSelectionChange?: never; onRemove?: never; onAdd?: (detail: {id: string}) => void; onClear?: never; appliedBarId?: string; }
   | { items: readonly LinkTagItem[]; mode: 'link'; selectedIds?: never; onSelectionChange?: never; onRemove?: never; onAdd?: never; onClear?: never; appliedBarId?: never; }) & { visibleCount?: number; };
 export type SwitchContract = FieldContract & ({ checked?: boolean; defaultChecked?: never; } | { checked?: never; defaultChecked?: boolean; }) & { onCheckedChange?: (detail: {checked: boolean}) => void; value?: string; size?: 'medium' | 'large'; };
 export interface StepIndicatorContract { steps: readonly {id: string; label: string; status: 'pending' | 'current' | 'complete'; href?: string; optional?: boolean}[]; mode?: 'sequential' | 'adaptive'; onStepRequest?: (detail: {id: string}) => void; }

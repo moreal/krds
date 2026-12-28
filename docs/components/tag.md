@@ -52,7 +52,7 @@ title: 'Tag'
 | `onSelectionChange` | `(detail: {ids: readonly string[]}) => void` | — | `toggle` 모드에서 태그를 눌러 선택을 바꾸려 할 때 불립니다. 바뀐 뒤의 선택 목록을 `ids`로 받습니다. 받은 값으로 `selectedIds`를 갱신합니다. |
 | `onRemove` | `(detail: {id: string}) => void` | — | `removable` 모드에서 태그를 삭제하려 할 때 불립니다. 삭제할 태그의 `id`를 받으며, 실제로 `items`에서 빼는 일은 직접 처리합니다. |
 | `onAdd` | `(detail: {id: string}) => void` | — | `add-filter` 모드에서 태그를 눌러 필터 조건으로 추가하려 할 때 불립니다. 해당 태그의 `id`를 받습니다. 필터 결과는 직접 갱신합니다. |
-| `onClear` | `() => void` | — | 전체 삭제 버튼을 눌렀을 때 불립니다. 이 콜백을 주면 `toggle`, `removable`, `add-filter` 모드에서 태그가 하나 이상 있을 때 전체 삭제 버튼이 나타납니다. |
+| `onClear` | `() => void` | — | 전체 삭제 버튼을 눌렀을 때 불립니다. 이 콜백을 주면 `removable` 모드에서 태그가 하나 이상 있을 때 전체 삭제 버튼이 나타납니다. 태그가 모두 사라지면 초점이 태그 목록으로 이동합니다. |
 | `appliedBarId` | `string` | — | 적용된 필터를 보여 주는 막대 요소의 `id`입니다. `add-filter` 모드에서 필터를 추가하면 초점이 이 요소로 이동합니다. |
 | `visibleCount` | `number` | — | 처음에 보여 줄 태그 수입니다. 태그가 이보다 많으면 나머지를 숨기고 더 보기 버튼을 표시합니다. 버튼을 다시 누르면 접힙니다. |
 

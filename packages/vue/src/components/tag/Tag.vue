@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue';
+import { computed, getCurrentInstance, nextTick, ref, watch } from 'vue';
 import type { TagContract } from '@unofficial-krds/contracts';
 const p = defineProps<TagContract>();
 const emit = defineEmits<{
@@ -21,6 +21,7 @@ const emit = defineEmits<{
     clear: [
     ];
 }>();
+const instance = getCurrentInstance();
 const root = ref<HTMLElement>(), list = ref<HTMLElement>(), active = ref(p.items.find(x => !x.disabled)?.id);
 const more = ref(false);
 const visible = computed(() => more.value ? p.items : p.items.slice(0, p.visibleCount));
@@ -28,6 +29,12 @@ let pending: {
     id: string;
     index: number;
 } | null = null;
+async function clear() {
+    emit('clear');
+    await nextTick();
+    if (!p.items.length && document.activeElement === document.body)
+        list.value?.focus();
+}
 function targets() { return Array.from(root.value?.querySelectorAll<HTMLElement>('[data-tag-action]') ?? []).filter(el => !el.matches(':disabled') && el.getAttribute('aria-disabled') !== 'true'); }
 function activationDown(event: KeyboardEvent) {
     if (!event.isComposing && ['Enter', ' '].includes(event.key)) {
@@ -96,6 +103,6 @@ watch(visible, async (items) => {
 </li>
 </ul>
 <button v-if="visibleCount!==undefined&&items.length>visibleCount" type="button" data-krds-part="more" :aria-expanded="more" @click="more=!more" data-krds-component="tag" :data-krds-state="more?'expanded':''">{{more?'접기':'더 보기'}}</button>
-<button v-if="mode==='removable'&&items.length" type="button" data-krds-part="clear" @click="emit('clear')" data-krds-component="tag" data-krds-state="">전체 삭제</button>
+<button v-if="mode==='removable'&&instance?.vnode.props?.onClear&&items.length" type="button" data-krds-part="clear" @click="clear" data-krds-component="tag" data-krds-state="">전체 삭제</button>
 </div>
 </template>
