@@ -166,7 +166,7 @@
     {
       "sourcePath": "packages/qwik/package.json",
       "before": "a683c9ec4841bb3dd40b578c15c9a9ab11e1806f9c9bf87265a2bee1d9736da0",
-      "after": "1f56bb7cbd85920eae5939916359611fbb6c1ed34bcc60e5b93fc0dded18c918",
+      "after": "8db1703ff55e965089f130517c0d953892de18a2d89ceb810ae611b08d42821d",
       "reason": "Native fix-wave test script: the package \"test\" script now also runs the existing resume, anatomy and accessible-media node tests; no dependency, peer, version, export or lockfile change."
     },
     {
