@@ -88,6 +88,9 @@ test('workers have independent fresh exact-SHA checkout, immutable setup and uni
     assert.equal(browsers.run.trim(), 'node tools/yarn.mjs exec playwright install '+{'native-stable': expr("matrix.browsers || 'chromium'"), 'native-shared': 'chromium', 'native-docs': '--with-deps chromium'}[id]);
     assert.equal(browsers['timeout-minutes'], 12);
     assert.equal(browsers.env, undefined, 'Browser cache must inherit the one workflow path');
+    const packages = steps(id).find(s => s.with?.key?.startsWith('system-packages-'));
+    assert.equal(Boolean(packages), id !== 'native-shared', 'Workers that install system packages keep them between runs');
+    if (packages) assert.ok(steps(id).indexOf(packages) < steps(id).indexOf(browsers));
     const upload = action(id, 'actions/upload-artifact@v4');
     assert.ok(upload.with.name.startsWith('native-worker-'));
     assert.ok(!names.has(upload.with.name)); names.add(upload.with.name);

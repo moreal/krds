@@ -181,6 +181,21 @@ jobs:
         timeout-minutes: 2
         run: |
           node tools/yarn.mjs exec node tools/ci/check-toolchain.mjs --installed
+      - name: Keep downloaded system packages in a folder the cache can store
+        if: ${{ matrix.browsers }}
+        timeout-minutes: 1
+        run: |
+          mkdir -p "$RUNNER_TEMP/system-packages/partial"
+          printf 'Dir::Cache::archives "%s";\nAPT::Keep-Downloaded-Packages "true";\n' "$RUNNER_TEMP/system-packages" | sudo tee /etc/apt/apt.conf.d/99-system-packages
+          echo "RUNNER_IMAGE_VERSION=$ImageVersion" >> "$GITHUB_ENV"
+      - name: Restore system packages of the pinned Playwright browsers
+        if: ${{ matrix.browsers }}
+        timeout-minutes: 3
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/system-packages/*.deb
+          key: system-packages-webkit-${{ env.RUNNER_IMAGE_VERSION }}-${{ hashFiles('yarn.lock') }}
+          restore-keys: system-packages-webkit-
       - name: Install the pinned Playwright browser builds
         timeout-minutes: 12
         run: |
@@ -369,6 +384,19 @@ jobs:
         timeout-minutes: 2
         run: |
           node tools/yarn.mjs exec node tools/ci/check-toolchain.mjs --installed
+      - name: Keep downloaded system packages in a folder the cache can store
+        timeout-minutes: 1
+        run: |
+          mkdir -p "$RUNNER_TEMP/system-packages/partial"
+          printf 'Dir::Cache::archives "%s";\nAPT::Keep-Downloaded-Packages "true";\n' "$RUNNER_TEMP/system-packages" | sudo tee /etc/apt/apt.conf.d/99-system-packages
+          echo "RUNNER_IMAGE_VERSION=$ImageVersion" >> "$GITHUB_ENV"
+      - name: Restore system packages of the pinned Playwright browsers
+        timeout-minutes: 3
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/system-packages/*.deb
+          key: system-packages-docs-${{ env.RUNNER_IMAGE_VERSION }}-${{ hashFiles('yarn.lock') }}
+          restore-keys: system-packages-docs-
       - name: Install the pinned Playwright browser builds
         timeout-minutes: 12
         run: |
