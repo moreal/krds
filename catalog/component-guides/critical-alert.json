@@ -12,7 +12,7 @@
   "props": [
     { "name": "urgency", "default": null, "description": "긴급도입니다. `high`는 재난·재해나 예고 없는 장애, `medium`은 이용 중단 사전 예고, `low`는 이용에 큰 영향은 없지만 알아야 하는 상황에 씁니다. 긴급도에 따라 레이블의 강조 색이 달라집니다." },
     { "name": "label", "default": null, "description": "긴급도를 알려 주는 보이는 레이블입니다. 색 없이도 공지의 종류를 구분할 수 있게 합니다." },
-    { "name": "message", "default": null, "description": "공지 내용입니다." },
+    { "name": "message", "default": null, "description": "공지 내용입니다. 두 줄을 넘으면 줄임표로 잘리므로 짧게 씁니다." },
     { "name": "details", "default": null, "description": "공지와 직접 관련된 상세 화면으로 가는 링크입니다. `href`, `label`과 함께 목적지 문서 제목인 `destinationTitle`을 넘깁니다." }
   ],
   "keyboard": [
@@ -26,7 +26,6 @@
     "공지가 나타나도 초점을 옮기거나 화면 낭독기를 끊고 읽게 하지 않습니다."
   ],
   "notes": [
-    "닫기나 접기 버튼이 없습니다. 게시를 끝내려면 컴포넌트를 렌더링하지 않습니다.",
-    "문구는 두 줄까지만 보이고 넘치는 부분은 줄임표로 잘립니다. 좁은 화면에서도 잘리지 않도록 짧게 씁니다."
+    "닫기 버튼이 없습니다. 게시를 끝내려면 컴포넌트를 렌더링하지 않습니다."
   ]
 }

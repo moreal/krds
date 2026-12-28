@@ -10,7 +10,7 @@
     "아주 짧은 추가 정보를 덧붙일 때는 `Tooltip`이나 인라인 도움말을 씁니다."
   ],
   "props": [
-    { "name": "open", "default": null, "description": "팝오버의 열림 상태를 직접 제어할 때 넘깁니다." },
+    { "name": "open", "default": null, "description": "팝오버의 열림 상태를 직접 제어할 때 넘깁니다. 넘기면 `onOpenChange`에서 받은 값으로 갱신해야 합니다. `defaultOpen`과 함께 쓸 수 없습니다." },
     { "name": "defaultOpen", "default": "`false`", "description": "직접 제어하지 않을 때의 초기 열림 상태입니다." },
     { "name": "onOpenChange", "default": null, "description": "사용자가 팝오버를 열거나 닫으려 할 때 불리며 `{open}`을 받습니다." },
     { "name": "title", "default": null, "description": "팝오버 제목입니다." },
@@ -33,8 +33,5 @@
     "`triggerLabel`은 버튼마다 고유하게 씁니다. '도움말'처럼 같은 이름을 반복하지 않습니다.",
     "스타일을 바꿀 때는 아이콘과 주변 배경의 명도 대비를 3:1 이상으로 유지하고, 버튼 크기는 44px 이상을 권장합니다."
   ],
-  "notes": [
-    "화면 가장자리에서는 팝오버가 잘리지 않도록 방향을 뒤집거나 위치를 옮깁니다. 화면이 아주 작으면 내용을 스크롤합니다.",
-    "`open`과 `defaultOpen`은 함께 넘기지 않습니다. `open`을 넘겼다면 `onOpenChange`에서 받은 값을 반영해야 열리고 닫힙니다."
-  ]
+  "notes": []
 }

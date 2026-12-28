@@ -16,13 +16,6 @@ title: 'Coach mark'
 - 코치마크가 떠 있는 동안에는 다른 알림이나 배너를 띄우지 않습니다. 안내문에 링크를 넣는다면 새 창으로 엽니다.
 - 사용자가 직접 해 봐야 넘어가는 단계는 `requiresAction`과 `onTargetAction`으로 실제 수행 여부를 확인한 뒤 다음 단계로 넘깁니다.
 
-## 알아 둘 점 {#notes}
-
-- 버튼은 그만보기, 이전, 다음 순서이고 현재 단계 번호를 `2 / 5`처럼 함께 보여 줍니다. 첫 단계에는 이전이 없고, 마지막 단계의 다음은 마치기, 단계가 하나뿐이면 확인으로 바뀝니다. `requiresAction` 단계에서는 다음 버튼을 누를 수 없습니다.
-- 단계가 바뀌면 대상이 화면에 보이도록 스크롤합니다. 스포트라이트는 대상이 스크롤되거나 크기가 바뀌면 따라 움직입니다.
-- 대상 요소를 찾지 못하면 안내문 대신 대상을 찾을 수 없다는 문구를 보여 주고 이전과 다음 버튼을 막습니다. 그만보기는 계속 쓸 수 있습니다.
-- `onTargetAction`의 결과가 도착하기 전에 닫히거나 단계가 바뀌면 그 결과는 무시됩니다.
-
 ## 접근성 {#accessibility}
 
 - 팝오버를 대상 요소 바로 뒤에 넣어, 화면 낭독기가 대상 다음에 안내를 읽습니다. 그러려면 `boundaries`에 넘기는 요소를 실제 대상 바로 뒤에 둬야 합니다.
@@ -47,7 +40,7 @@ title: 'Coach mark'
 | `defaultOpen` | `boolean` | `false` | 직접 제어하지 않을 때의 초기 표시 여부입니다. |
 | `onOpenChange` | `(detail: OpenChangeDetails) => void` | — | 사용자가 그만보기나 `Esc`로 중단하거나 마지막 단계를 마쳐 코치마크가 닫히려 할 때 불리며 `{open}`을 받습니다. `onStop`을 넘기면 불리지 않습니다. |
 | `onTargetAction` | `(detail: CoachMarkTargetActionDetails) => boolean \| Promise<boolean>` | — | `requiresAction` 단계의 대상을 사용자가 실제로 조작한 뒤 불리며 `{stepId, targetId}`를 받습니다. `true`(또는 `true`로 끝나는 `Promise`)를 돌려줄 때만 다음 단계로 넘어갑니다. `requiresAction` 단계가 있는데 이 속성이 없으면 `TypeError`가 납니다. |
-| `steps` **필수** | `readonly CoachMarkStep[]` | — | 안내 단계 목록입니다. 각 단계는 `id`, 강조할 요소의 `targetId`, `title`, `instruction`을 가지며, `requiresAction`을 `true`로 두면 사용자가 대상을 조작해야 넘어갑니다. |
+| `steps` **필수** | `readonly CoachMarkStep[]` | — | 안내 단계 목록입니다. 각 단계는 `id`, 강조할 요소의 `targetId`, `title`, `instruction`을 가지며, `requiresAction`을 `true`로 두면 사용자가 대상을 조작해야 넘어갑니다. 대상 요소를 찾지 못하면 이전과 다음 버튼이 막힙니다. |
 | `boundaries` **필수** | `readonly CoachMarkBoundary[]` | — | 단계의 대상마다 팝오버를 넣을 자리를 알려 주는 목록입니다. `targetId`와, 그 대상 바로 뒤에 둔 빈 요소의 `id`인 `insertionBoundaryId`를 짝지어 넘깁니다. |
 | `stepId` | `string` | — | 현재 단계를 직접 제어할 때 넘기는 단계 `id`입니다. |
 | `defaultStepId` | `string` | `steps`의 첫 단계 | 직접 제어하지 않을 때 처음 보여 줄 단계의 `id`입니다. |

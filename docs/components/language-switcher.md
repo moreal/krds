@@ -18,10 +18,7 @@ title: 'Language switcher'
 
 ## 알아 둘 점 {#notes}
 
-- 언어 목록 바깥을 누르면 목록이 닫힙니다.
-- 선택지는 실제 링크이므로 `onLocaleRequest`를 넘기지 않으면 고른 항목의 `href`로 이동합니다. 문서의 `lang`과 번역된 콘텐츠로 바꾸는 일은 앱에서 처리합니다.
-- 화면이 좁으면 햄버거 메뉴 안이나 푸터에 둡니다. 언어 변경이 중요한 서비스는 푸터에 두어 바로 찾을 수 있게 합니다.
-- `open`을 넘기면 제어 방식으로 동작하므로 `onOpenChange`에서 값을 갱신해야 합니다. `open`과 `defaultOpen`은 함께 쓰지 않습니다.
+- 문서의 `lang`과 번역된 콘텐츠로 바꾸는 일은 앱에서 처리합니다.
 
 ## 접근성 {#accessibility}
 
@@ -44,7 +41,7 @@ title: 'Language switcher'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `open` | `boolean` | — | 언어가 세 개 이상일 때 나오는 드롭다운이 열려 있는지를 직접 제어합니다. `onOpenChange`와 함께 씁니다. |
+| `open` | `boolean` | — | 언어가 세 개 이상일 때 나오는 드롭다운이 열려 있는지를 직접 제어합니다. `onOpenChange`와 함께 씁니다. `defaultOpen`과 함께 쓸 수 없습니다. |
 | `defaultOpen` | `boolean` | `false` | 직접 제어하지 않을 때 드롭다운의 처음 열림 상태입니다. |
 | `onOpenChange` | `(detail: OpenChangeDetails) => void` | — | 사용자가 드롭다운을 열거나 닫으려 할 때 불립니다. 바뀔 상태를 `{open}`으로 받습니다. |
 | `currentLocale` **필수** | `string` | — | 현재 표시 중인 언어의 로케일입니다. `options`에서 같은 `locale`을 가진 항목을 현재 언어로 표시합니다. |

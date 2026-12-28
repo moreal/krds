@@ -23,10 +23,7 @@ title: 'Snackbar'
 
 ## 알아 둘 점 {#notes}
 
-- 보여 줄 메시지와 대기열은 쓰는 쪽에서 관리합니다. 컴포넌트는 닫기를 요청만 하고, `message`가 바뀌기 전에는 메시지를 그대로 보여 줍니다.
-- 같은 `id`로 `text`, `title`, `error`나 동작이 바뀌면 지금 표시 중인 스낵바를 그 내용으로 갱신합니다. `id`가 바뀌면 즉시 새 메시지로 교체합니다.
-- `durationMs`를 주면 포인터를 올려 둔 동안, 스낵바 안에 초점이 있는 동안, `actionPending`인 동안, 문서가 보이지 않는 동안에는 남은 시간이 멈춥니다. 내용이 바뀌면 시간을 처음부터 다시 셉니다.
-- 하단 safe-area와 하단 내비게이션만큼 여백을 두고 표시합니다. 좁은 화면이나 확대 상태에서는 줄바꿈됩니다.
+- 한 번에 메시지 하나만 보여 줍니다. 여러 메시지의 순서와 대기열은 직접 관리합니다.
 
 ## 접근성 {#accessibility}
 
@@ -48,11 +45,11 @@ title: 'Snackbar'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `message` **필수** | `SnackbarMessage \| null` | — | 지금 보여 줄 메시지입니다. `id`, `title`, `text`가 필요하고 `icon`, `error`, `actionPending`을 더할 수 있습니다. `actionPending`이 `true`인 동안에는 버튼 동작을 누를 수 없습니다. `null`이면 스낵바를 표시하지 않습니다. |
+| `message` **필수** | `SnackbarMessage \| null` | — | 지금 보여 줄 메시지입니다. `id`, `title`, `text`가 필요하고 `icon`, `error`, `actionPending`을 더할 수 있습니다. `actionPending`이 `true`인 동안에는 버튼 동작을 누를 수 없습니다. `null`이면 스낵바를 표시하지 않습니다. 같은 `id`로 내용을 바꾸면 표시 중인 메시지를 갱신하고, `id`를 바꾸면 새 메시지로 교체합니다. |
 | `action` | `SnackbarAction` | — | 메시지 뒤에 두는 텍스트 동작 하나입니다. `kind`가 `button`이면 버튼으로, `link`이면 `href`를 가진 실제 링크로 표시합니다. |
 | `onAction` | `(detail: {id: string; generation: number; actionId: string}) => void` | — | 버튼 동작을 누를 때마다 한 번 불립니다. 메시지 `id`, `generation`, 동작의 `actionId`를 받습니다. 동작을 눌러도 스낵바는 저절로 닫히지 않습니다. |
 | `onDismiss` **필수** | `(detail: {id: string; reason: 'close' \| 'timeout'; generation: number}) => void` | — | 사용자가 닫기 버튼을 누르거나 표시 시간이 끝나면 불립니다. 메시지 `id`, `generation`, 그리고 `reason`으로 `close` 또는 `timeout`을 받습니다. 여기서 `message`를 `null`이나 다음 메시지로 바꿔야 실제로 닫힙니다. |
-| `durationMs` | `number \| null` | `null` | 자동으로 닫기를 요청할 때까지의 시간(밀리초)입니다. `null`이면 타이머 없이 사용자가 닫을 때까지 남습니다. 숫자를 넘길 때는 0보다 큰 유한한 값이어야 합니다. |
+| `durationMs` | `number \| null` | `null` | 자동으로 닫기를 요청할 때까지의 시간(밀리초)입니다. `null`이면 타이머 없이 사용자가 닫을 때까지 남습니다. 숫자를 넘길 때는 0보다 큰 유한한 값이어야 합니다. 스낵바에 포인터나 초점이 있는 동안에는 시간이 멈춥니다. |
 | `fallbackFocusId` | `string` | — | 스낵바 안에 초점이 있는 채로 닫혔는데 원래 초점이 있던 요소를 쓸 수 없을 때, 대신 초점을 받을 요소의 `id`입니다. |
 
 속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).

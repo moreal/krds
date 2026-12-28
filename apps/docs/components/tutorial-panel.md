@@ -19,14 +19,6 @@ title: 'Tutorial panel'
 
 - 안내할 내용이 간단하면 `ContextualHelp`를 씁니다.
 
-## 알아 둘 점 {#notes}
-
-- 화면이 좁으면 패널은 열기 버튼으로 줄어들고, 버튼을 누르면 모달로 열립니다. 화면 크기가 바뀌어도 진행 상태는 유지됩니다.
-- 패널을 닫거나 도움말 탭으로 전환해도 진행 중인 과업과 단계는 유지됩니다. 따라하기는 따라하기 중지 버튼으로만 끝납니다.
-- `open`, `running`, `activePanel`은 각각 따로 제어하거나 기본값에 맡길 수 있습니다. 같은 항목에 제어 값과 기본값을 함께 주지 않습니다.
-- `activeTaskId`와 `activeStepId`는 항상 직접 관리합니다. `onStart`, `onTaskChange`, `onStepChange`에서 받은 값을 반영해 다시 넘깁니다.
-- `running`을 제어하는 경우, `onStart`나 `onStop`을 받고도 값을 바꾸지 않으면 화면과 초점은 그대로 유지됩니다.
-
 ## 접근성 {#accessibility}
 
 - 패널이 열리면 초점이 패널 자체로 이동하고, 닫으면 열기 버튼으로 돌아갑니다.
@@ -52,11 +44,11 @@ title: 'Tutorial panel'
 | `onOpenChange` | `(detail: OpenChangeDetails) => void` | — | 사용자가 패널을 열거나 닫으려 할 때 불리며 새 상태를 `open`으로 받습니다. |
 | `onStart` | `(detail: TutorialStartDetails) => void` | — | 사용자가 따라하기 시작 버튼을 누를 때 한 번 불립니다. 시작할 과업과 단계를 `taskId`, `stepId`로 받습니다. 이미 진행 중이거나 시작할 수 있는 과업이 없으면 불리지 않습니다. |
 | `tasks` **필수** | `readonly {id: string; title: string; steps: readonly TutorialStep[]}[]` | — | 안내할 과업 목록입니다. 과업마다 `id`, `title`, `steps`를 주고, 각 단계에는 `id`, `title`, 안내 대상 요소를 가리키는 `targetId`, 안내 문구인 `instruction`을 담습니다. |
-| `activeTaskId` **필수** | `string \| null` | — | 현재 선택된 과업의 `id`입니다. `activeStepId`와 함께 주면 패널이 그 과업만 보여 주고 개요로 돌아가는 버튼을 표시합니다. `null`이면 모든 과업을 나열한 개요를 보여 줍니다. |
-| `activeStepId` **필수** | `string \| null` | — | 현재 진행 중인 단계의 `id`입니다. 없으면 `null`을 줍니다. |
+| `activeTaskId` **필수** | `string \| null` | — | 현재 선택된 과업의 `id`입니다. `activeStepId`와 함께 주면 패널이 그 과업만 보여 주고 개요로 돌아가는 버튼을 표시합니다. `null`이면 모든 과업을 나열한 개요를 보여 줍니다. 항상 직접 관리하며, `onStart`와 `onTaskChange`에서 받은 값으로 갱신합니다. |
+| `activeStepId` **필수** | `string \| null` | — | 현재 진행 중인 단계의 `id`입니다. 없으면 `null`을 줍니다. 항상 직접 관리하며, `onStart`와 `onStepChange`에서 받은 값으로 갱신합니다. |
 | `running` | `boolean` | — | 따라하기가 진행 중인지 여부입니다. 지정하면 직접 관리하는 제어 방식이 되며 `defaultRunning`과 함께 쓰지 않습니다. |
 | `defaultRunning` | `boolean` | `false` | 처음부터 따라하기를 진행 중인 상태로 둘지 정합니다. 처음 한 번만 읽습니다. |
-| `activePanel` | `'help' \| 'tutorial'` | — | 도움말(`help`)과 튜토리얼(`tutorial`) 탭 중 선택된 탭입니다. 지정하면 직접 관리하는 제어 방식이 됩니다. |
+| `activePanel` | `'help' \| 'tutorial'` | — | 도움말(`help`)과 튜토리얼(`tutorial`) 탭 중 선택된 탭입니다. 지정하면 직접 관리하는 제어 방식이 됩니다. `defaultActivePanel`과 함께 쓰지 않습니다. |
 | `defaultActivePanel` | `'help' \| 'tutorial'` | `"tutorial"` | 처음 선택할 탭입니다. `help` 또는 `tutorial`이며 처음 한 번만 읽습니다. |
 | `onTaskChange` | `(detail: {id: string \| null}) => void` | — | 사용자가 과업을 고르거나 작업 목록 버튼으로 개요로 돌아가려 할 때 불립니다. 선택할 과업의 `id`를 받으며, 개요로 돌아갈 때는 `null`을 받습니다. |
 | `onStepChange` | `(detail: {id: string \| null}) => void` | — | 사용자가 단계를 고를 때 불리며 선택할 단계의 `id`를 받습니다. |

@@ -20,11 +20,6 @@ title: 'Disclosure'
 - 섹션이 하나뿐인 화면에서는 쓰지 않고 정보를 처음부터 보여 줍니다.
 - 표의 셀 안에서는 쓰지 않습니다. 공간이 좁고, 펼칠 때마다 행 높이가 바뀌어 정보를 읽기 어렵습니다.
 
-## 알아 둘 점 {#notes}
-
-- `open`과 `defaultOpen`은 함께 넘기지 않습니다.
-- 접어도 콘텐츠 안의 입력값은 사라지지 않습니다.
-
 ## 접근성 {#accessibility}
 
 - 여닫는 컨트롤은 `button`이며 펼침 상태를 `aria-expanded`로, 연결된 콘텐츠를 `aria-controls`로 알립니다.
@@ -42,7 +37,7 @@ title: 'Disclosure'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `open` | `boolean` | — | 펼침 상태를 직접 제어할 때 넘깁니다. 넘기면 `onOpenChange`에서 받은 값을 반영해야 펼쳐지거나 접힙니다. |
+| `open` | `boolean` | — | 펼침 상태를 직접 제어할 때 넘깁니다. 넘기면 `onOpenChange`에서 받은 값을 반영해야 펼쳐지거나 접힙니다. `defaultOpen`과 함께 쓸 수 없습니다. |
 | `defaultOpen` | `boolean` | `false` | 직접 제어하지 않을 때의 초기 펼침 상태입니다. |
 | `onOpenChange` | `(detail: OpenChangeDetails) => void` | — | 사용자가 버튼을 눌러 펼치거나 접으려 할 때 한 번 불리며 `{open}`을 받습니다. |
 | `label` **필수** | `string` | — | 버튼에 보이는 텍스트입니다. 펼쳤을 때 나올 내용을 짐작할 수 있게 씁니다. |

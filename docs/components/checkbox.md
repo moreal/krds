@@ -20,14 +20,6 @@ title: 'Checkbox'
 - 하나만 골라야 하면 `RadioGroup`을 씁니다.
 - 고르는 즉시 적용되는 설정에는 `Switch`를 씁니다. 체크박스는 제출이나 적용 같은 확정 단계가 따로 있는 흐름에 맞습니다.
 
-## 알아 둘 점 {#notes}
-
-- `checked`와 `defaultChecked`는 함께 넘기지 않습니다. 사용 중에 제어 방식을 바꾸지도 않습니다.
-- 폼에는 `name`이 있고 체크된 활성 체크박스만 제출됩니다. 일부 선택 상태는 제출 여부에 영향을 주지 않습니다.
-- 폼을 초기화하면 직접 제어하지 않는 체크박스는 `defaultChecked`로 돌아가고, `checked`로 제어하는 체크박스는 그대로 유지됩니다.
-- 전체 선택을 만들 때는 비활성 하위 옵션을 건드리지 않고, 선택 가능한 하위 옵션만 기준으로 상위 체크박스의 `checked`와 `indeterminate`를 계산합니다.
-- 좁은 화면에서 긴 레이블은 줄바꿈됩니다.
-
 ## 접근성 {#accessibility}
 
 - 실제 `input type="checkbox"`와 연결된 `label`로 렌더링하므로 화면 낭독기가 역할과 상태를 읽고, 레이블을 눌러도 토글됩니다.
@@ -55,9 +47,9 @@ title: 'Checkbox'
 | `invalid` | `boolean` | `false` | `true`이면 오류 상태로 표시하고 화면 낭독기에도 오류로 알립니다. |
 | `helpId` | `string` | — | 도움말 요소의 `id`입니다. 체크박스의 설명으로 연결합니다. |
 | `errorId` | `string` | — | 오류 메시지 요소의 `id`입니다. 체크박스의 설명으로 연결합니다. |
-| `checked` | `boolean` | — | 체크 여부를 직접 제어할 때 넘깁니다. 넘기면 `onCheckedChange`에서 받은 값을 반영해야 화면이 바뀝니다. |
+| `checked` | `boolean` | — | 체크 여부를 직접 제어할 때 넘깁니다. 넘기면 `onCheckedChange`에서 받은 값을 반영해야 화면이 바뀝니다. `defaultChecked`와 함께 쓸 수 없습니다. |
 | `defaultChecked` | `boolean` | `false` | 직접 제어하지 않을 때의 초기 체크 여부입니다. 처음 한 번만 읽습니다. |
-| `indeterminate` | `boolean` | `false` | `true`이면 일부 선택 상태로 표시합니다. 전체 선택 체크박스에서 하위 옵션의 선택 상태를 보고 직접 계산해 넘깁니다. |
+| `indeterminate` | `boolean` | `false` | `true`이면 일부 선택 상태로 표시합니다. 전체 선택 체크박스에서 하위 옵션의 선택 상태를 보고 직접 계산해 넘깁니다. 비활성 하위 옵션은 계산에서 뺍니다. |
 | `onCheckedChange` | `(detail: {checked: boolean}) => void` | — | 사용자가 체크박스를 토글할 때 한 번 불리며 `{checked}`를 받습니다. 속성 변경이나 폼 초기화로 값이 바뀔 때는 불리지 않습니다. |
 | `value` | `string` | `"on"` | 체크된 상태로 폼을 제출할 때 보내는 값입니다. |
 | `appearance` | `'default' \| 'chip'` | `"default"` | `default`는 일반 체크박스, `chip`은 칩 모양으로 표시합니다. |

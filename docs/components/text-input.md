@@ -20,12 +20,6 @@ title: 'Text input'
 - 여러 줄의 입력이 예상되면 `Textarea`를 씁니다.
 - 답의 내용이나 양식이 정해져 있으면 `RadioGroup`, `Checkbox`, `NativeSelect`를 씁니다.
 
-## 알아 둘 점 {#notes}
-
-- `name`을 주면 값이 폼과 함께 제출됩니다. `disabled`이면 제출에서 빠지고 `readOnly`이면 포함됩니다.
-- 폼을 초기화하면 `defaultValue`로 돌아갑니다. `value`로 제어하는 경우에는 넘긴 값을 그대로 유지하며 `onValueChange`는 불리지 않습니다.
-- 유효성 검사 시점과 오류 문구는 직접 정합니다.
-
 ## 접근성 {#accessibility}
 
 - `label`이 입력과 연결되어 접근 가능한 이름이 되고, 레이블을 눌러도 입력에 초점이 갑니다.

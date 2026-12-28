@@ -13,7 +13,7 @@
       "name": "items",
       "type": "readonly TabItem[]",
       "default": null,
-      "description": "탭 목록입니다. 항목마다 서로 다른 `value`, 탭에 보일 `label`, 패널에 넣을 `content`가 필요합니다. `disabled`인 탭은 선택할 수 없고, `id`를 주면 탭의 `id`로 쓰며 패널은 그 뒤에 `-panel`을 붙인 `id`를 가집니다."
+      "description": "탭 목록입니다. 항목마다 서로 다른 `value`, 탭에 보일 `label`, 패널에 넣을 `content`가 필요합니다. `disabled`인 탭은 선택할 수 없고, `id`를 주면 탭의 `id`로 쓰며 패널은 그 뒤에 `-panel`을 붙인 `id`를 가집니다. 선택하지 않은 패널도 사라지지 않고 상태를 유지합니다."
     },
     {
       "name": "label",
@@ -25,7 +25,7 @@
       "name": "value",
       "type": "string",
       "default": null,
-      "description": "선택된 탭의 `value`를 직접 제어할 때 넘깁니다. 선택할 수 있는 항목의 `value`여야 합니다."
+      "description": "선택된 탭의 `value`를 직접 제어할 때 넘깁니다. 선택할 수 있는 항목의 `value`여야 합니다. `onValueChange`에서 받은 값으로 갱신해야 하며, `defaultValue`와 함께 쓸 수 없습니다."
     },
     {
       "name": "defaultValue",
@@ -43,7 +43,7 @@
       "name": "activationMode",
       "type": "'manual' | 'automatic'",
       "default": "`\"manual\"`",
-      "description": "`manual`은 탭에 초점이 가도 선택되지 않고 `Enter`, `Space`, 클릭으로 선택합니다. `automatic`은 탭에 초점이 가면 바로 선택합니다."
+      "description": "`manual`은 탭에 초점이 가도 선택되지 않고 `Enter`, `Space`, 클릭으로 선택합니다. `automatic`은 탭에 초점이 가면 바로 선택합니다. 패널 내용을 바로 보여 줄 수 있을 때만 `automatic`을 씁니다."
     },
     {
       "name": "orientation",
@@ -81,11 +81,5 @@
     "선택된 패널 안에 초점을 받을 요소가 없으면 패널 자체가 초점을 받아, 키보드 사용자가 내용에 닿을 수 있습니다.",
     "선택 상태는 색만이 아닌 표시로 구분하며, 초점 표시와도 구별됩니다."
   ],
-  "notes": [
-    "`value`와 `defaultValue`는 함께 쓰지 않습니다. `value`를 넘기면 제어 방식이 되어, `onValueChange`에서 값을 바꾸지 않으면 원래 패널이 그대로 남습니다.",
-    "모든 패널은 숨겨져 있어도 계속 유지되므로, 탭을 오가도 패널 안의 입력 내용 같은 상태가 사라지지 않습니다.",
-    "탭을 선택해도 초점은 패널로 옮겨 가지 않고 탭에 남습니다.",
-    "항목이 없거나 모든 탭이 `disabled`이면 선택된 탭과 표시되는 패널이 없습니다.",
-    "`automatic`은 패널 내용을 바로 보여 줄 수 있을 때만 씁니다."
-  ]
+  "notes": []
 }

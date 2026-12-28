@@ -21,11 +21,8 @@ title: 'File upload'
 
 ## 알아 둘 점 {#notes}
 
-- `accept`, `maxBytes`, `maxFiles`로 정한 제한은 레이블 아래 안내 문구에 자동으로 표시됩니다.
-- 선택한 파일은 브라우저의 기본 폼 제출에 자동으로 들어가지 않습니다. 제출할 때 `files`의 각 `file`을 `FormData`에 `name`으로 직접 추가해 보냅니다.
-- `status`와 `progress`는 전송을 진행하면서 직접 갱신합니다.
-- 폼을 초기화하면 거부 사유 문구만 지워지고 `files`는 그대로입니다. 함께 비우려면 `files`에 `[]`를 넘깁니다.
-- 파일을 고른 뒤에도 선택 버튼은 계속 쓸 수 있고, 삭제한 파일을 다시 고를 수 있습니다.
+- 선택한 파일은 폼 제출에 자동으로 들어가지 않습니다. 제출할 때 `files`의 각 `file`을 `FormData`에 직접 추가합니다.
+- 폼을 초기화해도 `files`는 그대로입니다. 비우려면 `[]`를 넘깁니다.
 
 ## 접근성 {#accessibility}
 
@@ -46,7 +43,7 @@ title: 'File upload'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `files` **필수** | `readonly FileRecord[]` | — | 현재 첨부된 파일 목록입니다. 항상 직접 관리하며 처음에는 `[]`를 넘깁니다. 각 항목은 고유한 `id`, 실제 `file`, `status`(`staged`, `uploading`, `success`, `error`)와 선택적인 `progress`, `error`를 가집니다. |
+| `files` **필수** | `readonly FileRecord[]` | — | 현재 첨부된 파일 목록입니다. 항상 직접 관리하며 처음에는 `[]`를 넘깁니다. 각 항목은 고유한 `id`, 실제 `file`, `status`(`staged`, `uploading`, `success`, `error`)와 선택적인 `progress`, `error`를 가집니다. `status`와 `progress`는 전송 상황에 맞춰 직접 갱신합니다. |
 | `name` **필수** | `string` | — | 제출할 때 파일을 담을 필드 이름입니다. |
 | `label` **필수** | `string` | — | 업로드 영역의 레이블입니다. 어떤 용도의 파일을 올려야 하는지 알 수 있게 씁니다. |
 | `multiple` | `boolean` | `false` | `true`이면 새로 고른 파일을 기존 목록 뒤에 추가합니다. `false`이면 새 파일이 기존 파일을 대체하고, 여러 파일을 한꺼번에 끌어다 놓으면 모두 거부합니다. |

@@ -18,12 +18,6 @@ title: 'Visually hidden'
 
 - 간단한 이미지 설명이나 요소의 접근 가능한 이름에는 쓰지 않습니다. 대체 텍스트나 `aria-label` 같은 속성을 씁니다.
 
-## 알아 둘 점 {#notes}
-
-- `span` 요소로 렌더링합니다.
-- `interactive-overlay`로 겹친 입력은 `name`과 `value`, 폼 초기화 동작을 그대로 유지합니다.
-- 화면 크기가 바뀌거나 글자를 확대해도 겹친 컨트롤은 대체 요소와 같은 위치와 크기를 유지합니다.
-
 ## 접근성 {#accessibility}
 
 - 숨긴 텍스트는 `display: none`이나 `visibility: hidden`, 크기 0 없이 감추므로 화면 낭독기가 그대로 읽습니다.

@@ -15,11 +15,6 @@ title: 'Resize'
 - 이 컴포넌트는 선택한 값만 알려 줍니다. 실제로 화면에 배율을 적용하고 선택을 저장하는 일은 `onValueChange`에서 직접 합니다.
 - 모바일 앱에서는 이 컴포넌트 대신 익숙한 설정 화면에서 같은 기능을 제공할 수 있습니다.
 
-## 알아 둘 점 {#notes}
-
-- `value`로 직접 제어할 때 `onValueChange`에서 값을 갱신하지 않으면 선택과 표시는 원래 단계로 남습니다.
-- 브라우저나 기기의 확대 설정은 바꾸지 않습니다. 브라우저에서 200%, 400%로 확대했을 때도 화면이 문제없이 보이는지 함께 살핍니다.
-
 ## 접근성 {#accessibility}
 
 - 버튼은 `aria-expanded`로 목록이 펼쳐져 있는지 알리고, 현재 선택된 단계를 버튼 안에 함께 보여 줍니다.
@@ -41,7 +36,7 @@ title: 'Resize'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `value` | `string` | — | 선택된 단계의 `id`를 직접 제어합니다. `defaultValue`와 함께 쓸 수 없습니다. |
+| `value` | `string` | — | 선택된 단계의 `id`를 직접 제어합니다. `defaultValue`와 함께 쓸 수 없습니다. `onValueChange`에서 받은 값으로 갱신해야 합니다. |
 | `defaultValue` | `string` | `"100"` | 직접 제어하지 않을 때 처음 선택된 단계의 `id`입니다. |
 | `onValueChange` | `(detail: ValueChangeDetails<string>) => void` | — | 사용자가 다른 단계를 고르면 `{value}`를 받아 불립니다. `value`는 단계의 `id`이므로 배율은 `levels`에서 같은 `id`의 `percent`를 찾아 씁니다. |
 | `open` | `boolean` | — | 옵션 목록의 열림 상태를 직접 제어합니다. `defaultOpen`과 함께 쓸 수 없습니다. |
