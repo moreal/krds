@@ -1,7 +1,7 @@
-import { For, Show, createEffect, createMemo, createSignal, createUniqueId, flush, omit, untrack } from 'solid-js';
+import { For, Show, createEffect, createMemo, createSignal, createUniqueId, flush, omit, onSettled, untrack } from 'solid-js';
 import type { JSX } from '@solidjs/web';
-import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, isCommittableDate, parseIsoDate, weekday } from '@unofficial-krds/contracts';
-import type { AccessibleName, DateDraft, DateRangeValue, DateSelection, ValueChangeDetails } from '@unofficial-krds/contracts';
+import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, calendarSwitchOptions, isCommittableDate, listboxTarget, parseIsoDate, weekday } from '@unofficial-krds/contracts';
+import type { AccessibleName, CalendarSwitch, DateDraft, DateRangeValue, DateSelection, ValueChangeDetails } from '@unofficial-krds/contracts';
 import { useKrdsEnvironment } from '../../providers';
 import { settleThenNotify, validateConfiguration } from '../../internal/catalog';
 import { copyValue, dateConfig, emptyValue, endpoints, interpolate, nonemptyDictionary, notifyValue, sameValue, validateValue } from './model';
@@ -9,14 +9,14 @@ import type { DateValue } from './model';
 
 export type { DateRangeValue } from '@unofficial-krds/contracts';
 export interface CalendarTranslations {
-  previousMonth: string; nextMonth: string; today: string; clear: string; cancel: string; confirm: string;
+  previousMonth: string; nextMonth: string; yearSelect: string; monthSelect: string; yearLabel: string; monthOptionLabel: string; today: string; clear: string; cancel: string; confirm: string;
   selected: string; unavailable: string; adjacentMonth: string; dateLabel: string; monthLabel: string; visibleDayLabel: string;
   startLabel: string; endLabel: string; weekdays: readonly string[]; weekdayShort: readonly string[]; months: readonly string[];
 }
 const englishMonths = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const dictionaries: Record<'ko-KR'|'en-US', CalendarTranslations> = {
-  'ko-KR': { previousMonth:'이전 달', nextMonth:'다음 달', today:'오늘', clear:'지우기', cancel:'취소', confirm:'확인', selected:'선택됨', unavailable:'선택할 수 없음', adjacentMonth:'다른 달', dateLabel:'{year}년 {month}월 {day}일 {weekday}', monthLabel:'{year}년 {month}월', visibleDayLabel:'{day}일', startLabel:'시작일', endLabel:'종료일', weekdays:['일요일','월요일','화요일','수요일','목요일','금요일','토요일'], weekdayShort:['일','월','화','수','목','금','토'], months:englishMonths },
-  'en-US': { previousMonth:'Previous month', nextMonth:'Next month', today:'Today', clear:'Clear', cancel:'Cancel', confirm:'Confirm', selected:'Selected', unavailable:'Unavailable', adjacentMonth:'Outside displayed month', dateLabel:'{weekday}, {monthName} {day}, {year}', monthLabel:'{monthName} {year}', visibleDayLabel:'{day}', startLabel:'Start date', endLabel:'End date', weekdays:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], weekdayShort:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], months:englishMonths },
+  'ko-KR': { previousMonth:'이전 달', nextMonth:'다음 달', yearSelect:'연도 선택', monthSelect:'월 선택', yearLabel:'{year}년', monthOptionLabel:'{monthNumber}월', today:'오늘', clear:'지우기', cancel:'취소', confirm:'확인', selected:'선택됨', unavailable:'선택할 수 없음', adjacentMonth:'다른 달', dateLabel:'{year}년 {month}월 {day}일 {weekday}', monthLabel:'{year}년 {month}월', visibleDayLabel:'{day}일', startLabel:'시작일', endLabel:'종료일', weekdays:['일요일','월요일','화요일','수요일','목요일','금요일','토요일'], weekdayShort:['일','월','화','수','목','금','토'], months:englishMonths },
+  'en-US': { previousMonth:'Previous month', nextMonth:'Next month', yearSelect:'Select year', monthSelect:'Select month', yearLabel:'{year}', monthOptionLabel:'{monthName}', today:'Today', clear:'Clear', cancel:'Cancel', confirm:'Confirm', selected:'Selected', unavailable:'Unavailable', adjacentMonth:'Outside displayed month', dateLabel:'{weekday}, {monthName} {day}, {year}', monthLabel:'{monthName} {year}', visibleDayLabel:'{day}', startLabel:'Start date', endLabel:'End date', weekdays:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], weekdayShort:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], months:englishMonths },
 };
 type CalendarBaseProps = AccessibleName<JSX.Element> & Omit<JSX.HTMLAttributes<HTMLDivElement>, 'children'|'onChange'|'onInput'|'onSelect'> & {
   label?: JSX.Element; min?: string; max?: string; disabled?: boolean; required?: boolean;
@@ -65,6 +65,27 @@ export function Calendar(props: CalendarProps): JSX.Element {
   };
   validateConfiguration(validTranslations);
   const translations = createMemo(validTranslations);
+  const [opened, setOpened] = createSignal<CalendarSwitch|null>(null);
+  const dropDown = () => root.querySelector('[data-krds-internal="drop-down"]:has([aria-expanded="true"])');
+  onSettled(() => {
+    const outside = (event: PointerEvent) => { if (opened() && !dropDown()?.contains(event.target as Node)) setOpened(null); };
+    document.addEventListener('pointerdown', outside); return () => document.removeEventListener('pointerdown', outside);
+  });
+  const closeSwitch = (inside: Element) => { inside.closest('[data-krds-internal="drop-down"]')?.querySelector<HTMLButtonElement>('[data-krds-part="switch"]')?.focus(); setOpened(null); };
+  const toggleSwitch = (kind: CalendarSwitch) => {
+    if (props.disabled) return;
+    setOpened(opened() === kind ? null : kind); flush();
+    root.querySelector<HTMLButtonElement>('[data-krds-part="option"][aria-selected="true"]')?.focus();
+  };
+  const switchKeydown: JSX.EventHandler<HTMLDivElement,KeyboardEvent> = event => {
+    if (!opened() || event.isComposing || event.keyCode === 229) return;
+    if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); closeSwitch(event.currentTarget); return; }
+    const options = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[data-krds-part="option"]:not(:disabled)'));
+    const target = listboxTarget(event.key, options.indexOf(event.target as HTMLButtonElement), options.length);
+    if (target !== null) { event.preventDefault(); options[target]!.focus(); }
+  };
+  const switchLabel = (kind: CalendarSwitch, date: string) => { const parts = parseIsoDate(date)!; return interpolate(kind === 'year' ? translations().yearLabel : translations().monthOptionLabel, { ...parts, monthNumber: date.slice(5,7), monthName: translations().months[parts.month-1] }); };
+  const switchName = (kind: CalendarSwitch) => kind === 'year' ? translations().yearSelect : translations().monthSelect;
   const heading = createMemo(() => {
     const date = parseIsoDate(month())!;
     return interpolate(translations().monthLabel, { ...date, monthName: translations().months[date.month-1] });
@@ -151,8 +172,12 @@ export function Calendar(props: CalendarProps): JSX.Element {
   const attr = (part:string, state='') => ({ 'data-krds-component':'calendar', 'data-krds-part':part, 'data-krds-state':state });
   return <div {...native} ref={[element => { root=element; }, props.ref]} id={id} class={props.class} style={props.style} dir={props.dir ?? environment.direction()} role="group" aria-label={props['aria-label']} aria-labelledby={labelledby()} {...attr('root')}>
     <Show when={props.label}><div id={`${id}-label`}>{props.label}</div></Show>
-    <div {...attr('header')}><button type="button" {...attr('previous',props.disabled || !navigationMonth(-1) ? 'disabled' : '')} aria-label={translations().previousMonth} disabled={props.disabled || !navigationMonth(-1)} onClick={() => { const target=navigationMonth(-1); if (!props.disabled && target) setMonth(target); }}>‹</button><h2 id={`${id}-heading`} aria-live="polite" aria-atomic="true" {...attr('heading')}>{heading()}</h2><button type="button" {...attr('next',props.disabled || !navigationMonth(1) ? 'disabled' : '')} aria-label={translations().nextMonth} disabled={props.disabled || !navigationMonth(1)} onClick={() => { const target=navigationMonth(1); if (!props.disabled && target) setMonth(target); }}>›</button></div>
+    <div {...attr('header')}><button type="button" {...attr('previous',props.disabled || !navigationMonth(-1) ? 'disabled' : '')} aria-label={translations().previousMonth} disabled={props.disabled || !navigationMonth(-1)} onClick={() => { const target=navigationMonth(-1); if (!props.disabled && target) setMonth(target); }}>‹</button><div data-krds-component="calendar" data-krds-internal="switch-wrap"><For each={['year','month'] as const}>{kind => { const open = () => opened() === kind && !props.disabled; return <div data-krds-component="calendar" data-krds-internal="drop-down" onKeyDown={switchKeydown} onFocusOut={event => { if (open() && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) setOpened(null); }}>
+      <button type="button" role="combobox" aria-haspopup="listbox" aria-expanded={open() ? 'true' : 'false'} aria-controls={open() ? `${id}-${kind}-select` : undefined} aria-label={switchName(kind)} disabled={props.disabled} {...attr('switch',open() ? 'open' : '')} onClick={() => toggleSwitch(kind)}>{switchLabel(kind,month())}</button>
+      <Show when={open()}><ul id={`${id}-${kind}-select`} role="listbox" aria-label={switchName(kind)} {...attr('select')}><For each={calendarSwitchOptions(kind,month(),config().min,config().max)}>{option => <li role="none"><button type="button" role="option" aria-selected={option.selected ? 'true' : 'false'} tabindex={-1} disabled={option.disabled} {...attr('option',[option.selected && 'selected',option.disabled && 'disabled'].filter(Boolean).join(' '))} onClick={event => { closeSwitch(event.currentTarget); setMonth(option.date); }}>{switchLabel(kind,option.date)}</button></li>}</For></ul></Show>
+    </div>; }}</For></div><button type="button" {...attr('next',props.disabled || !navigationMonth(1) ? 'disabled' : '')} aria-label={translations().nextMonth} disabled={props.disabled || !navigationMonth(1)} onClick={() => { const target=navigationMonth(1); if (!props.disabled && target) setMonth(target); }}>›</button></div>
     <div data-krds-component="calendar" data-krds-internal="table-scroll" role="region" aria-labelledby={`${id}-heading`} tabindex={0}>
+    <h2 id={`${id}-heading`} aria-live="polite" aria-atomic="true" {...attr('heading')}>{heading()}</h2>
     <table aria-labelledby={`${id}-heading`} {...attr('table')}><thead><tr><For each={translations().weekdays}>{(name,index) => <th scope="col" aria-label={name} {...attr('weekday')}>{translations().weekdayShort[index()]}</th>}</For></tr></thead><tbody><For each={[0,1,2,3,4,5]}>{row => <tr><For each={grid().slice(row*7,row*7+7)}>{date => <td {...attr('cell')}><Show when={date}>{date => <button type="button" data-date={date()} {...attr('day',states(date()))} aria-label={dateName(date())} aria-current={date() === props.today ? 'date' : undefined} aria-pressed={selected(date()) ? 'true' : 'false'} disabled={!selectable(date())} onKeyDown={event => keydown(event,date())} onClick={() => activate(date())}>{interpolate(translations().visibleDayLabel,{...parseIsoDate(date())!})}</button>}</Show></td>}</For></tr>}</For></tbody></table>
     </div>
     <div {...attr('footer')}><Show when={props.today}><button type="button" {...attr('today',!selectable(props.today!) ? 'disabled' : '')} disabled={!selectable(props.today!)} onClick={() => { if (props.today && selectable(props.today)) focusDate(props.today); }}>{translations().today}</button></Show><Show when={!props.required}><button type="button" {...attr('clear',props.disabled ? 'disabled' : '')} disabled={props.disabled} onClick={() => { if (!props.disabled) setDraft(emptyValue(range)); }}>{translations().clear}</button></Show><button type="button" {...attr('cancel',props.disabled ? 'disabled' : '')} disabled={props.disabled} onClick={() => { if (!props.disabled) { setDraft(copyValue(committed())); setMonth(initialMonth(committed())); props.onCancel?.(); } }}>{translations().cancel}</button><button type="button" {...attr('confirm',!canConfirm() ? 'disabled' : '')} disabled={!canConfirm()} onClick={confirm}>{translations().confirm}</button></div>

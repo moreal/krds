@@ -2,12 +2,14 @@
 import { ref } from 'vue';
 import { FileUpload, type FileRecord } from '@unofficial-krds/vue';
 
+const storedFiles = [{ id: 'stored', name: '주민등록등본.pdf', size: 17408, downloadHref: '#local-download', viewHref: '#local-view' }];
 const files = ref<readonly FileRecord[]>([]);
 </script>
 
 <template>
   <FileUpload
     :files="files"
+    :stored-files="storedFiles"
     label="첨부 서류"
     name="documents"
     multiple

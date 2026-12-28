@@ -9,7 +9,7 @@ const listed = (...patterns) => execFileSync('git', ['ls-files', '-z', '--cached
 
 const krdsProperty = /(?<![\w-])--krds-[A-Za-z0-9_-]+/g;
 const adapters = { angular: 'src/lib', lit: 'src', qwik: 'src', react: 'src', solid: 'src', svelte: 'src/lib', vue: 'src' };
-const sharedFiles = { 'coach-mark': ['coachpopover'], 'date-input': ['datemodel', 'dateutils', 'translations'] };
+const sharedFiles = { calendar: ['datemodel', 'dateutils', 'translations'], 'coach-mark': ['coachpopover'], 'date-input': ['datemodel', 'dateutils', 'translations'] };
 const plain = name => name.replaceAll('-', '').toLowerCase();
 
 function tokenViolations() {

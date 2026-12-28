@@ -1,8 +1,8 @@
 <script lang="ts">
 import {controlOwnership} from './control-ownership.svelte.js';
 const generatedId = $props.id();
-import { tick, untrack } from 'svelte';
-import { assertDateModeUnchanged, isCommittableDate, parseIsoDate, type DateDraft, formatIsoDate, calendarMonthGrid, addDays, addMonths, weekday, daysInMonth } from '@unofficial-krds/contracts';
+import { onMount, tick, untrack } from 'svelte';
+import { assertDateModeUnchanged, isCommittableDate, parseIsoDate, type DateDraft, formatIsoDate, calendarMonthGrid, calendarSwitchOptions, listboxTarget, type CalendarSwitch, addDays, addMonths, weekday, daysInMonth } from '@unofficial-krds/contracts';
 import type { CalendarProps, DateValue, ValueChangeDetails } from './types.js';
 import { bounds, empty, equal, texts, validateValue, calendarDictionary, template } from './date-utils.js';
 import { context } from './context.js';
@@ -45,7 +45,7 @@ function dayState(date: string) {
 }
 function replace(text: string, date: string) {
     const p = parseIsoDate(date)!;
-    return template(text, { year: p.year, month: p.month, day: p.day, weekday: t.weekdays[weekday(date)], monthName: t.months[p.month - 1] });
+    return template(text, { year: p.year, month: p.month, day: p.day, monthNumber: date.slice(5, 7), weekday: t.weekdays[weekday(date)], monthName: t.months[p.month - 1] });
 }
 function name(date: string) {
     const [a, b] = texts(tentative);
@@ -75,6 +75,43 @@ function canMonth(delta: number) {
 function navigate(delta: number) {
     if (canMonth(delta))
         view = addMonths(view, delta)!;
+}
+let opened = $state<CalendarSwitch | null>(null);
+onMount(() => {
+    const outside = (event: PointerEvent) => {
+        if (opened && !root.querySelector('[data-krds-internal="drop-down"]:has([aria-expanded="true"])')?.contains(event.target as Node))
+            opened = null;
+    };
+    document.addEventListener('pointerdown', outside);
+    return () => document.removeEventListener('pointerdown', outside);
+});
+function switchLabel(kind: CalendarSwitch, date: string) {
+    return replace(kind === 'year' ? t.yearLabel : t.monthOptionLabel, date);
+}
+function closeSwitch(inside: Element) {
+    inside.closest('[data-krds-internal="drop-down"]')?.querySelector<HTMLButtonElement>('[data-krds-part="switch"]')?.focus();
+    opened = null;
+}
+async function toggleSwitch(kind: CalendarSwitch) {
+    opened = opened === kind ? null : kind;
+    await tick();
+    root.querySelector<HTMLButtonElement>('[data-krds-part="option"][aria-selected="true"]')?.focus();
+}
+function switchKey(event: KeyboardEvent & { currentTarget: HTMLElement }) {
+    if (!opened || event.isComposing || event.keyCode === 229)
+        return;
+    if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        closeSwitch(event.currentTarget);
+        return;
+    }
+    const options = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[data-krds-part="option"]:not(:disabled)'));
+    const target = listboxTarget(event.key, options.indexOf(event.target as HTMLButtonElement), options.length);
+    if (target !== null) {
+        event.preventDefault();
+        options[target]!.focus();
+    }
 }
 async function focus(date: string) {
     view = date;
@@ -170,9 +207,10 @@ function cancel() {
 </script>
 <div dir={provider.direction} lang={(locale??provider.locale??'ko-KR').slice(0,2)} bind:this={root!} {id} role="group" aria-label={ariaLabel} aria-labelledby={labelledby??(label?`${id}-label`:undefined)} data-krds-component="calendar" data-krds-part="root" data-krds-state="">
  {#if label}<div id={`${id}-label`}>{label}</div>{/if}
- <div data-krds-component="calendar" data-krds-part="header" data-krds-state=""><button type="button" data-krds-component="calendar" data-krds-part="previous" data-krds-state={canMonth(-1)?'':'disabled'} aria-label={t.previousMonth} disabled={!canMonth(-1)} onclick={()=>navigate(-1)}>‹</button><h2 id={`${id}-heading`} aria-live="polite" aria-atomic="true" data-krds-component="calendar" data-krds-part="heading" data-krds-state="">{replace(t.monthLabel,view)}</h2><button type="button" data-krds-component="calendar" data-krds-part="next" data-krds-state={canMonth(1)?'':'disabled'} aria-label={t.nextMonth} disabled={!canMonth(1)} onclick={()=>navigate(1)}>›</button></div>
+ <div data-krds-component="calendar" data-krds-part="header" data-krds-state=""><button type="button" data-krds-component="calendar" data-krds-part="previous" data-krds-state={canMonth(-1)?'':'disabled'} aria-label={t.previousMonth} disabled={!canMonth(-1)} onclick={()=>navigate(-1)}>‹</button><div data-krds-component="calendar" data-krds-internal="switch-wrap">{#each ['year','month'] as const as kind}{@const open=opened===kind&&!disabled}{@const label=kind==='year'?t.yearSelect:t.monthSelect}<div role="none" data-krds-component="calendar" data-krds-internal="drop-down" onkeydown={switchKey} onfocusout={event=>{if(open&&event.relatedTarget&&!event.currentTarget.contains(event.relatedTarget as Node))opened=null;}}><button type="button" role="combobox" data-krds-component="calendar" data-krds-part="switch" data-krds-state={open?'open':''} aria-haspopup="listbox" aria-expanded={open} aria-controls={open?`${id}-${kind}-select`:undefined} aria-label={label} {disabled} onclick={()=>toggleSwitch(kind)}>{switchLabel(kind,view)}</button>{#if open}<ul id={`${id}-${kind}-select`} role="listbox" aria-label={label} data-krds-component="calendar" data-krds-part="select" data-krds-state="">{#each calendarSwitchOptions(kind,view,min,max) as option (option.date)}<li role="none"><button type="button" role="option" tabindex="-1" data-krds-component="calendar" data-krds-part="option" data-krds-state={[option.selected?'selected':'',option.disabled?'disabled':''].filter(Boolean).join(' ')} aria-selected={option.selected} disabled={option.disabled} onclick={event=>{closeSwitch(event.currentTarget);view=option.date;}}>{switchLabel(kind,option.date)}</button></li>{/each}</ul>{/if}</div>{/each}</div><button type="button" data-krds-component="calendar" data-krds-part="next" data-krds-state={canMonth(1)?'':'disabled'} aria-label={t.nextMonth} disabled={!canMonth(1)} onclick={()=>navigate(1)}>›</button></div>
  <!-- svelte-ignore a11y_no_noninteractive_tabindex (The named table scroll region receives native keyboard scroll focus.) -->
  <div data-krds-component="calendar" data-krds-internal="table-scroll" role="region" aria-labelledby={`${id}-heading`} tabindex="0">
+ <h2 id={`${id}-heading`} aria-live="polite" aria-atomic="true" data-krds-component="calendar" data-krds-part="heading" data-krds-state="">{replace(t.monthLabel,view)}</h2>
  <table aria-labelledby={`${id}-heading`} data-krds-component="calendar" data-krds-part="table" data-krds-state=""><thead><tr>{#each t.weekdays as day}<th scope="col" aria-label={day} data-krds-component="calendar" data-krds-part="weekday" data-krds-state="">{(locale??provider.locale??'ko-KR')==='ko-KR'?day.slice(0,1):day.slice(0,3)}</th>{/each}</tr></thead><tbody>{#each [0,1,2,3,4,5] as row}<tr>{#each grid.slice(row*7,row*7+7) as date}<td data-krds-component="calendar" data-krds-part="cell" data-krds-state="">{#if date}<button type="button" data-date={date} data-krds-component="calendar" data-krds-part="day" data-krds-state={dayState(date)} aria-label={name(date)} aria-current={date===today?'date':undefined} aria-pressed={selected(date)} disabled={!enabled(date)} onkeydown={event=>key(event,date)} onclick={()=>select(date)}>{replace(t.visibleDayLabel,date)}</button>{/if}</td>{/each}</tr>{/each}</tbody></table>
  </div>
  <div data-krds-component="calendar" data-krds-part="footer" data-krds-state="">{#if today}<button type="button" data-krds-component="calendar" data-krds-part="today" data-krds-state={enabled(today)?'':'disabled'} disabled={!enabled(today)} onclick={()=>today&&focus(today)}>{t.today}</button>{/if}{#if !required}<button type="button" data-krds-component="calendar" data-krds-part="clear" data-krds-state={disabled?'disabled':''} {disabled} onclick={()=>{if(!disabled)tentative=empty(mode);}}>{t.clear}</button>{/if}<button type="button" data-krds-component="calendar" data-krds-part="cancel" data-krds-state={disabled?'disabled':''} {disabled} onclick={cancel}>{t.cancel}</button><button type="button" data-krds-component="calendar" data-krds-part="confirm" data-krds-state={disabled||!valid?'disabled':''} disabled={disabled||!valid} onclick={confirm}>{t.confirm}</button></div>

@@ -81,7 +81,8 @@
       "component": "resize",
       "source": "kit-resize",
       "texts": [
-        "화면크기"
+        "화면크기",
+        "초기화"
       ]
     },
     {
@@ -100,7 +101,10 @@
         "업로드 중",
         "업로드 완료",
         "등록 가능한 파일 용량을 초과하였습니다.",
-        "삭제"
+        "삭제",
+        "다운로드",
+        "바로보기",
+        "전체 파일 삭제"
       ]
     },
     {
@@ -117,6 +121,13 @@
       "texts": [
         "선택",
         "제목"
+      ]
+    },
+    {
+      "component": "tag",
+      "source": "upstream/krds/raw/components/component_06_04.html",
+      "texts": [
+        "더 보기"
       ]
     },
     {
@@ -159,6 +170,14 @@
       "source": "kit-link",
       "texts": [
         "새 창 열림"
+      ]
+    },
+    {
+      "component": "calendar",
+      "source": "kit-calendar",
+      "texts": [
+        "연도 선택",
+        "월 선택"
       ]
     }
   ],
@@ -217,7 +236,8 @@
     {
       "component": "tag",
       "texts": [
-        "전체 삭제"
+        "전체 삭제",
+        "접기"
       ]
     },
     {

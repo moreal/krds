@@ -6,11 +6,13 @@ import { focusTarget, target, usable } from '../catalog-support.js';
 
 type Removal = { id: string; previous: readonly string[]; next: readonly string[]; control: HTMLElement };
 export class Tag extends KrdsElement {
-    static override properties = { items: { attribute: false }, mode: { type: String }, selectedIds: { attribute: false }, appliedBarId: { type: String, attribute: 'applied-bar-id' }, activeId: { state: true }, clearActive: { state: true } };
+    static override properties = { items: { attribute: false }, mode: { type: String }, selectedIds: { attribute: false }, appliedBarId: { type: String, attribute: 'applied-bar-id' }, visibleCount: { type: Number, attribute: 'visible-count' }, more: { state: true }, activeId: { state: true }, clearActive: { state: true } };
     declare items: TagContract['items'];
     declare mode: NonNullable<TagContract['mode']>;
     declare selectedIds: readonly string[] | undefined;
     declare appliedBarId: string;
+    declare visibleCount: number | undefined;
+    declare private more: boolean;
     declare private activeId: string;
     declare private clearActive: boolean;
     private localSelected: readonly string[] = [];
@@ -21,7 +23,7 @@ export class Tag extends KrdsElement {
     private enterControl: HTMLButtonElement | null = null;
     private enterIdentity: string | undefined;
     private enterMode: string | undefined;
-    constructor() { super(); this.items = []; this.mode = 'static'; this.appliedBarId = ''; this.activeId = ''; this.clearActive = false; }
+    constructor() { super(); this.items = []; this.mode = 'static'; this.appliedBarId = ''; this.more = false; this.activeId = ''; this.clearActive = false; }
     private toggle(id: string) {
         const current = this.selectedIds ?? this.localSelected;
         const ids = current.includes(id) ? current.filter(value => value !== id) : [...current, id];
@@ -87,10 +89,11 @@ export class Tag extends KrdsElement {
         unique(this.items.map(item => item.id));
         if (!['static', 'toggle', 'removable', 'add-filter', 'link'].includes(this.mode)) throw new TypeError('Invalid tag mode');
         if (this.mode !== 'removable' || !this.items.length) this.clearActive = false;
-        if (!this.items.some(item => item.id === this.activeId && !item.disabled)) this.activeId = this.items.find(item => !item.disabled)?.id ?? '';
+        const visible = this.more ? this.items : this.items.slice(0, this.visibleCount);
+        if (!visible.some(item => item.id === this.activeId && !item.disabled)) this.activeId = visible.find(item => !item.disabled)?.id ?? '';
         const tabIndex = (id: string, disabled?: boolean) => !disabled && !this.clearActive && this.activeId === id ? 0 : -1;
         return html`<div data-krds-component="tag" data-krds-part="root" data-krds-state="" part="root" data-krds-mode=${this.mode} role=${ifDefined(this.mode === 'static' ? undefined : 'group')} aria-label=${ifDefined(this.mode === 'static' ? undefined : this.label || '옵션 태그')} tabindex="-1" @keydown=${this.key} @keyup=${this.keyUp}>
-            <ul data-krds-component="tag" data-krds-part="list" data-krds-state="" part="list">${this.items.map((item, index) => {
+            <ul data-krds-component="tag" data-krds-part="list" data-krds-state="" part="list">${visible.map((item, index) => {
                 const selected = (this.selectedIds ?? this.localSelected).includes(item.id);
                 const focused = (event: FocusEvent) => { this.clearActive = false; this.activeId = item.id; if (this.enterControl !== event.currentTarget) this.enterControl = null; };
                 return html`<li data-krds-component="tag" data-krds-part="item" data-krds-state=${selected ? 'selected' : ''} part="item">
@@ -103,6 +106,7 @@ export class Tag extends KrdsElement {
                     }}>${item.label}</button>`}
                 </li>`;
             })}</ul>
+            ${this.visibleCount !== undefined && this.items.length > this.visibleCount ? html`<button data-krds-component="tag" data-krds-part="more" data-krds-state=${this.more ? 'expanded' : ''} part="more" type="button" aria-expanded=${this.more} @click=${() => { this.more = !this.more; }}>${this.more ? '접기' : '더 보기'}</button>` : ''}
             ${this.mode === 'removable' && this.items.length ? html`<button data-krds-component="tag" data-krds-part="clear" data-krds-state="" part="clear" tabindex=${this.clearActive || !this.activeId ? 0 : -1} type="button" @focus=${() => { this.clearActive = true; }} @click=${() => { this.pendingClear = true; this.emit('clear', {}); this.requestUpdate(); }}>전체 삭제</button>` : ''}
         </div>`;
     }

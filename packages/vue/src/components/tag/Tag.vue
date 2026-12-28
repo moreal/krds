@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import type { TagContract } from '@unofficial-krds/contracts';
 const p = defineProps<TagContract>();
 const emit = defineEmits<{
@@ -22,6 +22,8 @@ const emit = defineEmits<{
     ];
 }>();
 const root = ref<HTMLElement>(), list = ref<HTMLElement>(), active = ref(p.items.find(x => !x.disabled)?.id);
+const more = ref(false);
+const visible = computed(() => more.value ? p.items : p.items.slice(0, p.visibleCount));
 let pending: {
     id: string;
     index: number;
@@ -62,10 +64,10 @@ function activate(id: string) {
         void nextTick(() => { const bar = p.appliedBarId ? document.getElementById(p.appliedBarId) : null; bar?.focus(); });
     }
 }
-watch(() => p.items, async (items) => {
+watch(visible, async (items) => {
     if (!items.some(item => item.id === active.value && !item.disabled))
         active.value = items.find(item => !item.disabled)?.id;
-    if (!pending || items.some(x => x.id === pending!.id))
+    if (!pending || p.items.some(x => x.id === pending!.id))
         return;
     const before = pending.index;
     pending = null;
@@ -83,7 +85,7 @@ watch(() => p.items, async (items) => {
 <template>
 <div ref="root" data-krds-part="root" :data-krds-mode="mode??'static'" :role="mode&&mode!=='static'?'group':undefined" :aria-label="mode&&mode!=='static'?'옵션 태그':undefined" data-krds-component="tag" data-krds-state="">
 <ul ref="list" tabindex="-1" data-krds-part="list" @keydown="key" data-krds-component="tag" data-krds-state="">
-<li v-for="item in items" :key="item.id" data-krds-part="item" :data-krds-state="selectedIds?.includes(item.id)?'selected':''" data-krds-component="tag">
+<li v-for="item in visible" :key="item.id" data-krds-part="item" :data-krds-state="selectedIds?.includes(item.id)?'selected':''" data-krds-component="tag">
 <a v-if="mode==='link'" :data-tag-action="item.id" :href="item.disabled?undefined:item.href" :tabindex="!item.disabled&&active===item.id?0:-1" :aria-disabled="item.disabled||undefined">{{item.label}}</a>
 <template v-else-if="mode==='removable'">
 <span data-krds-part="label" data-krds-component="tag" data-krds-state="">{{item.label}}</span>
@@ -93,6 +95,7 @@ watch(() => p.items, async (items) => {
 <span v-else data-krds-part="label" data-krds-component="tag" data-krds-state="">{{item.label}}</span>
 </li>
 </ul>
+<button v-if="visibleCount!==undefined&&items.length>visibleCount" type="button" data-krds-part="more" :aria-expanded="more" @click="more=!more" data-krds-component="tag" :data-krds-state="more?'expanded':''">{{more?'접기':'더 보기'}}</button>
 <button v-if="mode==='removable'&&items.length" type="button" data-krds-part="clear" @click="emit('clear')" data-krds-component="tag" data-krds-state="">전체 삭제</button>
 </div>
 </template>

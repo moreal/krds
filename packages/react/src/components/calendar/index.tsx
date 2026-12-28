@@ -1,14 +1,14 @@
 import { useControlledMode } from '../../use-controlled-mode.js';
-import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, daysInMonth, formatIsoDate, parseIsoDate, weekday, type AccessibleName, type DateDraft, type DateSelection, type ValueChangeDetails } from '@unofficial-krds/contracts';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, calendarSwitchOptions, listboxTarget, type CalendarSwitch, daysInMonth, formatIsoDate, parseIsoDate, weekday, type AccessibleName, type DateDraft, type DateSelection, type ValueChangeDetails } from '@unofficial-krds/contracts';
 import { useKrdsEnvironment, type KrdsLocale } from '../../providers/index.js';
 import { clone, configuration, dictionary, empty, equal, notify, pair, text, validate, type DateValue } from './model.js';
 export type { DateRangeValue } from '@unofficial-krds/contracts';
-export interface CalendarTranslations { previousMonth: string; nextMonth: string; today: string; clear: string; cancel: string; confirm: string; selected: string; unavailable: string; adjacentMonth: string; dateLabel: string; visibleDayLabel: string; monthLabel: string; startLabel: string; endLabel: string; weekdayNames: string[]; weekdayShortNames: string[]; monthNames: string[]; }
+export interface CalendarTranslations { previousMonth: string; nextMonth: string; yearSelect: string; monthSelect: string; yearLabel: string; monthOptionLabel: string; today: string; clear: string; cancel: string; confirm: string; selected: string; unavailable: string; adjacentMonth: string; dateLabel: string; visibleDayLabel: string; monthLabel: string; startLabel: string; endLabel: string; weekdayNames: string[]; weekdayShortNames: string[]; monthNames: string[]; }
 const enMonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export function calendarTranslations(locale: KrdsLocale, overrides?: Partial<CalendarTranslations>): CalendarTranslations {
   const en = locale === 'en-US';
-  const result = dictionary({ previousMonth: en ? 'Previous month' : '이전 달', nextMonth: en ? 'Next month' : '다음 달', today: en ? 'Today' : '오늘', clear: en ? 'Clear' : '지우기', cancel: en ? 'Cancel' : '취소', confirm: en ? 'Confirm' : '확인', selected: en ? 'Selected' : '선택됨', unavailable: en ? 'Unavailable' : '선택할 수 없음', adjacentMonth: en ? 'Outside displayed month' : '다른 달', dateLabel: en ? '{weekday}, {monthName} {day}, {year}' : '{year}년 {month}월 {day}일 {weekday}', visibleDayLabel: en ? '{day}' : '{day}일', monthLabel: en ? '{monthName} {year}' : '{year}년 {month}월', startLabel: en ? 'Start date' : '시작일', endLabel: en ? 'End date' : '종료일', weekdayNames: en ? ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] : ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'], weekdayShortNames: en ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['일', '월', '화', '수', '목', '금', '토'], monthNames: en ? enMonths : Array.from({ length: 12 }, (_, index) => `${index + 1}월`) }, overrides);
+  const result = dictionary({ yearSelect: en ? 'Select year' : '연도 선택', monthSelect: en ? 'Select month' : '월 선택', yearLabel: en ? '{year}' : '{year}년', monthOptionLabel: en ? '{monthName}' : '{monthNumber}월', previousMonth: en ? 'Previous month' : '이전 달', nextMonth: en ? 'Next month' : '다음 달', today: en ? 'Today' : '오늘', clear: en ? 'Clear' : '지우기', cancel: en ? 'Cancel' : '취소', confirm: en ? 'Confirm' : '확인', selected: en ? 'Selected' : '선택됨', unavailable: en ? 'Unavailable' : '선택할 수 없음', adjacentMonth: en ? 'Outside displayed month' : '다른 달', dateLabel: en ? '{weekday}, {monthName} {day}, {year}' : '{year}년 {month}월 {day}일 {weekday}', visibleDayLabel: en ? '{day}' : '{day}일', monthLabel: en ? '{monthName} {year}' : '{year}년 {month}월', startLabel: en ? 'Start date' : '시작일', endLabel: en ? 'End date' : '종료일', weekdayNames: en ? ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] : ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'], weekdayShortNames: en ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['일', '월', '화', '수', '목', '금', '토'], monthNames: en ? enMonths : Array.from({ length: 12 }, (_, index) => `${index + 1}월`) }, overrides);
   for (const [names, length] of [[result.weekdayNames, 7], [result.weekdayShortNames, 7], [result.monthNames, 12]] as const) if (names.length !== length || names.some(name => !name.trim())) throw new TypeError('Calendar name arrays must be complete.');
   return result;
 }
@@ -23,7 +23,7 @@ export function Calendar(props: CalendarProps) {
   const firstMonth = (value: DateValue) => { const date = pair(value)[0] ?? referenceDate; return (date.slice(0, 7) < min.slice(0, 7) ? min : date.slice(0, 7) > max.slice(0, 7) ? max : date).slice(0, 7) + '-01'; };
   const [draft, setDraft] = useState<DateDraft>(() => clone(committed)); const [month, setMonth] = useState(() => firstMonth(committed));
   const key = JSON.stringify(committed); const previous = useRef(key);
-  const root = useRef<HTMLDivElement>(null); const pendingFocus = useRef<string | null>(null); const generatedId = useId(); const id = props.id ?? generatedId;
+  const [opened, setOpened] = useState<CalendarSwitch | null>(null); const root = useRef<HTMLDivElement>(null); const pendingFocus = useRef<string | null>(null); const generatedId = useId(); const id = props.id ?? generatedId;
   useLayoutEffect(() => { if (previous.current !== key) { previous.current = key; setDraft(clone(committed)); setMonth(firstMonth(committed)); } });
   const available = (date: string | null): date is string => date !== null && date >= min && date <= max && !props.disabled;
   const focusDate = (date: string) => { pendingFocus.current = date; setMonth(date.slice(0, 7) + '-01'); const button = root.current?.querySelector<HTMLButtonElement>(`[data-date="${date}"]`); if (button && button.dataset.month === date.slice(0, 7)) { button.focus(); pendingFocus.current = null; } };
@@ -34,6 +34,20 @@ export function Calendar(props: CalendarProps) {
     if (date) root.current?.querySelector<HTMLButtonElement>(`[data-date="${date}"]`)?.focus();
     else root.current?.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus();
   }, []);
+  useLayoutEffect(() => { if (opened) root.current?.querySelector<HTMLButtonElement>('[data-krds-part="option"][aria-selected="true"]')?.focus(); }, [opened]);
+  useEffect(() => {
+    if (!opened) return;
+    const outside = (event: PointerEvent) => { if (!root.current?.querySelector('[data-krds-internal="drop-down"]:has([aria-expanded="true"])')?.contains(event.target as Node)) setOpened(null); };
+    document.addEventListener('pointerdown', outside); return () => document.removeEventListener('pointerdown', outside);
+  }, [opened]);
+  const closeSwitch = (inside: Element) => { inside.closest('[data-krds-internal="drop-down"]')?.querySelector<HTMLButtonElement>('[data-krds-part="switch"]')?.focus(); setOpened(null); };
+  function switchKeyboard(event: KeyboardEvent<HTMLDivElement>) {
+    if (!opened || event.nativeEvent.isComposing || event.keyCode === 229) return;
+    if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); closeSwitch(event.currentTarget); return; }
+    const options = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[data-krds-part="option"]:not(:disabled)'));
+    const target = listboxTarget(event.key, options.indexOf(event.target as HTMLButtonElement), options.length);
+    if (target !== null) { event.preventDefault(); options[target]!.focus(); }
+  }
   const monthAllowed = (date: string | null) => date !== null && date.slice(0, 7) >= min.slice(0, 7) && date.slice(0, 7) <= max.slice(0, 7);
   const navigate = (delta: number) => { const target = addMonths(month, delta); if (target && monthAllowed(target)) setMonth(target); };
   const [start, end] = pair(draft); const selected = (date: string) => range ? !!(start && end && date >= start && date <= end) || date === start : date === start;
@@ -59,11 +73,15 @@ export function Calendar(props: CalendarProps) {
     if (target) focusDate(target);
   }
   const monthParts = parseIsoDate(month)!; const heading = text(t.monthLabel, { ...monthParts, monthName: t.monthNames[monthParts.month - 1] }); const grid = calendarMonthGrid(month);
+  const switchLabel = (kind: CalendarSwitch, date: string) => { const parts = parseIsoDate(date)!; return text(kind === 'year' ? t.yearLabel : t.monthOptionLabel, { ...parts, monthNumber: date.slice(5, 7), monthName: t.monthNames[parts.month - 1] }); };
   const attrs = (part: string, state: string | false | undefined = '') => ({ 'data-krds-component': 'calendar', 'data-krds-part': part, 'data-krds-state': state || '' });
   return <div {...attrs('root')} ref={root} id={id} dir={environment.direction} lang={locale} role="group" aria-label={props['aria-label']} aria-labelledby={props['aria-labelledby'] ?? (props.label != null ? `${id}-label` : undefined)}>
     {props.label != null && <div id={`${id}-label`}>{props.label}</div>}
-    <div {...attrs('header')}><button {...attrs('previous', (props.disabled || !monthAllowed(addMonths(month, -1))) && 'disabled')} type="button" aria-label={t.previousMonth} disabled={props.disabled || !monthAllowed(addMonths(month, -1))} onClick={() => navigate(-1)}>‹</button><h2 {...attrs('heading')} id={`${id}-heading`} aria-live="polite" aria-atomic="true">{heading}</h2><button {...attrs('next', (props.disabled || !monthAllowed(addMonths(month, 1))) && 'disabled')} type="button" aria-label={t.nextMonth} disabled={props.disabled || !monthAllowed(addMonths(month, 1))} onClick={() => navigate(1)}>›</button></div>
-    <div data-krds-component="calendar" data-krds-internal="table-scroll" role="region" aria-labelledby={`${id}-heading`} tabIndex={0}><table {...attrs('table')} aria-labelledby={`${id}-heading`}><thead><tr>{t.weekdayShortNames.map((name, index) => <th {...attrs('weekday')} key={index} scope="col" aria-label={t.weekdayNames[index]}>{name}</th>)}</tr></thead><tbody>{Array.from({ length: 6 }, (_, row) => <tr key={row}>{grid.slice(row * 7, row * 7 + 7).map((date, column) => {
+    <div {...attrs('header')}><button {...attrs('previous', (props.disabled || !monthAllowed(addMonths(month, -1))) && 'disabled')} type="button" aria-label={t.previousMonth} disabled={props.disabled || !monthAllowed(addMonths(month, -1))} onClick={() => navigate(-1)}>‹</button><div data-krds-component="calendar" data-krds-internal="switch-wrap">{(['year', 'month'] as const).map(kind => { const open = opened === kind && !props.disabled; const name = kind === 'year' ? t.yearSelect : t.monthSelect; return <div key={kind} data-krds-component="calendar" data-krds-internal="drop-down" onKeyDown={switchKeyboard} onBlur={event => { if (open && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpened(null); }}>
+      <button {...attrs('switch', open && 'open')} type="button" role="combobox" aria-haspopup="listbox" aria-expanded={open} aria-controls={open ? `${id}-${kind}-select` : undefined} aria-label={name} disabled={props.disabled} onClick={() => setOpened(open ? null : kind)}>{switchLabel(kind, month)}</button>
+      {open && <ul {...attrs('select')} id={`${id}-${kind}-select`} role="listbox" aria-label={name}>{calendarSwitchOptions(kind, month, min, max).map(option => <li key={option.date} role="none"><button {...attrs('option', [option.selected && 'selected', option.disabled && 'disabled'].filter(Boolean).join(' '))} type="button" role="option" aria-selected={option.selected} tabIndex={-1} disabled={option.disabled} onClick={event => { closeSwitch(event.currentTarget); setMonth(option.date); }}>{switchLabel(kind, option.date)}</button></li>)}</ul>}
+    </div>; })}</div><button {...attrs('next', (props.disabled || !monthAllowed(addMonths(month, 1))) && 'disabled')} type="button" aria-label={t.nextMonth} disabled={props.disabled || !monthAllowed(addMonths(month, 1))} onClick={() => navigate(1)}>›</button></div>
+    <div data-krds-component="calendar" data-krds-internal="table-scroll" role="region" aria-labelledby={`${id}-heading`} tabIndex={0}><h2 {...attrs('heading')} id={`${id}-heading`} aria-live="polite" aria-atomic="true">{heading}</h2><table {...attrs('table')} aria-labelledby={`${id}-heading`}><thead><tr>{t.weekdayShortNames.map((name, index) => <th {...attrs('weekday')} key={index} scope="col" aria-label={t.weekdayNames[index]}>{name}</th>)}</tr></thead><tbody>{Array.from({ length: 6 }, (_, row) => <tr key={row}>{grid.slice(row * 7, row * 7 + 7).map((date, column) => {
       if (!date) return <td {...attrs('cell')} key={column} />;
       const parts = parseIsoDate(date)!; const outside = date.slice(0, 7) !== month.slice(0, 7); const chosen = selected(date); const unavailable = !available(date); const isToday = date === props.today;
       const values = { ...parts, weekday: t.weekdayNames[weekday(date)], monthName: t.monthNames[parts.month - 1] };

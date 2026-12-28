@@ -110,7 +110,7 @@ export async function exercise(p, id, hooks = {}) {
       const before = await size(); const t = part(id, 'trigger').or(button(/화면크기/)).first(); await t.click(); await expect(t).toHaveAttribute('aria-expanded', 'true'); await hooks.shot?.('expanded');
       const controls = await t.getAttribute('aria-controls');
       const options = controls ? p.locator(`[id="${controls}"]`).locator('button, [role=menuitemradio], [role=option]') : p.getByRole('listitem').getByRole('button');
-      await options.last().click();
+      await options.filter({ hasText: '%' }).last().click();
       await expect.poll(size, { message: 'resize enlarges example text' }).toBeGreaterThan(before); await changed(); break;
     }
     case 'tts': {
@@ -167,7 +167,7 @@ export async function exercise(p, id, hooks = {}) {
     case 'file-upload': {
       await p.locator('input[type=file]').first().setInputFiles({ name: 'proof.txt', mimeType: 'text/plain', buffer: Buffer.from('independent local example') });
       await visibleText('proof.txt'); await changed();
-      await p.getByRole('button', { name: /삭제|제거/ }).first().click(); await expect(p.getByText('proof.txt')).toHaveCount(0); break;
+      await p.getByRole('button', { name: /proof\.txt (삭제|제거)/ }).first().click(); await expect(p.getByText('proof.txt')).toHaveCount(0); break;
     }
     case 'back-button': { const b = p.locator('[data-krds-component="back-button"]').getByRole('button').or(p.locator('button[data-krds-component="back-button"]')).or(button(/뒤로|이전/)).first(); await expectChange(() => b.click(), 'back request'); await changed(); break; }
     case 'pagination': {

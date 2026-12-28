@@ -32,6 +32,10 @@ export const months = ['January', 'February', 'March', 'April', 'May', 'June', '
 export interface CalendarTranslations {
     previousMonth: string;
     nextMonth: string;
+    yearSelect: string;
+    monthSelect: string;
+    yearLabel: string;
+    monthOptionLabel: string;
     today: string;
     clear: string;
     cancel: string;
@@ -51,7 +55,7 @@ export function translations(locale: 'ko-KR' | 'en-US', override: Partial<Calend
     if (!['ko-KR', 'en-US'].includes(locale))
         throw new TypeError('Unsupported locale');
     const ko = locale === 'ko-KR';
-    const resolved = { previousMonth: ko ? '이전 달' : 'Previous month', nextMonth: ko ? '다음 달' : 'Next month', today: ko ? '오늘' : 'Today', clear: ko ? '지우기' : 'Clear', cancel: ko ? '취소' : 'Cancel', confirm: ko ? '확인' : 'Confirm', selected: ko ? '선택됨' : 'Selected', unavailable: ko ? '선택할 수 없음' : 'Unavailable', adjacentMonth: ko ? '다른 달' : 'Outside displayed month', dateLabel: ko ? '{year}년 {month}월 {day}일 {weekday}' : '{weekday}, {monthName} {day}, {year}', visibleDayLabel: ko ? '{day}일' : '{day}', monthLabel: ko ? '{year}년 {month}월' : '{monthName} {year}', startLabel: ko ? '시작일' : 'Start date', endLabel: ko ? '종료일' : 'End date', weekdayNames: weekdays[locale], monthNames: months, ...override };
+    const resolved = { yearSelect: ko ? '연도 선택' : 'Select year', monthSelect: ko ? '월 선택' : 'Select month', yearLabel: ko ? '{year}년' : '{year}', monthOptionLabel: ko ? '{monthNumber}월' : '{monthName}', previousMonth: ko ? '이전 달' : 'Previous month', nextMonth: ko ? '다음 달' : 'Next month', today: ko ? '오늘' : 'Today', clear: ko ? '지우기' : 'Clear', cancel: ko ? '취소' : 'Cancel', confirm: ko ? '확인' : 'Confirm', selected: ko ? '선택됨' : 'Selected', unavailable: ko ? '선택할 수 없음' : 'Unavailable', adjacentMonth: ko ? '다른 달' : 'Outside displayed month', dateLabel: ko ? '{year}년 {month}월 {day}일 {weekday}' : '{weekday}, {monthName} {day}, {year}', visibleDayLabel: ko ? '{day}일' : '{day}', monthLabel: ko ? '{year}년 {month}월' : '{monthName} {year}', startLabel: ko ? '시작일' : 'Start date', endLabel: ko ? '종료일' : 'End date', weekdayNames: weekdays[locale], monthNames: months, ...override };
     for (const value of Object.values(resolved))
         if (typeof value === 'string' && !value.trim())
             throw new TypeError('Translation cannot be empty');

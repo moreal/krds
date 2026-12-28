@@ -214,9 +214,9 @@ const CheckboxExampleProps = {"label": "이용약관 동의", "name": "consent",
 
 export function CheckboxExample(){return <FormExample><Checkbox {...CheckboxExampleProps}/></FormExample>;}
 
-const TagExampleProps = {"items": [{"id": "a", "label": "서울"}, {"id": "b", "label": "부산"}]} satisfies TagProps;
+const TagExampleProps = {"items": [{"id": "a", "label": "서울"}, {"id": "b", "label": "부산"}, {"id": "c", "label": "대구"}, {"id": "d", "label": "인천"}, {"id": "e", "label": "광주"}], "visibleCount": 3} satisfies TagProps;
 
-export function TagExample(){const [ids,setIds]=useState<readonly string[]>([]);return <><Tag {...TagExampleProps} mode="toggle" selectedIds={ids} onSelectionChange={({ids})=>setIds(ids)}/><p role="status">선택 지역: {ids.map(id=>id==='a'?'서울':'부산').join(', ')||'없음'}</p></>;}
+export function TagExample(){const [ids,setIds]=useState<readonly string[]>([]);return <><Tag {...TagExampleProps} mode="toggle" selectedIds={ids} onSelectionChange={({ids})=>setIds(ids)}/><p role="status">선택 지역: {TagExampleProps.items.filter(({id})=>ids.includes(id)).map(({label})=>label).join(', ')||'없음'}</p></>;}
 
 const SwitchExampleProps = {"label": "예제 알림 받기", "name": "notification", "defaultChecked": false, "size": "medium"} satisfies SwitchProps;
 
@@ -258,7 +258,9 @@ const TextInputExampleProps = {"label": "신청인 이름", "name": "applicant",
 
 export function TextInputExample(){const [note,setNote]=useState('');return <><FormExample><TextInput {...TextInputExampleProps} iconAction={{label:'이름 입력 안내',onAction:()=>setNote('이름 입력 안내를 열었습니다.')}}/><p id="name-error">신청인 이름을 입력하세요.</p></FormExample><p role="status">{note}</p></>;}
 
-export function FileUploadExample(){const [files,setFiles]=useState<FileUploadProps['files']>([]);return <><FileUpload files={files} name="documents" label="첨부 서류" multiple accept=".txt,.pdf" maxFiles={3} maxBytes={1048576} onFilesChange={({value})=>setFiles(value)}/><p role="status">{`선택한 파일: ${files.map(({file})=>file.name).join(', ')||'없음'}`}</p></>;}
+const storedFiles = [{"id": "stored", "name": "주민등록등본.pdf", "size": 17408, "downloadHref": "#local-download", "viewHref": "#local-view"}] satisfies FileUploadProps['storedFiles'];
+
+export function FileUploadExample(){const [files,setFiles]=useState<FileUploadProps['files']>([]);return <><FileUpload files={files} storedFiles={storedFiles} name="documents" label="첨부 서류" multiple accept=".txt,.pdf" maxFiles={3} maxBytes={1048576} onFilesChange={({value})=>setFiles(value)}/><p role="status">{`선택한 파일: ${files.map(({file})=>file.name).join(', ')||'없음'}`}</p></>;}
 
 export function LanguageSwitcherExample(){const [locale,setLocale]=useState('ko');return <><LanguageSwitcher currentLocale={locale} options={[{locale:'ko',nativeLabel:'한국어',translatedLabel:'한국어',href:"#local-ko"},{locale:'en',nativeLabel:'English',translatedLabel:'영어',href:"#local-en"}]} onLocaleRequest={({locale})=>setLocale(locale)}/><p lang={locale}>{locale==='ko'?'한국어 예제':'English example'}</p></>;}
 

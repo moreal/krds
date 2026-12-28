@@ -1,12 +1,12 @@
 import { useKrdsEnvironment } from '../../providers';
-import { $, component$, useConstant, useComputed$, useId, useOnDocument, useSignal, useTask$, type JSXChildren, type QRL } from '@builder.io/qwik';
-import { assertDateModeUnchanged, calendarMonthGrid, isCommittableDate, parseIsoDate } from '@unofficial-krds/contracts';
-import type { AccessibleName, DateDraft, DateSelection, ValueChangeDetails } from '@unofficial-krds/contracts';
+import { $, component$, useConstant, useComputed$, useId, useOnDocument, useSignal, useTask$, useVisibleTask$, type JSXChildren, type QRL } from '@builder.io/qwik';
+import { assertDateModeUnchanged, calendarMonthGrid, calendarSwitchOptions, isCommittableDate, listboxTarget, parseIsoDate } from '@unofficial-krds/contracts';
+import type { AccessibleName, CalendarSwitch, DateDraft, DateSelection, ValueChangeDetails } from '@unofficial-krds/contracts';
 import type { NativeContract } from '../../internal/catalog';
 import { attrs, controlMode, copyValue, dateConfig, emptyValue, endpoints, interpolate, notifyDate, sameValue, validateValue, type DateValue, type Locale } from '../../internal/behavior';
-import { initializeKeyboardBoundary, preventCalendarNavigation } from '../../internal/event-props';
+import { initializeKeyboardBoundary, preventCalendarNavigation, preventCalendarSwitchKeys } from '../../internal/event-props';
 import { afterRender } from '../../internal/catalog';
-import { calendarTranslations, dayName, dayState, initialMonth, monthTarget, navigationTarget, selectedDate, type CalendarTranslations } from './model';
+import { calendarTranslations, dayName, dayState, initialMonth, monthTarget, navigationTarget, selectedDate, switchLabel, type CalendarTranslations } from './model';
 export type { CalendarTranslations } from './model';
 export type CalendarProps = NativeContract<DateSelection> & AccessibleName<JSXChildren> & {
     label?: JSXChildren;
@@ -62,6 +62,40 @@ export const Calendar = component$<CalendarProps>((props) => {
         if (target)
             await focusDate(target);
     });
+    const opened = useSignal<CalendarSwitch | null>(null);
+    useVisibleTask$(({ track, cleanup }) => {
+        if (!track(() => opened.value))
+            return;
+        const root = document.getElementById(id);
+        const outside = (event: PointerEvent) => { if (!root?.querySelector('[data-krds-internal="drop-down"]:has([aria-expanded="true"])')?.contains(event.target as Node))
+            opened.value = null; };
+        document.addEventListener('pointerdown', outside);
+        cleanup(() => document.removeEventListener('pointerdown', outside));
+    });
+    const toggleSwitch = $(async (kind: CalendarSwitch) => {
+        opened.value = opened.value === kind ? null : kind;
+        await afterRender();
+        if (opened.value === kind)
+            document.getElementById(id)?.querySelector<HTMLButtonElement>('[data-krds-part="option"][aria-selected="true"]')?.focus();
+    });
+    const switchKeydown = $((event: KeyboardEvent, element: HTMLElement) => {
+        if (!opened.value || event.isComposing || event.keyCode === 229)
+            return;
+        if (event.key === 'Escape') {
+            element.querySelector<HTMLButtonElement>('[data-krds-part="switch"]')?.focus();
+            opened.value = null;
+            return;
+        }
+        const options = Array.from(element.querySelectorAll<HTMLButtonElement>('[data-krds-part="option"]:not(:disabled)'));
+        const target = listboxTarget(event.key, options.indexOf(element.ownerDocument.activeElement as HTMLButtonElement), options.length);
+        if (target !== null)
+            options[target]!.focus();
+    });
+    const chooseMonth = $((date: string, element: HTMLElement) => {
+        element.closest('[data-krds-internal="drop-down"]')?.querySelector<HTMLButtonElement>('[data-krds-part="switch"]')?.focus();
+        opened.value = null;
+        month.value = date;
+    });
     const canConfirm = useComputed$(() => { const [start, end] = endpoints(draft.value); return !props.disabled && (start === null ? !props.required : start >= config.value.min && start <= config.value.max && (!range || end !== null && end >= config.value.min && end <= config.value.max)); });
     const confirm = $(async () => {
         const value = copyValue(draft.value);
@@ -89,7 +123,14 @@ export const Calendar = component$<CalendarProps>((props) => {
             if (!props.disabled && target)
                 month.value = target;
         }}>‹</button>
-   <h2 id={`${id}-heading`} aria-live="polite" aria-atomic="true" {...attrs('calendar', 'heading')}>{heading}</h2>
+   <div data-krds-component="calendar" data-krds-internal="switch-wrap">{(['year', 'month'] as const).map(kind => {
+            const open = opened.value === kind && !props.disabled, name = kind === 'year' ? t.value.yearSelect : t.value.monthSelect;
+            return <div key={kind} data-krds-component="calendar" data-krds-internal="drop-down" onKeyDown$={[preventCalendarSwitchKeys, switchKeydown]} onFocusOut$={(event, element) => { if (opened.value === kind && event.relatedTarget && !element.contains(event.relatedTarget as Node))
+                opened.value = null; }}>
+    <button type="button" tabIndex={0} role="combobox" aria-haspopup="listbox" aria-expanded={open} aria-controls={open ? `${id}-${kind}-select` : undefined} aria-label={name} disabled={props.disabled} {...attrs('calendar', 'switch', open ? 'open' : '')} onClick$={() => toggleSwitch(kind)}>{switchLabel(kind, month.value, t.value)}</button>
+    {open && <ul id={`${id}-${kind}-select`} role="listbox" aria-label={name} {...attrs('calendar', 'select')}>{calendarSwitchOptions(kind, month.value, config.value.min, config.value.max).map(option => <li key={option.date} role="none"><button type="button" role="option" aria-selected={option.selected} tabIndex={-1} disabled={option.disabled} {...attrs('calendar', 'option', [option.selected && 'selected', option.disabled && 'disabled'].filter(Boolean).join(' '))} onClick$={(_, element) => chooseMonth(option.date, element)}>{switchLabel(kind, option.date, t.value)}</button></li>)}</ul>}
+   </div>;
+        })}</div>
    <button type="button" tabIndex={0} aria-label={t.value.nextMonth} disabled={props.disabled || !next} {...attrs('calendar', 'next', props.disabled || !next ? 'disabled' : '')} onClick$={() => {
             const target = monthTarget(month.value, 1, config.value.min, config.value.max);
             if (!props.disabled && target)
@@ -97,6 +138,7 @@ export const Calendar = component$<CalendarProps>((props) => {
         }}>›</button>
   </div>
   <div data-krds-component="calendar" data-krds-internal="table-scroll" role="region" aria-labelledby={`${id}-heading`} tabIndex={0}>
+   <h2 id={`${id}-heading`} aria-live="polite" aria-atomic="true" {...attrs('calendar', 'heading')}>{heading}</h2>
    <table aria-labelledby={`${id}-heading`} {...attrs('calendar', 'table')}><thead><tr>{t.value.weekdays.map((name, index) => <th key={index} scope="col" aria-label={name} {...attrs('calendar', 'weekday')}>{t.value.weekdayShort[index]}</th>)}</tr></thead>
     <tbody>{[0, 1, 2, 3, 4, 5].map(row => <tr key={row}>{grid.slice(row * 7, row * 7 + 7).map((date, column) => <td key={column} {...attrs('calendar', 'cell')}>{date && <button type="button" tabIndex={props.disabled || date < config.value.min || date > config.value.max ? -1 : 0} data-date={date} aria-label={dayName(date, dayOptions, t.value)} aria-current={date === props.today ? 'date' : undefined} aria-pressed={selectedDate(date, draft.value, range)} disabled={props.disabled || date < config.value.min || date > config.value.max} {...attrs('calendar', 'day', dayState(date, dayOptions))} onKeyDown$={[preventCalendarNavigation, keydown]} onClick$={() => activate(date)}>{interpolate(t.value.visibleDayLabel, { ...parseIsoDate(date)! })}</button>}</td>)}</tr>)}</tbody>
    </table>

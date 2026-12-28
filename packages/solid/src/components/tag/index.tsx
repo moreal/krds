@@ -4,14 +4,16 @@ import { owned, keyedItems, focusTarget, ignoredKey } from '../../internal/catal
 
 export type TagProps = TagContract;
 export function Tag(props: TagProps) {
-  const items = keyedItems(() => props.items);
+  const [more, setMore] = createSignal(false);
+  const visible = () => more() ? props.items : props.items.slice(0, props.visibleCount);
+  const items = keyedItems(visible);
   const uid = createUniqueId();
   const [active, setActive] = createSignal(untrack(() => props.items.find(item => !item.disabled)?.id));
-  let list!: HTMLUListElement; onSettled(()=>{const entry=(event:KeyboardEvent)=>{if(event.key==='Tab'&&!list.contains(event.target as Node))setActive(props.items.find(item=>!item.disabled)?.id);};document.addEventListener('keydown',entry,true);return ()=>document.removeEventListener('keydown',entry,true);});
+  let list!: HTMLUListElement; onSettled(()=>{const entry=(event:KeyboardEvent)=>{if(event.key==='Tab'&&!list.contains(event.target as Node))setActive(visible().find(item=>!item.disabled)?.id);};document.addEventListener('keydown',entry,true);return ()=>document.removeEventListener('keydown',entry,true);});
   let pending: { id: string; order: string[] } | undefined;
   let armed: HTMLButtonElement | undefined;
   const control = (id: string) => document.getElementById(`${uid}-${id}`);
-  createEffect(() => ({ eligible: props.items.filter(item => !item.disabled).map(item => item.id), ids: props.items.map(item => item.id), active: active() }), ({ eligible, ids, active }) => {
+  createEffect(() => ({ eligible: visible().filter(item => !item.disabled).map(item => item.id), ids: props.items.map(item => item.id), active: active() }), ({ eligible, ids, active }) => {
     if (!eligible.includes(active ?? '')) setActive(eligible[0]);
     if (pending && !ids.includes(pending.id)) {
       const { id, order } = pending;
@@ -63,6 +65,7 @@ export function Tag(props: TagProps) {
         <a id={`${uid}-${item.id}`} href={item.disabled ? undefined : item.href} aria-disabled={item.disabled ? 'true' : undefined} tabindex={!item.disabled && active() === item.id ? 0 : -1} onFocus={() => setActive(item.id)}>{item.label}</a>
       </Show>
     </li>}</For></ul>
+    <Show when={props.visibleCount !== undefined && props.items.length > props.visibleCount}><button type="button" {...owned('tag', 'more', more() ? 'expanded' : '')} aria-expanded={more() ? 'true' : 'false'} onClick={() => setMore(value => !value)}>{more() ? '접기' : '더 보기'}</button></Show>
     <Show when={props.onClear && props.items.length && ['toggle', 'removable', 'add-filter'].includes(props.mode ?? 'static')}><button type="button" {...owned('tag', 'clear')} onClick={() => props.onClear?.()}>전체 삭제</button></Show>
   </div>;
 }

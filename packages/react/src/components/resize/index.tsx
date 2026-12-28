@@ -9,7 +9,7 @@ export function Resize({ levels = defaults, value, defaultValue, onValueChange, 
     return; visible.commit(next); onOpenChange?.({ open: next }); }; const choose = (next: string) => { if (next !== selected.current) {
     selected.commit(next);
     onValueChange?.({ value: next });
-} }; useEffect(() => { if (!visible.current)
+} }; const pick = (next: string) => { choose(next); request(false); trigger.current?.focus(); }; const base = levels.find(level => level.percent === 100); useEffect(() => { if (!visible.current)
     return; const outside = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node))
     request(false); }; document.addEventListener('pointerdown', outside); return () => document.removeEventListener('pointerdown', outside); }, [visible.current]); return <div {...part('resize', 'root')} ref={root} onKeyDown={e => { if (e.nativeEvent.isComposing)
     return; if (e.key === 'Escape' && visible.current) {
@@ -19,4 +19,4 @@ export function Resize({ levels = defaults, value, defaultValue, onValueChange, 
         trigger.current?.focus(); });
 } }}><button {...part('resize', 'trigger')} ref={trigger} type="button" aria-expanded={visible.current} aria-controls={id} onClick={() => request(!visible.current)} onKeyDown={e => { if (visible.current || e.nativeEvent.isComposing || !['ArrowUp', 'ArrowDown'].includes(e.key))
     return; e.preventDefault(); const index = levels.findIndex(l => l.id === selected.current); const next = levels[index + (e.key === 'ArrowUp' ? -1 : 1)]; if (next)
-    choose(next.id); }}>화면크기 <span {...part('resize', 'current')}>{levels.find(l => l.id === selected.current)?.label}</span></button><div ref={popup} style={floating} {...part('resize', 'list')} id={id} hidden={!visible.current}>{levels.map(level => <button key={level.id} {...part('resize', 'option', level.id === selected.current ? 'selected' : '')} type="button" aria-pressed={level.id === selected.current} onClick={() => { choose(level.id); request(false); trigger.current?.focus(); }}>{level.label}</button>)}</div></div>; }
+    choose(next.id); }}>화면크기 <span {...part('resize', 'current')}>{levels.find(l => l.id === selected.current)?.label}</span></button><div ref={popup} style={floating} {...part('resize', 'list')} id={id} hidden={!visible.current}>{levels.map(level => <button key={level.id} {...part('resize', 'option', level.id === selected.current ? 'selected' : '')} type="button" aria-pressed={level.id === selected.current} onClick={() => pick(level.id)}>{level.label}</button>)}{base && <div {...part('resize', 'footer')}><button {...part('resize', 'reset')} type="button" onClick={() => pick(base.id)}>초기화</button></div>}</div></div>; }

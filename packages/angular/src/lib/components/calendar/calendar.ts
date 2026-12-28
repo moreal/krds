@@ -1,5 +1,5 @@
-import { booleanAttribute, afterEveryRender, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, inject, Input, Output, signal, ViewChild, type OnInit, type OnChanges, type SimpleChanges } from '@angular/core';
-import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, formatIsoDate, isCommittableDate, parseIsoDate, weekday, type DateDraft, type DateRangeValue, type ValueChangeDetails } from '@unofficial-krds/contracts';
+import { booleanAttribute, DOCUMENT, afterEveryRender, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, inject, Input, Output, signal, ViewChild, type OnInit, type OnChanges, type OnDestroy, type SimpleChanges } from '@angular/core';
+import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, calendarSwitchOptions, listboxTarget, type CalendarSwitch, type CalendarSwitchOption, formatIsoDate, isCommittableDate, parseIsoDate, weekday, type DateDraft, type DateRangeValue, type ValueChangeDetails } from '@unofficial-krds/contracts';
 import { oneOf, checkBounds, checkDate, composing, ControlMode, dateFields, emptyDate, KRDS_ENVIRONMENT, same, type DateValue, type Locale } from '../../internal/behavior';
 import { calendarTranslations, interpolate, type CalendarTranslations } from '../../internal/translations';
 @Component({ selector: 'krds-calendar', standalone: true, host: { '[attr.id]': 'null' }, changeDetection: ChangeDetectionStrategy.OnPush,
@@ -7,10 +7,17 @@ import { calendarTranslations, interpolate, type CalendarTranslations } from '..
     @if (label) { <div [id]="id + '-label'">{{label}}</div> }
     <div data-krds-component="calendar" data-krds-part="header">
       <button type="button" data-krds-component="calendar" data-krds-part="previous" [disabled]="disabled || !canNavigate(-1)" [attr.aria-label]="t().previousMonth" (click)="navigate(-1)">‹</button>
-      <h2 data-krds-component="calendar" data-krds-part="heading" [id]="id + '-heading'" aria-live="polite" aria-atomic="true">{{heading()}}</h2>
+      <div data-krds-component="calendar" data-krds-internal="switch-wrap">@for (kind of switches; track kind) {
+        <div data-krds-component="calendar" data-krds-internal="drop-down" (keydown)="switchKeydown($event)" (focusout)="leaveSwitch($event, kind)">
+          <button type="button" role="combobox" data-krds-component="calendar" data-krds-part="switch" [attr.data-krds-state]="switchOpen(kind) ? 'open' : ''" aria-haspopup="listbox" [attr.aria-expanded]="switchOpen(kind)" [attr.aria-controls]="switchOpen(kind) ? id + '-' + kind + '-select' : null" [attr.aria-label]="switchName(kind)" [disabled]="disabled" (click)="toggleSwitch(kind)">{{switchLabel(kind, month())}}</button>
+          @if (switchOpen(kind)) { <ul [id]="id + '-' + kind + '-select'" role="listbox" [attr.aria-label]="switchName(kind)" data-krds-component="calendar" data-krds-part="select">@for (option of switchOptions(kind); track option.date) {
+            <li role="none"><button type="button" role="option" tabindex="-1" data-krds-component="calendar" data-krds-part="option" [attr.data-krds-state]="option.selected ? 'selected' : option.disabled ? 'disabled' : ''" [attr.aria-selected]="option.selected" [disabled]="option.disabled" (click)="chooseMonth($event, option.date)">{{switchLabel(kind, option.date)}}</button></li>
+          }</ul> }
+        </div>
+      }</div>
       <button type="button" data-krds-component="calendar" data-krds-part="next" [disabled]="disabled || !canNavigate(1)" [attr.aria-label]="t().nextMonth" (click)="navigate(1)">›</button>
     </div>
-    <div data-krds-component="calendar" data-krds-internal="table-scroll" role="region" [attr.aria-labelledby]="id + '-heading'" tabindex="0"><table data-krds-component="calendar" data-krds-part="table" [attr.aria-labelledby]="id + '-heading'">
+    <div data-krds-component="calendar" data-krds-internal="table-scroll" role="region" [attr.aria-labelledby]="id + '-heading'" tabindex="0"><h2 data-krds-component="calendar" data-krds-part="heading" [id]="id + '-heading'" aria-live="polite" aria-atomic="true">{{heading()}}</h2><table data-krds-component="calendar" data-krds-part="table" [attr.aria-labelledby]="id + '-heading'">
       <thead><tr>@for (name of t().weekdays; track $index; let index = $index) { <th scope="col" data-krds-component="calendar" data-krds-part="weekday" [attr.aria-label]="name">{{t().weekdayShort[index]}}</th> }</tr></thead>
       <tbody>@for (week of weeks(); track $index) { <tr>@for (day of week; track $index) {
         <td data-krds-component="calendar" data-krds-part="cell">@if (day) {
@@ -26,7 +33,7 @@ import { calendarTranslations, interpolate, type CalendarTranslations } from '..
     </div>
   </div>`,
 })
-export class Calendar implements OnInit, OnChanges {
+export class Calendar implements OnInit, OnChanges, OnDestroy {
     @Input({ required: true })
     id = '';
     @Input()
@@ -70,10 +77,46 @@ export class Calendar implements OnInit, OnChanges {
     private readonly controlMode = new ControlMode();
     private initialized = false;
     private pendingFocus: string | null = null;
+    private pendingOption = false;
+    readonly switches = ['year', 'month'] as const;
+    readonly opened = signal<CalendarSwitch | null>(null);
+    private readonly document = inject(DOCUMENT);
+    private readonly outside = (event: Event): void => { if (this.opened() && !this.root?.nativeElement.querySelector('[data-krds-internal="drop-down"]:has([aria-expanded="true"])')?.contains(event.target as Node))
+        this.opened.set(null); };
     constructor() { afterEveryRender(() => { if (this.pendingFocus && this.root) {
         this.root.nativeElement.querySelector<HTMLElement>(`[data-date="${this.pendingFocus}"]`)?.focus();
         this.pendingFocus = null;
-    } }); }
+    } if (this.pendingOption && this.root) {
+        this.pendingOption = false;
+        this.root.nativeElement.querySelector<HTMLElement>('[data-krds-part="option"][aria-selected="true"]')?.focus();
+    } }); this.document.addEventListener('pointerdown', this.outside); }
+    ngOnDestroy(): void { this.document.removeEventListener('pointerdown', this.outside); }
+    switchOpen(kind: CalendarSwitch): boolean { return this.opened() === kind && !this.disabled; }
+    switchName(kind: CalendarSwitch): string { return kind === 'year' ? this.t().yearSelect : this.t().monthSelect; }
+    switchLabel(kind: CalendarSwitch, day: string): string { return interpolate(kind === 'year' ? this.t().yearLabel : this.t().monthOptionLabel, this.values(day)); }
+    switchOptions(kind: CalendarSwitch): readonly CalendarSwitchOption[] { return calendarSwitchOptions(kind, this.month(), this.min, this.max); }
+    toggleSwitch(kind: CalendarSwitch): void { const next = this.opened() === kind ? null : kind; this.pendingOption = next !== null; this.opened.set(next); }
+    private closeSwitch(inside: Element): void { inside.closest('[data-krds-internal="drop-down"]')?.querySelector<HTMLElement>('[data-krds-part="switch"]')?.focus(); this.opened.set(null); }
+    chooseMonth(event: Event, day: string): void { this.closeSwitch(event.currentTarget as Element); this.month.set(day); }
+    leaveSwitch(event: FocusEvent, kind: CalendarSwitch): void { if (this.opened() === kind && event.relatedTarget && !(event.currentTarget as Element).contains(event.relatedTarget as Node))
+        this.opened.set(null); }
+    switchKeydown(event: KeyboardEvent): void {
+        if (!this.opened() || composing(event))
+            return;
+        const box = event.currentTarget as HTMLElement;
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            event.stopPropagation();
+            this.closeSwitch(box);
+            return;
+        }
+        const options = Array.from(box.querySelectorAll<HTMLButtonElement>('[data-krds-part="option"]:not(:disabled)'));
+        const target = listboxTarget(event.key, options.indexOf(event.target as HTMLButtonElement), options.length);
+        if (target !== null) {
+            event.preventDefault();
+            options[target].focus();
+        }
+    }
     ngOnInit(): void { this.controlMode.check(this.value, this.defaultValue); this.local.set(this.defaultValue === undefined ? emptyDate(this.mode) : this.defaultValue); this.initialized = true; this.validate(); this.resetDraft(); }
     ngOnChanges(changes: SimpleChanges): void { if (!this.initialized)
         return; this.controlMode.check(this.value, this.defaultValue); this.validate(); if (changes['value'])
@@ -83,7 +126,7 @@ export class Calendar implements OnInit, OnChanges {
     t(): CalendarTranslations { return calendarTranslations(this.locale, this.translations); }
     private resetDraft(): void { this.tentative.set(this.current()); const source = dateFields(this.current())[0] || this.referenceDate; this.month.set((source < (this.min ?? '0001-01-01') ? this.min! : source > (this.max ?? '9999-12-31') ? this.max! : source).slice(0, 7) + '-01'); }
     weeks(): ReadonlyArray<ReadonlyArray<string | null>> { const cells = calendarMonthGrid(this.month()); return Array.from({ length: 6 }, (_, i) => cells.slice(i * 7, i * 7 + 7)); }
-    private values(day: string): Record<string, string | number> { const parts = parseIsoDate(day)!; return { ...parts, weekday: this.t().weekdays[weekday(day)], monthName: this.t().months[parts.month - 1] }; }
+    private values(day: string): Record<string, string | number> { const parts = parseIsoDate(day)!; return { ...parts, monthNumber: day.slice(5, 7), weekday: this.t().weekdays[weekday(day)], monthName: this.t().months[parts.month - 1] }; }
     heading(): string { return interpolate(this.t().monthLabel, this.values(this.month())); }
     visibleDay(day: string): string { return interpolate(this.t().visibleDayLabel, this.values(day)); }
     unavailable(day: string): boolean { return this.disabled || !!this.min && day < this.min || !!this.max && day > this.max; }

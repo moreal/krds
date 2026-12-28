@@ -101,13 +101,42 @@ export const scenarios = {
     await page.keyboard.press('ArrowLeft');
     await expect(overview).toBeFocused();
   },
-  async calendar({ page }) {
+  async calendar({ page, part, shot }) {
     const day = page.getByRole('button', { name: /2024년 2월 20일/ });
     await expect(status(page)).toHaveText('선택한 날짜: 없음');
     await day.click();
     await expect(day).toHaveAttribute('aria-pressed', 'true');
     await button(page, '확인').click();
     await expect(status(page)).toHaveText('선택한 날짜: 2024-02-20');
+    const year = named(page, 'combobox', '연도 선택'), month = named(page, 'combobox', '월 선택'), list = page.getByRole('listbox'), option = name => named(page, 'option', name), selectedOption = page.getByRole('option', { selected: true });
+    await expect(year).toHaveText('2024년');
+    await expect(month).toHaveText('02월');
+    await month.click();
+    await expect(month).toHaveAttribute('aria-expanded', 'true');
+    await expect(selectedOption).toHaveText('02월');
+    await expect(selectedOption).toBeFocused();
+    await shot('calendar-month-select');
+    await page.keyboard.press('End');
+    await expect(option('12월')).toBeFocused();
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('Enter');
+    await expect(list).toHaveCount(0);
+    await expect(month).toBeFocused();
+    await expect(month).toHaveText('11월');
+    await expect(part('heading')).toHaveText('2024년 11월');
+    await month.click();
+    await year.click();
+    await expect(list).toHaveAccessibleName('연도 선택');
+    await expect(selectedOption).toBeFocused();
+    await option('2025년').click();
+    await expect(part('heading')).toHaveText('2025년 11월');
+    await year.click();
+    await part('heading').click();
+    await expect(list).toHaveCount(0);
+    await year.click();
+    await page.keyboard.press('Tab');
+    await expect(list).toHaveCount(0);
+    await expect(month).toBeFocused();
   },
   async 'date-input'({ page }) {
     const input = page.getByRole('textbox').first();
@@ -116,6 +145,15 @@ export const scenarios = {
     await expect(input).toHaveValue('2024-02-20');
     await expect(input).not.toHaveAttribute('aria-invalid', 'true');
     await expect(page.getByText('입력한 날짜: 2024-02-20')).toBeVisible();
+    await button(page, '달력 열기').click();
+    const dialog = page.getByRole('dialog'), month = named(page, 'combobox', '월 선택');
+    await month.click();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('listbox')).toHaveCount(0);
+    await expect(dialog).toBeVisible();
+    await expect(month).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
   },
   async checkbox({ page }) {
     const checkbox = named(page, 'checkbox', '이용약관 동의');
@@ -239,6 +277,13 @@ export const scenarios = {
     await expect(button(page, '부산')).toBeFocused();
     await seoul.click();
     await expect(result).toHaveText('선택 지역: 없음');
+    const more = button(page, '더 보기');
+    await expect(more).toHaveAttribute('aria-expanded', 'false');
+    await expect(button(page, '인천')).toHaveCount(0);
+    await more.click();
+    await expect(button(page, '접기')).toHaveAttribute('aria-expanded', 'true');
+    await button(page, '인천').click();
+    await expect(result).toHaveText('선택 지역: 인천');
   },
   async resize({ page, part }) {
     const trigger = part('trigger'), scaled = page.locator('section'), base = await fontSize(scaled);
@@ -252,6 +297,12 @@ export const scenarios = {
     await expect(trigger).toContainText('150%');
     await expect.poll(scale).toBeCloseTo(1.5, 2);
     await expect(button(page, '작업')).toBeVisible();
+    await trigger.click();
+    await button(page, '초기화').click();
+    await expect(trigger).toContainText('100%');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await expect(trigger).toBeFocused();
+    await expect.poll(scale).toBeCloseTo(1, 2);
   },
   async tts({ page, part }) {
     const state = part('status');
@@ -389,11 +440,20 @@ export const scenarios = {
     await page.keyboard.press('Enter');
     await (await chooser).setFiles({ name: '신청서.txt', mimeType: 'text/plain', buffer: Buffer.from('example') });
     await expect(selected).toHaveText('선택한 파일: 신청서.txt');
-    await expect(part('count')).toHaveText('1개 / 3개');
+    await expect(part('count')).toHaveText('2개 / 3개');
     await shot('file-upload-selected');
-    await page.getByRole('button', { name: /삭제/ }).click();
+    await button(page, '신청서.txt 삭제').click();
     await expect(selected).toHaveText('선택한 파일: 없음');
-    await expect(part('count')).toHaveText('0개 / 3개');
+    await expect(part('count')).toHaveText('1개 / 3개');
+    await expect(button(page, '전체 파일 삭제')).toHaveCount(0);
+    await input.setInputFiles([{ name: '신청서.txt', mimeType: 'text/plain', buffer: Buffer.from('example') }, { name: '위임장.txt', mimeType: 'text/plain', buffer: Buffer.from('example') }]);
+    await expect(selected).toHaveText('선택한 파일: 신청서.txt, 위임장.txt');
+    await button(page, '전체 파일 삭제').click();
+    await expect(selected).toHaveText('선택한 파일: 없음');
+    await expect(picker).toBeFocused();
+    await expect(link(page, '주민등록등본.pdf 다운로드')).toHaveAttribute('download', '주민등록등본.pdf');
+    await expect(link(page, '주민등록등본.pdf 바로보기 (새 창 열림)')).toHaveAttribute('target', '_blank');
+    await expect(button(page, '주민등록등본.pdf 삭제')).toHaveCount(0);
     await expect(input).toHaveValue('');
   },
   async 'back-button'({ page }) {

@@ -4649,8 +4649,8 @@
     {
       "sourcePath": "specs/components/calendar.md",
       "outputPath": "sources/specs/components/calendar.md.txt",
-      "bytes": 12024,
-      "sha256": "5dbd41505335313df0f9fcc56e276d7332930e7d150fa1b097a763267bf0e771"
+      "bytes": 12258,
+      "sha256": "2d46624fe848ec45a30a960ee59becdc48a1024723bec48ad3e9695ff4c1e8cc"
     },
     {
       "sourcePath": "specs/components/disclosure.md",
@@ -4727,8 +4727,8 @@
     {
       "sourcePath": "specs/components/tag.md",
       "outputPath": "sources/specs/components/tag.md.txt",
-      "bytes": 24576,
-      "sha256": "f31f1c52158069125a36bf4ca4ce373f3a3ef441a23b5e1a17c0dbb77610e5f5"
+      "bytes": 24708,
+      "sha256": "0b39a00f1185c1b750e765fd76513e5e4ed9af324aee00ed8f7bd131080cb184"
     },
     {
       "sourcePath": "specs/components/switch.md",
@@ -4787,8 +4787,8 @@
     {
       "sourcePath": "specs/components/file-upload.md",
       "outputPath": "sources/specs/components/file-upload.md.txt",
-      "bytes": 33789,
-      "sha256": "c92a6c3d08b3112477762f072516cfba8fdde8e453a6ece1387fb85116c61470"
+      "bytes": 34112,
+      "sha256": "f6156e30356cf1ab206bcc05b114651f010f5d3011d66e6260589aac77620634"
     },
     {
       "sourcePath": "specs/components/language-switcher.md",
@@ -4799,8 +4799,8 @@
     {
       "sourcePath": "specs/components/resize.md",
       "outputPath": "sources/specs/components/resize.md.txt",
-      "bytes": 19826,
-      "sha256": "48946add7c2308e93d57904e6d7f8afcaac70a1a263a0b339bdda47b13e85104"
+      "bytes": 19969,
+      "sha256": "0e365476d9f3a6e316a0e418143b2c179195e6b884fdfe8f0046c2a91a19ff35"
     },
     {
       "sourcePath": "specs/components/accessible-media.md",
@@ -9811,8 +9811,8 @@
     },
     {
       "path": "packages/contracts/src/full-catalog.ts",
-      "bytes": 60127,
-      "sha256": "b523e2d43ede85a1d17a7e62bed115092e8e14e1553582ddfbf804adf7d5d1e8"
+      "bytes": 60562,
+      "sha256": "31ecd9197d4b0e6f09f62e8a606449ae2848a6784ee6b75d57bbc9ac10a5a651"
     },
     {
       "path": "packages/contracts/src/types.ts",
@@ -9821,8 +9821,8 @@
     },
     {
       "path": "packages/styles/src/parts.json",
-      "bytes": 34145,
-      "sha256": "540e2a344117a054950023ba5fe765000f8eb69049a8369b34f7c79d0230ee9c"
+      "bytes": 34470,
+      "sha256": "aafdad33082ecb5afb33c8aceb25085b2c4a22ca6968326fc029a2a52e1c2def"
     },
     {
       "path": "packages/react/package.json",
@@ -10651,13 +10651,13 @@
     },
     {
       "path": "specs/components/calendar.md",
-      "bytes": 12024,
-      "sha256": "5dbd41505335313df0f9fcc56e276d7332930e7d150fa1b097a763267bf0e771"
+      "bytes": 12258,
+      "sha256": "2d46624fe848ec45a30a960ee59becdc48a1024723bec48ad3e9695ff4c1e8cc"
     },
     {
       "path": "catalog/component-guides/calendar.json",
-      "bytes": 6033,
-      "sha256": "908729e3de7abaffdd0cd6f45b0f5fa91900fed14c23e457513b06668e225d37"
+      "bytes": 7042,
+      "sha256": "d4b9095779b4af013f0261bd15459b961c06d53a4f26b8d604af3c7ab70ce44f"
     },
     {
       "path": "upstream/krds/raw/components/component_04_04.html",
@@ -10906,13 +10906,13 @@
     },
     {
       "path": "specs/components/tag.md",
-      "bytes": 24576,
-      "sha256": "f31f1c52158069125a36bf4ca4ce373f3a3ef441a23b5e1a17c0dbb77610e5f5"
+      "bytes": 24708,
+      "sha256": "0b39a00f1185c1b750e765fd76513e5e4ed9af324aee00ed8f7bd131080cb184"
     },
     {
       "path": "catalog/component-guides/tag.json",
-      "bytes": 4428,
-      "sha256": "bd2631ccf00b3e7ce847c491d2b89b1d59f00c22229a45e5a0cf784b8c29d7f5"
+      "bytes": 5001,
+      "sha256": "c196fbf0d19f8a5689321d1558574bc66592eef6e714d38b72b2ae2866fd3183"
     },
     {
       "path": "upstream/krds/raw/components/component_06_07.html",
@@ -11061,8 +11061,8 @@
     },
     {
       "path": "catalog/component-guides/date-input.json",
-      "bytes": 8380,
-      "sha256": "de1dbbcad06e94229f1923b4023a3689d5820b7a0b7f09f759961a6c3aa18bb5"
+      "bytes": 8452,
+      "sha256": "ee7c000daafcd3e88e40042462e1d786ae255bf6207221a45fb788acf1098a9f"
     },
     {
       "path": "upstream/krds/raw/components/component_09_02.html",
@@ -11101,13 +11101,13 @@
     },
     {
       "path": "specs/components/file-upload.md",
-      "bytes": 33789,
-      "sha256": "c92a6c3d08b3112477762f072516cfba8fdde8e453a6ece1387fb85116c61470"
+      "bytes": 34112,
+      "sha256": "f6156e30356cf1ab206bcc05b114651f010f5d3011d66e6260589aac77620634"
     },
     {
       "path": "catalog/component-guides/file-upload.json",
-      "bytes": 4822,
-      "sha256": "0cfd31e8b0b0c7600b88b4c817f0e3060a7764646d13d2eee28d58dbd2dffc0b"
+      "bytes": 5784,
+      "sha256": "288c8489916a4bd60ea379cdd9279d666421645be02dd8746489c9fc47db08ae"
     },
     {
       "path": "upstream/krds/raw/components/component_10_01.html",
@@ -11131,13 +11131,13 @@
     },
     {
       "path": "specs/components/resize.md",
-      "bytes": 19826,
-      "sha256": "48946add7c2308e93d57904e6d7f8afcaac70a1a263a0b339bdda47b13e85104"
+      "bytes": 19969,
+      "sha256": "0e365476d9f3a6e316a0e418143b2c179195e6b884fdfe8f0046c2a91a19ff35"
     },
     {
       "path": "catalog/component-guides/resize.json",
-      "bytes": 3512,
-      "sha256": "6d9b3a5f206e3081ed4785d19cfed8e39b658384916d1b009ebb2e959bb600ff"
+      "bytes": 3744,
+      "sha256": "5d9238e418213f779ff98b7ea50bc33a4d872e4f0802e8ecff716d280d00b3b2"
     },
     {
       "path": "upstream/krds/raw/components/component_11_01.html",

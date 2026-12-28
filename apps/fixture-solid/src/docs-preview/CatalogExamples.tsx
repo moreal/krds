@@ -96,9 +96,10 @@ export function TextareaExample() { return <FormExample><K.Textarea {...Textarea
 export function TextInputExample() { const [note, setNote] = createSignal(''); return <><FormExample><K.TextInput {...TextInputProps} iconAction={{ label: '이름 입력 안내', onAction: () => setNote('이름 입력 안내를 열었습니다.') }} /><p id="name-error">신청인 이름을 입력하세요.</p></FormExample><p role="status">{note()}</p></>; }
 export function RangeSliderExample() { return <FormExample><K.RangeSlider {...RangeSliderProps} /></FormExample>; }
 export function QuantityToggleExample() { return <FormExample><K.QuantityToggle {...QuantityToggleProps} /></FormExample>; }
+const regions = [{ id: 'a', label: '서울' }, { id: 'b', label: '부산' }, { id: 'c', label: '대구' }, { id: 'd', label: '인천' }, { id: 'e', label: '광주' }];
 export function TagExample() {
   const [ids, setIds] = createSignal<readonly string[]>([]);
-  return <><K.Tag items={[{ id: 'a', label: '서울' }, { id: 'b', label: '부산' }]} mode="toggle" selectedIds={ids()} onSelectionChange={({ ids }) => setIds(ids)} /><p role="status">선택 지역: {ids().map(id => id === 'a' ? '서울' : '부산').join(', ') || '없음'}</p></>;
+  return <><K.Tag items={regions} visibleCount={3} mode="toggle" selectedIds={ids()} onSelectionChange={({ ids }) => setIds(ids)} /><p role="status">선택 지역: {regions.filter(({ id }) => ids().includes(id)).map(({ label }) => label).join(', ') || '없음'}</p></>;
 }
 export function SpinnerExample() { const [done, setDone] = createSignal(false); return <div class="preview-stack"><K.Spinner {...SpinnerProps} pending={!done()} value={done() ? 100 : 40} /><K.Button variant="secondary" size="small" onClick={() => setDone(true)} disabled={done()}>작업 완료</K.Button></div>; }
 export function HelpPanelExample() { return <K.HelpPanel {...HelpPanelProps} />; }
@@ -116,9 +117,10 @@ export function TTSExample() {
   const [state, setState] = createSignal<K.TTSProps['state']>('idle');
   return <><p role="note">로컬 음성 안내 시뮬레이션입니다. 실제 음성이나 외부 음성 서비스를 사용하지 않습니다.</p><K.TTS {...TTSProps} state={state()} onRequest={({ action }) => setState(action === 'pause' ? 'paused' : action === 'stop' ? 'idle' : 'playing')} /></>;
 }
+const storedFiles = [{ id: 'stored', name: '주민등록등본.pdf', size: 17408, downloadHref: '#local-download', viewHref: '#local-view' }];
 export function FileUploadExample() {
   const [files, setFiles] = createSignal<K.FileUploadProps['files']>([]);
-  return <><K.FileUpload {...FileUploadProps} files={files()} onFilesChange={({ value }) => setFiles(value)} /><p role="status">{`선택한 파일: ${files().map(({ file }) => file.name).join(', ') || '없음'}`}</p></>;
+  return <><K.FileUpload {...FileUploadProps} files={files()} storedFiles={storedFiles} onFilesChange={({ value }) => setFiles(value)} /><p role="status">{`선택한 파일: ${files().map(({ file }) => file.name).join(', ') || '없음'}`}</p></>;
 }
 export function LanguageSwitcherExample() {
   const [locale, setLocale] = createSignal('ko');

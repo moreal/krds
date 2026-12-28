@@ -90,3 +90,44 @@ export function calendarMonthGrid(referenceDate: string): ReadonlyArray<string |
     return value < 0 || value > lastOrdinal ? null : fromOrdinal(value);
   });
 }
+
+export type CalendarSwitch = 'year' | 'month';
+export interface CalendarSwitchOption {
+  /** First day of the month the calendar displays once this option is chosen. */
+  date: string;
+  selected: boolean;
+  disabled: boolean;
+}
+const switchYearReach = 100;
+
+/** Options of the KRDS year and month switches: selectable years within a century of the displayed month, and all twelve months. */
+export function calendarSwitchOptions(kind: CalendarSwitch, displayed: string, min = '0001-01-01', max = '9999-12-31'): readonly CalendarSwitchOption[] {
+  const { year, month } = dateParts(displayed);
+  const first = dateParts(min);
+  const last = dateParts(max);
+  const monthStart = (parts: { year: number; month: number }) => formatIsoDate({ ...parts, day: 1 });
+  const lowest = monthStart(first);
+  const highest = monthStart(last);
+  if (kind === 'month') return Array.from({ length: 12 }, (_, index) => {
+    const date = monthStart({ year, month: index + 1 });
+    return { date, selected: index + 1 === month, disabled: date < lowest || date > highest };
+  });
+  const from = Math.max(first.year, year - switchYearReach);
+  const to = Math.min(last.year, year + switchYearReach);
+  return Array.from({ length: Math.max(0, to - from + 1) }, (_, index) => {
+    const target = monthStart({ year: from + index, month });
+    return { date: target < lowest ? lowest : target > highest ? highest : target, selected: from + index === year, disabled: false };
+  });
+}
+
+/** Index that a listbox key moves to, or null when the key does not move the focus. */
+export function listboxTarget(key: string, index: number, count: number): number | null {
+  if (!count) return null;
+  switch (key) {
+    case 'ArrowDown': return Math.min(count - 1, index + 1);
+    case 'ArrowUp': return Math.max(0, index - 1);
+    case 'Home': return 0;
+    case 'End': return count - 1;
+    default: return null;
+  }
+}

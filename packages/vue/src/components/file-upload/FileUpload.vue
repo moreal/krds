@@ -11,7 +11,7 @@ const emit = defineEmits<{
     filesChange: [
         detail: {
             value: readonly FileRecord[];
-            reason: 'picker' | 'drop' | 'remove';
+            reason: 'picker' | 'drop' | 'remove' | 'remove-all';
             addedIds: readonly string[];
             removedIds: readonly string[];
         }
@@ -49,7 +49,7 @@ function stage(candidates: readonly File[], reason: 'picker' | 'drop') {
                 rejected.push({ file, code: 'accept', message: '등록할 수 없는 파일 형식입니다.' });
             else if (p.maxBytes !== undefined && file.size > p.maxBytes)
                 rejected.push({ file, code: 'max-bytes', message: '등록 가능한 파일 용량을 초과하였습니다.' });
-            else if (p.multiple && p.maxFiles !== undefined && p.files.length + added.length >= p.maxFiles)
+            else if (p.multiple && p.maxFiles !== undefined && p.files.length + (p.storedFiles?.length ?? 0) + added.length >= p.maxFiles)
                 rejected.push({ file, code: 'max-files', message: '등록 가능한 파일 개수를 초과하였습니다.' });
             else
                 added.push({ id: `${id}-file-${++sequence}`, file, status: 'staged' });
@@ -71,6 +71,12 @@ function remove(id: string) {
         return;
     pendingRemove = id;
     emit('filesChange', { value: p.files.filter(x => x.id !== id), reason: 'remove', addedIds: [], removedIds: [id] });
+}
+function removeAll() {
+    if (p.disabled || !p.files.length)
+        return;
+    pendingRemove = p.files[0]!.id;
+    emit('filesChange', { value: [], reason: 'remove-all', addedIds: [], removedIds: p.files.map(x => x.id) });
 }
 function drop(e: DragEvent) { e.preventDefault(); drag.value = false; stage(Array.from(e.dataTransfer?.files ?? []), 'drop'); }
 useFileFormContribution(input, () => p.disabled ? [] : p.files.map(record => record.file));
@@ -123,7 +129,8 @@ onUnmounted(() => {
 <input ref="input" :id="id" type="file" data-krds-part="file-input" :name="name" :form="form" :multiple="multiple" :accept="accept" :disabled="disabled" tabindex="-1" aria-hidden="true" @change="choose" data-krds-component="file-upload" data-krds-state=""/>
 <button type="button" data-krds-component="file-upload" data-krds-part="picker" data-krds-state="" :disabled="disabled" :id="`${id}-picker`" :aria-describedby="`${description?`${id}-description `:''}${id}-help${errors.length?` ${id}-errors`:''}`" @click="input?.click()">파일선택</button>
 <div v-if="variant!=='button'" data-krds-part="dropzone" data-krds-state="" @dragover.prevent="!disabled&&(drag=true)" @dragleave="drag=false" @drop="drop" data-krds-component="file-upload">첨부할 파일을 여기에 끌어다 놓거나, 파일 선택 버튼을 눌러 파일을 직접 선택해주세요.</div>
-<p data-krds-part="count" data-krds-component="file-upload" data-krds-state="">{{files.length}}개{{maxFiles?` / ${maxFiles}개`:''}}</p>
+<div data-krds-component="file-upload" data-krds-internal="file-list">
+<p data-krds-part="count" data-krds-component="file-upload" data-krds-state="">{{files.length+(storedFiles?.length??0)}}개{{maxFiles?` / ${maxFiles}개`:''}}</p>
 <!-- KRDS groups a single file record in a paragraph and multiple records in a list. -->
 <component :is="multiple?'ul':'div'" data-krds-part="list" data-krds-component="file-upload" data-krds-state="">
 <component :is="multiple?'li':'p'" v-for="record in files" :key="record.id" data-krds-part="item" :data-krds-state="record.status" data-krds-component="file-upload">
@@ -134,7 +141,15 @@ onUnmounted(() => {
 <span v-if="record.error" data-krds-part="error" data-krds-component="file-upload" data-krds-state="">{{record.error}}</span>
 <button type="button" data-krds-part="remove" :data-file-id="record.id" :disabled="disabled" :aria-label="`${record.file.name} 삭제`" :aria-describedby="`${id}-${record.id}`" @click="remove(record.id)" data-krds-component="file-upload" data-krds-state="">삭제</button>
 </component>
+<component :is="multiple?'li':'p'" v-for="file in storedFiles" :key="file.id" data-krds-part="item" data-krds-state="success" data-krds-component="file-upload">
+<span data-krds-part="filename" data-krds-component="file-upload" data-krds-state="">{{file.name}}</span>
+<span data-krds-part="size" data-krds-component="file-upload" data-krds-state="">{{formatFileSize(file.size)}}</span>
+<a v-if="file.downloadHref" data-krds-part="download" :href="file.downloadHref" :download="file.name" :aria-label="`${file.name} 다운로드`" data-krds-component="file-upload" data-krds-state="">다운로드</a>
+<a v-if="file.viewHref" data-krds-part="view" :href="file.viewHref" target="_blank" rel="noopener noreferrer" :aria-label="`${file.name} 바로보기 (새 창 열림)`" data-krds-component="file-upload" data-krds-state="">바로보기</a>
 </component>
+</component>
+<button v-if="multiple&&files.length" type="button" data-krds-part="remove-all" :disabled="disabled" @click="removeAll" data-krds-component="file-upload" data-krds-state="">전체 파일 삭제</button>
+</div>
 <div v-if="errors.length" :id="`${id}-errors`">
 <p v-for="error in errors" :key="error" role="alert" data-krds-part="error" data-krds-component="file-upload" data-krds-state="">{{error}}</p>
 </div>

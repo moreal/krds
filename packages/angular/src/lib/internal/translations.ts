@@ -2,6 +2,10 @@ import { oneOf, type Locale } from './behavior';
 export interface CalendarTranslations {
     previousMonth: string;
     nextMonth: string;
+    yearSelect: string;
+    monthSelect: string;
+    yearLabel: string;
+    monthOptionLabel: string;
     today: string;
     clear: string;
     cancel: string;
@@ -35,7 +39,7 @@ const enMonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July'
 export function calendarTranslations(locale: Locale, overrides: Partial<CalendarTranslations> = {}): CalendarTranslations {
     oneOf(locale, ['ko-KR', 'en-US'], 'locale');
     const en = locale === 'en-US';
-    const result: CalendarTranslations = { previousMonth: en ? 'Previous month' : '이전 달', nextMonth: en ? 'Next month' : '다음 달', today: en ? 'Today' : '오늘', clear: en ? 'Clear' : '지우기', cancel: en ? 'Cancel' : '취소', confirm: en ? 'Confirm' : '확인', selected: en ? 'Selected' : '선택됨', unavailable: en ? 'Unavailable' : '선택할 수 없음', adjacentMonth: en ? 'Outside displayed month' : '다른 달', dateLabel: en ? '{weekday}, {monthName} {day}, {year}' : '{year}년 {month}월 {day}일 {weekday}', visibleDayLabel: en ? '{day}' : '{day}일', monthLabel: en ? '{monthName} {year}' : '{year}년 {month}월', startLabel: en ? 'Start date' : '시작일', endLabel: en ? 'End date' : '종료일', weekdays: en ? ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] : ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'], weekdayShort: en ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['일', '월', '화', '수', '목', '금', '토'], months: enMonths, ...overrides };
+    const result: CalendarTranslations = { yearSelect: en ? 'Select year' : '연도 선택', monthSelect: en ? 'Select month' : '월 선택', yearLabel: en ? '{year}' : '{year}년', monthOptionLabel: en ? '{monthName}' : '{monthNumber}월', previousMonth: en ? 'Previous month' : '이전 달', nextMonth: en ? 'Next month' : '다음 달', today: en ? 'Today' : '오늘', clear: en ? 'Clear' : '지우기', cancel: en ? 'Cancel' : '취소', confirm: en ? 'Confirm' : '확인', selected: en ? 'Selected' : '선택됨', unavailable: en ? 'Unavailable' : '선택할 수 없음', adjacentMonth: en ? 'Outside displayed month' : '다른 달', dateLabel: en ? '{weekday}, {monthName} {day}, {year}' : '{year}년 {month}월 {day}일 {weekday}', visibleDayLabel: en ? '{day}' : '{day}일', monthLabel: en ? '{monthName} {year}' : '{year}년 {month}월', startLabel: en ? 'Start date' : '시작일', endLabel: en ? 'End date' : '종료일', weekdays: en ? ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] : ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'], weekdayShort: en ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['일', '월', '화', '수', '목', '금', '토'], months: enMonths, ...overrides };
     for (const [key, value] of Object.entries(result))
         if (typeof value === 'string' ? !value.trim() : !value.every((part: string) => typeof part === 'string' && part.trim()))
             throw new TypeError(`Empty translation: ${key}`);

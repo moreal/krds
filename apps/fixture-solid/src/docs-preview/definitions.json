@@ -140,11 +140,11 @@
           "symbolOrBranch": "BackButtonExample",
           "ranges": [
             {
-              "start": 22533,
-              "end": 22787,
+              "start": 22857,
+              "end": 23111,
               "sha256": "6530c2613c60cc40a9752e05b930a1a6be5c9c19f68699e87f3968fedb2bfb5a",
-              "startLine": 131,
-              "endLine": 131
+              "startLine": 133,
+              "endLine": 133
             }
           ]
         },
@@ -262,11 +262,11 @@
               "endLine": 16
             },
             {
-              "start": 22788,
-              "end": 23566,
+              "start": 23112,
+              "end": 23890,
               "sha256": "fb63223d27f8662cc034c9d181fd0d5d425ac4c7f1b756ce314fe45d32cca225",
-              "startLine": 132,
-              "endLine": 136
+              "startLine": 134,
+              "endLine": 138
             }
           ]
         },
@@ -648,11 +648,11 @@
               "endLine": 52
             },
             {
-              "start": 20681,
-              "end": 21148,
+              "start": 20836,
+              "end": 21303,
               "sha256": "c9fa5ae856b8da4949312c4eb8114e9f71fd855bdc72e29bd3de0e7782ce9f8c",
-              "startLine": 111,
-              "endLine": 114
+              "startLine": 112,
+              "endLine": 115
             }
           ]
         },
@@ -1059,11 +1059,18 @@
               "endLine": 53
             },
             {
-              "start": 21556,
-              "end": 21890,
-              "sha256": "3baef09ae9bbba6c21f33e63604c20347c3e77e6c91a8c04ede039000e4128d4",
-              "startLine": 119,
-              "endLine": 122
+              "start": 21711,
+              "end": 21853,
+              "sha256": "d30185501a7794ada9e88cfa616e7202ef039450f63d2cb318a4be47383228a6",
+              "startLine": 120,
+              "endLine": 120
+            },
+            {
+              "start": 21854,
+              "end": 22214,
+              "sha256": "7b32ecb10e1c5ee62bd53f1ba57e33d8daf21a5d5dbfffc13a728d93d9dc143c",
+              "startLine": 121,
+              "endLine": 124
             }
           ]
         },
@@ -1242,11 +1249,11 @@
               "endLine": 51
             },
             {
-              "start": 19398,
-              "end": 19480,
+              "start": 19553,
+              "end": 19635,
               "sha256": "51bd4782962d8298c500fbd92391b40cfc3871ab651986047d404088aa666103",
-              "startLine": 104,
-              "endLine": 104
+              "startLine": 105,
+              "endLine": 105
             }
           ]
         },
@@ -1493,11 +1500,11 @@
               "endLine": 54
             },
             {
-              "start": 21891,
-              "end": 22211,
+              "start": 22215,
+              "end": 22535,
               "sha256": "9465ed8982f3668cf3c18252e00761e9f50e8f111a8a1c6fd292f8f22c3bb2a2",
-              "startLine": 123,
-              "endLine": 126
+              "startLine": 125,
+              "endLine": 128
             }
           ]
         },
@@ -1782,11 +1789,11 @@
               "endLine": 10
             },
             {
-              "start": 24943,
-              "end": 25173,
+              "start": 25267,
+              "end": 25497,
               "sha256": "3df3468bd809bf3920f13ab04c633a9770743ec183c064cad763b89a59310be2",
-              "startLine": 147,
-              "endLine": 147
+              "startLine": 149,
+              "endLine": 149
             }
           ]
         },
@@ -2094,11 +2101,11 @@
           "symbolOrBranch": "ResizeExample",
           "ranges": [
             {
-              "start": 22212,
-              "end": 22532,
+              "start": 22536,
+              "end": 22856,
               "sha256": "1bc09672780e62b07bc15237ddd53d99bf7b17c014eba90d491c3772c8021e6e",
-              "startLine": 127,
-              "endLine": 130
+              "startLine": 129,
+              "endLine": 132
             }
           ]
         },
@@ -2277,11 +2284,11 @@
               "endLine": 58
             },
             {
-              "start": 24169,
-              "end": 24942,
+              "start": 24493,
+              "end": 25266,
               "sha256": "d15665c71aa48639520aab6fa29376a21f22ff2e411b2dc74ae5ca470a4aca0a",
-              "startLine": 142,
-              "endLine": 146
+              "startLine": 144,
+              "endLine": 148
             }
           ]
         },
@@ -2338,11 +2345,11 @@
               "endLine": 38
             },
             {
-              "start": 19084,
-              "end": 19397,
+              "start": 19239,
+              "end": 19552,
               "sha256": "710718e4ac7beccf35b2ed88f88092908bfce4664e686b61b4ef948135f63a47",
-              "startLine": 103,
-              "endLine": 103
+              "startLine": 104,
+              "endLine": 104
             }
           ]
         },
@@ -2750,10 +2757,17 @@
           "ranges": [
             {
               "start": 18707,
-              "end": 19083,
-              "sha256": "1a2705cf8b5394d3dc706254454400d0b74e3972a029337ef480ff1dbb28a70e",
+              "end": 18874,
+              "sha256": "d8f15ab65ea93953f403f62f4796f65434b204554413964b5ff65c8093f83f4f",
               "startLine": 99,
-              "endLine": 102
+              "endLine": 99
+            },
+            {
+              "start": 18875,
+              "end": 19238,
+              "sha256": "767cc49ba87df05e06ae8bc178a5b3c23f020a73cbbeabb2db11b433924645b4",
+              "startLine": 100,
+              "endLine": 103
             }
           ]
         },
@@ -3007,11 +3021,11 @@
               "endLine": 59
             },
             {
-              "start": 23567,
-              "end": 24168,
+              "start": 23891,
+              "end": 24492,
               "sha256": "94c2920beb7e041b9a353a8568a38792f8698fa8fbde6175ba84127812f34231",
-              "startLine": 137,
-              "endLine": 141
+              "startLine": 139,
+              "endLine": 143
             }
           ]
         },
@@ -3129,11 +3143,11 @@
               "endLine": 56
             },
             {
-              "start": 21149,
-              "end": 21555,
+              "start": 21304,
+              "end": 21710,
               "sha256": "382d7be20a036c3b41ac1baead26a2ecf59ebd2325708ecd8bf6e70fbb304219",
-              "startLine": 115,
-              "endLine": 118
+              "startLine": 116,
+              "endLine": 119
             }
           ]
         },
@@ -3190,18 +3204,18 @@
               "endLine": 50
             },
             {
-              "start": 19481,
-              "end": 19670,
+              "start": 19636,
+              "end": 19825,
               "sha256": "2a128f8af99a4bb95e3f31e6ba3f5e22a7c8bb6e07447ed2a88d2c61161e1120",
-              "startLine": 105,
-              "endLine": 105
+              "startLine": 106,
+              "endLine": 106
             },
             {
-              "start": 19671,
-              "end": 20680,
+              "start": 19826,
+              "end": 20835,
               "sha256": "38c6ed9735d3c817ac7ef9ab35d949621d625391d79643a03fdc0ef8a90f6c4a",
-              "startLine": 106,
-              "endLine": 110
+              "startLine": 107,
+              "endLine": 111
             }
           ]
         },

@@ -77,10 +77,12 @@ export const ModalExample = component$(() => {
 
 export const TabsExample = component$(() => <Tabs label="안내" items={[{ value: 'overview', label: '개요', content: '개요 내용' }, { value: 'details', label: '상세', content: '상세 내용' }]}/>);
 
+const storedFiles = [{ id: 'stored', name: '주민등록등본.pdf', size: 17408, downloadHref: '#local-download', viewHref: '#local-view' }];
+
 export const FileUploadExample = component$(() => {
   const files = useSignal<FileUploadProps['files']>([]);
   return <>
-    <FileUpload label="첨부 서류" name="documents" files={files.value} multiple accept=".txt,.pdf" maxFiles={3} maxBytes={1048576} onFilesChange$={detail => { files.value = detail.value.map(record => ({ ...record, file: noSerialize(record.file)! })); }}/>
+    <FileUpload label="첨부 서류" name="documents" files={files.value} storedFiles={storedFiles} multiple accept=".txt,.pdf" maxFiles={3} maxBytes={1048576} onFilesChange$={detail => { files.value = detail.value.map(record => ({ ...record, file: noSerialize(record.file)! })); }}/>
     <p role="status">{`선택한 파일: ${files.value.map(record => record.file?.name).join(', ') || '없음'}`}</p>
   </>;
 });
@@ -177,9 +179,11 @@ export const FABExample = component$(() => {
   return <><FAB label="새 신청" icon="plus" onAction$={() => { count.value++; }}/><p role="status">새 신청 {count.value}건</p></>;
 });
 
+const regions = [{ id: 'a', label: '서울' }, { id: 'b', label: '부산' }, { id: 'c', label: '대구' }, { id: 'd', label: '인천' }, { id: 'e', label: '광주' }];
+
 export const TagExample = component$(() => {
   const ids = useSignal<readonly string[]>([]);
-  return <><Tag mode="toggle" items={[{ id: 'a', label: '서울' }, { id: 'b', label: '부산' }]} selectedIds={ids.value} onSelectionChange$={detail => { ids.value = detail.ids; }}/><p role="status">선택 지역: {ids.value.map(id => id === 'a' ? '서울' : '부산').join(', ') || '없음'}</p></>;
+  return <><Tag mode="toggle" visibleCount={3} items={regions} selectedIds={ids.value} onSelectionChange$={detail => { ids.value = detail.ids; }}/><p role="status">선택 지역: {regions.filter(({ id }) => ids.value.includes(id)).map(({ label }) => label).join(', ') || '없음'}</p></>;
 });
 
 export const StepIndicatorExample = component$(() => <StepIndicator mode="sequential" steps={[{ id: 'a', label: '약관 확인', status: 'complete' }, { id: 'b', label: '정보 입력', status: 'current' }, { id: 'c', label: '신청 완료', status: 'pending' }]}/>);

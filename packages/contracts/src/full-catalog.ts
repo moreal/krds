@@ -44,12 +44,12 @@ export type RadioGroupContract = ControlledValue<string | null> & FieldContract 
 export type CheckboxContract = FieldContract & ({ checked?: boolean; defaultChecked?: never; } | { checked?: never; defaultChecked?: boolean; }) & { indeterminate?: boolean; onCheckedChange?: (detail: {checked: boolean}) => void; value?: string; appearance?: 'default' | 'chip'; size?: 'medium' | 'large'; };
 export interface TagItem { id: string; label: string; href?: string; disabled?: boolean; }
 export interface LinkTagItem extends TagItem { href: string; }
-export type TagContract =
+export type TagContract = (
   | { items: readonly TagItem[]; mode?: 'static'; selectedIds?: never; onSelectionChange?: never; onRemove?: never; onAdd?: never; onClear?: never; appliedBarId?: never; }
   | { items: readonly TagItem[]; mode: 'toggle'; selectedIds?: readonly string[]; onSelectionChange?: (detail: {ids: readonly string[]}) => void; onRemove?: never; onAdd?: never; onClear?: () => void; appliedBarId?: never; }
   | { items: readonly TagItem[]; mode: 'removable'; selectedIds?: never; onSelectionChange?: never; onRemove?: (detail: {id: string}) => void; onAdd?: never; onClear?: () => void; appliedBarId?: never; }
   | { items: readonly TagItem[]; mode: 'add-filter'; selectedIds?: never; onSelectionChange?: never; onRemove?: never; onAdd?: (detail: {id: string}) => void; onClear?: () => void; appliedBarId?: string; }
-  | { items: readonly LinkTagItem[]; mode: 'link'; selectedIds?: never; onSelectionChange?: never; onRemove?: never; onAdd?: never; onClear?: never; appliedBarId?: never; };
+  | { items: readonly LinkTagItem[]; mode: 'link'; selectedIds?: never; onSelectionChange?: never; onRemove?: never; onAdd?: never; onClear?: never; appliedBarId?: never; }) & { visibleCount?: number; };
 export type SwitchContract = FieldContract & ({ checked?: boolean; defaultChecked?: never; } | { checked?: never; defaultChecked?: boolean; }) & { onCheckedChange?: (detail: {checked: boolean}) => void; value?: string; size?: 'medium' | 'large'; };
 export interface StepIndicatorContract { steps: readonly {id: string; label: string; status: 'pending' | 'current' | 'complete'; href?: string; optional?: boolean}[]; mode?: 'sequential' | 'adaptive'; onStepRequest?: (detail: {id: string}) => void; }
 export interface SpinnerContract { pending: boolean; value?: number; label: string; completionMessage: string; size?: Size; }
@@ -72,8 +72,10 @@ export interface TTSContract { summary: string; locale: string; state: 'idle' | 
 export type TextareaContract = ControlledValue<string> & FieldContract & { rows?: number; readOnly?: boolean; maxLength?: number; };
 export type TextInputContract = ControlledValue<string> & FieldContract & { type?: 'text' | 'email' | 'tel' | 'url' | 'password' | 'search'; autocomplete?: string; inputMode?: string; readOnly?: boolean; minLength?: number; maxLength?: number; pattern?: string; status?: 'default' | 'error' | 'success'; size?: Size; iconAction?: {label: string; onAction: () => void}; };
 export interface FileRecord { id: string; file: File; status: 'staged' | 'uploading' | 'success' | 'error'; progress?: number; error?: string; }
+/** A file the service already keeps: listed with links to download or open it, and never submitted again. */
+export interface StoredFile { id: string; name: string; size: number; downloadHref?: string; viewHref?: string; }
 export interface FileValidationFailure { file: File; code: 'accept' | 'max-files' | 'max-bytes'; message: string; }
-export type FileUploadContract = { files: readonly FileRecord[]; name: string; label: string; } & ({ multiple?: boolean; maxFiles?: never; } | { multiple: true; maxFiles?: number; }) & { accept?: string; maxBytes?: number; disabled?: boolean; onFilesChange: (detail: {value: readonly FileRecord[]; reason: 'picker' | 'drop' | 'remove'; addedIds: readonly string[]; removedIds: readonly string[]}) => void; onFilesRejected?: (detail: {rejected: readonly FileValidationFailure[]}) => void; };
+export type FileUploadContract = { files: readonly FileRecord[]; storedFiles?: readonly StoredFile[]; name: string; label: string; } & ({ multiple?: boolean; maxFiles?: never; } | { multiple: true; maxFiles?: number; }) & { accept?: string; maxBytes?: number; disabled?: boolean; onFilesChange: (detail: {value: readonly FileRecord[]; reason: 'picker' | 'drop' | 'remove' | 'remove-all'; addedIds: readonly string[]; removedIds: readonly string[]}) => void; onFilesRejected?: (detail: {rejected: readonly FileValidationFailure[]}) => void; };
 export interface LanguageOption { locale: string; nativeLabel: string; translatedLabel: string; href: string; separateService?: boolean; }
 export type LanguageSwitcherContract = ControlledOpen & { currentLocale: string; options: readonly LanguageOption[]; onLocaleRequest?: (detail: {locale: string; href: string}) => void; };
 export type ResizeContract = ControlledValue<string> & ControlledOpen & { levels?: readonly {id: string; label: string; percent: number}[]; };
@@ -1084,6 +1086,9 @@ export const fullCatalogDefinitions = {
       "status",
       "progress",
       "remove",
+      "download",
+      "view",
+      "remove-all",
       "error"
     ],
     "states": [
@@ -1134,7 +1139,9 @@ export const fullCatalogDefinitions = {
       "current",
       "list",
       "option",
-      "scale-icon"
+      "scale-icon",
+      "footer",
+      "reset"
     ],
     "states": [
       "open",
@@ -2391,6 +2398,9 @@ export const fullCatalogPartStates = {
       "error"
     ],
     "remove": [
+      "disabled"
+    ],
+    "remove-all": [
       "disabled"
     ],
     "error": [
