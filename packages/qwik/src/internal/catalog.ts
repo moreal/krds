@@ -2,7 +2,7 @@ import {registerModalLayer,topModal,afterLayerDisposal} from './modal-service';
 import { $, useComputed$, useSignal, useVisibleTask$, type QRL, type Signal } from '@builder.io/qwik';
 type Fn = (...args: any[]) => any;
 type NativeData<T> = T extends Fn ? QRL<T> : T extends File ? T : T extends readonly unknown[] ? { [K in keyof T]: NativeData<T[K]> } : T extends object ? { [K in keyof T]: NativeData<T[K]> } : T;
-export type NativeContract<T> = { [K in keyof T as Extract<T[K], Fn> extends never ? K : `${Extract<K,string>}$`]: Extract<T[K],Fn> extends never ? NativeData<T[K]> : QRL<Extract<T[K],Fn>> };
+export type NativeContract<T> = { [K in keyof T as Extract<T[K], Fn> extends never ? (K extends `on${string}` ? `${K}$` : K) : `${Extract<K,string>}$`]: Extract<T[K],Fn> extends never ? NativeData<T[K]> : QRL<Extract<T[K],Fn>> };
 export const owned = (component:string,part='root',state='') => ({'data-krds-component':component,'data-krds-part':part,'data-krds-state':state});
 export const states=(...tokens:(string|false|undefined)[])=>tokens.filter(Boolean).join(' ');
 export const safeRel=(target?:string,rel?:string)=>target==='_blank'?[...new Set(`${rel??''} noopener noreferrer`.trim().split(/\s+/))].join(' '):rel;

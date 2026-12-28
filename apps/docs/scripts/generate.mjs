@@ -93,36 +93,46 @@ const semanticContract = name => {
   const printer = ts.createPrinter({ newLine: ts.NewLineKind.LineFeed });
   return [...seen].filter(key => !flattened.has(key)).map(key => { const { node, file } = declarations.get(key); return printer.printNode(ts.EmitHint.Unspecified, node, file); }).join('\n\n');
 };
+const typeAcrossVariants = types => {
+  const distinct = [...new Set(types)].join(' | ').replace(/^(true \| false|false \| true)$/, 'boolean').split(' | ');
+  const subsumed = type => (type === "''" && distinct.includes('string')) || (['true', 'false'].includes(type) && distinct.includes('boolean'));
+  return distinct.filter(type => !subsumed(type)).join(' | ');
+};
+const mergeUnionVariants = variants => {
+  const merged = new Map();
+  for (const name of new Set(variants.flatMap(variant => [...variant.keys()]))) {
+    const accepted = variants.map(variant => variant.get(name)).filter(property => property && !property.barred);
+    merged.set(name, accepted.length === 0 ? { barred: true } : { ...accepted[0], required: accepted.length === variants.length && accepted.every(property => property.required), type: typeAcrossVariants(accepted.map(property => property.type)) });
+  }
+  return merged;
+};
 const semanticProperties = name => {
-  const properties = new Map();
-  const collect = (key, substitutions = {}) => {
+  const propertiesOf = (key, substitutions = {}) => {
     const declaration = declarations.get(key);
-    if (!declaration) return;
+    if (!declaration) return new Map();
     const { node, file } = declaration;
     const substitute = text => Object.entries(substitutions).reduce((value, [parameter, argument]) => value.replace(new RegExp(`\\b${parameter}\\b`, 'g'), argument), text);
-    const collectBase = (baseName, typeArguments) => {
+    const ofBase = (baseName, typeArguments) => {
       const parameters = declarations.get(baseName)?.node.typeParameters ?? [];
-      collect(baseName, Object.fromEntries(parameters.map((parameter, index) => [parameter.name.text, substitute(typeArguments?.[index]?.getText(file) ?? parameter.name.text)])));
+      return propertiesOf(baseName, Object.fromEntries(parameters.map((parameter, index) => [parameter.name.text, substitute(typeArguments?.[index]?.getText(file) ?? parameter.name.text)])));
     };
-    const collectMembers = members => {
-      for (const member of members) if (ts.isPropertySignature(member) && member.name && member.type) {
-        if (barredByUnionVariant(member)) continue;
-        properties.set(member.name.getText(file), { required: !member.questionToken, type: substitute(member.type.getText(file)).replaceAll('\n', ' '), event: /^on[A-Z]/.test(member.name.getText(file)) });
-      }
+    const ofMembers = members => new Map(members
+      .filter(member => ts.isPropertySignature(member) && member.name && member.type)
+      .map(member => [member.name.getText(file), barredByUnionVariant(member) ? { barred: true } : { required: !member.questionToken, type: substitute(member.type.getText(file)).replaceAll('\n', ' '), event: /^on[A-Z]/.test(member.name.getText(file)) }]));
+    const intersect = parts => new Map(parts.flatMap(part => [...part]));
+    const ofType = type => {
+      if (ts.isParenthesizedTypeNode(type)) return ofType(type.type);
+      if (ts.isIntersectionTypeNode(type)) return intersect(type.types.map(ofType));
+      if (ts.isUnionTypeNode(type)) return mergeUnionVariants(type.types.map(ofType));
+      if (ts.isTypeLiteralNode(type)) return ofMembers(type.members);
+      if (ts.isTypeReferenceNode(type)) return ofBase(type.typeName.getText(file), type.typeArguments);
+      throw new Error(`${key}: unsupported contract type ${type.getText(file)}`);
     };
-    const collectType = type => {
-      if (ts.isParenthesizedTypeNode(type)) collectType(type.type);
-      else if (ts.isIntersectionTypeNode(type) || ts.isUnionTypeNode(type)) type.types.forEach(collectType);
-      else if (ts.isTypeLiteralNode(type)) collectMembers(type.members);
-      else if (ts.isTypeReferenceNode(type)) collectBase(type.typeName.getText(file), type.typeArguments);
-      else throw new Error(`${key}: unsupported contract type ${type.getText(file)}`);
-    };
-    if (ts.isTypeAliasDeclaration(node)) return collectType(node.type);
-    for (const clause of node.heritageClauses ?? []) for (const base of clause.types) collectBase(base.expression.getText(file), base.typeArguments);
-    collectMembers(node.members);
+    if (ts.isTypeAliasDeclaration(node)) return ofType(node.type);
+    const bases = (node.heritageClauses ?? []).flatMap(clause => clause.types).map(base => ofBase(base.expression.getText(file), base.typeArguments));
+    return intersect([...bases, ofMembers(node.members)]);
   };
-  collect(`${name}Contract`);
-  return [...properties.entries()];
+  return [...propertiesOf(`${name}Contract`).entries()].filter(([, property]) => !property.barred);
 };
 const frameworkLabel = { react: 'React', solid: 'SolidJS', svelte: 'Svelte', vue: 'Vue', lit: 'Lit', qwik: 'Qwik', angular: 'Angular' };
 const partVocabulary = (await trackedJson('packages/styles/src/parts.json')).components;

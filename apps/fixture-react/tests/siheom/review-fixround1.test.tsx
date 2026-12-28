@@ -150,7 +150,7 @@ test('F11 link-mode roving arrows skip disabled native link options',async()=>{
 });
 
 test('FAB showLabel changes only visible primary text while preserving its native name and focus',async()=>{
- const action=vi.fn(),expanded=vi.fn();const view=render(<K.FAB label="새 신청" icon="plus" showLabel onAction={action} onExpandedChange={expanded}/>);const button=screen.getByRole('button',{name:'새 신청'});button.focus();view.rerender(<K.FAB label="새 신청" icon="plus" showLabel={false} onAction={action} onExpandedChange={expanded}/>);expect(button).toHaveFocus();expect(button.querySelector('[data-krds-part="label"]')).not.toBeVisible();expect(button).toHaveAccessibleName('새 신청');expect(action).not.toHaveBeenCalled();expect(expanded).not.toHaveBeenCalled();await userEvent.click(button);expect(action).toHaveBeenCalledTimes(1);
+ const action=vi.fn();const view=render(<K.FAB label="새 신청" icon="plus" showLabel onAction={action}/>);const button=screen.getByRole('button',{name:'새 신청'});button.focus();view.rerender(<K.FAB label="새 신청" icon="plus" showLabel={false} onAction={action}/>);expect(button).toHaveFocus();expect(button.querySelector('[data-krds-part="label"]')).not.toBeVisible();expect(button).toHaveAccessibleName('새 신청');expect(action).not.toHaveBeenCalled();await userEvent.click(button);expect(action).toHaveBeenCalledTimes(1);
 });
 
 test('Spinner determinate graphic reflects the actual percentage and keeps readable text outside rotation',()=>{

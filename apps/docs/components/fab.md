@@ -50,9 +50,19 @@ title: 'FAB'
 | `expanded` | `boolean` | — | 확장형에서 펼침 상태를 직접 제어할 때 넘깁니다. |
 | `defaultExpanded` | `boolean` | `false` | 직접 제어하지 않을 때의 초기 펼침 상태입니다. |
 | `onExpandedChange` | `(detail: {expanded: boolean}) => void` | — | 사용자가 확장형 버튼을 펼치거나 접으려 할 때 불리며 `{expanded}`를 받습니다. |
-| `actions` | `readonly {id: string; label: string; onAction: () => void}[]` | — | 넘기면 확장형이 됩니다. 펼쳤을 때 나오는 동작 목록이며, 각 항목은 `id`, `label`과 눌렀을 때 불리는 `onAction`을 가집니다. 4개 이상 넘기면 오류가 납니다. 동작을 눌러도 목록은 저절로 접히지 않습니다. |
+| `actions` | `readonly FABAction[]` | — | 넘기면 확장형이 됩니다. 펼쳤을 때 나오는 동작 목록이며, 각 항목은 `id`, `label`과 눌렀을 때 불리는 `onAction`을 가집니다. 4개 이상 넘기면 오류가 납니다. 동작을 눌러도 목록은 저절로 접히지 않습니다. |
 
 속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
+
+표에 나온 타입입니다.
+
+```ts
+export interface FABAction {
+    id: string;
+    label: string;
+    onAction: () => void;
+}
+```
 
 ## 스타일링 {#styling}
 

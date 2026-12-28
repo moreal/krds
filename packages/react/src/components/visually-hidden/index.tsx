@@ -1,10 +1,10 @@
 import type { VisuallyHiddenContract } from '@unofficial-krds/contracts';
 import { type CSSProperties, type ReactElement, type ReactNode, cloneElement, isValidElement } from 'react';
 import { part } from '../../catalog-utils.js';
-export interface VisuallyHiddenProps extends VisuallyHiddenContract {
-    children?: ReactNode;
-    surrogate?: ReactNode;
-}
+export type VisuallyHiddenProps = VisuallyHiddenContract & (
+    | { variant?: 'text' | 'aria-association'; children?: ReactNode; surrogate?: never }
+    | { variant: 'interactive-overlay'; children: ReactElement; surrogate?: ReactNode }
+);
 const clipping: CSSProperties = { position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap', borderWidth: 0 };
 export function VisuallyHidden({ id, lang, content, variant = 'text', children, surrogate }: VisuallyHiddenProps) { if (variant === 'interactive-overlay') {
     if (!isValidElement(children) || !['input', 'button', 'select', 'textarea'].includes(String(children.type)))

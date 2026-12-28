@@ -45,7 +45,7 @@ title: 'Tooltip'
 | `onOpenChange` | `(detail: OpenChangeDetails) => void` | — | 마우스를 올리거나 초점을 주거나 `Esc`를 누르는 등 사용자 동작으로 열림 상태가 바뀌려 할 때 불리며 새 상태를 `open`으로 받습니다. |
 | `text` **필수** | `string` | — | 툴팁에 표시할 텍스트입니다. 비워 둘 수 없습니다. `label` 관계에서는 이 텍스트가 트리거 버튼의 이름이 됩니다. |
 | `relationship` | `'description' \| 'label'` | `"description"` | 텍스트와 트리거의 관계입니다. `description`은 트리거의 보충 설명으로, `label`은 트리거의 이름으로 연결합니다. |
-| `triggerLabel` | `string` | — | 트리거 버튼의 접근 가능한 이름입니다. `description` 관계에서는 반드시 주고, `label` 관계에서는 주지 않습니다. |
+| `triggerLabel` | `string` | — | 트리거 버튼의 접근 가능한 이름입니다. `label` 관계에서는 `text`가 대신 이름이 됩니다. |
 | `triggerId` **필수** | `string` | — | 트리거 버튼의 `id`입니다. |
 | `textId` **필수** | `string` | — | 툴팁 텍스트 요소의 `id`입니다. 트리거가 이 `id`를 `aria-describedby` 또는 `aria-labelledby`로 참조합니다. |
 | `placement` | `HelpPlacement` | — | 팝업을 트리거의 어느 쪽에 둘지 정합니다. `top-start`, `top`, `top-end`, `bottom-start`, `bottom`, `bottom-end` 중 하나입니다. |

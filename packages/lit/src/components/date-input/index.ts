@@ -1,7 +1,7 @@
 import { html, type PropertyValues } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { live } from 'lit/directives/live.js';
-import { assertDateModeUnchanged, parseIsoDate } from '@unofficial-krds/contracts';
+import { assertDateModeUnchanged, dateRange, parseIsoDate } from '@unofficial-krds/contracts';
 import type { DateRangeValue } from '@unofficial-krds/contracts';
 import { KrdsElement, ValueState } from '../base.js';
 import { FormControlController } from '../../controllers/form-control-controller.js';
@@ -67,7 +67,7 @@ export class DateInput extends KrdsElement {
     private async focusCalendar() { const modal = this.renderRoot.querySelector<Modal>('krds-modal'); if (!modal)
         return; await modal.updateComplete; const calendar = modal.shadowRoot?.querySelector<Calendar>('krds-calendar'); if (!calendar || calendar.hasAttribute('data-focused'))
         return; calendar.setAttribute('data-focused', ''); await calendar.updateComplete; const selected = calendar.shadowRoot?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]:not(:disabled)') ?? calendar.shadowRoot?.querySelector<HTMLButtonElement>('button[data-date]:not(:disabled):not([data-krds-state~="outside-month"])') ?? calendar.shadowRoot?.querySelector<HTMLButtonElement>('button:not(:disabled)'); selected?.focus(); }
-    private rawValue(): DateValue { return this.dateMode === 'single' ? this.draftStart || null : { start: this.draftStart || null, end: this.draftEnd || null }; }
+    private rawValue(): DateValue { return this.dateMode === 'single' ? this.draftStart || null : dateRange(this.draftStart, this.draftEnd); }
     private validation(): { message: string; affected: readonly number[] } {
         const t = dictionary(this.locale, this.translations);
         const dates = this.dateMode === 'single' ? [this.draftStart] : [this.draftStart, this.draftEnd];

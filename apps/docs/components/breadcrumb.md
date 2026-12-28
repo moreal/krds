@@ -41,7 +41,7 @@ title: 'Breadcrumb'
 | --- | --- | --- | --- |
 | `items` **필수** | `readonly {id: string; label: string; href?: string}[]` | — | 홈과 현재 페이지 사이의 상위 페이지 목록입니다. 이동할 페이지가 없는 단계도 빼지 않고 넣으며, `href`가 없는 항목은 링크가 아닌 텍스트로 표시합니다. |
 | `home` **필수** | `LinkData` | — | 항상 첫 항목으로 표시하는 홈 링크입니다. `href`는 서비스의 실제 메인 화면 주소여야 합니다. |
-| `currentItem` | `{id: string; label: string}` | — | 현재 페이지입니다. `omitCurrent`가 `false`일 때 마지막 항목으로 표시하며, 이때 빠뜨리면 오류가 납니다. |
+| `currentItem` | `{id: string; label: string}` | — | 현재 페이지입니다. `omitCurrent`가 `false`일 때 마지막 항목으로 표시합니다. |
 | `omitCurrent` | `boolean` | `true` | 현재 페이지를 생략하고 바로 위 상위 페이지를 마지막 항목으로 둡니다. `false`로 두면 `currentItem`을 마지막에 링크가 아닌 텍스트로 표시합니다. |
 | `maxVisible` | `number` | `4` | 홈과 상위 페이지를 합쳐 한 줄에 보여 줄 항목 수입니다. 경로가 이보다 길면 홈 다음의 항목부터 줄임표로 접습니다. `2`보다 작게 줄일 수 없고, 좁은 화면에서는 값과 상관없이 `2`가 됩니다. |
 

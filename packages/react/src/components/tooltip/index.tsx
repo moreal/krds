@@ -1,10 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, cloneElement, isValidElement, type ReactElement } from 'react';
 import { claimPopoverEscape } from '../../document-layer.js';
-import type { TooltipContract } from '@unofficial-krds/contracts';
+import type { ControlledOpen, TooltipContract } from '@unofficial-krds/contracts';
 import { part, useValue, focusSafe, usable } from '../../catalog-utils.js';
-export type TooltipProps = TooltipContract & {
-    children?: ReactNode;
-};
+export type TooltipProps = (TooltipContract & { children?: ReactNode }) | (ControlledOpen & Omit<TooltipContract, keyof ControlledOpen | 'relationship' | 'triggerLabel'> & {
+    relationship?: 'description';
+    triggerLabel?: string;
+    children: ReactElement;
+});
 export function Tooltip({ open, defaultOpen, onOpenChange, text, relationship = 'description', triggerLabel, triggerId, textId, placement = 'top', fallbackFocusId, touchToggle = false, children }: TooltipProps) {
     const touch=useRef(false);
     const state = useValue(open, defaultOpen, false, 'Tooltip');

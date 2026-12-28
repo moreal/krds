@@ -6,7 +6,7 @@ import { FAB } from '@unofficial-krds/angular/fab';
   standalone: true,
   imports: [FAB],
   template: `
-    <krds-fab label="새 신청" icon="plus" [defaultExpanded]="false" (action)="count.set(count() + 1)" />
+    <krds-fab label="새 신청" icon="plus" (action)="count.set(count() + 1)" />
     <p role="status">새 신청 {{ count() }}건</p>`,
 })
 export class FabExample {

@@ -31,5 +31,6 @@ test('actual KRDS CSS computes decimal, dot, hollow and dash markers',()=>{
 test('default string and three-level children stay intact and reject deeper data',()=>{
  const view=render(()=><TextList items={[{id:'a',content:'one',children:[{id:'b',content:'two',children:[{id:'c',content:'three'}]}]}]} />);
  expect(view.container.querySelectorAll('li')).toHaveLength(3);
+ // @ts-expect-error
  expect(()=>withThrownErrorsHandled(() => render(()=><TextList items={[{id:'a',content:'one',children:[{id:'b',content:'two',children:[{id:'c',content:'three',children:[{id:'d',content:'four'}]}]}]}]} />))).toThrow('at most three levels');
 });

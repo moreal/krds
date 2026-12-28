@@ -1,7 +1,7 @@
 import type { Snippet } from 'svelte';
 import type { HTMLButtonAttributes, HTMLInputAttributes } from 'svelte/elements';
 export type { DateRangeValue, SelectOption, ValueChangeDetails, OpenChangeDetails } from '@unofficial-krds/contracts';
-import type { ControlledOpen, ControlledValue, DateRangeValue, SelectOption, ValueChangeDetails } from '@unofficial-krds/contracts';
+import type { AccessibleName, ControlledOpen, ControlledValue, DateRangeValue, DateSelection, SelectOption, ValueChangeDetails } from '@unofficial-krds/contracts';
 export type Locale = 'ko-KR' | 'en-US';
 export type DateValue = string | null | DateRangeValue;
 export interface ButtonProps extends HTMLButtonAttributes {
@@ -10,10 +10,12 @@ export interface ButtonProps extends HTMLButtonAttributes {
     size?: 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge';
     children?: Snippet;
 }
-export type NativeSelectProps = ControlledValue<string> & {
+export type NativeSelectProps = ControlledValue<string> & AccessibleName<string> & {
+    label?: string;
+    'aria-label'?: string;
+    'aria-labelledby'?: string;
     options: SelectOption[];
     id?: string;
-    label?: string;
     hint?: string;
     error?: string;
     name?: string;
@@ -22,8 +24,6 @@ export type NativeSelectProps = ControlledValue<string> & {
     disabled?: boolean;
     invalid?: boolean;
     size?: 'small' | 'medium' | 'large';
-    'aria-label'?: string;
-    'aria-labelledby'?: string;
 };
 export interface ModalTriggerContext {
     open: (event?: Event) => void;
@@ -64,13 +64,13 @@ export interface TabItem {
     panel?: Snippet;
     content?: string;
 }
-export type TabsProps = ControlledValue<string> & {
-    items: TabItem[];
-    activationMode?: 'manual' | 'automatic';
-    orientation?: 'horizontal' | 'vertical';
+export type TabsProps = ControlledValue<string> & AccessibleName<string> & {
     label?: string;
     'aria-label'?: string;
     'aria-labelledby'?: string;
+    items: TabItem[];
+    activationMode?: 'manual' | 'automatic';
+    orientation?: 'horizontal' | 'vertical';
     id?: string;
 };
 export interface CalendarTranslations {
@@ -104,26 +104,28 @@ export interface DateInputTranslations {
     minError: string;
     maxError: string;
 }
-export type DateBaseProps = ControlledValue<DateValue> & {
-    mode?: 'single' | 'range';
+export type DateBaseProps = DateSelection & {
     min?: string;
     max?: string;
     disabled?: boolean;
     locale?: Locale;
-    referenceDate?: string;
-    today?: string;
 };
-export type CalendarProps = DateBaseProps & {
+export type CalendarProps = DateBaseProps & AccessibleName<string> & {
     label?: string;
     'aria-label'?: string;
     'aria-labelledby'?: string;
+    referenceDate?: string;
+    today?: string;
     translations?: Partial<CalendarTranslations>;
     required?: boolean;
     onConfirm?: (details: ValueChangeDetails<DateValue>) => void;
     onCancel?: () => void;
     id?: string;
 };
-export type DateInputProps = DateBaseProps & {
+export type DateInputProps = DateBaseProps & (
+    | { withCalendar?: true; referenceDate?: string; today?: string; }
+    | { withCalendar: false; referenceDate?: never; today?: never; }
+) & {
     id?: string;
     name?: string;
     form?: string;
@@ -133,6 +135,5 @@ export type DateInputProps = DateBaseProps & {
     error?: string;
     invalid?: boolean;
     autocomplete?: HTMLInputAttributes['autocomplete'];
-    withCalendar?: boolean;
     translations?: Partial<DateInputTranslations>;
 };

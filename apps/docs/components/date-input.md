@@ -41,7 +41,7 @@ title: 'Date input'
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
 | `mode` | `'single' \| 'range'` | `"single"` | `single`은 날짜 하나, `range`는 시작일과 종료일 두 입력란을 표시합니다. 처음 렌더링한 뒤에는 바꿀 수 없습니다. |
-| `value` | `string \| null \| DateRangeValue` | — | 값을 직접 제어할 때 넘깁니다. `single`에서는 `YYYY-MM-DD` 문자열 또는 `null`, `range`에서는 `{start, end}`입니다. 범위는 둘 다 비어 있거나 둘 다 채워져 있어야 합니다. |
+| `value` | `string \| null \| DateRangeValue` | — | 값을 직접 제어할 때 넘깁니다. `single`에서는 `YYYY-MM-DD` 문자열 또는 `null`, `range`에서는 `{start, end}`입니다. |
 | `defaultValue` | `string \| null \| DateRangeValue` | `null`, `range`에서는 `{ start: null, end: null }` | 직접 제어하지 않을 때의 초기값입니다. 형태는 `value`와 같습니다. |
 | `onValueChange` | `(details: ValueChangeDetails<string \| null>) => void \| (details: ValueChangeDetails<DateRangeValue>) => void` | — | 날짜가 확정되어 값이 바뀔 때 한 번 불리며 `{value}`를 받습니다. `Enter`를 누르거나, 초점이 컴포넌트 밖으로 나가거나, 달력에서 확인을 누르면 확정됩니다. 잘못된 날짜일 때는 불리지 않습니다. |
 | `id` | `string` | 자동 생성 | 입력 요소의 `id`입니다. `range`에서는 종료일 입력란에 `-end`가 붙습니다. 생략하면 자동으로 만듭니다. |

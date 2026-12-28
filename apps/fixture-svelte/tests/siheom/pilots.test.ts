@@ -38,7 +38,7 @@ test('uncontrolled select reset restores exact no-selection baseline with zero e
     form.id = 'reset-form';
     document.body.append(form);
     const events: unknown[] = [];
-    const view = render(NativeSelect, { props: { label: 'Empty selection', name: 'region', form: form.id, options: [{ value: 'blocked', label: 'Unavailable', disabled: true }], onValueChange: d => events.push(d) } });
+    const view = render(NativeSelect, { props: { label: 'Empty selection', name: 'region', form: form.id, options: [{ value: 'blocked', label: 'Unavailable', disabled: true }], onValueChange: (d: unknown) => events.push(d) } });
     const select = view.getByRole('combobox') as HTMLSelectElement;
     expect(select.selectedIndex).toBe(-1);
     expect(new FormData(form).has('region')).toBe(false);
@@ -52,7 +52,7 @@ test('uncontrolled select reset restores exact no-selection baseline with zero e
 });
 test('date-only raw drafts reject invalid leap date, preserve IME, and commit once', async () => {
     const events: unknown[] = [];
-    const view = render(DateInput, { props: { label: 'Visit date', withCalendar: false, onValueChange: d => events.push(d) } });
+    const view = render(DateInput, { props: { label: 'Visit date', withCalendar: false, onValueChange: (d: unknown) => events.push(d) } });
     const field = view.getByRole('textbox') as HTMLInputElement;
     await fireEvent.compositionStart(field);
     await fireEvent.input(field, { target: { value: '이월' } });
@@ -77,7 +77,7 @@ test('range input commits at group boundary, rejects reversed/partial dates, and
     form.id = 'date-form';
     document.body.append(form);
     const events: unknown[] = [];
-    const view = render(DateInput, { props: { mode: 'range', label: 'Travel dates', name: 'travel', form: form.id, defaultValue: { start: '2024-02-12', end: '2024-02-18' }, withCalendar: false, onValueChange: d => events.push(d) } });
+    const view = render(DateInput, { props: { mode: 'range', label: 'Travel dates', name: 'travel', form: form.id, defaultValue: { start: '2024-02-12', end: '2024-02-18' }, withCalendar: false, onValueChange: (d: unknown) => events.push(d) } });
     const fields = view.getAllByRole('textbox') as HTMLInputElement[];
     await fireEvent.input(fields[0], { target: { value: '2024-03-01' } });
     await fireEvent.keyDown(fields[0], { key: 'Enter' });
@@ -102,7 +102,7 @@ test('controlled date rejection restores formatting and blocks stale pending sub
     form.id = 'controlled-date-form';
     document.body.append(form);
     const events: unknown[] = [];
-    const view = render(DateInput, { props: { label: 'Controlled date', value: '2024-02-29', name: 'date', form: form.id, withCalendar: false, onValueChange: d => events.push(d) } });
+    const view = render(DateInput, { props: { label: 'Controlled date', value: '2024-02-29', name: 'date', form: form.id, withCalendar: false, onValueChange: (d: unknown) => events.push(d) } });
     const field = view.getByRole('textbox') as HTMLInputElement;
     await fireEvent.input(field, { target: { value: '2024-03-01' } });
     const submit = new Event('submit', { bubbles: true, cancelable: true });
@@ -118,7 +118,7 @@ test('controlled date rejection restores formatting and blocks stale pending sub
 test('calendar range remains tentative, sorts clicked endpoints, and cancels without value events', async () => {
     const events: unknown[] = [];
     const actions: unknown[] = [];
-    const view = render(Calendar, { props: { mode: 'range', label: 'Range', referenceDate: '2024-02-15', onValueChange: d => events.push(d), onConfirm: d => actions.push(d) } });
+    const view = render(Calendar, { props: { mode: 'range', label: 'Range', referenceDate: '2024-02-15', onValueChange: (d: unknown) => events.push(d), onConfirm: d => actions.push(d) } });
     await fireEvent.click(view.getByRole('button', { name: '2024년 2월 18일 일요일' }));
     expect((view.getByRole('button', { name: '확인' }) as HTMLButtonElement).disabled).toBe(true);
     await fireEvent.click(view.getByRole('button', { name: '2024년 2월 12일 월요일' }));
@@ -133,7 +133,7 @@ test('calendar range remains tentative, sorts clicked endpoints, and cancels wit
 });
 test('calendar keyboard moves focus only and leaves every enabled date sequential', async () => {
     const events: unknown[] = [];
-    const view = render(Calendar, { props: { label: 'Calendar', referenceDate: '2024-02-15', onValueChange: d => events.push(d) } });
+    const view = render(Calendar, { props: { label: 'Calendar', referenceDate: '2024-02-15', onValueChange: (d: unknown) => events.push(d) } });
     const day = view.getByRole('button', { name: '2024년 2월 29일 목요일' });
     day.focus();
     await fireEvent.keyDown(day, { key: 'ArrowRight' });
@@ -144,7 +144,7 @@ test('calendar keyboard moves focus only and leaves every enabled date sequentia
 });
 test('manual tabs preserve all enabled sequential stops and controlled rejection', async () => {
     const events: unknown[] = [];
-    const view = render(Tabs, { props: { label: 'Sections', value: 'a', items: [{ value: 'a', label: 'Alpha', content: 'A' }, { value: 'x', label: 'Disabled', disabled: true }, { value: 'b', label: 'Beta', content: 'B' }], onValueChange: d => events.push(d) } });
+    const view = render(Tabs, { props: { label: 'Sections', value: 'a', items: [{ value: 'a', label: 'Alpha', content: 'A' }, { value: 'x', label: 'Disabled', disabled: true }, { value: 'b', label: 'Beta', content: 'B' }], onValueChange: (d: unknown) => events.push(d) } });
     const a = view.getByRole('tab', { name: 'Alpha' });
     const b = view.getByRole('tab', { name: 'Beta' });
     a.focus();
@@ -182,7 +182,7 @@ test('modal uses native top-layer isolation, rejects controlled Escape, and clea
 });
 test('DateInput popup Confirm commits once, Cancel discards, and returns focus', async () => {
     const events: unknown[] = [];
-    const view = render(DateInput, { props: { label: 'Date with calendar', referenceDate: '2024-02-15', onValueChange: d => events.push(d) } });
+    const view = render(DateInput, { props: { label: 'Date with calendar', referenceDate: '2024-02-15', onValueChange: (d: unknown) => events.push(d) } });
     const trigger = view.getByRole('button', { name: '달력 열기' });
     await fireEvent.click(trigger);
     await tick();
@@ -242,7 +242,7 @@ test('removed modal opener falls back to its nearest remaining focusable ancesto
 });
 test('controlled Calendar rejection restores the committed selection after Confirm', async () => {
     const events: unknown[] = [];
-    const view = render(Calendar, { props: { label: 'Rejected Calendar', value: null, referenceDate: '2024-02-15', onValueChange: d => events.push(d) } });
+    const view = render(Calendar, { props: { label: 'Rejected Calendar', value: null, referenceDate: '2024-02-15', onValueChange: (d: unknown) => events.push(d) } });
     await fireEvent.click(view.getByRole('button', { name: '2024년 2월 29일 목요일' }));
     await fireEvent.click(view.getByRole('button', { name: '확인' }));
     await tick();
@@ -271,7 +271,7 @@ test('repeated native modal and calendar-popup mount/unmount removes dialogs and
 });
 test('automatic tabs coalesce pointer focus/click but retain future deliberate rejected requests', async () => {
     const events: unknown[] = [];
-    const view = render(Tabs, { props: { label: 'Automatic sections', value: 'a', activationMode: 'automatic', items: [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }], onValueChange: d => events.push(d) } });
+    const view = render(Tabs, { props: { label: 'Automatic sections', value: 'a', activationMode: 'automatic', items: [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }], onValueChange: (d: unknown) => events.push(d) } });
     const a = view.getByRole('tab', { name: 'Alpha' });
     const b = view.getByRole('tab', { name: 'Beta' });
     a.focus();

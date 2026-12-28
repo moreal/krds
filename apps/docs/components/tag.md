@@ -44,7 +44,7 @@ title: 'Tag'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `items` **필수** | `readonly {id: string; label: string; href?: string; disabled?: boolean}[]` | — | 표시할 태그 목록입니다. 항목마다 `id`와 `label`을 주고, `link` 모드에서는 `href`로 이동할 주소를 지정합니다. `disabled`인 항목은 누를 수 없고 화살표 키 이동에서도 건너뜁니다. |
+| `items` **필수** | `readonly TagItem[] \| readonly LinkTagItem[]` | — | 표시할 태그 목록입니다. 항목마다 `id`와 `label`을 주고, `link` 모드에서는 `href`로 이동할 주소를 지정합니다. `disabled`인 항목은 누를 수 없고 화살표 키 이동에서도 건너뜁니다. |
 | `mode` | `'static' \| 'toggle' \| 'removable' \| 'add-filter' \| 'link'` | `"static"` | 그룹 전체의 동작을 정합니다. `static`은 누를 수 없는 레이블, `toggle`은 선택을 켜고 끄는 버튼, `removable`은 삭제 버튼이 붙은 태그, `add-filter`는 누르면 필터 조건으로 추가되는 태그, `link`는 링크입니다. |
 | `selectedIds` | `readonly string[]` | `[]` | 선택된 태그의 `id` 목록입니다. `toggle` 모드에서 눌린 상태로 표시하며, 선택된 태그는 레이블 앞에 체크 아이콘이 붙습니다. |
 | `onSelectionChange` | `(detail: {ids: readonly string[]}) => void` | — | `toggle` 모드에서 태그를 눌러 선택을 바꾸려 할 때 불립니다. 바뀐 뒤의 선택 목록을 `ids`로 받습니다. 받은 값으로 `selectedIds`를 갱신합니다. |
@@ -54,6 +54,14 @@ title: 'Tag'
 | `appliedBarId` | `string` | — | 적용된 필터를 보여 주는 막대 요소의 `id`입니다. `add-filter` 모드에서 필터를 추가하면 초점이 이 요소로 이동합니다. |
 
 속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
+
+표에 나온 타입입니다.
+
+```ts
+export interface LinkTagItem extends TagItem {
+    href: string;
+}
+```
 
 ## 스타일링 {#styling}
 

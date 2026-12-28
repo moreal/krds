@@ -1,11 +1,11 @@
-import { parseIsoDate } from '@unofficial-krds/contracts';
+import { isCommittableDate, parseIsoDate, type DateDraft } from '@unofficial-krds/contracts';
 import type { DateValue, Locale, CalendarTranslations, DateInputTranslations } from './types.js';
 export const empty = (mode: string): DateValue => mode === 'range' ? { start: null, end: null } : null;
-export const texts = (value: DateValue): [
+export const texts = (value: DateDraft): [
     string,
     string
 ] => typeof value === 'object' && value !== null ? [value.start ?? '', value.end ?? ''] : [value ?? '', ''];
-export function equal(a: DateValue, b: DateValue): boolean {
+export function equal(a: DateDraft, b: DateDraft): boolean {
     if (a === b)
         return true;
     if (a === null || b === null || typeof a !== 'object' || typeof b !== 'object')
@@ -19,11 +19,11 @@ export function bounds(min?: string, max?: string, referenceDate = '2000-01-01',
     if (min && max && min > max)
         throw new RangeError('min exceeds max');
 }
-export function validateValue(mode: string, value: DateValue, min?: string, max?: string): void {
+export function validateValue(mode: string, value: DateDraft, min?: string, max?: string): asserts value is DateValue {
     if (mode === 'single' ? value !== null && typeof value !== 'string' : value === null || typeof value !== 'object' || !('start' in value) || !('end' in value))
         throw new TypeError('Date value does not match mode');
     const [a, b] = texts(value);
-    if (mode === 'range' && Boolean(a) !== Boolean(b))
+    if (mode === 'range' && Boolean(a) !== Boolean(b) || !isCommittableDate(value))
         throw new RangeError('Incomplete range');
     for (const date of mode === 'range' ? [a, b] : [a])
         if (date && (!parseIsoDate(date) || (min && date < min) || (max && date > max)))

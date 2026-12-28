@@ -11,7 +11,7 @@ export type { TabsProps, TabItem } from './components/tabs';
 export { DateInput } from './components/date-input';
 export type { DateInputProps, DateInputTranslations } from './components/date-input';
 export { Calendar } from './components/calendar';
-export type { CalendarProps, CalendarTranslations } from './components/calendar';
+export type { CalendarProps, CalendarTranslations, DateRangeValue } from './components/calendar';
 export * from './components/masthead';
 export * from './components/identifier';
 export * from './components/header';

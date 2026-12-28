@@ -35,9 +35,9 @@ title: 'Back button'
 | `label` | `string` | `"뒤로가기"` | 버튼의 이름입니다. |
 | `canGoBack` **필수** | `boolean` | — | 돌아갈 앱 내 이전 화면이 있는지 알려 줍니다. `false`이면 버튼 대신 `fallbackHref`로 가는 링크를 표시하고, `fallbackHref`도 없으면 버튼을 비활성화합니다. |
 | `fallbackHref` | `string` | — | 돌아갈 이전 화면이 없을 때 이동할 상위 화면의 주소입니다. `canGoBack`이 `false`일 때만 쓰입니다. |
-| `dirty` | `boolean` | `false` | 저장하지 않은 입력이 있는지 알려 줍니다. `true`이면 이동하기 전에 `requestConfirmation`으로 확인을 받습니다. 한글처럼 조합 중인 입력도 포함해 계산합니다. |
 | `onBackRequest` **필수** | `(detail: {reason: 'activate' \| 'confirmed'}) => void` | — | 뒤로 가야 할 때 한 번 불립니다. 여기서 실제 화면 이동을 처리합니다. `reason`은 바로 누른 경우 `activate`, 확인을 거친 경우 `confirmed`입니다. `fallbackHref` 링크로 표시될 때는 확인을 거친 경우에만 불립니다. |
-| `requestConfirmation` | `() => boolean \| Promise<boolean>` | — | `dirty`일 때 버튼을 누르면 불립니다. 확인 창을 띄운 뒤 계속 진행하려면 `true`, 머물려면 `false`를 돌려줍니다. `Promise`도 돌려줄 수 있습니다. `dirty`를 쓸 때는 함께 넘깁니다. |
+| `dirty` | `boolean` | `false` | 저장하지 않은 입력이 있는지 알려 줍니다. `true`이면 이동하기 전에 `requestConfirmation`으로 확인을 받습니다. 한글처럼 조합 중인 입력도 포함해 계산합니다. |
+| `requestConfirmation` | `() => boolean \| Promise<boolean>` | — | `dirty`일 때 버튼을 누르면 불립니다. 확인 창을 띄운 뒤 계속 진행하려면 `true`, 머물려면 `false`를 돌려줍니다. `Promise`도 돌려줄 수 있습니다. |
 
 속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
 

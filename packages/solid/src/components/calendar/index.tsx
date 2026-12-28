@@ -1,12 +1,13 @@
 import { For, Show, createEffect, createMemo, createSignal, createUniqueId, flush, omit, untrack } from 'solid-js';
 import type { JSX } from '@solidjs/web';
-import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, parseIsoDate, weekday } from '@unofficial-krds/contracts';
-import type { DateRangeValue, ValueChangeDetails } from '@unofficial-krds/contracts';
+import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, isCommittableDate, parseIsoDate, weekday } from '@unofficial-krds/contracts';
+import type { AccessibleName, DateDraft, DateRangeValue, DateSelection, ValueChangeDetails } from '@unofficial-krds/contracts';
 import { useKrdsEnvironment } from '../../providers';
 import { settleThenNotify, validateConfiguration } from '../../internal/catalog';
 import { copyValue, dateConfig, emptyValue, endpoints, interpolate, nonemptyDictionary, notifyValue, sameValue, validateValue } from './model';
-import type { DateModeProps, DateValue } from './model';
+import type { DateValue } from './model';
 
+export type { DateRangeValue } from '@unofficial-krds/contracts';
 export interface CalendarTranslations {
   previousMonth: string; nextMonth: string; today: string; clear: string; cancel: string; confirm: string;
   selected: string; unavailable: string; adjacentMonth: string; dateLabel: string; monthLabel: string; visibleDayLabel: string;
@@ -17,12 +18,12 @@ const dictionaries: Record<'ko-KR'|'en-US', CalendarTranslations> = {
   'ko-KR': { previousMonth:'이전 달', nextMonth:'다음 달', today:'오늘', clear:'지우기', cancel:'취소', confirm:'확인', selected:'선택됨', unavailable:'선택할 수 없음', adjacentMonth:'다른 달', dateLabel:'{year}년 {month}월 {day}일 {weekday}', monthLabel:'{year}년 {month}월', visibleDayLabel:'{day}일', startLabel:'시작일', endLabel:'종료일', weekdays:['일요일','월요일','화요일','수요일','목요일','금요일','토요일'], weekdayShort:['일','월','화','수','목','금','토'], months:englishMonths },
   'en-US': { previousMonth:'Previous month', nextMonth:'Next month', today:'Today', clear:'Clear', cancel:'Cancel', confirm:'Confirm', selected:'Selected', unavailable:'Unavailable', adjacentMonth:'Outside displayed month', dateLabel:'{weekday}, {monthName} {day}, {year}', monthLabel:'{monthName} {year}', visibleDayLabel:'{day}', startLabel:'Start date', endLabel:'End date', weekdays:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], weekdayShort:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], months:englishMonths },
 };
-interface CalendarBaseProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, 'children'|'onChange'|'onInput'|'onSelect'> {
+type CalendarBaseProps = AccessibleName<JSX.Element> & Omit<JSX.HTMLAttributes<HTMLDivElement>, 'children'|'onChange'|'onInput'|'onSelect'> & {
   label?: JSX.Element; min?: string; max?: string; disabled?: boolean; required?: boolean;
   locale?: 'ko-KR'|'en-US'; translations?: Partial<CalendarTranslations>; referenceDate?: string; today?: string;
   onCancel?: () => void;
-}
-export type CalendarProps = CalendarBaseProps & (DateModeProps extends infer P ? P extends { mode?: 'single' } ? P & { onConfirm?: (details:ValueChangeDetails<string|null>) => void } : P & { onConfirm?: (details:ValueChangeDetails<DateRangeValue>) => void } : never);
+};
+export type CalendarProps = CalendarBaseProps & (DateSelection extends infer P ? P extends { mode?: 'single' } ? P & { onConfirm?: (details:ValueChangeDetails<string|null>) => void } : P & { onConfirm?: (details:ValueChangeDetails<DateRangeValue>) => void } : never);
 
 /** A native Solid date selector. Selection remains tentative until Confirm. */
 export function Calendar(props: CalendarProps): JSX.Element {
@@ -46,7 +47,7 @@ export function Calendar(props: CalendarProps): JSX.Element {
     return validateValue(controlled ? props.value! : internal(), range, config().min, config().max);
   });
   validateConfiguration(committed);
-  const [draft, setDraft] = createSignal<DateValue>(copyValue(initial));
+  const [draft, setDraft] = createSignal<DateDraft>(copyValue(initial));
   const initialMonth = (value: DateValue) => {
     const target = endpoints(value)[0] ?? config().referenceDate;
     return `${(target < config().min ? config().min : target > config().max ? config().max : target).slice(0,7)}-01`;
@@ -139,8 +140,8 @@ export function Calendar(props: CalendarProps): JSX.Element {
     return start === null ? !props.required : selectable(start) && (!range || end !== null && selectable(end));
   };
   function confirm() {
-    if (!canConfirm()) return;
     const value = copyValue(draft());
+    if (!canConfirm() || !isCommittableDate(value)) return;
     if (!sameValue(value,committed())) {
       settleThenNotify(controlled ? undefined : () => setInternal(copyValue(value)), () => notifyValue(props,value));
     }

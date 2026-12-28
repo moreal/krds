@@ -92,7 +92,7 @@ export const FileUploadExample = component$(() => {
   // Submission is blocked in the docs sandbox: the click QRL builds the FormData a submit would send.
   const collect = $((form: HTMLFormElement) => { const data = new FormData(form); data.delete('documents'); for (const record of files.value) data.append('documents', record.file); receipt.value = data.getAll('documents').map(value => typeof value === 'string' ? value : value.name).join(', ') || '첨부 없음'; });
   return <form preventdefault:submit>
-    <FileUpload label="첨부 서류" name="documents" files={files.value} accept=".txt,.pdf" maxFiles={3} maxBytes={1048576} onFilesChange$={detail => { files.value = detail.value.map(record => ({ ...record, file: noSerialize(record.file)! })); }}/>
+    <FileUpload label="첨부 서류" name="documents" files={files.value} accept=".txt,.pdf" maxBytes={1048576} onFilesChange$={detail => { files.value = detail.value.map(record => ({ ...record, file: noSerialize(record.file)! })); }}/>
     <p role="status" class="preview-status">선택한 파일: {files.value.map(record => record.file?.name).join(', ') || '없음'}</p>
     <Button type="button" variant="secondary" size="small" onClick$={(_, button) => { const form = button.closest('form'); if (form) return collect(form); }}>제출</Button>
     <output aria-label="제출 결과">{receipt.value}</output>
@@ -199,7 +199,7 @@ export const CarouselExample = component$(() => {
 
 export const TableExample = component$(() => <Table caption="예제 신청 내역" rowHeaderColumnId="name" columns={[{ id: 'name', label: '신청명', kind: 'text' }, { id: 'count', label: '수량', kind: 'number' }]} rows={[{ id: 'a', cells: { name: '신청 가', count: 2 } }, { id: 'b', cells: { name: '신청 나', count: 1 } }]}/>);
 
-export const TextListExample = component$(() => <TextList ordered={true} marker="dot" items={[{ id: 'one', content: '신청 조건 확인' }, { id: 'two', content: '제출 서류 준비' }]}/>);
+export const TextListExample = component$(() => <TextList ordered={true} items={[{ id: 'one', content: '신청 조건 확인' }, { id: 'two', content: '제출 서류 준비' }]}/>);
 
 export const FaviconExample = component$(() => <>
   <Favicon light={{ href: specimenIconLight, type: 'image/svg+xml', sizes: 'any' }} dark={{ href: specimenIconDark, type: 'image/svg+xml', sizes: 'any' }}/>
@@ -211,7 +211,7 @@ export const LinkExample = component$(() => <><Link href={route('application')} 
 
 export const FABExample = component$(() => {
   const count = useSignal(0);
-  return <><FAB label="새 신청" icon="plus" defaultExpanded={false} onAction$={() => { count.value++; }}/><p role="status" class="preview-status">새 신청 {count.value}건</p></>;
+  return <><FAB label="새 신청" icon="plus" onAction$={() => { count.value++; }}/><p role="status" class="preview-status">새 신청 {count.value}건</p></>;
 });
 
 export const TagExample = component$(() => {

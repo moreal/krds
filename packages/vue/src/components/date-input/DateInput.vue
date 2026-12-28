@@ -6,13 +6,11 @@ import Modal from '../modal/Modal.vue';
 import Calendar from '../calendar/Calendar.vue';
 import { useKrds } from '../context';
 import { bounds, copy, dateWords, dictionary, empty, ends, equal, interpolate, validate } from '../date-model';
-import type { DateInputTranslations, CalendarTranslations, DateMode, DateValue } from '../types';
-const p = withDefaults(defineProps<(
-    | { value?: DateValue; modelValue?: never; defaultValue?: never; }
-    | { value?: never; modelValue?: DateValue; defaultValue?: never; }
-    | { value?: never; modelValue?: never; defaultValue?: DateValue; }
+import type { DateInputTranslations, CalendarTranslations, DateRangeValue, DateSelectionProps, DateValue } from '../types';
+const p = withDefaults(defineProps<DateSelectionProps & (
+    | { withCalendar?: true; calendarTranslations?: Partial<CalendarTranslations>; referenceDate?: string; today?: string; }
+    | { withCalendar: false; calendarTranslations?: never; referenceDate?: never; today?: never; }
 ) & {
-    mode?: DateMode;
     id?: string;
     name?: string;
     form?: string;
@@ -27,10 +25,6 @@ const p = withDefaults(defineProps<(
     max?: string;
     locale?: 'ko-KR' | 'en-US';
     translations?: Partial<DateInputTranslations>;
-    calendarTranslations?: Partial<CalendarTranslations>;
-    withCalendar?: boolean;
-    referenceDate?: string;
-    today?: string;
 }>(), { mode: 'single', required: false, disabled: false, withCalendar: true, referenceDate: '2000-01-01' });
 const controlled = controlContract(() => ({ value: p.value, modelValue: p.modelValue, defaultValue: p.defaultValue }));
 const emit = defineEmits<{
@@ -56,6 +50,7 @@ const words = computed(() => dictionary(dateWords((p.locale ?? context.locale.va
 const baseline = copy(p.defaultValue ?? empty(range));
 const local = ref<DateValue>(copy(baseline));
 const committed = computed(() => validate(!controlled ? local.value : p.modelValue !== undefined ? p.modelValue : p.value!, range, limits.value.min, limits.value.max));
+const selection = computed(() => range ? { mode: 'range' as const, value: committed.value as DateRangeValue } : { mode: 'single' as const, value: committed.value as string | null });
 const raw = ref<[
     string,
     string
@@ -201,7 +196,7 @@ const canonical = computed(() => ends(committed.value));
 <input v-if="range" :ref="(el)=>{if(el)canonicalInputs[1]=el as HTMLInputElement}" type="hidden" :name="`${name}.end`" :value="canonical[1]??''" :form="p.form" :disabled="disabled" />
 </template>
 <Modal :id="`${id}-popup`" :open="popup" :title="words.calendarTitle" :return-focus-id="`${id}-trigger`" @open-change="popup=$event.open">
-<Calendar ref="calendar" :mode="mountedMode" :value="committed" :required="required" :disabled="disabled" :min="min" :max="max" :locale="locale" :translations="calendarTranslations" :reference-date="referenceDate" :today="today" @confirm="confirmed" @cancel="popup=false" />
+<Calendar ref="calendar" v-bind="selection" :required="required" :disabled="disabled" :min="min" :max="max" :locale="locale" :translations="calendarTranslations" :reference-date="referenceDate" :today="today" @confirm="confirmed" @cancel="popup=false" />
 </Modal>
 </component>
 </template>

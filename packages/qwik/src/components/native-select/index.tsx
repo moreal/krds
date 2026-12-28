@@ -1,8 +1,8 @@
 import { $, component$, useComputed$, useId, useOnDocument, useSignal, useTask$, useVisibleTask$, type JSXChildren, type QRL, type QwikIntrinsicElements } from '@builder.io/qwik';
-import type { ControlledValue, SelectOption } from '@unofficial-krds/contracts';
+import type { AccessibleName, ControlledValue, SelectOption } from '@unofficial-krds/contracts';
 import type { NativeContract } from '../../internal/catalog';
 import { attrs, controlMode, states } from '../../internal/behavior';
-export type NativeSelectProps = NativeContract<ControlledValue<string>> & Omit<QwikIntrinsicElements['select'], 'children' | 'value' | 'size' | 'multiple' | 'onChange$'> & {
+export type NativeSelectProps = NativeContract<ControlledValue<string>> & AccessibleName<JSXChildren> & Omit<QwikIntrinsicElements['select'], 'children' | 'value' | 'size' | 'multiple' | 'onChange$'> & {
     options: SelectOption[];
     label?: JSXChildren;
     hint?: JSXChildren;

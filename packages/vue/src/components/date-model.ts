@@ -1,12 +1,12 @@
-import { parseIsoDate } from '@unofficial-krds/contracts';
+import { isCommittableDate, parseIsoDate, type DateDraft } from '@unofficial-krds/contracts';
 import type { DateValue, CalendarTranslations, DateInputTranslations } from './types';
 export const empty = (range: boolean): DateValue => range ? { start: null, end: null } : null;
-export const ends = (v: DateValue): [
+export const ends = (v: DateDraft): [
     string | null,
     string | null
 ] => v !== null && typeof v === 'object' ? [v.start, v.end] : [v, null];
-export const equal = (a: DateValue, b: DateValue) => ends(a).every((v, i) => v === ends(b)[i]);
-export const copy = (v: DateValue): DateValue => v && typeof v === 'object' ? { ...v } : v;
+export const equal = (a: DateDraft, b: DateDraft) => ends(a).every((v, i) => v === ends(b)[i]);
+export const copy = <T extends DateDraft>(v: T): T => v && typeof v === 'object' ? { ...v } : v;
 export function strict(v: string) { if (typeof v !== 'string' || !parseIsoDate(v))
     throw new RangeError('Expected strict ISO date'); return v; }
 export function bounds(p: {

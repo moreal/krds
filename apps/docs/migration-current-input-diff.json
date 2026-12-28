@@ -28,7 +28,7 @@
     {
       "sourcePath": "apps/fixture-react/src/CatalogExample.tsx",
       "before": "03fcb9c87e04cb962f9792f65e3455e0240c6cada98567d3452081e536fa5ac7",
-      "after": "19e49d6682070f47dba62aed9392e28cb5cf10af9ef9eb57420cf0ec1fce6094",
+      "after": "3566a4b9596a0f9dddd40e5ca222d760b8f6893c027181afd445392b20de972a",
       "reason": "Comment cleanup (2026-12-13): the comment above CatalogExample that described the fixture and its stories is removed; the React example code is unchanged."
     },
     {
@@ -48,6 +48,36 @@
       "before": "5f95b36e2bfe2d981a9d1324d0297b82d9682b7d303fa95594981bdb293640c4",
       "after": "14f391dba27ac9925457224ddf24587ba0bcce937238bc37e7bda3792d457aa9",
       "reason": "SolidJS 2 port (2026-12-06): the fixture entry renders and hydrates with @solidjs/web; fixture behavior and catalog coverage are unchanged."
+    },
+    {
+      "sourcePath": "apps/fixture-svelte/src/DocsConsumer.svelte",
+      "before": "8b6c84ea71d91a08033ea592c845e17b2c2466c91a8b040e056aeba09bea385a",
+      "after": "097adfc924653cab8774dfbe3d077d94dd24ed129242c1f6146a12f86e30e078",
+      "reason": "Prop combinations rejected by type (2026-12-28): the example holds the single-date state as string | null instead of the DateValue union, because a range value no longer fits a single-date input."
+    },
+    {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/FABExample.svelte",
+      "before": "e314203f36096c3967d2042ebbe6058fd851c19f254335f4cbfaba484fb85b63",
+      "after": "a46694a42be9bed6116457dcf3a24b521b49fcf44f9d82bd126ec49f9e91456a",
+      "reason": "Prop combinations rejected by type (2026-12-28): the example drops defaultExpanded from a FAB without actions."
+    },
+    {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/FileUploadExample.svelte",
+      "before": "376cdb52498118c9fb8535791fc0495323166d85340001c6030b3e274c16675f",
+      "after": "3ef02eaa842f4cc8e351aeb406850428afe1b5e4e4fa31daa083147f4cd665fe",
+      "reason": "Prop combinations rejected by type (2026-12-28): the example drops maxFiles from a single-file upload."
+    },
+    {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/TagExample.svelte",
+      "before": "cb5cec51e7a40e3cdbae894e39328a017ee61d18c2ba38b3b2e1af4108844f03",
+      "after": "a52b75a63d8e7a5078ee1cf2b476941506ab1e15459e5f4e02f5759b2cc195f2",
+      "reason": "Prop combinations rejected by type (2026-12-28): the example drops selectedIds from static tags."
+    },
+    {
+      "sourcePath": "apps/fixture-vue/src/ConsumerExample.vue",
+      "before": "c7c607e17cf50712e67b7d213ae574127363098d5d41e27b5f1a9ba23af01d36",
+      "after": "86736253c67b30228f79ed24c6903349ef726e78855e78d9b56c4c726462af45",
+      "reason": "Prop combinations rejected by type (2026-12-28): the example holds the single-date state as string | null instead of the DateValue union, because a range value no longer fits a single-date input."
     },
     {
       "sourcePath": "catalog/components.json",
@@ -118,7 +148,7 @@
     {
       "sourcePath": "packages/contracts/src/types.ts",
       "before": "6687a5fb1abd38d220ab226d63aaa3707ef32ace9ff24fef6de0022787165d05",
-      "after": "bc487d766387c001ff8c78738f514f06de4a9e9a659c8516b5b46ec8c0bd9895",
+      "after": "16d2b311a2d4b59208c57def25054fe99d4a7fc45e4031debdcdf1e7254c9c75",
       "reason": "Single SolidJS adapter (2026-12-06): FrameworkId no longer includes the removed second Solid adapter id, so the separate stable-framework alias and preview flag are gone; component contracts are unchanged."
     },
     {
@@ -132,6 +162,12 @@
       "before": "a683c9ec4841bb3dd40b578c15c9a9ab11e1806f9c9bf87265a2bee1d9736da0",
       "after": "a5a27d20c8208fd8439cb885bd9fc13232d33d4d0abbb1c6136f314ec147b08b",
       "reason": "Native fix-wave test script: the package \"test\" script now also runs the existing resume, anatomy and accessible-media node tests; no dependency, peer, version, export or lockfile change."
+    },
+    {
+      "sourcePath": "packages/react/examples/catalog.tsx",
+      "before": "c632e819c3668069d082757708e3a0e371dbe894be820c3e68cda26346d10536",
+      "after": "563614bc5217cb06aa4a69adf5d61f8dd57d0ff6f6ad77bb788d3a3896905fb5",
+      "reason": "Prop combinations rejected by type (2026-12-28): the example drops defaultExpanded from a FAB without actions and selectedIds from static tags, and gives the calendar the name it needs."
     },
     {
       "sourcePath": "packages/react/package.json",

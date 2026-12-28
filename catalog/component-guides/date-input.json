@@ -19,7 +19,7 @@
       "name": "value",
       "type": "string | null | DateRangeValue",
       "default": null,
-      "description": "값을 직접 제어할 때 넘깁니다. `single`에서는 `YYYY-MM-DD` 문자열 또는 `null`, `range`에서는 `{start, end}`입니다. 범위는 둘 다 비어 있거나 둘 다 채워져 있어야 합니다."
+      "description": "값을 직접 제어할 때 넘깁니다. `single`에서는 `YYYY-MM-DD` 문자열 또는 `null`, `range`에서는 `{start, end}`입니다."
     },
     {
       "name": "defaultValue",

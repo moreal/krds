@@ -9,7 +9,7 @@ import type { FileRecord } from '@unofficial-krds/angular';
   imports: [FileUpload, Button],
   template: `
     <form>
-      <krds-file-upload id="documents" name="documents" label="첨부 서류" accept=".txt,.pdf" [maxFiles]="3"
+      <krds-file-upload id="documents" name="documents" label="첨부 서류" accept=".txt,.pdf"
         [maxBytes]="1048576" [files]="files()" (filesChange)="files.set($event.value); receipt.set('')" />
       <div class="preview-actions"><button krdsButton type="button" (click)="submit()">제출</button></div>
       <p role="status">{{ receipt() }}</p>

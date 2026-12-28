@@ -155,8 +155,10 @@ test('SkipLink renders a real list and rejects more than three configured links'
 });
 
 test('TextList, StepIndicator and Breadcrumb reject unsupported public configurations',()=>{
+  // @ts-expect-error
   invalid(()=><K.TextList items={[{id:'one',content:'1',children:[{id:'two',content:'2',children:[{id:'three',content:'3',children:[{id:'four',content:'4'}]}]}]}]}/>);
   invalid(()=><K.StepIndicator steps={[{id:'only',label:'한 단계',status:'current'}]}/>);
+  // @ts-expect-error
   invalid(()=><K.Breadcrumb home={{label:'홈',href:'/local/home'}} items={[]} omitCurrent={false}/>);
 });
 

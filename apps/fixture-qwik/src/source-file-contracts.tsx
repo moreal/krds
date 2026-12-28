@@ -32,8 +32,8 @@ export const SourceFileContracts = component$<{ caseId: string }>(props => {
         preventdefault:reset={cancelReset.value} preventdefault:submit
         onSubmit$={(_, element) => { receipt.value = JSON.stringify(new FormData(element).getAll('shared').map(value => typeof value === 'string' ? value : { name: value.name, size: value.size, type: value.type })); }}>
         <input name="shared" aria-label="Sibling field" defaultValue="sibling"/>
-        <K.FileUpload label="Primary files" name="shared" files={files.value} multiple={props.caseId !== 'single'}
-            accept=".txt" maxFiles={5} onFilesChange$={change} onFilesRejected$={() => rejected.value++}/>
+        <K.FileUpload label="Primary files" name="shared" files={files.value} {...(props.caseId === 'single' ? { multiple: false as const } : { multiple: true as const, maxFiles: 5 })}
+            accept=".txt" onFilesChange$={change} onFilesRejected$={() => rejected.value++}/>
         <K.FileUpload label="Other files" name="shared" files={other.value} multiple
             onFilesChange$={detail => { other.value = detail.value.map(record => ({ ...record, file: noSerialize(record.file)! })); }}/>
         <button type="submit">Submit files</button><button type="reset">Reset files</button>

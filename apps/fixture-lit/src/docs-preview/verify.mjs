@@ -304,7 +304,7 @@ const scenarios = {
   },
   async 'file-upload'(page, id) {
     const input = page.locator('input[type=file]');
-    await expect(part(page, id, 'count')).toContainText('0 / 3개');
+    await expect(part(page, id, 'count')).toHaveText('0개');
     await page.keyboard.press('Tab');
     await expect(part(page, id, 'picker')).toBeFocused();
     await expect(part(page, id, 'picker')).toHaveAccessibleName('파일 선택');
@@ -320,7 +320,7 @@ const scenarios = {
     await page.screenshot({path: resolve(evidence, 'file-upload-selected.png'), fullPage: true});
     await page.getByRole('button', {name: /삭제|제거/}).click();
     await expect(part(page, id, 'list')).not.toContainText('proof.txt');
-    await expect(part(page, id, 'count')).toContainText('0 / 3개');
+    await expect(part(page, id, 'count')).toHaveText('0개');
     await expect(input).toHaveValue('');
     await page.screenshot({path: resolve(evidence, 'file-upload-removed.png'), fullPage: true});
   },

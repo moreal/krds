@@ -1,9 +1,9 @@
 import { createSignal, createUniqueId, flush, For, omit, onSettled, Show, untrack } from 'solid-js';
 import { isServer, type JSX } from '@solidjs/web';
-import type { ControlledValue, SelectOption } from '@unofficial-krds/contracts';
+import type { AccessibleName, ControlledValue, SelectOption } from '@unofficial-krds/contracts';
 import { settleThenNotify, validateConfiguration } from '../../internal/catalog';
 
-export type NativeSelectProps = ControlledValue<string> & Omit<JSX.SelectHTMLAttributes<HTMLSelectElement>, 'children' | 'value' | 'size' | 'multiple'> & {
+export type NativeSelectProps = ControlledValue<string> & AccessibleName<JSX.Element> & Omit<JSX.SelectHTMLAttributes<HTMLSelectElement>, 'children' | 'value' | 'size' | 'multiple'> & {
   options: SelectOption[];
   label?: JSX.Element;
   hint?: JSX.Element;

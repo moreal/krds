@@ -1,6 +1,6 @@
 import { createMemo, createSignal, createUniqueId, For, omit, onSettled, untrack } from 'solid-js';
 import type { JSX } from '@solidjs/web';
-import type { ControlledValue } from '@unofficial-krds/contracts';
+import type { AccessibleName, ControlledValue } from '@unofficial-krds/contracts';
 import { useKrdsEnvironment } from '../../providers';
 import { settleThenNotify, validateConfiguration } from '../../internal/catalog';
 
@@ -12,7 +12,7 @@ export interface TabItem {
   /** Stable tab ID; its panel uses this ID followed by "-panel". */
   id?: string;
 }
-export type TabsProps = ControlledValue<string> & Omit<JSX.HTMLAttributes<HTMLDivElement>, 'children' | 'onChange'> & {
+export type TabsProps = ControlledValue<string> & AccessibleName<JSX.Element> & Omit<JSX.HTMLAttributes<HTMLDivElement>, 'children' | 'onChange'> & {
   items: readonly TabItem[];
   label?: JSX.Element;
   activationMode?: 'manual' | 'automatic';

@@ -54,6 +54,6 @@ export { default as TutorialPanel } from './components/tutorial-panel/TutorialPa
 export { default as VisuallyHidden } from './components/visually-hidden/VisuallyHidden.vue';
 export { KrdsProvider } from './components/context';
 export type * from '@unofficial-krds/contracts';
-export type { DateValue, DateMode, DateInputTranslations, CalendarTranslations } from './components/types';
+export type { DateRangeValue, DateValue, DateMode, DateInputTranslations, CalendarTranslations } from './components/types';
 export {validateQuantityConfiguration} from './components/quantity-toggle/validation';
 export {validateBadgeConfiguration} from './components/badge/validation';

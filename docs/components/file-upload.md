@@ -47,8 +47,8 @@ title: 'File upload'
 | `name` **필수** | `string` | — | 제출할 때 파일을 담을 필드 이름입니다. |
 | `label` **필수** | `string` | — | 업로드 영역의 레이블입니다. 어떤 용도의 파일을 올려야 하는지 알 수 있게 씁니다. |
 | `multiple` | `boolean` | `false` | `true`이면 새로 고른 파일을 기존 목록 뒤에 추가합니다. `false`이면 새 파일이 기존 파일을 대체하고, 여러 파일을 한꺼번에 끌어다 놓으면 모두 거부합니다. |
-| `accept` | `string` | — | 허용하는 파일 형식입니다. `.pdf` 같은 확장자, `image/png` 같은 MIME 타입, `image/*`를 쉼표로 구분해 넘깁니다. 파일 선택 창의 필터로 쓰이고, 맞지 않는 파일은 거부합니다. 생략하면 모든 형식을 받습니다. |
 | `maxFiles` | `number` | — | `multiple`일 때 첨부할 수 있는 최대 파일 수입니다. 넘치는 파일은 거부하고 기존 파일은 그대로 둡니다. |
+| `accept` | `string` | — | 허용하는 파일 형식입니다. `.pdf` 같은 확장자, `image/png` 같은 MIME 타입, `image/*`를 쉼표로 구분해 넘깁니다. 파일 선택 창의 필터로 쓰이고, 맞지 않는 파일은 거부합니다. 생략하면 모든 형식을 받습니다. |
 | `maxBytes` | `number` | — | 파일 하나의 최대 크기(바이트)입니다. 넘는 파일은 거부합니다. |
 | `disabled` | `boolean` | `false` | `true`이면 파일을 고르거나 삭제할 수 없습니다. |
 | `onFilesChange` **필수** | `(detail: {value: readonly FileRecord[]; reason: 'picker' \| 'drop' \| 'remove'; addedIds: readonly string[]; removedIds: readonly string[]}) => void` | — | 사용자가 파일을 추가하거나 삭제하려 할 때 한 번 불립니다. 바뀐 뒤의 전체 목록 `value`, 원인 `reason`(`picker`, `drop`, `remove`), `addedIds`, `removedIds`를 받습니다. 받은 `value`를 `files`로 다시 넘겨야 화면에 반영됩니다. |

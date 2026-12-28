@@ -1,10 +1,10 @@
 import { component$, useSignal } from '@builder.io/qwik';
-import { Button, Calendar, DateInput, Modal, NativeSelect, Tabs, type DateValue } from '@unofficial-krds/qwik';
+import { Button, Calendar, DateInput, Modal, NativeSelect, Tabs } from '@unofficial-krds/qwik';
 import '@unofficial-krds/styles/reset.css';
 import '@unofficial-krds/styles/all.css';
 import './fixture.css';
 export default component$(() => {
-    const count = useSignal(0), region = useSignal('seoul'), open = useSignal(false), tab = useSignal('first'), date = useSignal<DateValue>('2024-02-29'), events = useSignal(0), reject = useSignal(false), mounted = useSignal(true);
+    const count = useSignal(0), region = useSignal('seoul'), open = useSignal(false), tab = useSignal('first'), date = useSignal<string | null>('2024-02-29'), events = useSignal(0), reject = useSignal(false), mounted = useSignal(true);
     return <main><h1>Qwik production SSR resume</h1>
   <Button onClick$={() => count.value++}>첫 클릭</Button><output aria-label="클릭 수">{count.value}</output>
   <label><input type="checkbox" checked={reject.value} onChange$={(_, element) => reject.value = element.checked}/>변경 거절</label>
