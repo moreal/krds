@@ -15608,7 +15608,7 @@
         },
         {
           "framework": "qwik",
-          "artifactSha256": "316bf3e0c11aad33db26458a8c2fbb5ab80f2c82feb739171ca54b5ecd3f19d4",
+          "artifactSha256": "04319b55b4ce1c36f26746c31e707646f2e224b84f7d1f3316bb45ac28140a58",
           "identity": {
             "package": "@unofficial-krds/qwik",
             "version": "0.1.0",
@@ -15618,7 +15618,7 @@
           "files": [
             {
               "path": "accessible-media/default/index.html",
-              "sha256": "f6d94dc8cc3f611e7a805cbc737f7b238cbbc05b591ba1187fbca1b6c6670f0c",
+              "sha256": "0743922ff55c97edceb6f570001ba0351d72470c30dac228d2bc224ddc6d2a45",
               "size": 5822,
               "rights": "compiled-code",
               "destinations": [
@@ -15628,7 +15628,7 @@
             },
             {
               "path": "accordion/default/index.html",
-              "sha256": "46ef41f04264bddb6dddfcc69e5425f069fd3afc4a43e93e5cc0252a295e2171",
+              "sha256": "c1d10a07e385fe943d02fbd5e7f71fc748cd6553e13c693157486870dacd812c",
               "size": 6907,
               "rights": "compiled-code",
               "destinations": [
@@ -15647,18 +15647,18 @@
               ]
             },
             {
-              "path": "assets/qvJcu-xV-bundle-graph.json",
-              "sha256": "ad79c5a89368e8f0baff35fc8102947aae58ad54f21380d10377e0494d14e239",
-              "size": 13608,
+              "path": "assets/CWky7tfB-bundle-graph.json",
+              "sha256": "7c087239af057ff38885d0b2d4b0a5659d3262302b6456cd04b6b2faa41118b3",
+              "size": 13758,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/assets/qvJcu-xV-bundle-graph.json",
-                "apps/docs/dist/previews/qwik/assets/qvJcu-xV-bundle-graph.json"
+                "apps/docs/public/previews/qwik/assets/CWky7tfB-bundle-graph.json",
+                "apps/docs/dist/previews/qwik/assets/CWky7tfB-bundle-graph.json"
               ]
             },
             {
               "path": "back-button/default/index.html",
-              "sha256": "f629e6ed2c9597310e7803b067dd17940da6e9c6598568af5433703275614760",
+              "sha256": "d0dc67b75036cf8e7804bb228c0a4ed09a9511b0516279a96b0efd048fb5df03",
               "size": 5172,
               "rights": "compiled-code",
               "destinations": [
@@ -15668,7 +15668,7 @@
             },
             {
               "path": "badge/default/index.html",
-              "sha256": "748f494a168949f091c2305d497820e690aca23b052a91093a38b2ec276bc748",
+              "sha256": "f01229dbd28baf34fb174b2946043b8b47b62ab8629ac9e0f854e64e5cd248a3",
               "size": 4468,
               "rights": "compiled-code",
               "destinations": [
@@ -15678,7 +15678,7 @@
             },
             {
               "path": "bottom-sheet/default/index.html",
-              "sha256": "f50d0151b97ebc065464b87d2a63d77ceea42e75eef70751a4612d7124d028ab",
+              "sha256": "6f4f859f6b2fcea52d6edb83236d347b2fcf93c874428c80d69c4e3f61cc2eed",
               "size": 12529,
               "rights": "compiled-code",
               "destinations": [
@@ -15688,7 +15688,7 @@
             },
             {
               "path": "breadcrumb/default/index.html",
-              "sha256": "4800f52c59d08604aa59752524095766026ad4df58a3507850cbdd2a3570fc00",
+              "sha256": "e79e50c99efaeb6bba7672719db8197164273b4f28462e933213487606d3c3b2",
               "size": 5417,
               "rights": "compiled-code",
               "destinations": [
@@ -15697,1263 +15697,1083 @@
               ]
             },
             {
-              "path": "build/q--AsItXZf.js",
-              "sha256": "e9c79085955dab8e5948cb038eef2c61f977dca7e1de61a14dd5235a082f2cc6",
-              "size": 2410,
+              "path": "build/q-_TWLGClp.js",
+              "sha256": "cc6833245d4f6df4ce0d93eae94c429b3a009a4bb1320fb7d496c226b41d7de9",
+              "size": 352,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q--AsItXZf.js",
-                "apps/docs/dist/previews/qwik/build/q--AsItXZf.js"
+                "apps/docs/public/previews/qwik/build/q-_TWLGClp.js",
+                "apps/docs/dist/previews/qwik/build/q-_TWLGClp.js"
               ]
             },
             {
-              "path": "build/q--uSHDRL9.js",
-              "sha256": "fa758f7a8ab63ef48c460e933418e3940c878eb6a8ca7e9c8d558fff072b0b41",
-              "size": 684,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q--uSHDRL9.js",
-                "apps/docs/dist/previews/qwik/build/q--uSHDRL9.js"
-              ]
-            },
-            {
-              "path": "build/q-0alIPAjP.js",
-              "sha256": "6c401968cf5c9651cf8ece9c0935daa86725af1a8c8944de35aeaeb2c868d371",
-              "size": 623,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-0alIPAjP.js",
-                "apps/docs/dist/previews/qwik/build/q-0alIPAjP.js"
-              ]
-            },
-            {
-              "path": "build/q-0jMa4ORg.js",
-              "sha256": "b38824121da78de3fdbcb5a76659e296432ab98500818e4c224c027f2851fefe",
-              "size": 783,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-0jMa4ORg.js",
-                "apps/docs/dist/previews/qwik/build/q-0jMa4ORg.js"
-              ]
-            },
-            {
-              "path": "build/q-1-sQGZgc.js",
-              "sha256": "84b46f7219a57ca6297fc681c3ae30d1f9c860946c267f06dc933ff9d4da7c3e",
-              "size": 5062,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-1-sQGZgc.js",
-                "apps/docs/dist/previews/qwik/build/q-1-sQGZgc.js"
-              ]
-            },
-            {
-              "path": "build/q-2drVwQsF.js",
-              "sha256": "91c549d9ae70d341928ece0176d8aa2c42c3807c4fb676dab0ce05d4a1d8b10e",
-              "size": 4412,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-2drVwQsF.js",
-                "apps/docs/dist/previews/qwik/build/q-2drVwQsF.js"
-              ]
-            },
-            {
-              "path": "build/q-3NF4Ahug.js",
-              "sha256": "51478ef81c4517df8fd783a27c1c8727696e38812dcd083cf6e4a3123c3db04d",
-              "size": 279,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-3NF4Ahug.js",
-                "apps/docs/dist/previews/qwik/build/q-3NF4Ahug.js"
-              ]
-            },
-            {
-              "path": "build/q-42hYsZPO.js",
-              "sha256": "2c932b83a11dc1d8454123b2fd65e4b6ae16434d672896b3c11070c9e1ca5703",
-              "size": 4523,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-42hYsZPO.js",
-                "apps/docs/dist/previews/qwik/build/q-42hYsZPO.js"
-              ]
-            },
-            {
-              "path": "build/q-76_CtFpO.js",
-              "sha256": "6f090d348d47a0d5f3d2e233c343886ee2c1491dc6d33f1ced9e0191772e0901",
-              "size": 985,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-76_CtFpO.js",
-                "apps/docs/dist/previews/qwik/build/q-76_CtFpO.js"
-              ]
-            },
-            {
-              "path": "build/q-86OhYf3i.js",
-              "sha256": "551d7c493279b6e3db2e4730298855ebc297f333f5907b612dead40d1aae2e0e",
-              "size": 650,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-86OhYf3i.js",
-                "apps/docs/dist/previews/qwik/build/q-86OhYf3i.js"
-              ]
-            },
-            {
-              "path": "build/q-8jQhPuSK.js",
-              "sha256": "624aba41bcf84435690d6fb1f2aebdd5ed8cdbff2e16c9c72af74919581b2998",
-              "size": 404,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-8jQhPuSK.js",
-                "apps/docs/dist/previews/qwik/build/q-8jQhPuSK.js"
-              ]
-            },
-            {
-              "path": "build/q-ak-pItUc.js",
-              "sha256": "2ff68b6a9ef1a81bef2bff28b62c91b7e577801d8cedcf0d4b4f1f7a875e491e",
-              "size": 4563,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-ak-pItUc.js",
-                "apps/docs/dist/previews/qwik/build/q-ak-pItUc.js"
-              ]
-            },
-            {
-              "path": "build/q-B-O-6AVZ.js",
-              "sha256": "5711b692c8e01ea3b9a0a9e9cfcf3803db426a01e44e41816e3dd5b49cf14123",
-              "size": 1283,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-B-O-6AVZ.js",
-                "apps/docs/dist/previews/qwik/build/q-B-O-6AVZ.js"
-              ]
-            },
-            {
-              "path": "build/q-B27VwO4t.js",
-              "sha256": "1f4c346a9b257f28a4c687b3131355f360b81e1f8476f9f867e5d60c9c1cb327",
-              "size": 288,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-B27VwO4t.js",
-                "apps/docs/dist/previews/qwik/build/q-B27VwO4t.js"
-              ]
-            },
-            {
-              "path": "build/q-B3aS66_3.js",
-              "sha256": "ddc94b08fdcc64550fb74ea4ab81e58a85ab9ca52ba1d212005aa7353b91ae73",
-              "size": 372,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-B3aS66_3.js",
-                "apps/docs/dist/previews/qwik/build/q-B3aS66_3.js"
-              ]
-            },
-            {
-              "path": "build/q-B3ILS717.js",
-              "sha256": "efa247ab6a22ec682d229d7b16bbd1e161b5c410979e70542f7f76b3ae16ea61",
-              "size": 394,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-B3ILS717.js",
-                "apps/docs/dist/previews/qwik/build/q-B3ILS717.js"
-              ]
-            },
-            {
-              "path": "build/q-B4E4u2lt.js",
-              "sha256": "b4cef683325b92c46070bfc6ba29acda8f67a81ddd1c936a9916e65e20bfe5da",
-              "size": 235,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-B4E4u2lt.js",
-                "apps/docs/dist/previews/qwik/build/q-B4E4u2lt.js"
-              ]
-            },
-            {
-              "path": "build/q-B5tGWAxM.js",
-              "sha256": "545c9d3445ea5b1c4dbdd4775eff724dc95f2b3d7f0202676003f1f9185ec62b",
-              "size": 4373,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-B5tGWAxM.js",
-                "apps/docs/dist/previews/qwik/build/q-B5tGWAxM.js"
-              ]
-            },
-            {
-              "path": "build/q-Ba8LnVFY.js",
-              "sha256": "5a3b68e201ecab5079a9b249a704dbf7d0ab1fb43c14c8e2616e3452154d6fdd",
-              "size": 1034,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-Ba8LnVFY.js",
-                "apps/docs/dist/previews/qwik/build/q-Ba8LnVFY.js"
-              ]
-            },
-            {
-              "path": "build/q-BAZYty_y.js",
-              "sha256": "696ad084acc4275008c0f09956f30a5a99e58a0af6dcd40a74a6235bcb1af0cd",
-              "size": 220,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BAZYty_y.js",
-                "apps/docs/dist/previews/qwik/build/q-BAZYty_y.js"
-              ]
-            },
-            {
-              "path": "build/q-Bbok9IIK.js",
-              "sha256": "72dc5ceb6c6a74ff3666a3098fa917154833c86f0cd2116152635ba7449f7cf5",
-              "size": 324,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-Bbok9IIK.js",
-                "apps/docs/dist/previews/qwik/build/q-Bbok9IIK.js"
-              ]
-            },
-            {
-              "path": "build/q-BCfRAJQJ.js",
-              "sha256": "b0031a280fab05c36b5f5c55659940fe1089f4c1a8257df9e7f03c09b607cecf",
-              "size": 9497,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BCfRAJQJ.js",
-                "apps/docs/dist/previews/qwik/build/q-BCfRAJQJ.js"
-              ]
-            },
-            {
-              "path": "build/q-BCjE-k_Z.js",
-              "sha256": "51c9d9ac45944f7745ca8f9a292e7ca3d05d900a24a55034db5c54075ca77fd8",
-              "size": 293,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BCjE-k_Z.js",
-                "apps/docs/dist/previews/qwik/build/q-BCjE-k_Z.js"
-              ]
-            },
-            {
-              "path": "build/q-BD0S93HO.js",
-              "sha256": "535d1970a98b26711bf3f83684320034bc6770bf0a3762c1eac50e24e9bf4d6e",
-              "size": 1177,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BD0S93HO.js",
-                "apps/docs/dist/previews/qwik/build/q-BD0S93HO.js"
-              ]
-            },
-            {
-              "path": "build/q-BdERDxjz.js",
-              "sha256": "935515ca5c84ce16599bbba1b69bc899e83d240ba6b1c167769027662cc41127",
-              "size": 268,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BdERDxjz.js",
-                "apps/docs/dist/previews/qwik/build/q-BdERDxjz.js"
-              ]
-            },
-            {
-              "path": "build/q-BDF2GcRT.js",
-              "sha256": "e0336a371add965bf336e9ce4ec1ec4c4c624048bb70f4e1fbb5ffddf6281314",
-              "size": 241,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BDF2GcRT.js",
-                "apps/docs/dist/previews/qwik/build/q-BDF2GcRT.js"
-              ]
-            },
-            {
-              "path": "build/q-BE0luW0y.js",
-              "sha256": "4b7fbed67ebfe1b31d306de140fa94b2b41afe538a9a57cfd2b3c42ccf91fbd1",
-              "size": 3550,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BE0luW0y.js",
-                "apps/docs/dist/previews/qwik/build/q-BE0luW0y.js"
-              ]
-            },
-            {
-              "path": "build/q-Be1_iUpS.js",
-              "sha256": "a046e2ecaee6e2e253b70ec8db97271fc4d72f3853c1e512069e592ae7d362ce",
-              "size": 299,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-Be1_iUpS.js",
-                "apps/docs/dist/previews/qwik/build/q-Be1_iUpS.js"
-              ]
-            },
-            {
-              "path": "build/q-Be4OQ0zV.js",
-              "sha256": "d5be42d4ff33a62ee0748be79adfbc3431275c91ae2b18b6ef563dcd7c536940",
-              "size": 935,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-Be4OQ0zV.js",
-                "apps/docs/dist/previews/qwik/build/q-Be4OQ0zV.js"
-              ]
-            },
-            {
-              "path": "build/q-BE4T1Uis.js",
-              "sha256": "19d6dcba9b2637dacc4b2d728f7e665aca83e6c2c8f53b1d252e8825153f549b",
-              "size": 1278,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BE4T1Uis.js",
-                "apps/docs/dist/previews/qwik/build/q-BE4T1Uis.js"
-              ]
-            },
-            {
-              "path": "build/q-BEh7s_07.js",
-              "sha256": "b914e3e0a704b637f09828cd43392fe0a1810ef246e87e78f6476786f68c4d92",
-              "size": 1718,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BEh7s_07.js",
-                "apps/docs/dist/previews/qwik/build/q-BEh7s_07.js"
-              ]
-            },
-            {
-              "path": "build/q-Bf2DCRpw.js",
-              "sha256": "adb46cafb43c99aae976fc1f48032b6200881b3a7c0dbb6897322700bffb25a1",
-              "size": 266,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-Bf2DCRpw.js",
-                "apps/docs/dist/previews/qwik/build/q-Bf2DCRpw.js"
-              ]
-            },
-            {
-              "path": "build/q-BH5mUbpg.js",
-              "sha256": "467a8b15f0acf08ece81e8fb334fe59ba38cad2f83580f5dc955674aa7504f00",
-              "size": 1084,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BH5mUbpg.js",
-                "apps/docs/dist/previews/qwik/build/q-BH5mUbpg.js"
-              ]
-            },
-            {
-              "path": "build/q-Bhg5HG1N.js",
-              "sha256": "bfac6ff4def39e83d29d18a74e15f04ca87f00ef80e017b4dfa620012ace61e5",
-              "size": 883,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-Bhg5HG1N.js",
-                "apps/docs/dist/previews/qwik/build/q-Bhg5HG1N.js"
-              ]
-            },
-            {
-              "path": "build/q-BIrCJZhH.js",
-              "sha256": "75fed737fac6ee1e52272367c0f8e9a6fd70d1d84f97164889c8edbfec7e3ed2",
-              "size": 337,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BIrCJZhH.js",
-                "apps/docs/dist/previews/qwik/build/q-BIrCJZhH.js"
-              ]
-            },
-            {
-              "path": "build/q-BkgdqpZn.js",
-              "sha256": "66277826494f77c10157625dfbd4c22e8c431db4f1826b38ff1b80b0c8ee0a71",
-              "size": 336,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BkgdqpZn.js",
-                "apps/docs/dist/previews/qwik/build/q-BkgdqpZn.js"
-              ]
-            },
-            {
-              "path": "build/q-BlAmIca8.js",
-              "sha256": "0e076d4bf9077b45ef1334d42c8e8b48a678efe510f786a151b2974146be72e6",
-              "size": 344,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BlAmIca8.js",
-                "apps/docs/dist/previews/qwik/build/q-BlAmIca8.js"
-              ]
-            },
-            {
-              "path": "build/q-BldKrcW6.js",
-              "sha256": "4e3ba2b6f010b37c322564cf8830789d9c1bfb9fef4e6533ec64ed4bcbea64ed",
-              "size": 4520,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BldKrcW6.js",
-                "apps/docs/dist/previews/qwik/build/q-BldKrcW6.js"
-              ]
-            },
-            {
-              "path": "build/q-BlV7Pyj3.js",
-              "sha256": "46e0c1915065379133e03c25c707c74f29e3c06382a5727b48ef99c7ff2002a9",
-              "size": 186,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BlV7Pyj3.js",
-                "apps/docs/dist/previews/qwik/build/q-BlV7Pyj3.js"
-              ]
-            },
-            {
-              "path": "build/q-BNglG3Ws.js",
-              "sha256": "c0f61eed00de93f26c70448b4c1a68d853964c920e505439ef045635d8adb9fc",
-              "size": 206,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BNglG3Ws.js",
-                "apps/docs/dist/previews/qwik/build/q-BNglG3Ws.js"
-              ]
-            },
-            {
-              "path": "build/q-BopEaPe-.js",
-              "sha256": "975ab2fbf6f1183fc8f73148958647b3b0b0c210da3205890809e3c3e8a9f9ac",
-              "size": 855,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BopEaPe-.js",
-                "apps/docs/dist/previews/qwik/build/q-BopEaPe-.js"
-              ]
-            },
-            {
-              "path": "build/q-BovSPAIP.js",
-              "sha256": "88bf8f0b95d3e39ff5d1c042a70611bd1b1f8a46ebaf91eb67401909b729b74b",
-              "size": 297,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BovSPAIP.js",
-                "apps/docs/dist/previews/qwik/build/q-BovSPAIP.js"
-              ]
-            },
-            {
-              "path": "build/q-BOYVftkA.js",
-              "sha256": "41b9bebbf23810310aa3c181b04c4b411f52d4636080cab86dcf5e97855c113a",
-              "size": 564,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BOYVftkA.js",
-                "apps/docs/dist/previews/qwik/build/q-BOYVftkA.js"
-              ]
-            },
-            {
-              "path": "build/q-BP08I-nH.js",
-              "sha256": "a8cb65958d8e29acbcfee822d65f2b1a5f241178106d35a6fb7a540ec93ec9da",
-              "size": 846,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BP08I-nH.js",
-                "apps/docs/dist/previews/qwik/build/q-BP08I-nH.js"
-              ]
-            },
-            {
-              "path": "build/q-BqO4FWu3.js",
-              "sha256": "39729ff710d04b6421058f4b33ad71c048298671eddbff8c5ca624302b40314a",
-              "size": 452,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BqO4FWu3.js",
-                "apps/docs/dist/previews/qwik/build/q-BqO4FWu3.js"
-              ]
-            },
-            {
-              "path": "build/q-BRPdsWF6.js",
-              "sha256": "e4460ebb548eb715f8cd7fe8a12d21a8bad336a4f585076b2cd5877d5b6ed858",
-              "size": 5566,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BRPdsWF6.js",
-                "apps/docs/dist/previews/qwik/build/q-BRPdsWF6.js"
-              ]
-            },
-            {
-              "path": "build/q-BScLLJ1-.js",
-              "sha256": "aae832bb29ffddf2db9d9ee1369d93413fa5d23752a5b65c79c1b49b70479f80",
-              "size": 188,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BScLLJ1-.js",
-                "apps/docs/dist/previews/qwik/build/q-BScLLJ1-.js"
-              ]
-            },
-            {
-              "path": "build/q-BTjHzHQq.js",
-              "sha256": "bfb50cdf33b3e270bb105c5944a311d545a057def95b133e601f79a419fd38fc",
-              "size": 237,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BTjHzHQq.js",
-                "apps/docs/dist/previews/qwik/build/q-BTjHzHQq.js"
-              ]
-            },
-            {
-              "path": "build/q-BToEwtvY.js",
-              "sha256": "3d4aba2bb08c34804d8787f73362f33b0b45f1e9b78fe6f51311977591156b37",
-              "size": 1290,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BToEwtvY.js",
-                "apps/docs/dist/previews/qwik/build/q-BToEwtvY.js"
-              ]
-            },
-            {
-              "path": "build/q-BTvXkWMB.js",
-              "sha256": "fc192e472fc3aee92f629a09ba530c110b6d022dd877fb2e5aee131bcae66198",
-              "size": 516,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BTvXkWMB.js",
-                "apps/docs/dist/previews/qwik/build/q-BTvXkWMB.js"
-              ]
-            },
-            {
-              "path": "build/q-BU6LDmPy.js",
-              "sha256": "fa0fbea9ceceb16bdaedd1656c2798bf34bb521ca5ff6a3179d0dd97a2eb7abf",
-              "size": 263,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BU6LDmPy.js",
-                "apps/docs/dist/previews/qwik/build/q-BU6LDmPy.js"
-              ]
-            },
-            {
-              "path": "build/q-Bu8f28mc.js",
-              "sha256": "8123a61d79db3a3d436d16e6c063b90274175b9b9dacac79234bc5d84afa2854",
-              "size": 1523,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-Bu8f28mc.js",
-                "apps/docs/dist/previews/qwik/build/q-Bu8f28mc.js"
-              ]
-            },
-            {
-              "path": "build/q-BV41XI8u.js",
-              "sha256": "2db0c6818e75695275502dd736a5a696115aaf27be7de9864dc9e1547df6bba6",
-              "size": 12208,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BV41XI8u.js",
-                "apps/docs/dist/previews/qwik/build/q-BV41XI8u.js"
-              ]
-            },
-            {
-              "path": "build/q-BVFneXfu.js",
-              "sha256": "cdaa84ed78102a868dc85f70db0942a1dfca3956ba4bcfcd5d2b99fa9edd6816",
-              "size": 514,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BVFneXfu.js",
-                "apps/docs/dist/previews/qwik/build/q-BVFneXfu.js"
-              ]
-            },
-            {
-              "path": "build/q-BVHfgMkw.js",
-              "sha256": "96abc28f9cf75968a8c194a2e33c310c80a0705c06abbec6ab8d7bd60e27f5f1",
-              "size": 2317,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BVHfgMkw.js",
-                "apps/docs/dist/previews/qwik/build/q-BVHfgMkw.js"
-              ]
-            },
-            {
-              "path": "build/q-bvjKE8s0.js",
-              "sha256": "81c43de3081d41b2cf230e9419894f9d902f7c162b7a76b11f0c8bc5b10ab148",
-              "size": 2527,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-bvjKE8s0.js",
-                "apps/docs/dist/previews/qwik/build/q-bvjKE8s0.js"
-              ]
-            },
-            {
-              "path": "build/q-BvjU6750.js",
-              "sha256": "47c8c4590903977e3ada6521bfefc2e0ed1a9f2cd4fc51990dacf3abf89232ec",
-              "size": 409,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BvjU6750.js",
-                "apps/docs/dist/previews/qwik/build/q-BvjU6750.js"
-              ]
-            },
-            {
-              "path": "build/q-BvYbFI7A.js",
-              "sha256": "815182745e3cc3a13e877183242b3b3de93bb8618c17de9bf1cd745d3d625521",
-              "size": 390,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BvYbFI7A.js",
-                "apps/docs/dist/previews/qwik/build/q-BvYbFI7A.js"
-              ]
-            },
-            {
-              "path": "build/q-BxmGC1UI.js",
-              "sha256": "126e04986c8040341fb1174cc63a47cf70177b2baf1381afdbcc1e0027075f63",
-              "size": 552,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BxmGC1UI.js",
-                "apps/docs/dist/previews/qwik/build/q-BxmGC1UI.js"
-              ]
-            },
-            {
-              "path": "build/q-BxWTj2fE.js",
-              "sha256": "ffa7696853fc75c0372ad39d550456445172956198600e14dd1f91c5771b6988",
-              "size": 614,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BxWTj2fE.js",
-                "apps/docs/dist/previews/qwik/build/q-BxWTj2fE.js"
-              ]
-            },
-            {
-              "path": "build/q-By77Y7lx.js",
-              "sha256": "6baa5d24b1ec57b0d5807a2b21f00b65fa5f50727553d212c2a0310112307ac5",
-              "size": 1791,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-By77Y7lx.js",
-                "apps/docs/dist/previews/qwik/build/q-By77Y7lx.js"
-              ]
-            },
-            {
-              "path": "build/q-Bzc8bfTa.js",
-              "sha256": "97d921f30ac714a1955bfcd06e582370903f1b6a66ce1631a0df57a04229f3f9",
-              "size": 254,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-Bzc8bfTa.js",
-                "apps/docs/dist/previews/qwik/build/q-Bzc8bfTa.js"
-              ]
-            },
-            {
-              "path": "build/q-BzDiAsLT.js",
-              "sha256": "5eeadbe571345a8c2aea207c75d091aa87214deb5967de3504dac626ef9b28c0",
-              "size": 1371,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BzDiAsLT.js",
-                "apps/docs/dist/previews/qwik/build/q-BzDiAsLT.js"
-              ]
-            },
-            {
-              "path": "build/q-BzQ348xD.js",
-              "sha256": "5ecbeb5c45ed812002fd44861ef297201cb5480160fb1038d734a1fb7685be9b",
-              "size": 235,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BzQ348xD.js",
-                "apps/docs/dist/previews/qwik/build/q-BzQ348xD.js"
-              ]
-            },
-            {
-              "path": "build/q-BzVt4r_l.js",
-              "sha256": "f24030a638fda73c39f0b8fbcd1e5b196d604fde9b74a0d9d632f82889dd65f9",
-              "size": 3664,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BzVt4r_l.js",
-                "apps/docs/dist/previews/qwik/build/q-BzVt4r_l.js"
-              ]
-            },
-            {
-              "path": "build/q-BzzSA3en.js",
-              "sha256": "c4f1e7c6414a34362c2eb66d7e6e5e2f2544be78481562ad44f2b6ec58941d21",
-              "size": 349,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-BzzSA3en.js",
-                "apps/docs/dist/previews/qwik/build/q-BzzSA3en.js"
-              ]
-            },
-            {
-              "path": "build/q-C0MKv4X0.js",
-              "sha256": "9076296bba4c1c8dc7fd90590b7e0df8afee69fa2a68dfc1bed88d56bcc810de",
-              "size": 842,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-C0MKv4X0.js",
-                "apps/docs/dist/previews/qwik/build/q-C0MKv4X0.js"
-              ]
-            },
-            {
-              "path": "build/q-C3cNJ8Pz.js",
-              "sha256": "20428e0cd93a7761ff48df90c93ca7dde156f4e151d5a9092df3ca542e02515e",
-              "size": 742,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-C3cNJ8Pz.js",
-                "apps/docs/dist/previews/qwik/build/q-C3cNJ8Pz.js"
-              ]
-            },
-            {
-              "path": "build/q-C4YQAXYh.js",
-              "sha256": "26ba66b2f1f6e87a05e84102937419959c81f1e051654ffd9189f70e2ea0c29b",
-              "size": 698,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-C4YQAXYh.js",
-                "apps/docs/dist/previews/qwik/build/q-C4YQAXYh.js"
-              ]
-            },
-            {
-              "path": "build/q-C67ZKGBe.js",
-              "sha256": "804a56328214f6d334feb8758b026fd858c0aa7b2ce5bd04a628248a08f18802",
-              "size": 2303,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-C67ZKGBe.js",
-                "apps/docs/dist/previews/qwik/build/q-C67ZKGBe.js"
-              ]
-            },
-            {
-              "path": "build/q-C94tOBAO.js",
-              "sha256": "aaf8c47f8da8a2eb43210ac401f7e454ca5f79b3d81ca01f5323a9a65d3ab1e3",
-              "size": 3257,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-C94tOBAO.js",
-                "apps/docs/dist/previews/qwik/build/q-C94tOBAO.js"
-              ]
-            },
-            {
-              "path": "build/q-C9e-a0CX.js",
-              "sha256": "f68f18893facfb84392978c2ee66bdafaf2b25c1a367d3f4f2202a363d956ce5",
-              "size": 473,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-C9e-a0CX.js",
-                "apps/docs/dist/previews/qwik/build/q-C9e-a0CX.js"
-              ]
-            },
-            {
-              "path": "build/q-C9qnlpdg.js",
-              "sha256": "efb64f081c439448a9c0373e59957ca10369c2efa2ea805d956f1bb3691045f4",
-              "size": 1059,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-C9qnlpdg.js",
-                "apps/docs/dist/previews/qwik/build/q-C9qnlpdg.js"
-              ]
-            },
-            {
-              "path": "build/q-CaPA138d.js",
-              "sha256": "047a295c07595371686fd013c7eb7f4a42f42085d4720493d2f982f2bbec6b32",
-              "size": 1965,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CaPA138d.js",
-                "apps/docs/dist/previews/qwik/build/q-CaPA138d.js"
-              ]
-            },
-            {
-              "path": "build/q-CcDvAcQe.js",
-              "sha256": "2161031f8418ab57193b9d684f3600c57d11ae41eee73605a0e963baf19c9ef4",
-              "size": 755,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CcDvAcQe.js",
-                "apps/docs/dist/previews/qwik/build/q-CcDvAcQe.js"
-              ]
-            },
-            {
-              "path": "build/q-CdOT47l1.js",
-              "sha256": "370e9e95fd3fefbf91b31bc2679440a96ef1c84b2312de2930cbc3b0fab9918c",
-              "size": 1019,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CdOT47l1.js",
-                "apps/docs/dist/previews/qwik/build/q-CdOT47l1.js"
-              ]
-            },
-            {
-              "path": "build/q-CehlCh9a.js",
-              "sha256": "3c69c97950f67bdd5bb708e382c11fbaf8a235725b08c9c49b374cd9db131381",
-              "size": 529,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CehlCh9a.js",
-                "apps/docs/dist/previews/qwik/build/q-CehlCh9a.js"
-              ]
-            },
-            {
-              "path": "build/q-CEiPAx5M.js",
-              "sha256": "a5f82531b90fab01450119fd4b7b2fcb19aadf825b20605647ca892df12341bb",
-              "size": 390,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CEiPAx5M.js",
-                "apps/docs/dist/previews/qwik/build/q-CEiPAx5M.js"
-              ]
-            },
-            {
-              "path": "build/q-CFP1kEW5.js",
-              "sha256": "d4df69fe394d66295dbb86fa89c5e4652a558a6e14bd50d780fe64ec39e0b6b5",
-              "size": 925,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CFP1kEW5.js",
-                "apps/docs/dist/previews/qwik/build/q-CFP1kEW5.js"
-              ]
-            },
-            {
-              "path": "build/q-cfxEmFXB.js",
-              "sha256": "d7bb6e5013b7cd146b113c888f152a9178418326e848f76f0ab5a02e48f6183d",
-              "size": 1824,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-cfxEmFXB.js",
-                "apps/docs/dist/previews/qwik/build/q-cfxEmFXB.js"
-              ]
-            },
-            {
-              "path": "build/q-CG-q8r19.js",
-              "sha256": "c40cd7f2d4b903006194040b178d9db66658f08f0ff2b77bd479ee97f60b7520",
-              "size": 556,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CG-q8r19.js",
-                "apps/docs/dist/previews/qwik/build/q-CG-q8r19.js"
-              ]
-            },
-            {
-              "path": "build/q-CGFaiZuI.js",
-              "sha256": "0a7b8d11ce3f856b497365b3b3c76afc413e66656f568d0aa65e931c286c292f",
-              "size": 398,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CGFaiZuI.js",
-                "apps/docs/dist/previews/qwik/build/q-CGFaiZuI.js"
-              ]
-            },
-            {
-              "path": "build/q-CGT4ALpr.js",
-              "sha256": "52ac07ad319697a226db213d45e36138e117581ab43430bae2d0592ff6893c20",
-              "size": 524,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CGT4ALpr.js",
-                "apps/docs/dist/previews/qwik/build/q-CGT4ALpr.js"
-              ]
-            },
-            {
-              "path": "build/q-ChFi-klr.js",
-              "sha256": "68020439c70b9446265ffdfe5861540bcb896770c635dababdc78593db3c41ca",
-              "size": 5896,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-ChFi-klr.js",
-                "apps/docs/dist/previews/qwik/build/q-ChFi-klr.js"
-              ]
-            },
-            {
-              "path": "build/q-Chg64VkT.js",
-              "sha256": "12089bc1021a8024f68b1adb7fc42df202faa0d42692f967914da7cf93f05a8d",
-              "size": 1590,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-Chg64VkT.js",
-                "apps/docs/dist/previews/qwik/build/q-Chg64VkT.js"
-              ]
-            },
-            {
-              "path": "build/q-Chx-mcCQ.js",
-              "sha256": "9d0f18434f253eac498aaa88583254bf089426d8ca586435e6dcb142a9865600",
-              "size": 2161,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-Chx-mcCQ.js",
-                "apps/docs/dist/previews/qwik/build/q-Chx-mcCQ.js"
-              ]
-            },
-            {
-              "path": "build/q-CIyY_kpx.js",
-              "sha256": "79cff4862c8c832662f1fccb9b24800ef0057331d858cad30e355a0e09d106fc",
-              "size": 1335,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CIyY_kpx.js",
-                "apps/docs/dist/previews/qwik/build/q-CIyY_kpx.js"
-              ]
-            },
-            {
-              "path": "build/q-CjjEcohw.js",
-              "sha256": "10b30f70e6f34b1d1987527efd347be9d2ef2e478f901ac9ed3a9f73b04ec39d",
-              "size": 619,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CjjEcohw.js",
-                "apps/docs/dist/previews/qwik/build/q-CjjEcohw.js"
-              ]
-            },
-            {
-              "path": "build/q-Cl8ad9Rq.js",
-              "sha256": "53a84d0e9f55939f39716e9191cb79ba4293eed6138e79f54d0a7675cda3de63",
-              "size": 306,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-Cl8ad9Rq.js",
-                "apps/docs/dist/previews/qwik/build/q-Cl8ad9Rq.js"
-              ]
-            },
-            {
-              "path": "build/q-CLGsirTY.js",
-              "sha256": "7c23a7fe89d20793e60343a62644a4267ba17d0508de9e0511f6a48578bdb65f",
-              "size": 1882,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CLGsirTY.js",
-                "apps/docs/dist/previews/qwik/build/q-CLGsirTY.js"
-              ]
-            },
-            {
-              "path": "build/q-ClIbRhla.js",
-              "sha256": "55fa32c24d0635ab1e033561d386ad60d0b73ef3fd66e4c7bc0f03fd5e80124f",
-              "size": 315,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-ClIbRhla.js",
-                "apps/docs/dist/previews/qwik/build/q-ClIbRhla.js"
-              ]
-            },
-            {
-              "path": "build/q-Cmdh5OeI.js",
-              "sha256": "ddbdc0899efa3fd94b8c18897e37e31d662098d5698b43a9c8722154728d3924",
-              "size": 94002,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-Cmdh5OeI.js",
-                "apps/docs/dist/previews/qwik/build/q-Cmdh5OeI.js"
-              ]
-            },
-            {
-              "path": "build/q-CNCmgdm_.js",
-              "sha256": "b5d7b65e7ab2343f3ef1832880ab9eeab094d6f793533be4624e88c09ff3e70c",
-              "size": 7646,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CNCmgdm_.js",
-                "apps/docs/dist/previews/qwik/build/q-CNCmgdm_.js"
-              ]
-            },
-            {
-              "path": "build/q-CnkUnotr.js",
-              "sha256": "5424e5365791bd7a8a0fe8d20e952cf5823a056bb1ca349edb96f1e48b7a6ccc",
-              "size": 1123,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CnkUnotr.js",
-                "apps/docs/dist/previews/qwik/build/q-CnkUnotr.js"
-              ]
-            },
-            {
-              "path": "build/q-Co1wbbFw.js",
-              "sha256": "8de25470738416499600c3fedebc6d0a13926062c0b6d8ac7bcdb6212cc7ef80",
-              "size": 3385,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-Co1wbbFw.js",
-                "apps/docs/dist/previews/qwik/build/q-Co1wbbFw.js"
-              ]
-            },
-            {
-              "path": "build/q-COdCa2RJ.js",
-              "sha256": "6209893409878785b845c266ec6c15d25aff07f66a7dcba1ce6435ca011d43ce",
-              "size": 305,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-COdCa2RJ.js",
-                "apps/docs/dist/previews/qwik/build/q-COdCa2RJ.js"
-              ]
-            },
-            {
-              "path": "build/q-COl8YrBT.js",
-              "sha256": "fb66eb288cd1fe4f1acc71964bce7f31b6222fba724d3c643342bcc72a0cf54a",
+              "path": "build/q-0COWuuTi.js",
+              "sha256": "0d8589a12618aba5a5189fe4b04d0a40be54d81575898e885462841020b619df",
               "size": 538,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-COl8YrBT.js",
-                "apps/docs/dist/previews/qwik/build/q-COl8YrBT.js"
+                "apps/docs/public/previews/qwik/build/q-0COWuuTi.js",
+                "apps/docs/dist/previews/qwik/build/q-0COWuuTi.js"
               ]
             },
             {
-              "path": "build/q-CP-1iMe9.js",
-              "sha256": "921450683b274b8f9e34154da5cce1fc91b90e826598c7ccea5727782249724e",
-              "size": 979,
+              "path": "build/q-0cTBun4b.js",
+              "sha256": "5d9bcdd8860747b574f030063162b9c4dc1b28fa5747c9543181f029c9fe5acb",
+              "size": 94002,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CP-1iMe9.js",
-                "apps/docs/dist/previews/qwik/build/q-CP-1iMe9.js"
+                "apps/docs/public/previews/qwik/build/q-0cTBun4b.js",
+                "apps/docs/dist/previews/qwik/build/q-0cTBun4b.js"
               ]
             },
             {
-              "path": "build/q-Cpxuh_YF.js",
-              "sha256": "9bbe1f44374bb59085bb197e139e70ce2c25f1e9883fcd98014808f742d917bf",
-              "size": 401,
+              "path": "build/q-127DRh3D.js",
+              "sha256": "384df1f018f8b02fbb72c23f6262f72fc4626465767da8ee2371a3b106971acd",
+              "size": 846,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-Cpxuh_YF.js",
-                "apps/docs/dist/previews/qwik/build/q-Cpxuh_YF.js"
+                "apps/docs/public/previews/qwik/build/q-127DRh3D.js",
+                "apps/docs/dist/previews/qwik/build/q-127DRh3D.js"
               ]
             },
             {
-              "path": "build/q-CQHLEv1N.js",
-              "sha256": "13c9956e38c91c85013bed7477c1a92758c650d0a42f4984c55d0edb2f6315a5",
-              "size": 1290,
+              "path": "build/q-1QU9hzv0.js",
+              "sha256": "c223ad3f2ab618c6315ffae086112a91f72888c709c0658b4973fd83c9732aa9",
+              "size": 1590,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CQHLEv1N.js",
-                "apps/docs/dist/previews/qwik/build/q-CQHLEv1N.js"
+                "apps/docs/public/previews/qwik/build/q-1QU9hzv0.js",
+                "apps/docs/dist/previews/qwik/build/q-1QU9hzv0.js"
               ]
             },
             {
-              "path": "build/q-CSloxIIt.js",
-              "sha256": "9a9fde06e058918888cfbfc94eb92e9c552d1721b8015295fb5722c94931a7a6",
-              "size": 3807,
+              "path": "build/q-5LMF08Bh.js",
+              "sha256": "e357334cd581764cc115863e35db138a2e5c74b076aa34948863e1af62a57c44",
+              "size": 1059,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CSloxIIt.js",
-                "apps/docs/dist/previews/qwik/build/q-CSloxIIt.js"
+                "apps/docs/public/previews/qwik/build/q-5LMF08Bh.js",
+                "apps/docs/dist/previews/qwik/build/q-5LMF08Bh.js"
               ]
             },
             {
-              "path": "build/q-CSnn4a9e.js",
-              "sha256": "75f54a6bff9a736da9d07e54778adb6f7bb7df2cd7f901b6d44241bdafcdbf32",
-              "size": 1599,
+              "path": "build/q-74hzzoK1.js",
+              "sha256": "db4266d800f73930bbcb83bd6eee01d9a141cc665088f5d0b13423c8d4ad88a0",
+              "size": 282,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CSnn4a9e.js",
-                "apps/docs/dist/previews/qwik/build/q-CSnn4a9e.js"
+                "apps/docs/public/previews/qwik/build/q-74hzzoK1.js",
+                "apps/docs/dist/previews/qwik/build/q-74hzzoK1.js"
               ]
             },
             {
-              "path": "build/q-CuULgGUk.js",
-              "sha256": "5a5a89ad85e598ecf8f73599e6106ab29623279b1b46db0c70e82a52a0c2a2fe",
-              "size": 459,
+              "path": "build/q-a3xQRvIM.js",
+              "sha256": "822d078447c56229eaf96a36aae0200cdd7e85cd91b253af1ca95ec66be96605",
+              "size": 266,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CuULgGUk.js",
-                "apps/docs/dist/previews/qwik/build/q-CuULgGUk.js"
+                "apps/docs/public/previews/qwik/build/q-a3xQRvIM.js",
+                "apps/docs/dist/previews/qwik/build/q-a3xQRvIM.js"
               ]
             },
             {
-              "path": "build/q-CUx80Atw.js",
-              "sha256": "23ed9b914f7cf8d5cec31a4bb90ad115a8e3c408064d4f6dbf003c68f607c672",
-              "size": 241,
+              "path": "build/q-B_JQkN-M.js",
+              "sha256": "0276f86f364493cd9690d06591e4151610eed9019a84a8d7ac3afd4dba8b31bc",
+              "size": 336,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CUx80Atw.js",
-                "apps/docs/dist/previews/qwik/build/q-CUx80Atw.js"
+                "apps/docs/public/previews/qwik/build/q-B_JQkN-M.js",
+                "apps/docs/dist/previews/qwik/build/q-B_JQkN-M.js"
               ]
             },
             {
-              "path": "build/q-Cw1vYB49.js",
-              "sha256": "0aded5a89456e9733824d4300e4a4cb326caaf480670d89a11ba8fe128676614",
-              "size": 1043,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-Cw1vYB49.js",
-                "apps/docs/dist/previews/qwik/build/q-Cw1vYB49.js"
-              ]
-            },
-            {
-              "path": "build/q-CwFkLmAo.js",
-              "sha256": "12fe1363820791ee496f8efd93bc9d523f434561307c24ce462391352ae2379f",
-              "size": 343,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CwFkLmAo.js",
-                "apps/docs/dist/previews/qwik/build/q-CwFkLmAo.js"
-              ]
-            },
-            {
-              "path": "build/q-CWk4-MQi.js",
-              "sha256": "039ccc3fbca2f96252cb43cdd5ab47a320b6df196adffbf036de7b19b22c6f21",
-              "size": 7977,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CWk4-MQi.js",
-                "apps/docs/dist/previews/qwik/build/q-CWk4-MQi.js"
-              ]
-            },
-            {
-              "path": "build/q-CxTIERWQ.js",
-              "sha256": "bc6d4a8b1ac6d1d731c1bb8474cc70db945630051c1a57aa18bde3ac4061fc21",
-              "size": 288,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CxTIERWQ.js",
-                "apps/docs/dist/previews/qwik/build/q-CxTIERWQ.js"
-              ]
-            },
-            {
-              "path": "build/q-CYqIKExT.js",
-              "sha256": "c2efb3bfe24161f311f52cbfaf492feb5276d5b688bda2e57cb5638f79c9a63b",
-              "size": 444,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CYqIKExT.js",
-                "apps/docs/dist/previews/qwik/build/q-CYqIKExT.js"
-              ]
-            },
-            {
-              "path": "build/q-Cyuk6KJT.js",
-              "sha256": "7e9b64fb7e970f9c58fa087bbd814e744f41f71317b48463882dcd617d625bba",
-              "size": 4196,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-Cyuk6KJT.js",
-                "apps/docs/dist/previews/qwik/build/q-Cyuk6KJT.js"
-              ]
-            },
-            {
-              "path": "build/q-CZpcA7ce.js",
-              "sha256": "adc6a4f847dd8efec1aef928b947a0c48f395f39af79e33006759a46f5060683",
-              "size": 803,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-CZpcA7ce.js",
-                "apps/docs/dist/previews/qwik/build/q-CZpcA7ce.js"
-              ]
-            },
-            {
-              "path": "build/q-D-Hvk0uH.js",
-              "sha256": "0cc36b7b8e961fbf61e15dbf8f853edf850366d80e60a9a7bc5cf811d8dbab54",
-              "size": 3020,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-D-Hvk0uH.js",
-                "apps/docs/dist/previews/qwik/build/q-D-Hvk0uH.js"
-              ]
-            },
-            {
-              "path": "build/q-D-rLHfrO.js",
-              "sha256": "53d63a6a45aa1c2f694167a02d4890b7e159559f531df23cdc175a0269a9cada",
-              "size": 172,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-D-rLHfrO.js",
-                "apps/docs/dist/previews/qwik/build/q-D-rLHfrO.js"
-              ]
-            },
-            {
-              "path": "build/q-D2eY_STN.js",
-              "sha256": "690b6144c722e54087f9ec79d1d1310fd95295490f410efe69cdc1a36bd52710",
-              "size": 371,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-D2eY_STN.js",
-                "apps/docs/dist/previews/qwik/build/q-D2eY_STN.js"
-              ]
-            },
-            {
-              "path": "build/q-D2z9erEx.js",
-              "sha256": "8856afc959c565f75c66808800b2cd530f27ea5bb495f06e8d557aab4a92a71e",
-              "size": 283,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-D2z9erEx.js",
-                "apps/docs/dist/previews/qwik/build/q-D2z9erEx.js"
-              ]
-            },
-            {
-              "path": "build/q-D4vqG8rQ.js",
-              "sha256": "b1d72c25c537defeb463202bab178ab6146d2f2a9c690d27253a651259eabc98",
-              "size": 487,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-D4vqG8rQ.js",
-                "apps/docs/dist/previews/qwik/build/q-D4vqG8rQ.js"
-              ]
-            },
-            {
-              "path": "build/q-D6ISMZQn.js",
-              "sha256": "558f7422bdb30831bb531bcdf8bc055bb0ea620c0b0f22c26b593a1adec688c3",
-              "size": 2751,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-D6ISMZQn.js",
-                "apps/docs/dist/previews/qwik/build/q-D6ISMZQn.js"
-              ]
-            },
-            {
-              "path": "build/q-D7ffzShn.js",
-              "sha256": "bc086bab2470126a8a04c6a3a4461182d58b65900063964c0402af1303d98509",
+              "path": "build/q-B_yczP_X.js",
+              "sha256": "ace6cc7921a506bf9369031558f59cb3858bb47c05c4a261b12a63af60ed2e6c",
               "size": 626,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-D7ffzShn.js",
-                "apps/docs/dist/previews/qwik/build/q-D7ffzShn.js"
+                "apps/docs/public/previews/qwik/build/q-B_yczP_X.js",
+                "apps/docs/dist/previews/qwik/build/q-B_yczP_X.js"
               ]
             },
             {
-              "path": "build/q-D7NHlbR_.js",
-              "sha256": "6412b973833d62b35aad526a9dcc8b78121541ea42cf5393ff79b0b7500f1a3f",
-              "size": 394,
+              "path": "build/q-B4uiZVbl.js",
+              "sha256": "ff520e5f74f55c4e900f42130fa1d46e9b99d50e92df7ea38a0be914331edfb6",
+              "size": 1290,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-D7NHlbR_.js",
-                "apps/docs/dist/previews/qwik/build/q-D7NHlbR_.js"
+                "apps/docs/public/previews/qwik/build/q-B4uiZVbl.js",
+                "apps/docs/dist/previews/qwik/build/q-B4uiZVbl.js"
               ]
             },
             {
-              "path": "build/q-D8MS9B32.js",
-              "sha256": "9e62de86295e421bcd2c90bb3f301c55cedcdb149ddc698958a8b81de4387ce8",
-              "size": 3070,
+              "path": "build/q-BaNFTgLk.js",
+              "sha256": "1cea59941a63ec3cfcf67eba0991a8d5318a1dc8dced98baa2738c9d8d64eb14",
+              "size": 1283,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-D8MS9B32.js",
-                "apps/docs/dist/previews/qwik/build/q-D8MS9B32.js"
+                "apps/docs/public/previews/qwik/build/q-BaNFTgLk.js",
+                "apps/docs/dist/previews/qwik/build/q-BaNFTgLk.js"
               ]
             },
             {
-              "path": "build/q-DBp3YYpF.js",
-              "sha256": "0a074f8a67f69e2708c03e48c3a0cab9f56e775ec32bf7bb4dd3944757827558",
-              "size": 413,
+              "path": "build/q-BE2m-kVp.js",
+              "sha256": "17a99f9e7dbb44bbe0b016feb7d7c54af1b5db62a76128cdc7a1f02bfec6c8c3",
+              "size": 803,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DBp3YYpF.js",
-                "apps/docs/dist/previews/qwik/build/q-DBp3YYpF.js"
+                "apps/docs/public/previews/qwik/build/q-BE2m-kVp.js",
+                "apps/docs/dist/previews/qwik/build/q-BE2m-kVp.js"
               ]
             },
             {
-              "path": "build/q-DcALD3CI.js",
-              "sha256": "1384000f855b0a8f4dc7d46122888c1c0a2c25d5235c1bbd1d55f006787b3e1f",
+              "path": "build/q-BEULckQf.js",
+              "sha256": "3b40c63e999645c5571667a2bf9c7b14bb42c80839ea9b93146fc2df7af0b656",
+              "size": 988,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-BEULckQf.js",
+                "apps/docs/dist/previews/qwik/build/q-BEULckQf.js"
+              ]
+            },
+            {
+              "path": "build/q-BFE4fgus.js",
+              "sha256": "489a1b70997e0a3d64b3d27676d02a666665c2ca9ba7554cb3656ed05e43fb7f",
+              "size": 529,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-BFE4fgus.js",
+                "apps/docs/dist/previews/qwik/build/q-BFE4fgus.js"
+              ]
+            },
+            {
+              "path": "build/q-BfHkF50W.js",
+              "sha256": "d3b31e4076a4759d7e690f8191fe51468c1e64c34d98019ab570f34513e0dea9",
+              "size": 883,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-BfHkF50W.js",
+                "apps/docs/dist/previews/qwik/build/q-BfHkF50W.js"
+              ]
+            },
+            {
+              "path": "build/q-BfP6pxug.js",
+              "sha256": "bf4044ebd5487f150b6837059fb86aea9305bbc631bcd6e3736f8e0abdfc3414",
+              "size": 4688,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-BfP6pxug.js",
+                "apps/docs/dist/previews/qwik/build/q-BfP6pxug.js"
+              ]
+            },
+            {
+              "path": "build/q-BFRCFZsl.js",
+              "sha256": "c5bde6721dabfeb84a05a2c07e775a36fb2ac3576a802d9d1e0f38e8c5ff1fb6",
+              "size": 372,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-BFRCFZsl.js",
+                "apps/docs/dist/previews/qwik/build/q-BFRCFZsl.js"
+              ]
+            },
+            {
+              "path": "build/q-BfwjyvPz.js",
+              "sha256": "2b734a15f6d7e97123d4cafed802ecd3e2ed84ada95af9d95495838fc9bd8549",
+              "size": 639,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-BfwjyvPz.js",
+                "apps/docs/dist/previews/qwik/build/q-BfwjyvPz.js"
+              ]
+            },
+            {
+              "path": "build/q-BG1q23hk.js",
+              "sha256": "86369f9dbfb3d9ce12ee6504d27c92ac8dea2f7096fc8f55dcd71980792f3d85",
               "size": 847,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DcALD3CI.js",
-                "apps/docs/dist/previews/qwik/build/q-DcALD3CI.js"
+                "apps/docs/public/previews/qwik/build/q-BG1q23hk.js",
+                "apps/docs/dist/previews/qwik/build/q-BG1q23hk.js"
               ]
             },
             {
-              "path": "build/q-DdrXm9z3.js",
-              "sha256": "681b6af84a1e44c01a9730e94d9c5b319d3db959787e681fe86d83460f0b09f3",
-              "size": 1679,
+              "path": "build/q-Bgt9aY90.js",
+              "sha256": "4206018b599db24b8eba61cbd4e3c8a77393792e01ebc48bb1cafe4f88192253",
+              "size": 1177,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DdrXm9z3.js",
-                "apps/docs/dist/previews/qwik/build/q-DdrXm9z3.js"
+                "apps/docs/public/previews/qwik/build/q-Bgt9aY90.js",
+                "apps/docs/dist/previews/qwik/build/q-Bgt9aY90.js"
               ]
             },
             {
-              "path": "build/q-DDVwD8iO.js",
-              "sha256": "8d7d327854424c00e7fe4b10da3b0d3273753abe1a8a9652b4e3e5f41a9ca344",
+              "path": "build/q-Bi_Zi2fA.js",
+              "sha256": "c1803d76db9d66106c7d7a9b6db43c6625aae1617f95afd9bb9e92f9d0dc338f",
+              "size": 979,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-Bi_Zi2fA.js",
+                "apps/docs/dist/previews/qwik/build/q-Bi_Zi2fA.js"
+              ]
+            },
+            {
+              "path": "build/q-BJtzwkYf.js",
+              "sha256": "7661b1549831c128543eb2bf69cc395feca3f41c7ff564ce3633aea791d6f338",
+              "size": 1123,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-BJtzwkYf.js",
+                "apps/docs/dist/previews/qwik/build/q-BJtzwkYf.js"
+              ]
+            },
+            {
+              "path": "build/q-BKMeQ3TW.js",
+              "sha256": "040e1c3aa0ee0299b55b1e20870a0e6c466f3e6d4b47ec72dff729e9233d3dfe",
+              "size": 3070,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-BKMeQ3TW.js",
+                "apps/docs/dist/previews/qwik/build/q-BKMeQ3TW.js"
+              ]
+            },
+            {
+              "path": "build/q-BkPhWd1s.js",
+              "sha256": "4ec6c2eb1c1db549d71024271958f67c0a7f1348bd0497ce9bcd3f6eb14dd8cc",
+              "size": 4520,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-BkPhWd1s.js",
+                "apps/docs/dist/previews/qwik/build/q-BkPhWd1s.js"
+              ]
+            },
+            {
+              "path": "build/q-BlmeFI-q.js",
+              "sha256": "40fe8d02cac01ad5f09d145b1b6f320a9b3015e11e02a4c016543e6ad7b500db",
+              "size": 12208,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-BlmeFI-q.js",
+                "apps/docs/dist/previews/qwik/build/q-BlmeFI-q.js"
+              ]
+            },
+            {
+              "path": "build/q-BLUwCE1d.js",
+              "sha256": "56164d15cb24104cc916f611bea4c406bfa8e86d9dc7f7e0c408c28cf5707779",
+              "size": 2317,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-BLUwCE1d.js",
+                "apps/docs/dist/previews/qwik/build/q-BLUwCE1d.js"
+              ]
+            },
+            {
+              "path": "build/q-BNS18mEh.js",
+              "sha256": "d418a3e2f01e2d7481efd42e3178227e4e7f4e10f1cfd8bb3d41ae15a8a4fbf8",
+              "size": 2410,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-BNS18mEh.js",
+                "apps/docs/dist/previews/qwik/build/q-BNS18mEh.js"
+              ]
+            },
+            {
+              "path": "build/q-bPN5AnMM.js",
+              "sha256": "a25e15c54a66ad32e92356aaa9cb95774f10a02921603efa9f44b0fa46d12e25",
+              "size": 465,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-bPN5AnMM.js",
+                "apps/docs/dist/previews/qwik/build/q-bPN5AnMM.js"
+              ]
+            },
+            {
+              "path": "build/q-BqFvJZBl.js",
+              "sha256": "9fb4828c3d42098f4d38468884d3098a32b65662a2f71e7fc877f7c21e8afb0d",
+              "size": 220,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-BqFvJZBl.js",
+                "apps/docs/dist/previews/qwik/build/q-BqFvJZBl.js"
+              ]
+            },
+            {
+              "path": "build/q-BQOlPSeg.js",
+              "sha256": "3ab9282dece08fc5bfabc487c25808fa85ab28baa0be53a920d6363030a07489",
+              "size": 206,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-BQOlPSeg.js",
+                "apps/docs/dist/previews/qwik/build/q-BQOlPSeg.js"
+              ]
+            },
+            {
+              "path": "build/q-BRguUIbm.js",
+              "sha256": "40b02e1b23ea6cfc1b34cd076350a96317d7c7851ad0ce242a3e3794fcb7cabc",
+              "size": 2527,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-BRguUIbm.js",
+                "apps/docs/dist/previews/qwik/build/q-BRguUIbm.js"
+              ]
+            },
+            {
+              "path": "build/q-BROOpRTq.js",
+              "sha256": "00151102bb0839468b70763b0307d3d76eab6371270b8b8464163e61bcf3cf89",
+              "size": 393,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-BROOpRTq.js",
+                "apps/docs/dist/previews/qwik/build/q-BROOpRTq.js"
+              ]
+            },
+            {
+              "path": "build/q-BrP3ST9b.js",
+              "sha256": "1d43f1488d6ea57b852e663cd5918532b211440216a17d7f68bacb66f19bb088",
+              "size": 1718,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-BrP3ST9b.js",
+                "apps/docs/dist/previews/qwik/build/q-BrP3ST9b.js"
+              ]
+            },
+            {
+              "path": "build/q-BteKXnPH.js",
+              "sha256": "be6d538c568d388bdd1314c34fbd21ba83f905e87996476255664365314193bf",
+              "size": 4412,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-BteKXnPH.js",
+                "apps/docs/dist/previews/qwik/build/q-BteKXnPH.js"
+              ]
+            },
+            {
+              "path": "build/q-Bu50hTbq.js",
+              "sha256": "6e6d938306b31cce36db7bec926d7fc22b28121ff004d92dfa314e9c9924e622",
+              "size": 279,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-Bu50hTbq.js",
+                "apps/docs/dist/previews/qwik/build/q-Bu50hTbq.js"
+              ]
+            },
+            {
+              "path": "build/q-Bu7Vkhsb.js",
+              "sha256": "5c7cf0d5420d2a06fe80dee156c8900219867581bf9201526f2f00c2ad6b0039",
+              "size": 524,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-Bu7Vkhsb.js",
+                "apps/docs/dist/previews/qwik/build/q-Bu7Vkhsb.js"
+              ]
+            },
+            {
+              "path": "build/q-BukL0OrW.js",
+              "sha256": "a07b0e578d6e43c63d188d056facee66e74c4d93ba8cbe8a218994177ef8b410",
+              "size": 623,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-BukL0OrW.js",
+                "apps/docs/dist/previews/qwik/build/q-BukL0OrW.js"
+              ]
+            },
+            {
+              "path": "build/q-BWZEZL93.js",
+              "sha256": "eb314116ebd280e4d9352e57f48fcf47e9cfeac85e36ccf2711b9377a37c7d95",
+              "size": 186,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-BWZEZL93.js",
+                "apps/docs/dist/previews/qwik/build/q-BWZEZL93.js"
+              ]
+            },
+            {
+              "path": "build/q-BXbg7_Dk.js",
+              "sha256": "83cbe52cd4ad642edb9d1fa402867ce3182762699a63227d278d68266b864624",
+              "size": 1335,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-BXbg7_Dk.js",
+                "apps/docs/dist/previews/qwik/build/q-BXbg7_Dk.js"
+              ]
+            },
+            {
+              "path": "build/q-BXRVIG2e.js",
+              "sha256": "d1aad298f3bebc47324d20b7a05532cef8cb806c0c6c38ff5c6115d17292d44b",
+              "size": 3020,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-BXRVIG2e.js",
+                "apps/docs/dist/previews/qwik/build/q-BXRVIG2e.js"
+              ]
+            },
+            {
+              "path": "build/q-ByWDPB3c.js",
+              "sha256": "630304045f474a16ff7c6ae64cf6a8ebd7e418b7016122678d855b05d962eaf0",
+              "size": 1043,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-ByWDPB3c.js",
+                "apps/docs/dist/previews/qwik/build/q-ByWDPB3c.js"
+              ]
+            },
+            {
+              "path": "build/q-C_c33rCJ.js",
+              "sha256": "fd986c9fd4c765927132c55b3cc5d3de95d39fabbaff1bce28855f87b283e3d2",
+              "size": 1233,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-C_c33rCJ.js",
+                "apps/docs/dist/previews/qwik/build/q-C_c33rCJ.js"
+              ]
+            },
+            {
+              "path": "build/q-C_RNzGqf.js",
+              "sha256": "e458602d7aadb0c5a601951698e897e735b130201c4cf780614322fd3785b88b",
+              "size": 288,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-C_RNzGqf.js",
+                "apps/docs/dist/previews/qwik/build/q-C_RNzGqf.js"
+              ]
+            },
+            {
+              "path": "build/q-C-mkwhxC.js",
+              "sha256": "207ef1864ba7f9770306fa99b1dec5b314330d44b1300c6bb3b289a843537ab2",
+              "size": 9389,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-C-mkwhxC.js",
+                "apps/docs/dist/previews/qwik/build/q-C-mkwhxC.js"
+              ]
+            },
+            {
+              "path": "build/q-C-okwUD3.js",
+              "sha256": "cfe2d03d8cfc52a5f02a658843d815eaab96b00d835cadeb441be7a01fefc024",
+              "size": 8256,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-C-okwUD3.js",
+                "apps/docs/dist/previews/qwik/build/q-C-okwUD3.js"
+              ]
+            },
+            {
+              "path": "build/q-C1xltceI.js",
+              "sha256": "dbe4261b793d0122103075ccb63ab05af31d792b1a4756589e488f7de5f94bfd",
+              "size": 235,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-C1xltceI.js",
+                "apps/docs/dist/previews/qwik/build/q-C1xltceI.js"
+              ]
+            },
+            {
+              "path": "build/q-C25aGbe-.js",
+              "sha256": "9a1a1ca420b9e07ed44a5c809107c36d75436210de0f8d43ee97cd2083f4d6c2",
+              "size": 987,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-C25aGbe-.js",
+                "apps/docs/dist/previews/qwik/build/q-C25aGbe-.js"
+              ]
+            },
+            {
+              "path": "build/q-C3pVhm-1.js",
+              "sha256": "dfe19ba5a2dad57c533535bdb19715939c4b21ba47ce5956dc0379ebd19e2aad",
+              "size": 755,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-C3pVhm-1.js",
+                "apps/docs/dist/previews/qwik/build/q-C3pVhm-1.js"
+              ]
+            },
+            {
+              "path": "build/q-C43uQMdD.js",
+              "sha256": "56c39ae1e0acc7bb6d1f8c165e6485859cb4ed18267eae01be836e75078be82a",
+              "size": 247,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-C43uQMdD.js",
+                "apps/docs/dist/previews/qwik/build/q-C43uQMdD.js"
+              ]
+            },
+            {
+              "path": "build/q-C4Jfnjhe.js",
+              "sha256": "c4b8eba358d1e376fc1ed3476195b9fea5e69d85c3f6d745afcbf8050d75dd23",
+              "size": 1965,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-C4Jfnjhe.js",
+                "apps/docs/dist/previews/qwik/build/q-C4Jfnjhe.js"
+              ]
+            },
+            {
+              "path": "build/q-C4Q5CH7t.js",
+              "sha256": "08690f6b843013f8687d4a764054c5a423285960ff02e9b3cc668a9af9bc14e4",
+              "size": 390,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-C4Q5CH7t.js",
+                "apps/docs/dist/previews/qwik/build/q-C4Q5CH7t.js"
+              ]
+            },
+            {
+              "path": "build/q-C4yvjHl3.js",
+              "sha256": "5e2748e3e68d33aacf9a0854c5f077943620672341f3fdc4ec22d5a88ee47035",
+              "size": 9497,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-C4yvjHl3.js",
+                "apps/docs/dist/previews/qwik/build/q-C4yvjHl3.js"
+              ]
+            },
+            {
+              "path": "build/q-C5976mas.js",
+              "sha256": "a2280fc9d948597dda68891d212f940596271eb31d9bf2750e499decdc552b7c",
+              "size": 3209,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-C5976mas.js",
+                "apps/docs/dist/previews/qwik/build/q-C5976mas.js"
+              ]
+            },
+            {
+              "path": "build/q-C5NqOE6T.js",
+              "sha256": "d4e32bfab5ffdb5a736e1be23185ff9db1dabfb5d58f63d8d9fb2c96f18a9107",
+              "size": 413,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-C5NqOE6T.js",
+                "apps/docs/dist/previews/qwik/build/q-C5NqOE6T.js"
+              ]
+            },
+            {
+              "path": "build/q-C5oAyoO4.js",
+              "sha256": "a44100d3e390e8812a303a19b1baf133d7cc78ebe8f77eb9314abe28456ff062",
+              "size": 444,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-C5oAyoO4.js",
+                "apps/docs/dist/previews/qwik/build/q-C5oAyoO4.js"
+              ]
+            },
+            {
+              "path": "build/q-C67gEcVW.js",
+              "sha256": "287068fd4154d12c45bb0a5e40cf1826fdc615c275836ff52fc6109372d1d0f8",
+              "size": 232,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-C67gEcVW.js",
+                "apps/docs/dist/previews/qwik/build/q-C67gEcVW.js"
+              ]
+            },
+            {
+              "path": "build/q-C6fOY8ed.js",
+              "sha256": "ce10f3444c2488898d7596bcb1655e4fec21c13e3d11012c02e9dcb4fc91e47b",
+              "size": 300,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-C6fOY8ed.js",
+                "apps/docs/dist/previews/qwik/build/q-C6fOY8ed.js"
+              ]
+            },
+            {
+              "path": "build/q-C74DJNMv.js",
+              "sha256": "64287a132294af0fb8e2e74c470a9e88f197a0f9a592c68a15b2254a49d017b7",
+              "size": 935,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-C74DJNMv.js",
+                "apps/docs/dist/previews/qwik/build/q-C74DJNMv.js"
+              ]
+            },
+            {
+              "path": "build/q-C7NVgS6E.js",
+              "sha256": "1270b79d3a3b36494d92208e09aaa66cb24de4cc77c2370b3ec165b6758933b8",
+              "size": 1791,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-C7NVgS6E.js",
+                "apps/docs/dist/previews/qwik/build/q-C7NVgS6E.js"
+              ]
+            },
+            {
+              "path": "build/q-CA4DBnb3.js",
+              "sha256": "26a7e76275c7508926695d4e0abcb32845fce3fbb7fe15fde3ecbf97ede259ff",
+              "size": 394,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CA4DBnb3.js",
+                "apps/docs/dist/previews/qwik/build/q-CA4DBnb3.js"
+              ]
+            },
+            {
+              "path": "build/q-Camw1_1n.js",
+              "sha256": "060ba53bad2a36980c951f65db7caf2b92efe3f0bd7605c496936e8ea70b8571",
+              "size": 1649,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-Camw1_1n.js",
+                "apps/docs/dist/previews/qwik/build/q-Camw1_1n.js"
+              ]
+            },
+            {
+              "path": "build/q-CazVHxXD.js",
+              "sha256": "bce2357336a59bd93bbd6b15f9760f7392b03cea854d6b086231c931c76bd796",
+              "size": 619,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CazVHxXD.js",
+                "apps/docs/dist/previews/qwik/build/q-CazVHxXD.js"
+              ]
+            },
+            {
+              "path": "build/q-CBZE8hP-.js",
+              "sha256": "e8283119535399d63ce2d4f1de01f43cbf06193fdbe3112a0e163a3e8c9c1c93",
+              "size": 555,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CBZE8hP-.js",
+                "apps/docs/dist/previews/qwik/build/q-CBZE8hP-.js"
+              ]
+            },
+            {
+              "path": "build/q-CCHxHa2m.js",
+              "sha256": "9cc39b3cdc3bb2b6f49444d197177cd46f2c1c48df15072658f7527f82dcb39f",
+              "size": 268,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CCHxHa2m.js",
+                "apps/docs/dist/previews/qwik/build/q-CCHxHa2m.js"
+              ]
+            },
+            {
+              "path": "build/q-CFHF4tjc.js",
+              "sha256": "342005c3994a3ba2b72c58e23ed819b7a26714ae178ec60a567aece9357fd48a",
+              "size": 241,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CFHF4tjc.js",
+                "apps/docs/dist/previews/qwik/build/q-CFHF4tjc.js"
+              ]
+            },
+            {
+              "path": "build/q-CFIyzGeu.js",
+              "sha256": "c2dfaad8f408304aaee27363b3223ab2d3c14e33965161bf70394ed90923672f",
+              "size": 223,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CFIyzGeu.js",
+                "apps/docs/dist/previews/qwik/build/q-CFIyzGeu.js"
+              ]
+            },
+            {
+              "path": "build/q-Cg82Gjp-.js",
+              "sha256": "36455958579afcacca48056d7922f5b31695ac540afa9192ab2b1a2adeb8d856",
+              "size": 1882,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-Cg82Gjp-.js",
+                "apps/docs/dist/previews/qwik/build/q-Cg82Gjp-.js"
+              ]
+            },
+            {
+              "path": "build/q-CgoIadCm.js",
+              "sha256": "bac8d114aa8bacbf3f8d57ff3c88d0e6f8c3a5bb4213e6619baa4e8728c3fef0",
+              "size": 337,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CgoIadCm.js",
+                "apps/docs/dist/previews/qwik/build/q-CgoIadCm.js"
+              ]
+            },
+            {
+              "path": "build/q-CJnUCbTu.js",
+              "sha256": "6f85ef8808224f13ca013eaa73dee87f9957a1b59a782e15dad6580df52fdca6",
+              "size": 241,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CJnUCbTu.js",
+                "apps/docs/dist/previews/qwik/build/q-CJnUCbTu.js"
+              ]
+            },
+            {
+              "path": "build/q-Ck0-FYlh.js",
+              "sha256": "bf05b34924084c0eefd969aa95a4cf32f9b4cd15e68870312a13da942156b4d1",
+              "size": 589,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-Ck0-FYlh.js",
+                "apps/docs/dist/previews/qwik/build/q-Ck0-FYlh.js"
+              ]
+            },
+            {
+              "path": "build/q-CKBUchqq.js",
+              "sha256": "e8e26e24268d4b204ff95348f2e457a10646859688e17e40b8cb53de3eae6597",
+              "size": 1194,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CKBUchqq.js",
+                "apps/docs/dist/previews/qwik/build/q-CKBUchqq.js"
+              ]
+            },
+            {
+              "path": "build/q-CKfI9vlB.js",
+              "sha256": "ad60378e39003ab909453460eae05e27f2281b85d60ff0e486e24ef167924a8c",
+              "size": 3550,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CKfI9vlB.js",
+                "apps/docs/dist/previews/qwik/build/q-CKfI9vlB.js"
+              ]
+            },
+            {
+              "path": "build/q-CLU9ByIP.js",
+              "sha256": "dd788a3ff50fe7fff32e369a9378a65de12e7cd02b70520be6f2a0ee62ba26d4",
+              "size": 648,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CLU9ByIP.js",
+                "apps/docs/dist/previews/qwik/build/q-CLU9ByIP.js"
+              ]
+            },
+            {
+              "path": "build/q-CmT3vLyr.js",
+              "sha256": "a950bcacc2f3969ce49c22d7df38a5f59adb498386e4b6bd7eb5e87195c045f5",
+              "size": 705,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CmT3vLyr.js",
+                "apps/docs/dist/previews/qwik/build/q-CmT3vLyr.js"
+              ]
+            },
+            {
+              "path": "build/q-CMWNOWul.js",
+              "sha256": "6deba6221ecc36e5c5fd0cbdd61917a278a502860cf7f7d7fa3ae1f94babe883",
+              "size": 2888,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CMWNOWul.js",
+                "apps/docs/dist/previews/qwik/build/q-CMWNOWul.js"
+              ]
+            },
+            {
+              "path": "build/q-CnGLN5dd.js",
+              "sha256": "f3f9ed2a0491356ad0e9f0805af7adb05de507338ab0d50230559f9382fa93f7",
+              "size": 240,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CnGLN5dd.js",
+                "apps/docs/dist/previews/qwik/build/q-CnGLN5dd.js"
+              ]
+            },
+            {
+              "path": "build/q-CoVcrDt3.js",
+              "sha256": "2c3be0d33abfee4d4de4ee3bb2d03b12f40d04c92217a0cab4b304e00c85ae37",
+              "size": 516,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CoVcrDt3.js",
+                "apps/docs/dist/previews/qwik/build/q-CoVcrDt3.js"
+              ]
+            },
+            {
+              "path": "build/q-COxpRIpk.js",
+              "sha256": "932a6ac1ab9aa3d22dd9c9ba8ab176d4ef750c83c54b2846eeec01a9e73c8341",
+              "size": 473,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-COxpRIpk.js",
+                "apps/docs/dist/previews/qwik/build/q-COxpRIpk.js"
+              ]
+            },
+            {
+              "path": "build/q-CpKfiXND.js",
+              "sha256": "629eb1fdcf41bc23dd0fd28f6c29c3c85a637d09e8f98d72c918c0a2bc091b14",
+              "size": 698,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CpKfiXND.js",
+                "apps/docs/dist/previews/qwik/build/q-CpKfiXND.js"
+              ]
+            },
+            {
+              "path": "build/q-Cq3E6BXo.js",
+              "sha256": "b21ffef5c2b58c3f3d5cdc6a94b2f38b5d4c21341e58befc061b6776360c969a",
+              "size": 552,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-Cq3E6BXo.js",
+                "apps/docs/dist/previews/qwik/build/q-Cq3E6BXo.js"
+              ]
+            },
+            {
+              "path": "build/q-Cq8E7Gr8.js",
+              "sha256": "3a43ad0540ff8af72ee93975b0eb211dd6ca0cdc78f85b4f055c3a7144d18bb5",
+              "size": 4196,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-Cq8E7Gr8.js",
+                "apps/docs/dist/previews/qwik/build/q-Cq8E7Gr8.js"
+              ]
+            },
+            {
+              "path": "build/q-Cr7Ig9v5.js",
+              "sha256": "190d8c09ef7542982f6a33c4bdfb82cd40d172e1ef3d6d026740e8ab80d3758b",
+              "size": 4518,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-Cr7Ig9v5.js",
+                "apps/docs/dist/previews/qwik/build/q-Cr7Ig9v5.js"
+              ]
+            },
+            {
+              "path": "build/q-CRbAV0MX.js",
+              "sha256": "f88687b0f509e6556034c8c923bde6b63f08a8e3dc0b3fe109106761c6a696e4",
+              "size": 305,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CRbAV0MX.js",
+                "apps/docs/dist/previews/qwik/build/q-CRbAV0MX.js"
+              ]
+            },
+            {
+              "path": "build/q-CRMeGk0C.js",
+              "sha256": "5c5c13e20e5f886a6340e2a545f2c72926e3bfe213e16af88aecb938ed4c3bd3",
               "size": 438,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DDVwD8iO.js",
-                "apps/docs/dist/previews/qwik/build/q-DDVwD8iO.js"
+                "apps/docs/public/previews/qwik/build/q-CRMeGk0C.js",
+                "apps/docs/dist/previews/qwik/build/q-CRMeGk0C.js"
               ]
             },
             {
-              "path": "build/q-DeBTvhON.js",
-              "sha256": "3d9f75df800599db500bedd57b2cb51ee35e86dc5172715edb6ad9f3a826af78",
+              "path": "build/q-CSN8yuKm.js",
+              "sha256": "6e9e51d22f5dc0597b6211d642131bb71b6d70bf69e772a819f1c4cf8224c6fa",
+              "size": 564,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CSN8yuKm.js",
+                "apps/docs/dist/previews/qwik/build/q-CSN8yuKm.js"
+              ]
+            },
+            {
+              "path": "build/q-cSuvEIUB.js",
+              "sha256": "97243975ca3a491abcf6519e3c455c78cf0c07aa2e6fdf32ff312c9f530fa0be",
+              "size": 1599,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-cSuvEIUB.js",
+                "apps/docs/dist/previews/qwik/build/q-cSuvEIUB.js"
+              ]
+            },
+            {
+              "path": "build/q-CVBGBHWd.js",
+              "sha256": "a1df413c88fe86696b949815395ebc7908cb39fa467a4b385204a3757cdf2d74",
+              "size": 254,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CVBGBHWd.js",
+                "apps/docs/dist/previews/qwik/build/q-CVBGBHWd.js"
+              ]
+            },
+            {
+              "path": "build/q-cvndI3U2.js",
+              "sha256": "acbe8099162c66d9105842233169548159d2013d58fc27f4f9b20a595f57dbbd",
+              "size": 1694,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-cvndI3U2.js",
+                "apps/docs/dist/previews/qwik/build/q-cvndI3U2.js"
+              ]
+            },
+            {
+              "path": "build/q-CvVGYiGc.js",
+              "sha256": "746ca518fc0c3e03dbd7061af75d92be3e1e601acdfd88e8a916c5d4a0a10708",
+              "size": 684,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CvVGYiGc.js",
+                "apps/docs/dist/previews/qwik/build/q-CvVGYiGc.js"
+              ]
+            },
+            {
+              "path": "build/q-CXYwN3tA.js",
+              "sha256": "e1695c15d6bfd431663908c5073e59acbeddfadd87a8c187b0d5aa9d267d2fd5",
+              "size": 2342,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CXYwN3tA.js",
+                "apps/docs/dist/previews/qwik/build/q-CXYwN3tA.js"
+              ]
+            },
+            {
+              "path": "build/q-CyYVzmPw.js",
+              "sha256": "49c7e69cfc7981d0c72150abf47a1b755372d5223426635d9689b41603589975",
+              "size": 1278,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CyYVzmPw.js",
+                "apps/docs/dist/previews/qwik/build/q-CyYVzmPw.js"
+              ]
+            },
+            {
+              "path": "build/q-CzpNJkWf.js",
+              "sha256": "959ad393d6447b78540b27012edcb967352fa159e76ff52bf3ebd0a2ffd692da",
+              "size": 172,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CzpNJkWf.js",
+                "apps/docs/dist/previews/qwik/build/q-CzpNJkWf.js"
+              ]
+            },
+            {
+              "path": "build/q-CzzhvBH1.js",
+              "sha256": "4527d37fce4b2ea01a394d51f30845346bd2d2819df8a44acaaafe3fbb316074",
+              "size": 371,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-CzzhvBH1.js",
+                "apps/docs/dist/previews/qwik/build/q-CzzhvBH1.js"
+              ]
+            },
+            {
+              "path": "build/q-D_8Scoil.js",
+              "sha256": "1a28cf433ca89c2c7e6e4f3c205fe8b54c7290c0794fe851bbc0016207933caa",
+              "size": 2068,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-D_8Scoil.js",
+                "apps/docs/dist/previews/qwik/build/q-D_8Scoil.js"
+              ]
+            },
+            {
+              "path": "build/q-D-oMAicM.js",
+              "sha256": "2386e17f92c1f5512753558af20dc20a4acfcf87aa113cffd7d3fb940ad5c94b",
+              "size": 783,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-D-oMAicM.js",
+                "apps/docs/dist/previews/qwik/build/q-D-oMAicM.js"
+              ]
+            },
+            {
+              "path": "build/q-D-UKq82Q.js",
+              "sha256": "c5db1ce5fc6ecc8a7c79aabadbe0b59ae1569a24a1c5f5173834f082715ae747",
+              "size": 1613,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-D-UKq82Q.js",
+                "apps/docs/dist/previews/qwik/build/q-D-UKq82Q.js"
+              ]
+            },
+            {
+              "path": "build/q-D1a9kQp6.js",
+              "sha256": "2a080ea788a9da0a4324e59cde0a4ef510260ac687cd5783f9d78df0a0e6b3b9",
+              "size": 452,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-D1a9kQp6.js",
+                "apps/docs/dist/previews/qwik/build/q-D1a9kQp6.js"
+              ]
+            },
+            {
+              "path": "build/q-D2YrFPe3.js",
+              "sha256": "ade8a44636c234e133f92f418389e7b8e5941ef7d144f17b2d94bc598661b4e6",
+              "size": 293,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-D2YrFPe3.js",
+                "apps/docs/dist/previews/qwik/build/q-D2YrFPe3.js"
+              ]
+            },
+            {
+              "path": "build/q-D3gbX5p-.js",
+              "sha256": "d5f8da70900b160f676cc2634fac23658f791b32a7ff57093ab07468b86e7679",
+              "size": 7646,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-D3gbX5p-.js",
+                "apps/docs/dist/previews/qwik/build/q-D3gbX5p-.js"
+              ]
+            },
+            {
+              "path": "build/q-D60uFyUW.js",
+              "sha256": "13e906a06499be94bd47ba009f935f7fd7e420cea4a70bcc6551d3c3999c00ff",
+              "size": 1824,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-D60uFyUW.js",
+                "apps/docs/dist/previews/qwik/build/q-D60uFyUW.js"
+              ]
+            },
+            {
+              "path": "build/q-Daeiu-J7.js",
+              "sha256": "e4c9446f52298018f2c41372ba2800fb464e7dec36d5b03aeff8662ac0aef408",
+              "size": 404,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-Daeiu-J7.js",
+                "apps/docs/dist/previews/qwik/build/q-Daeiu-J7.js"
+              ]
+            },
+            {
+              "path": "build/q-DAQxJELy.js",
+              "sha256": "91d6272130ffd143c5130a552e38eb8e032435c114f8e30dae28ad5192026439",
+              "size": 1410,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-DAQxJELy.js",
+                "apps/docs/dist/previews/qwik/build/q-DAQxJELy.js"
+              ]
+            },
+            {
+              "path": "build/q-DBnYJBzC.js",
+              "sha256": "8e4b0ad57bb783620259bf1465e1f53b67709ba1772d8abd0f72cda1d05ca556",
+              "size": 2790,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-DBnYJBzC.js",
+                "apps/docs/dist/previews/qwik/build/q-DBnYJBzC.js"
+              ]
+            },
+            {
+              "path": "build/q-Dc_uOfOK.js",
+              "sha256": "85ccd8c2b09c69c5b182450ab3f244b45ea022a33b08a45c4c112a4d07bbca4c",
+              "size": 398,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-Dc_uOfOK.js",
+                "apps/docs/dist/previews/qwik/build/q-Dc_uOfOK.js"
+              ]
+            },
+            {
+              "path": "build/q-DCuq5zH8.js",
+              "sha256": "b4fddd66bb9ac0bfd25f37cb9402a002d011f18fa4982491b2781d6d55e3cd6c",
+              "size": 4563,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-DCuq5zH8.js",
+                "apps/docs/dist/previews/qwik/build/q-DCuq5zH8.js"
+              ]
+            },
+            {
+              "path": "build/q-DE0LQkOy.js",
+              "sha256": "4842af0608331e13b5a8537f4ab755854039d4b579685ac3c2dcadb57cf57339",
               "size": 328,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DeBTvhON.js",
-                "apps/docs/dist/previews/qwik/build/q-DeBTvhON.js"
+                "apps/docs/public/previews/qwik/build/q-DE0LQkOy.js",
+                "apps/docs/dist/previews/qwik/build/q-DE0LQkOy.js"
               ]
             },
             {
-              "path": "build/q-DesIiHGO.js",
-              "sha256": "c9faf821a1b5d1049076f897d6d836190c8265429d1c4a3157b7ca989d9333f1",
-              "size": 200,
+              "path": "build/q-DF0OQfD8.js",
+              "sha256": "2af221f6e97f7f353d4d87acf206e8994b02690475e7adc153eabeac2b403b39",
+              "size": 5875,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DesIiHGO.js",
-                "apps/docs/dist/previews/qwik/build/q-DesIiHGO.js"
+                "apps/docs/public/previews/qwik/build/q-DF0OQfD8.js",
+                "apps/docs/dist/previews/qwik/build/q-DF0OQfD8.js"
               ]
             },
             {
@@ -16967,423 +16787,503 @@
               ]
             },
             {
-              "path": "build/q-DhPCgvJj.js",
-              "sha256": "1846bed33924585d95adfb7196595ac1c3881c2fcfa9273f00810c2d509767f1",
-              "size": 684,
+              "path": "build/q-DFUj5fSs.js",
+              "sha256": "a300d6c614841d41d14d200d0d168952417d0beedad573f315b0557e6ffe45c5",
+              "size": 459,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DhPCgvJj.js",
-                "apps/docs/dist/previews/qwik/build/q-DhPCgvJj.js"
+                "apps/docs/public/previews/qwik/build/q-DFUj5fSs.js",
+                "apps/docs/dist/previews/qwik/build/q-DFUj5fSs.js"
               ]
             },
             {
-              "path": "build/q-DIq8SUcL.js",
-              "sha256": "8ecc4020cbe5718c3b02969b77946746d42fa520cc90ddb45bf6ca149afa934d",
-              "size": 988,
+              "path": "build/q-DGATH8D_.js",
+              "sha256": "422eec98a9f7e03de17324fa39d5d5787e6f2c234a92388a8b62ad340fd48943",
+              "size": 5566,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DIq8SUcL.js",
-                "apps/docs/dist/previews/qwik/build/q-DIq8SUcL.js"
+                "apps/docs/public/previews/qwik/build/q-DGATH8D_.js",
+                "apps/docs/dist/previews/qwik/build/q-DGATH8D_.js"
               ]
             },
             {
-              "path": "build/q-DKaR6PRI.js",
-              "sha256": "14931ec68452918d78347428f0287028d686aa7106a032c34090a31d84739d19",
-              "size": 352,
+              "path": "build/q-DgcKkvjH.js",
+              "sha256": "b2f390e7f5db1007aa9405c610c318e69d20d9501690147e5a4cf855c6f86358",
+              "size": 925,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DKaR6PRI.js",
-                "apps/docs/dist/previews/qwik/build/q-DKaR6PRI.js"
+                "apps/docs/public/previews/qwik/build/q-DgcKkvjH.js",
+                "apps/docs/dist/previews/qwik/build/q-DgcKkvjH.js"
               ]
             },
             {
-              "path": "build/q-DknOoPdz.js",
-              "sha256": "c394941277ef6baa4d12c9fab081f0b52187daa8167f50a460421ec06d5df8ab",
-              "size": 4631,
+              "path": "build/q-DGHZmtCK.js",
+              "sha256": "6b353052b34d75fa99712457dcd28ed49a47e2d2c25123fad99dbcde9e5531e2",
+              "size": 390,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DknOoPdz.js",
-                "apps/docs/dist/previews/qwik/build/q-DknOoPdz.js"
+                "apps/docs/public/previews/qwik/build/q-DGHZmtCK.js",
+                "apps/docs/dist/previews/qwik/build/q-DGHZmtCK.js"
               ]
             },
             {
-              "path": "build/q-dKns57rm.js",
-              "sha256": "ff18c7c266bcc31e78379c4b5b740f355e2cdba8d6a752c6a9600cf319ff0c39",
-              "size": 589,
+              "path": "build/q-DgpO-g8b.js",
+              "sha256": "bc6e7485c5477f6915c5af0232bf38327440e283a6510969a0d64e57b217e9a6",
+              "size": 2161,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-dKns57rm.js",
-                "apps/docs/dist/previews/qwik/build/q-dKns57rm.js"
+                "apps/docs/public/previews/qwik/build/q-DgpO-g8b.js",
+                "apps/docs/dist/previews/qwik/build/q-DgpO-g8b.js"
               ]
             },
             {
-              "path": "build/q-DMtpmYlI.js",
-              "sha256": "e0b3c580980b4c3ad86f80a0b63a1c79760957bb2610647b406a8b45a53212cf",
-              "size": 1968,
+              "path": "build/q-DIbyKCMk.js",
+              "sha256": "ec878ce81464f53c801473a66c211574bd735e8f7f1dd0ad0c88a2b2a93f6c62",
+              "size": 985,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DMtpmYlI.js",
-                "apps/docs/dist/previews/qwik/build/q-DMtpmYlI.js"
+                "apps/docs/public/previews/qwik/build/q-DIbyKCMk.js",
+                "apps/docs/dist/previews/qwik/build/q-DIbyKCMk.js"
               ]
             },
             {
-              "path": "build/q-DPZ96bWy.js",
-              "sha256": "cc0d609741fab08e3424483fdfbb357bfea0917bb5cb854e23eca5bc75cce2f0",
-              "size": 3669,
+              "path": "build/q-DiCMAGni.js",
+              "sha256": "49191d18812bfc9e207f5ca74101c7cb3d65f50b6e7f519140f67c4cde242d4b",
+              "size": 720,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DPZ96bWy.js",
-                "apps/docs/dist/previews/qwik/build/q-DPZ96bWy.js"
+                "apps/docs/public/previews/qwik/build/q-DiCMAGni.js",
+                "apps/docs/dist/previews/qwik/build/q-DiCMAGni.js"
               ]
             },
             {
-              "path": "build/q-DQ3BnOCq.js",
-              "sha256": "f22237968d65acffbf8e27a64c4073c182f0b692b72e34ef2047d242c83c2a00",
-              "size": 2473,
+              "path": "build/q-DIEviWMI.js",
+              "sha256": "58e123e2d2b6994b21f6b550d6ffbb59516046b3c4cff29860745d774ffd6425",
+              "size": 5062,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DQ3BnOCq.js",
-                "apps/docs/dist/previews/qwik/build/q-DQ3BnOCq.js"
+                "apps/docs/public/previews/qwik/build/q-DIEviWMI.js",
+                "apps/docs/dist/previews/qwik/build/q-DIEviWMI.js"
               ]
             },
             {
-              "path": "build/q-DqArEIDi.js",
-              "sha256": "f5e6f57d88e5007863a55cab6b56a9eb70f83bb9b0faba31b1fb0fb84faeac38",
-              "size": 254,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DqArEIDi.js",
-                "apps/docs/dist/previews/qwik/build/q-DqArEIDi.js"
-              ]
-            },
-            {
-              "path": "build/q-Dqw0tJM6.js",
-              "sha256": "b1d948e82cebe8c1f26e939120dfe0222ec9c97b50c3d8febc13649798f19c3d",
-              "size": 1233,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-Dqw0tJM6.js",
-                "apps/docs/dist/previews/qwik/build/q-Dqw0tJM6.js"
-              ]
-            },
-            {
-              "path": "build/q-Dr2xJJ6P.js",
-              "sha256": "9dc80688fa17fbada7eff0c5420e4ab99eb444f37489f946c0bfebb4ce401b2d",
-              "size": 4518,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-Dr2xJJ6P.js",
-                "apps/docs/dist/previews/qwik/build/q-Dr2xJJ6P.js"
-              ]
-            },
-            {
-              "path": "build/q-DRR_Lxle.js",
-              "sha256": "f69281d6e85b17419e79a8bb774d0e77aa8a7760287768ebd2eaa7ccb4bb094b",
-              "size": 240,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DRR_Lxle.js",
-                "apps/docs/dist/previews/qwik/build/q-DRR_Lxle.js"
-              ]
-            },
-            {
-              "path": "build/q-DSDFbt9Y.js",
-              "sha256": "93b4e21ae5a7d5ff3528bafb0368bbfb9331ae9bf0b1c0a1c0d52aed2d19a025",
-              "size": 798,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DSDFbt9Y.js",
-                "apps/docs/dist/previews/qwik/build/q-DSDFbt9Y.js"
-              ]
-            },
-            {
-              "path": "build/q-DsVomNd1.js",
-              "sha256": "a879fd81522b1b80c274f9ba62ec6935e05ae1dafef7bf3b9dff191bfe4ecd0e",
-              "size": 197,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DsVomNd1.js",
-                "apps/docs/dist/previews/qwik/build/q-DsVomNd1.js"
-              ]
-            },
-            {
-              "path": "build/q-DUnxJIev.js",
-              "sha256": "794f78a7475a1c322f67482c74a4d2602f25b268805cac669c7cc629c4137dda",
-              "size": 8256,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DUnxJIev.js",
-                "apps/docs/dist/previews/qwik/build/q-DUnxJIev.js"
-              ]
-            },
-            {
-              "path": "build/q-DuZcCX9n.js",
-              "sha256": "421e1c5b88dd333e4c6d6d94601f2eb792b7148cd3bcd6d4cc7dde8502e77895",
-              "size": 1018,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DuZcCX9n.js",
-                "apps/docs/dist/previews/qwik/build/q-DuZcCX9n.js"
-              ]
-            },
-            {
-              "path": "build/q-DWeETItH.js",
-              "sha256": "5e99b17c0580f4912cb983475d4a572216a183651caaa7851ec9f4ebf9d478c8",
-              "size": 1410,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DWeETItH.js",
-                "apps/docs/dist/previews/qwik/build/q-DWeETItH.js"
-              ]
-            },
-            {
-              "path": "build/q-DwF-I4TY.js",
-              "sha256": "de8127b1e39c05b2a769e358fb29835659bcfd32c9a76d866e695d84f53f1297",
-              "size": 1547,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DwF-I4TY.js",
-                "apps/docs/dist/previews/qwik/build/q-DwF-I4TY.js"
-              ]
-            },
-            {
-              "path": "build/q-DWOqRvCh.js",
-              "sha256": "6e49d4d518830d1a78dd6e3667e1079c1f523b33bb56aa4e4d7d231e39482897",
-              "size": 3209,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DWOqRvCh.js",
-                "apps/docs/dist/previews/qwik/build/q-DWOqRvCh.js"
-              ]
-            },
-            {
-              "path": "build/q-DXKXXpeP.js",
-              "sha256": "9f2c5eefa4f5255dbf77de1882cd6d5dbfe0c70c2015e6f594a703025e6bf759",
-              "size": 2342,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DXKXXpeP.js",
-                "apps/docs/dist/previews/qwik/build/q-DXKXXpeP.js"
-              ]
-            },
-            {
-              "path": "build/q-Dy3_iFAf.js",
-              "sha256": "a0d530dc05f8260c92380008e9650b2d1ea2aee57a3dc43956c007bf7f6e8c37",
-              "size": 617,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-Dy3_iFAf.js",
-                "apps/docs/dist/previews/qwik/build/q-Dy3_iFAf.js"
-              ]
-            },
-            {
-              "path": "build/q-DZFh1r6k.js",
-              "sha256": "39660e6db3d0fe16176451b53c2d704f6cb359c65a35bfab39b179051933cc95",
-              "size": 1649,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-DZFh1r6k.js",
-                "apps/docs/dist/previews/qwik/build/q-DZFh1r6k.js"
-              ]
-            },
-            {
-              "path": "build/q-eORK-E0b.js",
-              "sha256": "bf4d8f793efee4bff4f687c21571b3e8641fe36cda76e293631fca0582f784fc",
-              "size": 987,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-eORK-E0b.js",
-                "apps/docs/dist/previews/qwik/build/q-eORK-E0b.js"
-              ]
-            },
-            {
-              "path": "build/q-Eu-j39hw.js",
-              "sha256": "79ecdbe447c2d410b6d69358e1a5f4b6e6506c54a22199260cd4670980d4adf9",
-              "size": 1649,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-Eu-j39hw.js",
-                "apps/docs/dist/previews/qwik/build/q-Eu-j39hw.js"
-              ]
-            },
-            {
-              "path": "build/q-FChRRnYF.js",
-              "sha256": "29aa9bc757aceac7c52af45ac5ed2081b68c1ed144c0acbe894e1382ba16f315",
-              "size": 2790,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-FChRRnYF.js",
-                "apps/docs/dist/previews/qwik/build/q-FChRRnYF.js"
-              ]
-            },
-            {
-              "path": "build/q-fKtOCyY7.js",
-              "sha256": "34afebacd3a011b00a2ef65b16899f7b773c567a15b1f8b1252a01e64d7d435f",
-              "size": 465,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-fKtOCyY7.js",
-                "apps/docs/dist/previews/qwik/build/q-fKtOCyY7.js"
-              ]
-            },
-            {
-              "path": "build/q-foA3s4uD.js",
-              "sha256": "c035e3a9b4e03223f276eb226059b00d3e4ea20283dcb3467366cd15b3d30d0f",
-              "size": 979,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-foA3s4uD.js",
-                "apps/docs/dist/previews/qwik/build/q-foA3s4uD.js"
-              ]
-            },
-            {
-              "path": "build/q-G7ujAuma.js",
-              "sha256": "15f57d33cdf78a0ac9f361b2c235a9cc2fbbad10ae980b392c0801d4c89e7211",
-              "size": 393,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-G7ujAuma.js",
-                "apps/docs/dist/previews/qwik/build/q-G7ujAuma.js"
-              ]
-            },
-            {
-              "path": "build/q-ghTgipBk.js",
-              "sha256": "65a39745fb215a451f18b49a28b263ca50be19a7272af60146c5c55743372d95",
-              "size": 2068,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-ghTgipBk.js",
-                "apps/docs/dist/previews/qwik/build/q-ghTgipBk.js"
-              ]
-            },
-            {
-              "path": "build/q-gr6rWbMQ.js",
-              "sha256": "aaba991436520d0b591f3a84ac757feb39ca4adec1df6bb2b0c6be0caaf592ac",
-              "size": 648,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-gr6rWbMQ.js",
-                "apps/docs/dist/previews/qwik/build/q-gr6rWbMQ.js"
-              ]
-            },
-            {
-              "path": "build/q-GtAMMAL6.js",
-              "sha256": "d94621cdd609aba0e964d4e6c8744676dc1d15231a459472a569ffc64bd39122",
-              "size": 9381,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/build/q-GtAMMAL6.js",
-                "apps/docs/dist/previews/qwik/build/q-GtAMMAL6.js"
-              ]
-            },
-            {
-              "path": "build/q-h_lfmuET.js",
-              "sha256": "806aaa2bfeb7f4d25e906fc21b3b226c141099d9b78824883fd42812386c2f14",
+              "path": "build/q-DjBhsE-R.js",
+              "sha256": "8df5ea83058828f28cd3d09fc04aeee5829be45cf112631d639410537f651fd0",
               "size": 132,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-h_lfmuET.js",
-                "apps/docs/dist/previews/qwik/build/q-h_lfmuET.js"
+                "apps/docs/public/previews/qwik/build/q-DjBhsE-R.js",
+                "apps/docs/dist/previews/qwik/build/q-DjBhsE-R.js"
               ]
             },
             {
-              "path": "build/q-hGO89qFr.js",
-              "sha256": "1b06cdebbda50aa3b3e01bca25f29cf901e359eb23ea839f800e27565a432b68",
-              "size": 190,
+              "path": "build/q-DjELk-JG.js",
+              "sha256": "582677a6fabf30e6c3c1b6a1d5efbd19f912477fa7e8dbf839b994774808b9cf",
+              "size": 4373,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-hGO89qFr.js",
-                "apps/docs/dist/previews/qwik/build/q-hGO89qFr.js"
+                "apps/docs/public/previews/qwik/build/q-DjELk-JG.js",
+                "apps/docs/dist/previews/qwik/build/q-DjELk-JG.js"
               ]
             },
             {
-              "path": "build/q-hknyHhdw.js",
-              "sha256": "015d3d08319e425241b361d2b6da314c12fe92d43aff1a0621277402bc6fd43a",
+              "path": "build/q-DJpJCeKG.js",
+              "sha256": "f7b563a2f66a2b00dc4782877d0f4113767d6c381c2c997aa65611a165f54c61",
+              "size": 1523,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-DJpJCeKG.js",
+                "apps/docs/dist/previews/qwik/build/q-DJpJCeKG.js"
+              ]
+            },
+            {
+              "path": "build/q-DMSi9cHi.js",
+              "sha256": "5bb40ecf28dba60942d0016a476861532de0fdffa654b148f536dacf39db0003",
+              "size": 842,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-DMSi9cHi.js",
+                "apps/docs/dist/previews/qwik/build/q-DMSi9cHi.js"
+              ]
+            },
+            {
+              "path": "build/q-DMxEWICA.js",
+              "sha256": "8485a18428bea40ce08e8dfdb88fda1f54a949a94a0064c5413ae12c5f4be669",
+              "size": 798,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-DMxEWICA.js",
+                "apps/docs/dist/previews/qwik/build/q-DMxEWICA.js"
+              ]
+            },
+            {
+              "path": "build/q-DN1KjWFT.js",
+              "sha256": "8644a7ea220ab073083b86c6461c6748e0c9e72ed63f17197be51b6e0fe1ad45",
+              "size": 2303,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-DN1KjWFT.js",
+                "apps/docs/dist/previews/qwik/build/q-DN1KjWFT.js"
+              ]
+            },
+            {
+              "path": "build/q-DNja4HAS.js",
+              "sha256": "2253adb5879f56b1e14e98ea677d0e316a2faf9095cfbae9459c422879c6d4d1",
+              "size": 315,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-DNja4HAS.js",
+                "apps/docs/dist/previews/qwik/build/q-DNja4HAS.js"
+              ]
+            },
+            {
+              "path": "build/q-DNQYDlQh.js",
+              "sha256": "c4148623c8b3d6e4a56dcfa18c4191de072b4b24dfb072a8dccc5505b1f88413",
               "size": 5165,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-hknyHhdw.js",
-                "apps/docs/dist/previews/qwik/build/q-hknyHhdw.js"
+                "apps/docs/public/previews/qwik/build/q-DNQYDlQh.js",
+                "apps/docs/dist/previews/qwik/build/q-DNQYDlQh.js"
               ]
             },
             {
-              "path": "build/q-IcPVwhbe.js",
-              "sha256": "7957643f57fe63cc561cc8e85bb7659ca4dc030ff39b0e0f13ddcfcc9ab5be68",
-              "size": 282,
+              "path": "build/q-DO50Lg_d.js",
+              "sha256": "1ff35bfddafe4bcb1ae42cd0ba754a26b034d14bc9e89f6e3fbeedf01770c76f",
+              "size": 3664,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-IcPVwhbe.js",
-                "apps/docs/dist/previews/qwik/build/q-IcPVwhbe.js"
+                "apps/docs/public/previews/qwik/build/q-DO50Lg_d.js",
+                "apps/docs/dist/previews/qwik/build/q-DO50Lg_d.js"
               ]
             },
             {
-              "path": "build/q-iFTsory4.js",
-              "sha256": "c4a45e94a85ffb5164210a2b8b37cf9e8d1e5e2d7e34af87dd905cd6a2789725",
-              "size": 286,
+              "path": "build/q-DqF-IPWw.js",
+              "sha256": "f5347fd2a25bfad570028b26c19c7d611b61a66f6d9c7461861d8da18ceca061",
+              "size": 200,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-iFTsory4.js",
-                "apps/docs/dist/previews/qwik/build/q-iFTsory4.js"
+                "apps/docs/public/previews/qwik/build/q-DqF-IPWw.js",
+                "apps/docs/dist/previews/qwik/build/q-DqF-IPWw.js"
               ]
             },
             {
-              "path": "build/q-iP40psVf.js",
-              "sha256": "f9a16d644f2c436cc873b52e43e9056c6a1edbae4dcd526c04e4af6150b5ec9b",
-              "size": 555,
+              "path": "build/q-DqI02Rqw.js",
+              "sha256": "f4289abc5e7df949fa2b0e87999c6bbedf6b5b48cd6d1d43da1cf5c99281e095",
+              "size": 3669,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-iP40psVf.js",
-                "apps/docs/dist/previews/qwik/build/q-iP40psVf.js"
+                "apps/docs/public/previews/qwik/build/q-DqI02Rqw.js",
+                "apps/docs/dist/previews/qwik/build/q-DqI02Rqw.js"
               ]
             },
             {
-              "path": "build/q-JKnaUCiZ.js",
-              "sha256": "6654d05203438af3926f5522f6ce0f7b1c44b4fc770fb5c83c9abc82371c7322",
-              "size": 232,
+              "path": "build/q-DQmbosMh.js",
+              "sha256": "c0df22fac47d612884727fd525b85d5ffa8520d85b897c036e6146bbab408ea9",
+              "size": 7977,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-JKnaUCiZ.js",
-                "apps/docs/dist/previews/qwik/build/q-JKnaUCiZ.js"
+                "apps/docs/public/previews/qwik/build/q-DQmbosMh.js",
+                "apps/docs/dist/previews/qwik/build/q-DQmbosMh.js"
               ]
             },
             {
-              "path": "build/q-JStEwxYa.js",
-              "sha256": "88aa9db566590e4f5e5e03d018b1d44f26faa5fc77f5700cfe505d2daf6d4588",
-              "size": 639,
+              "path": "build/q-DrjJ6MWY.js",
+              "sha256": "abd382fa11b6f135437a52f1ee7e9f79ae1606bf21c5e9af15df5a2dbeea6b9e",
+              "size": 512,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-JStEwxYa.js",
-                "apps/docs/dist/previews/qwik/build/q-JStEwxYa.js"
+                "apps/docs/public/previews/qwik/build/q-DrjJ6MWY.js",
+                "apps/docs/dist/previews/qwik/build/q-DrjJ6MWY.js"
               ]
             },
             {
-              "path": "build/q-MABvFrRW.js",
-              "sha256": "c3b112cca50772aa52e67c06fb344f3ae77d9ca3ebf6e69ef202f33e52229fe4",
+              "path": "build/q-DrKu2e8j.js",
+              "sha256": "2b473f2618f8b53be7ec15a1ce9d0860183ca4bcc8247ec4c7c4706f57c96908",
+              "size": 297,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-DrKu2e8j.js",
+                "apps/docs/dist/previews/qwik/build/q-DrKu2e8j.js"
+              ]
+            },
+            {
+              "path": "build/q-DSrMUjZC.js",
+              "sha256": "245822f2b99d1ffd5ad9156321ae0f8f510e497a94695e929af22b2a6ddd5ea4",
               "size": 748,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-MABvFrRW.js",
-                "apps/docs/dist/previews/qwik/build/q-MABvFrRW.js"
+                "apps/docs/public/previews/qwik/build/q-DSrMUjZC.js",
+                "apps/docs/dist/previews/qwik/build/q-DSrMUjZC.js"
               ]
             },
             {
-              "path": "build/q-MFpwH9SV.js",
-              "sha256": "56985028fe10f4ae2de22648fde0c1796449d5300f24656d8d7250a91e99646f",
-              "size": 5875,
+              "path": "build/q-DTpb3ylD.js",
+              "sha256": "3a0e1632eda5abbe2a86e10d581cd3e1d9f24f5000da3e997a9808b5d4b6645b",
+              "size": 1679,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-MFpwH9SV.js",
-                "apps/docs/dist/previews/qwik/build/q-MFpwH9SV.js"
+                "apps/docs/public/previews/qwik/build/q-DTpb3ylD.js",
+                "apps/docs/dist/previews/qwik/build/q-DTpb3ylD.js"
               ]
             },
             {
-              "path": "build/q-mQkkZKxW.js",
-              "sha256": "5ef4f551c88005b63d417ad56019131bb226573d044bb40e210e88bdc0a5fd48",
-              "size": 2862,
+              "path": "build/q-DU3v-xg7.js",
+              "sha256": "4b55bf90a505851a5c5ca18b5a8625b75ad75bf0d36602851db677782d3c90f9",
+              "size": 1019,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-mQkkZKxW.js",
-                "apps/docs/dist/previews/qwik/build/q-mQkkZKxW.js"
+                "apps/docs/public/previews/qwik/build/q-DU3v-xg7.js",
+                "apps/docs/dist/previews/qwik/build/q-DU3v-xg7.js"
+              ]
+            },
+            {
+              "path": "build/q-dugozmQk.js",
+              "sha256": "b6b29babcc463f59a8e1b2457318b02790cca9c5c3892675d13706cb7db8cde9",
+              "size": 286,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-dugozmQk.js",
+                "apps/docs/dist/previews/qwik/build/q-dugozmQk.js"
+              ]
+            },
+            {
+              "path": "build/q-DVGBUo2M.js",
+              "sha256": "c92fa261600661020cf77c4315e4f3a7f8eeb32242f2a73b824a7c63b7d9becb",
+              "size": 299,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-DVGBUo2M.js",
+                "apps/docs/dist/previews/qwik/build/q-DVGBUo2M.js"
+              ]
+            },
+            {
+              "path": "build/q-DvtHIqc8.js",
+              "sha256": "c153680b40367014cd961dcb37b564f4a5cc63d749a0517fdccb2818d8316583",
+              "size": 324,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-DvtHIqc8.js",
+                "apps/docs/dist/previews/qwik/build/q-DvtHIqc8.js"
+              ]
+            },
+            {
+              "path": "build/q-Dw8vxmCI.js",
+              "sha256": "d726ee1ff09c288e92114e7370b16894f139f8f4ed50039c1dd6d97f103da167",
+              "size": 650,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-Dw8vxmCI.js",
+                "apps/docs/dist/previews/qwik/build/q-Dw8vxmCI.js"
+              ]
+            },
+            {
+              "path": "build/q-DWea7OWT.js",
+              "sha256": "265141798945fe0bebca0a88c1c58889263a7be4956fbbbaa5b33c46ed226f2d",
+              "size": 394,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-DWea7OWT.js",
+                "apps/docs/dist/previews/qwik/build/q-DWea7OWT.js"
+              ]
+            },
+            {
+              "path": "build/q-Dwko9DgU.js",
+              "sha256": "99f13fedf2820ed28fa9de15f76be25e09d0f4dd2c375c5917f3aeac5469cc8c",
+              "size": 237,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-Dwko9DgU.js",
+                "apps/docs/dist/previews/qwik/build/q-Dwko9DgU.js"
+              ]
+            },
+            {
+              "path": "build/q-DWskxWWd.js",
+              "sha256": "e75877b203deb94b125f3258633f19268e2500ae03c695229d7901047b7a49a6",
+              "size": 556,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-DWskxWWd.js",
+                "apps/docs/dist/previews/qwik/build/q-DWskxWWd.js"
+              ]
+            },
+            {
+              "path": "build/q-DWz289hV.js",
+              "sha256": "ebc964171513acc4b8579a413f44b35d9950b91ecb3e7e7eaff8e1291a9178de",
+              "size": 197,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-DWz289hV.js",
+                "apps/docs/dist/previews/qwik/build/q-DWz289hV.js"
+              ]
+            },
+            {
+              "path": "build/q-DXqlVehr.js",
+              "sha256": "c78558852f9a9ed688730c5261107f9292bb8d0a7bf92e7a8cd2af83a15d911b",
+              "size": 855,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-DXqlVehr.js",
+                "apps/docs/dist/previews/qwik/build/q-DXqlVehr.js"
+              ]
+            },
+            {
+              "path": "build/q-DynPka9B.js",
+              "sha256": "6e47587a9e7692daf9b9a0262c84383c95b2e6b56efe323f67ad3d1123616bad",
+              "size": 639,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-DynPka9B.js",
+                "apps/docs/dist/previews/qwik/build/q-DynPka9B.js"
+              ]
+            },
+            {
+              "path": "build/q-DzA2QXFz.js",
+              "sha256": "86dc23c3c584647066c0d3251e01899aa739c0007932d8368adc5622dea4c710",
+              "size": 684,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-DzA2QXFz.js",
+                "apps/docs/dist/previews/qwik/build/q-DzA2QXFz.js"
+              ]
+            },
+            {
+              "path": "build/q-DZD4-W74.js",
+              "sha256": "201c4a883e580d8bc806bc62e95ec9e664e5f42d266c576635e6f4562ca9b140",
+              "size": 514,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-DZD4-W74.js",
+                "apps/docs/dist/previews/qwik/build/q-DZD4-W74.js"
+              ]
+            },
+            {
+              "path": "build/q-DzQVRB2A.js",
+              "sha256": "7895ac53cc16eb9049a9bd188a988317a643d0b889b825f70c41ec00898f5e5b",
+              "size": 2473,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-DzQVRB2A.js",
+                "apps/docs/dist/previews/qwik/build/q-DzQVRB2A.js"
+              ]
+            },
+            {
+              "path": "build/q-eMcy1U0h.js",
+              "sha256": "aebb354f5901fb092b07be294c921daf658123d0f20f862b72e18bb5db40e9cd",
+              "size": 1371,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-eMcy1U0h.js",
+                "apps/docs/dist/previews/qwik/build/q-eMcy1U0h.js"
+              ]
+            },
+            {
+              "path": "build/q-F8x-XEFs.js",
+              "sha256": "67d7a0b1957ffe3a7a7fe4abe3c3332920346965645fdbeb213ab1fb94d795ee",
+              "size": 263,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-F8x-XEFs.js",
+                "apps/docs/dist/previews/qwik/build/q-F8x-XEFs.js"
+              ]
+            },
+            {
+              "path": "build/q-G4xXlD47.js",
+              "sha256": "e25f1ce335101bdba95182adb9225e10f175f0bad431b1b74bc10fb6195b838b",
+              "size": 344,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-G4xXlD47.js",
+                "apps/docs/dist/previews/qwik/build/q-G4xXlD47.js"
+              ]
+            },
+            {
+              "path": "build/q-gpoPvRPY.js",
+              "sha256": "82d25ed2a5143b4b69095e223b26fbc1c900361bc87969c4348ff2fafe2bf374",
+              "size": 979,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-gpoPvRPY.js",
+                "apps/docs/dist/previews/qwik/build/q-gpoPvRPY.js"
+              ]
+            },
+            {
+              "path": "build/q-grXq4uOY.js",
+              "sha256": "9463e5a985a893eb7e8050dc24bf047baccddbc5c532445cfb565715f21cf58b",
+              "size": 1018,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-grXq4uOY.js",
+                "apps/docs/dist/previews/qwik/build/q-grXq4uOY.js"
+              ]
+            },
+            {
+              "path": "build/q-Hd0Nwcxb.js",
+              "sha256": "b5073bcc421debdc4d5f841d9eac6b77af323bfe40aa9713ee8ce36d32304abb",
+              "size": 921,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-Hd0Nwcxb.js",
+                "apps/docs/dist/previews/qwik/build/q-Hd0Nwcxb.js"
+              ]
+            },
+            {
+              "path": "build/q-HrCptY28.js",
+              "sha256": "c2c058abaf3acffffa08ee5c4880d0275526f6fa1b7d5db1525ddd1b8a7e4b76",
+              "size": 349,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-HrCptY28.js",
+                "apps/docs/dist/previews/qwik/build/q-HrCptY28.js"
+              ]
+            },
+            {
+              "path": "build/q-iS7cGwVn.js",
+              "sha256": "797e89daa758ec53238e3dbe870d58f73965dc590614e6d8bf04c6723e310076",
+              "size": 409,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-iS7cGwVn.js",
+                "apps/docs/dist/previews/qwik/build/q-iS7cGwVn.js"
+              ]
+            },
+            {
+              "path": "build/q-JdOADTXH.js",
+              "sha256": "ef0c747e02134f777969c104c713aade74d334c0b8f5ec359ab57d0a493f1940",
+              "size": 1084,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-JdOADTXH.js",
+                "apps/docs/dist/previews/qwik/build/q-JdOADTXH.js"
+              ]
+            },
+            {
+              "path": "build/q-KujUBZAg.js",
+              "sha256": "0a8201110618884d3ddf2edb81b5759e39ab93aa500790a21a9ac5de3e0ca1c0",
+              "size": 4523,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-KujUBZAg.js",
+                "apps/docs/dist/previews/qwik/build/q-KujUBZAg.js"
+              ]
+            },
+            {
+              "path": "build/q-lpXIApXS.js",
+              "sha256": "94154ffa38654985c71f278abefec85dd22af926a93e9d79283f3dc918e8360a",
+              "size": 190,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-lpXIApXS.js",
+                "apps/docs/dist/previews/qwik/build/q-lpXIApXS.js"
+              ]
+            },
+            {
+              "path": "build/q-MwzMPJBJ.js",
+              "sha256": "70a62fdb96336653c28608336026f06abdf97fce0a606944704e6bd6d80c84a3",
+              "size": 1035,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-MwzMPJBJ.js",
+                "apps/docs/dist/previews/qwik/build/q-MwzMPJBJ.js"
               ]
             },
             {
@@ -17397,148 +17297,248 @@
               ]
             },
             {
-              "path": "build/q-nFiJQW8k.js",
-              "sha256": "ea35456836118408bb5d11591fc47ba6b31d17725b2919ed2b309a150b9bcebd",
-              "size": 720,
+              "path": "build/q-nSLKO_Zc.js",
+              "sha256": "3a0e112e65d09754c8e23386fd65491614f4de70c46c7af8a97f6c934cc9d5a4",
+              "size": 2862,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-nFiJQW8k.js",
-                "apps/docs/dist/previews/qwik/build/q-nFiJQW8k.js"
+                "apps/docs/public/previews/qwik/build/q-nSLKO_Zc.js",
+                "apps/docs/dist/previews/qwik/build/q-nSLKO_Zc.js"
               ]
             },
             {
-              "path": "build/q-NP6ySp3X.js",
-              "sha256": "de319236f432e768b36a630849b9f3fd91581f83dc9735b3cf1dbc53dc0e79bb",
-              "size": 300,
+              "path": "build/q-oeCIZTUn.js",
+              "sha256": "b704f6df4dbc2e994425b759438ccf11eed5db8c92ce6c2b5205286dd5694e10",
+              "size": 742,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-NP6ySp3X.js",
-                "apps/docs/dist/previews/qwik/build/q-NP6ySp3X.js"
+                "apps/docs/public/previews/qwik/build/q-oeCIZTUn.js",
+                "apps/docs/dist/previews/qwik/build/q-oeCIZTUn.js"
               ]
             },
             {
-              "path": "build/q-qnigSdPd.js",
-              "sha256": "cb7e52cb0095b6f3e9a8bf269b40aa98db5c772f5575d2046318976596d8df65",
+              "path": "build/q-oVm5ZfJO.js",
+              "sha256": "32a705eed233081a9466e5259a8190b2aa26c7ee8babf8514f494af50c798fd5",
+              "size": 617,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-oVm5ZfJO.js",
+                "apps/docs/dist/previews/qwik/build/q-oVm5ZfJO.js"
+              ]
+            },
+            {
+              "path": "build/q-P3hJpBcg.js",
+              "sha256": "d8716c2b4daf9b5543625d3e7662a6703bab46beabf7e9401fae7bd190c2d0a7",
+              "size": 1547,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-P3hJpBcg.js",
+                "apps/docs/dist/previews/qwik/build/q-P3hJpBcg.js"
+              ]
+            },
+            {
+              "path": "build/q-PhYSE3r-.js",
+              "sha256": "682574eade1b2916621f56061a60fad1a7d5f30d82dbcc7ca654a23e5bad98f8",
+              "size": 1649,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-PhYSE3r-.js",
+                "apps/docs/dist/previews/qwik/build/q-PhYSE3r-.js"
+              ]
+            },
+            {
+              "path": "build/q-Q-JvhYjO.js",
+              "sha256": "10f077be7b5a6b1d1627bf5fede88f3d6d40dc029b8a953b956f121147ad0663",
               "size": 776,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-qnigSdPd.js",
-                "apps/docs/dist/previews/qwik/build/q-qnigSdPd.js"
+                "apps/docs/public/previews/qwik/build/q-Q-JvhYjO.js",
+                "apps/docs/dist/previews/qwik/build/q-Q-JvhYjO.js"
               ]
             },
             {
-              "path": "build/q-rbJtAuYt.js",
-              "sha256": "97bfa87243fdca80322f6f0795726be449b3a3d64edbba5695325197c9781d32",
-              "size": 223,
+              "path": "build/q-QQ4l4rrr.js",
+              "sha256": "58504c808313b517e566971c7b5c82e6111c55a7e1f872be0feb8df857af02bd",
+              "size": 283,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-rbJtAuYt.js",
-                "apps/docs/dist/previews/qwik/build/q-rbJtAuYt.js"
+                "apps/docs/public/previews/qwik/build/q-QQ4l4rrr.js",
+                "apps/docs/dist/previews/qwik/build/q-QQ4l4rrr.js"
               ]
             },
             {
-              "path": "build/q-rHGal6tS.js",
-              "sha256": "be096e7a3f9bb5e5cb2bcfd6ed364bb57706f38ad336e903478d84684aa7cd49",
-              "size": 921,
+              "path": "build/q-RdblHuZK.js",
+              "sha256": "560662ea697d23abf75d3ce33f461543340b2dcdf8fcd2e01107be183165f062",
+              "size": 1034,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-rHGal6tS.js",
-                "apps/docs/dist/previews/qwik/build/q-rHGal6tS.js"
+                "apps/docs/public/previews/qwik/build/q-RdblHuZK.js",
+                "apps/docs/dist/previews/qwik/build/q-RdblHuZK.js"
               ]
             },
             {
-              "path": "build/q-rtEIVE8D.js",
-              "sha256": "6578167a75ab7a665d4cc7b3356b36bb14b0c1d0778570ee295c26c724b666fc",
-              "size": 2888,
+              "path": "build/q-REso1wk-.js",
+              "sha256": "4757c69b10dd3e0a9185937e4955d13ee6ceffb8e69929cf74136fdf28a53fd8",
+              "size": 1968,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-rtEIVE8D.js",
-                "apps/docs/dist/previews/qwik/build/q-rtEIVE8D.js"
+                "apps/docs/public/previews/qwik/build/q-REso1wk-.js",
+                "apps/docs/dist/previews/qwik/build/q-REso1wk-.js"
               ]
             },
             {
-              "path": "build/q-s12xKrOI.js",
-              "sha256": "f95329a30bc443767e69f98423b08648aa63d54288436105497acf843ccb8220",
-              "size": 639,
+              "path": "build/q-rJdpT8ZM.js",
+              "sha256": "f2839e8109cbe8e9ef1254a2297549f7ce6ee73d32ff5d264636e805b33485af",
+              "size": 3807,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-s12xKrOI.js",
-                "apps/docs/dist/previews/qwik/build/q-s12xKrOI.js"
+                "apps/docs/public/previews/qwik/build/q-rJdpT8ZM.js",
+                "apps/docs/dist/previews/qwik/build/q-rJdpT8ZM.js"
               ]
             },
             {
-              "path": "build/q-U2OZAAnM.js",
-              "sha256": "864f94f1fb74b34b7427298c98b39e05de433d360a91c2e2a8e5509c9f6acb65",
-              "size": 247,
+              "path": "build/q-ROTgO9hB.js",
+              "sha256": "de523e412aef857428dd9312eae53188861382fb42aedcf019166d14a460ad19",
+              "size": 306,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-U2OZAAnM.js",
-                "apps/docs/dist/previews/qwik/build/q-U2OZAAnM.js"
+                "apps/docs/public/previews/qwik/build/q-ROTgO9hB.js",
+                "apps/docs/dist/previews/qwik/build/q-ROTgO9hB.js"
               ]
             },
             {
-              "path": "build/q-UoWZEIBm.js",
-              "sha256": "4b240b89ce06b405184dedbd069636de81fcd023561ee3389d2be5ae6ec729b5",
-              "size": 1035,
+              "path": "build/q-UnHPCMnT.js",
+              "sha256": "accaf496d127ce3c2daea81acf5f802b77c4b0fa04b6a00a81401f9897e34eca",
+              "size": 401,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-UoWZEIBm.js",
-                "apps/docs/dist/previews/qwik/build/q-UoWZEIBm.js"
+                "apps/docs/public/previews/qwik/build/q-UnHPCMnT.js",
+                "apps/docs/dist/previews/qwik/build/q-UnHPCMnT.js"
               ]
             },
             {
-              "path": "build/q-uyHWZ9cW.js",
-              "sha256": "d30078b518a89f04cad288d827b406329a563c38a882f62e0508754f8b54fef7",
-              "size": 1194,
+              "path": "build/q-vHIhkVCt.js",
+              "sha256": "86cfbbdbfb20ae48094077d859ce610c3f1df754e514755097f00fa1e54212ab",
+              "size": 235,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-uyHWZ9cW.js",
-                "apps/docs/dist/previews/qwik/build/q-uyHWZ9cW.js"
+                "apps/docs/public/previews/qwik/build/q-vHIhkVCt.js",
+                "apps/docs/dist/previews/qwik/build/q-vHIhkVCt.js"
               ]
             },
             {
-              "path": "build/q-voeVMLjh.js",
-              "sha256": "0f66157b026abdabc445887aa2ce4c60bf957104e6f428ef2628c444ed9aa23e",
+              "path": "build/q-Vpp-SflN.js",
+              "sha256": "8b7125c6a476f5d6bc4f52dfd80aaa5195edc3a22c711c6a164d720d50edf34d",
+              "size": 5896,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-Vpp-SflN.js",
+                "apps/docs/dist/previews/qwik/build/q-Vpp-SflN.js"
+              ]
+            },
+            {
+              "path": "build/q-wggUgvjf.js",
+              "sha256": "e4b8a181afcd0bd56ec116248f2b0746a95268f9445429e1930737e8f5796b58",
               "size": 748,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-voeVMLjh.js",
-                "apps/docs/dist/previews/qwik/build/q-voeVMLjh.js"
+                "apps/docs/public/previews/qwik/build/q-wggUgvjf.js",
+                "apps/docs/dist/previews/qwik/build/q-wggUgvjf.js"
               ]
             },
             {
-              "path": "build/q-WXqiMegF.js",
-              "sha256": "7e035ee08698fb77e538b7e0db3f02446f7b0d6de91e0d570b64a64b5c6cd440",
-              "size": 705,
+              "path": "build/q-WxusPSC5.js",
+              "sha256": "448a68b60b2222fd6f536e9c6df129399ca21a0e790fdd43d4769398db4272d4",
+              "size": 254,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-WXqiMegF.js",
-                "apps/docs/dist/previews/qwik/build/q-WXqiMegF.js"
+                "apps/docs/public/previews/qwik/build/q-WxusPSC5.js",
+                "apps/docs/dist/previews/qwik/build/q-WxusPSC5.js"
               ]
             },
             {
-              "path": "build/q-x6Hq9-Dh.js",
-              "sha256": "7b1f8bd4f015ec1860c64957884fe7af1d2acac1beea0238ea676dc175c1e297",
-              "size": 1613,
+              "path": "build/q-WYkmndyM.js",
+              "sha256": "f05de647b6c2c93248dd9048a26d07ba32ea30772f7fa2d7c0af95838feb2b0c",
+              "size": 2751,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-x6Hq9-Dh.js",
-                "apps/docs/dist/previews/qwik/build/q-x6Hq9-Dh.js"
+                "apps/docs/public/previews/qwik/build/q-WYkmndyM.js",
+                "apps/docs/dist/previews/qwik/build/q-WYkmndyM.js"
               ]
             },
             {
-              "path": "build/q-xinKb45F.js",
-              "sha256": "b14196030d73d504708ba142e23d21dd985d382d5f2455a0f54a407210135606",
-              "size": 1694,
+              "path": "build/q-XTWguB6t.js",
+              "sha256": "a90ceee6310c1dbccf2d491fa8c337374757eee57d178d0e4a5352121bc56e51",
+              "size": 3257,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/build/q-xinKb45F.js",
-                "apps/docs/dist/previews/qwik/build/q-xinKb45F.js"
+                "apps/docs/public/previews/qwik/build/q-XTWguB6t.js",
+                "apps/docs/dist/previews/qwik/build/q-XTWguB6t.js"
+              ]
+            },
+            {
+              "path": "build/q-xUnQOcGE.js",
+              "sha256": "de6b43183218f67b6ef77e06cbde2dae2aa4cc9eb854192e984427f7e905b02a",
+              "size": 3385,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-xUnQOcGE.js",
+                "apps/docs/dist/previews/qwik/build/q-xUnQOcGE.js"
+              ]
+            },
+            {
+              "path": "build/q-y09tnpCw.js",
+              "sha256": "3d66aee9be654b2b8ec1971439eb5c4c017d6d92aeb7352047fd74c760e51a4d",
+              "size": 487,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-y09tnpCw.js",
+                "apps/docs/dist/previews/qwik/build/q-y09tnpCw.js"
+              ]
+            },
+            {
+              "path": "build/q-y0rdRnv5.js",
+              "sha256": "73a0284308213a546715b1c45c0b2bd71e1dc65f99c3821b9faa6a7f7655006a",
+              "size": 288,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-y0rdRnv5.js",
+                "apps/docs/dist/previews/qwik/build/q-y0rdRnv5.js"
+              ]
+            },
+            {
+              "path": "build/q-yVo3Hot-.js",
+              "sha256": "381a1368257bd7ba0b1b539e30ecb2fa6a3cac3518ea127e5c3d76422b8489ee",
+              "size": 188,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-yVo3Hot-.js",
+                "apps/docs/dist/previews/qwik/build/q-yVo3Hot-.js"
+              ]
+            },
+            {
+              "path": "build/q-YVvKtPR7.js",
+              "sha256": "62ac41d3623d5e84d2fcba75e5367a766d3347bfaaa10d3acc169a2e5925a5a2",
+              "size": 614,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-YVvKtPR7.js",
+                "apps/docs/dist/previews/qwik/build/q-YVvKtPR7.js"
+              ]
+            },
+            {
+              "path": "build/q-zG8VYM72.js",
+              "sha256": "aa8c34aa20e2ab2aa0ab9c1cb507edacd11506e40ec59b591f031fcace72afb7",
+              "size": 1290,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/build/q-zG8VYM72.js",
+                "apps/docs/dist/previews/qwik/build/q-zG8VYM72.js"
               ]
             },
             {
               "path": "button/default/index.html",
-              "sha256": "d5b3ff67c25bb4380ee8f5af3d2918e1b58b10da3a24695a3fa270c68348cc5a",
+              "sha256": "f00d1af69bda1c0d774c006e927ac02687606077ac17ad680b09985939543779",
               "size": 4858,
               "rights": "compiled-code",
               "destinations": [
@@ -17548,7 +17548,7 @@
             },
             {
               "path": "button/secondary/index.html",
-              "sha256": "976e7660366a08d57d3dfdc963da3f864c46595d3317f1c279509647724cf182",
+              "sha256": "9d91b2cf43ef534eb40b8c5736e874aa71acf34c821feeb117163eb6dfd891ec",
               "size": 4762,
               "rights": "compiled-code",
               "destinations": [
@@ -17558,7 +17558,7 @@
             },
             {
               "path": "calendar/default/index.html",
-              "sha256": "fc70963d8fc7f0802793bfc2eb19e4c7d9f4b2decdde7d3aea59fee6ddc2403b",
+              "sha256": "cec13c573c7931e8b258e4d1ec48b12cff0efb2d259aaf1d7f16ea09664fcb54",
               "size": 30148,
               "rights": "compiled-code",
               "destinations": [
@@ -17568,7 +17568,7 @@
             },
             {
               "path": "carousel/default/index.html",
-              "sha256": "6307815ab65bdee7ce69994b3ac51e1146361ab193146ee2805147b9724e85cd",
+              "sha256": "fd1ee57db03bd184392ddc82731aea89b2726cd7675cbe8ba9cabbc3a77c1351",
               "size": 10248,
               "rights": "compiled-code",
               "destinations": [
@@ -17578,7 +17578,7 @@
             },
             {
               "path": "checkbox/default/index.html",
-              "sha256": "f16ee041c22f29e1166a5c3b636529cb06f805d30e1b5cb209dfbcc70bcbfe4d",
+              "sha256": "bc0273a509fdc5a910e969c89724fcfdbe36070dc16879f1857b6a324f41afa3",
               "size": 9614,
               "rights": "compiled-code",
               "destinations": [
@@ -17588,7 +17588,7 @@
             },
             {
               "path": "coach-mark/default/index.html",
-              "sha256": "b367c4dd54cde65daf94e3df9f83d92a5800fc931f47dd26978cf2c6f1e9656a",
+              "sha256": "1d04d4d640f76931eea8c47b3f7ef95356d7bcd4f8884add20b199d70c8c7ded",
               "size": 9043,
               "rights": "compiled-code",
               "destinations": [
@@ -17598,7 +17598,7 @@
             },
             {
               "path": "contextual-help/default/index.html",
-              "sha256": "e2fb382a402f4db61865998cbb15cf13786977875928b893f946b8f806057184",
+              "sha256": "643e620577eb351dafdccc6c568dd7def6cde0cefac8f3357a69956049e719b6",
               "size": 5889,
               "rights": "compiled-code",
               "destinations": [
@@ -17608,7 +17608,7 @@
             },
             {
               "path": "critical-alert/default/index.html",
-              "sha256": "927c13a274fdb4da9245a80f25321866fc26de2c18120ca1b318aef5345b5b02",
+              "sha256": "786827d3836e9b89def5112e3eabed512a58dd6511c2f2afeb1b5d1943ec73bd",
               "size": 4858,
               "rights": "compiled-code",
               "destinations": [
@@ -17618,7 +17618,7 @@
             },
             {
               "path": "date-input/default/index.html",
-              "sha256": "446e992835163cf5da5854daf7bc1b6b50699fafa49882aee896ddf6e429c65f",
+              "sha256": "a513381e21a18958cf44c55d4b6d47c251c1b934603e5fc6e738ff9e6aafe664",
               "size": 10036,
               "rights": "compiled-code",
               "destinations": [
@@ -17628,7 +17628,7 @@
             },
             {
               "path": "disclosure/default/index.html",
-              "sha256": "3328ab705e7ab6d7d60effd3ab29c5095fedf0126fa2f6e3bde20c64431bf3ab",
+              "sha256": "4e295742fe784ca97536b95416be86a5436ce44fb21b257d16d6aa0395fc9def",
               "size": 5931,
               "rights": "compiled-code",
               "destinations": [
@@ -17638,7 +17638,7 @@
             },
             {
               "path": "fab/default/index.html",
-              "sha256": "99e993d4d94434e36f72f0830f08c22633fa5582c4174825c3512e7edbc8bdbc",
+              "sha256": "9dfff0d62dee047f2904442ea7543b5d141eee664c7676a904d8556e16485e4b",
               "size": 5974,
               "rights": "compiled-code",
               "destinations": [
@@ -17648,7 +17648,7 @@
             },
             {
               "path": "favicon/default/index.html",
-              "sha256": "6a96cf50be2364417baffee8f17180fcd50cba9182f064165b5c79a5a2a992f6",
+              "sha256": "1e297f86142a2991c9c30027f63c20f0f969512f47bacdab075ea34c872ae3cf",
               "size": 4800,
               "rights": "compiled-code",
               "destinations": [
@@ -17658,7 +17658,7 @@
             },
             {
               "path": "file-upload/default/index.html",
-              "sha256": "01f86adcd61dd7f8b109d441dbd19346c78079ad49fb270238d756a3e084c5de",
+              "sha256": "cf989ef2bead7bcd47ac0c192c5c9b5640e34a3581422af38f139e68a13e56c3",
               "size": 7356,
               "rights": "compiled-code",
               "destinations": [
@@ -17668,7 +17668,7 @@
             },
             {
               "path": "footer/default/index.html",
-              "sha256": "fbee252a7f00bd20d1ac4cfc94b56e48be7d4829abf1b429df2b65a255d9aa2f",
+              "sha256": "7af613da00bb239fdf4b1c91d29272c728d8291045ff9c36bada1ce24849f7c0",
               "size": 5781,
               "rights": "compiled-code",
               "destinations": [
@@ -17678,7 +17678,7 @@
             },
             {
               "path": "header/default/index.html",
-              "sha256": "46346c60e1d3cb85e6ec6c450f634b0afe2914c59ce467eccdece8ed8c286a21",
+              "sha256": "42c39b5b1a2b78a5873c6baf1bf1545f51b9dd708cae2f225b411dda997297fa",
               "size": 15105,
               "rights": "compiled-code",
               "destinations": [
@@ -17688,7 +17688,7 @@
             },
             {
               "path": "help-panel/default/index.html",
-              "sha256": "d32018e1783452eb3f15ddd72f2577d6af114e985596cd02c3dd39e97b6ae97d",
+              "sha256": "140374528c5b74ea59f3ac63ae9f1f45b5af7253aa9f516a567b1d0f6ef5ef98",
               "size": 8464,
               "rights": "compiled-code",
               "destinations": [
@@ -17698,7 +17698,7 @@
             },
             {
               "path": "identifier/default/index.html",
-              "sha256": "c5c99a54d56d42697aa39ecdd57d41d72f1c57f5808aa659d3a567ec2abfe479",
+              "sha256": "24e5834d4d9519674a2b65aaa11c8718e124422e49a545bfc9a6edf5bf6f7970",
               "size": 4817,
               "rights": "compiled-code",
               "destinations": [
@@ -17708,7 +17708,7 @@
             },
             {
               "path": "image/default/index.html",
-              "sha256": "e5583b3bd26e093e2cbd722404b711385788e718ae5a9d63128523d963d9be19",
+              "sha256": "ba2b511948eb040e7c450dd87832084b5671cac96c597b7fe0dd6d4231e82b54",
               "size": 6050,
               "rights": "compiled-code",
               "destinations": [
@@ -17718,7 +17718,7 @@
             },
             {
               "path": "in-page-navigation/default/index.html",
-              "sha256": "576b3446182cea088e842131e9a6c6952bf8e2cb98320232f04e100156eec032",
+              "sha256": "7aef2aaa165609d7fa499409c7169bbac8ecc59240b9737a91c54ab9d400c44a",
               "size": 7626,
               "rights": "compiled-code",
               "destinations": [
@@ -17728,7 +17728,7 @@
             },
             {
               "path": "language-switcher/default/index.html",
-              "sha256": "e6c155bf88a3cae6e06fa0e021c8147f243e047350b38ac6aae3c811e0b9bd52",
+              "sha256": "43c7bd69c765b7abf1386428b3d4c053903705360bbc63dbbfd2ace2cc083f7f",
               "size": 6268,
               "rights": "compiled-code",
               "destinations": [
@@ -17738,7 +17738,7 @@
             },
             {
               "path": "link/default/index.html",
-              "sha256": "87f63103e78565fb3cdad548348ec2d0e3c2f94ab780d79f2cd465bdff603d37",
+              "sha256": "3ae0aa32d64da01e15ce64a16f704479d90d4dd00983c9b87b5cf1d79e35694d",
               "size": 4483,
               "rights": "compiled-code",
               "destinations": [
@@ -17803,7 +17803,7 @@
             },
             {
               "path": "main-menu/default/index.html",
-              "sha256": "cf7ed82f1fa6cbfdeba45ab339865f248fa61579a9f66665b7d37e5b17a5c8f3",
+              "sha256": "78eb085ee9ea00a64631f15c78067a20e6f9bac8a048c5572331a291ffb4d1f6",
               "size": 9647,
               "rights": "compiled-code",
               "destinations": [
@@ -17813,7 +17813,7 @@
             },
             {
               "path": "masthead/default/index.html",
-              "sha256": "def102296011023e6b658c097505e5cadad548a30a9be9d5946084ef7b8e52a3",
+              "sha256": "9c64d34b6f8e57195bc523fb8418e12cafd15fdd7f229d10f232ba6540d65880",
               "size": 5365,
               "rights": "compiled-code",
               "destinations": [
@@ -17823,7 +17823,7 @@
             },
             {
               "path": "modal/default/index.html",
-              "sha256": "e869ef2418f34e9f02663b7c128396c72b467ddd1c308c5d800c32cbfabd10dd",
+              "sha256": "4e780da94becf3abce9bc7c07d507256add8fd6096971338238b83677c63a0aa",
               "size": 6614,
               "rights": "compiled-code",
               "destinations": [
@@ -17833,7 +17833,7 @@
             },
             {
               "path": "native-select/default/index.html",
-              "sha256": "69b1f9d5041a1b8d30641a59de4e6373ec6fd807b89be214fac9c4eb2e7a64a0",
+              "sha256": "88bd78a8b869b0b53eaae1bab43b07cd1b6c67b8157250c6003368dae0556822",
               "size": 6777,
               "rights": "compiled-code",
               "destinations": [
@@ -17843,7 +17843,7 @@
             },
             {
               "path": "pagination/default/index.html",
-              "sha256": "65d1c4b3fc032df058f48eb048177faeafe0060fb2c82db369d3117c29d42765",
+              "sha256": "82d842cfe0421e213a075d9934f5179ac49d82ef6929535158418181401999d2",
               "size": 18325,
               "rights": "compiled-code",
               "destinations": [
@@ -17853,7 +17853,7 @@
             },
             {
               "path": "q-manifest.json",
-              "sha256": "3899226cd2c46735379c5b403b4dce6fd8eb764ec6301e9cc96f8a590bd70d44",
+              "sha256": "5028ff42d4d4325bf91fd42bea2c3ed499652b83dcb43fbf56a58349b597a379",
               "size": 244243,
               "rights": "compiled-code",
               "destinations": [
@@ -17863,7 +17863,7 @@
             },
             {
               "path": "quantity-toggle/default/index.html",
-              "sha256": "b25fed88b6b8f0b7c9c99e940a9369cbbc2f2c48288f9ff42bc65b0b959afe11",
+              "sha256": "c3637664b37a63948f8ca012ecf775717a2d76487fae0b8ad5e0217f19d609ee",
               "size": 7598,
               "rights": "compiled-code",
               "destinations": [
@@ -17873,7 +17873,7 @@
             },
             {
               "path": "radio-group/default/index.html",
-              "sha256": "d9c14f6bf128276cd446b08a3aca315fb4462b10af2da10577a8975da3003977",
+              "sha256": "5ce1e72a07b9b4c8f59c4bfc6dad62d3f61a52e32af2b76fdb0f1a60353c0f98",
               "size": 8396,
               "rights": "compiled-code",
               "destinations": [
@@ -17883,7 +17883,7 @@
             },
             {
               "path": "range-slider/default/index.html",
-              "sha256": "4f59874af4e5169124655c36799993ff60873bfc4dd6d4af4e5fe63b717ca84f",
+              "sha256": "64ce19d63cbdcc376d9690fc1a7ac18433b5282e5fdf7a27c738b4acf6faa993",
               "size": 10192,
               "rights": "compiled-code",
               "destinations": [
@@ -17893,7 +17893,7 @@
             },
             {
               "path": "resize/default/index.html",
-              "sha256": "c2789410d6fa04e591df8663ec92e6bcb4176fba76997d7f69a402ab345cb6c6",
+              "sha256": "a8ac2a568ad1b0f9893ec6e6c1badfe5bef20d9ff97c0d63a221402bec3ebb47",
               "size": 8519,
               "rights": "compiled-code",
               "destinations": [
@@ -17903,7 +17903,7 @@
             },
             {
               "path": "side-navigation/default/index.html",
-              "sha256": "e82bb3c7e3b50b1ec9b750bfdf9bce3650013898c091f185550e890562bb04fb",
+              "sha256": "a122597841e8cbff1a1521d9447064bf89024af944f0f45936568093926da236",
               "size": 9968,
               "rights": "compiled-code",
               "destinations": [
@@ -17913,7 +17913,7 @@
             },
             {
               "path": "skip-link/default/index.html",
-              "sha256": "27687b901a1a18f8ca33299983b3d81ffc92aa50aa8b70a40f4783520b8f3af3",
+              "sha256": "550bbea7748358f3f2efae360dd09cbde9b09893c7eb731dedd466116a64b517",
               "size": 5369,
               "rights": "compiled-code",
               "destinations": [
@@ -17923,7 +17923,7 @@
             },
             {
               "path": "snackbar/default/index.html",
-              "sha256": "651a6d3a1185e315c6fce0ebb6d881351857cfca622ea4ac78fc4376b7061306",
+              "sha256": "cd081470277d83fe63ecb9cd229c00ee9f4124a78831c150df6a1b88763cfd73",
               "size": 7483,
               "rights": "compiled-code",
               "destinations": [
@@ -17933,7 +17933,7 @@
             },
             {
               "path": "spinner/default/index.html",
-              "sha256": "3c52b2426e3bc9b21c961fcdbd77dcef10d7e12c9b7c4b30415a4fe97337a544",
+              "sha256": "fe2ebc2d85ba4973b008e2fd739dbfdc4e2f350db52e63a392410a386439cc6f",
               "size": 6304,
               "rights": "compiled-code",
               "destinations": [
@@ -17943,7 +17943,7 @@
             },
             {
               "path": "step-indicator/default/index.html",
-              "sha256": "12682e119f66185152450bb4476807a1f3402d58d62aaf023e02b6ae6ac91a05",
+              "sha256": "6401a1ec68ff61e4bc53693f725492ae26d1b8d1584619403e0f0b7c4e530022",
               "size": 5816,
               "rights": "compiled-code",
               "destinations": [
@@ -17953,7 +17953,7 @@
             },
             {
               "path": "structured-list/default/index.html",
-              "sha256": "d832bffffbba843601b759b9afc4c97656ada4463168cad02c7ddfa48d00fff3",
+              "sha256": "7917220f1946e1fea2c51443b84b0f7e925cb566a4507b2a0d082747eaf28e08",
               "size": 6079,
               "rights": "compiled-code",
               "destinations": [
@@ -17963,7 +17963,7 @@
             },
             {
               "path": "switch/default/index.html",
-              "sha256": "8c5d0e518d2340374cfc176fbe417a4869fc46b91cfedb9ff673072f6d220a28",
+              "sha256": "d4ea524200fd491f8ddd06a4c00a8e7bdccb81d5a2246491223821d3acf5b288",
               "size": 9655,
               "rights": "compiled-code",
               "destinations": [
@@ -17973,7 +17973,7 @@
             },
             {
               "path": "tab-bar/default/index.html",
-              "sha256": "cb4a04ce921fc3ba2e8bf4e1c2ed303cfe30db03f3e8ed4eda301e2513bb46a7",
+              "sha256": "a72f05bb038ac5a553795b0b5190c3fd633b52c174a06916b49f5d91dd3e349d",
               "size": 6473,
               "rights": "compiled-code",
               "destinations": [
@@ -17983,7 +17983,7 @@
             },
             {
               "path": "table/default/index.html",
-              "sha256": "64c16778aecd8ea5ac4c950b2a08903cf2c8d3d7c4d0c687718c9288e3d47b83",
+              "sha256": "aa2d784b59bbbcfab4e6b4452469fbf5b2945de773da0c88ac1bf2b4ee610f70",
               "size": 7045,
               "rights": "compiled-code",
               "destinations": [
@@ -17993,7 +17993,7 @@
             },
             {
               "path": "tabs/default/index.html",
-              "sha256": "17e93b0fe7ff90b24715a4a5fd6903e95534218789df22042aafbe37e4553195",
+              "sha256": "f0bf23fae2c1c40a465e3087bd7b7865f3dc268949baef0fd200d30948f0d1c6",
               "size": 9122,
               "rights": "compiled-code",
               "destinations": [
@@ -18003,7 +18003,7 @@
             },
             {
               "path": "tag/default/index.html",
-              "sha256": "f607be9fd9464d11cd34c24eb3593e8371de8fea762c39b9595bc7594c174e10",
+              "sha256": "9281fc5627fb086e628265ab6720de4b2e133c81e19c529ca0bb43e68a2885ae",
               "size": 5981,
               "rights": "compiled-code",
               "destinations": [
@@ -18013,7 +18013,7 @@
             },
             {
               "path": "text-input/default/index.html",
-              "sha256": "10c750ca161a8a90df6f690446def7186b9e721b45740f74b1a45bd7a7c4c59f",
+              "sha256": "0d15ca998946e1175472540f7a24ecc3aa020c1f3c54487139c4932d385da7c1",
               "size": 10701,
               "rights": "compiled-code",
               "destinations": [
@@ -18023,7 +18023,7 @@
             },
             {
               "path": "text-list/default/index.html",
-              "sha256": "37856c75a52b3b53400fa1be8e4cb80143c2ba23e0c77d709eb498d8bce7e2bb",
+              "sha256": "63f791f30706170b7d825a8fc7ded0919e249c93d8879e50cf946943fd32f680",
               "size": 4810,
               "rights": "compiled-code",
               "destinations": [
@@ -18033,7 +18033,7 @@
             },
             {
               "path": "textarea/default/index.html",
-              "sha256": "eb87e7d4cd184bdfd79e03b8e83c7acde1001527321cdd50010e1ad6663adb55",
+              "sha256": "32991830d287c1455efb035d44f457a9712503d5e9471375252e9912163d2d2d",
               "size": 10077,
               "rights": "compiled-code",
               "destinations": [
@@ -18043,7 +18043,7 @@
             },
             {
               "path": "toast/default/index.html",
-              "sha256": "3b0844eb0b5ff8fa171b05f2221051a4d4a17f0dd48b516f23f6c0f2c7b37f14",
+              "sha256": "9838dc11fcda0d36278f4273904c6a1123de10df1712c99c15e8b3b91e343f7c",
               "size": 5616,
               "rights": "compiled-code",
               "destinations": [
@@ -18053,7 +18053,7 @@
             },
             {
               "path": "tooltip/default/index.html",
-              "sha256": "df175dcfe8f6791bc6fe67ecfbf928092356f1cad483c8474c93463f2326239c",
+              "sha256": "601da8a6be1bd31c236c1023d2bce856782be9aa313462f9308eef96b7d01f67",
               "size": 6520,
               "rights": "compiled-code",
               "destinations": [
@@ -18063,7 +18063,7 @@
             },
             {
               "path": "tts/default/index.html",
-              "sha256": "1c3647a86fe6ba6496d0656d6bd7a4861899dbcb3247f9b06960947903174814",
+              "sha256": "d12a4e738ef848fd9a063b35320c78b2cc2d3fbcac546cdbe2e9a0874572dad1",
               "size": 5504,
               "rights": "compiled-code",
               "destinations": [
@@ -18073,8 +18073,8 @@
             },
             {
               "path": "tutorial-panel/default/index.html",
-              "sha256": "b4c37bdfec9ea4c29c1c38f54770c30f46e5155d1f3cf1c22c206adbdc1d04fd",
-              "size": 13954,
+              "sha256": "407a9de42dad5f8cfb97bb6813d68d14ecf245d99708a02e7874389cfd9cd158",
+              "size": 13967,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/tutorial-panel/default/index.html",
@@ -18083,7 +18083,7 @@
             },
             {
               "path": "visually-hidden/default/index.html",
-              "sha256": "dc94bab68f6ccf7b0936dd5c6ad75bf45667015569d53e0096f1f8818214b1bd",
+              "sha256": "0724d742ba32d42e06ee6bdd10f5def0ebb65290b9a3daff9b9c58beb5c58446",
               "size": 4948,
               "rights": "compiled-code",
               "destinations": [
@@ -18113,7 +18113,7 @@
             },
             {
               "path": "packages/qwik/dist/index.qwik.mjs",
-              "sha256": "414b46aa188cb1c28fcab36ab20ae806a9135d7b1b5334f9e56fe785b2364760",
+              "sha256": "3f7352bc8977add867311379332789da82918e8e0117045ff7cd9307bffcdcf0",
               "rights": "independent",
               "licenseTextPath": "LICENSES/MIT.txt"
             },
