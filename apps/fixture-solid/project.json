@@ -50,14 +50,13 @@
       "options": {
         "command": "node tools/yarn.mjs test:contract --framework solid && node tools/yarn.mjs test:contract --framework solid --catalog --automated"
       },
-      "cache": false,
       "dependsOn": [
         "build",
         "^build"
       ],
       "inputs": [
-        "default",
-        "^default",
+        "production",
+        "^production",
         "{workspaceRoot}/catalog/fixture-cases.json",
         "{workspaceRoot}/catalog/story-cases.json",
         "{workspaceRoot}/compatibility/testing.json",
@@ -76,14 +75,13 @@
       "options": {
         "command": "node tools/yarn.mjs test:siheom --framework solid"
       },
-      "cache": false,
       "dependsOn": [
         "build",
         "^build"
       ],
       "inputs": [
         "default",
-        "^default",
+        "^production",
         "{workspaceRoot}/catalog/fixture-cases.json",
         "{workspaceRoot}/catalog/story-cases.json",
         "{workspaceRoot}/compatibility/testing.json",
@@ -114,7 +112,6 @@
       "options": {
         "command": "node tools/yarn.mjs workspace @unofficial-krds/fixture-solid test:docs-preview"
       },
-      "cache": false,
       "dependsOn": [
         "docs-preview",
         "^build"

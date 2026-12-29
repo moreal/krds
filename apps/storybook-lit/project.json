@@ -34,8 +34,7 @@
       "dependsOn": [
         "build",
         "^build"
-      ],
-      "cache": false
+      ]
     },
     "lint": {
       "executor": "nx:run-commands",
@@ -60,13 +59,12 @@
       "options": {
         "command": "node tools/yarn.mjs test:stories --framework lit"
       },
-      "cache": false,
       "dependsOn": [
         "storybook-build"
       ],
       "inputs": [
-        "default",
-        "^default",
+        "production",
+        "^production",
         "{workspaceRoot}/catalog/story-cases.json",
         "{workspaceRoot}/catalog/story-coverage.json",
         "{workspaceRoot}/packages/test-contracts/**/*",

@@ -67,7 +67,7 @@ test('job budgets keep collection time and never start a worker that cannot cove
 
 test('workers have independent fresh exact-SHA checkout, immutable setup and unique always artifacts', () => {
   const matrix = workflow.jobs['native-stable'].strategy;
-  assert.deepEqual(matrix, {'fail-fast': false, 'max-parallel': 7, matrix: {framework: stable}});
+  assert.deepEqual(matrix, {'fail-fast': false, 'max-parallel': 7, matrix: {framework: stable, include: ['lit', 'qwik'].map(framework => ({framework, browsers: '--with-deps chromium webkit'}))}});
   const names = new Set();
   for (const id of families) {
     assert.equal(workflow.jobs[id].needs, 'select-and-check');
@@ -85,9 +85,12 @@ test('workers have independent fresh exact-SHA checkout, immutable setup and uni
     assert.ok(command['timeout-minutes'] > 0 && command['timeout-minutes'] < timeouts[id]);
     assert.ok(!runs(id).includes('selection.mjs'));
     const browsers = steps(id).find(s => s.run?.includes('playwright install'));
-    assert.equal(browsers.run.trim(), 'node tools/yarn.mjs exec playwright install --with-deps chromium firefox webkit');
+    assert.equal(browsers.run.trim(), 'node tools/yarn.mjs exec playwright install '+{'native-stable': expr("matrix.browsers || 'chromium'"), 'native-shared': 'chromium', 'native-docs': '--with-deps chromium'}[id]);
     assert.equal(browsers['timeout-minutes'], 12);
     assert.equal(browsers.env, undefined, 'Browser cache must inherit the one workflow path');
+    const packages = steps(id).find(s => s.with?.key?.startsWith('system-packages-'));
+    assert.equal(Boolean(packages), id !== 'native-shared', 'Workers that install system packages keep them between runs');
+    if (packages) assert.ok(steps(id).indexOf(packages) < steps(id).indexOf(browsers));
     const upload = action(id, 'actions/upload-artifact@v4');
     assert.ok(upload.with.name.startsWith('native-worker-'));
     assert.ok(!names.has(upload.with.name)); names.add(upload.with.name);
@@ -112,6 +115,24 @@ test('workers have independent fresh exact-SHA checkout, immutable setup and uni
   assert.equal(cache.with.path, '.yarn/cache');
   assert.match(cache.with.key, /node24\.18\.0-yarn4\.14\.1/);
   for (const id of Object.keys(timeouts)) for (const step of steps(id)) assert.ok(step['timeout-minutes'] > 0, id+':'+(step.name ?? step.uses));
+});
+
+test('pull requests reuse results of unchanged tasks while main and manual runs repeat every task', () => {
+  const pullRequest = "github.event_name == 'pull_request'";
+  for (const id of families) {
+    const worker = id === 'native-stable' ? 'stable-'+expr('matrix.framework') : id.slice(7);
+    const restore = action(id, 'actions/cache/restore@v4');
+    const run = steps(id).find(s => s.run?.includes('tools/ci/run-targets.mjs'));
+    const save = action(id, 'actions/cache/save@v4');
+    assert.equal(restore.if, pullRequest);
+    assert.deepEqual(run.env, {CI_TASK_CACHE_DIRECTORY: restore.with.path, CI_TASK_CACHE_REUSE: expr(pullRequest)});
+    assert.equal(save.if, expr(`always() && hashFiles('${save.with.path}/**') != ''`), 'Passing tasks stay reusable when another task fails');
+    assert.equal(save.with.path, restore.with.path);
+    const prefix = `task-results-${worker}-${expr("hashFiles('.github/workflows/ci.yml')")}-`;
+    assert.equal(save.with.key, `${prefix}${expr('github.run_id')}-${expr('github.run_attempt')}`);
+    assert.equal(restore.with['restore-keys'], prefix, 'Results from another CI environment are not reused');
+    assert.ok(steps(id).indexOf(restore) < steps(id).indexOf(run) && steps(id).indexOf(run) < steps(id).indexOf(save));
+  }
 });
 
 test('mandatory final job collects only worker artifacts and passes exact needs evidence to aggregator', () => {

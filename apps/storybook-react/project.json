@@ -31,7 +31,6 @@
       "options": {
         "command": "node tools/yarn.mjs workspace @unofficial-krds/storybook-react test"
       },
-      "cache": false,
       "dependsOn": [
         "build",
         "^build"
@@ -60,14 +59,13 @@
       "options": {
         "command": "node tools/yarn.mjs test:stories --framework react"
       },
-      "cache": false,
       "dependsOn": [
         "storybook-build",
         "^build"
       ],
       "inputs": [
-        "default",
-        "^default",
+        "production",
+        "^production",
         "{workspaceRoot}/catalog/fixture-cases.json",
         "{workspaceRoot}/catalog/story-cases.json",
         "{workspaceRoot}/catalog/story-coverage.json",

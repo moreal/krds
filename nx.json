@@ -15,19 +15,27 @@
       "{workspaceRoot}/compatibility/frameworks.json",
       "{workspaceRoot}/compatibility/testing.json",
       "{workspaceRoot}/tools/**/*",
+      "!{workspaceRoot}/tools/ci/**/*.test.mjs",
+      "{workspaceRoot}/compliance/provenance.json",
+      "{workspaceRoot}/playwright.config.ts",
+      "{workspaceRoot}/.yarn/releases/**/*",
+      "{workspaceRoot}/.yarn/patches/**/*",
+      "{workspaceRoot}/catalog/*.json",
+      "{workspaceRoot}/tests/**/*",
+      "{workspaceRoot}/upstream/krds/raw/kit/tokens/*.json",
+      "{workspaceRoot}/upstream/krds/raw/kit/resources/css/token/krds_tokens.css",
+      {
+        "runtime": "node tools/check-node.mjs && node --version"
+      }
+    ],
+    "sourceRecords": [
       "{workspaceRoot}/compliance/**/*",
       "{workspaceRoot}/upstream/krds/manifest.json",
-      "{workspaceRoot}/catalog/fixture-cases.json",
-      "{workspaceRoot}/catalog/story-cases.json",
-      "{workspaceRoot}/catalog/story-coverage.json",
       "{workspaceRoot}/specs/components/**/*",
       "{workspaceRoot}/LICENSE.md",
       "{workspaceRoot}/LICENSES/**/*",
       "{workspaceRoot}/ATTRIBUTION.md",
-      "{workspaceRoot}/THIRD-PARTY-NOTICES.md",
-      {
-        "runtime": "node tools/check-node.mjs && node --version"
-      }
+      "{workspaceRoot}/THIRD-PARTY-NOTICES.md"
     ],
     "default": [
       "{projectRoot}/**/*",
@@ -35,14 +43,19 @@
       "!{projectRoot}/node_modules/**/*",
       "!{projectRoot}/.svelte-kit/**/*",
       "sharedGlobals"
+    ],
+    "production": [
+      "default",
+      "!{projectRoot}/tests/**/*",
+      "!{projectRoot}/src/**/*.test.*"
     ]
   },
   "targetDefaults": {
     "build": {
       "cache": true,
       "inputs": [
-        "default",
-        "^default"
+        "production",
+        "^production"
       ],
       "dependsOn": [
         "^build"
@@ -55,38 +68,72 @@
       "cache": true,
       "inputs": [
         "default",
-        "^default"
+        "^production"
       ],
       "dependsOn": [
         "^build"
       ]
     },
-    "test": {
-      "cache": true,
-      "inputs": [
-        "default",
-        "^default"
-      ],
-      "dependsOn": [
-        "^build"
-      ]
-    },
+    "test": [
+      {
+        "cache": true,
+        "inputs": [
+          "default",
+          "^production"
+        ],
+        "dependsOn": [
+          "^build"
+        ]
+      },
+      {
+        "filter": {
+          "projects": [
+            "krds-assets",
+            "krds-fonts"
+          ]
+        },
+        "cache": false,
+        "inputs": [
+          "default",
+          "^production"
+        ],
+        "dependsOn": [
+          "^build"
+        ]
+      },
+      {
+        "filter": {
+          "projects": [
+            "krds-contracts"
+          ]
+        },
+        "cache": true,
+        "inputs": [
+          "default",
+          "^production",
+          "{workspaceRoot}/upstream/krds/manifest.json"
+        ],
+        "dependsOn": [
+          "^build"
+        ]
+      }
+    ],
     "lint": {
-      "cache": true,
+      "cache": false,
       "inputs": [
         "default",
-        "^default"
+        "^production"
       ]
     },
     "contract": {
-      "cache": false,
+      "cache": true,
       "dependsOn": [
         "build",
         "^build"
       ],
       "inputs": [
-        "default",
-        "^default",
+        "production",
+        "^production",
         "{workspaceRoot}/catalog/fixture-cases.json",
         "{workspaceRoot}/specs/components/**/*",
         "{workspaceRoot}/compatibility/frameworks.json",
@@ -95,29 +142,28 @@
       ]
     },
     "siheom": {
-      "cache": false,
+      "cache": true,
       "dependsOn": [
         "build",
         "^build"
       ],
       "inputs": [
         "default",
-        "^default",
+        "^production",
         "{workspaceRoot}/catalog/fixture-cases.json",
         "{workspaceRoot}/packages/test-contracts/**/*"
       ]
     },
     "stories": {
-      "cache": false,
+      "cache": true,
       "dependsOn": [
         "storybook-build"
       ],
       "inputs": [
-        "default",
-        "^default",
+        "production",
+        "^production",
         "{workspaceRoot}/catalog/story-cases.json",
         "{workspaceRoot}/catalog/story-coverage.json",
-        "{workspaceRoot}/packages/test-contracts/**/*",
         "{workspaceRoot}/playwright.config.ts"
       ]
     },
@@ -127,11 +173,10 @@
         "^build"
       ],
       "inputs": [
-        "default",
-        "^default",
+        "production",
+        "^production",
         "{workspaceRoot}/catalog/story-cases.json",
-        "{workspaceRoot}/catalog/story-coverage.json",
-        "{workspaceRoot}/packages/test-contracts/**/*"
+        "{workspaceRoot}/catalog/story-coverage.json"
       ],
       "outputs": [
         "{projectRoot}/dist"
@@ -140,8 +185,8 @@
     "docs-preview": {
       "cache": true,
       "inputs": [
-        "default",
-        "^default",
+        "production",
+        "^production",
         "{workspaceRoot}/apps/docs/demo-acceptance.json",
         "{workspaceRoot}/catalog/**/*",
         "{workspaceRoot}/tools/docs-previews/**/*",
@@ -149,9 +194,8 @@
         "{workspaceRoot}/yarn.lock",
         "{workspaceRoot}/.yarnrc.yml",
         "{workspaceRoot}/compatibility/**/*",
-        "{workspaceRoot}/compliance/**/*",
-        "{workspaceRoot}/upstream/krds/manifest.json",
         "{workspaceRoot}/packages/styles/**/*",
+        "!{workspaceRoot}/packages/styles/src/**/*.test.*",
         "{workspaceRoot}/packages/fonts/**/*",
         "{workspaceRoot}/packages/assets/**/*"
       ],
@@ -160,6 +204,27 @@
       ],
       "outputs": [
         "{projectRoot}/dist/docs-preview"
+      ]
+    },
+    "docs-preview-test": {
+      "cache": true,
+      "inputs": [
+        "production",
+        "^production",
+        "{workspaceRoot}/apps/docs/demo-acceptance.json",
+        "{workspaceRoot}/catalog/**/*",
+        "{workspaceRoot}/tools/docs-previews/**/*",
+        "{workspaceRoot}/apps/fixture-react/public/local-assets/**/*",
+        "{workspaceRoot}/yarn.lock",
+        "{workspaceRoot}/.yarnrc.yml",
+        "{workspaceRoot}/compatibility/**/*",
+        "{workspaceRoot}/packages/styles/**/*",
+        "!{workspaceRoot}/packages/styles/src/**/*.test.*",
+        "{workspaceRoot}/packages/fonts/**/*",
+        "{workspaceRoot}/packages/assets/**/*"
+      ],
+      "dependsOn": [
+        "docs-preview"
       ]
     }
   },

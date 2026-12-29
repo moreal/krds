@@ -30,7 +30,14 @@
       "executor": "nx:run-commands",
       "options": {
         "command": "node tools/yarn.mjs workspace @unofficial-krds/angular test"
-      }
+      },
+      "inputs": [
+        "default",
+        "^production",
+        "{workspaceRoot}/apps/fixture-angular/**/*",
+        "!{workspaceRoot}/apps/fixture-angular/dist/**/*",
+        "{workspaceRoot}/packages/test-contracts/**/*"
+      ]
     },
     "lint": {
       "executor": "nx:run-commands",
