@@ -1,6 +1,6 @@
 # Svelte compatibility
 
-The54-component native catalog targets selected Svelte5.57.3, `@sveltejs/package`3.0.1, `@sveltejs/vite-plugin-svelte`7.3.1 and Vite8.3.5. No other Svelte generation is claimed. All54 canonical root/subpath exports contain explicit native `.svelte` sources and specific `Component<Props>` declarations; no foreign renderer controls their DOM.
+The54-component native catalog targets selected Svelte5.57.3, `@sveltejs/package`3.0.1, `@sveltejs/vite-plugin-svelte`7.3.1 and Vite8.3.8. No other Svelte generation is claimed. All54 canonical root/subpath exports contain explicit native `.svelte` sources and specific `Component<Props>` declarations; no foreign renderer controls their DOM.
 
 The selected Yarn pnpm linker resolves `svelte2tsx`0.7.62 under `.store/.../package/`, while its legacy shim detection checks a path containing `svelte2tsx/`. Explicit source declarations retain the native API through the supported `svelte-package` output. No dependencies, lockfile or global tools were changed to hide that emitter limitation.
 

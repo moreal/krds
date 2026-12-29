@@ -13,12 +13,12 @@
     "@lit-labs/ssr": "4.1.0",
     "@lit-labs/ssr-client": "1.1.8",
     "@types/node": "24.13.3",
-    "@vitest/browser-playwright": "4.1.10",
+    "@vitest/browser-playwright": "4.1.12",
     "lit": "3.3.3",
     "playwright": "1.64.1",
     "typescript": "6.0.2",
-    "vite": "8.3.5",
-    "vitest": "4.1.10"
+    "vite": "8.3.8",
+    "vitest": "4.1.12"
   },
   "description": "Native Lit Web Components for the complete 54-item web catalog, with explicit registration and Shadow DOM",
   "license": "SEE LICENSE IN LICENSE.md",

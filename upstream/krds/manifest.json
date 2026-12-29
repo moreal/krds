@@ -6891,8 +6891,8 @@
       },
       {
         "sourcePath": "compliance/provenance-dependencies.json",
-        "sha256": "87b3a9ac7ded117fc39a545931dfa1e5e7c81a19bcd49348f94d7b992e18f89e",
-        "bytes": 1292129,
+        "sha256": "f4820d36312914f24c0eb08940111df7d38e29c9fc72ff133a74009c026cd153",
+        "bytes": 1298733,
         "destination": "apps/docs/public/sources/compliance/provenance-dependencies.json.txt",
         "rights": "mixed-record"
       },
@@ -8616,7 +8616,7 @@
       "artifacts": [
         {
           "framework": "react",
-          "artifactSha256": "357c7328a9fad091493ab69dd70080c699b5aafa1e1d3e17aaf4fd05891bfc23",
+          "artifactSha256": "03ce5f9bc2fabec3d2febf7dfed44db64ed42808d7362bfe491c3442e583c4eb",
           "identity": {
             "package": "@unofficial-krds/react",
             "version": "0.1.0",
@@ -9327,12 +9327,12 @@
             },
             {
               "name": "vite",
-              "version": "8.3.5",
-              "manifestPath": "compliance/provenance-dependency-manifests/vite_8.3.5.json",
-              "manifestSha256": "c9586ac07b42763a8a7f6aac6b4a805d70f057bd8c67c43da81c0cc4e5da8293",
+              "version": "8.3.8",
+              "manifestPath": "compliance/provenance-dependency-manifests/vite_8.3.8.json",
+              "manifestSha256": "149cf436b89044371ae3cb35ac0e687ee75c6e8412962c7ce671f3d1a4a09d82",
               "licenseDocuments": [
                 {
-                  "localPath": "LICENSES/dependencies/vite_8.3.5/LICENSE.md",
+                  "localPath": "LICENSES/dependencies/vite_8.3.8/LICENSE.md",
                   "sha256": "a22152baa1aef74402443008e767e7c689a524c0909d19b0431d97f5ab066a13"
                 }
               ],
@@ -9351,7 +9351,7 @@
         },
         {
           "framework": "solid",
-          "artifactSha256": "f206c25fa00aaebc4f24a4e51b128fff750b8f266d47d9ac1e43853cc84c6f55",
+          "artifactSha256": "7392721ba5997965ac8a1b14ffe9cc8bfccbd23d32500846db03891fd170472a",
           "identity": {
             "package": "@unofficial-krds/solid",
             "version": "0.1.0",
@@ -10240,12 +10240,12 @@
             },
             {
               "name": "vite",
-              "version": "8.3.5",
-              "manifestPath": "compliance/provenance-dependency-manifests/vite_8.3.5.json",
-              "manifestSha256": "c9586ac07b42763a8a7f6aac6b4a805d70f057bd8c67c43da81c0cc4e5da8293",
+              "version": "8.3.8",
+              "manifestPath": "compliance/provenance-dependency-manifests/vite_8.3.8.json",
+              "manifestSha256": "149cf436b89044371ae3cb35ac0e687ee75c6e8412962c7ce671f3d1a4a09d82",
               "licenseDocuments": [
                 {
-                  "localPath": "LICENSES/dependencies/vite_8.3.5/LICENSE.md",
+                  "localPath": "LICENSES/dependencies/vite_8.3.8/LICENSE.md",
                   "sha256": "a22152baa1aef74402443008e767e7c689a524c0909d19b0431d97f5ab066a13"
                 }
               ],
@@ -10264,7 +10264,7 @@
         },
         {
           "framework": "svelte",
-          "artifactSha256": "48a0ebe817ded33b18bce736a69c2ed3a226726dcf5da663fe4d866e5064d3b9",
+          "artifactSha256": "54351b5ca80ddf6725d7579d965068ee67105fdc9d96af864e1965d3abd112ad",
           "identity": {
             "package": "@unofficial-krds/svelte",
             "version": "0.1.0",
@@ -11691,12 +11691,12 @@
             },
             {
               "name": "vite",
-              "version": "8.3.5",
-              "manifestPath": "compliance/provenance-dependency-manifests/vite_8.3.5.json",
-              "manifestSha256": "c9586ac07b42763a8a7f6aac6b4a805d70f057bd8c67c43da81c0cc4e5da8293",
+              "version": "8.3.8",
+              "manifestPath": "compliance/provenance-dependency-manifests/vite_8.3.8.json",
+              "manifestSha256": "149cf436b89044371ae3cb35ac0e687ee75c6e8412962c7ce671f3d1a4a09d82",
               "licenseDocuments": [
                 {
-                  "localPath": "LICENSES/dependencies/vite_8.3.5/LICENSE.md",
+                  "localPath": "LICENSES/dependencies/vite_8.3.8/LICENSE.md",
                   "sha256": "a22152baa1aef74402443008e767e7c689a524c0909d19b0431d97f5ab066a13"
                 }
               ],
@@ -11715,7 +11715,7 @@
         },
         {
           "framework": "vue",
-          "artifactSha256": "f6dd735c77274006a5b16445534d442e38d3655611f82661ffc022b194284c56",
+          "artifactSha256": "3f9a63bb9e4583c3ba1f764cc13930cf6ae0fbf3b73824465687cff8ada62d8a",
           "identity": {
             "package": "@unofficial-krds/vue",
             "version": "0.1.0",
@@ -12728,12 +12728,12 @@
             },
             {
               "name": "vite",
-              "version": "8.3.5",
-              "manifestPath": "compliance/provenance-dependency-manifests/vite_8.3.5.json",
-              "manifestSha256": "c9586ac07b42763a8a7f6aac6b4a805d70f057bd8c67c43da81c0cc4e5da8293",
+              "version": "8.3.8",
+              "manifestPath": "compliance/provenance-dependency-manifests/vite_8.3.8.json",
+              "manifestSha256": "149cf436b89044371ae3cb35ac0e687ee75c6e8412962c7ce671f3d1a4a09d82",
               "licenseDocuments": [
                 {
-                  "localPath": "LICENSES/dependencies/vite_8.3.5/LICENSE.md",
+                  "localPath": "LICENSES/dependencies/vite_8.3.8/LICENSE.md",
                   "sha256": "a22152baa1aef74402443008e767e7c689a524c0909d19b0431d97f5ab066a13"
                 }
               ],
@@ -14031,12 +14031,12 @@
         },
         {
           "framework": "lit",
-          "artifactSha256": "61f2ca00122d1467a8f5f9ae7caf1b866abdfdc5fbd2ff0367a53151fb6b94d5",
+          "artifactSha256": "5f6f57dce8065e8c6b7c6366bf518bc9e1c04a898ac4e38a3b9683cb88b51169",
           "identity": {
             "package": "@unofficial-krds/lit",
             "version": "0.1.0",
             "renderer": "lit@3.3.3",
-            "compiler": "vite@8.3.5"
+            "compiler": "vite@8.3.8"
           },
           "files": [
             {
@@ -15584,12 +15584,12 @@
             },
             {
               "name": "vite",
-              "version": "8.3.5",
-              "manifestPath": "compliance/provenance-dependency-manifests/vite_8.3.5.json",
-              "manifestSha256": "c9586ac07b42763a8a7f6aac6b4a805d70f057bd8c67c43da81c0cc4e5da8293",
+              "version": "8.3.8",
+              "manifestPath": "compliance/provenance-dependency-manifests/vite_8.3.8.json",
+              "manifestSha256": "149cf436b89044371ae3cb35ac0e687ee75c6e8412962c7ce671f3d1a4a09d82",
               "licenseDocuments": [
                 {
-                  "localPath": "LICENSES/dependencies/vite_8.3.5/LICENSE.md",
+                  "localPath": "LICENSES/dependencies/vite_8.3.8/LICENSE.md",
                   "sha256": "a22152baa1aef74402443008e767e7c689a524c0909d19b0431d97f5ab066a13"
                 }
               ],
@@ -15608,7 +15608,7 @@
         },
         {
           "framework": "qwik",
-          "artifactSha256": "6ce29a5840325e167f3b24d43fa1b7c84d6363fbbb4741d29e15ee5b5ab0a962",
+          "artifactSha256": "5e0f31e2abd09ddbfd1e9258cdb4d6d3448e4233a9ee91e913ef4c11ea8e94de",
           "identity": {
             "package": "@unofficial-krds/qwik",
             "version": "0.1.0",
@@ -18207,13 +18207,13 @@
             },
             {
               "name": "vite",
-              "version": "7.3.1",
-              "manifestPath": "compliance/provenance-dependency-manifests/vite_7.3.1.json",
-              "manifestSha256": "116af0821317eea464b9e69afda7c68b70b1caf51abe3218001b0e2175d3bed6",
+              "version": "7.3.8",
+              "manifestPath": "compliance/provenance-dependency-manifests/vite_7.3.8.json",
+              "manifestSha256": "4e87f89a19661c197033a55e54dc94790b5a3e28bcc9d2c9ee374ee54eec8dc2",
               "licenseDocuments": [
                 {
-                  "localPath": "LICENSES/dependencies/vite_7.3.1/LICENSE.md",
-                  "sha256": "2ef0b8a67599690e6abccc21a3678b54457b420fb402654112d45c4e71cce364"
+                  "localPath": "LICENSES/dependencies/vite_7.3.8/LICENSE.md",
+                  "sha256": "a77a1c089806b39ad339535bdf3677f636c91d96693e8ad7b11fe733f650ea64"
                 }
               ],
               "modules": [

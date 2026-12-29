@@ -20,7 +20,7 @@
     "@storybook/web-components-vite": "10.6.5",
     "@types/node": "24.13.3",
     "@types/react": "19.3.0",
-    "@vitest/browser-playwright": "4.1.10",
+    "@vitest/browser-playwright": "4.1.12",
     "lit": "3.3.3",
     "playwright": "1.64.1",
     "playwright-core": "1.64.1",
@@ -28,8 +28,8 @@
     "react-dom": "19.3.1",
     "storybook": "10.6.5",
     "typescript": "6.0.2",
-    "vite": "8.3.5",
-    "vitest": "4.1.10"
+    "vite": "8.3.8",
+    "vitest": "4.1.12"
   },
   "dependencies": {
     "@unofficial-krds/lit": "workspace:^",

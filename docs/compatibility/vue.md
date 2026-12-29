@@ -1,6 +1,6 @@
 # Vue compatibility
 
-The selected runtime/compiler is Vue 3.5.44 with Vite 8.3.5 and the repository Node 24.18.0 and Yarn 4.14.1 launcher. Native Vue SFCs, lifecycle, slots and Teleport own rendering. There are 54 typed public exports with exact package subpaths, plus one private recursive MainMenu branch. No foreign renderer is used.
+The selected runtime/compiler is Vue 3.5.44 with Vite 8.3.8 and the repository Node 24.18.0 and Yarn 4.14.1 launcher. Native Vue SFCs, lifecycle, slots and Teleport own rendering. There are 54 typed public exports with exact package subpaths, plus one private recursive MainMenu branch. No foreign renderer is used.
 
 Current implementation evidence includes package/fixture/Storybook types and builds, 147 native browser tests, and SSR public-root/exact-subpath checks for the 48 additions and original 6 without DOM globals. The original 10 pilot production scenarios and six pilot stories remain separate from the 315 catalog outcomes and 344 added Storybook states. Public typed consumer SFCs compile through the installed public package. SSR component rendering does not establish app hydration or mounted Favicon head integration.
 

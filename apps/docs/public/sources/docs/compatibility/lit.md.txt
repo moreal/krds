@@ -1,6 +1,6 @@
 # Lit compatibility
 
-The selected native profile uses Lit 3.3.3, TypeScript 6.0.2, Vite 8.3.5 and Playwright 1.64.1. Build/test commands run through `node tools/yarn.mjs`, which launches selected Node 24.18.0 and Yarn 4.14.1 without changing global tools.
+The selected native profile uses Lit 3.3.3, TypeScript 6.0.2, Vite 8.3.8 and Playwright 1.64.1. Build/test commands run through `node tools/yarn.mjs`, which launches selected Node 24.18.0 and Yarn 4.14.1 without changing global tools.
 
 The six pilots render native Lit templates in open Shadow DOM. Registration is explicit and import-safe; native names and relationships remain within the owned shadow root. Native dialogs use the browser top layer and inherit the same token cascade. ElementInternals owns successful values and validity; the browser tests inspect actual FormData, native disabled-fieldset behavior, cancelable reset, restoration and named submitter submission.
 

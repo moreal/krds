@@ -23,7 +23,7 @@ function identity(id: string) {
     }
     dir = dirname(dir);
   }
-  return { package: 'vite', version: '8.3.5' };
+  return { package: 'vite', version: '8.3.8' };
 }
 const capture: Plugin = {
   name: 'svelte-docs-captured-inputs', enforce: 'pre',

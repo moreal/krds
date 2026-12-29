@@ -106,8 +106,8 @@
     {
       "sourcePath": "compliance/provenance-dependencies.json",
       "before": "631947b46c1a15653e2b5aed100221c64cb8c7255d21f7bb1f95694df6aabebd",
-      "after": "87b3a9ac7ded117fc39a545931dfa1e5e7c81a19bcd49348f94d7b992e18f89e",
-      "reason": "Exact dependency lock and resolution metadata after Astro pipeline installation and exact direct branding tool declarations; no resolution versions changed. Adds recorded original upstream MIT LICENSE evidence (solidjs/solid tag at commit d2323b07, retrieved 2026-11-03) for solid-js and @solidjs/web 2.0.0-rc.19, whose npm tarballs ship no LICENSE file. siheom (2026-12-07): the lock adds @siheom/solid 0.3.2, applied through a local patch: resolution whose recorded manifest is the unmodified original, and @solidjs/testing-library 1.0.0-rc.2."
+      "after": "f4820d36312914f24c0eb08940111df7d38e29c9fc72ff133a74009c026cd153",
+      "reason": "Exact dependency lock and resolution metadata after Astro pipeline installation and exact direct branding tool declarations; no resolution versions changed. Adds recorded original upstream MIT LICENSE evidence (solidjs/solid tag at commit d2323b07, retrieved 2026-11-03) for solid-js and @solidjs/web 2.0.0-rc.19, whose npm tarballs ship no LICENSE file. siheom (2026-12-07): the lock adds @siheom/solid 0.3.2, applied through a local patch: resolution whose recorded manifest is the unmodified original, and @solidjs/testing-library 1.0.0-rc.2. Security dependency update (2026-12-28): the lock resolves patched versions of vulnerable packages, among them Vite 8.3.8 and 7.3.8, Vitest 4.1.12 and SvelteKit 3.1.1."
     },
     {
       "sourcePath": "compliance/provenance.json",
@@ -116,10 +116,34 @@
       "reason": "Styles lane provenance correction: the shared styles source record changeSummary now also documents the bounded BottomSheet handle correction (touch-action none on the existing handle part) and the independent BottomSheet-in-Modal composition correction; no source hash, license, rights status or attribution change. Follow-up C-a: the same record's changeSummary now also documents the bounded TutorialPanel control styling correction (close, back and stop adopt the shared secondary button tokens); again no source hash, license, rights status or attribution change. siheom (2026-12-07): restores the unmodified package-@siheom/solid@0.3.2 record, adds a modified local-patch record for the Yarn patch that moves only its solid-js and @solidjs/testing-library peer ranges to Solid 2, and adds dependency-@solidjs/testing-library@1.0.0-rc.2; no distributed material, license or attribution changes."
     },
     {
+      "sourcePath": "docs/compatibility/lit.md",
+      "before": "4d92514fa38a1af16f4291cb89a468b32ae6e3f1a0b4505941200a4049e7fa45",
+      "after": "e0a0b3f663c5de0005becf1dd8aacea208eaa8d48e0f64442c284ba2ad2fde23",
+      "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8; no other statement changed."
+    },
+    {
+      "sourcePath": "docs/compatibility/react.md",
+      "before": "6ffe0492427a577949d94b0eae9fc753b0f3c37d228caa99efca95e63cdda891",
+      "after": "7d5128873df6c9ba435675adbd052b55b7a703b6ed7f3974f6682038c79300a4",
+      "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8; no other statement changed."
+    },
+    {
       "sourcePath": "docs/compatibility/solid.md",
       "before": "5ba1672ab9642c3cea56649ebcb169582131df84d870b0b0008b8a205edc8eac",
       "after": "c42a474f1dc536b9ec53bdc3845f8ab426f644e6f8b62f8e009910c024b9d484",
       "reason": "SolidJS 2 (2026-12-06): rewritten as the user guide for the single SolidJS package: peers solid-js and @solidjs/web, usage, SSR and hydration notes."
+    },
+    {
+      "sourcePath": "docs/compatibility/svelte.md",
+      "before": "8bc223e598439aa8619900c86399d3f5a4b407d6cd2cb635067431dd5edc2423",
+      "after": "a728c6b0f03f410a82c030d75bc5384cdc1dbf50be92e545afbcf292aac8efec",
+      "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8; no other statement changed."
+    },
+    {
+      "sourcePath": "docs/compatibility/vue.md",
+      "before": "e96ef68f932be638db6671f7d6e48f6fe2b8b964adba9e2d3085aac39122369b",
+      "after": "0e7c7af724b3316397dba8328034565c1b842d2cdf6ed0c5440ab2362849d9bb",
+      "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8; no other statement changed."
     },
     {
       "sourcePath": "examples/pattern-specs/consent-confirmation.md",
@@ -148,7 +172,7 @@
     {
       "sourcePath": "packages/angular/package.json",
       "before": "6f2ca28dc003545ae273842023240c079510c8d4c7f48a29ffbc9fc58d7888de",
-      "after": "0d24467f4a6fcc02dc768f639e714f8980501758e31f8099e569012b688eba3d",
+      "after": "5652e54bcbb9464b04bd9b869fe8e7c5b138f2e8b8fb0d5d9df932de15c97a1d",
       "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change."
     },
     {
@@ -160,13 +184,13 @@
     {
       "sourcePath": "packages/lit/package.json",
       "before": "9392fcc939fc1df1702aec7c0294d47f40b0aed50966cae036e3ce893900e66e",
-      "after": "462597f85a0723bddcf2a76980d0eaad1cd67beaa4ae951d312ae2ae238fe668",
+      "after": "c4aa704af7b46e54e0499f0ba5ee9ecbf399057af6dee16d5a84f5393bc444e8",
       "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change."
     },
     {
       "sourcePath": "packages/qwik/package.json",
       "before": "a683c9ec4841bb3dd40b578c15c9a9ab11e1806f9c9bf87265a2bee1d9736da0",
-      "after": "8db1703ff55e965089f130517c0d953892de18a2d89ceb810ae611b08d42821d",
+      "after": "e7ca776d30bf7d613b8085f0ec3b16aeec9f5e6aa43135932da5ec01fc9b4e64",
       "reason": "Native fix-wave test script: the package \"test\" script now also runs the existing resume, anatomy and accessible-media node tests; no dependency, peer, version, export or lockfile change."
     },
     {
@@ -178,19 +202,19 @@
     {
       "sourcePath": "packages/react/package.json",
       "before": "5ec4cfb8ed7e5780cf7fabf5e3712f173085c68a7df38054103c6b5a6777f385",
-      "after": "34efd11fbd3b6f0d1edd0a3fde6fcfd8359a34ecc378dacc3b7c4062e8c3bad3",
+      "after": "dbb6533ebb787b6cfa8dfb6c322bc89ec20d871d1ec70ccc22f4e5cc3ce7207e",
       "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change."
     },
     {
       "sourcePath": "packages/solid/package.json",
       "before": "cc4097697cdeb607093b50b8997654304517f2e47c1cf57adc2c92f4c2b6782d",
-      "after": "5f060a69f580ed391672e29f6d12f7b27508ed0d32be9b94416128886f9e503e",
+      "after": "214fc0b1fd16e911baaf4290bd14c75e95d7a62c4b59e673b6cadc3c2dd63b03",
       "reason": "SolidJS 2 port (2026-12-06): peers move to solid-js ^2.0.4 and @solidjs/web ^2.0.4 with the matching compiler toolchain; version, name and export map are unchanged."
     },
     {
       "sourcePath": "packages/svelte/package.json",
       "before": "64e452160f5e1e0e7baee74b1daf5746e1d6cf352378476e4e9ec3f932f03f89",
-      "after": "763fbffee999fb39d94491d891289e2daabe3c352ebeba8f2c82da15873ff406",
+      "after": "baf877c65928c3393060604c7613e8e8de8d5e1a6d09d072cb163cbcf2721031",
       "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change."
     },
     {
@@ -202,7 +226,7 @@
     {
       "sourcePath": "packages/vue/package.json",
       "before": "d810f02c481036a0fd9d9013df5985281c8f8bc3551fdda5a65956c027b60df2",
-      "after": "8a1627587172980d24a1e0dc6b0b38f2f199c3d6ced3370752f80b619e317fa4",
+      "after": "6f9ac73b2431892812c0a6bf36f44c1cbf0c8334e0ae2b3c8a31dd2fecebbbbb",
       "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change."
     },
     {
