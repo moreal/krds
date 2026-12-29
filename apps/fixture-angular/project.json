@@ -52,7 +52,6 @@
       "options": {
         "command": "node tools/yarn.mjs test:contract --framework angular && node tools/yarn.mjs test:contract --framework angular --catalog --automated"
       },
-      "cache": false,
       "dependsOn": [
         "build",
         "^build"
@@ -63,7 +62,6 @@
       "options": {
         "command": "node tools/yarn.mjs test:siheom --framework angular"
       },
-      "cache": false,
       "dependsOn": [
         "build",
         "^build"
@@ -83,7 +81,6 @@
       "options": {
         "command": "node tools/yarn.mjs workspace @unofficial-krds/fixture-angular test:docs-preview"
       },
-      "cache": false,
       "dependsOn": [
         "docs-preview",
         "^build"

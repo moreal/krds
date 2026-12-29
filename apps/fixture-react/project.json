@@ -38,7 +38,6 @@
       "options": {
         "command": "node tools/yarn.mjs workspace @unofficial-krds/fixture-react test"
       },
-      "cache": false,
       "dependsOn": [
         "build",
         "^build"
@@ -55,14 +54,13 @@
       "options": {
         "command": "node tools/yarn.mjs test:contract --framework react && node tools/yarn.mjs test:contract --framework react --catalog --automated"
       },
-      "cache": false,
       "dependsOn": [
         "build",
         "^build"
       ],
       "inputs": [
-        "default",
-        "^default",
+        "production",
+        "^production",
         "{workspaceRoot}/catalog/fixture-cases.json",
         "{workspaceRoot}/catalog/story-cases.json",
         "{workspaceRoot}/catalog/story-coverage.json",
@@ -79,14 +77,13 @@
       "options": {
         "command": "node tools/yarn.mjs test:siheom --framework react"
       },
-      "cache": false,
       "dependsOn": [
         "build",
         "^build"
       ],
       "inputs": [
         "default",
-        "^default",
+        "^production",
         "{workspaceRoot}/catalog/fixture-cases.json",
         "{workspaceRoot}/catalog/story-cases.json",
         "{workspaceRoot}/catalog/story-coverage.json",
@@ -112,7 +109,6 @@
       "options": {
         "command": "node tools/yarn.mjs workspace @unofficial-krds/fixture-react test:docs-preview"
       },
-      "cache": false,
       "dependsOn": [
         "docs-preview",
         "^build"

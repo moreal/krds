@@ -47,13 +47,12 @@
       "options": {
         "command": "node tools/yarn.mjs workspace @unofficial-krds/storybook-solid storybook-build:local"
       },
-      "cache": false,
       "dependsOn": [
         "^build"
       ],
       "inputs": [
-        "default",
-        "^default",
+        "production",
+        "^production",
         "{workspaceRoot}/catalog/fixture-cases.json",
         "{workspaceRoot}/catalog/story-cases.json",
         "{workspaceRoot}/compatibility/testing.json",
@@ -71,14 +70,13 @@
       "options": {
         "command": "node tools/yarn.mjs test:stories --framework solid"
       },
-      "cache": false,
       "dependsOn": [
         "build",
         "^build"
       ],
       "inputs": [
-        "default",
-        "^default",
+        "production",
+        "^production",
         "{workspaceRoot}/catalog/fixture-cases.json",
         "{workspaceRoot}/catalog/story-cases.json",
         "{workspaceRoot}/compatibility/testing.json",

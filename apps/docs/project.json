@@ -27,11 +27,14 @@
         "command": "node tools/yarn.mjs workspace @unofficial-krds/docs build:local"
       },
       "inputs": [
-        "default",
-        "^default",
+        "production",
+        "^production",
+        "sourceRecords",
+        "{workspaceRoot}/compatibility/**/*",
         "{workspaceRoot}/docs/**/*",
         "{workspaceRoot}/catalog/**/*",
         "{workspaceRoot}/apps/fixture-*/src/**/*",
+        "{workspaceRoot}/packages/assets/**/*",
         "{workspaceRoot}/packages/*/package.json",
         "{workspaceRoot}/upstream/krds/raw/components/**/*",
         "{workspaceRoot}/apps/fixture-*/dist/docs-preview/**/*",
@@ -94,7 +97,23 @@
       "executor": "nx:run-commands",
       "options": {
         "command": "node tools/yarn.mjs workspace @unofficial-krds/docs test"
-      }
+      },
+      "inputs": [
+        "default",
+        "^production",
+        "sourceRecords",
+        "{workspaceRoot}/compatibility/**/*",
+        "{workspaceRoot}/docs/**/*",
+        "{workspaceRoot}/catalog/**/*",
+        "{workspaceRoot}/apps/fixture-*/src/**/*",
+        "{workspaceRoot}/packages/assets/**/*",
+        "{workspaceRoot}/packages/*/package.json",
+        "{workspaceRoot}/upstream/krds/raw/components/**/*",
+        "{workspaceRoot}/apps/fixture-*/dist/docs-preview/**/*",
+        "!{projectRoot}/public/previews/**/*",
+        "!{projectRoot}/public/demo-sources/**/*",
+        "!{projectRoot}/public/demo-registry.json"
+      ]
     },
     "docs-preview-test": {
       "dependsOn": [
@@ -104,7 +123,22 @@
       "options": {
         "command": "node tools/yarn.mjs workspace @unofficial-krds/docs test:previews:parity"
       },
-      "cache": false
+      "inputs": [
+        "default",
+        "^production",
+        "sourceRecords",
+        "{workspaceRoot}/compatibility/**/*",
+        "{workspaceRoot}/docs/**/*",
+        "{workspaceRoot}/catalog/**/*",
+        "{workspaceRoot}/apps/fixture-*/src/**/*",
+        "{workspaceRoot}/packages/assets/**/*",
+        "{workspaceRoot}/packages/*/package.json",
+        "{workspaceRoot}/upstream/krds/raw/components/**/*",
+        "{workspaceRoot}/apps/fixture-*/dist/docs-preview/**/*",
+        "!{projectRoot}/public/previews/**/*",
+        "!{projectRoot}/public/demo-sources/**/*",
+        "!{projectRoot}/public/demo-registry.json"
+      ]
     },
     "lint": {
       "executor": "nx:run-commands",
@@ -115,6 +149,10 @@
     "docs-previews": {
       "executor": "nx:run-commands",
       "cache": false,
+      "inputs": [
+        "production",
+        "^production"
+      ],
       "dependsOn": [
         {
           "target": "docs-preview",
