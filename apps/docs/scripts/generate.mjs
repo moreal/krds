@@ -184,7 +184,7 @@ for (const name of ['README.md', 'native-handoff.md', 'sources.md']) {
   }));
   emit(resolve(site, 'patterns', name === 'README.md' ? 'index.md' : name), name === 'sources.md' ? content + '\n\n> 보존된 공식 원본 HTML은 이 사이트로 배포하지 않습니다. 위 공식 링크가 1차 출처입니다.\n' : content);
 }
-let index = '# 컴포넌트 목록 {#component-catalog}\n\nKRDS 웹 컴포넌트 54개입니다. 검색(Ctrl/Cmd+K)으로 영문 이름, 한국어 이름, API, 키보드 안내를 찾을 수 있습니다. 스플래시 화면(Splash screen)은 플랫폼 전용이라 제외합니다.\n\n컴포넌트 페이지마다 React, SolidJS, Svelte, Vue, Angular, Lit, Qwik 예제를 직접 실행하고 코드를 볼 수 있습니다.\n\n| 컴포넌트 | 한국어 이름 |\n| --- | --- |\n';
+let index = '# 컴포넌트 목록 {#component-catalog}\n\nKRDS 웹 컴포넌트 54개입니다. 검색(Ctrl/Cmd+K)으로 영문 이름, 한국어 이름, 키보드 안내를 찾을 수 있습니다. 스플래시 화면(Splash screen)은 플랫폼 전용이라 제외합니다.\n\n컴포넌트 페이지마다 React, SolidJS, Svelte, Vue, Angular, Lit, Qwik 예제를 직접 실행하고 코드를 볼 수 있습니다. 접근성 처리는 컴포넌트에 들어 있으므로, 접근성 절에는 직접 챙겨야 할 일만 적습니다.\n\n| 컴포넌트 | 한국어 이름 | 가져오는 이름 |\n| --- | --- | --- |\n';
 const exampleRegistryPath = 'apps/docs/example-evidence.json';
 const exampleRegistry = existsSync(resolve(root, exampleRegistryPath)) ? await trackedJson(exampleRegistryPath) : { examples: [] };
 const exampleEvidence = [];
@@ -216,7 +216,7 @@ for (const component of web) {
   const spec = await trackedRead(component.specPath);
   const republished = specSections(spec, component.specPath).filter(section => specSectionsVitePressPagesRepublished.has(section.anchor));
   const contract = semanticContract(component.exportName);
-  index += `| [${component.nameEn}](./${component.id}) | ${component.nameKo} |\n`;
+  index += `| [${component.nameEn}](./${component.id}) | ${component.nameKo} | \`${component.exportName}\` |\n`;
   const titleAnchor = slugify(component.nameEn);
   if (!anchorPattern.test(titleAnchor)) throw new Error(`Component title anchor is not a valid explicit anchor: ${component.id}: ${titleAnchor}`);
   const properties = semanticProperties(component.exportName);
@@ -224,13 +224,13 @@ for (const component of web) {
   const at = `catalog/component-guides/${component.id}.json`;
   const prose = (value, where) => { if (typeof value !== 'string' || !value.trim() || /[|\n]/.test(value)) throw new Error(`${at}: ${where} must be one line of prose without "|"`); return safeProse(value.trim()); };
   for (const key of ['usage', 'props', 'keyboard', 'accessibility', 'notes']) if (!Array.isArray(guide[key])) throw new Error(`${at}: ${key} must be a list`);
-  if (!guide.usage.length || !guide.accessibility.length) throw new Error(`${at}: usage and accessibility are required`);
+  if (!guide.usage.length) throw new Error(`${at}: usage is required`);
   if (properties.length && guide.props.map(prop => prop.name).join() !== properties.map(([name]) => name).join()) throw new Error(`${at}: props must list exactly ${properties.map(([name]) => name).join(', ')}`);
   const list = (items, where) => items.map((item, index) => `- ${prose(item, `${where}[${index}]`)}\n`).join('');
-  let page = `---\ntitle: '${component.nameEn.replaceAll("'", "''")}'\n---\n\n# ${component.nameEn} {#${titleAnchor}}\n\n**${component.nameKo}** — ${summaries[component.id]}\n\n\`${component.exportName}\` · \`@unofficial-krds/<프레임워크>/${component.id}\` · CSS \`@unofficial-krds/styles/${component.id}.css\`\n\n## 사용법 {#usage}\n\n${list(guide.usage, 'usage')}`;
+  let page = `---\ntitle: '${component.nameEn.replaceAll("'", "''")}'\n---\n\n# ${component.nameEn} {#${titleAnchor}}\n\n**${component.nameKo}** — ${summaries[component.id]}\n\n## 사용법 {#usage}\n\n${list(guide.usage, 'usage')}`;
   if (guide.avoid !== undefined) { if (!Array.isArray(guide.avoid) || !guide.avoid.length) throw new Error(`${at}: avoid must be a non-empty list when present`); page += `\n### 쓰지 않는 경우 {#when-not-to-use}\n\n${list(guide.avoid, 'avoid')}`; }
   if (guide.notes.length) page += `\n## 알아 둘 점 {#notes}\n\n${list(guide.notes, 'notes')}`;
-  page += `\n## 접근성 {#accessibility}\n\n${list(guide.accessibility, 'accessibility')}`;
+  if (guide.accessibility.length) page += `\n## 접근성 {#accessibility}\n\n${list(guide.accessibility, 'accessibility')}`;
   if (guide.keyboard.length) page += '\n## 키보드 조작 {#keyboard}\n\n| 키 | 동작 |\n| --- | --- |\n' + guide.keyboard.map((row, index) => `| ${prose(row.keys, `keyboard[${index}].keys`)} | ${prose(row.action, `keyboard[${index}].action`)} |\n`).join('');
   if (guide.props.length) {
     page += '\n## 속성 {#props}\n\n| 이름 | 타입 | 기본값 | 설명 |\n| --- | --- | --- | --- |\n';
@@ -241,17 +241,17 @@ for (const component of web) {
       const required = declared ? declared.required : prop.required === true;
       page += `| \`${prop.name}\`${required ? ' **필수**' : ''} | \`${type.replaceAll('|', '\\|')}\` | ${prop.default == null ? '—' : prose(prop.default, `${prop.name}.default`)} | ${prose(prop.description, `${prop.name}.description`)} |\n`;
     }
-    page += '\n속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).\n';
-    if (contract) page += '\n표에 나온 타입입니다.\n' + code(contract);
+    page += '\n콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).\n';
+    if (contract) page += code(contract);
   }
   const vocabulary = partVocabulary[component.id];
-  if (vocabulary?.parts.length) page += `\n## 스타일링 {#styling}\n\n\`@unofficial-krds/styles/${component.id}.css\`를 가져옵니다. 각 부분에는 \`data-krds-part\` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 \`data-krds-state\`에 공백으로 구분해 담깁니다.\n\n| 파트 | 상태 값 |\n| --- | --- |\n${vocabulary.parts.map(part => `| \`${part}\` | ${(vocabulary.states[part] ?? []).map(state => `\`${state}\``).join(', ') || '없음'} |\n`).join('')}\n\`\`\`css\n[data-krds-component="${component.id}"][data-krds-part="${vocabulary.parts[0]}"] { /* ... */ }\n\`\`\`\n`;
-  page += `\n## 참고 {#references}\n\n- [KRDS 공식 안내](${component.canonicalUrl})\n- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/)를 따릅니다.\n`;
+  if (vocabulary?.parts.length) page += `\n## 스타일링 {#styling}\n\n\`@unofficial-krds/styles/${component.id}.css\`의 [선택자](../getting-started/styling#select-parts-and-states)에 쓰는 값입니다.\n\n| \`data-krds-part\` | \`data-krds-state\` |\n| --- | --- |\n${vocabulary.parts.map(part => `| \`${part}\` | ${(vocabulary.states[part] ?? []).map(state => `\`${state}\``).join(', ') || '—'} |\n`).join('')}`;
+  page += `\n## 참고 {#references}\n\n- [KRDS 공식 안내](${component.canonicalUrl})\n`;
   publish(component.specPath);
   for (const section of republished) for (const target of localLinkTargets(section.body)) publish(relative(root, resolve(root, 'specs/components', target)));
   for (const path of ['packages/contracts/src/types.ts', 'catalog/components.json']) publish(path);
   emit(resolve(site, 'components', `${component.id}.md`), page);
-  emit(resolve(root, 'docs/components', `${component.id}.md`), page.replaceAll('../compatibility/', '../compatibility/README.md').replaceAll('../legal/', '../legal/index.md'));
+  emit(resolve(root, 'docs/components', `${component.id}.md`), page.replaceAll('../compatibility/', '../compatibility/README.md').replaceAll('../getting-started/styling#', '../getting-started/styling.md#'));
 }
 emit(resolve(site, 'components/index.md'), index);
 emit(resolve(root, 'docs/components/README.md'), index);

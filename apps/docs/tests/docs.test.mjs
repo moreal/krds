@@ -33,7 +33,7 @@ test('54 distinct web entries retain exact source identity, states and native pr
     assert.ok(text.includes(`# ${item.nameEn} {#`), `${item.id}: English component title`);
     assert.ok(text.includes(item.nameKo), `${item.id}: Korean search name`);
     assert.ok(!/planned|검증 전|픽스처|파일럿|체크포인트|인수 기준|독립 정책/.test(text), `${item.id}: no process vocabulary`);
-    assert.ok(text.includes('## 사용법 {#usage}') && text.includes('## 접근성 {#accessibility}') && text.includes('## 참고 {#references}'), `${item.id}: guide sections`);
+    assert.ok(text.includes('## 사용법 {#usage}') && text.includes('## 참고 {#references}'), `${item.id}: guide sections`);
     assert.ok(!/\bas any\b/.test(text), `${item.id}: no example escape hatch`);
   }
 });

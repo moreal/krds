@@ -6,27 +6,18 @@ title: 'Checkbox'
 
 **체크박스** — 여러 선택지 가운데 원하는 만큼 고르게 합니다.
 
-`Checkbox` · `@unofficial-krds/<프레임워크>/checkbox` · CSS `@unofficial-krds/styles/checkbox.css`
-
 ## 사용법 {#usage}
 
-- 옵션 목록에서 여러 개를 고를 수 있을 때 씁니다. 필터, 약관 동의, 조건 선택이 대표적입니다.
-- 세로로 나열하고 레이블은 체크박스 오른쪽에 둡니다. 가로로 놓아야 한다면 레이블을 짧게 씁니다.
-- 옵션은 특별한 이유가 없으면 가나다순으로 정렬합니다.
-- 전체 선택을 제공할 때는 하위 옵션이 일부만 선택된 상태를 상위 체크박스에 `indeterminate`로 표시합니다.
+- 옵션 목록에서 여러 개를 고를 수 있을 때 씁니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
 - 하나만 골라야 하면 `RadioGroup`을 씁니다.
-- 고르는 즉시 적용되는 설정에는 `Switch`를 씁니다. 체크박스는 제출이나 적용 같은 확정 단계가 따로 있는 흐름에 맞습니다.
+- 고르는 즉시 적용되는 설정에는 `Switch`를 씁니다.
 
 ## 접근성 {#accessibility}
 
-- 실제 `input type="checkbox"`와 연결된 `label`로 렌더링하므로 화면 낭독기가 역할과 상태를 읽고, 레이블을 눌러도 토글됩니다.
-- 일부 선택 상태는 화면에 보이는 표시와 함께 화면 낭독기에도 전달됩니다.
-- `label`은 무엇을 선택하는지 분명하게 씁니다.
 - 여러 체크박스를 묶을 때는 `fieldset`과 `legend`로 감싸 그룹의 목적을 알려 줍니다.
-- 스타일을 바꿀 때는 체크박스와 체크 표시가 주변 배경과 3:1 이상의 명도 대비를 유지하게 하고, 선택 상태를 색만으로 구분하지 않습니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -55,26 +46,21 @@ title: 'Checkbox'
 | `appearance` | `'default' \| 'chip'` | `"default"` | `default`는 일반 체크박스, `chip`은 칩 모양으로 표시합니다. |
 | `size` | `'medium' \| 'large'` | `"medium"` | 체크박스와 레이블의 크기입니다. `medium` 또는 `large`입니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/checkbox.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/checkbox.css`의 [선택자](../getting-started/styling.md#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `checked`, `unchecked`, `mixed`, `disabled`, `invalid` |
 | `control` | `checked`, `unchecked`, `mixed`, `disabled`, `invalid` |
-| `label` | 없음 |
-| `legend` | 없음 |
-| `help` | 없음 |
-| `error` | 없음 |
-
-```css
-[data-krds-component="checkbox"][data-krds-part="root"] { /* ... */ }
-```
+| `label` | — |
+| `legend` | — |
+| `help` | — |
+| `error` | — |
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_06_02.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/index.md)를 따릅니다.

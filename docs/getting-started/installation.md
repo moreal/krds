@@ -38,7 +38,7 @@ npm install /tmp/krds/contracts.tgz /tmp/krds/tokens.tgz /tmp/krds/styles.tgz /t
 
 ## CSS 가져오기 {#import-css}
 
-쓰는 컴포넌트마다 CSS 파일을 가져옵니다. 파일 이름은 컴포넌트 페이지 맨 위에 있습니다.
+쓰는 컴포넌트마다 CSS 파일을 가져옵니다. 파일 이름은 컴포넌트를 가져오는 경로의 마지막 부분과 같습니다. `button`에서 가져오면 `button.css`입니다.
 
 ```ts
 import '@unofficial-krds/styles/button.css';

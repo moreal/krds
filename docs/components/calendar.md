@@ -6,15 +6,11 @@ title: 'Calendar'
 
 **달력** — 달력에서 날짜나 기간을 고르게 합니다.
 
-`Calendar` · `@unofficial-krds/<프레임워크>/calendar` · CSS `@unofficial-krds/styles/calendar.css`
-
 ## 사용법 {#usage}
 
 - 달력에서 날짜 하나 또는 기간을 고르게 할 때 씁니다.
-- 위쪽의 연도와 월 목록으로 먼 날짜까지 바로 갈 수 있습니다. 연도 목록은 보고 있는 해의 앞뒤 100년 가운데 `min`과 `max` 안의 해를 보여 줍니다.
 - 입력 필드와 함께 날짜를 받고 폼으로 제출하려면 `DateInput`을 씁니다. `DateInput`이 이 달력을 팝업으로 엽니다.
 - 날짜를 눌러도 바로 값이 바뀌지 않습니다. 확인을 눌러야 적용되고, 취소를 누르면 고르던 내용이 원래 값으로 돌아갑니다.
-- 보이는 `label`이나 `aria-label`, `aria-labelledby` 중 하나로 달력의 이름을 반드시 줍니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
@@ -26,11 +22,7 @@ title: 'Calendar'
 
 ## 접근성 {#accessibility}
 
-- 요일 머리글이 있는 표로 제공되며, 날짜마다 버튼입니다. 요일 약어에는 전체 요일 이름이 함께 전달됩니다.
-- 연도와 월은 `연도 선택`, `월 선택`이라는 이름의 `combobox` 버튼과 `listbox` 목록입니다. 목록을 펼치면 지금 고른 항목으로 초점이 가고, 고르면 버튼으로 돌아옵니다. `min`과 `max`를 벗어난 달은 고를 수 없습니다.
-- 날짜 버튼의 이름은 '2024년 2월 29일 목요일'처럼 전체 날짜이고, 오늘, 선택됨, 선택할 수 없음, 다른 달, 시작일·종료일 같은 상태가 뒤에 붙습니다. 상태가 색만으로 전달되지 않습니다.
-- 고를 수 없는 날짜는 비활성 버튼이며, 방향키로 이동할 때 건너뜁니다.
-- 달을 넘기면 바뀐 달 제목을 화면 낭독기에 한 번 알립니다.
+- 보이는 `label`이나 `aria-label`, `aria-labelledby` 중 하나로 달력의 이름을 반드시 줍니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -65,37 +57,32 @@ title: 'Calendar'
 | `referenceDate` | `string` | `"2000-01-01"` | 선택된 날짜가 없을 때 처음 보여 줄 달을 정하는 날짜입니다. 이 날짜가 선택되지는 않습니다. |
 | `today` | `string` | — | 오늘 날짜입니다. 넘기면 그 날짜를 강조하고 오늘 버튼을 표시합니다. 오늘 버튼은 그 날짜로 이동할 뿐 선택하지는 않습니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/calendar.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/calendar.css`의 [선택자](../getting-started/styling.md#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
-| `root` | 없음 |
-| `header` | 없음 |
-| `heading` | 없음 |
+| `root` | — |
+| `header` | — |
+| `heading` | — |
 | `previous` | `disabled` |
 | `next` | `disabled` |
 | `switch` | `open` |
-| `select` | 없음 |
+| `select` | — |
 | `option` | `selected`, `disabled` |
-| `table` | 없음 |
-| `weekday` | 없음 |
-| `cell` | 없음 |
+| `table` | — |
+| `weekday` | — |
+| `cell` | — |
 | `day` | `today`, `selected`, `range-start`, `range-end`, `in-range`, `outside-month`, `disabled` |
-| `footer` | 없음 |
+| `footer` | — |
 | `today` | `disabled` |
 | `clear` | `disabled` |
 | `cancel` | `disabled` |
 | `confirm` | `disabled` |
 
-```css
-[data-krds-component="calendar"][data-krds-part="root"] { /* ... */ }
-```
-
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_04_03.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/index.md)를 따릅니다.

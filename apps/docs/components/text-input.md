@@ -6,14 +6,9 @@ title: 'Text input'
 
 **텍스트 입력 필드** — 한 줄의 글이나 값을 입력받습니다.
 
-`TextInput` · `@unofficial-krds/<프레임워크>/text-input` · CSS `@unofficial-krds/styles/text-input.css`
-
 ## 사용법 {#usage}
 
 - 이름, 전화번호처럼 한 줄로 끝나는 텍스트를 입력받을 때 씁니다.
-- 답을 예측할 수 없어 사용자가 자유롭게 입력해야 할 때도 씁니다.
-- 기본적으로 섹션 너비를 채우고, 우편번호처럼 길이를 예측할 수 있는 값은 그 길이에 맞춰 너비를 줄입니다. 작은 화면에서도 값이 잘리지 않아야 합니다.
-- 플레이스홀더는 입력을 시작하면 사라지므로 레이블이나 도움말 대신 쓰지 않습니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
@@ -22,11 +17,8 @@ title: 'Text input'
 
 ## 접근성 {#accessibility}
 
-- `label`이 입력과 연결되어 접근 가능한 이름이 되고, 레이블을 눌러도 입력에 초점이 갑니다.
-- `helpId`와 `errorId`로 넘긴 요소가 입력의 설명으로 연결됩니다. 도움말과 오류 메시지 요소는 직접 렌더링하고 같은 `id`를 붙입니다.
-- 오류와 성공 상태는 색만이 아니라 메시지 텍스트로도 전달합니다.
+- `helpId`와 `errorId`가 가리키는 요소는 직접 렌더링합니다.
 - 아이콘 버튼에는 기능을 설명하는 `label`을 반드시 줍니다.
-- 복사와 붙여넣기를 막지 않습니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -61,9 +53,7 @@ title: 'Text input'
 | `size` | `Size` | `"medium"` | 입력의 크기입니다. `small`, `medium`, `large` 중 하나입니다. |
 | `iconAction` | `{label: string; onAction: () => void}` | — | 입력 안에 아이콘 버튼을 추가합니다. `label`은 버튼의 접근 가능한 이름이고, `onAction`은 버튼을 누를 때 불립니다. 이 버튼은 폼을 제출하지 않으며 `disabled`이면 함께 비활성화됩니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
-
-표에 나온 타입입니다.
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
 
 ```ts
 export interface ValueChangeDetails<T> {
@@ -75,22 +65,17 @@ export type Size = 'small' | 'medium' | 'large';
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/text-input.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/text-input.css`의 [선택자](../getting-started/styling#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `invalid`, `success`, `disabled`, `readonly`, `focused` |
-| `label` | 없음 |
+| `label` | — |
 | `control` | `invalid`, `success`, `disabled`, `readonly`, `focused` |
-| `help` | 없음 |
-| `error` | 없음 |
+| `help` | — |
+| `error` | — |
 | `icon-action` | `disabled` |
-
-```css
-[data-krds-component="text-input"][data-krds-part="root"] { /* ... */ }
-```
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_09_03.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/)를 따릅니다.

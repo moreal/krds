@@ -6,23 +6,15 @@ title: 'Accessible multimedia'
 
 **접근 가능한 미디어** — 자막, 원고, 조작 버튼을 갖춘 영상·음성 재생기입니다.
 
-`AccessibleMedia` · `@unofficial-krds/<프레임워크>/accessible-media` · CSS `@unofficial-krds/styles/accessible-media.css`
-
 ## 사용법 {#usage}
 
 - 오디오나 비디오를 캡션, 원고, 화면 해설, 수어 같은 대체 정보와 함께 제공할 때 씁니다.
 - 미디어 종류에 맞는 대체 정보를 준비합니다. 오디오에는 캡션 또는 원고, 소리 없는 비디오에는 화면 해설 또는 설명적 원고, 소리와 화면이 함께 있는 멀티미디어에는 여러 대체 정보를 함께 제공합니다.
-- 여러 형식을 모두 준비하기 어렵다면 가장 많은 사용자가 쓸 수 있는 설명적 원고를 우선 제공합니다.
-- 대체 정보는 미디어가 전달하는 정보를 빠짐없이 담아야 하며, 미디어를 고치면 대체 정보도 함께 고칩니다.
 
 ## 접근성 {#accessibility}
 
-- 브라우저 기본 `audio`·`video` 요소와 컨트롤을 쓰므로 재생과 일시정지를 키보드로 조작할 수 있습니다.
-- 미디어에는 `title`이 이름으로, 원고가 설명으로 연결됩니다. 대체 정보 영역에도 제목을 넣은 이름이 붙어 어느 미디어의 대체 정보인지 화면 낭독기로 구분할 수 있습니다.
-- 캡션에는 번역 자막과 달리 누가 말하는지와 의미 있는 효과음을 포함하고, 소리가 나는 시점에 맞춰 동기화합니다.
-- 캡션이 화면의 중요한 요소를 가리지 않게 하고, 배경과 충분한 대비를 확보합니다.
-- 영상 안에서 정보를 전달하는 시각 요소는 배경과 4.5:1 이상의 명도 대비를 갖추게 제작합니다.
-- 모든 사용자가 꼭 확인해야 하는 정보를 미디어로 제공한다면 수어 제공을 검토합니다.
+- 캡션에는 대사뿐 아니라 말하는 사람과 의미 있는 효과음도 넣습니다.
+- 꼭 확인해야 하는 정보를 담은 미디어라면 수어 제공을 검토합니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -44,27 +36,22 @@ title: 'Accessible multimedia'
 | `controls` | `true` | `true` | 브라우저 기본 재생 컨트롤은 항상 표시됩니다. `true` 말고 다른 값은 줄 수 없습니다. |
 | `autoplay` | `false` | `false` | 미디어는 자동으로 재생되지 않습니다. `false` 말고 다른 값은 줄 수 없습니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/accessible-media.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/accessible-media.css`의 [선택자](../getting-started/styling.md#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `playing`, `paused`, `ended`, `error` |
 | `media` | `playing`, `paused`, `ended`, `error` |
-| `caption-track` | 없음 |
-| `alternatives` | 없음 |
-| `transcript` | 없음 |
-| `description` | 없음 |
-| `sign-language` | 없음 |
-
-```css
-[data-krds-component="accessible-media"][data-krds-part="root"] { /* ... */ }
-```
+| `caption-track` | — |
+| `alternatives` | — |
+| `transcript` | — |
+| `description` | — |
+| `sign-language` | — |
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_11_01.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/index.md)를 따릅니다.

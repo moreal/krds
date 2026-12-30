@@ -1,7 +1,6 @@
 /** Rounded corners and icon edges are rasterized with differences of a few levels, or in a few pixels, between identical runs. */
 const COLOR_TOLERANCE = 8;
 const STRAY_PIXELS = 8;
-const RETURN_BUTTON = '- button "문서로 돌아가기"';
 
 export function snapshotWithDialogsLast(snapshot) {
   const page = [], dialogs = [];
@@ -11,7 +10,7 @@ export function snapshotWithDialogsLast(snapshot) {
     if (dialogIndent !== null && indent <= dialogIndent) dialogIndent = null;
     if (dialogIndent === null && line.trimStart().startsWith('- dialog')) dialogIndent = indent;
     if (dialogIndent !== null) dialogs.push(line.slice(dialogIndent));
-    else if (!line.startsWith(RETURN_BUTTON)) page.push(line);
+    else page.push(line);
   }
   return [...page, ...dialogs].join('\n');
 }

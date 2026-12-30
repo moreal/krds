@@ -6,29 +6,19 @@ title: 'Pagination'
 
 **페이지네이션** — 여러 페이지로 나뉜 목록에서 페이지를 옮겨 다니게 합니다.
 
-`Pagination` · `@unofficial-krds/<프레임워크>/pagination` · CSS `@unofficial-krds/styles/pagination.css`
-
 ## 사용법 {#usage}
 
-- 긴 목록을 여러 화면으로 나누어 탐색하게 할 때 씁니다. 한 화면에 모두 보여 주면 목록 높이가 화면의 2배를 넘거나 항목이 20개를 넘을 때 검토합니다.
-- 목록 아래 가운데에 두고, 서비스 전체에서 같은 위치를 유지합니다. 한 화면에는 하나만 씁니다.
+- 긴 목록을 여러 화면으로 나누어 탐색하게 할 때 씁니다.
 - 페이지 수가 아주 많으면 번호를 직접 입력하는 `direct-page`를, 목록 아래에 항목을 이어 붙이려면 `load-more`를 씁니다.
-- 전체 페이지 수와 페이지당 항목 수는 화면 크기와 상관없이 같게 유지합니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
-- 항목이 적어 한 화면에 모두 보여 줄 수 있으면 쓰지 않습니다. 필요하면 필터나 조회 기능으로 목록 탐색을 돕습니다.
-- 목록을 주제나 범주로 나누려면 쓰지 않고, 별도 화면으로 구성해 `SideNavigation`으로 이동하게 합니다.
+- 항목이 적어 한 화면에 모두 보여 줄 수 있으면 쓰지 않습니다.
 - 스크롤하면 항목을 이어서 불러오는 무한 스크롤과 함께 쓰지 않습니다.
 
 ## 접근성 {#accessibility}
 
-- 전체를 이름이 있는 `nav` 영역으로 감싸고 번호를 목록으로 전달합니다.
-- 현재 페이지 번호는 링크가 아니며 `aria-current`로 현재 위치임을 알립니다. 색만으로 구분하지 않습니다.
-- 번호 링크는 화면에 숫자만 보이고, 화면 낭독기에는 '페이지 3'처럼, 마지막 번호는 '마지막 페이지, 12'처럼 읽힙니다.
-- 화면 너비와 상관없이 이전, 번호 목록, 다음, 페이지 입력란, 전체 페이지 수, 이동 버튼 순으로 읽습니다. 첫 페이지의 이전과 마지막 페이지의 다음은 비활성 상태로 남아 누를 수 없고 초점도 받지 않습니다.
-- 페이지 입력란에는 보이는 레이블이 있고, 범위를 벗어난 번호를 넣으면 이동하지 않고 오류 문구를 알려 줍니다.
-- 더 보기로 항목이 추가되면 `firstNewItemId`가 가리키는 첫 새 항목으로 스크롤하고 초점을 옮깁니다. 추가한 첫 항목에 그 `id`를 붙여 둡니다.
+- `load-more`에서는 새로 추가된 첫 항목에 `firstNewItemId`와 같은 `id`를 붙입니다. 초점이 그 항목으로 이동합니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -50,32 +40,27 @@ title: 'Pagination'
 | `variant` | `'number-links' \| 'direct-page' \| 'load-more'` | `"number-links"` | `number-links`는 번호 링크 목록, `direct-page`는 번호 링크 목록에 더해 페이지 번호 입력란과 이동 버튼, `load-more`는 더 보기 버튼을 보여 줍니다. |
 | `loadMore` | `{shown: number; total: number; pending: boolean; firstNewItemId?: string; onLoadMore: () => void}` | — | `load-more`에서 쓰는 설정입니다. `shown`과 `total`은 표시된 항목 수와 전체 항목 수, `pending`은 불러오는 중인지, `onLoadMore`는 버튼을 눌렀을 때 불리는 콜백, `firstNewItemId`는 새로 추가된 첫 항목의 `id`입니다. 데이터를 불러오고 이 값들을 갱신하는 일은 직접 처리합니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/pagination.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/pagination.css`의 [선택자](../getting-started/styling.md#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `current`, `disabled`, `pending`, `invalid` |
-| `list` | 없음 |
+| `list` | — |
 | `item` | `current` |
 | `link` | `current`, `disabled` |
 | `previous` | `disabled` |
 | `next` | `disabled` |
-| `ellipsis` | 없음 |
+| `ellipsis` | — |
 | `input` | `invalid` |
-| `total` | 없음 |
+| `total` | — |
 | `go` | `disabled` |
 | `load-more` | `pending`, `disabled` |
 | `count` | `pending` |
 
-```css
-[data-krds-component="pagination"][data-krds-part="root"] { /* ... */ }
-```
-
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_03_06.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/index.md)를 따릅니다.

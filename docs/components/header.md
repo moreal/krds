@@ -6,15 +6,10 @@ title: 'Header'
 
 **헤더** — 로고, 유틸리티 링크, 검색, 주 메뉴를 한데 모은 페이지 상단 영역입니다.
 
-`Header` · `@unofficial-krds/<프레임워크>/header` · CSS `@unofficial-krds/styles/header.css`
-
 ## 사용법 {#usage}
 
 - 모든 페이지 맨 위에서 서비스 로고, 유틸리티 링크, 검색, 메인 메뉴를 한곳에 제공할 때 씁니다.
-- 건너뛰기 링크(`SkipLink`)와 공식 배너(`Masthead`)를 헤더보다 먼저 두고, 헤더 안은 서비스 로고, 유틸리티 링크, 검색, 메인 메뉴 순서를 유지합니다.
-- 로고는 왼쪽 위, 유틸리티 링크는 오른쪽 위에 둡니다. 스타일 수정은 최소화하고 꼭 필요한 항목만 간결하게 넣습니다.
-- 유틸리티 링크가 다섯 개 이상이면 드롭다운으로 묶어 표시합니다.
-- 아이콘 버튼에는 텍스트 레이블을 함께 제공합니다. 검색이나 로그인처럼 누구나 이해하는 아이콘만 레이블을 생략할 수 있습니다.
+- 건너뛰기 링크(`SkipLink`)와 공식 배너(`Masthead`)를 헤더보다 먼저 둡니다.
 
 ## 알아 둘 점 {#notes}
 
@@ -22,11 +17,7 @@ title: 'Header'
 
 ## 접근성 {#accessibility}
 
-- `<header>` 요소로 배너 영역을 표시해 화면 낭독기가 헤더로 바로 이동할 수 있습니다.
-- 로고는 홈으로 가는 링크이므로 `home.logo.alt`에 서비스 이름을 넣고 '로고'라는 말은 넣지 않습니다.
-- 건너뛰기 링크는 헤더보다 앞, 문서의 가장 처음에 둡니다.
-- 유틸리티 드롭다운, 검색, 메뉴 열기 버튼은 모두 이름이 있는 버튼으로 표시합니다.
-- 언어 선택 드롭다운에는 국기 대신 언어 이름을 그 언어로 적습니다.
+- `home.logo.alt`에는 서비스 이름을 넣고 '로고'라는 말은 넣지 않습니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -55,9 +46,7 @@ title: 'Header'
 | `actionLayout` | `'vertical' \| 'horizontal'` | `"horizontal"` | 아이콘 버튼과 레이블의 배치입니다. `vertical`은 아이콘 아래에, `horizontal`은 아이콘 옆에 레이블을 둡니다. |
 | `sticky` | `boolean` | `false` | `true`면 스크롤해도 헤더를 화면 위쪽에 고정합니다. 공식 배너는 고정 영역에 넣지 않습니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
-
-표에 나온 타입입니다.
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 
 ```ts
 export interface OpenChangeDetails {
@@ -88,24 +77,19 @@ export interface NavigationItem {
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/header.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/header.css`의 [선택자](../getting-started/styling.md#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `expanded`, `collapsed`, `sticky` |
-| `identity` | 없음 |
-| `utilities` | 없음 |
+| `identity` | — |
+| `utilities` | — |
 | `utility-trigger` | `expanded`, `collapsed` |
-| `actions` | 없음 |
-| `search` | 없음 |
-| `navigation` | 없음 |
+| `actions` | — |
+| `search` | — |
+| `navigation` | — |
 | `mobile-trigger` | `expanded`, `collapsed` |
-
-```css
-[data-krds-component="header"][data-krds-part="root"] { /* ... */ }
-```
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_02_03.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/index.md)를 따릅니다.

@@ -6,7 +6,7 @@ Every component page presents its sections in the order the official KRDS compon
 
 ## Why
 
-Readers arrive from the official guide and move between the two. When both put the same kind of information in the same place, a reader finds the answer without learning a second layout, and a missing section is easy to notice.
+Readers arrive from the official guide and move between the two. When both put the same kind of information in the same place, a reader finds the answer without learning a second layout.
 
 ## Source
 
@@ -23,7 +23,7 @@ The official component pages already recorded in `upstream/krds/manifest.json` (
 | 코드 | 컴포넌트 토큰 | 스타일링 | `styling` |
 | | | 참고 | `references` |
 
-Our pages are a guide to using the library, so they do not repeat the official text. They keep its order and link to it.
+Our pages are a guide to using the library, so they do not repeat the official text. They keep its order and link to it. A page says only what a library user has to know or do: what a component handles by itself is left out, and a section with nothing to say is not shown.
 
 ## Scope
 
@@ -37,11 +37,12 @@ Run the check:
 node tools/yarn.mjs node principles/checks/component-docs-official-structure.mjs
 ```
 
-It reports a page whose level-two sections are out of the order above, a page missing `usage`, `accessibility`, `props` or `references`, a level-two section with an anchor that is not in the table, and a page without `when-not-to-use` whose saved official page has "사용하기 적합하지 않은 경우".
+It reports a page whose level-two sections are out of the order above, a page missing `usage`, `props` or `references`, a level-two section with an anchor that is not in the table, and a page without `when-not-to-use` whose saved official page has "사용하기 적합하지 않은 경우".
 
 A reviewer still has to decide:
 
 - What `when-not-to-use` says agrees with the official section and is written in our own words.
+- `accessibility` lists what the library user has to do. A page without it is right only when the component handles all of it.
 - A component the reader operates has a `keyboard` section. One that only displays content does not need it.
 - `references` links to the component's official page.
 

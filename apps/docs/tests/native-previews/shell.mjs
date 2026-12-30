@@ -52,9 +52,8 @@ export async function shellProof({ browser, browserName, origin, framework, regi
       await page.setViewportSize({ width: 1280, height: 720 });
       await page.goto(`${origin}/krds/components/${component}.html?framework=${framework}`); await ready(page);
       assert.equal(await page.locator('.native-demo iframe').count(), 1);
-      const iframe = page.frameLocator('.native-demo iframe');
       const mounted = await (await page.locator('.native-demo iframe').elementHandle()).contentFrame();
-      await mounted.waitForSelector('[data-preview-return]');
+      await mounted.waitForSelector('[data-preview-ready]', { state: 'attached' });
       await exercise(mounted, component);
       await page.waitForFunction(() => { const frame = document.querySelector('.native-demo iframe'); const inner = frame?.contentDocument?.documentElement; return !!inner && parseFloat(frame.style.height) >= Math.min(1200, inner.scrollHeight); });
       await page.locator('.native-demo-frame').screenshot({ path: resolve(dir, `${component}-changed.png`) });
@@ -69,9 +68,9 @@ export async function shellProof({ browser, browserName, origin, framework, regi
       const old = currentSrc, oldToken = tokenOf(); await page.getByRole('button', { name: '초기화', exact: true }).click();
       await page.waitForFunction(previous => document.querySelector('.native-demo iframe')?.getAttribute('src') !== previous, old); await ready(page);
       currentSrc = await page.locator('.native-demo iframe').getAttribute('src'); assert.notEqual(currentSrc, old);
-      await page.waitForFunction(() => !!document.querySelector('.native-demo iframe')?.contentDocument?.querySelector('[data-preview-return]'));
+      await page.waitForFunction(() => !!document.querySelector('.native-demo iframe')?.contentDocument?.querySelector('[data-preview-ready]'));
       await send('size', 1111, oldToken); await page.waitForTimeout(50); assert.notEqual(await page.locator('.native-demo iframe').evaluate(node => node.style.height), '1111px');
-      await iframe.getByRole('button', { name: '문서로 돌아가기' }).click(); await page.waitForFunction(() => document.activeElement?.classList.contains('native-demo-exit'));
+      await page.getByRole('button', { name: '미리보기 건너뛰기' }).press('Enter'); await page.waitForFunction(() => document.activeElement === document.querySelector('.native-demo').nextElementSibling);
       const code = await page.locator('.native-demo pre code').first().textContent();
       const view = name => page.locator('.native-demo').getByRole('tab', { name, exact: true }).click();
       await view('코드');

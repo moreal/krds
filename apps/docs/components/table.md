@@ -6,28 +6,19 @@ title: 'Table'
 
 **표** — 행과 열로 정리한 데이터를 비교하기 쉽게 보여 줍니다.
 
-`Table` · `@unofficial-krds/<프레임워크>/table` · CSS `@unofficial-krds/styles/table.css`
-
 ## 사용법 {#usage}
 
 - 통계 데이터나 게시물 목록처럼 행과 열로 정리되는 데이터를 비교해 볼 수 있게 할 때 씁니다.
-- 열 수를 최소로 줄이고, 데이터가 잘리지 않는 넓이의 영역에 둡니다. 모달이나 아코디언처럼 좁은 영역은 피합니다.
-- 셀 텍스트는 가능하면 3줄을 넘지 않게 합니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
-- 요소를 격자로 배치하려는 목적으로는 쓰지 않습니다. CSS 그리드나 플렉스 박스로 배치합니다.
-- 목록이나 제목과 문단이 더 어울리는 내용, 셀 안의 정보가 복잡하거나 계층을 이루는 데이터에는 쓰지 않습니다. 구조가 일정하지 않은 데이터에는 카드 같은 유연한 레이아웃을 씁니다.
-- 데이터 사이의 복잡한 관계를 보여 주려면 막대그래프 같은 차트나 인포그래픽을 검토합니다.
+- 요소를 격자로 배치하려는 목적으로는 쓰지 않습니다.
 - 항목 선택이나 항목별 동작처럼 복잡한 상호작용이 필요하면 `StructuredList`를 씁니다.
 
 ## 접근성 {#accessibility}
 
-- 실제 `<table>`로 표시하고 `caption`, 열 헤더, 행 헤더를 연결하므로 화면 낭독기가 셀을 헤더와 함께 읽습니다.
-- 정렬된 열 헤더에는 `aria-sort`로 현재 정렬 방향을 전달합니다.
-- `caption`은 헤더 문구를 대신하는 것이 아닙니다. 헤더 `label`은 그대로 두고, `caption`에는 표의 목적과 헤더 구성을 풀어 적습니다.
-- 행마다 그 행을 대표하는 열이 있으면 `rowHeaderColumnId`로 지정합니다. 자동으로 정해지지 않습니다.
-- 표가 가로로 넘치면 스크롤 영역에 이름이 붙고 키보드 초점을 받습니다. 표 아래에 '표 왼쪽으로 이동', '표 오른쪽으로 이동' 버튼도 생겨 끌지 않고도 스크롤할 수 있습니다.
+- `caption`에는 표의 목적과 헤더 구성을 풀어 적습니다. 헤더 `label`을 대신하지 않습니다.
+- 행을 대표하는 열이 있으면 `rowHeaderColumnId`로 지정합니다. 자동으로 정해지지 않습니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -48,9 +39,7 @@ title: 'Table'
 | `sort` | `{columnId: string; direction: 'ascending' \| 'descending'}` | — | 현재 정렬 기준 열과 방향입니다. 해당 열 헤더에 정렬 방향을 표시합니다. 생략하면 어느 열도 정렬된 상태로 표시하지 않습니다. 정렬을 제공한다면 처음에는 첫 번째 열을 기준으로 정렬해 둡니다. |
 | `onSortChange` | `(detail: {columnId: string; direction: 'ascending' \| 'descending'}) => void` | — | 사용자가 열 헤더의 정렬 버튼을 누르면 불리고, 요청한 `columnId`와 `direction`을 받습니다. 지금 오름차순으로 정렬된 열을 누르면 `descending`을, 그 밖에는 `ascending`을 요청합니다. 넘기지 않으면 정렬 버튼이 생기지 않습니다. 여기서 `rows`를 다시 정렬하고 `sort`를 갱신합니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
-
-표에 나온 타입입니다.
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
 
 ```ts
 export interface TableColumn {
@@ -63,27 +52,22 @@ export interface TableColumn {
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/table.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/table.css`의 [선택자](../getting-started/styling#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `ascending`, `descending`, `overflow` |
-| `caption` | 없음 |
-| `head` | 없음 |
-| `body` | 없음 |
-| `row` | 없음 |
+| `caption` | — |
+| `head` | — |
+| `body` | — |
+| `row` | — |
 | `header-cell` | `ascending`, `descending` |
-| `cell` | 없음 |
+| `cell` | — |
 | `sort-trigger` | `ascending`, `descending` |
 | `scroll-region` | `overflow` |
 | `scroll-previous` | `overflow` |
 | `scroll-next` | `overflow` |
 
-```css
-[data-krds-component="table"][data-krds-part="root"] { /* ... */ }
-```
-
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_04_11.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/)를 따릅니다.

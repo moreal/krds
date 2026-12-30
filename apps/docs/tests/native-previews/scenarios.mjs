@@ -28,8 +28,8 @@ export async function exercise(p, id, hooks = {}) {
   const keyboard = page.keyboard;
   const changed = async () => { await hooks.changed?.(); };
   const body = p.locator('body');
-  const example = sel => p.locator(sel).and(p.locator(':not([data-preview-return])'));
-  const button = (name, exact = false) => p.getByRole('button', { name, exact }).and(p.locator(':not([data-preview-return])')).first();
+  const example = sel => p.locator(sel);
+  const button = (name, exact = false) => p.getByRole('button', { name, exact }).first();
   const part = (component, name) => p.locator(`[data-krds-component="${component}"][data-krds-part="${name}"]`);
   const tabKey = page.context().browser()?.browserType().name() === 'webkit' ? 'Alt+Tab' : 'Tab';
   const focusFrame = async () => { if (p.frameElement) await (await p.frameElement()).focus(); await p.evaluate(() => { document.activeElement?.blur?.(); document.body.tabIndex = -1; document.body.focus(); document.body.removeAttribute('tabindex'); }); };
@@ -99,7 +99,7 @@ export async function exercise(p, id, hooks = {}) {
       const inc = part(id, 'increment').or(button(/늘리기|증가|\+/)).first();
       await expectChange(() => inc.click(), 'increment'); await changed(); break;
     }
-    case 'disclosure': { const c = await pin('[aria-expanded="false"]:not([data-preview-return])', 'button'); await c.focus(); await keyboard.press('Enter'); await expect(c).toHaveAttribute('aria-expanded', 'true'); await changed(); break; }
+    case 'disclosure': { const c = await pin('[aria-expanded="false"]', 'button'); await c.focus(); await keyboard.press('Enter'); await expect(c).toHaveAttribute('aria-expanded', 'true'); await changed(); break; }
     case 'fab': { const b = p.locator('[data-krds-component="fab"]').getByRole('button').or(p.locator('button[data-krds-component="fab"]')).or(button(/새 신청/)).first(); await b.focus(); await expect(b).toBeFocused(); await expectChange(() => keyboard.press('Enter'), 'FAB keyboard activation'); await changed(); break; }
     case 'tag': {
       const t = p.locator('[data-krds-component="tag"] button[aria-pressed], [data-krds-component="tag"] button').first();
@@ -196,7 +196,7 @@ export async function exercise(p, id, hooks = {}) {
       const order = await header.evaluate(h => {
         const D = window.__krdsDeep;
         const skip = D.all('a[href]').find(a => /본문/.test(D.text(a)));
-        const links = D.all('a[href], button', h).filter(n => !n.closest('[data-preview-return]'));
+        const links = D.all('a[href], button', h);
         const nav = D.all('nav', h)[0]; const identity = links[0];
         // Flat-tree (composed) order: compareDocumentPosition is undefined across shadow trees, so index a walk that enters shadow roots in place.
         const order = new Map(); let i = 0; const walk = n => { order.set(n, i++); if (n.shadowRoot) n.shadowRoot.childNodes.forEach(walk); n.childNodes.forEach(walk); }; walk(document.documentElement);
@@ -228,7 +228,7 @@ export async function exercise(p, id, hooks = {}) {
     case 'favicon': {
       const icons = p.locator('head link[rel=icon]'); assert.equal(await icons.count(), 2);
       for (const href of await icons.evaluateAll(es => es.map(e => e.href))) assert.ok(href.startsWith('data:') || (await page.request.get(href)).ok(), `favicon ${href}`);
-      assert.ok((await deepText(p)).replace('문서로 돌아가기', '').trim().length > 10, 'favicon visible explanation'); break;
+      assert.ok((await deepText(p)).trim().length > 10, 'favicon visible explanation'); break;
     }
     case 'image': {
       const state = hooks.acceptance?.initialState ?? {};

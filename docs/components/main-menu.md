@@ -6,23 +6,11 @@ title: 'Main menu'
 
 **메인 메뉴** — 서비스의 주요 메뉴를 펼쳐 보여 주는 전역 탐색입니다.
 
-`MainMenu` · `@unofficial-krds/<프레임워크>/main-menu` · CSS `@unofficial-krds/styles/main-menu.css`
-
 ## 사용법 {#usage}
 
 - 사이트의 주요 영역을 탐색하는 최상위 메뉴로 씁니다. 보통 `Header` 안에 둡니다.
-- 메뉴는 서비스의 정보 구조를 반영해 최대 3단계까지 구성하고, 꼭 필요한 링크만 넣습니다.
-- 자주 쓰고 중요한 메뉴일수록 왼쪽에 둡니다. 레이블은 전문 용어 대신 이해하기 쉬운 말로 씁니다.
 - 레이블만으로 내용을 알기 어려운 메뉴에는 `description`으로 설명을 덧붙입니다.
 - 하위 메뉴는 마우스를 올리는 것만으로 열리지 않습니다. 눌러서 엽니다.
-
-## 접근성 {#accessibility}
-
-- `<nav>` 영역에 `label`을 이름으로 붙이고, 제목과 중첩 목록으로 메뉴 계층을 전달합니다.
-- 하위 메뉴를 여는 버튼은 `aria-expanded`로 펼침 상태를 알립니다.
-- 현재 페이지 링크에는 `aria-current="page"`를, 현재 페이지를 아래에 둔 상위 항목의 버튼에는 `aria-current="true"`를 붙여 현재 위치를 화면 낭독기에도 전달합니다.
-- 접힌 하위 메뉴는 초점 순서와 화면 낭독기에서 모두 빠집니다.
-- 펼친 하위 메뉴에는 어떤 메뉴의 하위 목록인지 알 수 있도록 제목을 함께 표시합니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -51,9 +39,7 @@ title: 'Main menu'
 | `query` | `string` | `""` | 메뉴 검색창에 채울 검색어입니다. 메뉴가 복잡해 메뉴 검색을 제공할 때 `onQueryChange`와 함께 씁니다. |
 | `onQueryChange` | `(detail: ValueChangeDetails<string>) => void` | — | 넘기면 메뉴 검색창을 표시하고, 사용자가 검색어를 바꿀 때 불립니다. 새 검색어를 `{value}`로 받습니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
-
-표에 나온 타입입니다.
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 
 ```ts
 export interface NavigationItem {
@@ -75,31 +61,26 @@ export interface ValueChangeDetails<T> {
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/main-menu.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/main-menu.css`의 [선택자](../getting-started/styling.md#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `expanded`, `collapsed`, `current`, `mobile-open` |
-| `list` | 없음 |
+| `list` | — |
 | `item` | `current`, `expanded`, `collapsed` |
 | `trigger` | `expanded`, `collapsed`, `current` |
 | `link` | `current` |
-| `indicator` | 없음 |
+| `indicator` | — |
 | `submenu` | `expanded`, `collapsed` |
-| `submenu-title` | 없음 |
-| `description` | 없음 |
-| `utilities` | 없음 |
+| `submenu-title` | — |
+| `description` | — |
+| `utilities` | — |
 | `mobile-trigger` | `expanded`, `collapsed` |
 | `mobile-content` | `mobile-open` |
-| `back` | 없음 |
-| `close` | 없음 |
-| `search` | 없음 |
-
-```css
-[data-krds-component="main-menu"][data-krds-part="root"] { /* ... */ }
-```
+| `back` | — |
+| `close` | — |
+| `search` | — |
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_03_02.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/index.md)를 따릅니다.

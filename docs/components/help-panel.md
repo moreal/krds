@@ -6,14 +6,9 @@ title: 'Help panel'
 
 **도움 패널** — 작업 화면을 벗어나지 않고 옆 패널에서 자세한 도움말을 읽게 합니다.
 
-`HelpPanel` · `@unofficial-krds/<프레임워크>/help-panel` · CSS `@unofficial-krds/styles/help-panel.css`
-
 ## 사용법 {#usage}
 
-- 입력 항목이나 섹션에 대한 자세한 도움말을 본문 옆 패널에서 보여 줄 때 씁니다. 도움말 아이콘 버튼은 설명할 항목이나 레이블 바로 옆에 둡니다.
-- 작업에 꼭 필요한 정보는 본문에 적습니다. 패널은 사용자가 발견하지 못할 수 있으므로 알면 도움이 되는 정보만 담습니다.
-- 주제의 제목은 아이콘 버튼 옆의 섹션 제목이나 레이블과 같게 쓰고, 내용은 스크롤 없이 훑어볼 수 있을 만큼 간결하게 씁니다.
-- 패널 열기 버튼과 패널은 본문 바로 다음에 둡니다.
+- 입력 항목이나 섹션에 대한 자세한 도움말을 본문 옆 패널에서 보여 줄 때 씁니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
@@ -22,11 +17,7 @@ title: 'Help panel'
 
 ## 접근성 {#accessibility}
 
-- 패널이 열리면 초점이 패널 자체로 이동하고, 닫히면 패널 열기 버튼으로 돌아갑니다.
 - 도움말 버튼의 이름은 주제의 `title`로 만들어집니다. '건축물 대장 유형'처럼 무엇에 대한 도움말인지 드러나고 서로 겹치지 않는 제목을 씁니다.
-- 아이콘과 인접한 배경의 명도 대비를 3:1 이상으로 유지합니다.
-- 아이콘 버튼의 크기는 44×44px 이상을 권장합니다. 문장 끝에 놓인 아이콘은 예외입니다.
-- 관련 링크는 항상 새 창으로 열리고, 레이블 뒤에 '(새 창 열림)'을 붙여 미리 알립니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -50,9 +41,7 @@ title: 'Help panel'
 | `mode` | `'help' \| 'tutorial'` | — | 따라하기 패널과 함께 쓸 때 어느 쪽을 보여 줄지 정합니다. `help` 또는 `tutorial`입니다. |
 | `fallbackFocusId` | `string` | — | 패널을 닫을 때 패널 열기 버튼으로 초점을 돌릴 수 없으면 대신 초점을 받을 요소의 `id`입니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
-
-표에 나온 타입입니다.
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 
 ```ts
 export interface OpenChangeDetails {
@@ -77,25 +66,20 @@ export interface LinkData {
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/help-panel.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/help-panel.css`의 [선택자](../getting-started/styling.md#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `open`, `closed`, `active-topic`, `modal` |
 | `opener` | `open`, `closed` |
 | `topic-trigger` | `active-topic` |
-| `header` | 없음 |
+| `header` | — |
 | `tabs` | `active-topic` |
-| `close` | 없음 |
-| `title` | 없음 |
+| `close` | — |
+| `title` | — |
 | `body` | `active-topic` |
 | `related` | `active-topic` |
-
-```css
-[data-krds-component="help-panel"][data-krds-part="root"] { /* ... */ }
-```
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_08_01.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/index.md)를 따릅니다.

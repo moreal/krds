@@ -6,31 +6,19 @@ title: 'Side navigation'
 
 **사이드 메뉴** — 같은 묶음 안의 하위 페이지를 옆에서 오갈 수 있게 합니다.
 
-`SideNavigation` · `@unofficial-krds/<프레임워크>/side-navigation` · CSS `@unofficial-krds/styles/side-navigation.css`
-
 ## 사용법 {#usage}
 
 - 메인 메뉴에서 고른 메뉴 아래에 화면이 많아, 본문 옆에서 세로 목록으로 훑어보고 이동하게 할 때 씁니다.
-- 한 번에 두 수준까지만 보여 줍니다. 더 깊은 메뉴는 항목을 눌러 그 아래 목록으로 들어가며, 이때 헤더에 상위 메뉴 이름과 돌아가는 버튼이 나타납니다.
-- `currentId`로 현재 화면의 항목을 표시합니다. 처음에는 현재 항목이 속한 가지가 펼쳐진 상태로 보입니다.
+- `currentId`로 현재 화면의 항목을 표시합니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
-- 화면 수가 5개 미만인 작은 서비스에는 쓰지 않습니다. `MainMenu`나 다른 보조 탐색 수단으로 충분합니다.
-- 계층이 2수준 이내이고 항목이 적다면 쓰지 않고, 2수준까지 펼쳐지는 `MainMenu`로 탐색하게 합니다.
-- 본문 영역이 넓어야 하는 화면에는 쓰지 않습니다. 깊은 수준까지 펼쳐지는 `MainMenu`로 하위 화면을 탐색하게 합니다.
+- 화면 수가 5개 미만인 작은 서비스에는 쓰지 않습니다.
+- 본문 영역이 넓어야 하는 화면에는 쓰지 않습니다.
 
 ## 알아 둘 점 {#notes}
 
 - 좁은 화면에서도 스스로 숨지 않습니다. 직접 숨기려면 같은 경로를 탐색할 다른 수단을 제공합니다.
-
-## 접근성 {#accessibility}
-
-- 전체를 이름이 있는 `nav` 영역으로 감싸고, 중첩된 목록으로 메뉴의 계층을 전달합니다.
-- 현재 화면의 링크는 `aria-current="page"`로, 펼침 버튼은 `aria-expanded`로 상태를 알립니다. 버튼 이름에는 메뉴 이름과 “펼치기” 또는 “접기”가 들어갑니다.
-- 접힌 하위 메뉴의 링크는 키보드와 화면 낭독기 모두 닿지 않습니다.
-- 초점이 있는 하위 메뉴를 접으면 초점은 그 가지의 펼침 버튼으로 돌아갑니다.
-- 수준이 다른 링크는 들여쓰기나 배경으로 분명히 구분합니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -52,9 +40,7 @@ title: 'Side navigation'
 | `title` | `string` | — | 메뉴 위에 보여 줄 제목입니다. 내비게이션 영역의 이름으로도 쓰이며, 주지 않으면 이름은 “사이드 메뉴”입니다. |
 | `parentLink` | `LinkData` | — | 헤더에 두는 상위 메뉴로 가는 링크입니다. `label`과 `href`를 가집니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
-
-표에 나온 타입입니다.
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 
 ```ts
 export interface NavigationItem {
@@ -76,25 +62,20 @@ export interface LinkData {
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/side-navigation.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/side-navigation.css`의 [선택자](../getting-started/styling.md#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `current`, `expanded`, `collapsed` |
-| `header` | 없음 |
-| `parent-link` | 없음 |
-| `list` | 없음 |
+| `header` | — |
+| `parent-link` | — |
+| `list` | — |
 | `item` | `current`, `expanded`, `collapsed` |
 | `link` | `current` |
 | `trigger` | `expanded`, `collapsed` |
 | `submenu` | `expanded`, `collapsed` |
-| `indicator` | 없음 |
-
-```css
-[data-krds-component="side-navigation"][data-krds-part="root"] { /* ... */ }
-```
+| `indicator` | — |
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_03_04.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/index.md)를 따릅니다.
