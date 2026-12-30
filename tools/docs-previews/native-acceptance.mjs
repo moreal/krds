@@ -15,15 +15,15 @@ const MISSING_IMAGE = 'local-assets/intentional-missing-image.svg';
 /** Chromium keeps a frame from taking focus until the reader uses it, so a sheet that starts open logs this. */
 const FOCUS_POLICY = /focus-without-user-activation/;
 const UNKNOWN_EXAMPLES = [['splash-screen', 'default'], ['unknown', 'default'], ['button', 'unknown']];
-const VIEWPORT = { width: 1100, height: 900 };
+const VIEWPORT = { width: 1100, height: 900 }, FRAME_HEIGHT = VIEWPORT.height - 40;
 const contentTypes = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.wav': 'audio/wav' };
 
-const parentHtml = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>예제 미리보기</title><style>body{margin:0}iframe{display:block;border:0;width:${VIEWPORT.width}px;height:${VIEWPORT.height - 40}px}</style></head><body>
-<iframe title="예제" sandbox="${SANDBOX}"></iframe><p id="exit" tabindex="-1">예제 다음</p><script>
+const parentHtml = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>예제 미리보기</title><style>body{margin:0}iframe{display:block;border:0;width:${VIEWPORT.width}px;height:${FRAME_HEIGHT}px}</style></head><body>
+<iframe title="예제" sandbox="${SANDBOX}"></iframe><script>
 const frame=document.querySelector('iframe'),src=new URL(new URLSearchParams(location.search).get('src'),location.origin);window.messages=[];
 addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==frame.contentWindow)return;const message=event.data;messages.push(message);
-if(message.type==='ready')frame.contentWindow.postMessage({...message,type:'init',presentation:{colorMode:'light',reducedMotion:false}},location.origin);
-if(message.type==='return-focus')document.getElementById('exit').focus();});
+if(message.type==='size')frame.style.height=Math.max(${FRAME_HEIGHT},message.height)+'px';
+if(message.type==='ready')frame.contentWindow.postMessage({...message,type:'init',presentation:{colorMode:'light',reducedMotion:false}},location.origin);});
 frame.src=src.href;</script></body></html>`;
 
 async function serve(artifact, base) {
@@ -95,7 +95,7 @@ export async function runAcceptance({ framework, only = [], prepare, inspect = (
     await page.goto(`${server.origin}${PARENT_PATH}?src=${encodeURIComponent(`${entryPath(componentId)}?${query}`)}`);
     const frame = await (await page.locator('iframe').elementHandle()).contentFrame();
     const view = frameView(page, frame), messages = () => page.evaluate(() => window.messages);
-    await expect(view.locator('[data-preview-return]')).toBeVisible();
+    await expect(view.locator('[data-preview-ready]')).toBeAttached();
     await expect.poll(async () => (await messages()).filter(message => message.type === 'size').some(message => message.height > 0)).toBe(true);
     for (const message of await messages()) assert.deepEqual({ ...identity, ...message }, message, 'every message carries the preview identity');
     assert.deepEqual((await messages()).filter(message => message.type === 'error'), []);
@@ -124,8 +124,6 @@ export async function runAcceptance({ framework, only = [], prepare, inspect = (
       await inspect({ componentId, page: view, action, reload: async () => { view = await open(page, componentId); return view; } });
       view = await open(page, componentId);
       assert.deepEqual(await readState(view), initial, 'a reload restores the first state');
-      await view.locator('[data-preview-return]').evaluate(element => element.click());
-      await expect(page.locator('#exit')).toBeFocused();
       assert.deepEqual(problems, []);
       results.push({ componentId, acceptanceId, status: 'passed' });
     } catch (error) {

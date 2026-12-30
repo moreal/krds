@@ -6,12 +6,9 @@ title: 'Button'
 
 **버튼** — 제출, 저장, 취소 같은 동작을 실행합니다.
 
-`Button` · `@unofficial-krds/<프레임워크>/button` · CSS `@unofficial-krds/styles/button.css`
-
 ## 사용법 {#usage}
 
 - 제출, 저장, 열기처럼 사용자가 동작을 실행하게 할 때 씁니다.
-- 아이콘만 있는 버튼에는 `aria-label`로 기능을 설명하는 이름을 붙입니다.
 - 데이터를 제출하는 버튼은 요청이 진행되는 동안 `disabled`로 바꿔 여러 번 눌리지 않게 합니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
@@ -24,10 +21,8 @@ title: 'Button'
 
 ## 접근성 {#accessibility}
 
-- 실제 `button` 요소로 제공되어 키보드 조작과 초점 표시를 브라우저 기본 동작 그대로 씁니다.
 - 레이블 텍스트, `aria-label`, `aria-labelledby` 중 하나로 접근 가능한 이름을 반드시 줍니다. 이름이 없으면 오류가 납니다.
-- `icon`에 넣은 아이콘은 이름에 포함되지 않으므로, 레이블과 같은 뜻을 되풀이하는 장식으로만 씁니다.
-- 초점 표시가 주변 요소에 가려지지 않게 배치합니다.
+- `icon`은 이름에 포함되지 않습니다. 뜻은 레이블로 전달합니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -48,23 +43,18 @@ title: 'Button'
 | `children` | `JSX.Element` | — | 버튼의 레이블입니다. 이 내용이 버튼의 접근 가능한 이름이 됩니다. |
 | `onClick` | `JSX.EventHandlerUnion<HTMLButtonElement, MouseEvent>` | — | 버튼을 클릭하거나 `Enter`, `Space`로 실행할 때 한 번 불립니다. 브라우저의 클릭 이벤트를 받습니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/button.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/button.css`의 [선택자](../getting-started/styling.md#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `disabled` |
-| `label` | 없음 |
-| `icon` | 없음 |
-
-```css
-[data-krds-component="button"][data-krds-part="root"] { /* ... */ }
-```
+| `label` | — |
+| `icon` | — |
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_05_02.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/index.md)를 따릅니다.

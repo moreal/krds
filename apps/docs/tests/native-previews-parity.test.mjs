@@ -10,10 +10,6 @@ test('a dialog is read last, wherever a framework renders it', () => {
   assert.equal(snapshotWithDialogsLast(inline), snapshotWithDialogsLast(atTheEnd));
 });
 
-test('the return button is not part of the example', () => {
-  assert.equal(snapshotWithDialogsLast('- status: 완료\n- button "문서로 돌아가기"'), '- status: 완료');
-});
-
 test('the first differing line is named', () => {
   assert.equal(firstDifference('- a\n- b', '- a\n- c'), 'line 2: expected "- b", got "- c"');
   assert.equal(firstDifference('- a', '- a\n- b'), 'line 2: expected "(nothing)", got "- b"');

@@ -6,28 +6,19 @@ title: 'Radio button'
 
 **라디오 버튼** — 여러 선택지 가운데 하나만 고르게 합니다.
 
-`RadioGroup` · `@unofficial-krds/<프레임워크>/radio-group` · CSS `@unofficial-krds/styles/radio-group.css`
-
 ## 사용법 {#usage}
 
-- 여러 선택지 가운데 하나만 고르게 할 때 씁니다. 선택지를 서로 비교해야 하는 설문 문항 같은 곳에 알맞습니다.
-- 선택지는 세로로 배치하고, 특별한 이유가 없으면 가나다순으로 정렬합니다.
-- 정확한 선택이 중요한 항목은 미리 선택해 두지 않습니다.
+- 여러 선택지 가운데 하나만 고르게 할 때 씁니다.
 - 한 번 고르면 선택을 취소할 수 없으므로, 필수가 아닌 항목에는 “해당 없음”이나 “잘 모름” 같은 선택지를 `options`에 직접 넣습니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
 - 여러 개를 고를 수 있어야 하면 `Checkbox`를 씁니다.
 - 선택지가 7개를 넘고 사용자에게 익숙한 목록이면 `NativeSelect`나 콤보 상자를 먼저 검토합니다.
-- 모바일에서는 선택지를 보려고 화면 전체를 스크롤하게 되므로 `NativeSelect`나 콤보 상자를 먼저 검토합니다.
 
 ## 접근성 {#accessibility}
 
-- `fieldset`과 `legend`로 그룹과 그룹 레이블의 관계를 전달하고, 실제 `input[type=radio]`를 씁니다.
-- 각 선택지의 레이블을 눌러도 선택됩니다. 레이블은 무엇을 고르는지 분명하게 씁니다.
-- `helpId`와 `errorId`가 가리키는 문구를 그룹의 설명으로 연결합니다. 해당 `id`를 가진 요소는 직접 화면에 둡니다.
-- 선택 상태는 색만으로 구분하지 않으며, 라디오 버튼과 배경의 명도 대비를 3:1 이상으로 유지합니다.
-- 가로로 배치할 때는 선택지 사이 간격을 버튼과 레이블 사이 간격보다 넓게 둡니다.
+- `helpId`와 `errorId`가 가리키는 요소는 직접 렌더링합니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -57,9 +48,7 @@ title: 'Radio button'
 | `size` | `'medium' \| 'large'` | `"medium"` | 라디오 버튼과 레이블의 크기입니다. `medium` 또는 `large`입니다. |
 | `appearance` | `'default' \| 'chip'` | `"default"` | `chip`으로 두면 선택지를 칩 모양으로 표시합니다. 동작은 일반 라디오 버튼과 같습니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
-
-표에 나온 타입입니다.
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
 
 ```ts
 export interface ValueChangeDetails<T> {
@@ -73,23 +62,18 @@ export interface RadioGroupOption extends SelectOption {
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/radio-group.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/radio-group.css`의 [선택자](../getting-started/styling#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `checked`, `unchecked`, `disabled`, `invalid` |
-| `legend` | 없음 |
+| `legend` | — |
 | `item` | `checked`, `unchecked`, `disabled`, `invalid` |
 | `control` | `checked`, `unchecked`, `disabled`, `invalid` |
-| `label` | 없음 |
-| `help` | 없음 |
-| `error` | 없음 |
-
-```css
-[data-krds-component="radio-group"][data-krds-part="root"] { /* ... */ }
-```
+| `label` | — |
+| `help` | — |
+| `error` | — |
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_06_01.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/)를 따릅니다.

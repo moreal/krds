@@ -6,14 +6,9 @@ title: 'Tutorial panel'
 
 **따라하기 패널** — 작업을 단계별로 따라 할 수 있게 옆 패널에서 안내합니다.
 
-`TutorialPanel` · `@unofficial-krds/<프레임워크>/tutorial-panel` · CSS `@unofficial-krds/styles/tutorial-panel.css`
-
 ## 사용법 {#usage}
 
 - 여러 세부 단계를 거치거나 복잡한 입력이 필요한 과업을, 화면을 따라가며 단계별로 안내할 때 씁니다.
-- 열기 버튼과 패널은 본문 바로 다음에 둡니다.
-- 사용자가 스크롤하지 않고 훑어볼 수 있도록 내용을 간결하게 씁니다. 패널 안의 링크는 새 창으로 엽니다.
-- 사용자가 그만 따라하기 버튼을 누르기 전에는 따라하기를 끝내거나 내용을 바꾸지 않습니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
@@ -21,9 +16,6 @@ title: 'Tutorial panel'
 
 ## 접근성 {#accessibility}
 
-- 패널이 열리면 초점이 패널 자체로 이동하고, 닫으면 열기 버튼으로 돌아갑니다.
-- 따라하기를 중단하면 초점이 시작 버튼(`startActionId`)으로 돌아갑니다. 시작 버튼을 쓸 수 없으면 `fallbackFocusId`, 그다음 패널 열기 버튼 순으로 대신합니다.
-- 좁은 화면에서 모달로 열렸을 때는 초점이 모달 안에 머뭅니다. 중단한 뒤에도 모달이 열려 있으면 초점은 모달 밖으로 나가지 않습니다.
 - 세부 단계의 제목은 화면에 표시되는 코치마크의 제목과 같게 씁니다.
 
 ## 키보드 조작 {#keyboard}
@@ -57,9 +49,7 @@ title: 'Tutorial panel'
 | `startActionId` **필수** | `string` | — | 따라하기 시작 버튼의 `id`입니다. 따라하기를 중단하면 초점이 이 버튼으로 돌아갑니다. |
 | `fallbackFocusId` | `string` | — | 중단한 뒤 시작 버튼이 화면에 없거나 쓸 수 없을 때 대신 초점을 받을 요소의 `id`입니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
-
-표에 나온 타입입니다.
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
 
 ```ts
 export interface OpenChangeDetails {
@@ -95,31 +85,26 @@ export interface TutorialStopDetails {
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/tutorial-panel.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/tutorial-panel.css`의 [선택자](../getting-started/styling#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `open`, `closed`, `running`, `idle`, `active-step` |
 | `opener` | `open`, `closed` |
-| `header` | 없음 |
+| `header` | — |
 | `tabs` | `running`, `idle` |
 | `tab` | `selected` |
-| `close` | 없음 |
-| `title` | 없음 |
-| `back` | 없음 |
-| `start` | 없음 |
-| `task-list` | 없음 |
+| `close` | — |
+| `title` | — |
+| `back` | — |
+| `start` | — |
+| `task-list` | — |
 | `task` | `active-step` |
-| `task-toggle` | 없음 |
+| `task-toggle` | — |
 | `step-list` | `active-step` |
 | `step` | `current` |
 | `stop` | `running`, `idle` |
 
-```css
-[data-krds-component="tutorial-panel"][data-krds-part="root"] { /* ... */ }
-```
-
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_08_02.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/)를 따릅니다.

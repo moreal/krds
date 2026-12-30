@@ -6,20 +6,14 @@ title: 'Snackbar'
 
 **스낵바** — 동작 결과를 알리면서 되돌리기 같은 후속 동작을 함께 제공합니다.
 
-`Snackbar` · `@unofficial-krds/<프레임워크>/snackbar` · CSS `@unofficial-krds/styles/snackbar.css`
-
 ## 사용법 {#usage}
 
 - 사용자 행동의 결과를 짧게 알리면서 되돌리기, 재시도, 목록으로 이동처럼 바로 할 수 있는 조치를 함께 줄 때 씁니다.
-- 화면 하단 중앙에 한 번에 하나만 표시합니다. 여러 개를 겹치거나 쌓지 않고, 탭바나 플로팅 버튼을 가리지 않게 합니다.
-- 메시지는 한 문장 이내로 씁니다.
-- 동작은 메시지와 직접 관련된 것 하나만 둡니다. 아이콘은 꼭 필요할 때만 씁니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
 - 중요하거나 긴급한 메시지에는 `CriticalAlert`나 `Modal`을 씁니다.
 - 한 문장보다 긴 설명이 필요하면 `Modal`을 씁니다.
-- 개별 입력 필드의 오류, 성공, 경고는 스낵바가 아니라 해당 필드 옆에 인라인 텍스트로 보여 줍니다.
 
 ## 알아 둘 점 {#notes}
 
@@ -27,10 +21,6 @@ title: 'Snackbar'
 
 ## 접근성 {#accessibility}
 
-- 메시지 텍스트는 `role="status"`로 전달되어 화면 낭독기가 하던 일을 끊지 않고 읽어 줍니다. 같은 텍스트를 반복해서 알리지 않습니다.
-- 스낵바가 나타나도 초점을 가져가지 않습니다. 닫힐 때 초점이 스낵바 안에 있었다면 원래 요소, `fallbackFocusId` 순으로 초점을 돌려줍니다.
-- 닫기 버튼에는 '알림 닫기'라는 이름이 붙고 키보드로 닿을 수 있습니다.
-- 링크 동작은 실제 링크이므로 새 탭으로 열기, 컨텍스트 메뉴 같은 브라우저 기본 동작이 그대로 됩니다. `target`이 `_blank`이면 레이블 뒤에 '(새 창 열림)'을 붙여 알립니다.
 - 아이콘과 색만으로 의미를 전하지 말고 `title`과 `text`에 결과를 분명히 적습니다.
 
 ## 키보드 조작 {#keyboard}
@@ -52,9 +42,7 @@ title: 'Snackbar'
 | `durationMs` | `number \| null` | `null` | 자동으로 닫기를 요청할 때까지의 시간(밀리초)입니다. `null`이면 타이머 없이 사용자가 닫을 때까지 남습니다. 숫자를 넘길 때는 0보다 큰 유한한 값이어야 합니다. 스낵바에 포인터나 초점이 있는 동안에는 시간이 멈춥니다. |
 | `fallbackFocusId` | `string` | — | 스낵바 안에 초점이 있는 채로 닫혔는데 원래 초점이 있던 요소를 쓸 수 없을 때, 대신 초점을 받을 요소의 `id`입니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
-
-표에 나온 타입입니다.
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
 
 ```ts
 export interface SnackbarMessage {
@@ -82,22 +70,17 @@ export type SnackbarAction = {
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/snackbar.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/snackbar.css`의 [선택자](../getting-started/styling#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `open`, `closed`, `action-pending`, `error` |
-| `icon` | 없음 |
-| `title` | 없음 |
+| `icon` | — |
+| `title` | — |
 | `message` | `error` |
 | `action` | `action-pending`, `error` |
-| `close` | 없음 |
-
-```css
-[data-krds-component="snackbar"][data-krds-part="root"] { /* ... */ }
-```
+| `close` | — |
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_12_06.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/)를 따릅니다.

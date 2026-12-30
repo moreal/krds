@@ -6,25 +6,14 @@ title: 'Disclosure'
 
 **디스클로저** — 덜 중요한 보충 내용을 접어 두었다가 필요할 때 펼쳐 보여 줍니다.
 
-`Disclosure` · `@unofficial-krds/<프레임워크>/disclosure` · CSS `@unofficial-krds/styles/disclosure.css`
-
 ## 사용법 {#usage}
 
 - 여러 섹션으로 이루어진 화면에서 부가 안내나 이미지 설명 같은 보충 정보를 접어 둘 때 씁니다.
-- 보충하려는 정보나 컨트롤 바로 아래에 두고, 처음에는 접힌 상태로 제공합니다.
-- 한 섹션에는 하나만 씁니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
-- 오류 메시지나 꼭 봐야 하는 정보는 넣지 않습니다. 접혀 있으면 사용자가 발견하지 못할 수 있으므로 바로 보이는 레이아웃에 둡니다.
-- 섹션이 하나뿐인 화면에서는 쓰지 않고 정보를 처음부터 보여 줍니다.
-- 표의 셀 안에서는 쓰지 않습니다. 공간이 좁고, 펼칠 때마다 행 높이가 바뀌어 정보를 읽기 어렵습니다.
-
-## 접근성 {#accessibility}
-
-- 여닫는 컨트롤은 `button`이며 펼침 상태를 `aria-expanded`로, 연결된 콘텐츠를 `aria-controls`로 알립니다.
-- 접힌 콘텐츠는 화면 낭독기가 읽지 않고, 그 안의 링크나 버튼도 `Tab`으로 닿지 않습니다.
-- 초점이 콘텐츠 안에 있을 때 `open`을 `false`로 바꾸면 초점이 버튼으로 돌아갑니다.
+- 오류 메시지나 꼭 봐야 하는 정보는 넣지 않습니다.
+- 표의 셀 안에서는 쓰지 않습니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -43,9 +32,7 @@ title: 'Disclosure'
 | `label` **필수** | `string` | — | 버튼에 보이는 텍스트입니다. 펼쳤을 때 나올 내용을 짐작할 수 있게 씁니다. |
 | `contentId` **필수** | `string` | — | 펼쳐지는 콘텐츠 영역의 `id`입니다. 버튼과 콘텐츠를 연결하는 데 씁니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
-
-표에 나온 타입입니다.
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 
 ```ts
 export interface OpenChangeDetails {
@@ -55,20 +42,15 @@ export interface OpenChangeDetails {
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/disclosure.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/disclosure.css`의 [선택자](../getting-started/styling.md#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `open`, `closed` |
 | `trigger` | `open`, `closed` |
-| `icon` | 없음 |
+| `icon` | — |
 | `content` | `open`, `closed` |
-
-```css
-[data-krds-component="disclosure"][data-krds-part="root"] { /* ... */ }
-```
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_04_04.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/index.md)를 따릅니다.

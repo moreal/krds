@@ -6,15 +6,10 @@ title: 'Footer'
 
 **푸터** — 기관 연락처, 관련 링크, 저작권 고지를 담는 페이지 하단 영역입니다.
 
-`Footer` · `@unofficial-krds/<프레임워크>/footer` · CSS `@unofficial-krds/styles/footer.css`
-
 ## 사용법 {#usage}
 
-- 서비스 운영 주체, 연락처, 정책 링크, 저작권 정보를 페이지 맨 아래에 모아 보여 줄 때 씁니다. 모든 페이지에서 같은 위치에 둡니다.
-- 정보는 서비스 로고, 연락처, 유틸리티 링크, 정책 링크, 저작권 정보 순서로 표시합니다. 분명한 이유 없이 이 순서를 바꾸지 않습니다.
-- 개인정보 처리방침 링크는 반드시 넣고, 레이블은 '개인정보 처리방침'으로 씁니다. 다른 정책 링크와 구분되도록 강조해서 표시합니다.
-- 전자상거래가 포함된 서비스는 이용약관과 사업자 정보를 정책 링크에 함께 넣습니다.
-- 사이트맵처럼 사용자가 자주 찾는 링크를 유틸리티 링크에 두면 긴 페이지에서 위로 돌아가지 않고도 접근할 수 있습니다.
+- 서비스 운영 주체, 연락처, 정책 링크, 저작권 정보를 페이지 맨 아래에 모아 보여 줄 때 씁니다.
+- 개인정보 처리방침 링크는 반드시 넣고, 레이블은 '개인정보 처리방침'으로 씁니다.
 
 ## 알아 둘 점 {#notes}
 
@@ -22,10 +17,7 @@ title: 'Footer'
 
 ## 접근성 {#accessibility}
 
-- 모든 내용을 `<footer>` 요소 안에 담아 화면 낭독기가 푸터 영역으로 바로 이동할 수 있습니다. 유틸리티 링크와 정책 링크는 각각 '서비스 관련 링크', '정책'이라는 이름의 `nav` 영역이 됩니다.
 - 로고가 이미지라면 `serviceLogo.alt`에 서비스나 기관 이름을 대체 텍스트로 넣습니다.
-- 새 창으로 열리는 링크에는 '(새 창 열림)'을 자동으로 붙입니다. 외부 사이트로 나가는 링크는 레이블에서 그 사실을 알 수 있게 씁니다.
-- 연락처와 링크가 없는 페이지나 다른 목적지로 연결되지 않도록 항상 최신 상태로 유지합니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -46,9 +38,7 @@ title: 'Footer'
 | `copyrightText` **필수** | `string` | — | 저작권 문구입니다. 기본 문구가 없으므로 서비스에 맞는 문구를 직접 넘깁니다. |
 | `institution` | `IdentifierContract` | — | 운영기관 정보입니다. 넘기면 푸터의 마지막 영역에 운영기관 식별자(`Identifier`)를 표시합니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
-
-표에 나온 타입입니다.
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
 
 ```ts
 export interface LogoData {
@@ -74,24 +64,19 @@ export interface IdentifierContract {
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/footer.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/footer.css`의 [선택자](../getting-started/styling#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
-| `root` | 없음 |
-| `logo` | 없음 |
-| `contacts` | 없음 |
-| `utilities` | 없음 |
-| `policies` | 없음 |
-| `privacy-link` | 없음 |
-| `copyright` | 없음 |
-| `identifier` | 없음 |
-
-```css
-[data-krds-component="footer"][data-krds-part="root"] { /* ... */ }
-```
+| `root` | — |
+| `logo` | — |
+| `contacts` | — |
+| `utilities` | — |
+| `policies` | — |
+| `privacy-link` | — |
+| `copyright` | — |
+| `identifier` | — |
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_02_04.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/)를 따릅니다.

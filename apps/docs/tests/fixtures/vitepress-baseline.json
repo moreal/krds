@@ -63,7 +63,6 @@
         "badge",
         "usage",
         "when-not-to-use",
-        "accessibility",
         "props",
         "styling",
         "references"
@@ -75,7 +74,6 @@
         "bottom-sheet",
         "usage",
         "when-not-to-use",
-        "accessibility",
         "keyboard",
         "props",
         "styling",
@@ -88,7 +86,6 @@
         "breadcrumb",
         "usage",
         "when-not-to-use",
-        "accessibility",
         "keyboard",
         "props",
         "styling",
@@ -207,7 +204,6 @@
         "disclosure",
         "usage",
         "when-not-to-use",
-        "accessibility",
         "keyboard",
         "props",
         "styling",
@@ -342,7 +338,6 @@
         "language-switcher",
         "usage",
         "notes",
-        "accessibility",
         "keyboard",
         "props",
         "styling",
@@ -367,7 +362,6 @@
       "headingIds": [
         "main-menu",
         "usage",
-        "accessibility",
         "keyboard",
         "props",
         "styling",
@@ -379,7 +373,6 @@
       "headingIds": [
         "masthead",
         "usage",
-        "accessibility",
         "props",
         "styling",
         "references"
@@ -431,7 +424,6 @@
         "quantity-toggle",
         "usage",
         "when-not-to-use",
-        "accessibility",
         "keyboard",
         "props",
         "styling",
@@ -483,7 +475,6 @@
         "usage",
         "when-not-to-use",
         "notes",
-        "accessibility",
         "keyboard",
         "props",
         "styling",
@@ -535,7 +526,6 @@
       "headingIds": [
         "step-indicator",
         "usage",
-        "accessibility",
         "keyboard",
         "props",
         "styling",
@@ -561,7 +551,6 @@
         "toggle-switch",
         "usage",
         "when-not-to-use",
-        "accessibility",
         "keyboard",
         "props",
         "styling",
@@ -615,7 +604,6 @@
         "usage",
         "when-not-to-use",
         "notes",
-        "accessibility",
         "keyboard",
         "props",
         "styling",
@@ -640,7 +628,6 @@
       "headingIds": [
         "text-list",
         "usage",
-        "accessibility",
         "props",
         "styling",
         "references"
@@ -767,6 +754,7 @@
       "headingIds": [
         "css-tokens-and-optional-fonts",
         "choose-your-style-scope",
+        "select-parts-and-states",
         "customize-tokens-at-the-application-boundary",
         "load-fonts-only-when-wanted",
         "lit-shadow-dom"

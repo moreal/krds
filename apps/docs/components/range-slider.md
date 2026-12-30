@@ -6,13 +6,9 @@ title: 'Range slider'
 
 **범위슬라이드** — 막대를 움직여 범위 안의 값을 고르게 합니다.
 
-`RangeSlider` · `@unofficial-krds/<프레임워크>/range-slider` · CSS `@unofficial-krds/styles/range-slider.css`
-
 ## 사용법 {#usage}
 
 - 볼륨, 밝기, 글자 크기, 선호도처럼 정확한 수치보다 범위 안에서의 상대적인 값을 고르게 할 때 씁니다.
-- 단계를 너무 촘촘하게 나누지 않습니다. `step`은 전체 범위의 10~20% 정도가 적당합니다.
-- 레이블을 항상 제공해 어떤 값을 고르는지 알 수 있게 합니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
@@ -21,10 +17,7 @@ title: 'Range slider'
 
 ## 접근성 {#accessibility}
 
-- 실제 `input[type=range]`를 쓰므로 드래그하지 않고도 키보드나 트랙 클릭으로 값을 바꿀 수 있습니다.
-- 레이블을 슬라이더와 연결하고, 현재 값과 최솟값·최댓값을 항상 화면에 보여 줍니다.
 - 단위가 있으면 `valueText`로 붙여 화면 낭독기도 같은 값을 읽게 합니다.
-- 현재 값은 핸들 위나 트랙 끝에 표시해 손가락에 가려지지 않게 합니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -54,9 +47,7 @@ title: 'Range slider'
 | `step` | `number` | `10` | 한 단계의 크기입니다. 값은 `min`에서 `step` 간격으로만 고를 수 있습니다. |
 | `valueText` | `(value: number) => string` | — | 값을 받아 표시할 문구를 돌려줍니다. 단위를 붙일 때 쓰며, 화면에 보이는 현재 값과 화면 낭독기가 읽는 값에 함께 적용됩니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
-
-표에 나온 타입입니다.
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
 
 ```ts
 export interface ValueChangeDetails<T> {
@@ -66,25 +57,20 @@ export interface ValueChangeDetails<T> {
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/range-slider.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/range-slider.css`의 [선택자](../getting-started/styling#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `disabled`, `dragging` |
-| `label` | 없음 |
+| `label` | — |
 | `control` | `disabled`, `dragging` |
 | `track` | `disabled`, `dragging` |
 | `range` | `disabled` |
 | `thumb` | `disabled`, `dragging` |
-| `output` | 없음 |
-| `minimum` | 없음 |
-| `maximum` | 없음 |
-
-```css
-[data-krds-component="range-slider"][data-krds-part="root"] { /* ... */ }
-```
+| `output` | — |
+| `minimum` | — |
+| `maximum` | — |
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_12_01.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/)를 따릅니다.

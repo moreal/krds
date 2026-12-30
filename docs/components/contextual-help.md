@@ -6,27 +6,18 @@ title: 'Contextual help'
 
 **맥락적 도움말** — 입력 항목이나 용어 옆에서 짧은 도움말을 눌러 볼 수 있게 합니다.
 
-`ContextualHelp` · `@unofficial-krds/<프레임워크>/contextual-help` · CSS `@unofficial-krds/styles/contextual-help.css`
-
 ## 사용법 {#usage}
 
-- 필드나 레이블 옆에서, 알면 도움이 되는 부가 설명을 사용자가 원할 때 펼쳐 보여 줄 때 씁니다. 입력 방법 설명, 전문 용어 해설, 컨트롤을 쓸 수 없는 이유 안내 등에 맞습니다.
-- 도움말 안에서 다른 도움말이나 모달을 열지 않습니다. 한 과업 흐름에서 도움 패널과 함께 쓰지도 않습니다.
-- 본문에 넣는 링크는 새 창으로 엽니다.
+- 필드나 레이블 옆에서, 알면 도움이 되는 부가 설명을 사용자가 원할 때 펼쳐 보여 줄 때 씁니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
 - 아이콘만 있는 컨트롤의 이름을 알려 줄 때는 `Tooltip`을 씁니다.
-- 작업을 마치는 데 꼭 필요한 정보는 여기에 숨기지 않습니다. 사용자가 도움말을 발견하지 못할 수 있으므로 인라인 도움말로 본문에 적거나 `HelpPanel`을 씁니다.
-- 아주 짧은 추가 정보를 덧붙일 때는 `Tooltip`이나 인라인 도움말을 씁니다.
+- 작업을 마치는 데 꼭 필요한 정보는 숨기지 않고 본문에 적습니다.
 
 ## 접근성 {#accessibility}
 
-- 아이콘 버튼은 `button`이며 열림 상태를 `aria-expanded`로 알립니다. 팝오버는 버튼 바로 뒤에 놓여 화면 낭독기가 순서대로 읽습니다.
-- 열리면 팝오버 안의 첫 링크로, 링크가 없으면 닫기 버튼으로 초점을 옮깁니다. 초점을 가두지 않습니다.
-- 닫기 버튼, 바깥 누르기, `Esc`로 닫으면 아이콘 버튼으로 초점이 돌아갑니다.
 - `triggerLabel`은 버튼마다 고유하게 씁니다. '도움말'처럼 같은 이름을 반복하지 않습니다.
-- 스타일을 바꿀 때는 아이콘과 주변 배경의 명도 대비를 3:1 이상으로 유지하고, 버튼 크기는 44px 이상을 권장합니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -51,9 +42,7 @@ title: 'Contextual help'
 | `relatedId` | `string` | — | 이 도움말이 설명하는 필드나 레이블의 `id`입니다. 넘기면 화면 낭독기가 버튼 이름 뒤에 그 요소의 텍스트를 부가 설명으로 읽습니다. |
 | `fallbackFocusId` | `string` | — | 닫힐 때 버튼이 사라지고 없으면 대신 초점을 받을 요소의 `id`입니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
-
-표에 나온 타입입니다.
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 
 ```ts
 export interface OpenChangeDetails {
@@ -65,23 +54,18 @@ export type HelpPlacement = 'top-start' | 'top' | 'top-end' | 'bottom-start' | '
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/contextual-help.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/contextual-help.css`의 [선택자](../getting-started/styling.md#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `open`, `closed`, `top-start`, `top`, `top-end`, `bottom-start`, `bottom`, `bottom-end` |
 | `trigger` | `open`, `closed` |
-| `icon` | 없음 |
+| `icon` | — |
 | `popover` | `open`, `closed`, `top-start`, `top`, `top-end`, `bottom-start`, `bottom`, `bottom-end` |
-| `title` | 없음 |
-| `body` | 없음 |
-| `close` | 없음 |
-
-```css
-[data-krds-component="contextual-help"][data-krds-part="root"] { /* ... */ }
-```
+| `title` | — |
+| `body` | — |
+| `close` | — |
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_08_03.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/index.md)를 따릅니다.

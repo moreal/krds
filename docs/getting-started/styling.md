@@ -1,6 +1,6 @@
 # CSS, 토큰, 선택형 글꼴 {#css-tokens-and-optional-fonts}
 
-마크업, 반응성, 이벤트는 각 프레임워크의 컴포넌트가 담당합니다. CSS는 모든 프레임워크가 함께 씁니다. 공유 CSS는 `data-krds-component`, `data-krds-part`, 공백으로 구분된 `data-krds-state` 속성을 선택자로 씁니다. 동작은 CSS가 아니라 네이티브 HTML과 ARIA가 결정합니다.
+마크업, 반응성, 이벤트는 각 프레임워크의 컴포넌트가 담당합니다. CSS는 모든 프레임워크가 함께 씁니다. 동작은 CSS가 아니라 네이티브 HTML과 ARIA가 결정합니다.
 
 ## 스타일 범위 선택 {#choose-your-style-scope}
 
@@ -15,11 +15,21 @@
 @import '@unofficial-krds/styles/button.css';
 ```
 
-컴포넌트별 CSS 파일 이름은 각 [컴포넌트 페이지](../components/) 맨 위에 있습니다.
+파일 이름은 컴포넌트를 가져오는 경로의 마지막 부분과 같습니다.
 
 `reset.css`는 직접 가져올 때만 적용되는 전역 스타일입니다. KRDS의 루트 rem 스케일을 포함하므로 기존 앱에 넣기 전에 영향을 확인합니다. 컴포넌트 CSS는 reset을 포함하지 않습니다.
 
 `@unofficial-krds/styles/fonts.css`는 설치된 로컬 글꼴과 시스템 대체 글꼴을 지정합니다. 글꼴 파일을 내려받지는 않습니다.
+
+## 파트와 상태 고르기 {#select-parts-and-states}
+
+컴포넌트의 각 부분에는 `data-krds-part`가, 상태에는 공백으로 구분한 `data-krds-state`가 붙습니다. 쓸 수 있는 값은 각 [컴포넌트 페이지](../components/)의 스타일링 절에 있습니다.
+
+```css
+[data-krds-component="tabs"][data-krds-part="trigger"][data-krds-state~="selected"] {
+	font-weight: 700;
+}
+```
 
 ## 토큰 값 바꾸기 {#customize-tokens-at-the-application-boundary}
 

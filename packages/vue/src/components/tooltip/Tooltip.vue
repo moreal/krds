@@ -48,7 +48,7 @@ function keyup(event: KeyboardEvent) {
         tabDeparture = false;
 }
 function blur(event: FocusEvent) {
-    if (suppressed.value && tabDeparture && event.relatedTarget instanceof Element && event.relatedTarget !== trigger.value)
+    if (suppressed.value && tabDeparture && event.relatedTarget !== trigger.value)
         departed = true;
     tabDeparture = false;
     state.request(false);

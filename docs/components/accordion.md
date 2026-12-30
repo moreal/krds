@@ -6,25 +6,18 @@ title: 'Accordion'
 
 **아코디언** — 여러 구역의 내용을 제목만 남기고 접었다 펼칩니다.
 
-`Accordion` · `@unofficial-krds/<프레임워크>/accordion` · CSS `@unofficial-krds/styles/accordion.css`
-
 ## 사용법 {#usage}
 
 - 공간이 부족해 긴 콘텐츠를 한 번에 보여 주기 어렵거나, 사용자가 여러 섹션 중 일부만 필요로 할 때 씁니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
-- 사용자가 대부분 읽어야 하는 중요한 정보에는 쓰지 않습니다. 접힌 내용은 놓치기 쉽습니다.
-- 아코디언이나 탭 안에, 또는 그 바깥에 다시 아코디언을 겹쳐 쓰지 않습니다. 숨겨진 내용을 고르는 부담이 커집니다.
-- 패널 내용이 많거나 복잡해 표시하는 데 오래 걸리면 쓰지 않고 여러 페이지로 나눕니다.
-- 콘텐츠가 아주 단순하면 쓰지 않고, 제목으로 섹션을 구분해 한 페이지에 그대로 보여 줍니다.
+- 사용자가 대부분 읽어야 하는 중요한 정보에는 쓰지 않습니다.
+- 아코디언이나 탭 안에, 또는 그 바깥에 다시 아코디언을 겹쳐 쓰지 않습니다.
 
 ## 접근성 {#accessibility}
 
-- 헤더는 제목 안의 버튼으로 제공되며, 펼침 상태가 화면 낭독기에 전달됩니다.
-- 접힌 패널의 내용은 초점을 받지 않고 화면 낭독기도 읽지 않습니다. 패널 안에 초점이 있는 채로 접히면 초점은 그 섹션의 헤더로 옮겨집니다.
-- 헤더 전체가 누를 수 있는 영역입니다. 패널 안에 링크나 버튼이 있으면 헤더와 충분히 떨어뜨려 잘못 누르지 않게 합니다.
-- 섹션 제목은 내용을 짐작할 수 있게 짓습니다. 제목만 훑어도 전체 개요를 파악할 수 있어야 합니다.
+- 섹션 제목만 훑어도 내용을 짐작할 수 있게 짓습니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -45,26 +38,21 @@ title: 'Accordion'
 | `variant` | `'default' \| 'line'` | `"default"` | 모양을 고릅니다. `default`는 기본형, `line`은 구분선만 쓰는 라인형입니다. |
 | `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `3` | 헤더 제목의 수준(`h2`~`h6`)입니다. 페이지의 다른 제목 구조에 맞춰 고릅니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/accordion.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/accordion.css`의 [선택자](../getting-started/styling.md#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `open`, `closed` |
 | `item` | `open`, `closed` |
-| `heading` | 없음 |
+| `heading` | — |
 | `trigger` | `open`, `closed` |
-| `icon` | 없음 |
+| `icon` | — |
 | `panel` | `open`, `closed` |
-
-```css
-[data-krds-component="accordion"][data-krds-part="root"] { /* ... */ }
-```
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_04_07.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/index.md)를 따릅니다.

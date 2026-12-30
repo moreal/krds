@@ -6,18 +6,15 @@ title: 'FAB'
 
 **플로팅 버튼** — 화면 위에 떠서 가장 중요한 동작을 언제나 실행할 수 있게 합니다.
 
-`FAB` · `@unofficial-krds/<프레임워크>/fab` · CSS `@unofficial-krds/styles/fab.css`
-
 ## 사용법 {#usage}
 
 - 화면에서 사용자가 반복해서 수행하는 주요 동작이 하나 있을 때, 어디서든 바로 실행할 수 있게 띄워 둘 때 씁니다.
-- 화면 오른쪽 아래에 고정합니다. 탭바가 있으면 겹치지 않게 그 위에 둡니다.
-- 동작이 둘 이상 필요하면 `actions`로 확장형을 만들고, 펼쳐지는 동작은 3개 이하로 둡니다. 펼친 동작 안에서 다시 펼치지 않습니다.
+- 동작이 둘 이상이면 `actions`로 확장형을 만듭니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
 - 자주 쓰는 주요 동작이 여럿이면 쓰지 않고 메뉴나 `TabBar`를 씁니다.
-- 지도, 캘린더, 이미지 편집처럼 손동작이 많은 화면에서는 쓰지 않습니다. 버튼이 조작 영역이나 콘텐츠를 가립니다.
+- 지도, 캘린더, 이미지 편집처럼 손동작이 많은 화면에서는 쓰지 않습니다.
 
 ## 알아 둘 점 {#notes}
 
@@ -25,10 +22,7 @@ title: 'FAB'
 
 ## 접근성 {#accessibility}
 
-- 모든 버튼은 `button`이며 `label`을 이름으로 가집니다. 아이콘만 보여 줄 때도 `label`은 반드시 넘깁니다.
-- 확장형 버튼은 펼침 상태를 `aria-expanded`로 알립니다.
-- 접혀 있는 동작은 `Tab`으로 닿지 않고 화면 낭독기도 읽지 않습니다.
-- 펼쳐도 초점을 가두지 않습니다.
+- 아이콘만 보여 줄 때도 `label`은 반드시 넘깁니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -52,9 +46,7 @@ title: 'FAB'
 | `onExpandedChange` | `(detail: {expanded: boolean}) => void` | — | 사용자가 확장형 버튼을 펼치거나 접으려 할 때 불리며 `{expanded}`를 받습니다. |
 | `actions` | `readonly FABAction[]` | — | 넘기면 확장형이 됩니다. 펼쳤을 때 나오는 동작 목록이며, 각 항목은 `id`, `label`과 눌렀을 때 불리는 `onAction`을 가집니다. 4개 이상 넘기면 오류가 납니다. 동작을 눌러도 목록은 저절로 접히지 않습니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
-
-표에 나온 타입입니다.
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
 
 ```ts
 export interface FABAction {
@@ -66,23 +58,18 @@ export interface FABAction {
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/fab.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/fab.css`의 [선택자](../getting-started/styling#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `expanded`, `collapsed`, `disabled` |
 | `trigger` | `expanded`, `collapsed`, `disabled` |
-| `icon` | 없음 |
-| `label` | 없음 |
+| `icon` | — |
+| `label` | — |
 | `overlay` | `expanded`, `collapsed` |
 | `actions` | `expanded`, `collapsed` |
 | `action` | `disabled` |
 
-```css
-[data-krds-component="fab"][data-krds-part="root"] { /* ... */ }
-```
-
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_05_03.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/)를 따릅니다.

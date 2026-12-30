@@ -17,7 +17,7 @@ export function NativeDemo(props:{componentId:string;demos:NativeDemoRecord[]}) 
  const [nearViewport,setNearViewport]=createSignal(false),[view,setView]=createSignal('preview');
  const first=untrack(selection);let sizedExample='';
  const [height,setHeight]=createSignal(clampFrameHeight(first,first.minHeight)),[url,setUrl]=createSignal('');
- let region:HTMLElement|undefined;let frame:HTMLIFrameElement|undefined;let exit:HTMLDivElement|undefined;
+ let region:HTMLElement|undefined;let frame:HTMLIFrameElement|undefined;
  let current:PreviewIdentity|undefined;let timer:ReturnType<typeof setTimeout>|undefined;
  const selected=()=>selection();
  onSettled(()=>{
@@ -31,7 +31,6 @@ export function NativeDemo(props:{componentId:string;demos:NativeDemoRecord[]}) 
    if(message.type==='ready'){clearTimeout(timer);setStatus('미리보기가 준비되었습니다.');}
    if(message.type==='error'){clearTimeout(timer);setStatus(`미리보기를 불러올 수 없습니다: ${message.message}`);}
    if(message.type==='size')setHeight(clampFrameHeight(selected(),message.height));
-   if(message.type==='return-focus')exit?.focus();
   };
   window.addEventListener('message',receive);
   return ()=>{observer.disconnect();window.removeEventListener('message',receive);};
@@ -47,14 +46,13 @@ export function NativeDemo(props:{componentId:string;demos:NativeDemoRecord[]}) 
  onCleanup(()=>{clearTimeout(timer);current=undefined;});
  function initialize(){if(!current||!frame?.contentWindow)return;frame.contentWindow.postMessage({...current,type:'init',presentation:{colorMode:matchMedia('(forced-colors: active)').matches?'forced-colors':'light',reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches}},location.origin);}
  function change(framework:string,exampleId=selected().exampleId){const next=resolveDemoSelection({records:props.demos,query:`?framework=${encodeURIComponent(framework)}&example=${encodeURIComponent(exampleId)}`});setSelection(next);try{sessionStorage.setItem('krds-demo-framework',next.framework);}catch{}const target=new URL(location.href);target.searchParams.set('framework',next.framework);target.searchParams.set('example',next.exampleId);history.replaceState(null,'',target);}
+ function skipPreview(){const next=region?.nextElementSibling;if(!(next instanceof HTMLElement))return;next.tabIndex=-1;next.focus();}
  const Preview=()=><>
- <div class="native-demo-actions"><Button size="small" variant="tertiary" disabled={!mounted()} onClick={()=>setGeneration(value=>value+1)}>초기화</Button><Link href={selected().entryUrl} label="전체 화면에서 열기"/><span class="native-demo-skip"><Button size="small" variant="text" onClick={()=>exit?.focus()}>미리보기 건너뛰기</Button></span><p class="native-demo-status" role="status" aria-live="polite">{status()}</p></div>
+ <div class="native-demo-actions"><Button size="small" variant="tertiary" disabled={!mounted()} onClick={()=>setGeneration(value=>value+1)}>초기화</Button><Link href={selected().entryUrl} label="전체 화면에서 열기"/><span class="native-demo-skip"><Button size="small" variant="text" onClick={skipPreview}>미리보기 건너뛰기</Button></span><p class="native-demo-status" role="status" aria-live="polite">{status()}</p></div>
  <div class="native-demo-frame" style={{'min-height':`${height()}px`}}><Show when={url()} keyed>{src=><iframe ref={frame} src={src} title={`${selected().label} ${props.componentId} ${selected().exampleId} 네이티브 미리보기`} sandbox="allow-scripts allow-same-origin" style={{height:`${height()}px`}} onLoad={initialize}/>}</Show></div>
  <noscript><p>미리보기 실행에는 JavaScript가 필요합니다. 아래 코드를 읽거나 전체 화면 링크를 여세요.</p><style>{'.native-demo-views > [role="tabpanel"] { display: block !important; }'}</style></noscript>
- <div id={`demo-exit-${props.componentId}`} ref={exit} tabindex={-1} class="native-demo-exit">미리보기 끝</div>
  </>;
  const Body=()=><>
- <p class="native-demo-package">{selected().package} <code>{selected().packageVersion}</code></p>
  <Show when={props.demos.filter(record=>record.framework===selected().framework).length>1}><NativeSelect label="예시" size="small" value={selected().exampleId} options={props.demos.filter(record=>record.framework===selected().framework).map(record=>({value:record.exampleId,label:record.exampleId}))} onValueChange={({value})=>change(selected().framework,value)} /></Show>
  <Tabs class="native-demo-views" aria-label="보기" value={view()} onValueChange={({value})=>setView(value)} items={[{value:'preview',label:'미리보기',content:()=><Preview/>},{value:'code',label:'코드',content:()=><NativeDemoSource files={selected().files}/>}]}/>
  </>;
