@@ -11,4 +11,4 @@ export default defineConfig({ plugins: [{ name: 'scoped-fixture-cleanup', buildS
     if (!ordinaryOutputs.includes(entry)) throw new Error(`Unowned React fixture output: ${entry}`);
     rmSync(resolve(dist, entry), { recursive: true, force: true });
   }
-} }, react()], build: { outDir: 'dist', emptyOutDir: false } });
+} }, react()], build: { outDir: 'dist', emptyOutDir: false, minify: false } });

@@ -2,6 +2,7 @@ import {catalogBrowserRuntime,requiresNativeVisibility} from './catalog-browser-
 import {createComponentEventEvidence} from './catalog-event-evidence.mjs';
 import {attachComponentEventEvidence} from './catalog-evidence-attachment.mjs';
 import {prepareCatalogFixture} from './catalog-timing.mjs';
+import {recordExecutedCode} from './executed-code-recorder.mjs';
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import {createFixtureDriver} from '../../packages/test-contracts/dist/driver.js';
@@ -18,6 +19,7 @@ for(const fixture of cases) test.describe(fixture.expectedOutcome,()=>{
   if(fixture.componentId==='tooltip' && fixture.caseId==='outcome-05') test.use({hasTouch:true});
   test(`${framework} catalog ${fixture.componentId}/${fixture.caseId}`,async({page:defaultPage},info)=>{
   const runtime=await catalogBrowserRuntime(defaultPage,fixture);const page=runtime.page;
+  const saveExecutedCode=process.env.KRDS_EXECUTED_CODE_DIRECTORY?await recordExecutedCode(page,{directory:process.env.KRDS_EXECUTED_CODE_DIRECTORY,id:`${fixture.componentId}/${fixture.caseId}`}):undefined;
   try{
   await info.attach('actual-browser-runtime.json',{body:JSON.stringify(runtime.evidence),contentType:'application/json'});
   if(fixture.environment?.viewport) await page.setViewportSize(fixture.environment.viewport);
@@ -51,6 +53,7 @@ for(const fixture of cases) test.describe(fixture.expectedOutcome,()=>{
     }
   });
   }finally{
+    await saveExecutedCode?.();
     try{if(runtime.readVisibilityEvidence)await info.attach('actual-document-visibility.json',{body:JSON.stringify(await runtime.readVisibilityEvidence()),contentType:'application/json'});}
     finally{await runtime.cleanup?.();}
   }

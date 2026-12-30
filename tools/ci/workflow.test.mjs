@@ -117,15 +117,29 @@ test('workers have independent fresh exact-SHA checkout, immutable setup and uni
   for (const id of Object.keys(timeouts)) for (const step of steps(id)) assert.ok(step['timeout-minutes'] > 0, id+':'+(step.name ?? step.uses));
 });
 
+const cacheSteps = (id, path) => ['restore', 'save'].map(verb => steps(id).find(s => s.uses === `actions/cache/${verb}@v4` && s.with.path === path));
+
+test('framework workers compare the catalog scenarios with the last recorded run and keep the new record', () => {
+  const [restore, save] = cacheSteps('native-stable', '.nx/cache/executed-code');
+  const run = steps('native-stable').find(s => s.run?.includes('tools/ci/run-targets.mjs'));
+  assert.equal(run.env.KRDS_EXECUTED_CODE_HISTORY, restore.with.path);
+  assert.equal(restore.if, undefined, 'main compares as well');
+  assert.equal(save.if, expr(`always() && hashFiles('${save.with.path}/**') != ''`));
+  const prefix = `executed-code-${expr('matrix.framework')}-`;
+  assert.equal(restore.with['restore-keys'], prefix);
+  assert.equal(save.with.key, `${prefix}${expr('github.run_id')}-${expr('github.run_attempt')}`);
+  assert.ok(steps('native-stable').indexOf(restore) < steps('native-stable').indexOf(run) && steps('native-stable').indexOf(run) < steps('native-stable').indexOf(save));
+});
+
 test('pull requests reuse results of unchanged tasks while main and manual runs repeat every task', () => {
   const pullRequest = "github.event_name == 'pull_request'";
   for (const id of families) {
     const worker = id === 'native-stable' ? 'stable-'+expr('matrix.framework') : id.slice(7);
-    const restore = action(id, 'actions/cache/restore@v4');
+    const [restore, save] = cacheSteps(id, '.nx/cache/ci-tasks');
     const run = steps(id).find(s => s.run?.includes('tools/ci/run-targets.mjs'));
-    const save = action(id, 'actions/cache/save@v4');
     assert.equal(restore.if, pullRequest);
-    assert.deepEqual(run.env, {CI_TASK_CACHE_DIRECTORY: restore.with.path, CI_TASK_CACHE_REUSE: expr(pullRequest)});
+    assert.equal(run.env.CI_TASK_CACHE_DIRECTORY, restore.with.path);
+    assert.equal(run.env.CI_TASK_CACHE_REUSE, expr(pullRequest));
     assert.equal(save.if, expr(`always() && hashFiles('${save.with.path}/**') != ''`), 'Passing tasks stay reusable when another task fails');
     assert.equal(save.with.path, restore.with.path);
     const prefix = `task-results-${worker}-${expr("hashFiles('.github/workflows/ci.yml')")}-`;
