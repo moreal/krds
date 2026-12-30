@@ -4,7 +4,7 @@ const maxScannedElements = 2000;
 const minimumBottomSpacingPx = 16;
 const localLinkPrefix = '#local-';
 export type PreviewHost = { identity: PreviewIdentity; ready(): void; error(message: string): void; dispose(): void };
-/** Native renderers own mount/dispose. This helper only owns frame transport, the destination notice for `#local-` links and its final exit control. Returns null for an invalid identity. */
+/** Native renderers own mount/dispose. This helper only owns frame transport and the destination notice for `#local-` links. Returns null for an invalid identity. */
 export function createPreviewHost(options: { framework: FrameworkId; root: HTMLElement; componentId?: string; exampleId?: string }): PreviewHost | null {
  const query = new URLSearchParams(window.location.search);
  const componentId = options.componentId ?? query.get('component') ?? '';
@@ -23,7 +23,7 @@ export function createPreviewHost(options: { framework: FrameworkId; root: HTMLE
  const measure = () => {
   scheduled = 0;
   if (disposed) return;
-  exitRow.style.paddingBlockEnd = `${tabBarHeight()}px`;
+  options.root.style.paddingBlockEnd = `${tabBarHeight()}px`;
   const rect = options.root.getBoundingClientRect();
   const spacing = pageBottomSpacing();
   const flowBottom = Math.max(rect.height, options.root.scrollHeight) + Math.max(0, rect.top);
@@ -78,20 +78,6 @@ export function createPreviewHost(options: { framework: FrameworkId; root: HTMLE
   return Math.max(minimumBottomSpacingPx, total);
  };
  const schedule = () => { if (!scheduled && !disposed) scheduled = window.requestAnimationFrame(measure); };
- const exitRow = document.createElement('div');
- exitRow.dataset.previewReturnRow = ''; exitRow.style.marginBlockStart = '16px';
- const exit = document.createElement('button');
- exit.type = 'button'; exit.dataset.previewReturn = '';
- exit.dataset.krdsComponent = 'button'; exit.dataset.krdsPart = 'root';
- exit.dataset.krdsVariant = 'tertiary'; exit.dataset.krdsSize = 'small';
- const exitLabel = document.createElement('span');
- exitLabel.dataset.krdsComponent = 'button'; exitLabel.dataset.krdsPart = 'label';
- exitLabel.textContent = '문서로 돌아가기'; exit.append(exitLabel); exitRow.append(exit);
- exit.addEventListener('click', () => {
-  if (embedded) send({ ...identity, type: 'return-focus' });
-  // Docs routes are emitted as components/<id>.html (astro build.format 'preserve'); a trailing slash 404s on Pages.
-  else window.location.assign(`/krds/components/${componentId}.html`);
- });
  let destination: HTMLElement | undefined;
  const showDestination = () => {
   const { hash } = window.location;
@@ -100,7 +86,7 @@ export function createPreviewHost(options: { framework: FrameworkId; root: HTMLE
    destination = document.createElement('p');
    destination.setAttribute('role', 'status');
    destination.dataset.previewDestination = '';
-   exitRow.before(destination);
+   options.root.append(destination);
   }
   destination.textContent = `로컬 예제 목적지: ${decodeURIComponent(hash.slice(localLinkPrefix.length))}`;
  };
@@ -129,7 +115,7 @@ export function createPreviewHost(options: { framework: FrameworkId; root: HTMLE
   ready() {
    if (disposed) return;
    sessionMaxHeight = 0;
-   options.root.append(exitRow);
+   options.root.dataset.previewReady = '';
    showDestination();
    // Web fonts change line boxes after first paint.
    const announce = () => { if (disposed) return; send({ ...identity, type: 'ready' }); schedule(); };
@@ -137,6 +123,6 @@ export function createPreviewHost(options: { framework: FrameworkId; root: HTMLE
    if (fonts) fonts.then(announce, announce); else announce();
   },
   error(message: string) { send({ ...identity, type: 'error', message: message.slice(0, 2000) }); },
-  dispose() { if (disposed) return; disposed = true; observer.disconnect(); mutations?.disconnect(); observedOverlays.clear(); window.removeEventListener('message', onMessage); window.removeEventListener('hashchange', showDestination); options.root.removeEventListener('load', onLoad, true); if (scheduled) window.cancelAnimationFrame(scheduled); destination?.remove(); exitRow.remove(); },
+  dispose() { if (disposed) return; disposed = true; observer.disconnect(); mutations?.disconnect(); observedOverlays.clear(); window.removeEventListener('message', onMessage); window.removeEventListener('hashchange', showDestination); options.root.removeEventListener('load', onLoad, true); if (scheduled) window.cancelAnimationFrame(scheduled); destination?.remove(); },
  };
 }

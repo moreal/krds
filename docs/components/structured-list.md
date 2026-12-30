@@ -6,14 +6,10 @@ title: 'Structured list'
 
 **구조화 목록** — 제목, 설명, 상태 같은 정보를 일정한 구조의 항목으로 나열합니다.
 
-`StructuredList` · `@unofficial-krds/<프레임워크>/structured-list` · CSS `@unofficial-krds/styles/structured-list.css`
-
 ## 사용법 {#usage}
 
 - 게시물이나 서비스 목록처럼 같은 구조를 가진 여러 항목을 보여 주면서, 항목별 이동 링크와 정렬, 선택 같은 기능을 함께 제공할 때 씁니다.
 - 모든 항목의 정보를 같은 분류와 같은 순서로 넣습니다. 값이 없는 분류는 빼지 말고 `value`를 `null`로 두면 그 자리에 대시를 표시합니다.
-- 도구 막대는 목록 위에 두고, 어느 화면에서나 같은 위치와 같은 순서로 구성합니다.
-- 항목에서 가장 중요한 행동 하나를 항목의 대표 링크로 두고, 공유나 저장 같은 부가 동작은 항목 내용 뒤에 둡니다.
 
 ## 알아 둘 점 {#notes}
 
@@ -21,10 +17,6 @@ title: 'Structured list'
 
 ## 접근성 {#accessibility}
 
-- 모든 기능이 링크, 버튼, 체크박스로 되어 있어 마우스, 키보드, 터치로 똑같이 쓸 수 있습니다.
-- 선택 체크박스에는 항목 제목이 들어간 이름이 붙습니다.
-- 정렬을 실행한 뒤에도 초점은 정렬 버튼에 그대로 남습니다.
-- 공유, 저장 같은 항목 동작은 내용 뒤에 놓이므로 화면 낭독기 사용자가 내용을 먼저 확인한 뒤 쓸 수 있습니다.
 - 새 창을 열거나 외부 애플리케이션을 실행하는 링크와 버튼은 레이블에 그 결과를 적어 둡니다.
 - 미리보기 이미지를 쓸 때는 `image`의 `alt`에 대체 텍스트를 채웁니다.
 
@@ -47,9 +39,7 @@ title: 'Structured list'
 | `sort` | `{key: string; direction: 'ascending' \| 'descending'; onChange: (detail: {key: string; direction: 'ascending' \| 'descending'}) => void}` | — | 넘기면 도구 막대에 현재 방향을 보여 주는 정렬 버튼을 표시합니다. `key`와 `direction`은 현재 정렬 상태이고, 버튼을 누르면 `onChange`가 같은 `key`와 반대 방향의 `direction`을 받아 불립니다. 받은 값으로 갱신해야 화면에 반영됩니다. |
 | `highlightTerms` | `readonly string[]` | — | 넘기면 각 항목의 제목과 메타데이터 값에서 검색어와 일치하는 부분을 모두 `<mark>`로 강조합니다. 대소문자와 전각·반각 차이는 무시하고, 비어 있는 검색어는 건너뜁니다. 보이는 문자열과 접근성 이름은 바뀌지 않습니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
-
-표에 나온 타입입니다.
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 
 ```ts
 /** Text is plain data. Rich native content uses adapter-owned slots keyed by item ID. */
@@ -73,30 +63,25 @@ export interface LogoData {
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/structured-list.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/structured-list.css`의 [선택자](../getting-started/styling.md#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `selected`, `pending`, `empty` |
-| `header` | 없음 |
+| `header` | — |
 | `toolbar` | `pending` |
 | `list` | `pending`, `empty` |
 | `item` | `selected` |
-| `preview` | 없음 |
-| `content` | 없음 |
-| `metadata` | 없음 |
-| `cta` | 없음 |
-| `badges` | 없음 |
-| `tags` | 없음 |
-| `actions` | 없음 |
+| `preview` | — |
+| `content` | — |
+| `metadata` | — |
+| `cta` | — |
+| `badges` | — |
+| `tags` | — |
+| `actions` | — |
 | `pagination` | `pending` |
-| `mark` | 없음 |
-
-```css
-[data-krds-component="structured-list"][data-krds-part="root"] { /* ... */ }
-```
+| `mark` | — |
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_04_01.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/index.md)를 따릅니다.

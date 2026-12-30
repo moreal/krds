@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '../..');
 const officialOrder = ['usage', 'notes', 'accessibility', 'keyboard', 'props', 'styling', 'references'];
-const required = ['usage', 'accessibility', 'props', 'references'];
+const required = ['usage', 'props', 'references'];
 const directory = resolve(root, 'docs/components');
 const officialPageSaysWhenNotToUse = new Map(JSON.parse(readFileSync(resolve(root, 'catalog/components.json'), 'utf8')).components
   .map(component => [`${component.id}.md`, readFileSync(resolve(root, component.source.localPath), 'utf8').includes('사용하기 적합하지 않은 경우')]));

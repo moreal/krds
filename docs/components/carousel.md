@@ -6,27 +6,17 @@ title: 'Carousel'
 
 **캐러셀** — 여러 콘텐츠를 한 자리에서 차례로 넘겨 보여 줍니다.
 
-`Carousel` · `@unofficial-krds/<프레임워크>/carousel` · CSS `@unofficial-krds/styles/carousel.css`
-
 ## 사용법 {#usage}
 
 - 관련 있는 콘텐츠 여러 개를 한 영역에서 넘겨 보게 할 때 씁니다.
-- 슬라이드는 5개 이내로 두고 중요한 것을 앞에 둡니다. 더 많으면 목록으로 보여 줍니다.
-- 슬라이드의 글은 1~2줄로 짧게 쓰고, 글자를 이미지 안에 넣지 않습니다.
-- 자동으로 넘기려면 내용을 읽기에 충분한 간격을 `intervalMs`로 줍니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
-- 중요한 정보에는 쓰지 않습니다. 사용자는 캐러셀임을 알아채지 못하거나 모든 슬라이드를 넘겨 보지 않을 수 있습니다.
+- 중요한 정보에는 쓰지 않습니다.
 
 ## 접근성 {#accessibility}
 
-- 자동 재생을 쓸 수 있는 캐러셀에서는 정지·재생 버튼이 가장 먼저 초점을 받습니다.
-- 키보드 초점이 들어오거나 사용자가 슬라이드를 직접 넘기면 자동 재생이 멈추고, 재생 버튼을 누르기 전에는 다시 시작하지 않습니다. 포인터를 올려 둔 동안에도 멈춥니다.
-- 화면에 보이지 않는 슬라이드는 초점을 받지 않고 화면 낭독기도 읽지 않습니다. 초점이 있던 슬라이드가 가려지면 초점은 정지·재생 버튼으로 옮겨집니다.
-- 밀어서 넘기는 동작 없이도 버튼만으로 모든 슬라이드에 갈 수 있습니다.
-- 동작 줄이기 설정을 켠 사용자에게는 자동 재생과 슬라이드 애니메이션을 쓰지 않습니다. 브라우저 탭이 가려져 있는 동안에도 넘어가지 않습니다.
-- 슬라이드마다 배경색이나 테두리로 경계를 분명히 하고, 이동 버튼과 위치 표시가 슬라이드 내용을 가리지 않게 합니다.
+- 동작 줄이기 설정을 켠 사용자에게는 자동 재생하지 않습니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -52,31 +42,26 @@ title: 'Carousel'
 | `onPlayingChange` | `(detail: {playing: boolean; reason: 'play' \| 'stop' \| 'navigation'}) => void` | — | 사용자가 자동 재생을 켜거나 끄려 할 때 불립니다. 바뀔 `playing` 값과 `reason`을 받습니다. `reason`은 재생 버튼이면 `play`, 정지 버튼이면 `stop`, 슬라이드를 직접 넘겨 멈춘 경우 `navigation`입니다. |
 | `loop` | `boolean` | `false` | `true`로 두면 마지막 슬라이드 다음에 첫 슬라이드로 이어집니다. `false`이면 자동 재생도 마지막 슬라이드에서 멈춥니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/carousel.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/carousel.css`의 [선택자](../getting-started/styling.md#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `active`, `hidden`, `playing`, `paused`, `disabled` |
 | `viewport` | `playing`, `paused` |
-| `list` | 없음 |
+| `list` | — |
 | `slide` | `active`, `hidden` |
 | `previous` | `disabled` |
 | `next` | `disabled` |
-| `indicators` | 없음 |
+| `indicators` | — |
 | `indicator` | `active` |
-| `position` | 없음 |
+| `position` | — |
 | `play-pause` | `playing`, `paused`, `disabled` |
 | `stop-intent` | `paused`, `disabled` |
-
-```css
-[data-krds-component="carousel"][data-krds-part="root"] { /* ... */ }
-```
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_04_09.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/index.md)를 따릅니다.

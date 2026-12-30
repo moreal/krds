@@ -6,25 +6,16 @@ title: 'Date input'
 
 **날짜 입력 필드** — 연, 월, 일을 직접 입력하거나 달력에서 골라 날짜를 넣게 합니다.
 
-`DateInput` · `@unofficial-krds/<프레임워크>/date-input` · CSS `@unofficial-krds/styles/date-input.css`
-
 ## 사용법 {#usage}
 
 - 날짜 하나 또는 시작일과 종료일로 된 기간을 입력받을 때 씁니다.
-- 날짜는 `YYYY-MM-DD` 형식으로 직접 입력하거나 달력에서 고릅니다. 달력을 함께 써도 입력란은 항상 키보드로 입력할 수 있습니다.
-- `label`에는 `방문일`처럼 무엇을 위한 날짜인지 드러나는 이름을 씁니다.
-- 형식 안내는 입력란 아래에 항상 보입니다. 플레이스홀더만으로 형식을 알리지 않습니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
-- '5일 이내', '1일 후'처럼 기준일로부터의 상대적인 날짜를 받을 때는 쓰지 않습니다. `TextInput`으로 직접 입력받거나 `NativeSelect`로 고를 수 있는 날짜 선택지를 줍니다.
+- '5일 이내', '1일 후'처럼 기준일로부터의 상대적인 날짜를 받을 때는 쓰지 않습니다.
 
 ## 접근성 {#accessibility}
 
-- 입력란은 `label`과 연결되고, `range`에서는 `fieldset`과 `legend` 아래에 `시작일`, `종료일` 이름을 가진 입력란 두 개가 놓입니다.
-- 형식 안내와 오류 메시지는 `aria-describedby`로 입력란에 연결하고, 오류가 있으면 `aria-invalid`를 설정합니다.
-- 오류는 입력할 때마다가 아니라 날짜를 확정할 때 한 번 화면 낭독기에 알립니다. 확정할 때 오류가 나도 초점을 옮기지 않습니다.
-- 달력 버튼은 `달력 열기`라는 이름을 가지며 열림 상태를 `aria-expanded`로 알립니다.
 - 한 화면에 날짜 입력이 여럿이면 `label`로 각각을 구분할 수 있게 합니다.
 
 ## 키보드 조작 {#keyboard}
@@ -67,29 +58,24 @@ title: 'Date input'
 | `class` | `string` | — | 가장 바깥 요소에 붙일 클래스입니다. |
 | `style` | `JSX.CSSProperties \| string` | — | 가장 바깥 요소에 적용할 인라인 스타일입니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/date-input.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/date-input.css`의 [선택자](../getting-started/styling#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `disabled`, `invalid` |
-| `label` | 없음 |
+| `label` | — |
 | `control` | `disabled`, `invalid` |
 | `start-input` | `disabled`, `invalid` |
 | `end-input` | `disabled`, `invalid` |
 | `trigger` | `open`, `closed` |
-| `hint` | 없음 |
-| `error` | 없음 |
+| `hint` | — |
+| `error` | — |
 | `popup` | `open`, `closed` |
-
-```css
-[data-krds-component="date-input"][data-krds-part="root"] { /* ... */ }
-```
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_09_01.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/)를 따릅니다.

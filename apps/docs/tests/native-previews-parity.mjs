@@ -41,7 +41,7 @@ async function runDemo(context, demo, width) {
     if (needsClock.has(demo.componentId)) { await page.emulateMedia({ reducedMotion: 'no-preference' }); await page.clock.install(); }
     const path = demo.framework === 'qwik' ? `${demo.componentId}/${demo.exampleId}/index.html` : `index.html?component=${demo.componentId}&example=${demo.exampleId}`;
     await page.goto(`${server.origin}/krds/previews/${demo.framework}/${path}`);
-    await page.locator('[data-preview-return]').waitFor();
+    await page.locator('[data-preview-ready]').waitFor({ state: 'attached' });
     await page.evaluate(() => document.fonts.ready);
     await new Promise(done => setTimeout(done, 250));
     const steps = [];

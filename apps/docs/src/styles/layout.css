@@ -69,7 +69,6 @@ body { font-family: 'Pretendard GOV', sans-serif; font-size: var(--krds-pc-font-
 .native-demo-framework-note { font-size: 1.3rem; font-weight: 400; color: var(--krds-light-color-text-subtle); }
 .native-demo-framework > svg { inline-size: 2rem; block-size: 2rem; flex: none; fill: currentColor; }
 @media (forced-colors: active) { .native-demo-framework > svg { fill: CanvasText; } }
-.native-demo-package { font-size: 1.4rem; overflow-wrap: anywhere; margin: 0; }
 .native-demo-actions { margin-block: 0 1.2rem; align-items: center; }
 .native-demo-status { font-size: 1.4rem; margin: 0 0 0 auto; color: var(--krds-light-color-text-subtle); }
 .native-demo-views { margin-block-start: 1.2rem; }
@@ -77,11 +76,11 @@ body { font-family: 'Pretendard GOV', sans-serif; font-size: var(--krds-pc-font-
 .native-demo-views > [data-krds-part="list"] > [data-krds-part="trigger"] { min-inline-size: 0; block-size: var(--krds-size-height-5); padding-inline: var(--krds-padding-5); font-size: 1.5rem; background: transparent; border-color: transparent; }
 .native-demo-views > [data-krds-part="panel"] { margin-block-start: 1.2rem; }
 .native-demo-views .native-demo-source { margin-block-start: 0; }
-.native-demo-skip:not(:focus-within), .native-demo-exit:not(:focus) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.native-demo-skip:not(:focus-within) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .native-demo iframe { width: 100%; display: block; border: 1px solid var(--krds-light-color-border-gray-light); border-radius: .8rem; background: white; }
 .native-demo-source { margin-block-start: 1.6rem; min-inline-size: 0; }
 .native-demo-download { margin-block: .8rem 0; font-size: 1.4rem; }
 .native-demo-source .docs-code pre { max-block-size: 48rem; }
 .native-demo-excerpt { margin: .8rem 0 1.2rem; min-inline-size: 0; }
 .native-demo-excerpt > figcaption { margin-block-end: .4rem; font-size: 1.4rem; font-weight: 700; overflow-wrap: anywhere; }
-.native-demo-exit { font-size: 1.4rem; margin-block: .8rem; }
+

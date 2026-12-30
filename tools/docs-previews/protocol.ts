@@ -15,8 +15,6 @@ export type PreviewMessage = PreviewIdentity & ({
 } | {
     type: 'error';
     message: string;
-} | {
-    type: 'return-focus';
 });
 export type PreviewInit = PreviewIdentity & {
     type: 'init';
@@ -35,7 +33,7 @@ export function parsePreviewMessage(value: unknown): PreviewMessage | null {
     if (!identity(v))
         return null;
     const extra = v.type === 'size' ? ['height'] : v.type === 'error' ? ['message'] : [];
-    if (!['ready', 'size', 'error', 'return-focus'].includes(v.type as string) || Object.keys(v).sort().join() !== ['version', 'framework', 'componentId', 'exampleId', 'token', 'type', ...extra].sort().join())
+    if (!['ready', 'size', 'error'].includes(v.type as string) || Object.keys(v).sort().join() !== ['version', 'framework', 'componentId', 'exampleId', 'token', 'type', ...extra].sort().join())
         return null;
     if (v.type === 'size' && (typeof v.height !== 'number' || !Number.isFinite(v.height) || v.height < 0))
         return null;

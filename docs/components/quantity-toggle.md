@@ -6,24 +6,13 @@ title: 'Quantity toggle'
 
 **수량 토글** — 버튼으로 수량을 하나씩 늘리거나 줄이게 합니다.
 
-`QuantityToggle` · `@unofficial-krds/<프레임워크>/quantity-toggle` · CSS `@unofficial-krds/styles/quantity-toggle.css`
-
 ## 사용법 {#usage}
 
 - 증명서 발급 부수나 관람 인원처럼 대부분의 사용자가 비슷한 값을 고르는 수량을, 키보드 입력 없이 버튼으로 조정하게 할 때 씁니다.
-- 처음 값은 사용자가 가장 자주 고르는 값으로 둡니다.
-- 레이블을 항상 제공해 어떤 수량을 고르는지 알 수 있게 합니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
 - 나이처럼 고를 수 있는 값의 범위가 넓으면 쓰지 않습니다. 선택할 수 있는 값은 11단계 이내로 제한하고, 더 많이 필요하면 `TextInput`을 씁니다.
-
-## 접근성 {#accessibility}
-
-- 레이블이 붙은 그룹으로 묶고, 버튼에는 레이블을 포함한 이름(예: “인원 줄이기”, “인원 늘리기”)을 붙입니다.
-- 수량이 바뀌면 화면 낭독기가 새 값을 읽습니다. 가운데 수량은 읽기 전용 텍스트이며 직접 입력할 수 없습니다.
-- 최솟값이나 최댓값에 닿은 버튼은 사용할 수 없는 상태로 알리되 초점은 그대로 유지합니다.
-- 버튼은 수량을 가운데 두고 양쪽에 떨어뜨려 배치하고, 누르기 쉽게 충분히 크게 유지합니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -52,9 +41,7 @@ title: 'Quantity toggle'
 | `step` | `number` | `1` | 버튼을 한 번 누를 때 바뀌는 크기입니다. `min`부터 `max`까지 `step` 간격으로 나눈 값이 11개를 넘을 수 없습니다. |
 | `unit` | `string` | — | 수량 뒤에 붙여 보여 줄 단위입니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
-
-표에 나온 타입입니다.
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 
 ```ts
 export interface ValueChangeDetails<T> {
@@ -64,22 +51,17 @@ export interface ValueChangeDetails<T> {
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/quantity-toggle.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/quantity-toggle.css`의 [선택자](../getting-started/styling.md#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `at-minimum`, `at-maximum`, `disabled` |
-| `label` | 없음 |
+| `label` | — |
 | `decrement` | `at-minimum`, `disabled` |
 | `output` | `at-minimum`, `at-maximum`, `disabled` |
 | `increment` | `at-maximum`, `disabled` |
 | `hidden-input` | `disabled` |
 
-```css
-[data-krds-component="quantity-toggle"][data-krds-part="root"] { /* ... */ }
-```
-
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_12_04.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/index.md)를 따릅니다.

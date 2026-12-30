@@ -24,7 +24,7 @@ export async function captureVisual({ browser, browserName, origin, entry, evide
       await page.locator('.native-demo').scrollIntoViewIfNeeded();
       await page.locator('.native-demo-status').filter({ hasText: READY }).waitFor({ timeout: 20000 });
       const frame = await (await page.locator('.native-demo iframe').elementHandle()).contentFrame();
-      await frame.waitForSelector('[data-preview-return]');
+      await frame.waitForSelector('[data-preview-ready]', { state: 'attached' });
       await page.evaluate(() => scrollTo(0, 0));
       await page.waitForTimeout(100);
       await shot('top', path => page.screenshot({ path }));

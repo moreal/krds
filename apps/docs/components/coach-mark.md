@@ -6,23 +6,14 @@ title: 'Coach mark'
 
 **코치마크** — 화면의 특정 요소를 짚어 가며 새 기능이나 사용법을 안내합니다.
 
-`CoachMark` · `@unofficial-krds/<프레임워크>/coach-mark` · CSS `@unofficial-krds/styles/coach-mark.css`
-
 ## 사용법 {#usage}
 
 - 과업의 단계를 순서대로 따라 하게 안내하거나, 화면에서 쓸 수 있는 기능을 훑어 보여 줄 때 씁니다.
 - 사용자가 시작 버튼을 눌렀을 때만 실행합니다. 페이지를 열자마자 자동으로 띄우지 않습니다.
-- 한 페이지에 4개 이하가 적당하고 전체는 15단계를 넘기지 않습니다. 제목은 한 줄, 안내문은 세 줄 이내로 씁니다.
-- 코치마크가 떠 있는 동안에는 다른 알림이나 배너를 띄우지 않습니다. 안내문에 링크를 넣는다면 새 창으로 엽니다.
-- 사용자가 직접 해 봐야 넘어가는 단계는 `requiresAction`과 `onTargetAction`으로 실제 수행 여부를 확인한 뒤 다음 단계로 넘깁니다.
 
 ## 접근성 {#accessibility}
 
-- 팝오버를 대상 요소 바로 뒤에 넣어, 화면 낭독기가 대상 다음에 안내를 읽습니다. 그러려면 `boundaries`에 넘기는 요소를 실제 대상 바로 뒤에 둬야 합니다.
-- 단계가 바뀌면 팝오버 제목으로 초점을 옮깁니다.
-- 대상을 둘러싸는 스포트라이트는 장식이며 화면 낭독기가 읽지 않습니다.
-- 안내 중에도 대상 요소는 그대로 조작할 수 있고, 입력 중인 값도 유지됩니다.
-- 스타일을 바꿀 때는 스포트라이트와 주변 배경의 명도 대비를 3:1 이상으로 유지합니다.
+- `boundaries`에 넘기는 요소는 실제 대상 바로 뒤에 둡니다. 그래야 화면 낭독기가 대상 다음에 안내를 읽습니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -49,9 +40,7 @@ title: 'Coach mark'
 | `startActionId` **필수** | `string` | — | 따라하기를 시작하는 버튼의 `id`입니다. 사용자가 코치마크를 닫으면 이 버튼으로 초점을 돌려줍니다. |
 | `fallbackFocusId` | `string` | — | 시작 버튼이 사라졌거나 쓸 수 없을 때 대신 초점을 받을 요소의 `id`입니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
-
-표에 나온 타입입니다.
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
 
 ```ts
 export interface OpenChangeDetails {
@@ -86,26 +75,21 @@ export interface CoachMarkBoundary {
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/coach-mark.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/coach-mark.css`의 [선택자](../getting-started/styling#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `open`, `closed`, `current-step`, `waiting`, `missing-target` |
 | `spotlight` | `open`, `closed`, `current-step` |
 | `popover` | `open`, `closed`, `current-step`, `waiting`, `missing-target` |
-| `title` | 없음 |
-| `instruction` | 없음 |
+| `title` | — |
+| `instruction` | — |
 | `position` | `current-step` |
-| `actions` | 없음 |
-| `stop` | 없음 |
+| `actions` | — |
+| `stop` | — |
 | `previous` | `current-step` |
 | `next` | `current-step` |
-
-```css
-[data-krds-component="coach-mark"][data-krds-part="root"] { /* ... */ }
-```
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_08_04.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/)를 따릅니다.

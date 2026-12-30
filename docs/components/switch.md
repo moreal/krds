@@ -6,28 +6,14 @@ title: 'Toggle switch'
 
 **토글 스위치** — 설정 하나를 켜거나 끕니다.
 
-`Switch` · `@unofficial-krds/<프레임워크>/switch` · CSS `@unofficial-krds/styles/switch.css`
-
 ## 사용법 {#usage}
 
 - 알림 표시 여부처럼 켜짐과 꺼짐 두 상태뿐인 설정을 바꾸고, 그 결과가 즉시 반영될 때 씁니다.
-- 레이블은 가능하면 명사형으로 스위치의 목적을 적고, 상태가 바뀌어도 레이블을 바꾸지 않습니다. 상태를 글로 보여 주려면 스위치 옆에 별도 텍스트를 둡니다.
-- 레이블과 스위치를 가까이 둡니다. 한 화면의 스위치는 모두 같은 배치를 씁니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
 - 별도의 제출이나 적용 단계가 있어야 반영되는 선택에는 `Checkbox`나 `RadioGroup`을 씁니다.
-- 서로 배타적인 선택지가 셋 이상이거나 두 상태가 서로 반대가 아니면 `RadioGroup`을 씁니다. 하나의 레이블로 두 상태를 설명하기 어려울 때도 라디오 버튼 두 개로 나눠 각각 레이블을 붙입니다.
-- 선택지가 계층을 이루면 일부 선택 상태를 표시하는 `Checkbox` 목록을 씁니다.
-- 켜짐도 꺼짐도 아닌 기본 상태가 필요한 경우에는 쓰지 않습니다. 스위치는 항상 둘 중 한 상태를 가집니다.
-
-## 접근성 {#accessibility}
-
-- `role="switch"`인 체크박스로 표시되어 화면 낭독기가 스위치임과 현재 켜짐 상태를 읽어 줍니다.
-- `label`이 스위치의 이름이 되며, 레이블 영역까지 누를 수 있어 조작 대상이 넓어집니다.
-- 도움말이 있으면 `helpId`로 연결해 화면 낭독기가 스위치에 닿았을 때 함께 읽게 합니다.
-- 켜짐과 꺼짐을 트랙 색과 함께 핸들 위치로도 전달하므로 색만으로 구분하지 않습니다.
-- 트랙, 핸들과 주변 배경의 명도 대비를 3:1 이상으로 유지합니다.
+- 서로 배타적인 선택지가 셋 이상이거나 두 상태가 서로 반대가 아니면 `RadioGroup`을 씁니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -54,24 +40,19 @@ title: 'Toggle switch'
 | `value` | `string` | `"on"` | 켜져 있을 때 폼으로 제출되는 값입니다. |
 | `size` | `'medium' \| 'large'` | `"medium"` | 스위치 크기입니다. `medium` 또는 `large`입니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/switch.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/switch.css`의 [선택자](../getting-started/styling.md#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `checked`, `unchecked`, `disabled` |
 | `control` | `checked`, `unchecked`, `disabled` |
-| `label` | 없음 |
-| `help` | 없음 |
-
-```css
-[data-krds-component="switch"][data-krds-part="root"] { /* ... */ }
-```
+| `label` | — |
+| `help` | — |
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_06_07.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/index.md)를 따릅니다.

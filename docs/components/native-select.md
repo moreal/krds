@@ -6,19 +6,16 @@ title: 'Select'
 
 **셀렉트** — 펼침 목록에서 하나를 고르게 합니다.
 
-`NativeSelect` · `@unofficial-krds/<프레임워크>/native-select` · CSS `@unofficial-krds/styles/native-select.css`
-
 ## 사용법 {#usage}
 
-- 여러 선택지 가운데 하나를 고르게 할 때 씁니다. 브라우저와 운영체제가 제공하는 기본 선택 목록을 그대로 씁니다.
-- 값을 고르는 것만으로 폼을 제출하거나 다른 화면으로 이동시키지 않습니다.
+- 여러 선택지 가운데 하나를 고르게 할 때 씁니다.
 - 아직 고르지 않은 상태가 필요하면 값이 빈 문자열인 안내용 옵션을 `options`의 맨 앞에 직접 넣습니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
 - 선택지를 서로 비교하며 골라야 하거나 빠르게 고르는 것이 중요하면 `RadioGroup`을 씁니다.
 - 여러 개를 동시에 골라야 하면 `Checkbox`나 다중 선택이 되는 드롭다운을 씁니다.
-- 선택지가 20개를 넘으면 좁은 목록에서 찾기 어렵습니다. 입력하면 일치하는 항목을 제안하는 콤보 상자를 쓰거나 셀렉트 여러 개로 나눕니다.
+- 선택지가 20개를 넘으면 콤보 상자를 쓰거나 셀렉트 여러 개로 나눕니다.
 
 ## 알아 둘 점 {#notes}
 
@@ -26,10 +23,7 @@ title: 'Select'
 
 ## 접근성 {#accessibility}
 
-- 실제 `select`와 `option` 요소를 쓰므로 화면 낭독기와 모바일 기기의 기본 선택 화면이 그대로 동작합니다.
-- `label`을 주면 컨트롤과 연결합니다. 레이블을 숨겨야 하면 `aria-label`이나 `aria-labelledby`로 반드시 이름을 줍니다.
-- `hint`와 `error`는 `aria-describedby`로 연결해 컨트롤과 함께 읽히게 합니다.
-- 비활성 옵션은 사용자가 고를 수 없습니다.
+- 레이블을 숨겨야 하면 `aria-label`이나 `aria-labelledby`로 반드시 이름을 줍니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -56,25 +50,20 @@ title: 'Select'
 | `required` | `boolean` | `false` | 필수 항목으로 만듭니다. 빈 값이 선택된 채로는 폼이 제출되지 않습니다. |
 | `disabled` | `boolean` | `false` | `true`이면 조작할 수 없고 폼 제출 값에서도 빠집니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/native-select.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/native-select.css`의 [선택자](../getting-started/styling.md#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `disabled`, `invalid` |
-| `label` | 없음 |
+| `label` | — |
 | `control` | `disabled`, `invalid` |
-| `hint` | 없음 |
-| `error` | 없음 |
-
-```css
-[data-krds-component="native-select"][data-krds-part="root"] { /* ... */ }
-```
+| `hint` | — |
+| `error` | — |
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_06_03.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/index.md)를 따릅니다.

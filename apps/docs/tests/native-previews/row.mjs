@@ -110,7 +110,6 @@ export async function runRow({ browser, browserName, origin, entry, manifest, re
     assert.equal(await demo.count(), 1, 'exactly one native demo section');
     await demo.scrollIntoViewIfNeeded();
     assert.equal((await demo.locator('.native-demo-frameworks > [role="tablist"] > [role="tab"][aria-selected="true"] .native-demo-framework-name').textContent()).trim(), entry.label, 'framework tab binding');
-    assert.equal((await page.locator('.native-demo-package').textContent()).replace(/\s+/g, ' ').trim(), `${entry.package} ${entry.packageVersion}`, 'displayed package identity');
     assert.equal(entry.status, 'playable', 'every registry row is playable');
     const item = acceptance.get(entry.acceptanceId);
     assert.ok(item && item.componentId === entry.componentId && item.classification === entry.classification, `acceptance ${entry.acceptanceId}`);
@@ -152,7 +151,7 @@ export async function runRow({ browser, browserName, origin, entry, manifest, re
     row.source = { path: example.path, symbolOrBranch: example.symbolOrBranch, sha256: example.sha256, entryUrl: entry.entryUrl };
     const fullBytes = row.sourceBytes; delete row.sourceBytes;
     let frame = await frameOf(page);
-    await frame.waitForSelector('[data-preview-return]');
+    await frame.waitForSelector('[data-preview-ready]', { state: 'attached' });
     row.initial = await observe(frame);
     await shot('initial');
     const frameDup = await duplicateIds(frame), shellDup = await duplicateIds(page);
@@ -174,7 +173,7 @@ export async function runRow({ browser, browserName, origin, entry, manifest, re
     const resetSrc = new URL(await iframe.getAttribute('src'));
     assert.notEqual(resetSrc.searchParams.get('token'), token, 'reset uses a fresh token');
     frame = await frameOf(page);
-    await frame.waitForSelector('[data-preview-return]');
+    await frame.waitForSelector('[data-preview-ready]', { state: 'attached' });
     row.reset = await observe(frame);
     await shot('reset');
     const modalAtStart = await startsWithModalOpen(frame);

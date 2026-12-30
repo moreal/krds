@@ -6,14 +6,10 @@ title: 'Tooltip'
 
 **툴팁** — 요소에 마우스를 올리거나 초점을 두면 짧은 설명을 보여 줍니다.
 
-`Tooltip` · `@unofficial-krds/<프레임워크>/tooltip` · CSS `@unofficial-krds/styles/tooltip.css`
-
 ## 사용법 {#usage}
 
 - 텍스트 레이블이 없는 아이콘 버튼에 레이블을 보여 줄 때 씁니다.
 - 단어 뜻처럼, 꼭 필요하지는 않지만 도움이 되는 짧은 추가 정보를 정보 아이콘 옆에 제공할 때 씁니다.
-- HTML `title` 속성 대신 툴팁을 쓰고, 둘을 함께 쓰지 않습니다.
-- 팝업이 화면 밖으로 나가거나 트리거와 설명 대상 콘텐츠를 가리지 않도록 `placement`를 정합니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
@@ -22,11 +18,7 @@ title: 'Tooltip'
 
 ## 접근성 {#accessibility}
 
-- 팝업은 `role="tooltip"`이며 트리거 바로 뒤에 놓여 화면 낭독기가 논리적인 순서로 읽습니다.
-- `description` 관계에서는 `triggerLabel`로 트리거의 기능을 나타내는 고유한 이름을 주고, 툴팁 텍스트는 `aria-describedby`로 연결됩니다.
-- `label` 관계에서는 툴팁 텍스트가 `aria-labelledby`로 트리거의 이름이 됩니다. 툴팁이 닫혀 있어도 이름은 유지됩니다.
 - 화면에 트리거가 여럿이면 이름이 서로 겹치지 않게 합니다.
-- 툴팁 안에는 링크나 버튼을 넣지 않습니다.
 - 터치 사용자는 마우스를 올릴 수 없으므로 트리거의 아이콘이나 레이블만으로도 의미가 통해야 합니다.
 
 ## 키보드 조작 {#keyboard}
@@ -52,9 +44,7 @@ title: 'Tooltip'
 | `fallbackFocusId` | `string` | — | `Esc`로 툴팁을 닫을 때 트리거가 사라졌거나 쓸 수 없으면 대신 초점을 받을 요소의 `id`입니다. |
 | `touchToggle` | `boolean` | — | `true`로 두면 터치 화면에서 트리거를 눌러 툴팁을 열고 닫을 수 있습니다. 바깥을 누르면 닫힙니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
-
-표에 나온 타입입니다.
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
 
 ```ts
 export interface OpenChangeDetails {
@@ -66,21 +56,16 @@ export type HelpPlacement = 'top-start' | 'top' | 'top-end' | 'bottom-start' | '
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/tooltip.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/tooltip.css`의 [선택자](../getting-started/styling#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `open`, `closed`, `suppressed`, `top-start`, `top`, `top-end`, `bottom-start`, `bottom`, `bottom-end` |
 | `trigger` | `open`, `closed`, `suppressed` |
 | `popup` | `open`, `closed`, `suppressed`, `top-start`, `top`, `top-end`, `bottom-start`, `bottom`, `bottom-end` |
-| `icon` | 없음 |
-| `text` | 없음 |
-
-```css
-[data-krds-component="tooltip"][data-krds-part="root"] { /* ... */ }
-```
+| `icon` | — |
+| `text` | — |
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_08_05.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/)를 따릅니다.

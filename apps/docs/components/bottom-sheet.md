@@ -6,26 +6,15 @@ title: 'Bottom sheet'
 
 **바텀시트** — 화면 아래에서 올라오는 패널에 보조 내용이나 선택지를 담습니다.
 
-`BottomSheet` · `@unofficial-krds/<프레임워크>/bottom-sheet` · CSS `@unofficial-krds/styles/bottom-sheet.css`
-
 ## 사용법 {#usage}
 
 - 현재 화면을 유지한 채 부가 정보나 세부 옵션을 잠깐 보여 주고 선택을 받을 때 씁니다.
-- 한 번에 하나만 엽니다. 시트 위에 시트를 겹쳐 쌓지 않습니다.
 - 닫기는 취소와 같습니다. 시트를 닫으면 확정하지 않은 선택은 버려져야 합니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
-- 항상 보여야 하는 정보나 도구에는 쓰지 않습니다. 시트는 화면 일부를 가립니다.
-- 오래 읽어야 하는 정책 문서나 서비스 이용 절차의 한 단계처럼 오래 머무는 내용에는 쓰지 않습니다. 시트는 잠깐 보여 주는 정보에 맞습니다.
-
-## 접근성 {#accessibility}
-
-- 제목을 이름으로 갖는 대화상자로 열리며, 열려 있는 동안 뒤쪽 화면은 조작하거나 읽을 수 없습니다.
-- 열리면 초점이 시트로 들어가고, 닫히면 시트를 연 요소로 돌아갑니다.
-- 상단에 닫기 버튼이 항상 있습니다. 끌어서 닫는 동작을 모르거나 쓸 수 없는 사용자도 시트를 닫을 수 있습니다.
-- 핸들은 '시트 닫기'라는 이름의 버튼으로, 누르면 시트가 닫힙니다.
-- 동작 줄이기 설정을 켠 사용자에게는 슬라이드 애니메이션 없이 표시합니다.
+- 항상 보여야 하는 정보나 도구에는 쓰지 않습니다.
+- 오래 읽어야 하는 정책 문서나 서비스 이용 절차의 한 단계처럼 오래 머무는 내용에는 쓰지 않습니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -49,9 +38,7 @@ title: 'Bottom sheet'
 | `returnFocusId` | `string` | — | 시트가 닫힌 뒤 시트를 연 요소로 초점을 돌려보낼 수 없을 때 대신 초점을 받을 요소의 `id`입니다. |
 | `dismissOnOutside` | `boolean` | `false` | `true`로 두면 시트 바깥을 눌러도 닫힙니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
-
-표에 나온 타입입니다.
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
 
 ```ts
 export interface OpenChangeDetails {
@@ -61,23 +48,18 @@ export interface OpenChangeDetails {
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/bottom-sheet.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/bottom-sheet.css`의 [선택자](../getting-started/styling#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `open`, `closed`, `dragging` |
 | `handle` | `dragging` |
-| `header` | 없음 |
-| `title` | 없음 |
-| `body` | 없음 |
-| `actions` | 없음 |
-| `close` | 없음 |
-
-```css
-[data-krds-component="bottom-sheet"][data-krds-part="root"] { /* ... */ }
-```
+| `header` | — |
+| `title` | — |
+| `body` | — |
+| `actions` | — |
+| `close` | — |
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_12_03.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/)를 따릅니다.

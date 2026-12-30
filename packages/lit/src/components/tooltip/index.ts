@@ -45,7 +45,7 @@ export class Tooltip extends KrdsElement {
             if (generation !== this.blurGeneration || !this.isConnected) return;
             const active = destination instanceof Element ? destination : deepActive(this.ownerDocument);
             const trigger = this.renderRoot.querySelector('button');
-            if (tabDeparture && active && active !== trigger && active !== this.ownerDocument.body && active.isConnected) this.keyboardDeparture = true;
+            if (tabDeparture && active !== trigger) this.keyboardDeparture = true;
             if (!(this.renderRoot as ShadowRoot).activeElement) this.show(false);
         });
     }

@@ -6,26 +6,19 @@ title: 'Tab'
 
 **탭** — 관련된 콘텐츠를 탭으로 나누어 한 번에 하나씩 보여 줍니다.
 
-`Tabs` · `@unofficial-krds/<프레임워크>/tabs` · CSS `@unofficial-krds/styles/tabs.css`
-
 ## 사용법 {#usage}
 
 - 한 페이지 안에서 관련된 콘텐츠를 여러 패널로 나누고, 한 번에 하나씩 전환해 보여 줄 때 씁니다.
 - 탭을 바꿔도 URL이 바뀌거나 페이지가 이동하지 않습니다. 다른 페이지로 이동하는 메뉴에는 쓰지 않습니다.
-- 탭 목록에는 반드시 이름을 붙입니다. 보이는 `label`을 주거나 `aria-label` 또는 `aria-labelledby`를 넘깁니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
-- 여러 탭에 나뉜 정보를 서로 비교해야 하는 경우에는 쓰지 않습니다. 한 패널의 내용을 기억한 채 다른 패널과 비교해야 합니다.
-- 순서대로 모두 읽어야 이해되는 내용에는 쓰지 않고, 단계를 차례로 진행하는 단계 마법사 형태로 구성합니다.
+- 여러 탭에 나뉜 정보를 서로 비교해야 하는 경우에는 쓰지 않습니다.
+- 순서대로 모두 읽어야 이해되는 내용에는 쓰지 않습니다.
 
 ## 접근성 {#accessibility}
 
-- `tablist`, `tab`, `tabpanel` 역할과 서로의 연결 관계를 전달하고, 선택된 탭을 `aria-selected`로 알립니다.
 - 탭 목록의 이름은 직접 넣습니다. `label`, `aria-label`, `aria-labelledby` 중 하나를 사용합니다.
-- 선택되지 않은 패널은 숨겨져 `Tab` 순서와 화면 낭독기에서 빠집니다.
-- 선택된 패널 안에 초점을 받을 요소가 없으면 패널 자체가 초점을 받아, 키보드 사용자가 내용에 닿을 수 있습니다.
-- 선택 상태는 색만이 아닌 표시로 구분하며, 초점 표시와도 구별됩니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -49,25 +42,20 @@ title: 'Tab'
 | `activationMode` | `'manual' \| 'automatic'` | `"manual"` | `manual`은 탭에 초점이 가도 선택되지 않고 `Enter`, `Space`, 클릭으로 선택합니다. `automatic`은 탭에 초점이 가면 바로 선택합니다. 패널 내용을 바로 보여 줄 수 있을 때만 `automatic`을 씁니다. |
 | `orientation` | `'horizontal' \| 'vertical'` | `"horizontal"` | 탭을 놓는 방향입니다. 방향키 이동도 이 방향을 따릅니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/tabs.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/tabs.css`의 [선택자](../getting-started/styling#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
-| `root` | 없음 |
-| `list` | 없음 |
+| `root` | — |
+| `list` | — |
 | `trigger` | `selected`, `disabled` |
 | `panel` | `active`, `inactive` |
-| `indicator` | 없음 |
-
-```css
-[data-krds-component="tabs"][data-krds-part="root"] { /* ... */ }
-```
+| `indicator` | — |
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_04_10.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/)를 따릅니다.

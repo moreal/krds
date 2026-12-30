@@ -14,17 +14,14 @@ test('native host validates identity and strict parent init, measures readiness 
  globalThis.window={parent,location:{search:'?component=button&example=default&token=0123456789abcdef',origin:'https://local'},addEventListener:(name,fn)=>listeners.set(name,fn),removeEventListener:name=>listeners.delete(name),requestAnimationFrame:fn=>{frame=fn;return 1},cancelAnimationFrame:()=>{frame=null}};
  globalThis.document={documentElement:{dataset:attrs},createElement:tag=>({tag,dataset:{},style:{},children:[],append(...n){this.children.push(...n)},addEventListener(name,fn){this[name]=fn},remove(){controls.pop()}})};
  globalThis.ResizeObserver=class{constructor(fn){measured=fn}observe(){}disconnect(){disconnected=true}};
- const root={scrollHeight:300,getBoundingClientRect:()=>({height:250,top:8}),append:el=>controls.push(el),addEventListener(){},removeEventListener(){}};
+ const root={dataset:{},style:{},scrollHeight:300,getBoundingClientRect:()=>({height:250,top:8}),append:el=>controls.push(el),addEventListener(){},removeEventListener(){}};
  const host=createPreviewHost({framework:'react',root});host.ready();frame();
  assert.deepEqual(sent.map(x=>x.data.type),['ready','size']);assert.equal(sent[1].data.height,324);assert.ok(sent.every(x=>x.origin==='https://local'));
  const init={...host.identity,type:'init',presentation:{colorMode:'forced-colors',reducedMotion:true}};
  const listener=listeners.get('message');
  for(const event of [{origin:'https://other',source:parent,data:init},{origin:'https://local',source:{},data:init},{origin:'https://local',source:parent,data:{...init,token:'wrongwrongwrongwrong'}}])listener(event);
  assert.deepEqual(attrs,{});listener({origin:'https://local',source:parent,data:init});assert.equal(attrs.previewColorMode,'forced-colors');
- const row=controls[0];
- assert.equal(controls.length,1);assert.equal(row.tag,'div');assert.equal(row.dataset.previewReturnRow,'');assert.equal(row.style.marginBlockStart,'16px');
- const exit=row.children.find(c=>c.dataset&&c.dataset.previewReturn!==undefined);assert.ok(exit,'[data-preview-return] still resolves inside the row');assert.equal(exit.tag,'button');
- exit.click();assert.equal(sent.at(-1).data.type,'return-focus');
+ assert.equal(root.dataset.previewReady,'');assert.equal(controls.length,0,'the host adds nothing to the example');
  host.dispose();host.dispose();assert.ok(disconnected);assert.equal(listeners.size,0);assert.equal(controls.length,0);const count=sent.length;host.ready();measured();assert.equal(sent.length,count);
 });
 test('native host returns null for an invalid identity and starts no transport',()=>{
@@ -32,7 +29,7 @@ test('native host returns null for an invalid identity and starts no transport',
  const parent={postMessage:data=>sent.push(data)};
  globalThis.document={documentElement:{dataset:{}},createElement:()=>({dataset:{},style:{},append(){},addEventListener(){},remove(){}})};
  globalThis.ResizeObserver=class{observe(target){observed.push(target)}disconnect(){}};
- const root={scrollHeight:10,getBoundingClientRect:()=>({height:10,top:0}),append(){},addEventListener(){},removeEventListener(){}};
+ const root={dataset:{},style:{},scrollHeight:10,getBoundingClientRect:()=>({height:10,top:0}),append(){},addEventListener(){},removeEventListener(){}};
  for(const search of ['?component=button&example=default&token=invalid','?component=splash-screen&example=default&token=0123456789abcdef','?component=Button&example=default&token=0123456789abcdef','?component=button&example=&token=0123456789abcdef','?example=default&token=0123456789abcdef']){
   globalThis.window={parent,location:{search,origin:'https://local'},addEventListener:(name,fn)=>listeners.set(name,fn),removeEventListener:name=>listeners.delete(name),requestAnimationFrame:()=>1,cancelAnimationFrame(){}};
   assert.equal(createPreviewHost({framework:'react',root}),null,search);
@@ -49,7 +46,7 @@ test('native host measures the actual document bottom spacing instead of a fixed
  globalThis.document={documentElement:html,body,createElement:()=>({dataset:{},style:{},append(){},addEventListener(){},remove(){}})};
  globalThis.getComputedStyle=el=>el===body?{paddingBottom:'24px',marginBottom:'0px',borderBottomWidth:'0px'}:{paddingBottom:'0px',marginBottom:'4px',borderBottomWidth:'0px'};
  globalThis.ResizeObserver=class{observe(){}disconnect(){}};
- const root={scrollHeight:300,getBoundingClientRect:()=>({height:250,top:8}),append(){},addEventListener(){},removeEventListener(){}};
+ const root={dataset:{},style:{},scrollHeight:300,getBoundingClientRect:()=>({height:250,top:8}),append(){},addEventListener(){},removeEventListener(){}};
  const host=createPreviewHost({framework:'react',root});host.ready();frame();
  assert.equal(sent.at(-1).height,300+8+24+4);
  getComputedStyle=el=>({paddingBottom:'4px',marginBottom:'0px',borderBottomWidth:'0px'});host.ready();frame();
@@ -61,7 +58,7 @@ test('native host announces readiness and measures only after document fonts are
  globalThis.window={parent:{postMessage:data=>sent.push(data)},location:{search:'?component=button&example=default&token=0123456789abcdef',origin:'https://local'},addEventListener(){},removeEventListener(){},requestAnimationFrame:fn=>{frame=fn;return 1},cancelAnimationFrame(){frame=null}};
  globalThis.document={documentElement:{dataset:{}},fonts:{ready:fontsReady},createElement:()=>({dataset:{},style:{},append(){},addEventListener(){},remove(){}})};
  globalThis.ResizeObserver=class{observe(){}disconnect(){}};
- const root={scrollHeight:300,getBoundingClientRect:()=>({height:250,top:8}),append(){},addEventListener(){},removeEventListener(){}};
+ const root={dataset:{},style:{},scrollHeight:300,getBoundingClientRect:()=>({height:250,top:8}),append(){},addEventListener(){},removeEventListener(){}};
  const host=createPreviewHost({framework:'react',root});host.ready();await Promise.resolve();
  assert.deepEqual(sent,[],'nothing is announced before fonts settle');
  resolveFonts();await fontsReady;await Promise.resolve();frame();
@@ -79,7 +76,7 @@ test('native host unions absolute descendants and measures fixed ones by content
  children[4].rect={width:0,height:0,bottom:950};
  globalThis.getComputedStyle=el=>children.includes(el)?el.style:{paddingBottom:'0px',marginBottom:'0px',borderBottomWidth:'0px',position:'static'};
  globalThis.ResizeObserver=class{observe(){}disconnect(){}};
- const root={scrollHeight:100,getBoundingClientRect:()=>({height:100,top:0}),querySelectorAll:()=>children,append(){},addEventListener(){},removeEventListener(){}};
+ const root={dataset:{},style:{},scrollHeight:100,getBoundingClientRect:()=>({height:100,top:0}),querySelectorAll:()=>children,append(){},addEventListener(){},removeEventListener(){}};
  const host=createPreviewHost({framework:'react',root});host.ready();frame();
  assert.equal(sent.at(-1).height,100+16,'bottom-anchored fixed sheets contribute nothing');
  for(const h of [662,684,706,1200]){sheet.offsetHeight=h;sheet.scrollHeight=h;sheet.clientHeight=h;sheet.rect.bottom=h;sheet.rect.top=h-300;window.innerHeight=h;frame();}
@@ -98,7 +95,7 @@ test('native host size sequence 575 -> 280 -> 575 never reports smaller, and rea
  globalThis.ResizeObserver=class{observe(){}disconnect(){}};
  let bottom=559; const popup={style:{position:'absolute',display:'block',visibility:'visible'},getBoundingClientRect:()=>({width:100,height:100,bottom})};
  globalThis.getComputedStyle=el=>el===popup?popup.style:{paddingBottom:'0px',marginBottom:'0px',borderBottomWidth:'0px',position:'static'};
- const root={scrollHeight:100,getBoundingClientRect:()=>({height:100,top:0}),querySelectorAll:()=>[popup],append(){},addEventListener(){},removeEventListener(){}};
+ const root={dataset:{},style:{},scrollHeight:100,getBoundingClientRect:()=>({height:100,top:0}),querySelectorAll:()=>[popup],append(){},addEventListener(){},removeEventListener(){}};
  const host=createPreviewHost({framework:'react',root});host.ready();
  const heights=[];for(const b of [559,264,559]){bottom=b;frame();heights.push(sent.at(-1).height);}
  assert.deepEqual(heights,[575,575,575]);
@@ -114,7 +111,7 @@ test('native host re-measures when a positioned child appears after ready and st
  const popup={style:{position:'absolute',display:'block',visibility:'visible'},getBoundingClientRect:()=>({width:100,height:300,bottom:559})};
  let children=[];
  globalThis.getComputedStyle=el=>el===popup?popup.style:{paddingBottom:'0px',marginBottom:'0px',borderBottomWidth:'0px',position:'static'};
- const root={scrollHeight:100,getBoundingClientRect:()=>({height:100,top:0}),querySelectorAll:()=>children,append(){},addEventListener(){},removeEventListener(){}};
+ const root={dataset:{},style:{},scrollHeight:100,getBoundingClientRect:()=>({height:100,top:0}),querySelectorAll:()=>children,append(){},addEventListener(){},removeEventListener(){}};
  const host=createPreviewHost({framework:'react',root});host.ready();frame();
  assert.equal(sent.at(-1).height,116);
  children=[popup];mutate();frame();
@@ -133,7 +130,7 @@ test('native host scans document.body for portalled overlays: absolute extends, 
  globalThis.ResizeObserver=class{observe(){}disconnect(){}};
  const el=(position,style,rect)=>({style:{position,display:'block',visibility:'visible',...style},getBoundingClientRect:()=>rect,scrollHeight:200,offsetHeight:200,clientHeight:200});
  globalThis.getComputedStyle=e=>e.style??{paddingBottom:'0px',marginBottom:'0px',borderBottomWidth:'0px',position:'static'};
- const root={scrollHeight:100,getBoundingClientRect:()=>({height:100,top:0}),querySelectorAll:()=>[],append(){},addEventListener(){},removeEventListener(){}};
+ const root={dataset:{},style:{},scrollHeight:100,getBoundingClientRect:()=>({height:100,top:0}),querySelectorAll:()=>[],append(){},addEventListener(){},removeEventListener(){}};
  const host=createPreviewHost({framework:'react',root});host.ready();frame();
  assert.equal(observed,body);assert.equal(sent.at(-1).height,116);
  inBody=[el('fixed',{bottom:'0px'},{width:100,height:900,top:0,bottom:1200})];mutate();frame();
@@ -151,7 +148,7 @@ test('native host classifies fixed boxes by geometry: popup extends, sheet and f
  globalThis.ResizeObserver=class{observe(){}disconnect(){}};
  const fixed=(top,bottom,content)=>({style:{position:'fixed',display:'block',visibility:'visible',bottom:'0px'},getBoundingClientRect:()=>({width:100,height:bottom-top,top,bottom}),scrollHeight:content,offsetHeight:bottom-top,clientHeight:bottom-top});
  globalThis.getComputedStyle=e=>e.style??{paddingBottom:'0px',marginBottom:'0px',borderBottomWidth:'0px',position:'static'};
- const root={scrollHeight:100,getBoundingClientRect:()=>({height:100,top:0}),append(){},addEventListener(){},removeEventListener(){}};
+ const root={dataset:{},style:{},scrollHeight:100,getBoundingClientRect:()=>({height:100,top:0}),append(){},addEventListener(){},removeEventListener(){}};
  const host=createPreviewHost({framework:'react',root});host.ready();
  list=[fixed(100,195,95)];frame();assert.equal(sent.at(-1).height,116,'bottom sheet (bottom === innerHeight) excluded');
  list=[fixed(0,195,300)];frame();assert.equal(sent.at(-1).height,116,'full-height panel excluded');
@@ -169,49 +166,37 @@ test('native host treats a fixed box within one pixel of the viewport bottom as 
  globalThis.ResizeObserver=class{observe(){}disconnect(){}};
  const fixed=(top,bottom,content)=>({style:{position:'fixed',display:'block',visibility:'visible'},getBoundingClientRect:()=>({width:100,height:bottom-top,top,bottom}),scrollHeight:content,offsetHeight:bottom-top});
  globalThis.getComputedStyle=e=>e.style??{paddingBottom:'0px',marginBottom:'0px',borderBottomWidth:'0px',position:'static'};
- const root={scrollHeight:100,getBoundingClientRect:()=>({height:100,top:0}),append(){},addEventListener(){},removeEventListener(){}};
+ const root={dataset:{},style:{},scrollHeight:100,getBoundingClientRect:()=>({height:100,top:0}),append(){},addEventListener(){},removeEventListener(){}};
  const host=createPreviewHost({framework:'react',root});
  host.ready();list=[fixed(300,599,700)];frame();assert.equal(sent.at(-1).height,116,'one pixel short of the viewport bottom still tracks the viewport');
  host.ready();list=[fixed(300,598,700)];frame();assert.equal(sent.at(-1).height,300+700+16,'two pixels short extends from its top by its content');
  delete globalThis.getComputedStyle;host.dispose();
 });
-test('native host reserves the height of a fixed KRDS tab bar below its exit control, inside shadow roots too',()=>{
- const sent=[]; let frame; const controls=[];
+test('native host reserves the height of a fixed KRDS tab bar below the example, inside shadow roots too',()=>{
+ const sent=[]; let frame;
  globalThis.window={scrollY:0,innerHeight:300,parent:{postMessage:data=>sent.push(data)},location:{search:'?component=tab-bar&example=default&token=0123456789abcdef',origin:'https://local'},addEventListener(){},removeEventListener(){},requestAnimationFrame:fn=>{frame=fn;return 1},cancelAnimationFrame(){}};
  const bar={dataset:{krdsComponent:'tab-bar',krdsPart:'root'},style:{position:'fixed',display:'block',visibility:'visible'},getBoundingClientRect:()=>({width:100,height:75.5,top:224.5,bottom:300})};
  let list=[bar];
  globalThis.document={documentElement:{dataset:{}},body:{querySelectorAll:()=>list},createElement:tag=>({tag,dataset:{},style:{},children:[],append(...n){this.children.push(...n)},addEventListener(){},remove(){}})};
  globalThis.getComputedStyle=e=>e.style?.position?e.style:{paddingBottom:'0px',marginBottom:'0px',borderBottomWidth:'0px',position:'static'};
  globalThis.ResizeObserver=class{observe(){}disconnect(){}};
- const root={scrollHeight:100,getBoundingClientRect:()=>({height:100,top:0}),append:el=>controls.push(el),addEventListener(){},removeEventListener(){}};
+ const root={dataset:{},style:{},scrollHeight:100,getBoundingClientRect:()=>({height:100,top:0}),append(){},addEventListener(){},removeEventListener(){}};
  const host=createPreviewHost({framework:'react',root});host.ready();frame();
- assert.equal(controls[0].style.paddingBlockEnd,'76px');
+ assert.equal(root.style.paddingBlockEnd,'76px');
  list=[{style:{},shadowRoot:{querySelectorAll:()=>[bar]},getBoundingClientRect:()=>({width:0,height:0,bottom:0})}];frame();
- assert.equal(controls[0].style.paddingBlockEnd,'76px','a bar rendered in an open shadow root is found');
+ assert.equal(root.style.paddingBlockEnd,'76px','a bar rendered in an open shadow root is found');
  list=[];frame();
- assert.equal(controls[0].style.paddingBlockEnd,'0px','nothing is reserved without a tab bar');
+ assert.equal(root.style.paddingBlockEnd,'0px','nothing is reserved without a tab bar');
  delete globalThis.getComputedStyle;host.dispose();
 });
-test('full-page return navigates to the preserved .html component route (astro build.format preserve)',()=>{
- const assigned=[]; const controls=[];
- const win={location:{search:'?component=tabs&example=default',origin:'https://local',assign:url=>assigned.push(url)},addEventListener(){},removeEventListener(){},requestAnimationFrame:()=>1,cancelAnimationFrame(){}};
- win.parent=win; globalThis.window=win;
- globalThis.document={documentElement:{dataset:{}},createElement:tag=>({tag,dataset:{},style:{},children:[],append(...n){this.children.push(...n)},addEventListener(name,fn){this[name]=fn},remove(){}})};
- globalThis.ResizeObserver=class{observe(){}disconnect(){}};
- const root={scrollHeight:10,getBoundingClientRect:()=>({height:10,top:0}),append:el=>controls.push(el),addEventListener(){},removeEventListener(){}};
- const host=createPreviewHost({framework:'qwik',root});host.ready();
- controls[0].children[0].click();
- assert.deepEqual(assigned,['/krds/components/tabs.html']);
- host.dispose();
-});
-test('a followed local link shows its destination above the return button',()=>{
+test('a followed local link shows its destination below the example',()=>{
  const listeners=new Map(),row=[];
- const element=()=>{const node={dataset:{},style:{},setAttribute(name,value){this[name]=value},append(){},addEventListener(){},before(...nodes){row.push(...nodes)},remove(){const at=row.indexOf(node);if(at>=0)row.splice(at,1)}};return node};
+ const element=()=>{const node={dataset:{},style:{},setAttribute(name,value){this[name]=value},remove(){const at=row.indexOf(node);if(at>=0)row.splice(at,1)}};return node};
  const location={search:'?component=link&example=default',origin:'https://local',hash:''};
  globalThis.document={documentElement:{dataset:{}},createElement:element};
  globalThis.ResizeObserver=class{observe(){}disconnect(){}};
  globalThis.window={location,addEventListener:(name,fn)=>listeners.set(name,fn),removeEventListener:name=>listeners.delete(name),requestAnimationFrame:()=>1,cancelAnimationFrame(){}};window.parent=window;
- const host=createPreviewHost({framework:'react',root:{append(){},addEventListener(){},removeEventListener(){}}});host.ready();
+ const host=createPreviewHost({framework:'react',root:{dataset:{},style:{},append(...nodes){row.push(...nodes)},addEventListener(){},removeEventListener(){}}});host.ready();
  const follow=hash=>{location.hash=hash;listeners.get('hashchange')();return row.map(node=>node.textContent)};
  assert.deepEqual(follow('#main-content'),[]);
  assert.deepEqual(follow('#local-home'),['로컬 예제 목적지: home']);

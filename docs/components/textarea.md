@@ -6,26 +6,18 @@ title: 'Textarea'
 
 **텍스트 영역 (Textarea)** — 여러 줄의 글을 입력받습니다.
 
-`Textarea` · `@unofficial-krds/<프레임워크>/textarea` · CSS `@unofficial-krds/styles/textarea.css`
-
 ## 사용법 {#usage}
 
 - 여러 줄의 텍스트를 입력받을 때 씁니다. 한 줄로 끝나는 값에는 텍스트 입력 필드를 씁니다.
-- 높이는 예상되는 입력 분량에 맞춥니다. 사용자가 스크롤하지 않고도 적당한 양의 텍스트를 한 번에 볼 수 있어야 합니다.
 - 글자 수 제한이 있으면 `maxLength`를 지정해 현재 글자 수와 최대 글자 수를 입력 영역 바로 뒤에 보여 줍니다.
-- 플레이스홀더를 레이블이나 도움말 대신 쓰지 않습니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
-- 여러 질문의 답을 한 영역에 받지 않습니다. 질문을 나누고, 가능하면 `RadioGroup`이나 `Checkbox`로 답하게 합니다.
+- 여러 질문의 답을 한 영역에 받지 않습니다.
 
 ## 접근성 {#accessibility}
 
-- `label`이 `textarea`와 연결되어 접근 가능한 이름이 되고, 레이블을 눌러도 입력 영역에 초점이 갑니다.
-- `helpId`와 `errorId`로 넘긴 요소가 입력 영역의 설명으로 연결됩니다. 도움말과 오류 메시지 요소는 직접 렌더링하고 같은 `id`를 붙입니다.
-- 글자 수 표시는 입력할 때마다 화면 낭독기가 읽어 주지 않으므로 입력을 방해하지 않습니다.
-- 입력 영역의 테두리나 배경은 인접 배경과 3:1 이상의 명도 대비를 유지합니다.
-- 복사와 붙여넣기를 막지 않습니다.
+- `helpId`와 `errorId`가 가리키는 요소는 직접 렌더링합니다.
 
 ## 키보드 조작 {#keyboard}
 
@@ -54,9 +46,7 @@ title: 'Textarea'
 | `readOnly` | `boolean` | `false` | 값을 읽기 전용으로 만듭니다. 초점은 받을 수 있고 폼 제출에도 포함됩니다. |
 | `maxLength` | `number` | — | 입력할 수 있는 최대 글자 수입니다. 지정하면 현재 글자 수 옆에 최대 글자 수를 함께 표시합니다. UTF-16 코드 유닛으로 세므로 이모지 등은 눈에 보이는 글자 수와 다를 수 있습니다. |
 
-속성 이름은 프레임워크 공통입니다. 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
-
-표에 나온 타입입니다.
+콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 
 ```ts
 export interface ValueChangeDetails<T> {
@@ -66,22 +56,17 @@ export interface ValueChangeDetails<T> {
 
 ## 스타일링 {#styling}
 
-`@unofficial-krds/styles/textarea.css`를 가져옵니다. 각 부분에는 `data-krds-part` 속성이 붙어 있어 CSS 선택자로 고를 수 있습니다. 상태는 `data-krds-state`에 공백으로 구분해 담깁니다.
+`@unofficial-krds/styles/textarea.css`의 [선택자](../getting-started/styling.md#select-parts-and-states)에 쓰는 값입니다.
 
-| 파트 | 상태 값 |
+| `data-krds-part` | `data-krds-state` |
 | --- | --- |
 | `root` | `disabled`, `readonly`, `invalid`, `focused` |
-| `label` | 없음 |
+| `label` | — |
 | `control` | `disabled`, `readonly`, `invalid`, `focused` |
-| `help` | 없음 |
-| `error` | 없음 |
+| `help` | — |
+| `error` | — |
 | `count` | `invalid` |
-
-```css
-[data-krds-component="textarea"][data-krds-part="root"] { /* ... */ }
-```
 
 ## 참고 {#references}
 
 - [KRDS 공식 안내](https://www.krds.go.kr/html/site/component/component_09_02.html)
-- KRDS에서 가져온 내용의 이용 조건은 [출처와 권리](../legal/index.md)를 따릅니다.
