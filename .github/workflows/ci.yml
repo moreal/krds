@@ -81,7 +81,7 @@ jobs:
         env:
           CI_REQUIRE_PROCESS_DISCOVERY: '1'
         run: |
-          node tools/yarn.mjs exec node --test tools/ci/selection.test.mjs tools/ci/release-integration.test.mjs tools/ci/release-phases.test.mjs tools/ci/parallel-ci.test.mjs tools/ci/task-cache.test.mjs tools/ci/task-inputs.test.mjs tools/ci/process-runner.test.mjs tools/ci/portability.test.mjs tools/ci/workflow.test.mjs
+          node tools/yarn.mjs exec node --test tools/ci/selection.test.mjs tools/ci/release-integration.test.mjs tools/ci/release-phases.test.mjs tools/ci/parallel-ci.test.mjs tools/ci/task-cache.test.mjs tools/ci/task-inputs.test.mjs tools/ci/executed-code.test.mjs tools/ci/process-runner.test.mjs tools/ci/portability.test.mjs tools/ci/workflow.test.mjs
       - name: Check actual affected propagation for eight change classes
         timeout-minutes: 3
         run: |
@@ -208,10 +208,18 @@ jobs:
           path: .nx/cache/ci-tasks
           key: task-results-stable-${{ matrix.framework }}-${{ hashFiles('.github/workflows/ci.yml') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: task-results-stable-${{ matrix.framework }}-${{ hashFiles('.github/workflows/ci.yml') }}-
+      - name: Restore the code that each catalog scenario ran last time
+        timeout-minutes: 2
+        uses: actions/cache/restore@v4
+        with:
+          path: .nx/cache/executed-code
+          key: executed-code-${{ matrix.framework }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: executed-code-${{ matrix.framework }}-
       - name: Run assigned targets within remaining job budget
         env:
           CI_TASK_CACHE_DIRECTORY: .nx/cache/ci-tasks
           CI_TASK_CACHE_REUSE: ${{ github.event_name == 'pull_request' }}
+          KRDS_EXECUTED_CODE_HISTORY: .nx/cache/executed-code
         timeout-minutes: 57
         run: |
           elapsed_ms=$(( $(date +%s) * 1000 - CI_JOB_STARTED_MS ))
@@ -225,6 +233,13 @@ jobs:
         with:
           path: .nx/cache/ci-tasks
           key: task-results-stable-${{ matrix.framework }}-${{ hashFiles('.github/workflows/ci.yml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Keep the code that each catalog scenario ran
+        if: ${{ always() && hashFiles('.nx/cache/executed-code/**') != '' }}
+        timeout-minutes: 2
+        uses: actions/cache/save@v4
+        with:
+          path: .nx/cache/executed-code
+          key: executed-code-${{ matrix.framework }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Collect diagnostic fallback
         timeout-minutes: 1
         if: always()

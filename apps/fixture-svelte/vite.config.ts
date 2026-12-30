@@ -11,4 +11,4 @@ export default defineConfig({ plugins: [{ name: 'scoped-fixture-cleanup', buildS
     if (!ordinaryOutputs.includes(entry)) throw new Error(`Unowned Svelte fixture output: ${entry}`);
     rmSync(resolve(dist, entry), { recursive: true, force: true });
   }
-} }, svelte()], build: { outDir: 'dist', emptyOutDir: false } });
+} }, svelte()], build: { outDir: 'dist', emptyOutDir: false, minify: false } });
