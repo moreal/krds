@@ -31,7 +31,7 @@ try{for(const [name,engine]of [['chromium',chromium],['webkit',webkit]]){
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);results.push({engine:name,finalTransfer,navigation:'real hierarchy and current descendant IDs/href, desktop/mobile unique IDs, keyboard escape, search coordination and axe passed',errors,external});await context.close();console.log(name+': final hierarchical desktop/mobile navigation passed');continue;
  }
 
- for(const component of ['skip-link','header','main-menu','side-navigation','breadcrumb','in-page-navigation','footer','badge','button','switch','structured-list','link'])assert.ok(await page.locator(`[data-krds-component="${component}"]`).count(),component);
+ for(const component of ['skip-link','header','main-menu','side-navigation','in-page-navigation','footer','badge','button','switch','structured-list','link'])assert.ok(await page.locator(`[data-krds-component="${component}"]`).count(),component);
  assert.equal(await page.locator('astro-island').count(),1);assert.equal(await page.locator('main#docs-main').count(),1);assert.equal(indexRequests,0,'index stays lazy');
  // macOS WebKit follows Safari's native Option+Tab link-navigation preference.
  await page.keyboard.press(name==='webkit'&&process.platform==='darwin'?'Alt+Tab':'Tab');assert.match(await page.locator(':focus').textContent(),/본문 바로가기/);await page.keyboard.press('Enter');assert.equal(await page.locator(':focus').getAttribute('id'),'docs-main');const focusOutline=await page.locator(':focus').evaluate(e=>getComputedStyle(e).outlineStyle);

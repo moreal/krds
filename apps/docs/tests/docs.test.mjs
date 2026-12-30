@@ -123,7 +123,8 @@ test('Pages home is server-rendered with public Solid controls and historical do
   assert.equal([...html.matchAll(/<astro-island\b/g)].length, 1);
   assert.equal([...html.matchAll(/<main\b/g)].length, 1);
   assert.ok(html.includes('id="docs-main"'));
-  for (const component of ['skip-link', 'header', 'main-menu', 'side-navigation', 'breadcrumb', 'in-page-navigation', 'footer', 'structured-list', 'link', 'badge', 'button', 'switch']) assert.ok(html.includes(`data-krds-component="${component}"`), component);
+  for (const component of ['skip-link', 'header', 'main-menu', 'side-navigation', 'in-page-navigation', 'footer', 'structured-list', 'link', 'badge', 'button', 'switch']) assert.ok(html.includes(`data-krds-component="${component}"`), component);
+  assert.ok(!html.includes('data-krds-component="breadcrumb"'), 'KRDS leaves the breadcrumb off a landing page');
   // The SolidJS compiler writes static template text as numeric character references; the browser reads the same text.
   const text = html.replace(/<!--.*?-->/g, '').replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)));
   assert.ok(text.includes('알림 꺼짐 · 버튼 0회 누름'));

@@ -46,7 +46,7 @@ try {
     assert.ok(before.scrollWidth <= width + 1, `${tag} horizontal page fit`);
     const logo = page.locator('.docs-header img');
     const ratio = await logo.evaluate(img => img.naturalWidth / img.naturalHeight); assert.ok(Math.abs(ratio - 338 / 40) < .01);
-    const breadcrumb = page.locator(part('breadcrumb', 'root')); assert.equal((await breadcrumb.textContent()).trim(), '홈');
+    assert.equal(await page.locator(part('breadcrumb', 'root')).count(), 0, `${tag} the landing page has no breadcrumb`);
     const search = page.locator('#docs-search-trigger');
     assert.ok(await search.isVisible());
     assert.ok(await search.evaluate(element => element.scrollWidth <= element.clientWidth + 1), `${tag} readable search`);

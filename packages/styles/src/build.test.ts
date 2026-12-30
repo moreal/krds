@@ -244,3 +244,23 @@ test('prefix and suffix presentation selectors must match a supported value', ()
   assert.throws(() => placement('[data-krds-placement="top-"]'), /unknown placement top-/u);
   assert.throws(() => placement('[data-krds-placement*="op"]'), /unknown placement op/u);
 });
+test('the controls of a landing page move as the frozen kit does: 0.4s ease-in-out, and the switch on its own curve', () => {
+  const base = '.4s ease-in-out', slide = '.4s cubic-bezier(.4, 0, .23, 1)';
+  const cases: [string, string, string][] = [
+    ['button', '[data-krds-part="root"]', base], ['link', '[data-krds-part="root"]', base], ['structured-list', '[data-krds-part="cta"]', base],
+    ['main-menu', '[data-krds-part="trigger"]', base], ['main-menu', '[data-krds-part="trigger"]::before', base], ['main-menu', '[data-krds-part="indicator"]', base],
+    ['header', '[data-krds-part="search"]', base], ['footer', '[data-krds-part="privacy-link"]', base],
+    ['switch', '[data-krds-part="control"]', slide], ['switch', '[data-krds-part="control"]::before', slide],
+  ];
+  for (const [component, part, timing] of cases) {
+    const transitions: string[] = [];
+    postcss.parse(read(`./components/${component}.css`)).walkDecls('transition', decl => {
+      const rule = decl.parent;
+      if (rule?.type === 'rule' && rule.parent?.type === 'root' && (rule as postcss.Rule).selectors.includes(`[data-krds-component="${component}"]${part}`)) transitions.push(decl.value);
+    });
+    assert.equal(transitions.length, 1, `${component}${part}`);
+    assert.ok(transitions[0].includes(timing), `${component}${part}: ${transitions[0]}`);
+  }
+  assert.match(read('./base.css'), /prefers-reduced-motion: reduce\)[^}]*transition: none !important/u);
+  for (const component of ['main-menu', 'switch']) assert.match(read(`./components/${component}.css`), /prefers-reduced-motion: reduce\)[^}]*::before[^}]*transition: none/u);
+});
