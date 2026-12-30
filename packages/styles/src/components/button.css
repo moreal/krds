@@ -13,6 +13,7 @@
   color: var(--krds-light-color-text-inverse-static);
   cursor: pointer;
   white-space: normal;
+  transition: background-color .4s ease-in-out, border-color .4s ease-in-out, color .4s ease-in-out;
 }
 [data-krds-component="button"][data-krds-part="icon"] { flex: none; inline-size: 1em; block-size: 1em; }
 [data-krds-component="button"][data-krds-part="label"] { min-inline-size: 0; }

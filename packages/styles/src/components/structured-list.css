@@ -10,7 +10,7 @@
 [data-krds-component="structured-list"][data-krds-part="preview"] { max-inline-size: 100%; block-size: auto; }
 [data-krds-component="structured-list"][data-krds-part="content"] { display: flex; flex-direction: column; justify-content: flex-start; gap: var(--krds-structured-list--card-body-cont-gap); inline-size: 100%; min-inline-size: 0; }
 [data-krds-component="structured-list"][data-krds-part="item"] [data-krds-component="structured-list"][data-krds-part="header"], [data-krds-component="structured-list"][data-krds-part="cta"] { margin: 0; color: var(--krds-light-color-text-basic); font-size: var(--krds-pc-font-size-heading-small); font-weight: 700; }
-[data-krds-component="structured-list"][data-krds-part="cta"] { text-decoration: none; }
+[data-krds-component="structured-list"][data-krds-part="cta"] { text-decoration: none; transition: color .4s ease-in-out; }
 [data-krds-component="structured-list"][data-krds-part="cta"]:hover { text-decoration: underline; text-underline-offset: .5rem; }
 [data-krds-component="structured-list"][data-krds-part="cta"]:visited { color: var(--krds-light-color-link-visited); }
 [data-krds-component="structured-list"][data-krds-part="metadata"] { display: flex; flex-wrap: wrap; gap: var(--krds-gap-3); margin: 0; color: var(--krds-light-color-text-subtle); }
