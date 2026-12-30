@@ -75,7 +75,7 @@ export function CatalogExample({ componentId, initialState, host: initialHost = 
     };
     const body = (content: ReactNode) => <form onSubmit={e => { e.preventDefault(); setResult('제출 완료'); }} onReset={e => { if(e.defaultPrevented)return;
     if (host.cancelReset) e.preventDefault();
-    else if (componentId === 'checkbox'){commit({ indeterminate: initialState.indeterminate });setChildChecked(Object.fromEntries((host.children??[]).map((c:Data)=>[c.id,!!c.defaultChecked])));} }}>
+    else if (componentId === 'checkbox'){const children: Data[]=host.children??[];commit({ ...(data.checked!==undefined&&children.length?{checked:children.every(child=>child.defaultChecked)}:{}), indeterminate: initialState.indeterminate });setChildChecked(Object.fromEntries((host.children??[]).map((c:Data)=>[c.id,!!c.defaultChecked])));} }}>
     {content}<button type="reset">초기화</button><button type="submit">제출</button>
   </form>;
     useEffect(() => {

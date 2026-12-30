@@ -19,7 +19,7 @@ export class HelpPanel extends CatalogOpen implements OnDestroy {
  selected():string|null{return this.topic.current(this.selectedTopicId);}
  selectedTopic():C.HelpTopic|null{const id=this.selected();return id===null?null:this.topics.find(topic=>topic.id===id)??null;}
  selectTopic(id:string|null):void{this.topic.request(this.selectedTopicId,id,next=>this.topicChange.emit({id:next}));}
- openTopic(id:string):void{if(!this.isOpen())this.capture();this.selectTopic(id);this.setOpen(true);}
+ openTopic(id:string):void{if(!this.isOpen())this.capture();else if(this.selected()===id){this.capture();this.focusPanel();}this.selectTopic(id);this.setOpen(true);}
  choose(id:string):void{this.topic.request(this.selectedTopicId,this.selected()===id?null:id,next=>this.topicChange.emit({id:next}));}
  override setOpen(open:boolean):void{if(open&&!this.isOpen())this.capture();super.setOpen(open);}
  private capture():void{const active=this.document.activeElement as HTMLElement|null;const panel=this.layer?.element??this.wide?.nativeElement;if(active&&active!==this.document.body&&!panel?.contains(active)){this.trail=traceOpener(active);}}
@@ -27,10 +27,11 @@ export class HelpPanel extends CatalogOpen implements OnDestroy {
  private reconcile():void{
   const atMount=!this.reconciled;this.reconciled=true;
   const open=this.isOpen(),changedTopic=this.priorTopic!==undefined&&this.priorTopic!==this.selected();const opened=open&&!this.previous;const closed=!open&&this.previous;
-  if(opened&&!(atMount&&!this.narrow())||open&&changedTopic){this.capture();const generation=++this.generation;queueMicrotask(()=>{if(this.destroyed||generation!==this.generation||!this.isOpen())return;const panel=this.narrow()?this.layer?.element:this.wide?.nativeElement;if(usable(panel??null))panel!.focus();});}
+  if(opened&&!(atMount&&!this.narrow())||open&&changedTopic){this.capture();this.focusPanel();}
   if(closed){this.generation++;this.layer?.closeForOwner();this.restore();}
   this.previous=open;this.priorTopic=this.selected();
  }
+ private focusPanel():void{const generation=++this.generation;queueMicrotask(()=>{if(this.destroyed||generation!==this.generation||!this.isOpen())return;const panel=this.narrow()?this.layer?.element:this.wide?.nativeElement;if(usable(panel??null))panel!.focus();});}
  private restore(destroying=false):void{const candidates=[this.document.getElementById(this.actualOpenerId()),this.document.getElementById(this.fallbackFocusId),this.trail?.opener,...this.trail?.ancestors??[]].filter(node=>!destroying||!node||!this.element.contains(node));restoreCatalogFocus(this.document,candidates);}
  ngOnDestroy():void{this.destroyed=true;this.generation++;this.media?.removeEventListener('change',this.resize);const wasOpen=this.previous;this.layer?.closeForOwner();if(wasOpen)this.restore(true);}
 }

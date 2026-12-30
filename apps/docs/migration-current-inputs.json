@@ -351,7 +351,7 @@
     },
     {
       "sourcePath": "apps/fixture-react/src/CatalogExample.tsx",
-      "reason": "Comment cleanup (2026-12-13): the comment above CatalogExample that described the fixture and its stories is removed; the React example code is unchanged."
+      "reason": "Comment cleanup (2026-12-13): the comment above CatalogExample that described the fixture and its stories is removed; the React example code is unchanged. Checkbox reset (2026-12-30): a controlled Checkbox with children recomputes its checked value from their defaults on reset."
     },
     {
       "sourcePath": "apps/fixture-solid/src/examples.tsx",

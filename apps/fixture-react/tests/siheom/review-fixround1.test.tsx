@@ -27,9 +27,17 @@ test('F1 removing an older layer retains isolation and scroll lock for the newer
  const top=screen.getByRole('dialog',{name:'둘째 시트'});expect(top.closest('[inert]')).toBeNull();expect(document.body.style.overflow).toBe('hidden');expect(view.container.inert).toBe(true);
 });
 
-test('F9 sheet initialFocusId can select its actual first interactive close control',async()=>{
- render(<K.BottomSheet id="entry-sheet" defaultOpen title="진입 시트" initialFocusId="entry-sheet-close"><button>나중 작업</button></K.BottomSheet>);
- await waitFor(()=>expect(within(screen.getByRole('dialog',{name:'진입 시트'})).getByRole('button',{name:'닫기'})).toHaveFocus());
+test('a form reset still reaches Checkbox when the reset itself re-renders it',async()=>{
+ function Form(){const [resets,setResets]=useState(0);return <form onReset={()=>setResets(count=>count+1)}><K.Checkbox label="동의" name="consent" indeterminate={false} value={String(resets)}/><button type="reset">초기화</button></form>;}
+ render(<Form/>);await userEvent.click(screen.getByRole('checkbox',{name:'동의'}));expect(screen.getByRole('checkbox',{name:'동의'})).toBeChecked();
+ await userEvent.click(screen.getByRole('button',{name:'초기화'}));await waitFor(()=>expect(screen.getByRole('checkbox',{name:'동의'})).not.toBeChecked());
+});
+
+test('F9 sheet initialFocusId selects the sheet itself and rejects the close control that follows the handle',async()=>{
+ const view=render(<K.BottomSheet id="entry-sheet" defaultOpen title="진입 시트" initialFocusId="entry-sheet"><button>나중 작업</button></K.BottomSheet>);
+ await waitFor(()=>expect(screen.getByRole('dialog',{name:'진입 시트'})).toHaveFocus());
+ view.unmount();
+ expect(()=>render(<K.BottomSheet id="entry-sheet" defaultOpen title="진입 시트" initialFocusId="entry-sheet-close"><button>나중 작업</button></K.BottomSheet>)).toThrow(RangeError);
 });
 
 test('F4 two same-name stores preserve each file and unrelated successful controls',()=>{
@@ -114,7 +122,7 @@ for(const selected of [null,'empty'])test(`F14 Tutorial Start finds a real task 
 });
 
 test('F1 DateInput calendar composes inside a native sheet without inherited inertness',async()=>{
- render(<K.BottomSheet defaultOpen title="날짜 시트"><K.DateInput label="신청 날짜" defaultValue="2024-02-29"/></K.BottomSheet>);await userEvent.click(screen.getByRole('button',{name:'달력 열기'}));const calendar=screen.getByRole('dialog',{name:'날짜 선택'});expect(calendar.closest('[inert]')).toBeNull();expect(calendar.contains(document.activeElement)).toBe(true);await userEvent.keyboard('{Escape}');await waitFor(()=>expect(screen.queryByRole('dialog',{name:'날짜 선택'})).toBeNull());expect(screen.getByRole('dialog',{name:'날짜 시트'})).toBeVisible();
+ render(<K.BottomSheet defaultOpen title="날짜 시트"><K.DateInput label="신청 날짜" defaultValue="2024-02-29"/></K.BottomSheet>);await userEvent.click(screen.getByRole('button',{name:'달력 열기'}));const calendar=screen.getByRole('dialog',{name:'달력'});expect(calendar.closest('[inert]')).toBeNull();expect(calendar.contains(document.activeElement)).toBe(true);await userEvent.keyboard('{Escape}');await waitFor(()=>expect(screen.queryByRole('dialog',{name:'달력'})).toBeNull());expect(screen.getByRole('dialog',{name:'날짜 시트'})).toBeVisible();
 });
 test('F4 native choosers contribute no ephemeral same-name entries to the aggregate submission',()=>{
  const one={id:'one',file:new File(['1'],'one.txt'),status:'staged' as const},two={id:'two',file:new File(['22'],'two.txt'),status:'staged' as const};

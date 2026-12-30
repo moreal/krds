@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 const cli = await import('../testing/selection.mjs').catch(() => ({}));
 const network = await import('../testing/network.mjs').catch(() => ({}));
+const siheomReport = await import('../testing/siheom-report.mjs').catch(() => ({}));
 const driver = await import('../../packages/test-contracts/dist/driver.js').catch(() => ({}));
 
 test('CLI selects exactly requested frameworks and rejects empty/unsupported selections', () => {
@@ -18,6 +19,17 @@ test('CLI selects exactly requested frameworks and rejects empty/unsupported sel
   assert.throws(()=>cli.selectOptions(['--framework','lit'],'siheom'), /unsupported/);
   assert.deepEqual(cli.selectOptions(['--framework','solid'],'siheom').frameworks,['solid']);
   assert.throws(()=>cli.selectOptions(['--framework','react','--wat'],'contract'), /Unknown option/);
+});
+
+test('a selected siheom file that the framework config drops or that runs nothing is reported', () => {
+  const summary = {testResults:[
+    {name:'/app/tests/siheom/button.test.tsx',assertionResults:[{status:'passed'}]},
+    {name:'/app/tests/siheom/modal.test.tsx',assertionResults:[{status:'failed'}]},
+    {name:'/app/tests/siheom/tabs.test.tsx',assertionResults:[{status:'skipped'}]},
+    {name:'/app/tests/siheom/empty.test.tsx',assertionResults:[]},
+  ]};
+  assert.deepEqual(siheomReport.unexecutedFiles(['button.test.tsx','modal.test.tsx'],summary),[]);
+  assert.deepEqual(siheomReport.unexecutedFiles(['button.test.tsx','tabs.test.tsx','empty.test.tsx','dropped.test.tsx'],summary),['tabs.test.tsx','empty.test.tsx','dropped.test.tsx']);
 });
 
 test('story allowlist permits only real production assets and blocks APIs/external paths', () => {

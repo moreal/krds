@@ -1,0 +1,200 @@
+import type { SiheomKit, SiheomScenario } from './types.js';
+
+export function navigationScenarios({ actions, assertions, query }: SiheomKit): SiheomScenario[] {
+  return [
+    {
+      componentId: 'skip-link',
+      caseId: 'outcome-02',
+      behavior: '본문 바로가기를 누르면 초점이 링크를 떠난다',
+      steps: [
+        actions.click(query.link('본문 바로가기')),
+        assertions.not.focused(query.link('본문 바로가기')),
+      ],
+    },
+    {
+      componentId: 'header',
+      caseId: 'outcome-01',
+      behavior: '메뉴를 열면 하위 링크가 나오고 Escape로 닫으면 초점이 메뉴에 남는다',
+      steps: [
+        assertions.not.visible(query.link('신규 신청')),
+        actions.click(query.button('신청')),
+        assertions.expanded(query.button('신청')),
+        assertions.visible(query.link('신규 신청')),
+        actions.type(query.button('신청'), '{Escape}'),
+        assertions.not.expanded(query.button('신청')),
+        assertions.focused(query.button('신청')),
+      ],
+    },
+    {
+      componentId: 'header',
+      caseId: 'outcome-02',
+      behavior: '유틸리티가 다섯 개면 한 메뉴로 묶이고 눌러서 모두 볼 수 있다',
+      steps: [
+        assertions.not.visible(query.link('예제 도구 0')),
+        actions.click(query.button('유틸리티 메뉴')),
+        assertions.expanded(query.button('유틸리티 메뉴')),
+        assertions.count(query.link(/^예제 도구 \d$/), 5),
+      ],
+    },
+    {
+      componentId: 'main-menu',
+      caseId: 'outcome-02',
+      behavior: '상위 메뉴는 누를 때만 열리고 Escape로 닫으면 초점이 돌아온다',
+      steps: [
+        actions.hover(query.button('신청')),
+        assertions.not.expanded(query.button('신청')),
+        actions.click(query.button('신청')),
+        assertions.expanded(query.button('신청')),
+        assertions.current(query.link('신규 신청'), 'page'),
+        actions.type(query.button('신청'), '{Escape}'),
+        assertions.not.expanded(query.button('신청')),
+        assertions.focused(query.button('신청')),
+      ],
+    },
+    {
+      componentId: 'main-menu',
+      caseId: 'outcome-06',
+      behavior: '상위 메뉴를 열면 다음 단계의 분류가 접힌 채 나온다',
+      steps: [
+        assertions.not.visible(query.button('분류')),
+        actions.click(query.button('신청')),
+        assertions.not.expanded(query.button('분류')),
+      ],
+    },
+    {
+      componentId: 'breadcrumb',
+      caseId: 'outcome-02',
+      behavior: '주소가 없는 상위 경로는 링크가 아니다',
+      steps: [
+        assertions.href(query.link('홈'), '/local/home'),
+        assertions.not.visible(query.link('상위 분류')),
+      ],
+    },
+    {
+      componentId: 'breadcrumb',
+      caseId: 'outcome-04',
+      behavior: '긴 경로는 가운데를 줄이고 생략한 경로를 이름으로 알린다',
+      steps: [
+        assertions.visible(query.img('생략된 경로: 분류 0, 분류 1, 분류 2, 분류 3')),
+        assertions.not.visible(query.link('분류 0')),
+        assertions.visible(query.link('분류 6')),
+      ],
+    },
+    {
+      componentId: 'side-navigation',
+      caseId: 'outcome-02',
+      behavior: '한 갈래를 접어도 다른 갈래는 열려 있다',
+      steps: [
+        assertions.current(query.link('신규 신청'), 'page'),
+        actions.click(query.button('신청 접기')),
+        assertions.not.expanded(query.button('신청 펼치기')),
+        assertions.not.visible(query.link('신규 신청')),
+        assertions.expanded(query.button('이용 안내 접기')),
+        actions.click(query.button('신청 펼치기')),
+        assertions.visible(query.link('신규 신청')),
+      ],
+    },
+    {
+      componentId: 'in-page-navigation',
+      caseId: 'outcome-03',
+      behavior: '구역 링크를 누르면 현재 위치가 바뀌고 초점은 링크에 남는다',
+      steps: [
+        assertions.current(query.link('신청 개요'), 'location'),
+        actions.click(query.link('신청 조건')),
+        assertions.current(query.link('신청 조건'), 'location'),
+        assertions.not.current(query.link('신청 개요'), 'location'),
+        assertions.focused(query.link('신청 조건')),
+      ],
+    },
+    {
+      componentId: 'pagination',
+      caseId: 'outcome-03',
+      behavior: '범위를 벗어난 페이지는 이동하지 않고 고치면 이동한다',
+      steps: [
+        assertions.disabled(query.link('이전')),
+        actions.fill(query.textbox('페이지'), '99'),
+        actions.click(query.button('이동')),
+        assertions.description(query.textbox('페이지'), '1부터 12 사이의 페이지를 입력하세요.'),
+        assertions.not.visible(query.link('페이지 1')),
+        actions.fill(query.textbox('페이지'), '3'),
+        actions.click(query.button('이동')),
+        assertions.visible(query.link('페이지 1')),
+        assertions.not.visible(query.link('페이지 3')),
+        actions.click(query.link('페이지 2')),
+        assertions.not.visible(query.link('페이지 2')),
+        assertions.visible(query.link('페이지 3')),
+      ],
+    },
+    {
+      componentId: 'pagination',
+      caseId: 'outcome-04',
+      behavior: '더 보기를 누르면 보여 준 결과 수가 늘고 초점이 새 결과로 떠난다',
+      steps: [
+        assertions.textContent(
+          query.within(query.navigation('결과 더 보기'), query.status('')),
+          '10 / 24',
+        ),
+        actions.click(query.button('더 보기')),
+        assertions.textContent(
+          query.within(query.navigation('결과 더 보기'), query.status('')),
+          '20 / 24',
+        ),
+        assertions.not.focused(query.button('더 보기')),
+      ],
+    },
+    {
+      componentId: 'tab-bar',
+      caseId: 'outcome-03',
+      behavior: '전체메뉴를 열고 닫으면 초점이 전체메뉴로 돌아온다',
+      steps: [
+        assertions.current(query.link('홈'), 'page'),
+        actions.click(query.button('전체메뉴')),
+        assertions.visible(query.dialog('전체메뉴')),
+        actions.click(query.within(query.dialog('전체메뉴'), query.button('닫기'))),
+        assertions.not.visible(query.dialog('전체메뉴')),
+        assertions.focused(query.button('전체메뉴')),
+      ],
+    },
+    {
+      componentId: 'back-button',
+      caseId: 'outcome-02',
+      behavior: '작성 중에 뒤로 가면 먼저 묻고 취소하면 버튼으로 초점이 돌아온다',
+      steps: [
+        actions.click(query.button('뒤로가기')),
+        assertions.visible(query.dialog('작성 중인 내용이 있습니다')),
+        actions.click(query.button('취소')),
+        assertions.not.visible(query.dialog('작성 중인 내용이 있습니다')),
+        assertions.focused(query.button('뒤로가기')),
+      ],
+    },
+    {
+      componentId: 'link',
+      caseId: 'outcome-02',
+      behavior: '사용할 수 없는 링크는 비활성 상태를 알리고 주소가 없다',
+      steps: [
+        assertions.disabled(query.link('신청 안내')),
+        assertions.not.href(query.link('신청 안내'), '/local/application'),
+      ],
+    },
+    {
+      componentId: 'link',
+      caseId: 'outcome-04',
+      behavior: '새 창으로 여는 링크는 이름에서 새 창임을 알린다',
+      steps: [assertions.visible(query.link(/^외부 예제 안내\s*\(새 창 열림\)$/))],
+    },
+    {
+      componentId: 'language-switcher',
+      caseId: 'outcome-03',
+      behavior: '언어 목록을 열면 현재 언어를 알리고 Escape로 닫으면 초점이 돌아온다',
+      steps: [
+        actions.click(query.button('언어 변경 한국어')),
+        assertions.expanded(query.button('언어 변경 한국어')),
+        assertions.current(query.link('한국어'), 'true'),
+        assertions.visible(query.link('English')),
+        actions.type(query.button('언어 변경 한국어'), '{Escape}'),
+        assertions.not.expanded(query.button('언어 변경 한국어')),
+        assertions.focused(query.button('언어 변경 한국어')),
+      ],
+    },
+  ];
+}

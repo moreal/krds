@@ -2,7 +2,10 @@ import {Component,signal} from '@angular/core';
 import {render,screen,waitFor} from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
 import {TutorialPanel,CoachMark} from '@unofficial-krds/angular';
-import {expect,test} from 'vitest';
+import {afterEach,beforeEach,expect,test} from 'vitest';
+import {page} from 'vitest/browser';
+beforeEach(()=>page.viewport(390,800));
+afterEach(()=>page.viewport(1280,800));
 @Component({standalone:true,imports:[TutorialPanel,CoachMark],template:`<button id="narrow-outside">외부 작업</button><button id="narrow-target">안내 대상</button><div id="narrow-boundary"></div><krds-tutorial-panel #tutorial id="partial-panel" [open]="true" [running]="running()" [activePanel]="panel()" [tasks]="tasks" activeTaskId="task" activeStepId="step" startActionId="hidden-start" fallbackFocusId="inside-help-fallback" [showStart]="false" (stop)="stops=stops+1;running.set(false)"><button help-content id="inside-help-fallback">도움말 내부 대체 작업</button></krds-tutorial-panel><krds-coach-mark [open]="running()" [steps]="steps" [boundaries]="boundaries" stepId="step" startActionId="hidden-start" (stop)="tutorial.requestStop($event)"/>`})
 class PartialNarrow{readonly running=signal(true);readonly panel=signal<'help'|'tutorial'>('help');readonly tasks=[{id:'task',title:'좁은 화면 연습',steps:[{id:'step',title:'실제 단계',targetId:'narrow-target',instruction:'안내'}]}];readonly steps=this.tasks[0].steps;readonly boundaries=[{targetId:'narrow-target',insertionBoundaryId:'narrow-boundary'}];stops=0;}
 test('S5 accepted narrow Stop with rejected Tutorial exposure restores once inside the actual retained Help modal and preserves its trap',async()=>{

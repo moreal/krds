@@ -4,12 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test ../../tools/tests/harness.test.mjs ../../tools/tests/contract-observations.test.mjs src/patterns/flows.test.mjs",
+    "test": "node --test ../../tools/tests/harness.test.mjs ../../tools/tests/contract-observations.test.mjs src/patterns/flows.test.mjs src/siheom/coverage.test.mjs",
     "lint": "node ../../tools/check-workspace.mjs",
     "build:local": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {
+    "@siheom/core": "0.4.1",
     "@types/node": "24.13.3",
     "typescript": "6.0.2"
   },
@@ -38,6 +39,10 @@
     "./patterns": {
       "types": "./dist/patterns/index.d.ts",
       "import": "./dist/patterns/index.js"
+    },
+    "./siheom": {
+      "types": "./dist/siheom/index.d.ts",
+      "import": "./dist/siheom/index.js"
     }
   }
 }
