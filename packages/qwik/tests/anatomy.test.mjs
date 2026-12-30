@@ -51,10 +51,13 @@ test('FileUpload keeps one keyboard/AT file control: the visible picker opens th
     await page.getByRole('button', { name: 'Before', exact: true }).focus();
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('data-krds-part')), 'picker');
-    for (const key of ['Enter', ' ']) {
-      const chooser = page.waitForEvent('filechooser', { timeout: 5000 });
-      await page.keyboard.press(key === ' ' ? 'Space' : key);
-      await chooser;
+    let opened = 0;
+    page.on('filechooser', () => { opened += 1; });
+    await page.evaluate(() => document.readyState);
+    for (const [index, key] of ['Enter', 'Space'].entries()) {
+      await page.keyboard.press(key);
+      for (const deadline = Date.now() + 5000; opened <= index && Date.now() < deadline;) await page.waitForTimeout(20);
+      assert.equal(opened, index + 1, `${key} opens the native file chooser once`);
     }
   } finally { await close(); }
 });
