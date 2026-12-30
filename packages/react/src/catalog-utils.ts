@@ -15,8 +15,12 @@ export function useValue<T>(value: T | undefined, baseline: T | undefined, fallb
 }
 export function useFormReset<T extends HTMLElement>(ref: RefObject<T | null>, reset: () => void, reconcile: () => void) {
     const latest = useRef({reset,reconcile}); latest.current={reset,reconcile};
+    const bound = useRef<{form:HTMLFormElement;release:()=>void}>(undefined);
     useLayoutEffect(()=>{
-        const node=ref.current;const form=node?('form' in node?(node as unknown as HTMLInputElement).form:node.closest('form')):null;if(!form)return;
+        const node=ref.current;const form=node?('form' in node?(node as unknown as HTMLInputElement).form:node.closest('form')):null;
+        if(form===(bound.current?.form??null))return;
+        bound.current?.release();bound.current=undefined;
+        if(!form)return;
         const pending=new Set<ReturnType<typeof setTimeout>>();
         const handle=(event:Event)=>{
             // A native listener can precede React's delegated reset listener.
@@ -25,8 +29,9 @@ export function useFormReset<T extends HTMLElement>(ref: RefObject<T | null>, re
             pending.add(timer);
         };
         form.addEventListener('reset',handle);
-        return()=>{form.removeEventListener('reset',handle);for(const timer of pending)clearTimeout(timer);};
+        bound.current={form,release:()=>{form.removeEventListener('reset',handle);for(const timer of pending)clearTimeout(timer);}};
     });
+    useLayoutEffect(()=>()=>{bound.current?.release();bound.current=undefined;},[]);
 }
 export function unique(ids: readonly string[], name: string) { if (new Set(ids).size !== ids.length)
     throw new TypeError(`${name} IDs must be unique.`); }
