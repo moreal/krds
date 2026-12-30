@@ -8616,7 +8616,7 @@
       "artifacts": [
         {
           "framework": "react",
-          "artifactSha256": "86e55a9b181d796a13766c7bb4ce34bb60413a2a08a8652cb6cc408b336b3f34",
+          "artifactSha256": "93760e0eb221e9b867771f99aa39513a73b7df191b31a8d77ddc1ea4c175ce5f",
           "identity": {
             "package": "@unofficial-krds/react",
             "version": "0.1.0",
@@ -8625,28 +8625,28 @@
           },
           "files": [
             {
-              "path": "assets/index-B25YqWgl.js",
+              "path": "assets/index-D0FsOkJ4.css",
+              "sha256": "9cdc820417b87e2ced269c20c1c0c3816ba19ba5c10ce819fd5c6b0b41d062ad",
+              "size": 297362,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/react/assets/index-D0FsOkJ4.css",
+                "apps/docs/dist/previews/react/assets/index-D0FsOkJ4.css"
+              ]
+            },
+            {
+              "path": "assets/index-DuTsexaX.js",
               "sha256": "d17c3f6da640590bdc117d254ed1fa5bc5e83eb4ecd90e41a1d53a4771f3bcb1",
               "size": 383215,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/react/assets/index-B25YqWgl.js",
-                "apps/docs/dist/previews/react/assets/index-B25YqWgl.js"
-              ]
-            },
-            {
-              "path": "assets/index-BGr1-gki.css",
-              "sha256": "bbd4900826137c6f93313b47a84819614612f154a6b0b7de526eeadbb55c8211",
-              "size": 296103,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/react/assets/index-BGr1-gki.css",
-                "apps/docs/dist/previews/react/assets/index-BGr1-gki.css"
+                "apps/docs/public/previews/react/assets/index-DuTsexaX.js",
+                "apps/docs/dist/previews/react/assets/index-DuTsexaX.js"
               ]
             },
             {
               "path": "index.html",
-              "sha256": "32015f33fffd9ca66db40445ab041deecec61442cd9c3a6c8f4b2cc5644ee476",
+              "sha256": "10decd71fd0fca32d7e0c43dba8d3facfc85f7d5e1c0d86884cd76a74a25f80a",
               "size": 406,
               "rights": "compiled-code",
               "destinations": [
@@ -9193,7 +9193,7 @@
             },
             {
               "path": "packages/styles/dist/all.css",
-              "sha256": "421aacca8c24706a019ab6339391293a7d5b3942810d8526ec185e2924b9134f",
+              "sha256": "001a749807328f3ab26ead75fcb51ff840542d6016b25606d4803b8a1758457f",
               "rights": "krds-reference-adaptation",
               "sourceId": "krds-resource-resources-css-common-common.css",
               "licenseTextPath": "LICENSES/KRDS-copyright-en.html",
@@ -9351,7 +9351,7 @@
         },
         {
           "framework": "solid",
-          "artifactSha256": "cc81dc601429a85db92f50b9164822a0115c26f3afe775bc78e6e5513845f8a0",
+          "artifactSha256": "ff0a3bfcc1886cef6ef3c71c370f48949fd1abeeff3501bcc4bcc56375c22070",
           "identity": {
             "package": "@unofficial-krds/solid",
             "version": "0.1.0",
@@ -9360,28 +9360,28 @@
           },
           "files": [
             {
-              "path": "assets/index-BGr1-gki.css",
-              "sha256": "bbd4900826137c6f93313b47a84819614612f154a6b0b7de526eeadbb55c8211",
-              "size": 296103,
+              "path": "assets/index-D0FsOkJ4.css",
+              "sha256": "9cdc820417b87e2ced269c20c1c0c3816ba19ba5c10ce819fd5c6b0b41d062ad",
+              "size": 297362,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/solid/assets/index-BGr1-gki.css",
-                "apps/docs/dist/previews/solid/assets/index-BGr1-gki.css"
+                "apps/docs/public/previews/solid/assets/index-D0FsOkJ4.css",
+                "apps/docs/dist/previews/solid/assets/index-D0FsOkJ4.css"
               ]
             },
             {
-              "path": "assets/index-Cn6iojf5.js",
+              "path": "assets/index-fPP60hm4.js",
               "sha256": "836bc962ac007f7658b6238ba4c4bebc6ef9d226ed382f973c5da5c8d0aa759c",
               "size": 284310,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/solid/assets/index-Cn6iojf5.js",
-                "apps/docs/dist/previews/solid/assets/index-Cn6iojf5.js"
+                "apps/docs/public/previews/solid/assets/index-fPP60hm4.js",
+                "apps/docs/dist/previews/solid/assets/index-fPP60hm4.js"
               ]
             },
             {
               "path": "index.html",
-              "sha256": "53806c4b21b28e86d43d2e0a092d2e3420c53f91729d4f5dd4973ff6d5b0786f",
+              "sha256": "737abcde0a7705f17984b538cf27ff92ad6a14c109c19d57ced6affe6419f8a9",
               "size": 373,
               "rights": "compiled-code",
               "destinations": [
@@ -9958,7 +9958,7 @@
             },
             {
               "path": "packages/styles/dist/all.css",
-              "sha256": "421aacca8c24706a019ab6339391293a7d5b3942810d8526ec185e2924b9134f",
+              "sha256": "001a749807328f3ab26ead75fcb51ff840542d6016b25606d4803b8a1758457f",
               "rights": "krds-reference-adaptation",
               "sourceId": "krds-resource-resources-css-common-common.css",
               "licenseTextPath": "LICENSES/KRDS-copyright-en.html",
@@ -10264,7 +10264,7 @@
         },
         {
           "framework": "svelte",
-          "artifactSha256": "4cf086969f9d27507f9704cd8b04c74b46cba296586f92e90f26d8cdc6cc6ecb",
+          "artifactSha256": "75e731c2369719f47236e8ad5844f34bfc9ce38b0af6d0766a078ec2493bb1a5",
           "identity": {
             "package": "@unofficial-krds/svelte",
             "version": "0.1.0",
@@ -10273,28 +10273,28 @@
           },
           "files": [
             {
-              "path": "assets/index-B1omDtPU.css",
-              "sha256": "1f9cb2627f2571c53af39ed3748f741a203436e09d4aaa887f9252e5835c57bc",
-              "size": 296236,
+              "path": "assets/index-4zfWj4vX.css",
+              "sha256": "3bd0b31e33f0ab9c09a2bb5957cf7fa523212472274d68d782d31de8f6228bf8",
+              "size": 297495,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/svelte/assets/index-B1omDtPU.css",
-                "apps/docs/dist/previews/svelte/assets/index-B1omDtPU.css"
+                "apps/docs/public/previews/svelte/assets/index-4zfWj4vX.css",
+                "apps/docs/dist/previews/svelte/assets/index-4zfWj4vX.css"
               ]
             },
             {
-              "path": "assets/index-CWb0a4Ay.js",
+              "path": "assets/index-C5PvegK6.js",
               "sha256": "e63a0f542eba166c9a21e8a261609a59b197e6b954da0b8c532ddf0ae2b2d17c",
               "size": 237109,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/svelte/assets/index-CWb0a4Ay.js",
-                "apps/docs/dist/previews/svelte/assets/index-CWb0a4Ay.js"
+                "apps/docs/public/previews/svelte/assets/index-C5PvegK6.js",
+                "apps/docs/dist/previews/svelte/assets/index-C5PvegK6.js"
               ]
             },
             {
               "path": "index.html",
-              "sha256": "da17690ceed3c99295cdbf85eb1c6423f07c7ffced742057560f2b72ff84ad51",
+              "sha256": "6834f0ff4cdef939f614ccb3ba0c309ccd010a9feecc52f91e7363bb7a9c2824",
               "size": 410,
               "rights": "compiled-code",
               "destinations": [
@@ -10781,7 +10781,7 @@
             },
             {
               "path": "packages/styles/dist/all.css",
-              "sha256": "421aacca8c24706a019ab6339391293a7d5b3942810d8526ec185e2924b9134f",
+              "sha256": "001a749807328f3ab26ead75fcb51ff840542d6016b25606d4803b8a1758457f",
               "rights": "krds-reference-adaptation",
               "sourceId": "krds-resource-resources-css-common-common.css",
               "licenseTextPath": "LICENSES/KRDS-copyright-en.html",
@@ -11715,7 +11715,7 @@
         },
         {
           "framework": "vue",
-          "artifactSha256": "8b958922f512c09faad38e58e9ff0ad2bf33745064a5d97f98ff65285262880e",
+          "artifactSha256": "a57e96ae321b813340f9023f6990d2d94a030451048673a8c4787a43e3575f73",
           "identity": {
             "package": "@unofficial-krds/vue",
             "version": "0.1.0",
@@ -11724,28 +11724,28 @@
           },
           "files": [
             {
-              "path": "assets/index-BGr1-gki.css",
-              "sha256": "bbd4900826137c6f93313b47a84819614612f154a6b0b7de526eeadbb55c8211",
-              "size": 296103,
+              "path": "assets/index-D0FsOkJ4.css",
+              "sha256": "9cdc820417b87e2ced269c20c1c0c3816ba19ba5c10ce819fd5c6b0b41d062ad",
+              "size": 297362,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/vue/assets/index-BGr1-gki.css",
-                "apps/docs/dist/previews/vue/assets/index-BGr1-gki.css"
+                "apps/docs/public/previews/vue/assets/index-D0FsOkJ4.css",
+                "apps/docs/dist/previews/vue/assets/index-D0FsOkJ4.css"
               ]
             },
             {
-              "path": "assets/index-DyC3Cg4Z.js",
+              "path": "assets/index-Dg_BC8cW.js",
               "sha256": "6417fd6aa45f4a300dfe558a1a04fa00cc39c396cb3b1aeebb81c50cf5811637",
               "size": 287634,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/vue/assets/index-DyC3Cg4Z.js",
-                "apps/docs/dist/previews/vue/assets/index-DyC3Cg4Z.js"
+                "apps/docs/public/previews/vue/assets/index-Dg_BC8cW.js",
+                "apps/docs/dist/previews/vue/assets/index-Dg_BC8cW.js"
               ]
             },
             {
               "path": "index.html",
-              "sha256": "cfda2ea66ab3f55080c2ad6a1f34d2f946ed15c87e0cc3f4db294dfa58afa781",
+              "sha256": "90ece3281bcd1c1d3d7761d74f3ec281c1aa6d887f2974af58e02f998afa1f5a",
               "size": 393,
               "rights": "compiled-code",
               "destinations": [
@@ -12232,7 +12232,7 @@
             },
             {
               "path": "packages/styles/dist/all.css",
-              "sha256": "421aacca8c24706a019ab6339391293a7d5b3942810d8526ec185e2924b9134f",
+              "sha256": "001a749807328f3ab26ead75fcb51ff840542d6016b25606d4803b8a1758457f",
               "rights": "krds-reference-adaptation",
               "sourceId": "krds-resource-resources-css-common-common.css",
               "licenseTextPath": "LICENSES/KRDS-copyright-en.html",
@@ -12770,7 +12770,7 @@
         },
         {
           "framework": "angular",
-          "artifactSha256": "a50338986b1b7ac7f364bb91fe8b94c9d9ad87cb8b2ef9fa8e527c7449c2f641",
+          "artifactSha256": "bfb63ee0f9d60112eca248029dd9c2d386dc66ca6f46bb83d9ac85710a861136",
           "identity": {
             "package": "@unofficial-krds/angular",
             "version": "0.1.0",
@@ -12865,8 +12865,8 @@
             },
             {
               "path": "styles.css",
-              "sha256": "7eaa438d277b918d7dd1d1f8cae489895af3ccaf8f0cedc46db4036b9fce53c1",
-              "size": 296348,
+              "sha256": "4cd8a98144eba34df7efe95592e93770231551390658a6293bbfc3b16d43cf92",
+              "size": 297605,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/angular/styles.css",
@@ -13621,7 +13621,7 @@
             },
             {
               "path": "packages/styles/dist/all.css",
-              "sha256": "421aacca8c24706a019ab6339391293a7d5b3942810d8526ec185e2924b9134f",
+              "sha256": "001a749807328f3ab26ead75fcb51ff840542d6016b25606d4803b8a1758457f",
               "rights": "krds-reference-adaptation",
               "sourceId": "krds-resource-resources-css-common-common.css",
               "licenseTextPath": "LICENSES/KRDS-copyright-en.html",
@@ -14031,7 +14031,7 @@
         },
         {
           "framework": "lit",
-          "artifactSha256": "ee36c3092ea87c983b90b3b7476e52e1c1b71606923421fa108ecce62bde59f0",
+          "artifactSha256": "18b873e9217f677f04a20b88a6efb22797e97f6d1af8e5bb8abb417f694d5389",
           "identity": {
             "package": "@unofficial-krds/lit",
             "version": "0.1.0",
@@ -14040,28 +14040,28 @@
           },
           "files": [
             {
-              "path": "assets/index-BGr1-gki.css",
-              "sha256": "bbd4900826137c6f93313b47a84819614612f154a6b0b7de526eeadbb55c8211",
-              "size": 296103,
+              "path": "assets/index-Cth-swho.js",
+              "sha256": "a1a50251c10beea001faf0442814a7cb4ce71d229ed58a91e759e77a35692aa2",
+              "size": 844799,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/lit/assets/index-BGr1-gki.css",
-                "apps/docs/dist/previews/lit/assets/index-BGr1-gki.css"
+                "apps/docs/public/previews/lit/assets/index-Cth-swho.js",
+                "apps/docs/dist/previews/lit/assets/index-Cth-swho.js"
               ]
             },
             {
-              "path": "assets/index-Dagmjv8x.js",
-              "sha256": "a1ddea41933def9b2e483689084262d35d8efecf5f8a18bc0ce90dd7baed00c9",
-              "size": 841857,
+              "path": "assets/index-D0FsOkJ4.css",
+              "sha256": "9cdc820417b87e2ced269c20c1c0c3816ba19ba5c10ce819fd5c6b0b41d062ad",
+              "size": 297362,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/lit/assets/index-Dagmjv8x.js",
-                "apps/docs/dist/previews/lit/assets/index-Dagmjv8x.js"
+                "apps/docs/public/previews/lit/assets/index-D0FsOkJ4.css",
+                "apps/docs/dist/previews/lit/assets/index-D0FsOkJ4.css"
               ]
             },
             {
               "path": "index.html",
-              "sha256": "04a4da42da15625efdf39bf74ff8b56e1c962ce2a3f289276cf7155c95cce950",
+              "sha256": "2981366e23bb88c8a0f745cfa7121bbfe1792887fed9ddc98343be753d99aec6",
               "size": 400,
               "rights": "compiled-code",
               "destinations": [
@@ -14938,7 +14938,7 @@
             },
             {
               "path": "packages/styles/dist/all.css",
-              "sha256": "421aacca8c24706a019ab6339391293a7d5b3942810d8526ec185e2924b9134f",
+              "sha256": "001a749807328f3ab26ead75fcb51ff840542d6016b25606d4803b8a1758457f",
               "rights": "krds-reference-adaptation",
               "sourceId": "krds-resource-resources-css-common-common.css",
               "licenseTextPath": "LICENSES/KRDS-copyright-en.html",
@@ -14962,7 +14962,7 @@
             },
             {
               "path": "packages/styles/dist/lit.js",
-              "sha256": "ed4c48724379465805bbabde553cf26d55c1d48606f8e30610670fb852f71bf3",
+              "sha256": "b015ea7ce77f162c6e177066fd0e17a94ea1fd4adad72668036befddd427aab4",
               "rights": "krds-reference-adaptation",
               "sourceId": "krds-resource-resources-css-common-common.css",
               "licenseTextPath": "LICENSES/KRDS-copyright-en.html",
@@ -15608,7 +15608,7 @@
         },
         {
           "framework": "qwik",
-          "artifactSha256": "e9a23c2f50fe3ede9dfa76886907432dfd6884ec74171cccb59dd9f65eeff720",
+          "artifactSha256": "ba79b7c1603fcaf4b8fd74d81dfd654f2dbe45bbca432fc3e87d2e0c6999e09b",
           "identity": {
             "package": "@unofficial-krds/qwik",
             "version": "0.1.0",
@@ -15618,7 +15618,7 @@
           "files": [
             {
               "path": "accessible-media/default/index.html",
-              "sha256": "b1c8073b448a4778592a82441b7353fa0028048f973befe207f750731dd0cd8b",
+              "sha256": "429fd424bcfb32f2d08daed18f185f08d4c4f0fec2ca537e7dd21a2199f2f0d8",
               "size": 5822,
               "rights": "compiled-code",
               "destinations": [
@@ -15628,7 +15628,7 @@
             },
             {
               "path": "accordion/default/index.html",
-              "sha256": "623baa8e697e57523ce9dde82223c3cbf35f7a41b97fe53b23469b808867089e",
+              "sha256": "a440690d220c5f749335e34a98f32c42005a9427ff72707945685a5a19f2d09e",
               "size": 6907,
               "rights": "compiled-code",
               "destinations": [
@@ -15647,18 +15647,18 @@
               ]
             },
             {
-              "path": "assets/C9-ze2Fk-style.css",
-              "sha256": "7eaa438d277b918d7dd1d1f8cae489895af3ccaf8f0cedc46db4036b9fce53c1",
-              "size": 296348,
+              "path": "assets/IEaBbIIu-style.css",
+              "sha256": "4cd8a98144eba34df7efe95592e93770231551390658a6293bbfc3b16d43cf92",
+              "size": 297605,
               "rights": "compiled-code",
               "destinations": [
-                "apps/docs/public/previews/qwik/assets/C9-ze2Fk-style.css",
-                "apps/docs/dist/previews/qwik/assets/C9-ze2Fk-style.css"
+                "apps/docs/public/previews/qwik/assets/IEaBbIIu-style.css",
+                "apps/docs/dist/previews/qwik/assets/IEaBbIIu-style.css"
               ]
             },
             {
               "path": "back-button/default/index.html",
-              "sha256": "7f76197a10952cd7ba6cf7f26dea21058aba148daeefd58c976a160ebf1bbad3",
+              "sha256": "1845440533e3536412f8dc892e5513cc4e21a33451d824173ffbe6c50be792be",
               "size": 5172,
               "rights": "compiled-code",
               "destinations": [
@@ -15668,7 +15668,7 @@
             },
             {
               "path": "badge/default/index.html",
-              "sha256": "31ebcf93fea29e0a1b3432f3ac3bfe43f112cef8b519d624b838d55df2b79107",
+              "sha256": "8a754585abb820004ca8fb5a790c65b78cfa57d8fa98de76b4c0fc2086ff5105",
               "size": 4468,
               "rights": "compiled-code",
               "destinations": [
@@ -15678,7 +15678,7 @@
             },
             {
               "path": "bottom-sheet/default/index.html",
-              "sha256": "fc99b103a423de5a85597603a3d0f71aa7f354520b4275e92824efe300ef4347",
+              "sha256": "b1d48ff742d046dbec4adb75f649ab4ab023e5fcb6250c267cc55cc26864d31e",
               "size": 12529,
               "rights": "compiled-code",
               "destinations": [
@@ -15688,7 +15688,7 @@
             },
             {
               "path": "breadcrumb/default/index.html",
-              "sha256": "0daa0154c9707d22f8ee0042ace39dc663bda607060649ee93c11c9690560f75",
+              "sha256": "1b1a634fd6f56d5dfcb86dfaed38658c0b2fe8d394b4847ee7c15b48e1b6e8fc",
               "size": 5417,
               "rights": "compiled-code",
               "destinations": [
@@ -17548,7 +17548,7 @@
             },
             {
               "path": "button/default/index.html",
-              "sha256": "d0cba0305eace8206553824e0d67d8da51fd37326add40add6ef50decc9e94b6",
+              "sha256": "a815db474664819917ea0695c39eedfbdb93b35f95751611e5db6e985099427c",
               "size": 4858,
               "rights": "compiled-code",
               "destinations": [
@@ -17558,7 +17558,7 @@
             },
             {
               "path": "button/secondary/index.html",
-              "sha256": "3db57ae12cf20722672bf47c67f66c4949b54082879a26742716f60a200a150e",
+              "sha256": "18981021569e6c83231ab3943e2f3509e9e693dd697d7ac2fa5d16697c1202dd",
               "size": 4762,
               "rights": "compiled-code",
               "destinations": [
@@ -17568,7 +17568,7 @@
             },
             {
               "path": "calendar/default/index.html",
-              "sha256": "8fbc41688e208af747265f5181bb9a5b6221981c19deda1a13a1c1eb5ed3d9b6",
+              "sha256": "53a2d0f4b1056a11406eca54a88ed7297ada80552f25deda95a38b19714da491",
               "size": 31745,
               "rights": "compiled-code",
               "destinations": [
@@ -17578,7 +17578,7 @@
             },
             {
               "path": "carousel/default/index.html",
-              "sha256": "62df7cc0cb9864e0966e1d3a9d9b09591345fc246fe9b1357a1e1b63e4c0931c",
+              "sha256": "fdd76b4a29976bf410a86a81290880fdd4650192624f056db51112f5495e619c",
               "size": 10248,
               "rights": "compiled-code",
               "destinations": [
@@ -17588,7 +17588,7 @@
             },
             {
               "path": "checkbox/default/index.html",
-              "sha256": "75a25e26e23184f409450b69029c66c840d26df67523e00a76c20bac559ba003",
+              "sha256": "ea3f3d8923e4c94648185a5ddf937c371743692a8a5c88dc7bc368ab53d02b70",
               "size": 9614,
               "rights": "compiled-code",
               "destinations": [
@@ -17598,7 +17598,7 @@
             },
             {
               "path": "coach-mark/default/index.html",
-              "sha256": "60ab183f20721fec944743fdd2a4a2cecd5248ea5d4f76c6e6d92b44bcf51d05",
+              "sha256": "54bf201f905a62cca89b53acecf1551b5e7f46a8923a95531c990ca509d58f23",
               "size": 9044,
               "rights": "compiled-code",
               "destinations": [
@@ -17608,7 +17608,7 @@
             },
             {
               "path": "contextual-help/default/index.html",
-              "sha256": "5e3cca36e32e4d19b5a9e500dafa0f921ec3aa6951573734cb39850bd041c336",
+              "sha256": "804133fb4a971fa6388b1a808470d6ac31d582bde7a7c762294522cd1b54b582",
               "size": 5889,
               "rights": "compiled-code",
               "destinations": [
@@ -17618,7 +17618,7 @@
             },
             {
               "path": "critical-alert/default/index.html",
-              "sha256": "f1455b309f776eb7fe114e34755a92b8ed1338e17f44ece123726f054e206ef6",
+              "sha256": "3c66892b44127b3be9fe3600b31e00f89e372aebec8caef75b10e660e2b90f8c",
               "size": 4858,
               "rights": "compiled-code",
               "destinations": [
@@ -17628,7 +17628,7 @@
             },
             {
               "path": "date-input/default/index.html",
-              "sha256": "276a33bb5b5ff3f71bdff03a4e6953a16f6d5a570698f7b859a46a249d6ba79f",
+              "sha256": "00478024713b1f0d6305386a22917dec23bb6ebebf69f699058476824b7d5670",
               "size": 10036,
               "rights": "compiled-code",
               "destinations": [
@@ -17638,7 +17638,7 @@
             },
             {
               "path": "disclosure/default/index.html",
-              "sha256": "7d489b91940835d2ce106f33b889f227cc09b4b7a5ec59ee06fcc3b293c081d1",
+              "sha256": "b39fd90f2470578e8368d1e46e4e78fd519290f29c1f02c971c3e8b943d94a05",
               "size": 5931,
               "rights": "compiled-code",
               "destinations": [
@@ -17648,7 +17648,7 @@
             },
             {
               "path": "fab/default/index.html",
-              "sha256": "e13fc00f855af9a75e44dffa59ef223ca90eac70ff61e3bf74d7604cf37b87b5",
+              "sha256": "16dcfd1c9c60229404694b716fe59776ab81ca8d20d759a8795fd6803e2cadeb",
               "size": 5974,
               "rights": "compiled-code",
               "destinations": [
@@ -17658,7 +17658,7 @@
             },
             {
               "path": "favicon/default/index.html",
-              "sha256": "14c412ca3cb46a77c1771edb2c3f556125a08b34c7e7e727aeb236a1eec6554b",
+              "sha256": "2069e7916b8141341fe4732a994fa99c13926fec7fe0874d7d379b01d3b680cd",
               "size": 4800,
               "rights": "compiled-code",
               "destinations": [
@@ -17668,7 +17668,7 @@
             },
             {
               "path": "file-upload/default/index.html",
-              "sha256": "2d748ace955e5b8a17694c3e6b9d06b65455e9a0ec13880415c77f0a211957ec",
+              "sha256": "15578a4e674ae7d6ee2c3c91aba11fb9a02567ca1af2cdcd88d11752a3f44383",
               "size": 8411,
               "rights": "compiled-code",
               "destinations": [
@@ -17678,7 +17678,7 @@
             },
             {
               "path": "footer/default/index.html",
-              "sha256": "16c17f14f508aed3a0151f149f2675674c6047eb51b4de481834ca34ef482d59",
+              "sha256": "5b341f2c9a15d8c5f03b6c10e53d020673d0a96b53d248acf69c70349504281e",
               "size": 5781,
               "rights": "compiled-code",
               "destinations": [
@@ -17688,7 +17688,7 @@
             },
             {
               "path": "header/default/index.html",
-              "sha256": "95fc4f49911c010861d7e70f84e7a8bae34e90cc902d4b9bfc3914894657e9f2",
+              "sha256": "2a4191e2a1230b3db0677b783b90ade1312bc4b8107b8ddb63716fe948dbe943",
               "size": 15105,
               "rights": "compiled-code",
               "destinations": [
@@ -17698,7 +17698,7 @@
             },
             {
               "path": "help-panel/default/index.html",
-              "sha256": "0010ca69f142543996593c29aa87f8dc0702d1c3764a34bf304edcb7312457ce",
+              "sha256": "b268868714f50f25f10f19983625e762cbf40bdd7c458093774e1befe6a06e6c",
               "size": 8464,
               "rights": "compiled-code",
               "destinations": [
@@ -17708,7 +17708,7 @@
             },
             {
               "path": "identifier/default/index.html",
-              "sha256": "b546d617b13f19f365d355ad07b08100d448682086fb896360491754ef542fb0",
+              "sha256": "f2c3922ec4d2807d121c862ec33b3f1b1f99497a2058625d1e10838fb2f300c3",
               "size": 4817,
               "rights": "compiled-code",
               "destinations": [
@@ -17718,7 +17718,7 @@
             },
             {
               "path": "image/default/index.html",
-              "sha256": "4569276153ceeeff786239b798abb6957cf61f4f250186c53a659d9480677d92",
+              "sha256": "bdb3af5b17e2329f2345548aa9459b075bd5496252d0cc855f86881ebb5beb41",
               "size": 6050,
               "rights": "compiled-code",
               "destinations": [
@@ -17728,7 +17728,7 @@
             },
             {
               "path": "in-page-navigation/default/index.html",
-              "sha256": "79db2b922314b51f979be364d88f233da713259043d0d6c8c511ee2435e0ae23",
+              "sha256": "9f8ef005e27c9711a40755700a3129e4c24673b7f58771c51f428ab3c5555a63",
               "size": 7626,
               "rights": "compiled-code",
               "destinations": [
@@ -17738,7 +17738,7 @@
             },
             {
               "path": "language-switcher/default/index.html",
-              "sha256": "006e890f445dcf048424613cce9cb3149bffbfb3e8299fc0f69ddf14734f25de",
+              "sha256": "b0d5239c4855581dc94afe3c1d59949c2c8eeb7d8a5e6384b9931b0db7a47f38",
               "size": 6268,
               "rights": "compiled-code",
               "destinations": [
@@ -17748,7 +17748,7 @@
             },
             {
               "path": "link/default/index.html",
-              "sha256": "d51c6b90489795403c5579c3736d0c0fd687b79d37cf9a76d294a99f8274fa08",
+              "sha256": "5d05295f376b284ea1a579f62f91b1785d13f4e75844e393e3db85c7522a31a7",
               "size": 4483,
               "rights": "compiled-code",
               "destinations": [
@@ -17813,7 +17813,7 @@
             },
             {
               "path": "main-menu/default/index.html",
-              "sha256": "4d03a66823acfdd1ed0e89d75ef52fbc2ddc3521217bd0d796f5bf1139492953",
+              "sha256": "d60d6842a449c94dba4bf7d8f4c8901a6c6c961f62fdd38e493527f7bd482202",
               "size": 9647,
               "rights": "compiled-code",
               "destinations": [
@@ -17823,7 +17823,7 @@
             },
             {
               "path": "masthead/default/index.html",
-              "sha256": "a3ab655056f910d26d0061b73dfdfcdbac668f1146c4019066c0e9145e8fd701",
+              "sha256": "63ab987eacee032129a4e33ed8b1653df5a5d2e25de00a281f01e780115cf7fd",
               "size": 5365,
               "rights": "compiled-code",
               "destinations": [
@@ -17833,7 +17833,7 @@
             },
             {
               "path": "modal/default/index.html",
-              "sha256": "70cee95009706cd1e6c727d0252c0f009d1ee9169a45efc311e9485805024dae",
+              "sha256": "45734b76e58948bf8265ce177eaea7a3edc71ea26cdf2436721229ad5fe04f45",
               "size": 6614,
               "rights": "compiled-code",
               "destinations": [
@@ -17843,7 +17843,7 @@
             },
             {
               "path": "native-select/default/index.html",
-              "sha256": "23c348a9547515721c369031e59723191f903ce3fcefdd268fa043bf94c34c54",
+              "sha256": "e672f346327000d4418949824fea7fa5d2542fc1f8a9570bc4746fd2f033e796",
               "size": 6777,
               "rights": "compiled-code",
               "destinations": [
@@ -17853,7 +17853,7 @@
             },
             {
               "path": "pagination/default/index.html",
-              "sha256": "d3de5b81a3746d4058c7d5f70443de34ef23a4510b9a7ba83f7255cdf5aa8d2f",
+              "sha256": "18e78df3c194aba8fb7ab73f2dff3f47014b8be62b1feba0a7659885ef73f107",
               "size": 18325,
               "rights": "compiled-code",
               "destinations": [
@@ -17863,7 +17863,7 @@
             },
             {
               "path": "q-manifest.json",
-              "sha256": "d92a1aeb4c2b486ecbb888330113a01374278418557ca2b0257f827291630014",
+              "sha256": "54fa25d9fe9c73b79f6322123ceab975340671a57ccd5fd43402d080297dc1b1",
               "size": 250371,
               "rights": "compiled-code",
               "destinations": [
@@ -17873,7 +17873,7 @@
             },
             {
               "path": "quantity-toggle/default/index.html",
-              "sha256": "35d31749f893776740ba5cc738da624ce11a7ee1f638e87c970bccccc0619b9e",
+              "sha256": "92713311c1307cb8b8f833de5756737c5aacfe05862e73c62afa8b122816b1d5",
               "size": 7598,
               "rights": "compiled-code",
               "destinations": [
@@ -17883,7 +17883,7 @@
             },
             {
               "path": "radio-group/default/index.html",
-              "sha256": "66f9853374080ef0fc47f8edd14ae3d14f7ee3268fde65b524d6bc3508ff48ba",
+              "sha256": "94e7954da277dc117ce2473a6bf0fa646eb84cfaed04a58fe9f2213ae8b932e1",
               "size": 8396,
               "rights": "compiled-code",
               "destinations": [
@@ -17893,7 +17893,7 @@
             },
             {
               "path": "range-slider/default/index.html",
-              "sha256": "4e026716d2312ae470dc19a86344c4606e09756a2b302a80cb560a5a0020b269",
+              "sha256": "bacebf115172d7d62ba811bc24faf0043ede8376d1b2b2d62891e9f43634ad12",
               "size": 10192,
               "rights": "compiled-code",
               "destinations": [
@@ -17903,7 +17903,7 @@
             },
             {
               "path": "resize/default/index.html",
-              "sha256": "77024677e33023bdc5c28f7b5e1536f00a06989d7273ffdf9bdf4e10a00a3cbf",
+              "sha256": "887b38cfd9e734eb816d6e635474b3041e00f29376803d8f4885e83d009ca770",
               "size": 8907,
               "rights": "compiled-code",
               "destinations": [
@@ -17913,7 +17913,7 @@
             },
             {
               "path": "side-navigation/default/index.html",
-              "sha256": "f40e71c9fe16ebd43b05ab6d01c964c1e2585794be0acb48a07c7bc5d49f3252",
+              "sha256": "e833e7691842f68c3d709ed64094020c2d601cf564dd0cdc8738c828d45a7891",
               "size": 9968,
               "rights": "compiled-code",
               "destinations": [
@@ -17923,7 +17923,7 @@
             },
             {
               "path": "skip-link/default/index.html",
-              "sha256": "1e46155bd1d3a2b19c04687a170f21cf57f3a42c6422d257664f77a17222b6be",
+              "sha256": "7fc34ec8fe76ae87e2e87ff219c3ba079d3d7e26aa2687dacda4cbe6cf93362e",
               "size": 5369,
               "rights": "compiled-code",
               "destinations": [
@@ -17933,7 +17933,7 @@
             },
             {
               "path": "snackbar/default/index.html",
-              "sha256": "0ed235af14014e1f91882a904c661e96472b6bf6137c5151efc7a617e07c725d",
+              "sha256": "f22f7e9f727cc35b6dc6820091c3d5d657c686fb723b371d1623998b958db7af",
               "size": 7483,
               "rights": "compiled-code",
               "destinations": [
@@ -17943,7 +17943,7 @@
             },
             {
               "path": "spinner/default/index.html",
-              "sha256": "1239e544d8d8de474f224b61e7ad10a62d0ee7051daac460e5867a77faebd9a5",
+              "sha256": "dcbc7abfc4a325edcab0abe94ff2af37232a6198746b6850bfa556f5f1f15997",
               "size": 6304,
               "rights": "compiled-code",
               "destinations": [
@@ -17953,7 +17953,7 @@
             },
             {
               "path": "step-indicator/default/index.html",
-              "sha256": "1e50c58ecae1c0c71f46d5854c2e60b11c78b7c8d669bbd98d809f517d2d2543",
+              "sha256": "615032363efdfc1ff2f3e8839818ccde1765a2a048f14e5d65c27155b1853e25",
               "size": 5816,
               "rights": "compiled-code",
               "destinations": [
@@ -17963,7 +17963,7 @@
             },
             {
               "path": "structured-list/default/index.html",
-              "sha256": "f05e9a69b72e87ad9a96e2464b7f88765e48bc2d003c403fbc2ca960125268df",
+              "sha256": "cafd96b1b17ec0bf05c87ef8357f0da503878e4d9e1ea974d2a6c56bc3920356",
               "size": 6079,
               "rights": "compiled-code",
               "destinations": [
@@ -17973,7 +17973,7 @@
             },
             {
               "path": "switch/default/index.html",
-              "sha256": "0a30ec210533f67c00dfe86697e885fb0a03554e6a62112ba5ea571242c518d3",
+              "sha256": "2257d8c8d1d46eb1dd1db5c5df0132836417ad89634411255c51da9e0d2cab14",
               "size": 9655,
               "rights": "compiled-code",
               "destinations": [
@@ -17983,7 +17983,7 @@
             },
             {
               "path": "tab-bar/default/index.html",
-              "sha256": "07e4350238a9963a043e518226edc8fba8b0958941c04386ab9e12989fa77396",
+              "sha256": "b24da5c3bece9f99163f209ef94ebec9d2947e14a99562e84fed14b19bf57a80",
               "size": 6473,
               "rights": "compiled-code",
               "destinations": [
@@ -17993,7 +17993,7 @@
             },
             {
               "path": "table/default/index.html",
-              "sha256": "ab9d4d79d9731b294905d43e058a4a12930861a96febed5af34606f1c0965d7d",
+              "sha256": "b74648a641d17d195108bc669ba08132fe164de10b25da48534eb6cfe2d5be42",
               "size": 7045,
               "rights": "compiled-code",
               "destinations": [
@@ -18003,7 +18003,7 @@
             },
             {
               "path": "tabs/default/index.html",
-              "sha256": "bcde4166de445af2c23d2f97b7235115ba4f98d0b21b91885e2a416d0896d50b",
+              "sha256": "e385e2a8af981b5e7c9464c15eb2f4a98a567ab39daa9924d38cebcdeb80e3da",
               "size": 9122,
               "rights": "compiled-code",
               "destinations": [
@@ -18013,7 +18013,7 @@
             },
             {
               "path": "tag/default/index.html",
-              "sha256": "b8a0195c9db9a9d82f1aaa32856a56e35641b78d2e7911205f0b37f5608b9aab",
+              "sha256": "21f863a41582f5a5337824d9eec38ab86bad9f9ab1eba93d411d7203348192ec",
               "size": 6907,
               "rights": "compiled-code",
               "destinations": [
@@ -18023,7 +18023,7 @@
             },
             {
               "path": "text-input/default/index.html",
-              "sha256": "ae840e81132a495a8a7ef537a87a424dfd9ac164e0c86416ec48bfb6fe8fd176",
+              "sha256": "83e01bf71a732ae96be3b3a570a599cab68fb5a2c4ba459e2e4d3ff0f2bc7237",
               "size": 10701,
               "rights": "compiled-code",
               "destinations": [
@@ -18033,7 +18033,7 @@
             },
             {
               "path": "text-list/default/index.html",
-              "sha256": "94bfeebb6a8d5f1420a7d9907085d0c8453ae0bdb6ca569a7689af7ff7a6b8e6",
+              "sha256": "b4fb04e23c245818caecd3f037ee83bf66f39766775e96c1c705af26eaec5bbe",
               "size": 4810,
               "rights": "compiled-code",
               "destinations": [
@@ -18043,7 +18043,7 @@
             },
             {
               "path": "textarea/default/index.html",
-              "sha256": "c95c68deb38415a8f2ad9c76cbb3532bcd73b60ae6e9d2265356853bd550f5cc",
+              "sha256": "5f30be1048a21296c6155c870d8ab92dc2a7f2533fde16644d6e020569f598b2",
               "size": 10077,
               "rights": "compiled-code",
               "destinations": [
@@ -18053,7 +18053,7 @@
             },
             {
               "path": "toast/default/index.html",
-              "sha256": "ee15d8509e73db2d164e698cc097c1aad56403d9bfd73e5f74917b7e871c8d1e",
+              "sha256": "bd1e2a522256e81e74a2ff15a127751607f7046eddbd645db8fde48f8bd7ed0e",
               "size": 5616,
               "rights": "compiled-code",
               "destinations": [
@@ -18063,7 +18063,7 @@
             },
             {
               "path": "tooltip/default/index.html",
-              "sha256": "f2ebdfd4b71dbd62a6a464af7e1d6de86dc552ddcc137cf1c2603dc88a8c923e",
+              "sha256": "bea786d3400db01c016d48843e0ed6e41cde12cc4a33633e3e34e7b41e3c7406",
               "size": 6520,
               "rights": "compiled-code",
               "destinations": [
@@ -18073,7 +18073,7 @@
             },
             {
               "path": "tts/default/index.html",
-              "sha256": "249e5fbe63f5724c7ce1b1c88059a288b9ab18f54b2c0b487645ad2538b88942",
+              "sha256": "9ca025c5b842ead24f1c49f8e70489791df88676ce1953284d8a7c48447f3357",
               "size": 5504,
               "rights": "compiled-code",
               "destinations": [
@@ -18083,7 +18083,7 @@
             },
             {
               "path": "tutorial-panel/default/index.html",
-              "sha256": "8e3f2f4bad97a0ba616f2559c995efa43a39623203de67ac72a2f804e3b561e6",
+              "sha256": "1c656b5a0cdaf594a580a9589b1884c175d8471b0be7c16ac270de8cae94d782",
               "size": 13967,
               "rights": "compiled-code",
               "destinations": [
@@ -18093,7 +18093,7 @@
             },
             {
               "path": "visually-hidden/default/index.html",
-              "sha256": "95e05692dbde017f9b066c0f48b80bcdaa9c372a476f8706819fedbea2187f75",
+              "sha256": "f0f4bb4e1d0045f1ab0761651aa0dac02cc31d6f36793728c895f011be38365c",
               "size": 4948,
               "rights": "compiled-code",
               "destinations": [
@@ -18129,7 +18129,7 @@
             },
             {
               "path": "packages/styles/dist/all.css",
-              "sha256": "421aacca8c24706a019ab6339391293a7d5b3942810d8526ec185e2924b9134f",
+              "sha256": "001a749807328f3ab26ead75fcb51ff840542d6016b25606d4803b8a1758457f",
               "rights": "krds-reference-adaptation",
               "sourceId": "krds-resource-resources-css-common-common.css",
               "licenseTextPath": "LICENSES/KRDS-copyright-en.html",
