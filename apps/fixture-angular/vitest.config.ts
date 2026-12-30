@@ -24,12 +24,12 @@ export default defineConfig({
   test: {
     globals: true,
     include: process.env.KRDS_TEST_MODE === 'probe' ? ['tests/siheom/native-probe.test.ts'] : ['tests/siheom/*.test.ts'],
-    exclude: process.env.KRDS_TEST_MODE === 'probe' ? [] : ['tests/siheom/native-probe.test.ts',...(process.env.KRDS_TEST_NARROW?[]:['tests/siheom/catalog-review-tour-narrow.test.ts'])],
+    exclude: process.env.KRDS_TEST_MODE === 'probe' ? [] : ['tests/siheom/native-probe.test.ts'],
     setupFiles: ['tests/setup.ts'],
     passWithNoTests: false,
     browser: {
       enabled: true, headless: true, api: { host: '127.0.0.1', port: browserPort },
-      viewport: { width: process.env.KRDS_TEST_NARROW ? 390 : 1280, height: 800 },
+      viewport: { width: 1280, height: 800 },
       screenshotDirectory: `../../.superpowers/sdd/PLAN/t05-angular-logs/siheom-${process.pid}-screenshots`,
       provider: playwright({ contextOptions: { locale: 'ko-KR', timezoneId: 'Asia/Seoul', colorScheme: 'light', reducedMotion: process.env.KRDS_TEST_MOTION ? 'no-preference' : 'reduce' } }),
       instances: [{ browser: 'chromium' }],

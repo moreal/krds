@@ -19,9 +19,8 @@ export default defineConfig({
   // Qwik excludes native Qwik packages from prebundling; explicitly optimize the DOM CJS dependencies.
   optimizeDeps: { include: ['@testing-library/dom', '@testing-library/jest-dom/vitest', '@testing-library/user-event'] },
   test: {
-    include: process.env.KRDS_TEST_MODE === 'probe'
-      ? ['tests/siheom/native-probe.test.tsx']
-      : ['tests/siheom/catalog.test.tsx', 'tests/siheom/button.test.tsx', 'tests/siheom/native-select.test.tsx', 'tests/siheom/modal.test.tsx', 'tests/siheom/tabs.test.tsx', 'tests/siheom/calendar.test.tsx', 'tests/siheom/date-input.test.tsx'],
+    include: process.env.KRDS_TEST_MODE === 'probe' ? ['tests/siheom/native-probe.test.tsx'] : ['tests/siheom/*.test.tsx'],
+    exclude: process.env.KRDS_TEST_MODE === 'probe' ? [] : ['tests/siheom/native-probe.test.tsx'],
     setupFiles: ['tests/setup.ts'],
     passWithNoTests: false,
     browser: {

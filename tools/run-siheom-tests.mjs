@@ -1,6 +1,7 @@
 import {join} from 'node:path';
 import {readdir,readFile} from 'node:fs/promises';
 import {selectOptions} from './testing/selection.mjs';
+import {unexecutedFiles} from './testing/siheom-report.mjs';
 import {root,reportDirectory,writeReport,runSelected} from './testing/support.mjs';
 const directory=await reportDirectory('siheom');const report={kind:'siheom',mode:'pilot',results:[],unsupported:[{framework:'lit',reason:'No upstream native siheom adapter',alternative:'test:contract --framework lit'}]};
 try {
@@ -22,6 +23,8 @@ try {
       try {summary=JSON.parse(await readFile(output,'utf8'));}
       catch {throw new Error(`Native Vitest produced no readable report (exit ${executed.code}); inspect ${result.commandLog}`);}
       result.tests=summary.numTotalTests;result.passed=summary.numPassedTests;result.failed=summary.numFailedTests;result.report=output;
+      result.unexecuted=unexecutedFiles(names,summary);
+      if(result.unexecuted.length)throw new Error(`Selected siheom files ran no tests: ${result.unexecuted.join(', ')}. Check include/exclude in ${workspace}/vitest.config.ts`);
       result.status=!summary.numTotalTests?'infrastructure-failed':executed.code===0 && summary.numPassedTests===summary.numTotalTests?'passed':'failed';
     } catch(error){result.status='failed';result.error=String(error);}
     report.results.push(result);

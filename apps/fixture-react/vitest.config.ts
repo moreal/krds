@@ -10,9 +10,8 @@ export default defineConfig({
   resolve: { dedupe: ['react', 'react-dom'] },
   optimizeDeps: { include: ['react', 'react-dom/client', 'react/jsx-runtime', '@siheom/react', '@testing-library/react', '@testing-library/user-event'] },
   test: {
-    include: process.env.KRDS_TEST_MODE === 'probe'
-      ? ['tests/siheom/native-probe.test.tsx']
-      : process.env.KRDS_TEST_MODE === 'catalog' ? ['tests/siheom/catalog.test.tsx','tests/siheom/catalog-behavior.test.tsx','tests/siheom/review-fixround1.test.tsx'] : ['tests/siheom/{button,native-select,modal,tabs,date-input,calendar}.test.tsx'],
+    include: process.env.KRDS_TEST_MODE === 'probe' ? ['tests/siheom/native-probe.test.tsx'] : ['tests/siheom/*.test.tsx'],
+    exclude: process.env.KRDS_TEST_MODE === 'probe' ? [] : ['tests/siheom/native-probe.test.tsx'],
     setupFiles: ['tests/setup.ts'],
     attachmentsDir: resolve(artifacts, 'attachments'),
     passWithNoTests: false,
