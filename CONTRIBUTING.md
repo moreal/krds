@@ -51,6 +51,8 @@ node tools/yarn.mjs exec node apps/docs/scripts/serve.mjs
 
 명령의 `react` 자리에 다른 프레임워크 이름을 넣습니다. 해당 프레임워크가 그 테스트를 지원할 때만 실행됩니다. Lit에는 지원되는 upstream siheom 어댑터가 없으므로 Playwright 브라우저 테스트를 씁니다. SolidJS는 `@siheom/solid`를 로컬 패치(`.yarn/patches/@siheom-solid-npm-0.3.2-solid2.patch`)로 Solid 2 peer에 맞춰 씁니다.
 
+모든 프레임워크가 똑같이 해야 하는 동작은 `packages/test-contracts/src/siheom/`에 시나리오로 한 번만 씁니다. 여섯 예제 앱의 `tests/siheom/scenarios.test.*`가 같은 목록을 실행합니다. 한 프레임워크에만 있는 동작은 그 예제 앱의 `tests/siheom/`에 씁니다. 파일을 추가했는데 그 안의 테스트가 하나도 실행되지 않으면 `test:siheom`이 실패합니다.
+
 ### 스토리는 결정적으로
 
 스토리는 언제 실행해도 같은 화면이 나와야 합니다.
