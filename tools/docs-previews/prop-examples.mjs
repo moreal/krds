@@ -1,0 +1,114 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const PREFIX = 'props-';
+export const isPropExample = exampleId => exampleId.startsWith(PREFIX);
+export const propExampleId = example => `${PREFIX}${example.id}`;
+
+export function loadPropExamples(root) {
+  const guides = resolve(root, 'catalog/component-guides');
+  const exportNames = new Map(JSON.parse(readFileSync(resolve(root, 'catalog/components.json'), 'utf8')).components.map(component => [component.id, component.exportName]));
+  return readdirSync(guides).sort().flatMap(name => {
+    const componentId = name.replace(/\.json$/, '');
+    const { examples = [] } = JSON.parse(readFileSync(resolve(guides, name), 'utf8'));
+    return examples.map(example => ({ ...example, componentId, exportName: exportNames.get(componentId) }));
+  });
+}
+
+export function comparisonValues(example, comparison) {
+  const values = { ...example.values, ...comparison.with };
+  for (const name of comparison.without ?? []) delete values[name];
+  return values;
+}
+
+const indent = (lines, spaces) => lines.map(line => line ? ' '.repeat(spaces) + line : line);
+const kebab = name => name.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
+const propertyName = name => /^[A-Za-z_$][\w$]*$/.test(name) ? name : quoted(name);
+
+function quoted(text) {
+  if (/['"\\`$<>{}\n]/.test(text)) throw new Error(`Prop example text needs escaping, which no snippet does: ${text}`);
+  return `'${text}'`;
+}
+
+function literal(value) {
+  if (typeof value === 'string') return quoted(value);
+  if (Array.isArray(value)) return `[${value.map(literal).join(', ')}]`;
+  if (value && typeof value === 'object') return `{ ${Object.entries(value).map(([name, item]) => `${propertyName(name)}: ${literal(item)}`).join(', ')} }`;
+  return String(value);
+}
+
+const literalLines = value => Array.isArray(value) && value.length > 1 ? ['[', ...value.map(item => `  ${literal(item)},`), ']'] : [literal(value)];
+
+function attributeLines([name, value], { attribute, open, close, plainStrings = true }) {
+  if (plainStrings && typeof value === 'string') return [`${attribute(name, true)}="${quoted(value).slice(1, -1)}"`];
+  const lines = literalLines(value);
+  lines[0] = `${attribute(name, false)}=${open}${lines[0]}`;
+  lines[lines.length - 1] += close;
+  return lines;
+}
+
+const jsx = { attribute: name => name, open: '{', close: '}' };
+const vue = { attribute: (name, plain) => `${plain ? '' : ':'}${kebab(name)}`, open: '"', close: '"' };
+const angular = { attribute: (name, plain) => plain ? name : `[${name}]`, open: '"', close: '"' };
+const lit = { attribute: name => `.${name}`, open: '${', close: '}', plainStrings: false };
+
+const namedImport = (framework, { componentId, exportName }) => `import { ${exportName} } from '@unofficial-krds/${framework}/${componentId}';`;
+const defaultImport = (framework, { componentId, exportName }) => `import ${exportName} from '@unofficial-krds/${framework}/${componentId}';`;
+const component = syntax => ({ syntax, open: ({ exportName }) => `<${exportName}`, close: () => '/>' });
+const functionFile = framework => ({
+  ...component(jsx), extension: 'tsx', language: 'tsx', symbol: 'Example', importLine: example => namedImport(framework, example),
+  file: (usage, importLine) => [importLine, '', 'export function Example() {', '  return (', ...indent(usage, 4), '  );', '}'],
+});
+
+const snippetFormats = {
+  react: functionFile('react'),
+  solid: functionFile('solid'),
+  svelte: {
+    ...component(jsx), extension: 'svelte', language: 'svelte', symbol: 'Example', importLine: example => defaultImport('svelte', example),
+    file: (usage, importLine) => ['<script lang="ts">', `  ${importLine}`, '</script>', '', ...usage],
+  },
+  vue: {
+    ...component(vue), extension: 'vue', language: 'vue', symbol: 'Example', importLine: example => defaultImport('vue', example),
+    file: (usage, importLine) => ['<script setup lang="ts">', importLine, '</script>', '', '<template>', ...indent(usage, 2), '</template>'],
+  },
+  angular: {
+    syntax: angular, open: ({ componentId }) => `<krds-${componentId}`, close: () => '/>',
+    extension: 'ts', language: 'typescript', symbol: 'Example', importLine: example => namedImport('angular', example),
+    setup: ({ exportName }) => ['', '// @Component', `imports: [${exportName}],`],
+    file: (usage, importLine, { exportName }) => [
+      "import { Component } from '@angular/core';", importLine, '',
+      '@Component({', "  selector: 'app-example',", `  imports: [${exportName}],`, '  template: `', ...indent(usage, 4), '  `,', '})', 'export class Example {}',
+    ],
+  },
+  lit: {
+    syntax: lit, open: ({ componentId }) => `<krds-${componentId}`, close: ({ componentId }) => `></krds-${componentId}>`,
+    extension: 'ts', language: 'ts', symbol: 'example', importLine: () => "import { registerKrdsElements } from '@unofficial-krds/lit/register';",
+    setup: () => ['registerKrdsElements(customElements);'],
+    file: (usage, importLine) => ["import { html } from 'lit';", importLine, '', 'registerKrdsElements(customElements);', '', 'export const example = () => html`', ...indent(usage, 2), '`;'],
+  },
+  qwik: {
+    ...component(jsx), extension: 'tsx', language: 'tsx', symbol: 'Example', importLine: example => namedImport('qwik', example),
+    file: (usage, importLine) => ["import { component$ } from '@builder.io/qwik';", importLine, '', 'export const Example = component$(() => (', ...indent(usage, 2), '));'],
+  },
+};
+
+export function propSnippet(framework, example) {
+  const format = snippetFormats[framework];
+  const explained = new Set(example.props.map(prop => prop.name));
+  const usage = [format.open(example)], explainedUsageLines = [];
+  for (const property of Object.entries(example.values)) {
+    const lines = indent(attributeLines(property, format.syntax), 2);
+    if (explained.has(property[0])) explainedUsageLines.push(...lines.map((_, offset) => usage.length + offset));
+    usage.push(...lines);
+  }
+  usage.push(format.close(example));
+  const importLine = format.importLine(example);
+  const file = format.file(usage, importLine, example);
+  const usageStart = file.findIndex(line => line.trim() === usage[0]);
+  return {
+    language: format.language, extension: format.extension, symbol: format.symbol,
+    code: `${file.join('\n')}\n`,
+    importCode: [importLine, ...format.setup?.(example) ?? []].join('\n'),
+    usage: { start: usageStart, indent: file[usageStart].indexOf(usage[0]), lines: usage, explained: explainedUsageLines },
+  };
+}

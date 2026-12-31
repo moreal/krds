@@ -2,6 +2,190 @@
   "schemaVersion": 1,
   "added": [
     {
+      "destination": "apps/docs/dist/previews/lit/assets/index-Chn5a3CD.js",
+      "framework": "lit",
+      "path": "assets/index-Chn5a3CD.js",
+      "sha256": "3b8c4b24191a05605b560281f02dd0161e92a90679c129be040cb73d04dbf0b4",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/assets/FMCrmmpa-bundle-graph.json",
+      "framework": "qwik",
+      "path": "assets/FMCrmmpa-bundle-graph.json",
+      "sha256": "7c69d78f2135ef9fe098ff49163e4490cb5bece960f4928ff7abd1da6ac9a914",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/breadcrumb/props-current-page/index.html",
+      "framework": "qwik",
+      "path": "breadcrumb/props-current-page/index.html",
+      "sha256": "ba75c769aeba20f0f21dd3ad2cc65152d4e2539821f7e6cef8f759826363f630",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/breadcrumb/props-long-path/index.html",
+      "framework": "qwik",
+      "path": "breadcrumb/props-long-path/index.html",
+      "sha256": "69e20c06efc0b40a49f8bcb859452522a1fb0780e7e49ea7b1dfe615c05455de",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/breadcrumb/props-parents/index.html",
+      "framework": "qwik",
+      "path": "breadcrumb/props-parents/index.html",
+      "sha256": "52ce6763ac2010f50679cce60d3f3a7b2bdc67b46fcd3211efe0fb2b1e9dd6ef",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-BdqUOkXT.js",
+      "framework": "qwik",
+      "path": "build/q-BdqUOkXT.js",
+      "sha256": "e358756e259fc619f0b353b82859d978d597e44118bcb55eccac4af95f10d4ee",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-BuhySESi.js",
+      "framework": "qwik",
+      "path": "build/q-BuhySESi.js",
+      "sha256": "6551d5bd3cc5ca7d54e3c74b93dfe594620763fea41801d430b78e5be1130a56",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-BXUtexvZ.js",
+      "framework": "qwik",
+      "path": "build/q-BXUtexvZ.js",
+      "sha256": "6a02421a2cae7776ed6c813ca9771413d76e10902407a38bcf672584ea6bca47",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-CJtD7GC3.js",
+      "framework": "qwik",
+      "path": "build/q-CJtD7GC3.js",
+      "sha256": "923795fecbc5ca364df7807e3d0c61f5f0746b7aacafe9253cfa4c95f0936e29",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/react/assets/index-BRbCFdvw.js",
+      "framework": "react",
+      "path": "assets/index-BRbCFdvw.js",
+      "sha256": "8be345e13e41481310cb8ae8705c7ad4cca2fb82c5beb7467562aaa0e4722330",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/solid/assets/index-DM2CDROm.js",
+      "framework": "solid",
+      "path": "assets/index-DM2CDROm.js",
+      "sha256": "29a94794fdd5bdbd9db29964fd8719904440b86906c90f65aa0412aef2901c70",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/svelte/assets/index-C6Q0G-4q.js",
+      "framework": "svelte",
+      "path": "assets/index-C6Q0G-4q.js",
+      "sha256": "2b10c5ba43c37965248ef1b652b2b9970f847e142f34a9ac9c08316b2ab6f0c2",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/vue/assets/index-BdVnbvgf.js",
+      "framework": "vue",
+      "path": "assets/index-BdVnbvgf.js",
+      "sha256": "f390982d6ac0dfb21dd561c0ba3f4835bfe774f04f7eb2246878bfda903fde2f",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/lit/assets/index-Chn5a3CD.js",
+      "framework": "lit",
+      "path": "assets/index-Chn5a3CD.js",
+      "sha256": "3b8c4b24191a05605b560281f02dd0161e92a90679c129be040cb73d04dbf0b4",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/assets/FMCrmmpa-bundle-graph.json",
+      "framework": "qwik",
+      "path": "assets/FMCrmmpa-bundle-graph.json",
+      "sha256": "7c69d78f2135ef9fe098ff49163e4490cb5bece960f4928ff7abd1da6ac9a914",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/breadcrumb/props-current-page/index.html",
+      "framework": "qwik",
+      "path": "breadcrumb/props-current-page/index.html",
+      "sha256": "ba75c769aeba20f0f21dd3ad2cc65152d4e2539821f7e6cef8f759826363f630",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/breadcrumb/props-long-path/index.html",
+      "framework": "qwik",
+      "path": "breadcrumb/props-long-path/index.html",
+      "sha256": "69e20c06efc0b40a49f8bcb859452522a1fb0780e7e49ea7b1dfe615c05455de",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/breadcrumb/props-parents/index.html",
+      "framework": "qwik",
+      "path": "breadcrumb/props-parents/index.html",
+      "sha256": "52ce6763ac2010f50679cce60d3f3a7b2bdc67b46fcd3211efe0fb2b1e9dd6ef",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-BdqUOkXT.js",
+      "framework": "qwik",
+      "path": "build/q-BdqUOkXT.js",
+      "sha256": "e358756e259fc619f0b353b82859d978d597e44118bcb55eccac4af95f10d4ee",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-BuhySESi.js",
+      "framework": "qwik",
+      "path": "build/q-BuhySESi.js",
+      "sha256": "6551d5bd3cc5ca7d54e3c74b93dfe594620763fea41801d430b78e5be1130a56",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-BXUtexvZ.js",
+      "framework": "qwik",
+      "path": "build/q-BXUtexvZ.js",
+      "sha256": "6a02421a2cae7776ed6c813ca9771413d76e10902407a38bcf672584ea6bca47",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-CJtD7GC3.js",
+      "framework": "qwik",
+      "path": "build/q-CJtD7GC3.js",
+      "sha256": "923795fecbc5ca364df7807e3d0c61f5f0746b7aacafe9253cfa4c95f0936e29",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/react/assets/index-BRbCFdvw.js",
+      "framework": "react",
+      "path": "assets/index-BRbCFdvw.js",
+      "sha256": "8be345e13e41481310cb8ae8705c7ad4cca2fb82c5beb7467562aaa0e4722330",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/solid/assets/index-DM2CDROm.js",
+      "framework": "solid",
+      "path": "assets/index-DM2CDROm.js",
+      "sha256": "29a94794fdd5bdbd9db29964fd8719904440b86906c90f65aa0412aef2901c70",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/svelte/assets/index-C6Q0G-4q.js",
+      "framework": "svelte",
+      "path": "assets/index-C6Q0G-4q.js",
+      "sha256": "2b10c5ba43c37965248ef1b652b2b9970f847e142f34a9ac9c08316b2ab6f0c2",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/vue/assets/index-BdVnbvgf.js",
+      "framework": "vue",
+      "path": "assets/index-BdVnbvgf.js",
+      "sha256": "f390982d6ac0dfb21dd561c0ba3f4835bfe774f04f7eb2246878bfda903fde2f",
+      "rights": "compiled-code"
+    }
+  ],
+  "removed": [
+    {
       "destination": "apps/docs/dist/previews/lit/assets/index-Cth-swho.js",
       "framework": "lit",
       "path": "assets/index-Cth-swho.js",
@@ -9,24 +193,17 @@
       "rights": "compiled-code"
     },
     {
-      "destination": "apps/docs/dist/previews/lit/assets/index-D0FsOkJ4.css",
-      "framework": "lit",
-      "path": "assets/index-D0FsOkJ4.css",
-      "sha256": "9cdc820417b87e2ced269c20c1c0c3816ba19ba5c10ce819fd5c6b0b41d062ad",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/dist/previews/qwik/assets/IEaBbIIu-style.css",
+      "destination": "apps/docs/dist/previews/qwik/assets/Bj-K42zJ-bundle-graph.json",
       "framework": "qwik",
-      "path": "assets/IEaBbIIu-style.css",
-      "sha256": "4cd8a98144eba34df7efe95592e93770231551390658a6293bbfc3b16d43cf92",
+      "path": "assets/Bj-K42zJ-bundle-graph.json",
+      "sha256": "fc4f640d85f372b8e042f7fdbf8462fbf86efa309287d161f2d16ad60a189f08",
       "rights": "compiled-code"
     },
     {
-      "destination": "apps/docs/dist/previews/react/assets/index-D0FsOkJ4.css",
-      "framework": "react",
-      "path": "assets/index-D0FsOkJ4.css",
-      "sha256": "9cdc820417b87e2ced269c20c1c0c3816ba19ba5c10ce819fd5c6b0b41d062ad",
+      "destination": "apps/docs/dist/previews/qwik/build/q-CQmSiNih.js",
+      "framework": "qwik",
+      "path": "build/q-CQmSiNih.js",
+      "sha256": "41030a5e5304d79d84fbaba61ef70f0f70c7fe630e14899611206fbca904bbde",
       "rights": "compiled-code"
     },
     {
@@ -37,13 +214,6 @@
       "rights": "compiled-code"
     },
     {
-      "destination": "apps/docs/dist/previews/solid/assets/index-D0FsOkJ4.css",
-      "framework": "solid",
-      "path": "assets/index-D0FsOkJ4.css",
-      "sha256": "9cdc820417b87e2ced269c20c1c0c3816ba19ba5c10ce819fd5c6b0b41d062ad",
-      "rights": "compiled-code"
-    },
-    {
       "destination": "apps/docs/dist/previews/solid/assets/index-fPP60hm4.js",
       "framework": "solid",
       "path": "assets/index-fPP60hm4.js",
@@ -51,24 +221,10 @@
       "rights": "compiled-code"
     },
     {
-      "destination": "apps/docs/dist/previews/svelte/assets/index-4zfWj4vX.css",
-      "framework": "svelte",
-      "path": "assets/index-4zfWj4vX.css",
-      "sha256": "3bd0b31e33f0ab9c09a2bb5957cf7fa523212472274d68d782d31de8f6228bf8",
-      "rights": "compiled-code"
-    },
-    {
       "destination": "apps/docs/dist/previews/svelte/assets/index-C5PvegK6.js",
       "framework": "svelte",
       "path": "assets/index-C5PvegK6.js",
       "sha256": "e63a0f542eba166c9a21e8a261609a59b197e6b954da0b8c532ddf0ae2b2d17c",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/dist/previews/vue/assets/index-D0FsOkJ4.css",
-      "framework": "vue",
-      "path": "assets/index-D0FsOkJ4.css",
-      "sha256": "9cdc820417b87e2ced269c20c1c0c3816ba19ba5c10ce819fd5c6b0b41d062ad",
       "rights": "compiled-code"
     },
     {
@@ -86,24 +242,17 @@
       "rights": "compiled-code"
     },
     {
-      "destination": "apps/docs/public/previews/lit/assets/index-D0FsOkJ4.css",
-      "framework": "lit",
-      "path": "assets/index-D0FsOkJ4.css",
-      "sha256": "9cdc820417b87e2ced269c20c1c0c3816ba19ba5c10ce819fd5c6b0b41d062ad",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/public/previews/qwik/assets/IEaBbIIu-style.css",
+      "destination": "apps/docs/public/previews/qwik/assets/Bj-K42zJ-bundle-graph.json",
       "framework": "qwik",
-      "path": "assets/IEaBbIIu-style.css",
-      "sha256": "4cd8a98144eba34df7efe95592e93770231551390658a6293bbfc3b16d43cf92",
+      "path": "assets/Bj-K42zJ-bundle-graph.json",
+      "sha256": "fc4f640d85f372b8e042f7fdbf8462fbf86efa309287d161f2d16ad60a189f08",
       "rights": "compiled-code"
     },
     {
-      "destination": "apps/docs/public/previews/react/assets/index-D0FsOkJ4.css",
-      "framework": "react",
-      "path": "assets/index-D0FsOkJ4.css",
-      "sha256": "9cdc820417b87e2ced269c20c1c0c3816ba19ba5c10ce819fd5c6b0b41d062ad",
+      "destination": "apps/docs/public/previews/qwik/build/q-CQmSiNih.js",
+      "framework": "qwik",
+      "path": "build/q-CQmSiNih.js",
+      "sha256": "41030a5e5304d79d84fbaba61ef70f0f70c7fe630e14899611206fbca904bbde",
       "rights": "compiled-code"
     },
     {
@@ -114,24 +263,10 @@
       "rights": "compiled-code"
     },
     {
-      "destination": "apps/docs/public/previews/solid/assets/index-D0FsOkJ4.css",
-      "framework": "solid",
-      "path": "assets/index-D0FsOkJ4.css",
-      "sha256": "9cdc820417b87e2ced269c20c1c0c3816ba19ba5c10ce819fd5c6b0b41d062ad",
-      "rights": "compiled-code"
-    },
-    {
       "destination": "apps/docs/public/previews/solid/assets/index-fPP60hm4.js",
       "framework": "solid",
       "path": "assets/index-fPP60hm4.js",
       "sha256": "836bc962ac007f7658b6238ba4c4bebc6ef9d226ed382f973c5da5c8d0aa759c",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/public/previews/svelte/assets/index-4zfWj4vX.css",
-      "framework": "svelte",
-      "path": "assets/index-4zfWj4vX.css",
-      "sha256": "3bd0b31e33f0ab9c09a2bb5957cf7fa523212472274d68d782d31de8f6228bf8",
       "rights": "compiled-code"
     },
     {
@@ -142,13 +277,6 @@
       "rights": "compiled-code"
     },
     {
-      "destination": "apps/docs/public/previews/vue/assets/index-D0FsOkJ4.css",
-      "framework": "vue",
-      "path": "assets/index-D0FsOkJ4.css",
-      "sha256": "9cdc820417b87e2ced269c20c1c0c3816ba19ba5c10ce819fd5c6b0b41d062ad",
-      "rights": "compiled-code"
-    },
-    {
       "destination": "apps/docs/public/previews/vue/assets/index-Dg_BC8cW.js",
       "framework": "vue",
       "path": "assets/index-Dg_BC8cW.js",
@@ -156,169 +284,13 @@
       "rights": "compiled-code"
     }
   ],
-  "removed": [
-    {
-      "destination": "apps/docs/dist/previews/lit/assets/index-BGr1-gki.css",
-      "framework": "lit",
-      "path": "assets/index-BGr1-gki.css",
-      "sha256": "bbd4900826137c6f93313b47a84819614612f154a6b0b7de526eeadbb55c8211",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/dist/previews/lit/assets/index-Dagmjv8x.js",
-      "framework": "lit",
-      "path": "assets/index-Dagmjv8x.js",
-      "sha256": "a1ddea41933def9b2e483689084262d35d8efecf5f8a18bc0ce90dd7baed00c9",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/dist/previews/qwik/assets/C9-ze2Fk-style.css",
-      "framework": "qwik",
-      "path": "assets/C9-ze2Fk-style.css",
-      "sha256": "7eaa438d277b918d7dd1d1f8cae489895af3ccaf8f0cedc46db4036b9fce53c1",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/dist/previews/react/assets/index-B25YqWgl.js",
-      "framework": "react",
-      "path": "assets/index-B25YqWgl.js",
-      "sha256": "d17c3f6da640590bdc117d254ed1fa5bc5e83eb4ecd90e41a1d53a4771f3bcb1",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/dist/previews/react/assets/index-BGr1-gki.css",
-      "framework": "react",
-      "path": "assets/index-BGr1-gki.css",
-      "sha256": "bbd4900826137c6f93313b47a84819614612f154a6b0b7de526eeadbb55c8211",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/dist/previews/solid/assets/index-BGr1-gki.css",
-      "framework": "solid",
-      "path": "assets/index-BGr1-gki.css",
-      "sha256": "bbd4900826137c6f93313b47a84819614612f154a6b0b7de526eeadbb55c8211",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/dist/previews/solid/assets/index-Cn6iojf5.js",
-      "framework": "solid",
-      "path": "assets/index-Cn6iojf5.js",
-      "sha256": "836bc962ac007f7658b6238ba4c4bebc6ef9d226ed382f973c5da5c8d0aa759c",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/dist/previews/svelte/assets/index-B1omDtPU.css",
-      "framework": "svelte",
-      "path": "assets/index-B1omDtPU.css",
-      "sha256": "1f9cb2627f2571c53af39ed3748f741a203436e09d4aaa887f9252e5835c57bc",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/dist/previews/svelte/assets/index-CWb0a4Ay.js",
-      "framework": "svelte",
-      "path": "assets/index-CWb0a4Ay.js",
-      "sha256": "e63a0f542eba166c9a21e8a261609a59b197e6b954da0b8c532ddf0ae2b2d17c",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/dist/previews/vue/assets/index-BGr1-gki.css",
-      "framework": "vue",
-      "path": "assets/index-BGr1-gki.css",
-      "sha256": "bbd4900826137c6f93313b47a84819614612f154a6b0b7de526eeadbb55c8211",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/dist/previews/vue/assets/index-DyC3Cg4Z.js",
-      "framework": "vue",
-      "path": "assets/index-DyC3Cg4Z.js",
-      "sha256": "6417fd6aa45f4a300dfe558a1a04fa00cc39c396cb3b1aeebb81c50cf5811637",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/public/previews/lit/assets/index-BGr1-gki.css",
-      "framework": "lit",
-      "path": "assets/index-BGr1-gki.css",
-      "sha256": "bbd4900826137c6f93313b47a84819614612f154a6b0b7de526eeadbb55c8211",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/public/previews/lit/assets/index-Dagmjv8x.js",
-      "framework": "lit",
-      "path": "assets/index-Dagmjv8x.js",
-      "sha256": "a1ddea41933def9b2e483689084262d35d8efecf5f8a18bc0ce90dd7baed00c9",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/public/previews/qwik/assets/C9-ze2Fk-style.css",
-      "framework": "qwik",
-      "path": "assets/C9-ze2Fk-style.css",
-      "sha256": "7eaa438d277b918d7dd1d1f8cae489895af3ccaf8f0cedc46db4036b9fce53c1",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/public/previews/react/assets/index-B25YqWgl.js",
-      "framework": "react",
-      "path": "assets/index-B25YqWgl.js",
-      "sha256": "d17c3f6da640590bdc117d254ed1fa5bc5e83eb4ecd90e41a1d53a4771f3bcb1",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/public/previews/react/assets/index-BGr1-gki.css",
-      "framework": "react",
-      "path": "assets/index-BGr1-gki.css",
-      "sha256": "bbd4900826137c6f93313b47a84819614612f154a6b0b7de526eeadbb55c8211",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/public/previews/solid/assets/index-BGr1-gki.css",
-      "framework": "solid",
-      "path": "assets/index-BGr1-gki.css",
-      "sha256": "bbd4900826137c6f93313b47a84819614612f154a6b0b7de526eeadbb55c8211",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/public/previews/solid/assets/index-Cn6iojf5.js",
-      "framework": "solid",
-      "path": "assets/index-Cn6iojf5.js",
-      "sha256": "836bc962ac007f7658b6238ba4c4bebc6ef9d226ed382f973c5da5c8d0aa759c",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/public/previews/svelte/assets/index-B1omDtPU.css",
-      "framework": "svelte",
-      "path": "assets/index-B1omDtPU.css",
-      "sha256": "1f9cb2627f2571c53af39ed3748f741a203436e09d4aaa887f9252e5835c57bc",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/public/previews/svelte/assets/index-CWb0a4Ay.js",
-      "framework": "svelte",
-      "path": "assets/index-CWb0a4Ay.js",
-      "sha256": "e63a0f542eba166c9a21e8a261609a59b197e6b954da0b8c532ddf0ae2b2d17c",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/public/previews/vue/assets/index-BGr1-gki.css",
-      "framework": "vue",
-      "path": "assets/index-BGr1-gki.css",
-      "sha256": "bbd4900826137c6f93313b47a84819614612f154a6b0b7de526eeadbb55c8211",
-      "rights": "compiled-code"
-    },
-    {
-      "destination": "apps/docs/public/previews/vue/assets/index-DyC3Cg4Z.js",
-      "framework": "vue",
-      "path": "assets/index-DyC3Cg4Z.js",
-      "sha256": "6417fd6aa45f4a300dfe558a1a04fa00cc39c396cb3b1aeebb81c50cf5811637",
-      "rights": "compiled-code"
-    }
-  ],
   "changed": [
     {
-      "destination": "apps/docs/dist/previews/angular/styles.css",
+      "destination": "apps/docs/dist/previews/angular/main.js",
       "framework": "angular",
-      "path": "styles.css",
-      "before": "7eaa438d277b918d7dd1d1f8cae489895af3ccaf8f0cedc46db4036b9fce53c1",
-      "after": "4cd8a98144eba34df7efe95592e93770231551390658a6293bbfc3b16d43cf92",
+      "path": "main.js",
+      "before": "c393f7b803af2f0b6aacfc63d97617710388d127a048f12ec31a7b0ea21dcb63",
+      "after": "630b6da4683675fe8c2388f5c8191644b94166bb25a8ab9360f23fc3942ed5c3",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -326,8 +298,8 @@
       "destination": "apps/docs/dist/previews/lit/index.html",
       "framework": "lit",
       "path": "index.html",
-      "before": "04a4da42da15625efdf39bf74ff8b56e1c962ce2a3f289276cf7155c95cce950",
-      "after": "2981366e23bb88c8a0f745cfa7121bbfe1792887fed9ddc98343be753d99aec6",
+      "before": "2981366e23bb88c8a0f745cfa7121bbfe1792887fed9ddc98343be753d99aec6",
+      "after": "cc34b0ea3c1e8bb58d8c12e5c3b2f45c006e5289bb86cc751c3263a07f7882a4",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -335,8 +307,8 @@
       "destination": "apps/docs/dist/previews/qwik/accessible-media/default/index.html",
       "framework": "qwik",
       "path": "accessible-media/default/index.html",
-      "before": "b1c8073b448a4778592a82441b7353fa0028048f973befe207f750731dd0cd8b",
-      "after": "429fd424bcfb32f2d08daed18f185f08d4c4f0fec2ca537e7dd21a2199f2f0d8",
+      "before": "429fd424bcfb32f2d08daed18f185f08d4c4f0fec2ca537e7dd21a2199f2f0d8",
+      "after": "424534eb1f980cbd6038e050ec0cfe2641f289fc94fce890f97534a09fd1fd37",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -344,8 +316,8 @@
       "destination": "apps/docs/dist/previews/qwik/accordion/default/index.html",
       "framework": "qwik",
       "path": "accordion/default/index.html",
-      "before": "623baa8e697e57523ce9dde82223c3cbf35f7a41b97fe53b23469b808867089e",
-      "after": "a440690d220c5f749335e34a98f32c42005a9427ff72707945685a5a19f2d09e",
+      "before": "a440690d220c5f749335e34a98f32c42005a9427ff72707945685a5a19f2d09e",
+      "after": "169b5f2fcd911c29f4837e2a5c4961f03b1cc3b0b7b868117f93d7d4b6c8af58",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -353,8 +325,8 @@
       "destination": "apps/docs/dist/previews/qwik/back-button/default/index.html",
       "framework": "qwik",
       "path": "back-button/default/index.html",
-      "before": "7f76197a10952cd7ba6cf7f26dea21058aba148daeefd58c976a160ebf1bbad3",
-      "after": "1845440533e3536412f8dc892e5513cc4e21a33451d824173ffbe6c50be792be",
+      "before": "1845440533e3536412f8dc892e5513cc4e21a33451d824173ffbe6c50be792be",
+      "after": "6dc7b878c1e0f9ec97f114b4cb23e6ea4b296924e1db433806f159b5fc1be208",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -362,8 +334,8 @@
       "destination": "apps/docs/dist/previews/qwik/badge/default/index.html",
       "framework": "qwik",
       "path": "badge/default/index.html",
-      "before": "31ebcf93fea29e0a1b3432f3ac3bfe43f112cef8b519d624b838d55df2b79107",
-      "after": "8a754585abb820004ca8fb5a790c65b78cfa57d8fa98de76b4c0fc2086ff5105",
+      "before": "8a754585abb820004ca8fb5a790c65b78cfa57d8fa98de76b4c0fc2086ff5105",
+      "after": "c2a3131712f13cda09539012f2e3241efbca6ca925c3db51b66089775544b9ee",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -371,8 +343,8 @@
       "destination": "apps/docs/dist/previews/qwik/bottom-sheet/default/index.html",
       "framework": "qwik",
       "path": "bottom-sheet/default/index.html",
-      "before": "fc99b103a423de5a85597603a3d0f71aa7f354520b4275e92824efe300ef4347",
-      "after": "b1d48ff742d046dbec4adb75f649ab4ab023e5fcb6250c267cc55cc26864d31e",
+      "before": "b1d48ff742d046dbec4adb75f649ab4ab023e5fcb6250c267cc55cc26864d31e",
+      "after": "35b1d00df611789941869b8beca56c49fe07bd92f0267e9e89345ae1203c82bf",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -380,8 +352,8 @@
       "destination": "apps/docs/dist/previews/qwik/breadcrumb/default/index.html",
       "framework": "qwik",
       "path": "breadcrumb/default/index.html",
-      "before": "0daa0154c9707d22f8ee0042ace39dc663bda607060649ee93c11c9690560f75",
-      "after": "1b1a634fd6f56d5dfcb86dfaed38658c0b2fe8d394b4847ee7c15b48e1b6e8fc",
+      "before": "1b1a634fd6f56d5dfcb86dfaed38658c0b2fe8d394b4847ee7c15b48e1b6e8fc",
+      "after": "92d4f1080bdd816ce8839edb2974a9dc67f09679ca9ebe52fc630473023bbbba",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -389,8 +361,8 @@
       "destination": "apps/docs/dist/previews/qwik/button/default/index.html",
       "framework": "qwik",
       "path": "button/default/index.html",
-      "before": "d0cba0305eace8206553824e0d67d8da51fd37326add40add6ef50decc9e94b6",
-      "after": "a815db474664819917ea0695c39eedfbdb93b35f95751611e5db6e985099427c",
+      "before": "a815db474664819917ea0695c39eedfbdb93b35f95751611e5db6e985099427c",
+      "after": "fdeedec198db9719629eace1c20b8ce9f82a17513f55a53aa0a7a1e7d83bedef",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -398,8 +370,8 @@
       "destination": "apps/docs/dist/previews/qwik/button/secondary/index.html",
       "framework": "qwik",
       "path": "button/secondary/index.html",
-      "before": "3db57ae12cf20722672bf47c67f66c4949b54082879a26742716f60a200a150e",
-      "after": "18981021569e6c83231ab3943e2f3509e9e693dd697d7ac2fa5d16697c1202dd",
+      "before": "18981021569e6c83231ab3943e2f3509e9e693dd697d7ac2fa5d16697c1202dd",
+      "after": "eb339df7988d8f8c9af974b21f3e28b9ed9cc8b7cbdafdec613fb2830a543848",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -407,8 +379,8 @@
       "destination": "apps/docs/dist/previews/qwik/calendar/default/index.html",
       "framework": "qwik",
       "path": "calendar/default/index.html",
-      "before": "8fbc41688e208af747265f5181bb9a5b6221981c19deda1a13a1c1eb5ed3d9b6",
-      "after": "53a2d0f4b1056a11406eca54a88ed7297ada80552f25deda95a38b19714da491",
+      "before": "53a2d0f4b1056a11406eca54a88ed7297ada80552f25deda95a38b19714da491",
+      "after": "cc8a244c4f9b57b7e70aacd695d47d09cc046fd81b755fac6c0324de5223f96d",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -416,8 +388,8 @@
       "destination": "apps/docs/dist/previews/qwik/carousel/default/index.html",
       "framework": "qwik",
       "path": "carousel/default/index.html",
-      "before": "62df7cc0cb9864e0966e1d3a9d9b09591345fc246fe9b1357a1e1b63e4c0931c",
-      "after": "fdd76b4a29976bf410a86a81290880fdd4650192624f056db51112f5495e619c",
+      "before": "fdd76b4a29976bf410a86a81290880fdd4650192624f056db51112f5495e619c",
+      "after": "2b9722cf4663ec3ba172157d04c38024451d77cff877caceca6ad0c3fa8e3ff5",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -425,8 +397,8 @@
       "destination": "apps/docs/dist/previews/qwik/checkbox/default/index.html",
       "framework": "qwik",
       "path": "checkbox/default/index.html",
-      "before": "75a25e26e23184f409450b69029c66c840d26df67523e00a76c20bac559ba003",
-      "after": "ea3f3d8923e4c94648185a5ddf937c371743692a8a5c88dc7bc368ab53d02b70",
+      "before": "ea3f3d8923e4c94648185a5ddf937c371743692a8a5c88dc7bc368ab53d02b70",
+      "after": "4114519d626727f35e9eb472ae3a20a99ee2c77afaa14051ceaa116683bc165f",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -434,8 +406,8 @@
       "destination": "apps/docs/dist/previews/qwik/coach-mark/default/index.html",
       "framework": "qwik",
       "path": "coach-mark/default/index.html",
-      "before": "60ab183f20721fec944743fdd2a4a2cecd5248ea5d4f76c6e6d92b44bcf51d05",
-      "after": "54bf201f905a62cca89b53acecf1551b5e7f46a8923a95531c990ca509d58f23",
+      "before": "54bf201f905a62cca89b53acecf1551b5e7f46a8923a95531c990ca509d58f23",
+      "after": "d1813fd06ff895ff16f7aad52e9a3b2c3e2b84f561c277199372a6c17aedc3d5",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -443,8 +415,8 @@
       "destination": "apps/docs/dist/previews/qwik/contextual-help/default/index.html",
       "framework": "qwik",
       "path": "contextual-help/default/index.html",
-      "before": "5e3cca36e32e4d19b5a9e500dafa0f921ec3aa6951573734cb39850bd041c336",
-      "after": "804133fb4a971fa6388b1a808470d6ac31d582bde7a7c762294522cd1b54b582",
+      "before": "804133fb4a971fa6388b1a808470d6ac31d582bde7a7c762294522cd1b54b582",
+      "after": "4ae121586e2f6e55a6c3e89534432adde002764e334f61ac636ff021556755bd",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -452,8 +424,8 @@
       "destination": "apps/docs/dist/previews/qwik/critical-alert/default/index.html",
       "framework": "qwik",
       "path": "critical-alert/default/index.html",
-      "before": "f1455b309f776eb7fe114e34755a92b8ed1338e17f44ece123726f054e206ef6",
-      "after": "3c66892b44127b3be9fe3600b31e00f89e372aebec8caef75b10e660e2b90f8c",
+      "before": "3c66892b44127b3be9fe3600b31e00f89e372aebec8caef75b10e660e2b90f8c",
+      "after": "18dd8fde5c0dd626d0cfde57a37af71ae375c622e31ff06cf60b976ee22ca91d",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -461,8 +433,8 @@
       "destination": "apps/docs/dist/previews/qwik/date-input/default/index.html",
       "framework": "qwik",
       "path": "date-input/default/index.html",
-      "before": "276a33bb5b5ff3f71bdff03a4e6953a16f6d5a570698f7b859a46a249d6ba79f",
-      "after": "00478024713b1f0d6305386a22917dec23bb6ebebf69f699058476824b7d5670",
+      "before": "00478024713b1f0d6305386a22917dec23bb6ebebf69f699058476824b7d5670",
+      "after": "bb49ccd22c6ecebe7a2f0a3d8214c7710421155918e95eaf948eab89807e4881",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -470,8 +442,8 @@
       "destination": "apps/docs/dist/previews/qwik/disclosure/default/index.html",
       "framework": "qwik",
       "path": "disclosure/default/index.html",
-      "before": "7d489b91940835d2ce106f33b889f227cc09b4b7a5ec59ee06fcc3b293c081d1",
-      "after": "b39fd90f2470578e8368d1e46e4e78fd519290f29c1f02c971c3e8b943d94a05",
+      "before": "b39fd90f2470578e8368d1e46e4e78fd519290f29c1f02c971c3e8b943d94a05",
+      "after": "68c6288107dbde5394845e94398588805370b58494bb6aa3d20eed24384ea2e5",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -479,8 +451,8 @@
       "destination": "apps/docs/dist/previews/qwik/fab/default/index.html",
       "framework": "qwik",
       "path": "fab/default/index.html",
-      "before": "e13fc00f855af9a75e44dffa59ef223ca90eac70ff61e3bf74d7604cf37b87b5",
-      "after": "16dcfd1c9c60229404694b716fe59776ab81ca8d20d759a8795fd6803e2cadeb",
+      "before": "16dcfd1c9c60229404694b716fe59776ab81ca8d20d759a8795fd6803e2cadeb",
+      "after": "c2f229b5d438cd6db5bdec8d52b0820edd282b273e60f61154299b5dba842ed9",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -488,8 +460,8 @@
       "destination": "apps/docs/dist/previews/qwik/favicon/default/index.html",
       "framework": "qwik",
       "path": "favicon/default/index.html",
-      "before": "14c412ca3cb46a77c1771edb2c3f556125a08b34c7e7e727aeb236a1eec6554b",
-      "after": "2069e7916b8141341fe4732a994fa99c13926fec7fe0874d7d379b01d3b680cd",
+      "before": "2069e7916b8141341fe4732a994fa99c13926fec7fe0874d7d379b01d3b680cd",
+      "after": "a0638f845d6d78fba0afc4fa03d59863ec470ea09ddb255bf487957f20b69bcf",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -497,8 +469,8 @@
       "destination": "apps/docs/dist/previews/qwik/file-upload/default/index.html",
       "framework": "qwik",
       "path": "file-upload/default/index.html",
-      "before": "2d748ace955e5b8a17694c3e6b9d06b65455e9a0ec13880415c77f0a211957ec",
-      "after": "15578a4e674ae7d6ee2c3c91aba11fb9a02567ca1af2cdcd88d11752a3f44383",
+      "before": "15578a4e674ae7d6ee2c3c91aba11fb9a02567ca1af2cdcd88d11752a3f44383",
+      "after": "cd4248c4be5796f6e2b4b2c363f86ebf5874e71af84bd2454d399692e11afc3d",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -506,8 +478,8 @@
       "destination": "apps/docs/dist/previews/qwik/footer/default/index.html",
       "framework": "qwik",
       "path": "footer/default/index.html",
-      "before": "16c17f14f508aed3a0151f149f2675674c6047eb51b4de481834ca34ef482d59",
-      "after": "5b341f2c9a15d8c5f03b6c10e53d020673d0a96b53d248acf69c70349504281e",
+      "before": "5b341f2c9a15d8c5f03b6c10e53d020673d0a96b53d248acf69c70349504281e",
+      "after": "abfa781f5d26dab3c57f72c59cb158d0fbd2e5ff5d827a77fb1c917b5f2aeaba",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -515,8 +487,8 @@
       "destination": "apps/docs/dist/previews/qwik/header/default/index.html",
       "framework": "qwik",
       "path": "header/default/index.html",
-      "before": "95fc4f49911c010861d7e70f84e7a8bae34e90cc902d4b9bfc3914894657e9f2",
-      "after": "2a4191e2a1230b3db0677b783b90ade1312bc4b8107b8ddb63716fe948dbe943",
+      "before": "2a4191e2a1230b3db0677b783b90ade1312bc4b8107b8ddb63716fe948dbe943",
+      "after": "e3fb511bdd888c28836833ef17db8f4d04c1f262f728d67d62b848931ef79f30",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -524,8 +496,8 @@
       "destination": "apps/docs/dist/previews/qwik/help-panel/default/index.html",
       "framework": "qwik",
       "path": "help-panel/default/index.html",
-      "before": "0010ca69f142543996593c29aa87f8dc0702d1c3764a34bf304edcb7312457ce",
-      "after": "b268868714f50f25f10f19983625e762cbf40bdd7c458093774e1befe6a06e6c",
+      "before": "b268868714f50f25f10f19983625e762cbf40bdd7c458093774e1befe6a06e6c",
+      "after": "7921609dfc9925d8ef942c0c0110e97525f1e21cf02f23d66bc9b63954dba21f",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -533,8 +505,8 @@
       "destination": "apps/docs/dist/previews/qwik/identifier/default/index.html",
       "framework": "qwik",
       "path": "identifier/default/index.html",
-      "before": "b546d617b13f19f365d355ad07b08100d448682086fb896360491754ef542fb0",
-      "after": "f2c3922ec4d2807d121c862ec33b3f1b1f99497a2058625d1e10838fb2f300c3",
+      "before": "f2c3922ec4d2807d121c862ec33b3f1b1f99497a2058625d1e10838fb2f300c3",
+      "after": "6c85f9a26f9e444bcc20d8e7022a0d43714e3c9068f0b678a53b1235dc828a6c",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -542,8 +514,8 @@
       "destination": "apps/docs/dist/previews/qwik/image/default/index.html",
       "framework": "qwik",
       "path": "image/default/index.html",
-      "before": "4569276153ceeeff786239b798abb6957cf61f4f250186c53a659d9480677d92",
-      "after": "bdb3af5b17e2329f2345548aa9459b075bd5496252d0cc855f86881ebb5beb41",
+      "before": "bdb3af5b17e2329f2345548aa9459b075bd5496252d0cc855f86881ebb5beb41",
+      "after": "e5b2dc10f703601afe84a4bbc1eb299276ea3e3170210d182a90982023e20eea",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -551,8 +523,8 @@
       "destination": "apps/docs/dist/previews/qwik/in-page-navigation/default/index.html",
       "framework": "qwik",
       "path": "in-page-navigation/default/index.html",
-      "before": "79db2b922314b51f979be364d88f233da713259043d0d6c8c511ee2435e0ae23",
-      "after": "9f8ef005e27c9711a40755700a3129e4c24673b7f58771c51f428ab3c5555a63",
+      "before": "9f8ef005e27c9711a40755700a3129e4c24673b7f58771c51f428ab3c5555a63",
+      "after": "5faf1336130271d0a9caa2a9196305acc3128739a88f8c5f734658b9fe5afcdd",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -560,8 +532,8 @@
       "destination": "apps/docs/dist/previews/qwik/language-switcher/default/index.html",
       "framework": "qwik",
       "path": "language-switcher/default/index.html",
-      "before": "006e890f445dcf048424613cce9cb3149bffbfb3e8299fc0f69ddf14734f25de",
-      "after": "b0d5239c4855581dc94afe3c1d59949c2c8eeb7d8a5e6384b9931b0db7a47f38",
+      "before": "b0d5239c4855581dc94afe3c1d59949c2c8eeb7d8a5e6384b9931b0db7a47f38",
+      "after": "83ad7e3a29a8ec4846b378ac87f2f339317ca133080e62a1d49d9855c0b059ba",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -569,8 +541,8 @@
       "destination": "apps/docs/dist/previews/qwik/link/default/index.html",
       "framework": "qwik",
       "path": "link/default/index.html",
-      "before": "d51c6b90489795403c5579c3736d0c0fd687b79d37cf9a76d294a99f8274fa08",
-      "after": "5d05295f376b284ea1a579f62f91b1785d13f4e75844e393e3db85c7522a31a7",
+      "before": "5d05295f376b284ea1a579f62f91b1785d13f4e75844e393e3db85c7522a31a7",
+      "after": "d814d691e773dcc68f9d3731d51a90412a9c313d6a52955bc5064d40efaa65f4",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -578,8 +550,8 @@
       "destination": "apps/docs/dist/previews/qwik/main-menu/default/index.html",
       "framework": "qwik",
       "path": "main-menu/default/index.html",
-      "before": "4d03a66823acfdd1ed0e89d75ef52fbc2ddc3521217bd0d796f5bf1139492953",
-      "after": "d60d6842a449c94dba4bf7d8f4c8901a6c6c961f62fdd38e493527f7bd482202",
+      "before": "d60d6842a449c94dba4bf7d8f4c8901a6c6c961f62fdd38e493527f7bd482202",
+      "after": "b639ca62526a22a0f4d1e75a71f61f45917a2b9626c16d604ec2d234b2f34a3a",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -587,8 +559,8 @@
       "destination": "apps/docs/dist/previews/qwik/masthead/default/index.html",
       "framework": "qwik",
       "path": "masthead/default/index.html",
-      "before": "a3ab655056f910d26d0061b73dfdfcdbac668f1146c4019066c0e9145e8fd701",
-      "after": "63ab987eacee032129a4e33ed8b1653df5a5d2e25de00a281f01e780115cf7fd",
+      "before": "63ab987eacee032129a4e33ed8b1653df5a5d2e25de00a281f01e780115cf7fd",
+      "after": "1e17e84fc87aeaf07e60b0e5892a7117238a09efad7e90d96499285fcafb6c8a",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -596,8 +568,8 @@
       "destination": "apps/docs/dist/previews/qwik/modal/default/index.html",
       "framework": "qwik",
       "path": "modal/default/index.html",
-      "before": "70cee95009706cd1e6c727d0252c0f009d1ee9169a45efc311e9485805024dae",
-      "after": "45734b76e58948bf8265ce177eaea7a3edc71ea26cdf2436721229ad5fe04f45",
+      "before": "45734b76e58948bf8265ce177eaea7a3edc71ea26cdf2436721229ad5fe04f45",
+      "after": "6791091b70162ffca663f658fc3accce44dadaf82fbb565b0a5dd1026360c628",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -605,8 +577,8 @@
       "destination": "apps/docs/dist/previews/qwik/native-select/default/index.html",
       "framework": "qwik",
       "path": "native-select/default/index.html",
-      "before": "23c348a9547515721c369031e59723191f903ce3fcefdd268fa043bf94c34c54",
-      "after": "e672f346327000d4418949824fea7fa5d2542fc1f8a9570bc4746fd2f033e796",
+      "before": "e672f346327000d4418949824fea7fa5d2542fc1f8a9570bc4746fd2f033e796",
+      "after": "c99454ff1a7c72597b9d3000b0f81da5465c79276a0e3293c59764a001d31020",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -614,8 +586,8 @@
       "destination": "apps/docs/dist/previews/qwik/pagination/default/index.html",
       "framework": "qwik",
       "path": "pagination/default/index.html",
-      "before": "d3de5b81a3746d4058c7d5f70443de34ef23a4510b9a7ba83f7255cdf5aa8d2f",
-      "after": "18e78df3c194aba8fb7ab73f2dff3f47014b8be62b1feba0a7659885ef73f107",
+      "before": "18e78df3c194aba8fb7ab73f2dff3f47014b8be62b1feba0a7659885ef73f107",
+      "after": "3020b35c93d332e5fd4ec1ad0fcdf595810af684ee603548716c54890a7c194d",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -623,8 +595,8 @@
       "destination": "apps/docs/dist/previews/qwik/q-manifest.json",
       "framework": "qwik",
       "path": "q-manifest.json",
-      "before": "d92a1aeb4c2b486ecbb888330113a01374278418557ca2b0257f827291630014",
-      "after": "54fa25d9fe9c73b79f6322123ceab975340671a57ccd5fd43402d080297dc1b1",
+      "before": "54fa25d9fe9c73b79f6322123ceab975340671a57ccd5fd43402d080297dc1b1",
+      "after": "52b564ce6e74d8bb64042e62f5c0f4a11fc109f6f930f17a4fea60e09c38bd7c",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -632,8 +604,8 @@
       "destination": "apps/docs/dist/previews/qwik/quantity-toggle/default/index.html",
       "framework": "qwik",
       "path": "quantity-toggle/default/index.html",
-      "before": "35d31749f893776740ba5cc738da624ce11a7ee1f638e87c970bccccc0619b9e",
-      "after": "92713311c1307cb8b8f833de5756737c5aacfe05862e73c62afa8b122816b1d5",
+      "before": "92713311c1307cb8b8f833de5756737c5aacfe05862e73c62afa8b122816b1d5",
+      "after": "613fd6e62fd0464ae6e2aa6bce8fab7e133fa688bac6f5b4ddca9d191d73edba",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -641,8 +613,8 @@
       "destination": "apps/docs/dist/previews/qwik/radio-group/default/index.html",
       "framework": "qwik",
       "path": "radio-group/default/index.html",
-      "before": "66f9853374080ef0fc47f8edd14ae3d14f7ee3268fde65b524d6bc3508ff48ba",
-      "after": "94e7954da277dc117ce2473a6bf0fa646eb84cfaed04a58fe9f2213ae8b932e1",
+      "before": "94e7954da277dc117ce2473a6bf0fa646eb84cfaed04a58fe9f2213ae8b932e1",
+      "after": "33bb5da33faccdd7df2ed5cf96b2362b313188f0f815415fba1af168fc1cf7ce",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -650,8 +622,8 @@
       "destination": "apps/docs/dist/previews/qwik/range-slider/default/index.html",
       "framework": "qwik",
       "path": "range-slider/default/index.html",
-      "before": "4e026716d2312ae470dc19a86344c4606e09756a2b302a80cb560a5a0020b269",
-      "after": "bacebf115172d7d62ba811bc24faf0043ede8376d1b2b2d62891e9f43634ad12",
+      "before": "bacebf115172d7d62ba811bc24faf0043ede8376d1b2b2d62891e9f43634ad12",
+      "after": "832a0ece0abf5acd3b1b406c4e5d2e635fa419d8d565fea6e71ec73ab5b0fea5",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -659,8 +631,8 @@
       "destination": "apps/docs/dist/previews/qwik/resize/default/index.html",
       "framework": "qwik",
       "path": "resize/default/index.html",
-      "before": "77024677e33023bdc5c28f7b5e1536f00a06989d7273ffdf9bdf4e10a00a3cbf",
-      "after": "887b38cfd9e734eb816d6e635474b3041e00f29376803d8f4885e83d009ca770",
+      "before": "887b38cfd9e734eb816d6e635474b3041e00f29376803d8f4885e83d009ca770",
+      "after": "b18cb954570e9a7194e4b7c8ab9661874e22b7c5ee48e731a8a1a4193ee2a833",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -668,8 +640,8 @@
       "destination": "apps/docs/dist/previews/qwik/side-navigation/default/index.html",
       "framework": "qwik",
       "path": "side-navigation/default/index.html",
-      "before": "f40e71c9fe16ebd43b05ab6d01c964c1e2585794be0acb48a07c7bc5d49f3252",
-      "after": "e833e7691842f68c3d709ed64094020c2d601cf564dd0cdc8738c828d45a7891",
+      "before": "e833e7691842f68c3d709ed64094020c2d601cf564dd0cdc8738c828d45a7891",
+      "after": "73ad1da6b05ca2079e7a99d04dea1ad26c24f125678a7a900a09f0af7bc32d60",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -677,8 +649,8 @@
       "destination": "apps/docs/dist/previews/qwik/skip-link/default/index.html",
       "framework": "qwik",
       "path": "skip-link/default/index.html",
-      "before": "1e46155bd1d3a2b19c04687a170f21cf57f3a42c6422d257664f77a17222b6be",
-      "after": "7fc34ec8fe76ae87e2e87ff219c3ba079d3d7e26aa2687dacda4cbe6cf93362e",
+      "before": "7fc34ec8fe76ae87e2e87ff219c3ba079d3d7e26aa2687dacda4cbe6cf93362e",
+      "after": "7b3343b3c2231ff62fff87a85a9c55cdf8147f2f3b478b173fd29e15177437d1",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -686,8 +658,8 @@
       "destination": "apps/docs/dist/previews/qwik/snackbar/default/index.html",
       "framework": "qwik",
       "path": "snackbar/default/index.html",
-      "before": "0ed235af14014e1f91882a904c661e96472b6bf6137c5151efc7a617e07c725d",
-      "after": "f22f7e9f727cc35b6dc6820091c3d5d657c686fb723b371d1623998b958db7af",
+      "before": "f22f7e9f727cc35b6dc6820091c3d5d657c686fb723b371d1623998b958db7af",
+      "after": "f3117311dbe8211c7672f34820fdb25c81fa6e5724c314c3c13d9e33f418c5c9",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -695,8 +667,8 @@
       "destination": "apps/docs/dist/previews/qwik/spinner/default/index.html",
       "framework": "qwik",
       "path": "spinner/default/index.html",
-      "before": "1239e544d8d8de474f224b61e7ad10a62d0ee7051daac460e5867a77faebd9a5",
-      "after": "dcbc7abfc4a325edcab0abe94ff2af37232a6198746b6850bfa556f5f1f15997",
+      "before": "dcbc7abfc4a325edcab0abe94ff2af37232a6198746b6850bfa556f5f1f15997",
+      "after": "979245cc358f1cf9be0751203767a8cd8d66fefc19478825bbb34263e17a97a8",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -704,8 +676,8 @@
       "destination": "apps/docs/dist/previews/qwik/step-indicator/default/index.html",
       "framework": "qwik",
       "path": "step-indicator/default/index.html",
-      "before": "1e50c58ecae1c0c71f46d5854c2e60b11c78b7c8d669bbd98d809f517d2d2543",
-      "after": "615032363efdfc1ff2f3e8839818ccde1765a2a048f14e5d65c27155b1853e25",
+      "before": "615032363efdfc1ff2f3e8839818ccde1765a2a048f14e5d65c27155b1853e25",
+      "after": "c929ed19cf9fd16607a17c69ebd7a794d701a0f27fee069efa76ab45aade56ef",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -713,8 +685,8 @@
       "destination": "apps/docs/dist/previews/qwik/structured-list/default/index.html",
       "framework": "qwik",
       "path": "structured-list/default/index.html",
-      "before": "f05e9a69b72e87ad9a96e2464b7f88765e48bc2d003c403fbc2ca960125268df",
-      "after": "cafd96b1b17ec0bf05c87ef8357f0da503878e4d9e1ea974d2a6c56bc3920356",
+      "before": "cafd96b1b17ec0bf05c87ef8357f0da503878e4d9e1ea974d2a6c56bc3920356",
+      "after": "eb89f85c55c9e06452f1a8b894a8f0cf9a77bccaf3a6dba97f0636687cef9d0e",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -722,8 +694,8 @@
       "destination": "apps/docs/dist/previews/qwik/switch/default/index.html",
       "framework": "qwik",
       "path": "switch/default/index.html",
-      "before": "0a30ec210533f67c00dfe86697e885fb0a03554e6a62112ba5ea571242c518d3",
-      "after": "2257d8c8d1d46eb1dd1db5c5df0132836417ad89634411255c51da9e0d2cab14",
+      "before": "2257d8c8d1d46eb1dd1db5c5df0132836417ad89634411255c51da9e0d2cab14",
+      "after": "297eb8498372915b23e0a00ce3ae92b9fe6b328500ceed77e7498c1be4b8cbbe",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -731,8 +703,8 @@
       "destination": "apps/docs/dist/previews/qwik/tab-bar/default/index.html",
       "framework": "qwik",
       "path": "tab-bar/default/index.html",
-      "before": "07e4350238a9963a043e518226edc8fba8b0958941c04386ab9e12989fa77396",
-      "after": "b24da5c3bece9f99163f209ef94ebec9d2947e14a99562e84fed14b19bf57a80",
+      "before": "b24da5c3bece9f99163f209ef94ebec9d2947e14a99562e84fed14b19bf57a80",
+      "after": "3b71376a96ead32fbb3ddaf9960b5e9781e240983c65a564d9239fdb0d98c74b",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -740,8 +712,8 @@
       "destination": "apps/docs/dist/previews/qwik/table/default/index.html",
       "framework": "qwik",
       "path": "table/default/index.html",
-      "before": "ab9d4d79d9731b294905d43e058a4a12930861a96febed5af34606f1c0965d7d",
-      "after": "b74648a641d17d195108bc669ba08132fe164de10b25da48534eb6cfe2d5be42",
+      "before": "b74648a641d17d195108bc669ba08132fe164de10b25da48534eb6cfe2d5be42",
+      "after": "fb0af0629df54837fcb3f34c5027852a42fe1b58ef47d339858d0ca112335b79",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -749,8 +721,8 @@
       "destination": "apps/docs/dist/previews/qwik/tabs/default/index.html",
       "framework": "qwik",
       "path": "tabs/default/index.html",
-      "before": "bcde4166de445af2c23d2f97b7235115ba4f98d0b21b91885e2a416d0896d50b",
-      "after": "e385e2a8af981b5e7c9464c15eb2f4a98a567ab39daa9924d38cebcdeb80e3da",
+      "before": "e385e2a8af981b5e7c9464c15eb2f4a98a567ab39daa9924d38cebcdeb80e3da",
+      "after": "853ccc7025a2f84050e6ec9d15eae3f3f58de71b8c1c98a149e43c57b2d3fda6",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -758,8 +730,8 @@
       "destination": "apps/docs/dist/previews/qwik/tag/default/index.html",
       "framework": "qwik",
       "path": "tag/default/index.html",
-      "before": "b8a0195c9db9a9d82f1aaa32856a56e35641b78d2e7911205f0b37f5608b9aab",
-      "after": "21f863a41582f5a5337824d9eec38ab86bad9f9ab1eba93d411d7203348192ec",
+      "before": "21f863a41582f5a5337824d9eec38ab86bad9f9ab1eba93d411d7203348192ec",
+      "after": "fe35505b34eecbf4aa322f1517f0518a0c6b1fb55bf1b54adc92ed1e0eb0e055",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -767,8 +739,8 @@
       "destination": "apps/docs/dist/previews/qwik/text-input/default/index.html",
       "framework": "qwik",
       "path": "text-input/default/index.html",
-      "before": "ae840e81132a495a8a7ef537a87a424dfd9ac164e0c86416ec48bfb6fe8fd176",
-      "after": "83e01bf71a732ae96be3b3a570a599cab68fb5a2c4ba459e2e4d3ff0f2bc7237",
+      "before": "83e01bf71a732ae96be3b3a570a599cab68fb5a2c4ba459e2e4d3ff0f2bc7237",
+      "after": "921bf4940d198627183347a671039d242216fa130b953cad1d3d0d8f271e98db",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -776,8 +748,8 @@
       "destination": "apps/docs/dist/previews/qwik/text-list/default/index.html",
       "framework": "qwik",
       "path": "text-list/default/index.html",
-      "before": "94bfeebb6a8d5f1420a7d9907085d0c8453ae0bdb6ca569a7689af7ff7a6b8e6",
-      "after": "b4fb04e23c245818caecd3f037ee83bf66f39766775e96c1c705af26eaec5bbe",
+      "before": "b4fb04e23c245818caecd3f037ee83bf66f39766775e96c1c705af26eaec5bbe",
+      "after": "a4cd4c80390d3aa3cf8aac905acd0a113d293ab777fcade17ecb63249ec62e0d",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -785,8 +757,8 @@
       "destination": "apps/docs/dist/previews/qwik/textarea/default/index.html",
       "framework": "qwik",
       "path": "textarea/default/index.html",
-      "before": "c95c68deb38415a8f2ad9c76cbb3532bcd73b60ae6e9d2265356853bd550f5cc",
-      "after": "5f30be1048a21296c6155c870d8ab92dc2a7f2533fde16644d6e020569f598b2",
+      "before": "5f30be1048a21296c6155c870d8ab92dc2a7f2533fde16644d6e020569f598b2",
+      "after": "0ce1802c80238a955a22aba457f64c50e64958665697766334356ce4a4306f72",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -794,8 +766,8 @@
       "destination": "apps/docs/dist/previews/qwik/toast/default/index.html",
       "framework": "qwik",
       "path": "toast/default/index.html",
-      "before": "ee15d8509e73db2d164e698cc097c1aad56403d9bfd73e5f74917b7e871c8d1e",
-      "after": "bd1e2a522256e81e74a2ff15a127751607f7046eddbd645db8fde48f8bd7ed0e",
+      "before": "bd1e2a522256e81e74a2ff15a127751607f7046eddbd645db8fde48f8bd7ed0e",
+      "after": "b5559d4e9090826a0542af5fdc6c509550d55e2dbe487a4dedb46d896b6276d8",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -803,8 +775,8 @@
       "destination": "apps/docs/dist/previews/qwik/tooltip/default/index.html",
       "framework": "qwik",
       "path": "tooltip/default/index.html",
-      "before": "f2ebdfd4b71dbd62a6a464af7e1d6de86dc552ddcc137cf1c2603dc88a8c923e",
-      "after": "bea786d3400db01c016d48843e0ed6e41cde12cc4a33633e3e34e7b41e3c7406",
+      "before": "bea786d3400db01c016d48843e0ed6e41cde12cc4a33633e3e34e7b41e3c7406",
+      "after": "6746dd954349db9d35a9305165d94a56cb94316eebca51e2368a9a60ad762133",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -812,8 +784,8 @@
       "destination": "apps/docs/dist/previews/qwik/tts/default/index.html",
       "framework": "qwik",
       "path": "tts/default/index.html",
-      "before": "249e5fbe63f5724c7ce1b1c88059a288b9ab18f54b2c0b487645ad2538b88942",
-      "after": "9ca025c5b842ead24f1c49f8e70489791df88676ce1953284d8a7c48447f3357",
+      "before": "9ca025c5b842ead24f1c49f8e70489791df88676ce1953284d8a7c48447f3357",
+      "after": "77641acb09582916df0f9871f747b2873f91df2b900a2e373124b16e17534e36",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -821,8 +793,8 @@
       "destination": "apps/docs/dist/previews/qwik/tutorial-panel/default/index.html",
       "framework": "qwik",
       "path": "tutorial-panel/default/index.html",
-      "before": "8e3f2f4bad97a0ba616f2559c995efa43a39623203de67ac72a2f804e3b561e6",
-      "after": "1c656b5a0cdaf594a580a9589b1884c175d8471b0be7c16ac270de8cae94d782",
+      "before": "1c656b5a0cdaf594a580a9589b1884c175d8471b0be7c16ac270de8cae94d782",
+      "after": "1e1911e01d48f46d920c0d4662a2bbf794eb95627a51bbf8a803c8c1768573e9",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -830,8 +802,8 @@
       "destination": "apps/docs/dist/previews/qwik/visually-hidden/default/index.html",
       "framework": "qwik",
       "path": "visually-hidden/default/index.html",
-      "before": "95e05692dbde017f9b066c0f48b80bcdaa9c372a476f8706819fedbea2187f75",
-      "after": "f0f4bb4e1d0045f1ab0761651aa0dac02cc31d6f36793728c895f011be38365c",
+      "before": "f0f4bb4e1d0045f1ab0761651aa0dac02cc31d6f36793728c895f011be38365c",
+      "after": "8cf7c52d8f566f4860e85464789f2332dc5d7cb7d3b4f5a00ef695415c4e08ef",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -839,8 +811,8 @@
       "destination": "apps/docs/dist/previews/react/index.html",
       "framework": "react",
       "path": "index.html",
-      "before": "32015f33fffd9ca66db40445ab041deecec61442cd9c3a6c8f4b2cc5644ee476",
-      "after": "10decd71fd0fca32d7e0c43dba8d3facfc85f7d5e1c0d86884cd76a74a25f80a",
+      "before": "10decd71fd0fca32d7e0c43dba8d3facfc85f7d5e1c0d86884cd76a74a25f80a",
+      "after": "6a771b7e8ff59b1d01c35b26acd31028476ac0508d2a58feb130613b09deefdf",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -848,8 +820,8 @@
       "destination": "apps/docs/dist/previews/solid/index.html",
       "framework": "solid",
       "path": "index.html",
-      "before": "53806c4b21b28e86d43d2e0a092d2e3420c53f91729d4f5dd4973ff6d5b0786f",
-      "after": "737abcde0a7705f17984b538cf27ff92ad6a14c109c19d57ced6affe6419f8a9",
+      "before": "737abcde0a7705f17984b538cf27ff92ad6a14c109c19d57ced6affe6419f8a9",
+      "after": "b30ed098f185a1aedea4557dcc835864e51ec567c57e5a9a504451d3c475365f",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -857,8 +829,8 @@
       "destination": "apps/docs/dist/previews/svelte/index.html",
       "framework": "svelte",
       "path": "index.html",
-      "before": "da17690ceed3c99295cdbf85eb1c6423f07c7ffced742057560f2b72ff84ad51",
-      "after": "6834f0ff4cdef939f614ccb3ba0c309ccd010a9feecc52f91e7363bb7a9c2824",
+      "before": "6834f0ff4cdef939f614ccb3ba0c309ccd010a9feecc52f91e7363bb7a9c2824",
+      "after": "e7afe153f80fd224e118181fab5c3ca260cc0ae3687e8fbe3ea7b6baf659ff9c",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -866,17 +838,17 @@
       "destination": "apps/docs/dist/previews/vue/index.html",
       "framework": "vue",
       "path": "index.html",
-      "before": "cfda2ea66ab3f55080c2ad6a1f34d2f946ed15c87e0cc3f4db294dfa58afa781",
-      "after": "90ece3281bcd1c1d3d7761d74f3ec281c1aa6d887f2974af58e02f998afa1f5a",
+      "before": "90ece3281bcd1c1d3d7761d74f3ec281c1aa6d887f2974af58e02f998afa1f5a",
+      "after": "4b1a2f10628f5faf973a82b807316dd42fef7d5e7eae5aa63db25449f0518f24",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
     {
-      "destination": "apps/docs/public/previews/angular/styles.css",
+      "destination": "apps/docs/public/previews/angular/main.js",
       "framework": "angular",
-      "path": "styles.css",
-      "before": "7eaa438d277b918d7dd1d1f8cae489895af3ccaf8f0cedc46db4036b9fce53c1",
-      "after": "4cd8a98144eba34df7efe95592e93770231551390658a6293bbfc3b16d43cf92",
+      "path": "main.js",
+      "before": "c393f7b803af2f0b6aacfc63d97617710388d127a048f12ec31a7b0ea21dcb63",
+      "after": "630b6da4683675fe8c2388f5c8191644b94166bb25a8ab9360f23fc3942ed5c3",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -884,8 +856,8 @@
       "destination": "apps/docs/public/previews/lit/index.html",
       "framework": "lit",
       "path": "index.html",
-      "before": "04a4da42da15625efdf39bf74ff8b56e1c962ce2a3f289276cf7155c95cce950",
-      "after": "2981366e23bb88c8a0f745cfa7121bbfe1792887fed9ddc98343be753d99aec6",
+      "before": "2981366e23bb88c8a0f745cfa7121bbfe1792887fed9ddc98343be753d99aec6",
+      "after": "cc34b0ea3c1e8bb58d8c12e5c3b2f45c006e5289bb86cc751c3263a07f7882a4",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -893,8 +865,8 @@
       "destination": "apps/docs/public/previews/qwik/accessible-media/default/index.html",
       "framework": "qwik",
       "path": "accessible-media/default/index.html",
-      "before": "b1c8073b448a4778592a82441b7353fa0028048f973befe207f750731dd0cd8b",
-      "after": "429fd424bcfb32f2d08daed18f185f08d4c4f0fec2ca537e7dd21a2199f2f0d8",
+      "before": "429fd424bcfb32f2d08daed18f185f08d4c4f0fec2ca537e7dd21a2199f2f0d8",
+      "after": "424534eb1f980cbd6038e050ec0cfe2641f289fc94fce890f97534a09fd1fd37",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -902,8 +874,8 @@
       "destination": "apps/docs/public/previews/qwik/accordion/default/index.html",
       "framework": "qwik",
       "path": "accordion/default/index.html",
-      "before": "623baa8e697e57523ce9dde82223c3cbf35f7a41b97fe53b23469b808867089e",
-      "after": "a440690d220c5f749335e34a98f32c42005a9427ff72707945685a5a19f2d09e",
+      "before": "a440690d220c5f749335e34a98f32c42005a9427ff72707945685a5a19f2d09e",
+      "after": "169b5f2fcd911c29f4837e2a5c4961f03b1cc3b0b7b868117f93d7d4b6c8af58",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -911,8 +883,8 @@
       "destination": "apps/docs/public/previews/qwik/back-button/default/index.html",
       "framework": "qwik",
       "path": "back-button/default/index.html",
-      "before": "7f76197a10952cd7ba6cf7f26dea21058aba148daeefd58c976a160ebf1bbad3",
-      "after": "1845440533e3536412f8dc892e5513cc4e21a33451d824173ffbe6c50be792be",
+      "before": "1845440533e3536412f8dc892e5513cc4e21a33451d824173ffbe6c50be792be",
+      "after": "6dc7b878c1e0f9ec97f114b4cb23e6ea4b296924e1db433806f159b5fc1be208",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -920,8 +892,8 @@
       "destination": "apps/docs/public/previews/qwik/badge/default/index.html",
       "framework": "qwik",
       "path": "badge/default/index.html",
-      "before": "31ebcf93fea29e0a1b3432f3ac3bfe43f112cef8b519d624b838d55df2b79107",
-      "after": "8a754585abb820004ca8fb5a790c65b78cfa57d8fa98de76b4c0fc2086ff5105",
+      "before": "8a754585abb820004ca8fb5a790c65b78cfa57d8fa98de76b4c0fc2086ff5105",
+      "after": "c2a3131712f13cda09539012f2e3241efbca6ca925c3db51b66089775544b9ee",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -929,8 +901,8 @@
       "destination": "apps/docs/public/previews/qwik/bottom-sheet/default/index.html",
       "framework": "qwik",
       "path": "bottom-sheet/default/index.html",
-      "before": "fc99b103a423de5a85597603a3d0f71aa7f354520b4275e92824efe300ef4347",
-      "after": "b1d48ff742d046dbec4adb75f649ab4ab023e5fcb6250c267cc55cc26864d31e",
+      "before": "b1d48ff742d046dbec4adb75f649ab4ab023e5fcb6250c267cc55cc26864d31e",
+      "after": "35b1d00df611789941869b8beca56c49fe07bd92f0267e9e89345ae1203c82bf",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -938,8 +910,8 @@
       "destination": "apps/docs/public/previews/qwik/breadcrumb/default/index.html",
       "framework": "qwik",
       "path": "breadcrumb/default/index.html",
-      "before": "0daa0154c9707d22f8ee0042ace39dc663bda607060649ee93c11c9690560f75",
-      "after": "1b1a634fd6f56d5dfcb86dfaed38658c0b2fe8d394b4847ee7c15b48e1b6e8fc",
+      "before": "1b1a634fd6f56d5dfcb86dfaed38658c0b2fe8d394b4847ee7c15b48e1b6e8fc",
+      "after": "92d4f1080bdd816ce8839edb2974a9dc67f09679ca9ebe52fc630473023bbbba",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -947,8 +919,8 @@
       "destination": "apps/docs/public/previews/qwik/button/default/index.html",
       "framework": "qwik",
       "path": "button/default/index.html",
-      "before": "d0cba0305eace8206553824e0d67d8da51fd37326add40add6ef50decc9e94b6",
-      "after": "a815db474664819917ea0695c39eedfbdb93b35f95751611e5db6e985099427c",
+      "before": "a815db474664819917ea0695c39eedfbdb93b35f95751611e5db6e985099427c",
+      "after": "fdeedec198db9719629eace1c20b8ce9f82a17513f55a53aa0a7a1e7d83bedef",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -956,8 +928,8 @@
       "destination": "apps/docs/public/previews/qwik/button/secondary/index.html",
       "framework": "qwik",
       "path": "button/secondary/index.html",
-      "before": "3db57ae12cf20722672bf47c67f66c4949b54082879a26742716f60a200a150e",
-      "after": "18981021569e6c83231ab3943e2f3509e9e693dd697d7ac2fa5d16697c1202dd",
+      "before": "18981021569e6c83231ab3943e2f3509e9e693dd697d7ac2fa5d16697c1202dd",
+      "after": "eb339df7988d8f8c9af974b21f3e28b9ed9cc8b7cbdafdec613fb2830a543848",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -965,8 +937,8 @@
       "destination": "apps/docs/public/previews/qwik/calendar/default/index.html",
       "framework": "qwik",
       "path": "calendar/default/index.html",
-      "before": "8fbc41688e208af747265f5181bb9a5b6221981c19deda1a13a1c1eb5ed3d9b6",
-      "after": "53a2d0f4b1056a11406eca54a88ed7297ada80552f25deda95a38b19714da491",
+      "before": "53a2d0f4b1056a11406eca54a88ed7297ada80552f25deda95a38b19714da491",
+      "after": "cc8a244c4f9b57b7e70aacd695d47d09cc046fd81b755fac6c0324de5223f96d",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -974,8 +946,8 @@
       "destination": "apps/docs/public/previews/qwik/carousel/default/index.html",
       "framework": "qwik",
       "path": "carousel/default/index.html",
-      "before": "62df7cc0cb9864e0966e1d3a9d9b09591345fc246fe9b1357a1e1b63e4c0931c",
-      "after": "fdd76b4a29976bf410a86a81290880fdd4650192624f056db51112f5495e619c",
+      "before": "fdd76b4a29976bf410a86a81290880fdd4650192624f056db51112f5495e619c",
+      "after": "2b9722cf4663ec3ba172157d04c38024451d77cff877caceca6ad0c3fa8e3ff5",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -983,8 +955,8 @@
       "destination": "apps/docs/public/previews/qwik/checkbox/default/index.html",
       "framework": "qwik",
       "path": "checkbox/default/index.html",
-      "before": "75a25e26e23184f409450b69029c66c840d26df67523e00a76c20bac559ba003",
-      "after": "ea3f3d8923e4c94648185a5ddf937c371743692a8a5c88dc7bc368ab53d02b70",
+      "before": "ea3f3d8923e4c94648185a5ddf937c371743692a8a5c88dc7bc368ab53d02b70",
+      "after": "4114519d626727f35e9eb472ae3a20a99ee2c77afaa14051ceaa116683bc165f",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -992,8 +964,8 @@
       "destination": "apps/docs/public/previews/qwik/coach-mark/default/index.html",
       "framework": "qwik",
       "path": "coach-mark/default/index.html",
-      "before": "60ab183f20721fec944743fdd2a4a2cecd5248ea5d4f76c6e6d92b44bcf51d05",
-      "after": "54bf201f905a62cca89b53acecf1551b5e7f46a8923a95531c990ca509d58f23",
+      "before": "54bf201f905a62cca89b53acecf1551b5e7f46a8923a95531c990ca509d58f23",
+      "after": "d1813fd06ff895ff16f7aad52e9a3b2c3e2b84f561c277199372a6c17aedc3d5",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1001,8 +973,8 @@
       "destination": "apps/docs/public/previews/qwik/contextual-help/default/index.html",
       "framework": "qwik",
       "path": "contextual-help/default/index.html",
-      "before": "5e3cca36e32e4d19b5a9e500dafa0f921ec3aa6951573734cb39850bd041c336",
-      "after": "804133fb4a971fa6388b1a808470d6ac31d582bde7a7c762294522cd1b54b582",
+      "before": "804133fb4a971fa6388b1a808470d6ac31d582bde7a7c762294522cd1b54b582",
+      "after": "4ae121586e2f6e55a6c3e89534432adde002764e334f61ac636ff021556755bd",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1010,8 +982,8 @@
       "destination": "apps/docs/public/previews/qwik/critical-alert/default/index.html",
       "framework": "qwik",
       "path": "critical-alert/default/index.html",
-      "before": "f1455b309f776eb7fe114e34755a92b8ed1338e17f44ece123726f054e206ef6",
-      "after": "3c66892b44127b3be9fe3600b31e00f89e372aebec8caef75b10e660e2b90f8c",
+      "before": "3c66892b44127b3be9fe3600b31e00f89e372aebec8caef75b10e660e2b90f8c",
+      "after": "18dd8fde5c0dd626d0cfde57a37af71ae375c622e31ff06cf60b976ee22ca91d",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1019,8 +991,8 @@
       "destination": "apps/docs/public/previews/qwik/date-input/default/index.html",
       "framework": "qwik",
       "path": "date-input/default/index.html",
-      "before": "276a33bb5b5ff3f71bdff03a4e6953a16f6d5a570698f7b859a46a249d6ba79f",
-      "after": "00478024713b1f0d6305386a22917dec23bb6ebebf69f699058476824b7d5670",
+      "before": "00478024713b1f0d6305386a22917dec23bb6ebebf69f699058476824b7d5670",
+      "after": "bb49ccd22c6ecebe7a2f0a3d8214c7710421155918e95eaf948eab89807e4881",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1028,8 +1000,8 @@
       "destination": "apps/docs/public/previews/qwik/disclosure/default/index.html",
       "framework": "qwik",
       "path": "disclosure/default/index.html",
-      "before": "7d489b91940835d2ce106f33b889f227cc09b4b7a5ec59ee06fcc3b293c081d1",
-      "after": "b39fd90f2470578e8368d1e46e4e78fd519290f29c1f02c971c3e8b943d94a05",
+      "before": "b39fd90f2470578e8368d1e46e4e78fd519290f29c1f02c971c3e8b943d94a05",
+      "after": "68c6288107dbde5394845e94398588805370b58494bb6aa3d20eed24384ea2e5",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1037,8 +1009,8 @@
       "destination": "apps/docs/public/previews/qwik/fab/default/index.html",
       "framework": "qwik",
       "path": "fab/default/index.html",
-      "before": "e13fc00f855af9a75e44dffa59ef223ca90eac70ff61e3bf74d7604cf37b87b5",
-      "after": "16dcfd1c9c60229404694b716fe59776ab81ca8d20d759a8795fd6803e2cadeb",
+      "before": "16dcfd1c9c60229404694b716fe59776ab81ca8d20d759a8795fd6803e2cadeb",
+      "after": "c2f229b5d438cd6db5bdec8d52b0820edd282b273e60f61154299b5dba842ed9",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1046,8 +1018,8 @@
       "destination": "apps/docs/public/previews/qwik/favicon/default/index.html",
       "framework": "qwik",
       "path": "favicon/default/index.html",
-      "before": "14c412ca3cb46a77c1771edb2c3f556125a08b34c7e7e727aeb236a1eec6554b",
-      "after": "2069e7916b8141341fe4732a994fa99c13926fec7fe0874d7d379b01d3b680cd",
+      "before": "2069e7916b8141341fe4732a994fa99c13926fec7fe0874d7d379b01d3b680cd",
+      "after": "a0638f845d6d78fba0afc4fa03d59863ec470ea09ddb255bf487957f20b69bcf",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1055,8 +1027,8 @@
       "destination": "apps/docs/public/previews/qwik/file-upload/default/index.html",
       "framework": "qwik",
       "path": "file-upload/default/index.html",
-      "before": "2d748ace955e5b8a17694c3e6b9d06b65455e9a0ec13880415c77f0a211957ec",
-      "after": "15578a4e674ae7d6ee2c3c91aba11fb9a02567ca1af2cdcd88d11752a3f44383",
+      "before": "15578a4e674ae7d6ee2c3c91aba11fb9a02567ca1af2cdcd88d11752a3f44383",
+      "after": "cd4248c4be5796f6e2b4b2c363f86ebf5874e71af84bd2454d399692e11afc3d",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1064,8 +1036,8 @@
       "destination": "apps/docs/public/previews/qwik/footer/default/index.html",
       "framework": "qwik",
       "path": "footer/default/index.html",
-      "before": "16c17f14f508aed3a0151f149f2675674c6047eb51b4de481834ca34ef482d59",
-      "after": "5b341f2c9a15d8c5f03b6c10e53d020673d0a96b53d248acf69c70349504281e",
+      "before": "5b341f2c9a15d8c5f03b6c10e53d020673d0a96b53d248acf69c70349504281e",
+      "after": "abfa781f5d26dab3c57f72c59cb158d0fbd2e5ff5d827a77fb1c917b5f2aeaba",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1073,8 +1045,8 @@
       "destination": "apps/docs/public/previews/qwik/header/default/index.html",
       "framework": "qwik",
       "path": "header/default/index.html",
-      "before": "95fc4f49911c010861d7e70f84e7a8bae34e90cc902d4b9bfc3914894657e9f2",
-      "after": "2a4191e2a1230b3db0677b783b90ade1312bc4b8107b8ddb63716fe948dbe943",
+      "before": "2a4191e2a1230b3db0677b783b90ade1312bc4b8107b8ddb63716fe948dbe943",
+      "after": "e3fb511bdd888c28836833ef17db8f4d04c1f262f728d67d62b848931ef79f30",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1082,8 +1054,8 @@
       "destination": "apps/docs/public/previews/qwik/help-panel/default/index.html",
       "framework": "qwik",
       "path": "help-panel/default/index.html",
-      "before": "0010ca69f142543996593c29aa87f8dc0702d1c3764a34bf304edcb7312457ce",
-      "after": "b268868714f50f25f10f19983625e762cbf40bdd7c458093774e1befe6a06e6c",
+      "before": "b268868714f50f25f10f19983625e762cbf40bdd7c458093774e1befe6a06e6c",
+      "after": "7921609dfc9925d8ef942c0c0110e97525f1e21cf02f23d66bc9b63954dba21f",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1091,8 +1063,8 @@
       "destination": "apps/docs/public/previews/qwik/identifier/default/index.html",
       "framework": "qwik",
       "path": "identifier/default/index.html",
-      "before": "b546d617b13f19f365d355ad07b08100d448682086fb896360491754ef542fb0",
-      "after": "f2c3922ec4d2807d121c862ec33b3f1b1f99497a2058625d1e10838fb2f300c3",
+      "before": "f2c3922ec4d2807d121c862ec33b3f1b1f99497a2058625d1e10838fb2f300c3",
+      "after": "6c85f9a26f9e444bcc20d8e7022a0d43714e3c9068f0b678a53b1235dc828a6c",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1100,8 +1072,8 @@
       "destination": "apps/docs/public/previews/qwik/image/default/index.html",
       "framework": "qwik",
       "path": "image/default/index.html",
-      "before": "4569276153ceeeff786239b798abb6957cf61f4f250186c53a659d9480677d92",
-      "after": "bdb3af5b17e2329f2345548aa9459b075bd5496252d0cc855f86881ebb5beb41",
+      "before": "bdb3af5b17e2329f2345548aa9459b075bd5496252d0cc855f86881ebb5beb41",
+      "after": "e5b2dc10f703601afe84a4bbc1eb299276ea3e3170210d182a90982023e20eea",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1109,8 +1081,8 @@
       "destination": "apps/docs/public/previews/qwik/in-page-navigation/default/index.html",
       "framework": "qwik",
       "path": "in-page-navigation/default/index.html",
-      "before": "79db2b922314b51f979be364d88f233da713259043d0d6c8c511ee2435e0ae23",
-      "after": "9f8ef005e27c9711a40755700a3129e4c24673b7f58771c51f428ab3c5555a63",
+      "before": "9f8ef005e27c9711a40755700a3129e4c24673b7f58771c51f428ab3c5555a63",
+      "after": "5faf1336130271d0a9caa2a9196305acc3128739a88f8c5f734658b9fe5afcdd",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1118,8 +1090,8 @@
       "destination": "apps/docs/public/previews/qwik/language-switcher/default/index.html",
       "framework": "qwik",
       "path": "language-switcher/default/index.html",
-      "before": "006e890f445dcf048424613cce9cb3149bffbfb3e8299fc0f69ddf14734f25de",
-      "after": "b0d5239c4855581dc94afe3c1d59949c2c8eeb7d8a5e6384b9931b0db7a47f38",
+      "before": "b0d5239c4855581dc94afe3c1d59949c2c8eeb7d8a5e6384b9931b0db7a47f38",
+      "after": "83ad7e3a29a8ec4846b378ac87f2f339317ca133080e62a1d49d9855c0b059ba",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1127,8 +1099,8 @@
       "destination": "apps/docs/public/previews/qwik/link/default/index.html",
       "framework": "qwik",
       "path": "link/default/index.html",
-      "before": "d51c6b90489795403c5579c3736d0c0fd687b79d37cf9a76d294a99f8274fa08",
-      "after": "5d05295f376b284ea1a579f62f91b1785d13f4e75844e393e3db85c7522a31a7",
+      "before": "5d05295f376b284ea1a579f62f91b1785d13f4e75844e393e3db85c7522a31a7",
+      "after": "d814d691e773dcc68f9d3731d51a90412a9c313d6a52955bc5064d40efaa65f4",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1136,8 +1108,8 @@
       "destination": "apps/docs/public/previews/qwik/main-menu/default/index.html",
       "framework": "qwik",
       "path": "main-menu/default/index.html",
-      "before": "4d03a66823acfdd1ed0e89d75ef52fbc2ddc3521217bd0d796f5bf1139492953",
-      "after": "d60d6842a449c94dba4bf7d8f4c8901a6c6c961f62fdd38e493527f7bd482202",
+      "before": "d60d6842a449c94dba4bf7d8f4c8901a6c6c961f62fdd38e493527f7bd482202",
+      "after": "b639ca62526a22a0f4d1e75a71f61f45917a2b9626c16d604ec2d234b2f34a3a",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1145,8 +1117,8 @@
       "destination": "apps/docs/public/previews/qwik/masthead/default/index.html",
       "framework": "qwik",
       "path": "masthead/default/index.html",
-      "before": "a3ab655056f910d26d0061b73dfdfcdbac668f1146c4019066c0e9145e8fd701",
-      "after": "63ab987eacee032129a4e33ed8b1653df5a5d2e25de00a281f01e780115cf7fd",
+      "before": "63ab987eacee032129a4e33ed8b1653df5a5d2e25de00a281f01e780115cf7fd",
+      "after": "1e17e84fc87aeaf07e60b0e5892a7117238a09efad7e90d96499285fcafb6c8a",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1154,8 +1126,8 @@
       "destination": "apps/docs/public/previews/qwik/modal/default/index.html",
       "framework": "qwik",
       "path": "modal/default/index.html",
-      "before": "70cee95009706cd1e6c727d0252c0f009d1ee9169a45efc311e9485805024dae",
-      "after": "45734b76e58948bf8265ce177eaea7a3edc71ea26cdf2436721229ad5fe04f45",
+      "before": "45734b76e58948bf8265ce177eaea7a3edc71ea26cdf2436721229ad5fe04f45",
+      "after": "6791091b70162ffca663f658fc3accce44dadaf82fbb565b0a5dd1026360c628",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1163,8 +1135,8 @@
       "destination": "apps/docs/public/previews/qwik/native-select/default/index.html",
       "framework": "qwik",
       "path": "native-select/default/index.html",
-      "before": "23c348a9547515721c369031e59723191f903ce3fcefdd268fa043bf94c34c54",
-      "after": "e672f346327000d4418949824fea7fa5d2542fc1f8a9570bc4746fd2f033e796",
+      "before": "e672f346327000d4418949824fea7fa5d2542fc1f8a9570bc4746fd2f033e796",
+      "after": "c99454ff1a7c72597b9d3000b0f81da5465c79276a0e3293c59764a001d31020",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1172,8 +1144,8 @@
       "destination": "apps/docs/public/previews/qwik/pagination/default/index.html",
       "framework": "qwik",
       "path": "pagination/default/index.html",
-      "before": "d3de5b81a3746d4058c7d5f70443de34ef23a4510b9a7ba83f7255cdf5aa8d2f",
-      "after": "18e78df3c194aba8fb7ab73f2dff3f47014b8be62b1feba0a7659885ef73f107",
+      "before": "18e78df3c194aba8fb7ab73f2dff3f47014b8be62b1feba0a7659885ef73f107",
+      "after": "3020b35c93d332e5fd4ec1ad0fcdf595810af684ee603548716c54890a7c194d",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1181,8 +1153,8 @@
       "destination": "apps/docs/public/previews/qwik/q-manifest.json",
       "framework": "qwik",
       "path": "q-manifest.json",
-      "before": "d92a1aeb4c2b486ecbb888330113a01374278418557ca2b0257f827291630014",
-      "after": "54fa25d9fe9c73b79f6322123ceab975340671a57ccd5fd43402d080297dc1b1",
+      "before": "54fa25d9fe9c73b79f6322123ceab975340671a57ccd5fd43402d080297dc1b1",
+      "after": "52b564ce6e74d8bb64042e62f5c0f4a11fc109f6f930f17a4fea60e09c38bd7c",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1190,8 +1162,8 @@
       "destination": "apps/docs/public/previews/qwik/quantity-toggle/default/index.html",
       "framework": "qwik",
       "path": "quantity-toggle/default/index.html",
-      "before": "35d31749f893776740ba5cc738da624ce11a7ee1f638e87c970bccccc0619b9e",
-      "after": "92713311c1307cb8b8f833de5756737c5aacfe05862e73c62afa8b122816b1d5",
+      "before": "92713311c1307cb8b8f833de5756737c5aacfe05862e73c62afa8b122816b1d5",
+      "after": "613fd6e62fd0464ae6e2aa6bce8fab7e133fa688bac6f5b4ddca9d191d73edba",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1199,8 +1171,8 @@
       "destination": "apps/docs/public/previews/qwik/radio-group/default/index.html",
       "framework": "qwik",
       "path": "radio-group/default/index.html",
-      "before": "66f9853374080ef0fc47f8edd14ae3d14f7ee3268fde65b524d6bc3508ff48ba",
-      "after": "94e7954da277dc117ce2473a6bf0fa646eb84cfaed04a58fe9f2213ae8b932e1",
+      "before": "94e7954da277dc117ce2473a6bf0fa646eb84cfaed04a58fe9f2213ae8b932e1",
+      "after": "33bb5da33faccdd7df2ed5cf96b2362b313188f0f815415fba1af168fc1cf7ce",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1208,8 +1180,8 @@
       "destination": "apps/docs/public/previews/qwik/range-slider/default/index.html",
       "framework": "qwik",
       "path": "range-slider/default/index.html",
-      "before": "4e026716d2312ae470dc19a86344c4606e09756a2b302a80cb560a5a0020b269",
-      "after": "bacebf115172d7d62ba811bc24faf0043ede8376d1b2b2d62891e9f43634ad12",
+      "before": "bacebf115172d7d62ba811bc24faf0043ede8376d1b2b2d62891e9f43634ad12",
+      "after": "832a0ece0abf5acd3b1b406c4e5d2e635fa419d8d565fea6e71ec73ab5b0fea5",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1217,8 +1189,8 @@
       "destination": "apps/docs/public/previews/qwik/resize/default/index.html",
       "framework": "qwik",
       "path": "resize/default/index.html",
-      "before": "77024677e33023bdc5c28f7b5e1536f00a06989d7273ffdf9bdf4e10a00a3cbf",
-      "after": "887b38cfd9e734eb816d6e635474b3041e00f29376803d8f4885e83d009ca770",
+      "before": "887b38cfd9e734eb816d6e635474b3041e00f29376803d8f4885e83d009ca770",
+      "after": "b18cb954570e9a7194e4b7c8ab9661874e22b7c5ee48e731a8a1a4193ee2a833",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1226,8 +1198,8 @@
       "destination": "apps/docs/public/previews/qwik/side-navigation/default/index.html",
       "framework": "qwik",
       "path": "side-navigation/default/index.html",
-      "before": "f40e71c9fe16ebd43b05ab6d01c964c1e2585794be0acb48a07c7bc5d49f3252",
-      "after": "e833e7691842f68c3d709ed64094020c2d601cf564dd0cdc8738c828d45a7891",
+      "before": "e833e7691842f68c3d709ed64094020c2d601cf564dd0cdc8738c828d45a7891",
+      "after": "73ad1da6b05ca2079e7a99d04dea1ad26c24f125678a7a900a09f0af7bc32d60",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1235,8 +1207,8 @@
       "destination": "apps/docs/public/previews/qwik/skip-link/default/index.html",
       "framework": "qwik",
       "path": "skip-link/default/index.html",
-      "before": "1e46155bd1d3a2b19c04687a170f21cf57f3a42c6422d257664f77a17222b6be",
-      "after": "7fc34ec8fe76ae87e2e87ff219c3ba079d3d7e26aa2687dacda4cbe6cf93362e",
+      "before": "7fc34ec8fe76ae87e2e87ff219c3ba079d3d7e26aa2687dacda4cbe6cf93362e",
+      "after": "7b3343b3c2231ff62fff87a85a9c55cdf8147f2f3b478b173fd29e15177437d1",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1244,8 +1216,8 @@
       "destination": "apps/docs/public/previews/qwik/snackbar/default/index.html",
       "framework": "qwik",
       "path": "snackbar/default/index.html",
-      "before": "0ed235af14014e1f91882a904c661e96472b6bf6137c5151efc7a617e07c725d",
-      "after": "f22f7e9f727cc35b6dc6820091c3d5d657c686fb723b371d1623998b958db7af",
+      "before": "f22f7e9f727cc35b6dc6820091c3d5d657c686fb723b371d1623998b958db7af",
+      "after": "f3117311dbe8211c7672f34820fdb25c81fa6e5724c314c3c13d9e33f418c5c9",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1253,8 +1225,8 @@
       "destination": "apps/docs/public/previews/qwik/spinner/default/index.html",
       "framework": "qwik",
       "path": "spinner/default/index.html",
-      "before": "1239e544d8d8de474f224b61e7ad10a62d0ee7051daac460e5867a77faebd9a5",
-      "after": "dcbc7abfc4a325edcab0abe94ff2af37232a6198746b6850bfa556f5f1f15997",
+      "before": "dcbc7abfc4a325edcab0abe94ff2af37232a6198746b6850bfa556f5f1f15997",
+      "after": "979245cc358f1cf9be0751203767a8cd8d66fefc19478825bbb34263e17a97a8",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1262,8 +1234,8 @@
       "destination": "apps/docs/public/previews/qwik/step-indicator/default/index.html",
       "framework": "qwik",
       "path": "step-indicator/default/index.html",
-      "before": "1e50c58ecae1c0c71f46d5854c2e60b11c78b7c8d669bbd98d809f517d2d2543",
-      "after": "615032363efdfc1ff2f3e8839818ccde1765a2a048f14e5d65c27155b1853e25",
+      "before": "615032363efdfc1ff2f3e8839818ccde1765a2a048f14e5d65c27155b1853e25",
+      "after": "c929ed19cf9fd16607a17c69ebd7a794d701a0f27fee069efa76ab45aade56ef",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1271,8 +1243,8 @@
       "destination": "apps/docs/public/previews/qwik/structured-list/default/index.html",
       "framework": "qwik",
       "path": "structured-list/default/index.html",
-      "before": "f05e9a69b72e87ad9a96e2464b7f88765e48bc2d003c403fbc2ca960125268df",
-      "after": "cafd96b1b17ec0bf05c87ef8357f0da503878e4d9e1ea974d2a6c56bc3920356",
+      "before": "cafd96b1b17ec0bf05c87ef8357f0da503878e4d9e1ea974d2a6c56bc3920356",
+      "after": "eb89f85c55c9e06452f1a8b894a8f0cf9a77bccaf3a6dba97f0636687cef9d0e",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1280,8 +1252,8 @@
       "destination": "apps/docs/public/previews/qwik/switch/default/index.html",
       "framework": "qwik",
       "path": "switch/default/index.html",
-      "before": "0a30ec210533f67c00dfe86697e885fb0a03554e6a62112ba5ea571242c518d3",
-      "after": "2257d8c8d1d46eb1dd1db5c5df0132836417ad89634411255c51da9e0d2cab14",
+      "before": "2257d8c8d1d46eb1dd1db5c5df0132836417ad89634411255c51da9e0d2cab14",
+      "after": "297eb8498372915b23e0a00ce3ae92b9fe6b328500ceed77e7498c1be4b8cbbe",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1289,8 +1261,8 @@
       "destination": "apps/docs/public/previews/qwik/tab-bar/default/index.html",
       "framework": "qwik",
       "path": "tab-bar/default/index.html",
-      "before": "07e4350238a9963a043e518226edc8fba8b0958941c04386ab9e12989fa77396",
-      "after": "b24da5c3bece9f99163f209ef94ebec9d2947e14a99562e84fed14b19bf57a80",
+      "before": "b24da5c3bece9f99163f209ef94ebec9d2947e14a99562e84fed14b19bf57a80",
+      "after": "3b71376a96ead32fbb3ddaf9960b5e9781e240983c65a564d9239fdb0d98c74b",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1298,8 +1270,8 @@
       "destination": "apps/docs/public/previews/qwik/table/default/index.html",
       "framework": "qwik",
       "path": "table/default/index.html",
-      "before": "ab9d4d79d9731b294905d43e058a4a12930861a96febed5af34606f1c0965d7d",
-      "after": "b74648a641d17d195108bc669ba08132fe164de10b25da48534eb6cfe2d5be42",
+      "before": "b74648a641d17d195108bc669ba08132fe164de10b25da48534eb6cfe2d5be42",
+      "after": "fb0af0629df54837fcb3f34c5027852a42fe1b58ef47d339858d0ca112335b79",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1307,8 +1279,8 @@
       "destination": "apps/docs/public/previews/qwik/tabs/default/index.html",
       "framework": "qwik",
       "path": "tabs/default/index.html",
-      "before": "bcde4166de445af2c23d2f97b7235115ba4f98d0b21b91885e2a416d0896d50b",
-      "after": "e385e2a8af981b5e7c9464c15eb2f4a98a567ab39daa9924d38cebcdeb80e3da",
+      "before": "e385e2a8af981b5e7c9464c15eb2f4a98a567ab39daa9924d38cebcdeb80e3da",
+      "after": "853ccc7025a2f84050e6ec9d15eae3f3f58de71b8c1c98a149e43c57b2d3fda6",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1316,8 +1288,8 @@
       "destination": "apps/docs/public/previews/qwik/tag/default/index.html",
       "framework": "qwik",
       "path": "tag/default/index.html",
-      "before": "b8a0195c9db9a9d82f1aaa32856a56e35641b78d2e7911205f0b37f5608b9aab",
-      "after": "21f863a41582f5a5337824d9eec38ab86bad9f9ab1eba93d411d7203348192ec",
+      "before": "21f863a41582f5a5337824d9eec38ab86bad9f9ab1eba93d411d7203348192ec",
+      "after": "fe35505b34eecbf4aa322f1517f0518a0c6b1fb55bf1b54adc92ed1e0eb0e055",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1325,8 +1297,8 @@
       "destination": "apps/docs/public/previews/qwik/text-input/default/index.html",
       "framework": "qwik",
       "path": "text-input/default/index.html",
-      "before": "ae840e81132a495a8a7ef537a87a424dfd9ac164e0c86416ec48bfb6fe8fd176",
-      "after": "83e01bf71a732ae96be3b3a570a599cab68fb5a2c4ba459e2e4d3ff0f2bc7237",
+      "before": "83e01bf71a732ae96be3b3a570a599cab68fb5a2c4ba459e2e4d3ff0f2bc7237",
+      "after": "921bf4940d198627183347a671039d242216fa130b953cad1d3d0d8f271e98db",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1334,8 +1306,8 @@
       "destination": "apps/docs/public/previews/qwik/text-list/default/index.html",
       "framework": "qwik",
       "path": "text-list/default/index.html",
-      "before": "94bfeebb6a8d5f1420a7d9907085d0c8453ae0bdb6ca569a7689af7ff7a6b8e6",
-      "after": "b4fb04e23c245818caecd3f037ee83bf66f39766775e96c1c705af26eaec5bbe",
+      "before": "b4fb04e23c245818caecd3f037ee83bf66f39766775e96c1c705af26eaec5bbe",
+      "after": "a4cd4c80390d3aa3cf8aac905acd0a113d293ab777fcade17ecb63249ec62e0d",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1343,8 +1315,8 @@
       "destination": "apps/docs/public/previews/qwik/textarea/default/index.html",
       "framework": "qwik",
       "path": "textarea/default/index.html",
-      "before": "c95c68deb38415a8f2ad9c76cbb3532bcd73b60ae6e9d2265356853bd550f5cc",
-      "after": "5f30be1048a21296c6155c870d8ab92dc2a7f2533fde16644d6e020569f598b2",
+      "before": "5f30be1048a21296c6155c870d8ab92dc2a7f2533fde16644d6e020569f598b2",
+      "after": "0ce1802c80238a955a22aba457f64c50e64958665697766334356ce4a4306f72",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1352,8 +1324,8 @@
       "destination": "apps/docs/public/previews/qwik/toast/default/index.html",
       "framework": "qwik",
       "path": "toast/default/index.html",
-      "before": "ee15d8509e73db2d164e698cc097c1aad56403d9bfd73e5f74917b7e871c8d1e",
-      "after": "bd1e2a522256e81e74a2ff15a127751607f7046eddbd645db8fde48f8bd7ed0e",
+      "before": "bd1e2a522256e81e74a2ff15a127751607f7046eddbd645db8fde48f8bd7ed0e",
+      "after": "b5559d4e9090826a0542af5fdc6c509550d55e2dbe487a4dedb46d896b6276d8",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1361,8 +1333,8 @@
       "destination": "apps/docs/public/previews/qwik/tooltip/default/index.html",
       "framework": "qwik",
       "path": "tooltip/default/index.html",
-      "before": "f2ebdfd4b71dbd62a6a464af7e1d6de86dc552ddcc137cf1c2603dc88a8c923e",
-      "after": "bea786d3400db01c016d48843e0ed6e41cde12cc4a33633e3e34e7b41e3c7406",
+      "before": "bea786d3400db01c016d48843e0ed6e41cde12cc4a33633e3e34e7b41e3c7406",
+      "after": "6746dd954349db9d35a9305165d94a56cb94316eebca51e2368a9a60ad762133",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1370,8 +1342,8 @@
       "destination": "apps/docs/public/previews/qwik/tts/default/index.html",
       "framework": "qwik",
       "path": "tts/default/index.html",
-      "before": "249e5fbe63f5724c7ce1b1c88059a288b9ab18f54b2c0b487645ad2538b88942",
-      "after": "9ca025c5b842ead24f1c49f8e70489791df88676ce1953284d8a7c48447f3357",
+      "before": "9ca025c5b842ead24f1c49f8e70489791df88676ce1953284d8a7c48447f3357",
+      "after": "77641acb09582916df0f9871f747b2873f91df2b900a2e373124b16e17534e36",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1379,8 +1351,8 @@
       "destination": "apps/docs/public/previews/qwik/tutorial-panel/default/index.html",
       "framework": "qwik",
       "path": "tutorial-panel/default/index.html",
-      "before": "8e3f2f4bad97a0ba616f2559c995efa43a39623203de67ac72a2f804e3b561e6",
-      "after": "1c656b5a0cdaf594a580a9589b1884c175d8471b0be7c16ac270de8cae94d782",
+      "before": "1c656b5a0cdaf594a580a9589b1884c175d8471b0be7c16ac270de8cae94d782",
+      "after": "1e1911e01d48f46d920c0d4662a2bbf794eb95627a51bbf8a803c8c1768573e9",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1388,8 +1360,8 @@
       "destination": "apps/docs/public/previews/qwik/visually-hidden/default/index.html",
       "framework": "qwik",
       "path": "visually-hidden/default/index.html",
-      "before": "95e05692dbde017f9b066c0f48b80bcdaa9c372a476f8706819fedbea2187f75",
-      "after": "f0f4bb4e1d0045f1ab0761651aa0dac02cc31d6f36793728c895f011be38365c",
+      "before": "f0f4bb4e1d0045f1ab0761651aa0dac02cc31d6f36793728c895f011be38365c",
+      "after": "8cf7c52d8f566f4860e85464789f2332dc5d7cb7d3b4f5a00ef695415c4e08ef",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1397,8 +1369,8 @@
       "destination": "apps/docs/public/previews/react/index.html",
       "framework": "react",
       "path": "index.html",
-      "before": "32015f33fffd9ca66db40445ab041deecec61442cd9c3a6c8f4b2cc5644ee476",
-      "after": "10decd71fd0fca32d7e0c43dba8d3facfc85f7d5e1c0d86884cd76a74a25f80a",
+      "before": "10decd71fd0fca32d7e0c43dba8d3facfc85f7d5e1c0d86884cd76a74a25f80a",
+      "after": "6a771b7e8ff59b1d01c35b26acd31028476ac0508d2a58feb130613b09deefdf",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1406,8 +1378,8 @@
       "destination": "apps/docs/public/previews/solid/index.html",
       "framework": "solid",
       "path": "index.html",
-      "before": "53806c4b21b28e86d43d2e0a092d2e3420c53f91729d4f5dd4973ff6d5b0786f",
-      "after": "737abcde0a7705f17984b538cf27ff92ad6a14c109c19d57ced6affe6419f8a9",
+      "before": "737abcde0a7705f17984b538cf27ff92ad6a14c109c19d57ced6affe6419f8a9",
+      "after": "b30ed098f185a1aedea4557dcc835864e51ec567c57e5a9a504451d3c475365f",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1415,8 +1387,8 @@
       "destination": "apps/docs/public/previews/svelte/index.html",
       "framework": "svelte",
       "path": "index.html",
-      "before": "da17690ceed3c99295cdbf85eb1c6423f07c7ffced742057560f2b72ff84ad51",
-      "after": "6834f0ff4cdef939f614ccb3ba0c309ccd010a9feecc52f91e7363bb7a9c2824",
+      "before": "6834f0ff4cdef939f614ccb3ba0c309ccd010a9feecc52f91e7363bb7a9c2824",
+      "after": "e7afe153f80fd224e118181fab5c3ca260cc0ae3687e8fbe3ea7b6baf659ff9c",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     },
@@ -1424,8 +1396,8 @@
       "destination": "apps/docs/public/previews/vue/index.html",
       "framework": "vue",
       "path": "index.html",
-      "before": "cfda2ea66ab3f55080c2ad6a1f34d2f946ed15c87e0cc3f4db294dfa58afa781",
-      "after": "90ece3281bcd1c1d3d7761d74f3ec281c1aa6d887f2974af58e02f998afa1f5a",
+      "before": "90ece3281bcd1c1d3d7761d74f3ec281c1aa6d887f2974af58e02f998afa1f5a",
+      "after": "4b1a2f10628f5faf973a82b807316dd42fef7d5e7eae5aa63db25449f0518f24",
       "rightsBefore": "compiled-code",
       "rights": "compiled-code"
     }

@@ -255,6 +255,132 @@
     },
     {
       "framework": "angular",
+      "componentId": "breadcrumb",
+      "exampleId": "props-parents",
+      "status": "playable",
+      "acceptanceId": "breadcrumb-default",
+      "classification": "static",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-angular/src/docs-preview/prop-examples/breadcrumb/parents.ts",
+          "role": "example",
+          "language": "typescript",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/app.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "PreviewApplication"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "main.ts"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "styles.css"
+        }
+      ]
+    },
+    {
+      "framework": "angular",
+      "componentId": "breadcrumb",
+      "exampleId": "props-current-page",
+      "status": "playable",
+      "acceptanceId": "breadcrumb-default",
+      "classification": "static",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-angular/src/docs-preview/prop-examples/breadcrumb/current-page.ts",
+          "role": "example",
+          "language": "typescript",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/app.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "PreviewApplication"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "main.ts"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "styles.css"
+        }
+      ]
+    },
+    {
+      "framework": "angular",
+      "componentId": "breadcrumb",
+      "exampleId": "props-long-path",
+      "status": "playable",
+      "acceptanceId": "breadcrumb-default",
+      "classification": "static",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-angular/src/docs-preview/prop-examples/breadcrumb/long-path.ts",
+          "role": "example",
+          "language": "typescript",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/app.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "PreviewApplication"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "main.ts"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "styles.css"
+        }
+      ]
+    },
+    {
+      "framework": "angular",
       "componentId": "button",
       "exampleId": "default",
       "status": "playable",

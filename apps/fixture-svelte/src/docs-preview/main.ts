@@ -12,6 +12,7 @@ import BadgeExample from './BadgeExample.svelte';
 import BottomSheetExample from './BottomSheetExample.svelte';
 import BreadcrumbExample from './BreadcrumbExample.svelte';
 import ButtonExample from './ButtonExample.svelte';
+import { propExamples } from './prop-examples';
 import SecondaryButtonExample from './SecondaryButtonExample.svelte';
 import CalendarExample from './CalendarExample.svelte';
 import CarouselExample from './CarouselExample.svelte';
@@ -67,7 +68,8 @@ const componentId = params.get('component') ?? '';
 const exampleId = params.get('example');
 const host = createPreviewHost({ framework: 'svelte', root });
 const Example = componentId === 'button' && exampleId === 'secondary' ? SecondaryButtonExample
-  : exampleId === 'default' && Object.hasOwn(examples, componentId) ? examples[componentId as keyof typeof examples] : undefined;
+  : exampleId === 'default' && Object.hasOwn(examples, componentId) ? examples[componentId as keyof typeof examples]
+  : propExamples[`${componentId}/${exampleId}` as keyof typeof propExamples];
 if (!host || !Example) {
   root.textContent = '지원하지 않는 예제입니다.';
   host?.error('Unknown Svelte example');
