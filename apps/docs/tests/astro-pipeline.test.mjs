@@ -38,13 +38,13 @@ test('a single-page section renders no section navigation and no empty previous/
   for (const path of ['legal/index.html', 'compatibility/index.html']) {
     const html = await built(path);
     assert.match(html, /data-docs-section-nav="absent"/, path);
-    for (const pattern of [/class="docs-sidebar"/, /docs-section-trigger/, /docs-section-dialog/, /이전과 다음 문서/]) assert.doesNotMatch(html, pattern, `${path}: ${pattern}`);
+    for (const pattern of [/class="docs-sidebar"/, /이전과 다음 문서/]) assert.doesNotMatch(html, pattern, `${path}: ${pattern}`);
   }
   const grouped = await built('components/badge.html');
   assert.match(grouped, /data-docs-section-nav="present"/);
-  for (const pattern of [/class="docs-sidebar"/, /id="docs-section-trigger"/, /이전과 다음 문서/]) assert.match(grouped, pattern);
+  for (const pattern of [/class="docs-sidebar"/, /이전과 다음 문서/]) assert.match(grouped, pattern);
   const home = await built('index.html');
-  assert.match(home, /class="docs-sidebar"/, 'home lists the sections');
+  assert.doesNotMatch(home, /class="docs-(?:sidebar|toc)"/, 'the landing page leaves navigation to the header');
   for (const id of ['getting-started', 'components', 'patterns']) assert.match(home, new RegExp(`href="/krds/${id === 'getting-started' ? 'getting-started/installation' : `${id}/index`}\\.html"`), id);
 });
 

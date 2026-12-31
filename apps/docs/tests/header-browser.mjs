@@ -79,11 +79,11 @@ try {
     } else {
      await page.locator('#docs-header-mobile-trigger').click();
      const dialog = page.locator('[role="dialog"][aria-modal="true"]'); assert.equal(await dialog.count(), 1);
-     await dialog.locator('button[aria-label="컴포넌트"]').click();
+     await dialog.getByRole('button', { name: '컴포넌트 펼치기', exact: true }).click();
      assert.deepEqual(await dialog.locator('ul').evaluateAll(lists => [...new Set(lists.map(element => getComputedStyle(element).listStyleType))]), ['none']);
      assert.ok(await dialog.evaluate(element => element.scrollWidth <= element.clientWidth + 1));
      await page.screenshot({ path: resolve(evidence, tag + '-mobile-open.png') });
-     await dialog.locator(part('main-menu', 'close')).click();
+     await dialog.getByRole('button', { name: '닫기', exact: true }).click();
      assert.equal(await dialog.count(), 0); assert.equal(await page.locator('[inert]').count(), 0);
      assert.equal(await page.evaluate(() => document.body.style.overflow), '');
      results.push({ engine: name, width, doubled, before });

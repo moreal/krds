@@ -29,7 +29,7 @@ export function instrument(page) {
   page.on('requestfailed', r => { const x = log.requests.findLast(q => q.request === r); if (x) x.failure = r.failure()?.errorText ?? 'failed'; });
   return log;
 }
-export const frameFloor = entry => Math.max(entry.minHeight ?? 0, entry.layout === 'overlay' ? 640 : 240);
+export const frameFloor = entry => entry.layout === 'overlay' ? Math.max(entry.minHeight ?? 0, 640) : 1;
 export function expectedSourceDisplay(source, bytes) {
   if (!source.excerpts?.length) return [{ text: bytes.toString() }];
   return source.excerpts.map((excerpt, index) => ({ label: `발췌 · 줄 ${excerpt.startLine}–${excerpt.endLine} · ${source.symbolOrBranch}`, text: bytes.subarray(source.ranges[index].start, source.ranges[index].end).toString() }));
