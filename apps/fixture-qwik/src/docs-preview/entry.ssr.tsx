@@ -1,6 +1,7 @@
 import { renderToString } from '@builder.io/qwik/server';
 import { manifest } from '@qwik-client-manifest';
 import { examples, SecondaryButtonExample } from './examples';
+import { propExamples } from './prop-examples';
 import { PreviewHost } from './host';
 import { instanceId } from '../../../../tools/docs-previews/qwik-manifest.mjs';
 import '@unofficial-krds/styles/reset.css';
@@ -13,7 +14,8 @@ const base = '/krds/previews/qwik/';
 
 export async function render(componentId: string, exampleId: string) {
   const Example = componentId === 'button' && exampleId === 'secondary' ? SecondaryButtonExample
-    : exampleId === 'default' && Object.hasOwn(examples, componentId) ? examples[componentId] : undefined;
+    : exampleId === 'default' && Object.hasOwn(examples, componentId) ? examples[componentId]
+    : propExamples[`${componentId}/${exampleId}` as keyof typeof propExamples];
   if (!Example) throw new Error(`Unknown preview identity ${componentId}/${exampleId}`);
   const styles = Object.entries(manifest.assets ?? {}).filter(([, asset]) => asset.name?.endsWith('.css')).map(([key]) => key);
   // Qwik assigns a fresh random `q:instance` on every render and ignores a supplied one; it names

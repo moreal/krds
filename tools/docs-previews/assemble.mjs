@@ -3,6 +3,7 @@ import { dirname, resolve, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { catalogIds, frameworks as allowedFrameworks, intentionalAbsentReferences, loadAcceptance, readContained, sha256, validateArtifact, validateDefinitions, validateRegistry } from './contract.mjs';
+import { isPropExample } from './prop-examples.mjs';
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
 const requireDocs = createRequire(new URL('../../apps/docs/package.json', import.meta.url));
 const ts = requireDocs('typescript');
@@ -67,12 +68,12 @@ function htmlReferences(text, file, prefix) {
   return `<${kind}${attrs}>`;
  });
  for(const tag of tags.matchAll(/<([a-z][a-z0-9:-]*)\b((?:[^>"']|"[^"]*"|'[^']*')*)>/gi)) {
-  const isBase=tag[1].toLowerCase()==='base';
+  const isBase=tag[1].toLowerCase()==='base', isAppLink=tag[1].toLowerCase()==='a' && isPropExample(file.split('/').at(-2) ?? '');
   if(isBase && !new RegExp(`^\\s*href=["']${prefix}["']\\s*$`).test(tag[2]))throw new Error(`${file}: unsupported artifact reference base element`);
   for(const attr of tag[2].matchAll(/([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g)) {
    const name=attr[1].toLowerCase(), value=decode(attr[2]??attr[3]??attr[4]??'');
    if(name==='srcdoc')throw new Error(`${file}: unsupported artifact reference srcdoc`);
-   if(!isBase && ['src','href','poster','data','background','action','formaction','xlink:href'].includes(name))refs.push(value);
+   if(!isBase && !(isAppLink && name==='href') && ['src','href','poster','data','background','action','formaction','xlink:href'].includes(name))refs.push(value);
    if(name==='style')refs.push(...cssReferences(`a{${value}}`,file));
    if(name==='srcset'||name==='imagesrcset') {
     // Data URLs contain commas and are deliberately unsupported in emitted srcset.
@@ -112,7 +113,7 @@ export function validateFrameworkReferences(manifest, outputDir, { framework = m
  const playable = new Set(definitions.demos.filter(d => d.framework === framework && d.status === 'playable').map(d => d.componentId));
  return validateReferences(manifest, outputDir, intentionalAbsentReferences(acceptance, framework), playable);
 }
-const labels = { react:'React', solid:'SolidJS', svelte:'Svelte', vue:'Vue', angular:'Angular', lit:'Lit', qwik:'Qwik' };
+export const frameworkLabels = { react:'React', solid:'SolidJS', svelte:'Svelte', vue:'Vue', angular:'Angular', lit:'Lit', qwik:'Qwik' };
 export function loadDefinitions({ root = process.cwd(), frameworks = allowedFrameworks } = {}) {
  const base={schemaVersion:1,demos:[]};
  for(const framework of frameworks) {
@@ -146,7 +147,7 @@ export function assemble({root=process.cwd(),frameworks=allowedFrameworks,comple
   copies.set(`previews/${framework}/artifact-manifest.json`,manifestBytes);
   const packageMetadata=manifest.identity;
   for(const d of rows) {
-   const base={framework,componentId:d.componentId,exampleId:d.exampleId,label:labels[framework],package:packageMetadata.package,packageVersion:packageMetadata.version,status:d.status};
+   const base={framework,componentId:d.componentId,exampleId:d.exampleId,label:frameworkLabels[framework],package:packageMetadata.package,packageVersion:packageMetadata.version,status:d.status};
    const derivedAbsent=intentionalAbsentReferences(acceptance,framework);
    const bindings=manifest.bindings.filter(b=>b.componentId===d.componentId&&b.exampleId===d.exampleId);
    const urls=new Set(bindings.map(b=>b.entryUrl));

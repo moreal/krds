@@ -26,6 +26,20 @@ title: 'Breadcrumb'
 
 ## 속성 {#props}
 
+### 상위 페이지로 돌아가게 하기 {#props-parents}
+
+`home`에는 메인 화면을, `items`에는 그 아래 상위 페이지를 순서대로 넣습니다.
+
+### 현재 페이지까지 보여 주기 {#props-current-page}
+
+현재 페이지는 원래 생략됩니다. 보여 주려면 `omitCurrent`를 끄고 `currentItem`에 이름을 넣습니다. 둘은 함께 씁니다.
+
+### 긴 경로 줄이기 {#props-long-path}
+
+경로가 `maxVisible`보다 길면 홈 다음부터 줄임표로 접습니다. 홈도 개수에 들어갑니다.
+
+### 모든 속성 {#all-props}
+
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
 | `items` **필수** | `readonly {id: string; label: string; href?: string}[]` | — | 홈과 현재 페이지 사이의 상위 페이지 목록입니다. 이동할 페이지가 없는 단계도 빼지 않고 넣으며, `href`가 없는 항목은 링크가 아닌 텍스트로 표시합니다. |

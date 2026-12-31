@@ -4,6 +4,8 @@ import { resolve, relative, dirname } from 'node:path';
 import { validateRegistry } from '../../../tools/docs-previews/contract.mjs';
 import { buildPages, buildSearchRecords, buildNavigation } from './content.mjs';
 import { demoFiles, withoutArtifactHash } from './demo-files.mjs';
+import { replacePropsProseWithExamples } from './prop-examples.mjs';
+import { isPropExample, loadPropExamples } from '../../../tools/docs-previews/prop-examples.mjs';
 const site=resolve(import.meta.dirname,'..');
 const routesDirectory=resolve(site,'src/pages'); const generatedDirectory=resolve(site,'src/generated');
 const pages=await buildPages(site);
@@ -27,13 +29,17 @@ const publishedTokenFiles=new Map();
 const publishTokenFile=async(url,text)=>{if(publishedTokenFiles.has(url)){if(publishedTokenFiles.get(url)!==text)throw new Error(`${url}: inconsistent highlight tokens`);return;}publishedTokenFiles.set(url,text);await writeFile(publicSource(url),text);};
 for(const page of pages){
  const componentId=componentPages.get(page.sourcePath);
- const records=registry.filter(record=>record.componentId===componentId);
+ const records=registry.filter(record=>record.componentId===componentId&&!isPropExample(record.exampleId));
  if(!componentId||!records.length)continue;
  page.demos=await Promise.all(records.map(async record=>({...withoutArtifactHash(record),files:await demoFiles(record,url=>readFile(publicSource(url)),publishTokenFile)})));
  const title=page.blocks.findIndex(block=>block.type==='heading'&&block.level===1);
  const summary=page.blocks[title+1]?.type==='paragraph'?1:0;
  page.blocks.splice(title+1+summary,0,{type:'demo',componentId});
 }
+
+const searchRecords=buildSearchRecords(pages,searchAliases);
+const propExamples=Map.groupBy(loadPropExamples(resolve(site,'../..')),example=>example.componentId);
+for(const page of pages){const examples=propExamples.get(componentPages.get(page.sourcePath));if(examples)page.blocks=await replacePropsProseWithExamples(page.blocks,examples);}
 
 const routes=pages.map(page=>({sourcePath:page.sourcePath,outputPath:page.outputPath,title:page.title}));
 routes.push({sourcePath:'public/_legal/index.html',outputPath:'_legal/index.html',title:'Source and license notices',kind:'static'});
@@ -44,7 +50,7 @@ const navigation=buildNavigation(pages);
 await writeFile(resolve(generatedDirectory,'navigation.json'),JSON.stringify(navigation)+'\n');
 await writeFile(resolve(generatedDirectory,'routes.json'),JSON.stringify(routes,null,2)+'\n');
 await writeFile(resolve(generatedDirectory,'route-map.json'),JSON.stringify(Object.fromEntries(pages.filter(page=>page.sourcePath).map(page=>[page.sourcePath,page.route])),null,2)+'\n');
-await writeFile(resolve(site,'public/search-index.json'),JSON.stringify(buildSearchRecords(pages,searchAliases))+'\n');
+await writeFile(resolve(site,'public/search-index.json'),JSON.stringify(searchRecords)+'\n');
 for(const page of pages){
  const file=resolve(routesDirectory,page.outputPath.replace(/\.html$/,'.astro'));
  const from=path=>{const value=relative(dirname(file),path).replaceAll('\\','/');return JSON.stringify(value.startsWith('.')?value:'./'+value);};

@@ -15,6 +15,56 @@
     { "name": "omitCurrent", "default": "`true`", "description": "현재 페이지를 생략하고 바로 위 상위 페이지를 마지막 항목으로 둡니다. `false`로 두면 `currentItem`을 마지막에 링크가 아닌 텍스트로 표시합니다." },
     { "name": "maxVisible", "default": "`4`", "description": "홈과 상위 페이지를 합쳐 한 줄에 보여 줄 항목 수입니다. 경로가 이보다 길면 홈 다음의 항목부터 줄임표로 접습니다. `2`보다 작게 줄일 수 없고, 좁은 화면에서는 값과 상관없이 `2`가 됩니다." }
   ],
+  "examples": [
+    {
+      "id": "parents",
+      "title": "상위 페이지로 돌아가게 하기",
+      "description": "`home`에는 메인 화면을, `items`에는 그 아래 상위 페이지를 순서대로 넣습니다.",
+      "props": [
+        { "name": "home", "note": "`href`에 주소를, `label`에 이름을 넣습니다." },
+        { "name": "items", "note": "`href`를 빼면 링크가 아닌 텍스트로 나옵니다." }
+      ],
+      "values": {
+        "home": { "href": "/", "label": "홈" },
+        "items": [{ "id": "cert", "label": "증명서", "href": "/cert" }]
+      }
+    },
+    {
+      "id": "current-page",
+      "title": "현재 페이지까지 보여 주기",
+      "description": "현재 페이지는 원래 생략됩니다. 보여 주려면 `omitCurrent`를 끄고 `currentItem`에 이름을 넣습니다. 둘은 함께 씁니다.",
+      "props": [
+        { "name": "omitCurrent", "note": "`false`로 두면 현재 페이지를 마지막에 보여 줍니다." },
+        { "name": "currentItem", "note": "`omitCurrent`가 `false`면 꼭 넣어야 합니다." }
+      ],
+      "values": {
+        "home": { "href": "/", "label": "홈" },
+        "items": [{ "id": "cert", "label": "증명서", "href": "/cert" }],
+        "omitCurrent": false,
+        "currentItem": { "id": "issue", "label": "등본 발급" }
+      },
+      "comparisons": [{ "label": "두 속성을 빼면", "without": ["omitCurrent", "currentItem"] }]
+    },
+    {
+      "id": "long-path",
+      "title": "긴 경로 줄이기",
+      "description": "경로가 `maxVisible`보다 길면 홈 다음부터 줄임표로 접습니다. 홈도 개수에 들어갑니다.",
+      "props": [{ "name": "maxVisible", "note": "`2`보다 작게 줄일 수 없습니다." }],
+      "values": {
+        "home": { "href": "/", "label": "홈" },
+        "items": [
+          { "id": "civil", "label": "민원", "href": "/civil" },
+          { "id": "cert", "label": "증명서", "href": "/cert" },
+          { "id": "resident", "label": "주민등록", "href": "/resident" }
+        ],
+        "maxVisible": 3
+      },
+      "comparisons": [
+        { "label": "기본값 4일 때", "without": ["maxVisible"] },
+        { "label": "좁은 화면에서는 값과 상관없이", "with": { "maxVisible": 2 } }
+      ]
+    }
+  ],
   "keyboard": [
     { "keys": "`Tab` / `Shift+Tab`", "action": "보이는 링크 사이를 차례로 이동합니다. 링크가 아닌 항목과 줄임표는 건너뜁니다." },
     { "keys": "`Enter`", "action": "초점이 있는 링크의 페이지로 이동합니다." }

@@ -8,6 +8,7 @@ type CssColorVariable = string;
 export type CodeToken = { t: TokenText; c?: CssColorVariable };
 export type DocBlock =
  | { type: 'demo'; componentId: string }
+ | PropExamplesBlock
  | { type: 'heading'; level: number; id: string; children: DocInline[] }
  | { type: 'paragraph'; children: DocInline[] }
  | { type: 'code'; value: string; language: string; lines?: CodeToken[][] }
@@ -16,6 +17,19 @@ export type DocBlock =
  | { type: 'quote'; blocks: DocBlock[] }
  | { type: 'cards'; label: string; filterLabel: string; items: DocCard[] }
  | { type: 'rule' | 'home' };
+export type PropCode = { copied: string; language: string; lines: CodeToken[][]; explained: number[] };
+export interface PropExample {
+ id: string; title: string; description: DocInline[];
+ props: { name: string; type: string; required: boolean; defaultValue: DocInline[]; note: DocInline[] }[];
+ results: { label: DocInline[]; html: string; spoken: string }[];
+ code: Record<string, PropCode>;
+}
+export interface PropExamplesBlock {
+ type: 'prop-examples'; id: string; title: string;
+ frameworks: { id: string; label: string }[];
+ imports: Record<string, PropCode>;
+ examples: PropExample[];
+}
 export interface DocCard { id: string; href: string; title: string; subtitle: string; description: string; tag: string; }
 export interface DocHeading { id: string; title: string; level: number; }
 export interface NavigationItem { id: string; label: string; href: string; children?: NavigationItem[]; }

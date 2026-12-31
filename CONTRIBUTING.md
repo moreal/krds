@@ -35,6 +35,12 @@ node tools/yarn.mjs exec node apps/docs/scripts/serve.mjs
 
 문서 원본은 `docs/getting-started/`, `docs/legal/`, `docs/patterns/`와 `catalog/component-guides/`에 있습니다. `apps/docs/scripts/generate.mjs`가 이 원본으로 사이트 페이지와 `docs/components/`, `docs/compatibility/README.md`를 만듭니다. 만들어진 파일은 직접 고치지 않습니다.
 
+속성 절의 예제는 `catalog/component-guides/<컴포넌트>.json`의 `examples`에 값으로 한 번만 씁니다. 고친 뒤 아래 명령을 실행하면 일곱 프레임워크의 예제 파일이 만들어집니다. 문서는 이 코드를 그대로 보여 주고, `krds-docs:docs-preview-test`가 모든 프레임워크의 결과가 같은지 비교합니다. 문자열, 숫자, 참·거짓, 객체, 배열로 넘기는 속성만 쓸 수 있습니다.
+
+```sh
+node tools/docs-previews/write-prop-examples.mjs
+```
+
 예제 앱과 Storybook은 공개 사이트에 올리지 않습니다. 각각 빌드한 뒤 로컬 서버의 `/krds/native/fixture-vue/`, `/krds/native/storybook-vue/` 같은 경로에서 봅니다. 빌드하지 않은 경로는 404로 표시됩니다.
 
 `main`에 push하거나 수동으로 실행하면 [Docs Pages workflow](.github/workflows/docs-pages.yml)가 문서를 빌드하고 검사한 뒤 GitHub Pages에 배포합니다. 이 workflow는 npm 패키지를 게시하거나 태그를 만들지 않습니다.

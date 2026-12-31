@@ -339,6 +339,114 @@
     },
     {
       "framework": "react",
+      "componentId": "breadcrumb",
+      "exampleId": "props-parents",
+      "status": "playable",
+      "acceptanceId": "breadcrumb-default",
+      "classification": "static",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-react/src/docs-preview/prop-examples/breadcrumb/parents.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-react/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-react/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "App"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "react",
+      "componentId": "breadcrumb",
+      "exampleId": "props-current-page",
+      "status": "playable",
+      "acceptanceId": "breadcrumb-default",
+      "classification": "static",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-react/src/docs-preview/prop-examples/breadcrumb/current-page.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-react/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-react/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "App"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "react",
+      "componentId": "breadcrumb",
+      "exampleId": "props-long-path",
+      "status": "playable",
+      "acceptanceId": "breadcrumb-default",
+      "classification": "static",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-react/src/docs-preview/prop-examples/breadcrumb/long-path.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-react/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-react/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "App"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "react",
       "componentId": "button",
       "exampleId": "default",
       "status": "playable",

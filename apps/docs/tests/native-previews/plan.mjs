@@ -1,3 +1,4 @@
+import { isPropExample } from '../../../../tools/docs-previews/prop-examples.mjs';
 export const frameworks = ['react', 'solid', 'svelte', 'vue', 'angular', 'lit', 'qwik'];
 export const browsers = ['chromium', 'webkit'];
 export const FORMS = ['text-input', 'textarea', 'native-select', 'radio-group', 'checkbox', 'switch', 'range-slider', 'quantity-toggle', 'date-input', 'calendar', 'tag', 'file-upload'];
@@ -71,7 +72,7 @@ export function coverage({ registry, definitions, acceptance, options }) {
 
 export function planRows({ registry, options }) {
   const selected = options.frameworks.length ? options.frameworks : frameworks;
-  const inScope = registry.filter(r => selected.includes(r.framework));
+  const inScope = registry.filter(r => selected.includes(r.framework) && !isPropExample(r.exampleId));
   const families = [...new Set(registry.map(r => r.componentId))].sort();
   const familyIndex = id => families.indexOf(id);
   let rows;
