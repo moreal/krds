@@ -12,6 +12,7 @@ import BadgeExample from './BadgeExample.vue';
 import BottomSheetExample from './BottomSheetExample.vue';
 import BreadcrumbExample from './BreadcrumbExample.vue';
 import ButtonExample from './ButtonExample.vue';
+import { propExamples } from './prop-examples';
 import SecondaryButtonExample from './SecondaryButtonExample.vue';
 import CalendarExample from './CalendarExample.vue';
 import CarouselExample from './CarouselExample.vue';
@@ -120,7 +121,8 @@ const componentId = params.get('component');
 const exampleId = params.get('example');
 const host = createPreviewHost({ framework: 'vue', root });
 const Example = componentId === 'button' && exampleId === 'secondary' ? SecondaryButtonExample
-  : exampleId === 'default' ? examples[componentId as keyof typeof examples] : undefined;
+  : exampleId === 'default' ? examples[componentId as keyof typeof examples]
+  : propExamples[`${componentId}/${exampleId}` as keyof typeof propExamples];
 if (!host || !Example) {
   root.textContent = '지원하지 않는 예제입니다.';
   host?.error('Unknown Vue example');

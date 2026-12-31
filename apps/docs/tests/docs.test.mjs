@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
+import { basename, resolve, dirname } from 'node:path';
+import { isPropExample } from '../../../tools/docs-previews/prop-examples.mjs';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import postcss from 'postcss';
@@ -88,7 +89,8 @@ test('built HTML navigation and source-download destinations exist', async () =>
   assert.ok(existsSync(resolve(output, 'index.html')), 'Build the docs before checking rendered links');
   const visit = async directory => (await Promise.all((await readdir(directory, { withFileTypes: true })).map(entry => entry.isDirectory() ? visit(resolve(directory, entry.name)) : entry.name.endsWith('.html') ? [resolve(directory, entry.name)] : []))).flat();
   const failures = [];
-  for (const page of await visit(output)) {
+  const previewWithReaderAppAddresses = page => page.includes('/previews/') && isPropExample(basename(dirname(page)));
+  for (const page of (await visit(output)).filter(page => !previewWithReaderAppAddresses(page))) {
     const html = await readFile(page, 'utf8');
     for (const match of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
       let target = match[1].replaceAll('&amp;', '&').split(/[?#]/)[0];

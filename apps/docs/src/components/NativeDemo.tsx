@@ -10,6 +10,7 @@ import { resolveDemoSelection } from '../demo-selection';
 import { clampFrameHeight } from '../demo-frame';
 import { NativeDemoSource, type DemoSourceFile } from './NativeDemoSource';
 import { frameworkMark } from '../framework-marks';
+import { chooseFramework, frameworkOfThisPage } from '../framework-choice';
 export type NativeDemoRecord=Omit<DemoRegistryEntry,'artifactSha256'> & {files:DemoSourceFile[]};
 export function NativeDemo(props:{componentId:string;demos:NativeDemoRecord[]}) {
  const [selection,setSelection]=createSignal(untrack(()=>resolveDemoSelection({records:props.demos})));
@@ -22,7 +23,7 @@ export function NativeDemo(props:{componentId:string;demos:NativeDemoRecord[]}) 
  const selected=()=>selection();
  onSettled(()=>{
   let preference:string|null=null;try{preference=sessionStorage.getItem('krds-demo-framework');}catch{}
-  setSelection(resolveDemoSelection({records:props.demos,query:location.search,sessionFramework:preference}));setMounted(true);
+  const initial=resolveDemoSelection({records:props.demos,query:location.search,sessionFramework:preference});setSelection(initial);chooseFramework(initial.framework);setMounted(true);
   const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){setNearViewport(true);observer.disconnect();}},{rootMargin:'300px'});
   if(region)observer.observe(region);
   const receive=(event:MessageEvent)=>{
@@ -43,9 +44,10 @@ export function NativeDemo(props:{componentId:string;demos:NativeDemoRecord[]}) 
   const example=`${record.framework}/${record.exampleId}`,sameExample=example===sizedExample;setHeight(value=>clampFrameHeight(record,sameExample?value:record.minHeight));sizedExample=example;setStatus('미리보기를 불러오는 중입니다.');setUrl(target.href);
   timer=setTimeout(()=>setStatus('15초 안에 응답하지 않았습니다. 다시 시도해 주세요.'),15000);
  });
+ createEffect(()=>({framework:frameworkOfThisPage(),ready:mounted()}),({framework,ready})=>{if(ready&&framework!==untrack(selected).framework)change(framework);});
  onCleanup(()=>{clearTimeout(timer);current=undefined;});
  function initialize(){if(!current||!frame?.contentWindow)return;frame.contentWindow.postMessage({...current,type:'init',presentation:{colorMode:matchMedia('(forced-colors: active)').matches?'forced-colors':'light',reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches}},location.origin);}
- function change(framework:string,exampleId=selected().exampleId){const next=resolveDemoSelection({records:props.demos,query:`?framework=${encodeURIComponent(framework)}&example=${encodeURIComponent(exampleId)}`});setSelection(next);try{sessionStorage.setItem('krds-demo-framework',next.framework);}catch{}const target=new URL(location.href);target.searchParams.set('framework',next.framework);target.searchParams.set('example',next.exampleId);history.replaceState(null,'',target);}
+ function change(framework:string,exampleId=selected().exampleId){const next=resolveDemoSelection({records:props.demos,query:`?framework=${encodeURIComponent(framework)}&example=${encodeURIComponent(exampleId)}`});setSelection(next);chooseFramework(next.framework);try{sessionStorage.setItem('krds-demo-framework',next.framework);}catch{}const target=new URL(location.href);target.searchParams.set('framework',next.framework);target.searchParams.set('example',next.exampleId);history.replaceState(null,'',target);}
  function skipPreview(){const next=region?.nextElementSibling;if(!(next instanceof HTMLElement))return;next.tabIndex=-1;next.focus();}
  const Preview=()=><>
  <div class="native-demo-actions"><Button size="small" variant="tertiary" disabled={!mounted()} onClick={()=>setGeneration(value=>value+1)}>초기화</Button><Link href={selected().entryUrl} label="전체 화면에서 열기"/><span class="native-demo-skip"><Button size="small" variant="text" onClick={skipPreview}>미리보기 건너뛰기</Button></span><p class="native-demo-status" role="status" aria-live="polite">{status()}</p></div>

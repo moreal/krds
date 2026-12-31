@@ -233,7 +233,16 @@ for (const component of web) {
   if (guide.accessibility.length) page += `\n## 접근성 {#accessibility}\n\n${list(guide.accessibility, 'accessibility')}`;
   if (guide.keyboard.length) page += '\n## 키보드 조작 {#keyboard}\n\n| 키 | 동작 |\n| --- | --- |\n' + guide.keyboard.map((row, index) => `| ${prose(row.keys, `keyboard[${index}].keys`)} | ${prose(row.action, `keyboard[${index}].action`)} |\n`).join('');
   if (guide.props.length) {
-    page += '\n## 속성 {#props}\n\n| 이름 | 타입 | 기본값 | 설명 |\n| --- | --- | --- | --- |\n';
+    page += '\n## 속성 {#props}\n';
+    for (const [index, example] of (guide.examples ?? []).entries()) {
+      const where = `examples[${index}]`;
+      if (!/^[a-z][a-z0-9-]*$/.test(example.id)) throw new Error(`${at}: ${where}.id must be lowercase words joined by "-"`);
+      const unknown = [...example.props.map(prop => prop.name), ...Object.keys(example.values), ...(example.comparisons ?? []).flatMap(comparison => [...comparison.without ?? [], ...Object.keys(comparison.with ?? {})])].filter(name => !guide.props.some(prop => prop.name === name));
+      if (unknown.length) throw new Error(`${at}: ${where} uses unknown props ${unknown.join(', ')}`);
+      page += `\n### ${prose(example.title, `${where}.title`)} {#props-${example.id}}\n\n${prose(example.description, `${where}.description`)}\n`;
+    }
+    if (guide.examples?.length) page += '\n### 모든 속성 {#all-props}\n';
+    page += '\n| 이름 | 타입 | 기본값 | 설명 |\n| --- | --- | --- | --- |\n';
     for (const prop of guide.props) {
       const declared = properties.find(([name]) => name === prop.name)?.[1];
       const type = declared?.type ?? prop.type;

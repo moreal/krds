@@ -246,3 +246,22 @@ test('a compiled module belongs to the longest component family its path names, 
  assert.deepEqual(moduleIdentity(entry('back-button'),manifest(modules),families).componentModules,['packages/react/dist/components/back-button/index.js']);
  assert.deepEqual(moduleIdentity(entry('button'),manifest(['packages/react/dist/components/back-button/index.js','packages/react/dist/index.js']),families).componentModules,['packages/react/dist/index.js (bundle)']);
 });
+
+import {execFileSync} from 'node:child_process';
+import {loadPropExamples,propExampleId,propSnippet} from '../../../tools/docs-previews/prop-examples.mjs';
+const repository=new URL('../../../',import.meta.url).pathname;
+test('prop examples in the seven fixtures are the ones the guides describe',()=>{
+ execFileSync(process.execPath,['tools/docs-previews/write-prop-examples.mjs','--check'],{cwd:repository});
+});
+test('a prop snippet copies a whole file and points at the lines of the explained props',()=>{
+ const longPath=loadPropExamples(repository).find(example=>example.componentId==='breadcrumb'&&example.id==='long-path');
+ for(const [framework,line] of Object.entries({react:'maxVisible={3}',vue:':max-visible="3"',angular:'[maxVisible]="3"',lit:'.maxVisible=${3}'})){
+  const {code,usage,importCode}=propSnippet(framework,longPath);
+  assert.deepEqual(usage.explained.map(index=>usage.lines[index].trim()),[line]);
+  assert.ok(code.includes(importCode.split('\n')[0])&&usage.lines.every(shown=>code.includes(shown)));
+ }
+});
+test('prop examples belong to the props section, so the demo rows leave them out',()=>{
+ const row=playableRow('react','breadcrumb',propExampleId({id:'long-path'}));
+ assert.equal(planRows({registry:[...completeRegistry,row],options:parseArgs([])}).length,379);
+});

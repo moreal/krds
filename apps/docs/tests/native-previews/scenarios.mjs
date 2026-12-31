@@ -1,3 +1,4 @@
+import { isPropExample } from '../../../../tools/docs-previews/prop-examples.mjs';
 import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
 import { ensureDeep } from './deep.mjs';
@@ -23,7 +24,9 @@ const snapshotOnce = p => settledRead(p, () => p.evaluate(() => {
 export const deepText = (p, locator) => settledRead(p, () => locator ? locator.evaluate(n => window.__krdsDeep ? window.__krdsDeep.text(n) : '__krds_loading__') : p.evaluate(() => window.__krdsDeep && document.body ? window.__krdsDeep.text(document.body) : '__krds_loading__'));
 const snapshot = p => snapshotOnce(p);
 const isFocused = locator => locator.evaluate(n => { let a = document.activeElement; while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement; return n === a || n.contains(a) || !!n.shadowRoot?.activeElement || (a && n.shadowRoot?.contains(a)); });
-export async function exercise(p, id, hooks = {}) {
+export async function exercise(p, scenario, hooks = {}) {
+  const [componentId, exampleId = 'default'] = scenario.split('/');
+  const id = isPropExample(exampleId) ? componentId : scenario;
   const page = p.page?.() ?? p;
   const keyboard = page.keyboard;
   const changed = async () => { await hooks.changed?.(); };
