@@ -3,10 +3,21 @@ import { Header, SkipLink } from '@unofficial-krds/vue';
 </script>
 
 <template>
-  <SkipLink :links="[{ id: 'main', label: '본문 바로가기', targetId: 'main-content' }]" />
+  <SkipLink
+    :links="[{ id: 'main', label: '본문 바로가기', targetId: 'main-content' }]"
+  />
   <Header
-    :home="{ href: '#local-home', label: '예제 서비스 홈', logo: { src: '/krds/previews/vue/local-assets/specimen-logo.svg', alt: '예제 서비스 홈' } }"
-    :utility-items="[{ id: 'policy', label: '이용약관', href: '#local-policy' }]"
+    :home="{
+      href: '#local-home',
+      label: '예제 서비스 홈',
+      logo: {
+        src: '/krds/previews/vue/local-assets/specimen-logo.svg',
+        alt: '예제 서비스 홈',
+      },
+    }"
+    :utility-items="[
+      { id: 'policy', label: '이용약관', href: '#local-policy' },
+    ]"
     :main-navigation="[
       { id: 'home', label: '홈', href: '#local-home' },
       {

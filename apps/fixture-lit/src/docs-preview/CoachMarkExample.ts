@@ -13,7 +13,15 @@ export class CoachMarkExample extends Example {
   override render() {
     return html`
       <div class="preview-stack">
-        <krds-button id="example-tour-start" variant="secondary" size="small" @click=${() => { this.open = true; }}>따라하기 시작</krds-button>
+        <krds-button
+          id="example-tour-start"
+          variant="secondary"
+          size="small"
+          @click=${() => {
+            this.open = true;
+          }}
+          >따라하기 시작</krds-button
+        >
         <label for="example-target">신청인 이름</label>
         <input id="example-target" />
         <div id="example-target-after"></div>
@@ -23,7 +31,9 @@ export class CoachMarkExample extends Example {
         .boundaries=${[{ targetId: 'example-target', insertionBoundaryId: 'example-target-after' }]}
         .open=${this.open}
         start-action-id="example-tour-start"
-        @open-change=${(event: CustomEvent<{ open: boolean }>) => { this.open = event.detail.open; }}
+        @open-change=${(event: CustomEvent<{ open: boolean }>) => {
+          this.open = event.detail.open;
+        }}
       ></krds-coach-mark>
     `;
   }

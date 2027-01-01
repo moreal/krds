@@ -5,8 +5,12 @@ import { Table } from '@unofficial-krds/angular/table';
   selector: 'docs-table-example',
   standalone: true,
   imports: [Table],
-  template: `
-    <krds-table caption="예제 신청 내역" [columns]="columns" [rows]="rows" rowHeaderColumnId="name" />`,
+  template: ` <krds-table
+    caption="예제 신청 내역"
+    [columns]="columns"
+    [rows]="rows"
+    rowHeaderColumnId="name"
+  />`,
 })
 export class TableExample {
   readonly columns = [

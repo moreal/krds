@@ -5,8 +5,11 @@ import { SideNavigation } from '@unofficial-krds/angular/side-navigation';
   selector: 'docs-side-navigation-example',
   standalone: true,
   imports: [SideNavigation],
-  template: `
-    <krds-side-navigation [items]="items" currentId="apply-new" [defaultExpandedIds]="['apply']" />`,
+  template: ` <krds-side-navigation
+    [items]="items"
+    currentId="apply-new"
+    [defaultExpandedIds]="['apply']"
+  />`,
 })
 export class SideNavigationExample {
   readonly items = [

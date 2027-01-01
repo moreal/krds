@@ -30,14 +30,13 @@ async function measure(page) {
   return page.evaluate(() => {
     const box = selector => { const node = document.querySelector(selector); return node ? node.getBoundingClientRect() : null; };
     const code = document.querySelector('.native-demo-source .docs-code pre');
-    const codeStyle = code && getComputedStyle(code);
     const select = [...document.querySelectorAll('.native-demo-framework-select, .native-demo-frameworks > [role="tablist"]')].find(node => node.getClientRects().length);
     const frame = box('.native-demo-frame');
     const offenders = [...document.querySelectorAll('body *')].filter(node => node.getBoundingClientRect().right > innerWidth + 1 && getComputedStyle(node).position !== 'fixed');
     return {
       innerWidth, scrollWidth: document.documentElement.scrollWidth, root: getComputedStyle(document.documentElement).fontSize,
       main: box('#docs-main')?.width ?? 0, selector: select?.getBoundingClientRect().width ?? 0,
-      code: code && { scrollWidth: code.scrollWidth, clientWidth: code.clientWidth, overflowX: codeStyle.overflowX, tabIndex: code.tabIndex, label: code.getAttribute('aria-label') ?? '', backgroundImage: codeStyle.backgroundImage, backgroundAttachment: codeStyle.backgroundAttachment, top: code.getBoundingClientRect().top },
+      code: code && { scrollWidth: code.scrollWidth, clientWidth: code.clientWidth, tabIndex: code.tabIndex, label: code.getAttribute('aria-label') ?? '', top: code.getBoundingClientRect().top },
       frameBottom: frame?.bottom ?? null,
       linesSpannedByCopyLabelWord: (() => { const button = [...document.querySelectorAll('.native-demo-source .docs-code-actions button')].find(node => node.textContent.trim() === '코드 복사'); if (!button) return -1; const walker = document.createTreeWalker(button, NodeFilter.SHOW_TEXT); let node, worst = 0; while ((node = walker.nextNode())) for (const match of node.textContent.matchAll(/\S+/g)) { const lines = new Set(); for (let i = match.index; i < match.index + match[0].length; i++) { const range = document.createRange(); range.setStart(node, i); range.setEnd(node, i + 1); const rect = range.getBoundingClientRect(); if (rect.width) lines.add(Math.round(rect.top)); } worst = Math.max(worst, lines.size); } return worst; })(),
       source: (() => { const section = document.querySelector('.native-demo-source'), link = section?.querySelector('.native-demo-download a'); return section && { section: section.getBoundingClientRect().width, link: link ? link.getBoundingClientRect().right <= innerWidth + 1 && link.getBoundingClientRect().width > 0 : false }; })(),
@@ -63,8 +62,8 @@ async function interact(page, label, name) {
   const focus = await page.evaluate(() => { const node = document.activeElement; return { tag: node?.tagName, inSource: !!node?.closest('.native-demo-source'), outline: node ? getComputedStyle(node).outlineStyle : 'none' }; });
   check(`${label} Tab reaches code region ${JSON.stringify(focus)}`, () => { assert.equal(focus.tag, 'PRE'); assert.ok(focus.inSource); assert.notEqual(focus.outline, 'none'); });
   await page.emulateMedia({ forcedColors: 'active' });
-  const forced = await page.evaluate(async () => { const pre = document.querySelector('.native-demo-source .docs-code pre'); pre.scrollLeft = 0; await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))); const style = getComputedStyle(pre); return { timeline: CSS.supports('animation-timeline: scroll()'), active: matchMedia('(forced-colors: active)').matches, overflow: pre.scrollWidth > pre.clientWidth, image: style.backgroundImage, start: parseFloat(style.borderInlineStartWidth), end: parseFloat(style.borderInlineEndWidth), endColor: style.borderInlineEndColor, endStyle: style.borderInlineEndStyle }; });
-  if (forced.active && forced.overflow) check(`${label} forced-colors edge cue ${JSON.stringify(forced)}`, () => { assert.match(forced.image, /^none(, none)*$/); assert.ok(forced.end > 0); assert.equal(forced.endStyle, 'solid'); if (forced.timeline) assert.equal(forced.start, 0, 'unclipped start edge has no cue'); });
+  const forced = await page.evaluate(() => ({ active: matchMedia('(forced-colors: active)').matches, border: getComputedStyle(document.querySelector('.native-demo-source .docs-code')).borderTopStyle }));
+  if (forced.active) check(`${label} forced colors keep the code box edge`, () => assert.equal(forced.border, 'solid'));
   if (forced.active) await page.locator('.native-demo-source .docs-code').evaluate(node => node.scrollIntoView({ block: 'center' }));
   if (forced.active) await page.screenshot({ path: resolve(evidence, `${name}-${label.includes('button') ? 'button' : 'accordion'}-${label.split(' ').slice(-2).join('-')}-forced-colors-source.png`) });
   await page.emulateMedia({ forcedColors: 'none' });
@@ -94,10 +93,7 @@ try {
         if (state.code) {
           const { code } = state;
           check(`${label} code keyboard scroll container`, () => { assert.equal(code.tabIndex, 0); assert.ok(code.label.length > 0); });
-          if (code.scrollWidth > code.clientWidth) {
-            check(`${label} overflowing code scrolls itself (${code.overflowX})`, () => assert.ok(['auto', 'scroll'].includes(code.overflowX)));
-            check(`${label} overflowing code shows a scroll cue`, () => { assert.match(code.backgroundImage, /gradient/); assert.match(code.backgroundAttachment, /local/); });
-          }
+          check(`${label} code wraps instead of scrolling sideways (${code.scrollWidth} in ${code.clientWidth})`, () => assert.ok(code.scrollWidth <= code.clientWidth + 1));
           check(`${label} copy label word broken across ${state.linesSpannedByCopyLabelWord} lines`, () => assert.equal(state.linesSpannedByCopyLabelWord, 1));
           check(`${label} source download reachable`, () => { assert.ok(state.source); assert.ok(state.source.link); });
         }

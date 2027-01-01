@@ -12,7 +12,13 @@ export class SecondaryButtonExample extends Example {
 
   override render() {
     return html`
-      <krds-button variant="secondary" @click=${() => { this.count += 1; }}>관심 목록에 담기</krds-button>
+      <krds-button
+        variant="secondary"
+        @click=${() => {
+          this.count += 1;
+        }}
+        >관심 목록에 담기</krds-button
+      >
       <p role="status">관심 목록 ${this.count}건</p>
     `;
   }

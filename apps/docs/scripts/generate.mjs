@@ -184,7 +184,7 @@ for (const name of ['README.md', 'native-handoff.md', 'sources.md']) {
   }));
   emit(resolve(site, 'patterns', name === 'README.md' ? 'index.md' : name), name === 'sources.md' ? content + '\n\n> 보존된 공식 원본 HTML은 이 사이트로 배포하지 않습니다. 위 공식 링크가 1차 출처입니다.\n' : content);
 }
-let index = '# 컴포넌트 목록 {#component-catalog}\n\nKRDS 웹 컴포넌트 54개입니다. 검색(Ctrl/Cmd+K)으로 영문 이름, 한국어 이름, 키보드 안내를 찾을 수 있습니다. 스플래시 화면(Splash screen)은 플랫폼 전용이라 제외합니다.\n\n컴포넌트 페이지마다 React, SolidJS, Svelte, Vue, Angular, Lit, Qwik 예제를 직접 실행하고 코드를 볼 수 있습니다. 접근성 처리는 컴포넌트에 들어 있으므로, 접근성 절에는 직접 챙겨야 할 일만 적습니다.\n\n| 컴포넌트 | 한국어 이름 | 가져오는 이름 |\n| --- | --- | --- |\n';
+let index = '# 컴포넌트 목록 {#component-catalog}\n\n| 컴포넌트 | 한국어 이름 | 가져오는 이름 |\n| --- | --- | --- |\n';
 const exampleRegistryPath = 'apps/docs/example-evidence.json';
 const exampleRegistry = existsSync(resolve(root, exampleRegistryPath)) ? await trackedJson(exampleRegistryPath) : { examples: [] };
 const exampleEvidence = [];
@@ -262,6 +262,7 @@ for (const component of web) {
   emit(resolve(site, 'components', `${component.id}.md`), page);
   emit(resolve(root, 'docs/components', `${component.id}.md`), page.replaceAll('../compatibility/', '../compatibility/README.md').replaceAll('../getting-started/styling#', '../getting-started/styling.md#'));
 }
+index += '\nKRDS 웹 컴포넌트 54개입니다. 검색으로 영문 이름, 한국어 이름, 키보드 안내를 찾을 수 있습니다. 스플래시 화면(Splash screen)은 플랫폼 전용이라 제외합니다.\n\n컴포넌트 페이지마다 React, SolidJS, Svelte, Vue, Angular, Lit, Qwik 예제를 직접 실행하고 코드를 볼 수 있습니다. 접근성 처리는 컴포넌트에 들어 있으므로, 접근성 절에는 직접 챙겨야 할 일만 적습니다.\n';
 emit(resolve(site, 'components/index.md'), index);
 emit(resolve(root, 'docs/components/README.md'), index);
 let matrix = '# 프레임워크 호환성 {#framework-compatibility}\n\n프레임워크마다 패키지가 따로 있습니다. 앱에는 피어 의존성 범위 안의 프레임워크가 있어야 합니다. 패키지는 아직 npm에 게시하지 않았으므로 [설치하기](../getting-started/installation)를 따라 설치합니다.\n\n| 프레임워크 | 패키지 | 피어 의존성 | 테스트한 버전 |\n| --- | --- | --- | --- |\n';

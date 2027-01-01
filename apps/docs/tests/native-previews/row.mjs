@@ -31,8 +31,8 @@ export function instrument(page) {
 }
 export const frameFloor = entry => entry.layout === 'overlay' ? Math.max(entry.minHeight ?? 0, 640) : 1;
 export function expectedSourceDisplay(source, bytes) {
-  if (!source.excerpts?.length) return [{ text: bytes.toString() }];
-  return source.excerpts.map((excerpt, index) => ({ label: `발췌 · 줄 ${excerpt.startLine}–${excerpt.endLine} · ${source.symbolOrBranch}`, text: bytes.subarray(source.ranges[index].start, source.ranges[index].end).toString() }));
+  if (!source.excerpts?.length) return { title: source.path.split('/').at(-1), text: bytes.toString() };
+  return { title: source.symbolOrBranch, text: source.ranges.map(({ start, end }) => bytes.subarray(start, end).toString()).join('\n\n') };
 }
 export function unexpectedNetwork(log, { origin, framework, files, absent = [] }) {
   const bad = [];
@@ -146,8 +146,8 @@ export async function runRow({ browser, browserName, origin, entry, manifest, re
     assert.equal(await demo.locator('.native-demo-download a').getAttribute('href'), example.downloadUrl, 'shown source is the example file');
     const display = expectedSourceDisplay(example, row.sourceBytes);
     const source = demo.locator('.native-demo-source');
-    assert.deepEqual(await source.locator('pre code').allTextContents(), display.map(d => d.text), 'displayed source equals selected bytes/excerpts');
-    assert.deepEqual(await source.locator('.native-demo-excerpt > figcaption').allTextContents(), display.flatMap(d => d.label ? [d.label] : []), 'excerpt labels');
+    assert.deepEqual(await source.locator('pre code').allTextContents(), [display.text], 'displayed source equals selected bytes/excerpts');
+    assert.deepEqual(await source.locator('.docs-code-title').allTextContents(), [display.title], 'source title');
     row.source = { path: example.path, symbolOrBranch: example.symbolOrBranch, sha256: example.sha256, entryUrl: entry.entryUrl };
     const fullBytes = row.sourceBytes; delete row.sourceBytes;
     let frame = await frameOf(page);
@@ -181,7 +181,7 @@ export async function runRow({ browser, browserName, origin, entry, manifest, re
     const baseline = state => stable(browserBlockedModalFocus ? { ...state, focus: null } : state);
     assert.equal(baseline(row.reset), baseline(row.initial), 'reset returns to initial baseline');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no page overflow');
-    if (example.excerpts?.length) await openFullFileAfterFrameChecks(demo, source, display.length, fullBytes);
+    if (example.excerpts?.length) await openFullFileAfterFrameChecks(demo, source, fullBytes);
     const files = new Set(manifest.files.map(f => f.path));
     const absent = entry.absentReferences ?? [];
     const network = unexpectedNetwork(log, { origin, framework: entry.framework, files, absent });
@@ -204,9 +204,9 @@ export async function runRow({ browser, browserName, origin, entry, manifest, re
   }
   return row;
 }
-async function openFullFileAfterFrameChecks(demo, source, excerptCount, fullBytes) {
+async function openFullFileAfterFrameChecks(demo, source, fullBytes) {
   await demo.getByRole('tab', { name: '코드', exact: true }).click();
   await source.getByRole('button', { name: '전체 파일 보기' }).click();
-  await expect.poll(() => source.locator('pre code').count(), { message: 'full file opens on demand' }).toBe(excerptCount + 1);
+  await expect.poll(() => source.locator('pre code').count(), { message: 'full file opens on demand' }).toBe(2);
   assert.equal(await source.locator('pre code').last().textContent(), fullBytes.toString(), 'full file equals downloaded bytes');
 }

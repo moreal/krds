@@ -3,7 +3,10 @@ import type { Toast } from '@unofficial-krds/lit';
 import { Example } from './Example';
 
 export class ToastExample extends Example {
-  static override properties = { message: { state: true }, saved: { state: true } };
+  static override properties = {
+    message: { state: true },
+    saved: { state: true },
+  };
   declare message: Toast['message'];
   declare saved: boolean;
 
@@ -25,9 +28,18 @@ export class ToastExample extends Example {
 
   override render() {
     return html`
-      <krds-button variant="secondary" size="small" @click=${this.save}>신청 저장</krds-button>
-      <p id="example-saved-result">${this.saved ? '신청이 저장되었습니다.' : '저장 전입니다.'}</p>
-      <krds-toast .message=${this.message} @dismiss=${() => { this.message = null; }}></krds-toast>
+      <krds-button variant="secondary" size="small" @click=${this.save}
+        >신청 저장</krds-button
+      >
+      <p id="example-saved-result">
+        ${this.saved ? '신청이 저장되었습니다.' : '저장 전입니다.'}
+      </p>
+      <krds-toast
+        .message=${this.message}
+        @dismiss=${() => {
+          this.message = null;
+        }}
+      ></krds-toast>
     `;
   }
 }

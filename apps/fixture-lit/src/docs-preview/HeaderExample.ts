@@ -4,12 +4,17 @@ import { Example } from './Example';
 export class HeaderExample extends Example {
   override render() {
     return html`
-      <krds-skip-link .links=${[{ id: 'main', label: '본문 바로가기', targetId: 'main-content' }]}></krds-skip-link>
+      <krds-skip-link
+        .links=${[{ id: 'main', label: '본문 바로가기', targetId: 'main-content' }]}
+      ></krds-skip-link>
       <krds-header
         .home=${{
           href: '#local-home',
           label: '예제 서비스 홈',
-          logo: { src: '/krds/previews/lit/local-assets/specimen-logo.svg', alt: '예제 서비스 홈' },
+          logo: {
+            src: '/krds/previews/lit/local-assets/specimen-logo.svg',
+            alt: '예제 서비스 홈',
+          },
         }}
         .utilityItems=${[{ id: 'policy', label: '이용약관', href: '#local-policy' }]}
         .mainNavigation=${[

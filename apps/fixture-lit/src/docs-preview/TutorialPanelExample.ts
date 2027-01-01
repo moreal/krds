@@ -26,10 +26,18 @@ export class TutorialPanelExample extends Example {
         <label for="applicant-name">신청인 이름</label>
         <input id="applicant-name" data-active-target=${this.step === 'one'} />
         <div id="applicant-name-after"></div>
-        <krds-button id="save-application" variant="secondary" size="small" data-active-target=${this.step === 'two'}>신청 저장</krds-button>
+        <krds-button
+          id="save-application"
+          variant="secondary"
+          size="small"
+          data-active-target=${this.step === 'two'}
+          >신청 저장</krds-button
+        >
         <div id="save-application-after"></div>
         <p role="status">현재 대상: ${this.step ? targets[this.step].label : '없음'}</p>
-        <krds-button id="tutorial-fallback" variant="tertiary" size="small">도움말로 돌아가기</krds-button>
+        <krds-button id="tutorial-fallback" variant="tertiary" size="small"
+          >도움말로 돌아가기</krds-button
+        >
       </div>
       <krds-tutorial-panel
         default-open
@@ -39,8 +47,18 @@ export class TutorialPanelExample extends Example {
             id: 'apply',
             title: '예제 신청하기',
             steps: [
-              { id: 'one', title: '이름 입력', targetId: 'applicant-name', instruction: '신청인 이름을 입력하세요' },
-              { id: 'two', title: '신청 저장', targetId: 'save-application', instruction: '저장을 눌러 완료하세요' },
+              {
+                id: 'one',
+                title: '이름 입력',
+                targetId: 'applicant-name',
+                instruction: '신청인 이름을 입력하세요',
+              },
+              {
+                id: 'two',
+                title: '신청 저장',
+                targetId: 'save-application',
+                instruction: '저장을 눌러 완료하세요',
+              },
             ],
           },
         ]}
@@ -51,7 +69,9 @@ export class TutorialPanelExample extends Example {
         fallback-focus-id="tutorial-fallback"
         @start=${(event: CustomEvent<{ stepId: string }>) => this.move(event.detail.stepId)}
         @step-change=${(event: CustomEvent<{ id: string | null }>) => this.move(event.detail.id)}
-        @stop=${() => { this.step = null; }}
+        @stop=${() => {
+          this.step = null;
+        }}
       ></krds-tutorial-panel>
     `;
   }

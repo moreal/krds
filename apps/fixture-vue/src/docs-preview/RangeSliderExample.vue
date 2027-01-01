@@ -5,6 +5,13 @@ import FormExample from './FormExample.vue';
 
 <template>
   <FormExample>
-    <RangeSlider label="예제 비율" name="ratio" :min="0" :max="100" :step="10" :default-value="50" />
+    <RangeSlider
+      label="예제 비율"
+      name="ratio"
+      :min="0"
+      :max="100"
+      :step="10"
+      :default-value="50"
+    />
   </FormExample>
 </template>

@@ -12,7 +12,13 @@ export class FabExample extends Example {
 
   override render() {
     return html`
-      <krds-fab label="새 신청" icon="plus" @action=${() => { this.count += 1; }}></krds-fab>
+      <krds-fab
+        label="새 신청"
+        icon="plus"
+        @action=${() => {
+          this.count += 1;
+        }}
+      ></krds-fab>
       <p role="status">새 신청 ${this.count}건</p>
     `;
   }

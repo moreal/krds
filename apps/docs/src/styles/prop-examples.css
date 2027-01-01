@@ -18,20 +18,9 @@
 .prop-example-results > figure > figcaption { font-size: var(--krds-pc-font-size-body-small); color: var(--krds-light-color-text-subtle); }
 .prop-example-results > figure:first-child > figcaption { font-weight: 700; color: var(--krds-light-color-text-secondary); }
 
-.docs-code-explained { margin-block: 0; overflow: hidden; border-radius: var(--krds-radius-medium3); background: var(--krds-light-color-surface-gray-subtler); }
-.docs-code-explained > .docs-code-actions { min-block-size: 5.2rem; padding: var(--krds-padding-3) var(--krds-padding-4) var(--krds-padding-3) var(--krds-padding-6); border-block-end: var(--krds-number-1) solid var(--krds-light-color-border-gray-light); }
-.docs-code-explained .docs-code-title { margin-inline-end: auto; font-weight: 700; }
-.docs-code-explained [role="status"]:not(:empty) { order: 1; flex-basis: 100%; }
-.docs-code-explained > pre { margin: 0; padding: var(--krds-padding-5) 0; background: none; font-size: 1.5rem; }
-.docs-code-explained > pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
-.docs-code-line { --docs-code-hang: calc((var(--docs-code-indent) + 2) * 1ch); display: block; padding-inline: calc(var(--krds-padding-6) + var(--docs-code-hang)) var(--krds-padding-4); text-indent: calc(-1 * var(--docs-code-hang)); }
-mark.docs-code-line { color: inherit; background: var(--krds-light-color-surface-primary-subtler); box-shadow: inset var(--krds-number-4) 0 0 var(--krds-light-color-border-primary); }
+.prop-examples .docs-code { margin-block: 0; }
 
 @container docs-frame (max-width: 76.7rem) {
  .prop-example { grid-template-columns: minmax(0, 1fr); gap: var(--krds-gap-5); }
  .prop-examples-start > :not(h2) { flex-basis: 100%; }
-}
-@media (forced-colors: active) {
- .docs-code-explained { border: var(--krds-number-1) solid CanvasText; }
- mark.docs-code-line { color: CanvasText; background: Canvas; border-inline-start: var(--krds-number-4) solid Highlight; }
 }

@@ -12,12 +12,24 @@ export class ModalExample extends Example {
 
   override render() {
     return html`
-      <krds-button id="modal-opener" variant="secondary" size="small" aria-haspopup="dialog" aria-expanded=${this.open} @click=${() => { this.open = true; }}>열기</krds-button>
+      <krds-button
+        id="modal-opener"
+        variant="secondary"
+        size="small"
+        aria-haspopup="dialog"
+        aria-expanded=${this.open}
+        @click=${() => {
+          this.open = true;
+        }}
+        >열기</krds-button
+      >
       <krds-modal
         title="확인"
         return-focus-id="modal-opener"
         .open=${this.open}
-        @open-change=${(event: CustomEvent<{ open: boolean }>) => { this.open = event.detail.open; }}
+        @open-change=${(event: CustomEvent<{ open: boolean }>) => {
+          this.open = event.detail.open;
+        }}
       >
         <p>변경 내용을 확인하세요.</p>
       </krds-modal>

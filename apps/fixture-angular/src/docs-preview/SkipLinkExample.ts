@@ -6,8 +6,7 @@ import { SkipLink } from '@unofficial-krds/angular/skip-link';
   selector: 'docs-skip-link-example',
   standalone: true,
   imports: [Button, SkipLink],
-  template: `
-    <krds-skip-link [links]="links" />
+  template: ` <krds-skip-link [links]="links" />
     <p>본문 앞의 예제 안내</p>
     <section id="main-content" tabindex="-1">
       <h2>신청 본문</h2>
@@ -15,5 +14,7 @@ import { SkipLink } from '@unofficial-krds/angular/skip-link';
     </section>`,
 })
 export class SkipLinkExample {
-  readonly links = [{ id: 'main', label: '본문 바로가기', targetId: 'main-content' }];
+  readonly links = [
+    { id: 'main', label: '본문 바로가기', targetId: 'main-content' },
+  ];
 }

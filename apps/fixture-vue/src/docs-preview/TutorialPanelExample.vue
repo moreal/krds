@@ -19,10 +19,18 @@ function move(id: string | null) {
     <label for="applicant-name">신청인 이름</label>
     <input id="applicant-name" :data-active-target="step === 'one'" />
     <div id="applicant-name-after" />
-    <Button id="save-application" variant="secondary" size="small" :data-active-target="step === 'two'">신청 저장</Button>
+    <Button
+      id="save-application"
+      variant="secondary"
+      size="small"
+      :data-active-target="step === 'two'"
+      >신청 저장</Button
+    >
     <div id="save-application-after" />
     <p role="status">현재 대상: {{ step ? targets[step].label : '없음' }}</p>
-    <Button id="tutorial-fallback" variant="tertiary" size="small">도움말로 돌아가기</Button>
+    <Button id="tutorial-fallback" variant="tertiary" size="small"
+      >도움말로 돌아가기</Button
+    >
   </div>
   <TutorialPanel
     default-open
@@ -32,8 +40,18 @@ function move(id: string | null) {
         id: 'apply',
         title: '예제 신청하기',
         steps: [
-          { id: 'one', title: '이름 입력', targetId: 'applicant-name', instruction: '신청인 이름을 입력하세요' },
-          { id: 'two', title: '신청 저장', targetId: 'save-application', instruction: '저장을 눌러 완료하세요' },
+          {
+            id: 'one',
+            title: '이름 입력',
+            targetId: 'applicant-name',
+            instruction: '신청인 이름을 입력하세요',
+          },
+          {
+            id: 'two',
+            title: '신청 저장',
+            targetId: 'save-application',
+            instruction: '저장을 눌러 완료하세요',
+          },
         ],
       },
     ]"

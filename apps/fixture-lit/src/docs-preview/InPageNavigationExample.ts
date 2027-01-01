@@ -16,9 +16,14 @@ export class InPageNavigationExample extends Example {
         <krds-in-page-navigation
           title="이 페이지의 구성"
           narrow-mode="inline"
-          .sections=${[{ id: 'overview', label: '신청 개요' }, { id: 'requirements', label: '신청 조건' }]}
+          .sections=${[
+            { id: 'overview', label: '신청 개요' },
+            { id: 'requirements', label: '신청 조건' },
+          ]}
           .activeId=${this.activeId}
-          @active-change=${(event: CustomEvent<{ id: string }>) => { this.activeId = event.detail.id; }}
+          @active-change=${(event: CustomEvent<{ id: string }>) => {
+            this.activeId = event.detail.id;
+          }}
         ></krds-in-page-navigation>
         <article>
           <section id="overview" tabindex="-1" style="min-height: 400px">

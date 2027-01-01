@@ -18,6 +18,8 @@ function save() {
 
 <template>
   <Button variant="secondary" size="small" @click="save">신청 저장</Button>
-  <p id="example-saved-result">{{ saved ? '신청이 저장되었습니다.' : '저장 전입니다.' }}</p>
+  <p id="example-saved-result">
+    {{ saved ? '신청이 저장되었습니다.' : '저장 전입니다.' }}
+  </p>
   <Toast :message="message" @dismiss="message = null" />
 </template>

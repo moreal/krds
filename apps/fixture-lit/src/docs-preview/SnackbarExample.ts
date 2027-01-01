@@ -2,10 +2,17 @@ import { html } from 'lit';
 import type { Snackbar } from '@unofficial-krds/lit';
 import { Example } from './Example';
 
-const saved: Snackbar['message'] = { id: 'saved', title: '저장 완료', text: '예제 신청을 저장했습니다.' };
+const saved: Snackbar['message'] = {
+  id: 'saved',
+  title: '저장 완료',
+  text: '예제 신청을 저장했습니다.',
+};
 
 export class SnackbarExample extends Example {
-  static override properties = { message: { state: true }, result: { state: true } };
+  static override properties = {
+    message: { state: true },
+    result: { state: true },
+  };
   declare message: Snackbar['message'];
   declare result: string;
 
@@ -22,7 +29,15 @@ export class SnackbarExample extends Example {
 
   override render() {
     return html`
-      <krds-button id="snack-origin" variant="secondary" size="small" @click=${() => { this.message = saved; }}>신청 저장</krds-button>
+      <krds-button
+        id="snack-origin"
+        variant="secondary"
+        size="small"
+        @click=${() => {
+          this.message = saved;
+        }}
+        >신청 저장</krds-button
+      >
       <p role="status">${this.result}</p>
       <krds-snackbar
         .message=${this.message}
@@ -30,7 +45,9 @@ export class SnackbarExample extends Example {
         .durationMs=${null}
         .fallbackFocusId=${'snack-origin'}
         @action=${this.undo}
-        @dismiss=${() => { this.message = null; }}
+        @dismiss=${() => {
+          this.message = null;
+        }}
       ></krds-snackbar>
     `;
   }

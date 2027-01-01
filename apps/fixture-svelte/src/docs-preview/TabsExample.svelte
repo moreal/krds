@@ -1,4 +1,11 @@
 <script lang="ts">
-import Tabs from '@unofficial-krds/svelte/tabs';
+  import Tabs from '@unofficial-krds/svelte/tabs';
 </script>
-<Tabs label="안내" items={[{ value: 'overview', label: '개요', content: '개요 내용' }, { value: 'details', label: '상세', content: '상세 내용' }]} />
+
+<Tabs
+  label="안내"
+  items={[
+    { value: 'overview', label: '개요', content: '개요 내용' },
+    { value: 'details', label: '상세', content: '상세 내용' },
+  ]}
+/>

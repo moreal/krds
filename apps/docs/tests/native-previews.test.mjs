@@ -116,9 +116,11 @@ test('NativeDemo applies the shared clamp to the server height, each load and ev
  assert.match(source,/sameExample=example===sizedExample;setHeight\(value=>clampFrameHeight\(record,sameExample\?value:record\.minHeight\)\);sizedExample=example/,'a reset keeps the height on screen');
  assert.doesNotMatch(source,/overlay'\?640:240/);
 });
-import {excerptLabel} from '../src/demo-source-view.ts';
-test('excerpt label names the line span and symbol',()=>{
- assert.equal(excerptLabel({startLine:12,endLine:40},'TabsExample'),'발췌 · 줄 12–40 · TabsExample');
+import {joinedExcerpts} from '../src/demo-source-view.ts';
+test('excerpts read and copy as one piece of code',()=>{
+ const props={value:'const a=1;',lines:[[{t:'const a=1;'}]]},component={value:'use(a);',lines:[[{t:'use(a);'}]]};
+ assert.deepEqual(joinedExcerpts([props,component]),{value:'const a=1;\n\nuse(a);',lines:[...props.lines,[],...component.lines]});
+ assert.equal(joinedExcerpts([props,{value:'use(a);'}]).lines,undefined,'uncolored code is not shown in part');
 });
 import {demoFiles} from '../scripts/demo-files.mjs';
 import {createHash} from 'node:crypto';

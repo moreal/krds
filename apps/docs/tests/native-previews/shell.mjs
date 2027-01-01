@@ -79,7 +79,7 @@ export async function shellProof({ browser, browserName, origin, framework, regi
       const href = await page.locator('.native-demo-download a').getAttribute('href'); const bytes = await (await page.request.get(origin + href)).body();
       const shown = registry.find(r => r.framework === framework && r.componentId === component && r.exampleId === 'default');
       const example = shown?.sources?.find(s => s.downloadUrl === href);
-      assert.equal(code, expectedSourceDisplay(example ?? { excerpts: [] }, bytes)[0].text, 'displayed code equals the downloaded bytes or their first range');
+      assert.equal(code, expectedSourceDisplay(example, bytes).text, 'displayed code equals the downloaded bytes or their ranges');
       const settled = async () => { await page.waitForFunction(() => { const frame = document.querySelector('.native-demo iframe'); const inner = frame?.contentDocument?.documentElement; if (!frame || !inner) return false; const applied = parseFloat(frame.style.height); return applied >= Math.min(1200, inner.scrollHeight); }); };
       for (const width of [1440, 390, 320]) { await page.setViewportSize({ width, height: 1000 }); await page.evaluate(() => scrollTo(0, 0)); await settled(); await paintedScreenshot(page, resolve(dir, `${component}-${width}.png`)); assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)); const rect = await page.locator('.native-demo iframe').boundingBox(); assert.ok(rect.y < 1000, `preview visible ${component}/${width}: ${rect.y}`); }
       const text200 = async () => {
