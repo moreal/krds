@@ -17,7 +17,9 @@ export class DateInputExample extends Example {
         name="visit"
         .referenceDate=${'2024-02-15'}
         .value=${this.date}
-        @value-change=${(event: CustomEvent<{ value: string | null }>) => { this.date = event.detail.value; }}
+        @value-change=${(event: CustomEvent<{ value: string | null }>) => {
+          this.date = event.detail.value;
+        }}
       ></krds-date-input>
       <p role="status">입력한 날짜: ${this.date ?? '없음'}</p>
     `;

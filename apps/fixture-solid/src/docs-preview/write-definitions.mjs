@@ -18,10 +18,8 @@ const re = name => new RegExp(`^(?:export )?(?:const|function) ${name}\\b`, 'm')
 function declaration(text, name) {
   const match = re(name).exec(text);
   if (!match) throw new Error(`symbol not found: ${name}`);
-  const lineEnd = text.indexOf('\n', match.index);
-  const first = text.slice(match.index, lineEnd < 0 ? text.length : lineEnd);
-  let endChar = lineEnd < 0 ? text.length : lineEnd;
-  if (/\{\s*$/.test(first)) { const close = text.indexOf('\n}', endChar); if (close < 0) throw new Error(`unterminated: ${name}`); endChar = close + 2; }
+  const nextStatement = text.slice(match.index).search(/\n(?=[^\s)}\]])|\n\s*\n(?=\S)|\n*$/);
+  const endChar = match.index + nextStatement;
   return { start: byteOffset(text, match.index), end: byteOffset(text, endChar), text: text.slice(match.index, endChar) };
 }
 const declared = text => [...text.matchAll(/^(?:export )?(?:const|function) (\w+)/gm)].map(m => m[1]);

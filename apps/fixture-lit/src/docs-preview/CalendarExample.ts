@@ -16,7 +16,9 @@ export class CalendarExample extends Example {
         label="방문 날짜"
         .referenceDate=${'2024-02-15'}
         .value=${this.date}
-        @value-change=${(event: CustomEvent<{ value: string | null }>) => { this.date = event.detail.value; }}
+        @value-change=${(event: CustomEvent<{ value: string | null }>) => {
+          this.date = event.detail.value;
+        }}
       ></krds-calendar>
       <p role="status">선택한 날짜: ${this.date ?? '없음'}</p>
     `;

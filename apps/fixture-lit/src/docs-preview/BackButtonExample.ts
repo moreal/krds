@@ -12,7 +12,13 @@ export class BackButtonExample extends Example {
 
   override render() {
     return html`
-      <krds-back-button label="뒤로가기" .canGoBack=${true} @back-request=${() => { this.screen = '신청 안내'; }}></krds-back-button>
+      <krds-back-button
+        label="뒤로가기"
+        .canGoBack=${true}
+        @back-request=${() => {
+          this.screen = '신청 안내';
+        }}
+      ></krds-back-button>
       <p role="status">현재 화면: ${this.screen}</p>
     `;
   }

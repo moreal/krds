@@ -16,7 +16,9 @@ export class PaginationExample extends Example {
         .page=${this.page}
         .pageCount=${12}
         .hrefForPage=${(page: number) => `#local-results-${page}`}
-        @page-change=${(event: CustomEvent<{ page: number }>) => { this.page = event.detail.page; }}
+        @page-change=${(event: CustomEvent<{ page: number }>) => {
+          this.page = event.detail.page;
+        }}
       ></krds-pagination>
     `;
   }

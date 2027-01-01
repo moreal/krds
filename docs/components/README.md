@@ -1,9 +1,5 @@
 # 컴포넌트 목록 {#component-catalog}
 
-KRDS 웹 컴포넌트 54개입니다. 검색(Ctrl/Cmd+K)으로 영문 이름, 한국어 이름, 키보드 안내를 찾을 수 있습니다. 스플래시 화면(Splash screen)은 플랫폼 전용이라 제외합니다.
-
-컴포넌트 페이지마다 React, SolidJS, Svelte, Vue, Angular, Lit, Qwik 예제를 직접 실행하고 코드를 볼 수 있습니다. 접근성 처리는 컴포넌트에 들어 있으므로, 접근성 절에는 직접 챙겨야 할 일만 적습니다.
-
 | 컴포넌트 | 한국어 이름 | 가져오는 이름 |
 | --- | --- | --- |
 | [Masthead](./masthead) | 공식 배너 | `Masthead` |
@@ -60,3 +56,7 @@ KRDS 웹 컴포넌트 54개입니다. 검색(Ctrl/Cmd+K)으로 영문 이름, �
 | [Toast](./toast) | 토스트 | `Toast` |
 | [Snackbar](./snackbar) | 스낵바 | `Snackbar` |
 | [Tab bars](./tab-bar) | 탭바 | `TabBar` |
+
+KRDS 웹 컴포넌트 54개입니다. 검색으로 영문 이름, 한국어 이름, 키보드 안내를 찾을 수 있습니다. 스플래시 화면(Splash screen)은 플랫폼 전용이라 제외합니다.
+
+컴포넌트 페이지마다 React, SolidJS, Svelte, Vue, Angular, Lit, Qwik 예제를 직접 실행하고 코드를 볼 수 있습니다. 접근성 처리는 컴포넌트에 들어 있으므로, 접근성 절에는 직접 챙겨야 할 일만 적습니다.

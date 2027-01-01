@@ -5,8 +5,12 @@ import { Carousel } from '@unofficial-krds/angular/carousel';
   selector: 'docs-carousel-example',
   standalone: true,
   imports: [Carousel],
-  template: `
-    <krds-carousel [items]="items" [autoplay]="true" [intervalMs]="6000" (playingChange)="requests.set(requests() + 1)" />
+  template: ` <krds-carousel
+      [items]="items"
+      [autoplay]="true"
+      [intervalMs]="6000"
+      (playingChange)="requests.set(requests() + 1)"
+    />
     <p role="status">자동 재생 요청 {{ requests() }}회</p>`,
 })
 export class CarouselExample {

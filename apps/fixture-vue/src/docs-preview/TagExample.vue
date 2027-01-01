@@ -20,5 +20,10 @@ const ids = ref<readonly string[]>([]);
     :selected-ids="ids"
     @selection-change="ids = $event.ids"
   />
-  <p role="status">선택 지역: {{ regions.filter(({ id }) => ids.includes(id)).map(({ label }) => label).join(', ') || '없음' }}</p>
+  <p role="status">선택 지역: {{
+      regions
+        .filter(({ id }) => ids.includes(id))
+        .map(({ label }) => label)
+        .join(', ') || '없음'
+    }}</p>
 </template>

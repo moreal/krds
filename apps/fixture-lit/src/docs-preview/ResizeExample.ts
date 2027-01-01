@@ -14,9 +14,14 @@ export class ResizeExample extends Example {
     return html`
       <krds-resize
         .value=${this.value}
-        @value-change=${(event: CustomEvent<{ value: string }>) => { this.value = event.detail.value; }}
+        @value-change=${(event: CustomEvent<{ value: string }>) => {
+          this.value = event.detail.value;
+        }}
       ></krds-resize>
-      <section style="font-size: ${this.value}%">확대된 예제 내용과 <krds-button variant="secondary" size="small">작업</krds-button></section>
+      <section style="font-size: ${this.value}%">
+        확대된 예제 내용과
+        <krds-button variant="secondary" size="small">작업</krds-button>
+      </section>
     `;
   }
 }

@@ -5,8 +5,12 @@ import { Pagination } from '@unofficial-krds/angular/pagination';
   selector: 'docs-pagination-example',
   standalone: true,
   imports: [Pagination],
-  template: `
-    <krds-pagination [page]="page()" [pageCount]="12" [hrefForPage]="hrefForPage" (pageChange)="page.set($event.page)" />`,
+  template: ` <krds-pagination
+    [page]="page()"
+    [pageCount]="12"
+    [hrefForPage]="hrefForPage"
+    (pageChange)="page.set($event.page)"
+  />`,
 })
 export class PaginationExample {
   readonly page = signal(1);

@@ -14,9 +14,10 @@ try{for(const [name,engine]of [['chromium',chromium],['webkit',webkit]]){
  assert.ok(await page.locator('article [data-krds-component="link"]').count()>=3);assert.ok(await page.locator('article table tbody tr').count()>5);assert.ok(await page.locator('table code').count()>5);
  const ids=await page.locator('th[id]').evaluateAll(nodes=>nodes.map(n=>n.id));assert.equal(new Set(ids).size,ids.length);
  for(const href of await page.locator('article a[href]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href'))))assert.ok(href.startsWith('/krds/')||/^(https?:|mailto:|tel:|#)/.test(href),href);
- assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'narrow table stays in its scroll region');
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'narrow page has no sideways scroll');
+ assert.equal(await page.locator('.docs-table-wide').first().isVisible(),false);const stacked=page.locator('.docs-table-stacked').first();assert.ok(await stacked.evaluate(node=>node.scrollWidth<=node.clientWidth+1),'props read without sideways scroll');assert.match(await stacked.textContent(),/variant.*기본값/);
  // Reference and compiler-source documents can exceed WebKit's full-page bitmap limit.
- await page.locator('article table').first().scrollIntoViewIfNeeded();await page.screenshot({path:resolve(evidence,`${name}-table.png`)});
+ await stacked.scrollIntoViewIfNeeded();await page.screenshot({path:resolve(evidence,`${name}-table.png`)});
  await page.goto(origin+'/krds/getting-started/styling.html',{waitUntil:'networkidle'});await page.waitForFunction(()=>!document.querySelector('astro-island[ssr]'));
  assert.match(await page.locator('pre code').first().textContent(),/import/);assert.ok(await page.getByRole('button',{name:'코드 복사',exact:true}).first().isEnabled());
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'long source stays in pre scroll region');

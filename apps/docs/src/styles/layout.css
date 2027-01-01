@@ -67,6 +67,4 @@ body { font-family: 'Pretendard GOV', sans-serif; font-size: var(--krds-pc-font-
 .native-demo-source { margin-block-start: 1.6rem; min-inline-size: 0; }
 .native-demo-download { margin-block: .8rem 0; font-size: 1.4rem; }
 .native-demo-source .docs-code pre { max-block-size: 48rem; }
-.native-demo-excerpt { margin: .8rem 0 1.2rem; min-inline-size: 0; }
-.native-demo-excerpt > figcaption { margin-block-end: .4rem; font-size: 1.4rem; font-weight: 700; overflow-wrap: anywhere; }
 

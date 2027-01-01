@@ -3,7 +3,9 @@ import { Button, SkipLink } from '@unofficial-krds/vue';
 </script>
 
 <template>
-  <SkipLink :links="[{ id: 'main', label: '본문 바로가기', targetId: 'main-content' }]" />
+  <SkipLink
+    :links="[{ id: 'main', label: '본문 바로가기', targetId: 'main-content' }]"
+  />
   <p>본문 앞의 예제 안내</p>
   <section id="main-content" tabindex="-1">
     <h2>신청 본문</h2>

@@ -1,14 +1,13 @@
 import { NativeDemo, type NativeDemoRecord } from './NativeDemo';
 import { For } from 'solid-js';
 import { TextList } from '@unofficial-krds/solid/text-list';
-import { Table } from '@unofficial-krds/solid/table';
 import { HomeIntro } from './HomeIntro';
 import { DocCards } from './DocCards';
-import type { DocBlock, DocInline as Inline } from '../content';
+import { DocTable } from './DocTable';
+import type { DocBlock } from '../content';
 import { DocInline } from './DocInline';
 import { PropExamples } from './PropExamples';
 import { CodeBlock } from './CodeBlock';
-const text = (nodes: Inline[]): string => nodes.map(node=>'value' in node?node.value:node.type==='break'?' ':text(node.children)).join('');
 export function DocBlocks(props: { blocks: DocBlock[]; demos?: NativeDemoRecord[]; listDepth?: number }) {
  return <For each={props.blocks}>{block=>{
   switch(block.type){
@@ -27,11 +26,7 @@ export function DocBlocks(props: { blocks: DocBlock[]; demos?: NativeDemoRecord[
     const lookup=new Map(block.items.map(item=>[item.id,item.blocks]));
     return <TextList {...(block.ordered?{ordered:true as const,start:block.start}:{marker:(['dot','hollow','dash'] as const)[(props.listDepth??0)%3]})} items={items} renderItem={item=><DocBlocks blocks={lookup.get(item.id)!} listDepth={(props.listDepth??0)+1} />} />;
    }
-   case 'table': {
-    const columns=block.headers.map((header,index)=>({id:`column-${index}`,label:text(header),kind:'text' as const}));
-    const rows=block.rows.map((row,index)=>({id:`row-${index}`,cells:Object.fromEntries(row.map((cell,i)=>[`column-${i}`,text(cell)]))}));
-    return <div class="docs-table"><Table caption={block.caption} columns={columns} rows={rows} renderHeader={column=><div style={{'text-align':block.align[Number(column.id.slice(7))]??'start'}}><DocInline nodes={block.headers[Number(column.id.slice(7))]!} /></div>} renderCell={(row,column)=><div style={{'text-align':block.align[Number(column.id.slice(7))]??'start'}}><DocInline nodes={block.rows[Number(row.id.slice(4))]![Number(column.id.slice(7))]!} /></div>} /></div>;
-   }
+   case 'table': return <DocTable {...block} />;
    case 'home': return <HomeIntro />;
    case 'cards': return <DocCards label={block.label} filterLabel={block.filterLabel} items={block.items} />;
   }

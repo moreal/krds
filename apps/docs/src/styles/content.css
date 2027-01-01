@@ -3,36 +3,21 @@
 .docs-article p { margin-block: 1em; }
 .docs-article code { overflow-wrap: anywhere; }
 .docs-code, .docs-table { max-inline-size: 100%; min-inline-size: 0; margin-block: var(--krds-gap-7); }
-.docs-code-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--krds-gap-3); }
+.docs-code { overflow: hidden; border-radius: var(--krds-radius-medium3); background: var(--krds-light-color-surface-gray-subtler); }
+.docs-code-actions { display: flex; align-items: center; justify-content: end; flex-wrap: wrap; gap: var(--krds-gap-3); min-block-size: 5.2rem; padding: var(--krds-padding-3) var(--krds-padding-4) var(--krds-padding-3) var(--krds-padding-6); border-block-end: var(--krds-number-1) solid var(--krds-light-color-border-gray-light); }
 .docs-code-actions [data-krds-component="button"] { word-break: keep-all; overflow-wrap: normal; }
-.docs-code pre {
- --docs-code-surface: var(--krds-light-color-surface-gray-subtler);
- --docs-code-shadow: rgb(0 0 0 / .22);
- --docs-code-left-cover-scrolling-with-content: linear-gradient(to right, var(--docs-code-surface) 2.4rem, transparent) left / 4.8rem 100% no-repeat local;
- --docs-code-right-cover-scrolling-with-content: linear-gradient(to left, var(--docs-code-surface) 2.4rem, transparent) right / 4.8rem 100% no-repeat local;
- --docs-code-left-shadow-fixed-at-edge: linear-gradient(to right, var(--docs-code-shadow), transparent) left / 1.6rem 100% no-repeat scroll;
- --docs-code-right-shadow-fixed-at-edge: linear-gradient(to left, var(--docs-code-shadow), transparent) right / 1.6rem 100% no-repeat scroll;
- max-inline-size: 100%; overflow: auto; overscroll-behavior-inline: contain; padding: var(--krds-padding-6);
- background: var(--docs-code-left-cover-scrolling-with-content), var(--docs-code-right-cover-scrolling-with-content), var(--docs-code-left-shadow-fixed-at-edge), var(--docs-code-right-shadow-fixed-at-edge), var(--docs-code-surface);
- scrollbar-width: thin; scrollbar-color: var(--krds-light-color-border-gray) transparent;
-}
-.docs-code pre:focus-visible { outline: var(--krds-number-2) solid var(--krds-light-color-border-primary); outline-offset: var(--krds-number-1); }
+.docs-code-title { margin-inline-end: auto; font-weight: 700; }
+.docs-code-actions [role="status"]:not(:empty) { order: 1; flex-basis: 100%; }
+.docs-code pre { margin: 0; padding: var(--krds-padding-5) 0; overflow: auto; font-size: var(--krds-pc-font-size-body-small); }
+.docs-code pre:focus-visible { outline: var(--krds-number-2) solid var(--krds-light-color-border-primary); outline-offset: calc(-1 * var(--krds-number-2)); }
+.docs-code pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.docs-code-line { --docs-code-hang: min((var(--docs-code-indent) + 2) * 1ch, 30%); display: block; min-block-size: 1lh; padding-inline: calc(var(--krds-padding-6) + var(--docs-code-hang)) var(--krds-padding-4); text-indent: calc(-1 * var(--docs-code-hang)); }
+.docs-code-plain { display: block; padding-inline: var(--krds-padding-6) var(--krds-padding-4); }
+mark.docs-code-line { color: inherit; background: var(--krds-light-color-surface-primary-subtler); box-shadow: inset var(--krds-number-4) 0 0 var(--krds-light-color-border-primary); }
 @media (forced-colors: active) {
- .docs-code pre { background: Canvas; border-inline: var(--krds-number-3) solid CanvasText; scrollbar-color: auto; }
- @supports (animation-timeline: scroll()) {
-  /* Separate selectors: the CSS minifier would otherwise fold animation-timeline
-   * into the animation shorthand, which browsers reject. */
-  .docs-code pre { animation: docs-code-edges linear both; }
-  .docs-code > pre { animation-timeline: scroll(self inline); }
- }
+ .docs-code { border: var(--krds-number-1) solid CanvasText; }
+ mark.docs-code-line { color: CanvasText; background: Canvas; border-inline-start: var(--krds-number-4) solid Highlight; }
 }
-/* Width, not color: forced colors overrides author border colors. */
-@keyframes docs-code-edges {
- 0% { border-inline-start-width: 0; }
- 1%, 99% { border-inline-start-width: var(--krds-number-3); border-inline-end-width: var(--krds-number-3); }
- 100% { border-inline-end-width: 0; }
-}
-.docs-code pre code { overflow-wrap: normal; white-space: pre; }
 .docs-code pre {
  --docs-code-foreground: var(--krds-light-color-text-basic);
  --docs-code-token-keyword: var(--krds-light-color-text-primary);

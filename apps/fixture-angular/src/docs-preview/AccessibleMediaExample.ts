@@ -5,10 +5,19 @@ import { AccessibleMedia } from '@unofficial-krds/angular/accessible-media';
   selector: 'docs-accessible-media-example',
   standalone: true,
   imports: [AccessibleMedia],
-  template: `
-    <krds-accessible-media title="로컬 예제 미디어" [media]="media" [transcript]="transcript" />`,
+  template: ` <krds-accessible-media
+    title="로컬 예제 미디어"
+    [media]="media"
+    [transcript]="transcript"
+  />`,
 })
 export class AccessibleMediaExample {
-  readonly media = { kind: 'audio' as const, src: '/krds/previews/angular/local-assets/specimen-audio.wav', type: 'audio/wav' };
-  readonly transcript = { content: '약 1초 동안 일정한 높이의 예제 신호음이 들립니다.' };
+  readonly media = {
+    kind: 'audio' as const,
+    src: '/krds/previews/angular/local-assets/specimen-audio.wav',
+    type: 'audio/wav',
+  };
+  readonly transcript = {
+    content: '약 1초 동안 일정한 높이의 예제 신호음이 들립니다.',
+  };
 }

@@ -15,15 +15,27 @@ export class LanguageSwitcherExample extends Example {
       <krds-language-switcher
         .currentLocale=${this.pageLocale}
         .options=${[
-          { locale: 'ko', nativeLabel: '한국어', translatedLabel: '한국어', href: '#local-ko' },
-          { locale: 'en', nativeLabel: 'English', translatedLabel: '영어', href: '#local-en' },
+          {
+            locale: 'ko',
+            nativeLabel: '한국어',
+            translatedLabel: '한국어',
+            href: '#local-ko',
+          },
+          {
+            locale: 'en',
+            nativeLabel: 'English',
+            translatedLabel: '영어',
+            href: '#local-en',
+          },
         ]}
         @locale-request=${(event: CustomEvent<{ locale: string }>) => {
           event.preventDefault();
           this.pageLocale = event.detail.locale;
         }}
       ></krds-language-switcher>
-      <p lang=${this.pageLocale}>${this.pageLocale === 'ko' ? '한국어 예제' : 'English example'}</p>
+      <p lang=${this.pageLocale}>
+        ${this.pageLocale === 'ko' ? '한국어 예제' : 'English example'}
+      </p>
     `;
   }
 }

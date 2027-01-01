@@ -5,6 +5,14 @@ import FormExample from './FormExample.vue';
 
 <template>
   <FormExample>
-    <QuantityToggle label="신청 수량" name="quantity" unit="개" :min="0" :max="10" :step="1" :default-value="2" />
+    <QuantityToggle
+      label="신청 수량"
+      name="quantity"
+      unit="개"
+      :min="0"
+      :max="10"
+      :step="1"
+      :default-value="2"
+    />
   </FormExample>
 </template>

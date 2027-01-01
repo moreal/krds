@@ -9,7 +9,10 @@ import FormExample from './FormExample.vue';
       label="지역"
       name="region"
       default-value="seoul"
-      :options="[{ value: 'seoul', label: '서울' }, { value: 'busan', label: '부산' }]"
+      :options="[
+        { value: 'seoul', label: '서울' },
+        { value: 'busan', label: '부산' },
+      ]"
     />
   </FormExample>
 </template>

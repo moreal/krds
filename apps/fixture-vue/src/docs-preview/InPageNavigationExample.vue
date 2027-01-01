@@ -10,7 +10,10 @@ const activeId = ref('overview');
     <InPageNavigation
       title="이 페이지의 구성"
       narrow-mode="inline"
-      :sections="[{ id: 'overview', label: '신청 개요' }, { id: 'requirements', label: '신청 조건' }]"
+      :sections="[
+        { id: 'overview', label: '신청 개요' },
+        { id: 'requirements', label: '신청 조건' },
+      ]"
       :active-id="activeId"
       @active-change="activeId = $event.id"
     />

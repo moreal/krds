@@ -13,7 +13,10 @@ export class FooterExample extends Example {
         .copyrightText=${'Independent local specimen'}
         .institution=${{
           institutionName: '독립 예제 운영기관',
-          logo: { src: '/krds/previews/lit/local-assets/specimen-logo.svg', alt: '독립 예제 운영기관' },
+          logo: {
+            src: '/krds/previews/lit/local-assets/specimen-logo.svg',
+            alt: '독립 예제 운영기관',
+          },
           relationshipText: '독립 운영기관이 운영하는 예제 서비스입니다.',
         }}
       ></krds-footer>
