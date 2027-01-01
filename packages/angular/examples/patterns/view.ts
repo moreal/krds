@@ -9,7 +9,7 @@ export interface ConsentView extends Common {patternId:'consent-confirmation';re
 export interface LayoutView extends Common {patternId:'service-layout';currentId:Destination;expandedIds:string[];mobileOpen:boolean}
 export type PatternView = FormView|SearchView|ConsentView|LayoutView;
 export type Interaction = {type:'field';field:Field;value:string}|{type:'error-link';field:Field}|{type:'submit'|'retry'|'reset'|'search'|'review'|'confirm'|'close'}|{type:'query';value:string}|{type:'filter';category:Category}|{type:'sort';sort:SearchSort}|{type:'page';page:number}|{type:'consent';field:'requiredChoice'|'optionalChoice';value:boolean}|{type:'expand';id:'examples'|'help';expanded:boolean}|{type:'mobile';open:boolean}|{type:'navigate';id:Destination};
-export interface NavigationEntry {id:string;label:string;href?:string;children?:readonly NavigationEntry[]}
+export interface NavigationEntry {id:string;label:string;children:readonly {id:string;label:string;href:string}[]}
 export interface PatternContent {
  identity:{name:string;notice:string;dataNotice:string;copyrightText:string};
  formCategories:readonly {value:string;label:string}[];

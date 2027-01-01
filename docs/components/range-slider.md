@@ -34,11 +34,10 @@ title: 'Range slider'
 | `value` | `number` | — | 현재 값을 직접 제어합니다. `onValueChange`에서 받은 값으로 갱신해야 합니다. |
 | `defaultValue` | `number` | `min` 값 | 직접 제어하지 않을 때 처음 값입니다. |
 | `onValueChange` | `(detail: ValueChangeDetails<number>) => void` | — | 드래그, 트랙 클릭, 키보드로 값이 바뀔 때마다 `{value}`를 받아 불립니다. 드래그하는 동안에는 값이 바뀔 때마다 여러 번 불리고, 손을 뗄 때 따로 불리지는 않습니다. |
+| `disabled` | `boolean` | `false` | `true`이면 조작할 수 없고 폼 제출 값에서도 빠집니다. |
 | `id` | `string` | 자동 생성 | 슬라이더 입력의 `id`입니다. 주지 않으면 자동으로 만들어 레이블과 연결합니다. |
 | `name` | `string` | — | 폼을 제출할 때 쓰는 이름입니다. |
 | `label` **필수** | `string` | — | 어떤 값을 고르는지 알려 주는 레이블입니다. 항상 화면에 보입니다. |
-| `disabled` | `boolean` | `false` | `true`이면 조작할 수 없고 폼 제출 값에서도 빠집니다. |
-| `required` | `boolean` | `false` | 반드시 값을 골라야 하는 항목임을 나타냅니다. |
 | `invalid` | `boolean` | `false` | 입력값에 오류가 있는 상태로 표시합니다. 오류 내용은 `errorId`가 가리키는 문구로 알려 줍니다. |
 | `helpId` | `string` | — | 도움말 문구 요소의 `id`입니다. 화면 낭독기가 컨트롤과 함께 읽도록 설명으로 연결합니다. |
 | `errorId` | `string` | — | 오류 문구 요소의 `id`입니다. `invalid`일 때 설명으로 연결합니다. |
@@ -50,8 +49,29 @@ title: 'Range slider'
 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 
 ```ts
+export type ControlledValue<T> = {
+    value?: T;
+    defaultValue?: never;
+    onValueChange: (detail: ValueChangeDetails<T>) => void;
+} | {
+    value?: never;
+    defaultValue?: T;
+    onValueChange?: (detail: ValueChangeDetails<T>) => void;
+};
+
 export interface ValueChangeDetails<T> {
     value: T;
+}
+
+export interface FieldContract {
+    id?: string;
+    name?: string;
+    label: string;
+    disabled?: boolean;
+    required?: boolean;
+    invalid?: boolean;
+    helpId?: string;
+    errorId?: string;
 }
 ```
 

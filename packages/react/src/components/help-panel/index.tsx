@@ -2,8 +2,7 @@ import { useId, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react
 import type { HelpPanelContract } from '@unofficial-krds/contracts';
 import { part, useValue, focusSafe } from '../../catalog-utils.js';
 import { NativeLayer, useNarrow } from '../../native-layer.js';
-export type HelpPanelProps = HelpPanelContract & {
-    tutorialContent?: ReactNode;
+export type HelpPanelProps = HelpPanelContract & ({ mode?: 'help'; tutorialContent?: ReactNode } | { mode: 'help' | 'tutorial'; tutorialContent: NonNullable<ReactNode> }) & {
     onModeRequest?: (mode: 'help' | 'tutorial') => void;
     delegateRestoration?: boolean;
     showOpener?:boolean; showTopicTriggers?:boolean;

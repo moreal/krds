@@ -4,9 +4,9 @@ import { controlContract } from '../control';
 import { useKrds } from '../context';
 import { enter, leave, top, focusables, usable, restore, type ModalEntry } from './stack';
 const p = withDefaults(defineProps<(
-    | { open?: boolean; modelValue?: never; defaultOpen?: never; }
-    | { open?: never; modelValue?: boolean; defaultOpen?: never; }
-    | { open?: never; modelValue?: never; defaultOpen?: boolean; }
+    | { open?: boolean; modelValue?: never; defaultOpen?: never; onOpenChange: (detail: { open: boolean }) => void; }
+    | { open?: never; modelValue?: boolean; defaultOpen?: never; onOpenChange?: (detail: { open: boolean }) => void; }
+    | { open?: never; modelValue?: never; defaultOpen?: boolean; onOpenChange?: (detail: { open: boolean }) => void; }
 ) & {
     title?: string;
     description?: string;

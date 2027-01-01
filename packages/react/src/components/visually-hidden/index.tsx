@@ -1,8 +1,8 @@
-import type { VisuallyHiddenContract } from '@unofficial-krds/contracts';
+import type { HiddenText, VisuallyHiddenContract } from '@unofficial-krds/contracts';
 import { type CSSProperties, type ReactElement, type ReactNode, cloneElement, isValidElement } from 'react';
 import { part } from '../../catalog-utils.js';
 export type VisuallyHiddenProps = VisuallyHiddenContract & (
-    | { variant?: 'text' | 'aria-association'; children?: ReactNode; surrogate?: never }
+    | { variant?: 'text' | 'aria-association'; surrogate?: never } & HiddenText<NonNullable<ReactNode>>
     | { variant: 'interactive-overlay'; children: ReactElement; surrogate?: ReactNode }
 );
 const clipping: CSSProperties = { position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap', borderWidth: 0 };

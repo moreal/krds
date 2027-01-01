@@ -1,14 +1,11 @@
 import type { ReactNode } from 'react';
 import { highlightSegments, metadataLabels, type StructuredListContract } from '@unofficial-krds/contracts';
 import { part } from '../../catalog-utils.js';
-export interface StructuredListProps extends StructuredListContract {
+export type StructuredListProps = StructuredListContract & {
     title?: string;
-    onToolbarAction?: (detail: {
-        id: string;
-    }) => void;
     itemActions?: Readonly<Record<string, ReactNode>>;
     pagination?: ReactNode;
-}
+};
 export function StructuredList({ items, variant = 'list', toolbar, selection, sort, highlightTerms, title, onToolbarAction, itemActions, pagination }: StructuredListProps) {
     const marked = (text: string) => highlightSegments(text, highlightTerms).map((segment, i) => segment.match ? <mark {...part('structured-list', 'mark')} key={i}>{segment.text}</mark> : segment.text);
     type Item = StructuredListProps['items'][number];

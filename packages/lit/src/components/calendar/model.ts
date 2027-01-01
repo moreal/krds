@@ -1,5 +1,5 @@
 import { isCommittableDate, parseIsoDate } from '@unofficial-krds/contracts';
-import type { DateDraft, DateRangeDraft, DateRangeValue } from '@unofficial-krds/contracts';
+import type { DateDraft, DateRangeDraft, DateRangeValue, MonthNames, WeekdayNames } from '@unofficial-krds/contracts';
 export type DateValue = string | null | DateRangeValue;
 export function empty(mode: string): DateValue { return mode === 'range' ? { start: null, end: null } : null; }
 export function equal(a: DateDraft, b: DateDraft) { return JSON.stringify(a) === JSON.stringify(b); }
@@ -27,8 +27,8 @@ export function validateValue(value: DateDraft, mode: string, min?: string, max?
             throw new RangeError('Reversed range');
     }
 }
-export const weekdays = { 'ko-KR': ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'], 'en-US': ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
-export const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export const weekdays: Record<'ko-KR' | 'en-US', WeekdayNames> = { 'ko-KR': ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'], 'en-US': ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
+export const months: MonthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export interface CalendarTranslations {
     previousMonth: string;
     nextMonth: string;
@@ -48,8 +48,8 @@ export interface CalendarTranslations {
     monthLabel: string;
     startLabel: string;
     endLabel: string;
-    weekdayNames: readonly string[];
-    monthNames: readonly string[];
+    weekdayNames: WeekdayNames;
+    monthNames: MonthNames;
 }
 export function translations(locale: 'ko-KR' | 'en-US', override: Partial<CalendarTranslations> = {}): CalendarTranslations {
     if (!['ko-KR', 'en-US'].includes(locale))

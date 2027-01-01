@@ -44,7 +44,7 @@ test('FileUpload groups a single file record in a paragraph and multiple records
 });
 
 test('TutorialPanel inner controls carry shared tab/start/step parts', () => {
-    const host = mount(() => <K.TutorialPanel tasks={tasks} activeTaskId="apply" activeStepId="two" defaultRunning={false} defaultOpen={true} defaultActivePanel="tutorial" startActionId="tutorial-start"/>);
+    const host = mount(() => <K.TutorialPanel tasks={tasks} activeTaskId="apply" activeStepId="two" defaultRunning={false} defaultOpen={true} defaultActivePanel="tutorial" startActionId="tutorial-start" onTaskChange={() => {}} onStepChange={() => {}}/>);
     const part = (name: string) => [...document.querySelectorAll<HTMLElement>(`[data-krds-component="tutorial-panel"][data-krds-part="${name}"]`)];
     const tabs = part('tab');
     expect(tabs.map(tab => [tab.getAttribute('role'), tab.getAttribute('data-krds-state')])).toEqual([['tab', ''], ['tab', 'selected']]);
@@ -74,7 +74,7 @@ test('TutorialPanel overview lists every task without back; the task view replac
 });
 
 test('TutorialPanel stays on the overview while a task is selected without a step', () => {
-    mount(() => <K.TutorialPanel tasks={multiTasks} activeTaskId="apply" activeStepId={null} defaultRunning={false} defaultOpen={true} defaultActivePanel="tutorial" startActionId="task-start"/>);
+    mount(() => <K.TutorialPanel tasks={multiTasks} activeTaskId="apply" activeStepId={null} defaultRunning={false} defaultOpen={true} defaultActivePanel="tutorial" startActionId="task-start" onTaskChange={() => {}} onStepChange={() => {}}/>);
     expect(listedTasks()).toEqual(['예제 신청하기', '신청 내역 확인']);
     expect(tutorialPart('back')).toEqual([]);
 });

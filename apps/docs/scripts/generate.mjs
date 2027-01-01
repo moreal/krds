@@ -95,7 +95,7 @@ const semanticContract = name => {
 };
 const typeAcrossVariants = types => {
   const distinct = [...new Set(types)].join(' | ').replace(/^(true \| false|false \| true)$/, 'boolean').split(' | ');
-  const subsumed = type => (type === "''" && distinct.includes('string')) || (['true', 'false'].includes(type) && distinct.includes('boolean'));
+  const subsumed = type => (/^['`]/.test(type) && distinct.includes('string')) || (['true', 'false'].includes(type) && distinct.includes('boolean'));
   return distinct.filter(type => !subsumed(type)).join(' | ');
 };
 const mergeUnionVariants = variants => {
@@ -125,6 +125,11 @@ const semanticProperties = name => {
       if (ts.isIntersectionTypeNode(type)) return intersect(type.types.map(ofType));
       if (ts.isUnionTypeNode(type)) return mergeUnionVariants(type.types.map(ofType));
       if (ts.isTypeLiteralNode(type)) return ofMembers(type.members);
+      if (ts.isTypeReferenceNode(type) && type.typeName.getText(file) === 'Omit') {
+        const [source, keys] = type.typeArguments;
+        const omitted = (ts.isUnionTypeNode(keys) ? keys.types : [keys]).map(key => key.literal.text);
+        return new Map([...ofType(source)].filter(([name]) => !omitted.includes(name)));
+      }
       if (ts.isTypeReferenceNode(type)) return ofBase(type.typeName.getText(file), type.typeArguments);
       throw new Error(`${key}: unsupported contract type ${type.getText(file)}`);
     };

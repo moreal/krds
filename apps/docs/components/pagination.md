@@ -34,11 +34,11 @@ title: 'Pagination'
 | --- | --- | --- | --- |
 | `page` | `number` | — | 현재 페이지를 직접 제어합니다. 1부터 시작합니다. |
 | `defaultPage` | `number` | `1` | 직접 제어하지 않을 때 처음 페이지입니다. |
-| `pageCount` **필수** | `number` | — | 전체 페이지 수입니다. |
-| `hrefForPage` **필수** | `(page: number) => string` | — | 페이지 번호를 받아 그 페이지의 주소를 돌려줍니다. 번호와 이전·다음 링크의 `href`로 쓰입니다. |
-| `onPageChange` | `(detail: {page: number}) => void` | — | 사용자가 번호, 이전·다음, 이동 버튼으로 다른 페이지를 요청하면 `{page}`를 받아 불립니다. `page`를 바깥에서 바꾸는 것으로는 불리지 않습니다. 넘기지 않으면 번호 링크는 `hrefForPage`가 돌려준 주소로 이동합니다. |
 | `variant` | `'number-links' \| 'direct-page' \| 'load-more'` | `"number-links"` | `number-links`는 번호 링크 목록, `direct-page`는 번호 링크 목록에 더해 페이지 번호 입력란과 이동 버튼, `load-more`는 더 보기 버튼을 보여 줍니다. |
-| `loadMore` | `{shown: number; total: number; pending: boolean; firstNewItemId?: string; onLoadMore: () => void}` | — | `load-more`에서 쓰는 설정입니다. `shown`과 `total`은 표시된 항목 수와 전체 항목 수, `pending`은 불러오는 중인지, `onLoadMore`는 버튼을 눌렀을 때 불리는 콜백, `firstNewItemId`는 새로 추가된 첫 항목의 `id`입니다. 데이터를 불러오고 이 값들을 갱신하는 일은 직접 처리합니다. |
+| `loadMore` | `{shown: number; total: number; pending: boolean; firstNewItemId?: string; onLoadMore: () => void}` | — | `load-more`에서 쓰는 필수 설정입니다. `shown`과 `total`은 표시된 항목 수와 전체 항목 수, `pending`은 불러오는 중인지, `onLoadMore`는 버튼을 눌렀을 때 불리는 콜백, `firstNewItemId`는 새로 추가된 첫 항목의 `id`입니다. 데이터를 불러오고 이 값들을 갱신하는 일은 직접 처리합니다. |
+| `pageCount` | `number` | — | 전체 페이지 수입니다. `load-more`에서는 받지 않습니다. |
+| `hrefForPage` | `(page: number) => string` | — | 페이지 번호를 받아 그 페이지의 주소를 돌려줍니다. 번호와 이전·다음 링크의 `href`로 쓰입니다. `load-more`에서는 받지 않습니다. |
+| `onPageChange` | `(detail: {page: number}) => void` | — | 사용자가 번호, 이전·다음, 이동 버튼으로 다른 페이지를 요청하면 `{page}`를 받아 불립니다. `page`를 바깥에서 바꾸는 것으로는 불리지 않습니다. 넘기지 않으면 번호 링크는 `hrefForPage`가 돌려준 주소로 이동합니다. |
 
 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
 

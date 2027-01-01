@@ -1,10 +1,10 @@
 import { untrack } from 'solid-js';
 import type { JSX } from '@solidjs/web';
-import type { VisuallyHiddenContract } from '@unofficial-krds/contracts';
+import type { HiddenText, VisuallyHiddenContract } from '@unofficial-krds/contracts';
 import { owned } from '../../internal/catalog';
-export type VisuallyHiddenProps=VisuallyHiddenContract&{children?:JSX.Element}&(
- |{variant?:'text'|'aria-association';surrogate?:never;control?:never}
- |{variant:'interactive-overlay';surrogate?:JSX.Element;control:(attributes:JSX.InputHTMLAttributes<HTMLInputElement>)=>JSX.Element}
+export type VisuallyHiddenProps=VisuallyHiddenContract&(
+ |{variant?:'text'|'aria-association';surrogate?:never;control?:never}&HiddenText<JSX.Element>
+ |{variant:'interactive-overlay';children?:JSX.Element;surrogate?:JSX.Element;control:(attributes:JSX.InputHTMLAttributes<HTMLInputElement>)=>JSX.Element}
 );
 export function VisuallyHidden(props:VisuallyHiddenProps){
  untrack(()=>{if(props.variant==='interactive-overlay'&&!props.control)throw new TypeError('Interactive overlay requires an actual native input render slot');});

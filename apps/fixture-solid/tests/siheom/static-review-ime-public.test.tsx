@@ -89,7 +89,7 @@ function invalid(view: () => JSX.Element) {
 }
 
 test('QuantityToggle rejects nonfinite or misaligned committed values and names each quantity', () => {
-  invalid(() => <K.QuantityToggle label="신청 수량" min={0} max={10} step={1} value={0.5}/>);
+  invalid(() => <K.QuantityToggle label="신청 수량" min={0} max={10} step={1} defaultValue={0.5}/>);
   invalid(() => <K.QuantityToggle label="신청 수량" min={0} max={10} step={NaN}/>);
   const { host } = mount(() => <K.QuantityToggle label="참석 인원" min={0} max={10} step={1}/>);
   for (const control of host.querySelectorAll('button')) expect(control.getAttribute('aria-label')).toContain('참석 인원');
@@ -98,7 +98,7 @@ test('QuantityToggle rejects nonfinite or misaligned committed values and names 
 test('RangeSlider rejects invalid finite bounds, step and contradictory committed values', () => {
   invalid(() => <K.RangeSlider label="비율" min={NaN} max={100}/>);
   invalid(() => <K.RangeSlider label="비율" min={0} max={100} step={Infinity}/>);
-  invalid(() => <K.RangeSlider label="비율" min={0} max={100} value={150}/>);
+  invalid(() => <K.RangeSlider label="비율" min={0} max={100} defaultValue={150}/>);
 });
 
 test('StructuredList reset keeps controlled native selection and cancellation emits no request', async () => {

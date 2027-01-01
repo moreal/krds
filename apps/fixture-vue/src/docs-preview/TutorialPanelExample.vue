@@ -6,6 +6,7 @@ const targets: Record<string, { id: string; label: string }> = {
   one: { id: 'applicant-name', label: '신청인 이름' },
   two: { id: 'save-application', label: '신청 저장' },
 };
+const task = ref<string | null>('apply');
 const step = ref<string | null>(null);
 
 function move(id: string | null) {
@@ -55,12 +56,19 @@ function move(id: string | null) {
         ],
       },
     ]"
-    active-task-id="apply"
+    :active-task-id="task"
     :active-step-id="step"
     :running="step !== null"
     start-action-id="tutorial-start"
     fallback-focus-id="tutorial-fallback"
-    @start="move($event.stepId)"
+    @start="
+      task = $event.taskId;
+      move($event.stepId);
+    "
+    @task-change="
+      task = $event.id;
+      step = null;
+    "
     @step-change="move($event.id)"
     @stop="step = null"
   />

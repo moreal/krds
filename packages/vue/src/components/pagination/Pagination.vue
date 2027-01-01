@@ -17,7 +17,7 @@ let media: MediaQueryList | undefined;
 function responsive() { narrow.value = media?.matches ?? false; }
 onMounted(() => { media = matchMedia('(max-width: 767px)'); responsive(); media.addEventListener('change', responsive); });
 onUnmounted(() => media?.removeEventListener('change', responsive));
-const pages = computed(() => pageWindow(p.pageCount, state.value.value, narrow.value));
+const pages = computed(() => pageWindow(p.pageCount ?? 1, state.value.value, narrow.value));
 useNativeReset(input, () => { draft.value = String(state.value.value); invalid.value = false; }, () => {
     if (input.value)
         input.value.value = draft.value;
@@ -38,7 +38,7 @@ function enter(event: KeyboardEvent) {
 watch(state.value, value => { draft.value = String(value); invalid.value = false; });
 function go() {
     const page = Number(draft.value);
-    if (!/^\d+$/.test(draft.value) || !Number.isInteger(page) || page < 1 || page > p.pageCount) {
+    if (!/^\d+$/.test(draft.value) || !Number.isInteger(page) || page < 1 || page > (p.pageCount ?? 1)) {
         invalid.value = true;
         return;
     }

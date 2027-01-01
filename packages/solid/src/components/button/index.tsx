@@ -1,13 +1,13 @@
 import { children, omit, untrack } from 'solid-js';
 import { isServer, type JSX } from '@solidjs/web';
+import type { ActionName } from '@unofficial-krds/contracts';
 import { validateConfiguration } from '../../internal/catalog';
 
-export interface ButtonProps extends JSX.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'tertiary' | 'text' | 'icon';
+export type ButtonProps = JSX.ButtonHTMLAttributes<HTMLButtonElement> & ActionName<JSX.Element> & {
   size?: 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge';
   /** Decorative content after the action label; excluded from the accessible name. */
   icon?: JSX.Element;
-}
+};
 
 export function Button(props: ButtonProps): JSX.Element {
   const native = omit(props, 'children', 'icon', 'variant', 'size', 'type', 'disabled');

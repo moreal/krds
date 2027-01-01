@@ -10,7 +10,7 @@ function navigationIcon(name: string) {
 }
 export class TabBar extends KrdsElement {
     static override properties = { items: { attribute: false }, currentId: { type: String, attribute: 'current-id' }, menuAction: { attribute: false } };
-    declare items: TabBarContract['items'];
+    declare items: TabBarContract['items'] | readonly [];
     declare currentId: string;
     declare menuAction: TabBarContract['menuAction'];
     constructor() { super(); this.items = []; this.currentId = ''; }

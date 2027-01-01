@@ -34,21 +34,38 @@ title: 'Textarea'
 | `value` | `string` | — | 입력 값입니다. 지정하면 값을 직접 관리하는 제어 방식이 됩니다. |
 | `defaultValue` | `string` | `""` | 처음 표시할 값입니다. 처음 한 번만 읽으며, 폼을 초기화하면 이 값으로 돌아갑니다. |
 | `onValueChange` | `(detail: ValueChangeDetails<string>) => void` | — | 사용자가 값을 바꿀 때 불리며 새 값을 `value`로 받습니다. 한글을 조합하는 도중의 텍스트는 덮어쓰거나 자르지 않습니다. |
+| `disabled` | `boolean` | `false` | 입력을 비활성화합니다. 초점을 받지 않고 폼 제출에서도 빠집니다. |
+| `readOnly` | `boolean` | `false` | 값을 읽기 전용으로 만듭니다. 초점은 받을 수 있고 폼 제출에도 포함됩니다. |
 | `id` | `string` | 자동 생성 | `textarea` 요소의 `id`입니다. 레이블이 이 `id`로 연결되며, 생략하면 자동으로 만듭니다. |
 | `name` | `string` | — | 폼을 제출할 때 쓰는 필드 이름입니다. |
 | `label` **필수** | `string` | — | 입력 영역 위에 항상 보이는 레이블입니다. 무엇을 입력해야 하는지 알려 줍니다. |
-| `disabled` | `boolean` | `false` | 입력을 비활성화합니다. 초점을 받지 않고 폼 제출에서도 빠집니다. |
 | `required` | `boolean` | `false` | 필수 입력임을 보조 기술에 알리고 브라우저의 필수 값 검사를 적용합니다. |
 | `invalid` | `boolean` | `false` | 오류 상태로 표시하고 `aria-invalid`로 알립니다. 이때 `errorId`의 메시지가 설명으로 연결됩니다. |
 | `helpId` | `string` | — | 도움말 요소의 `id`입니다. 입력 영역의 설명으로 연결되어 화면 낭독기가 함께 읽습니다. |
 | `errorId` | `string` | — | 오류 메시지 요소의 `id`입니다. `invalid`일 때 입력 영역의 설명으로 연결됩니다. |
 | `rows` | `number` | `5` | 처음 보이는 줄 수입니다. 입력 영역의 기본 높이를 정합니다. |
-| `readOnly` | `boolean` | `false` | 값을 읽기 전용으로 만듭니다. 초점은 받을 수 있고 폼 제출에도 포함됩니다. |
 | `maxLength` | `number` | — | 입력할 수 있는 최대 글자 수입니다. 지정하면 현재 글자 수 옆에 최대 글자 수를 함께 표시합니다. UTF-16 코드 유닛으로 세므로 이모지 등은 눈에 보이는 글자 수와 다를 수 있습니다. |
 
 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
 
 ```ts
+export type ControlledField<T> = ControlledValue<T> | {
+    value: T;
+    defaultValue?: never;
+    onValueChange?: (detail: ValueChangeDetails<T>) => void;
+    disabled: true;
+};
+
+export type ControlledValue<T> = {
+    value?: T;
+    defaultValue?: never;
+    onValueChange: (detail: ValueChangeDetails<T>) => void;
+} | {
+    value?: never;
+    defaultValue?: T;
+    onValueChange?: (detail: ValueChangeDetails<T>) => void;
+};
+
 export interface ValueChangeDetails<T> {
     value: T;
 }

@@ -1,5 +1,5 @@
 import { isCommittableDate, parseIsoDate } from '@unofficial-krds/contracts';
-import type { DateDraft, DateRangeValue, DateSelection, ValueChangeDetails } from '@unofficial-krds/contracts';
+import type { DateDraft, DateRangeValue, CalendarSelection, ValueChangeDetails } from '@unofficial-krds/contracts';
 export type DateValue = string | null | DateRangeValue;
 export const empty = (range: boolean): DateValue => range ? { start: null, end: null } : null;
 export const pair = (value: DateDraft): [string | null, string | null] => value !== null && typeof value === 'object' ? [value.start, value.end] : [value, null];
@@ -20,7 +20,7 @@ export function validate(value: DateDraft, range: boolean, min: string, max: str
   if (start && end && start > end) throw new RangeError('Range is reversed.');
   return value;
 }
-export const notify = (props: DateSelection, value: DateValue) => (props.onValueChange as ((details: ValueChangeDetails<DateValue>) => void) | undefined)?.({ value: clone(value) });
+export const notify = (props: CalendarSelection, value: DateValue) => (props.onValueChange as ((details: ValueChangeDetails<DateValue>) => void) | undefined)?.({ value: clone(value) });
 export const text = (template: string, values: Record<string, string | number>) => template.replace(/\{(\w+)\}/g, (token, name: string) => String(values[name] ?? token));
 export function dictionary<T extends object>(base: T, overrides?: Partial<T>): T {
   const result = { ...base, ...overrides };

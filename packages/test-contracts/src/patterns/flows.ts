@@ -109,7 +109,7 @@ export function transition(input: PatternState, action: PatternAction): Transiti
     if (action.type === 'expand' && ['examples', 'help'].includes(action.id) && typeof action.expanded === 'boolean') return result({ ...state, expandedIds: action.expanded ? [...new Set([...state.expandedIds, action.id])] : state.expandedIds.filter(id => id !== action.id) });
     if (action.type === 'mobile' && typeof action.open === 'boolean') return result({ ...state, mobileOpen: action.open });
     if (action.type === 'navigate' && Object.hasOwn(layoutSections, action.id)) {
-      const branch = layoutNavigation.find(item => item.children?.some(child => child.id === action.id));
+      const branch = layoutNavigation.find(item => item.children.some(child => child.id === action.id));
       const branchClosed = Boolean(branch && !state.expandedIds.includes(branch.id));
       if (action.id === state.currentId && !state.mobileOpen && !branchClosed) return result(state);
       const expandedIds = branch ? [...new Set([...state.expandedIds, branch.id])] : state.expandedIds;

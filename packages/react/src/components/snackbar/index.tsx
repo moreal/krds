@@ -2,7 +2,7 @@ import { useRef, useLayoutEffect, useEffect } from 'react';
 import type { SnackbarContract } from '@unofficial-krds/contracts';
 import { part, focusSafe, usable, focusSelector } from '../../catalog-utils.js';
 import { useMessageLifetime } from '../../message-lifetime.js';
-export interface SnackbarProps extends SnackbarContract { clearance?: number; }
+export type SnackbarProps = SnackbarContract & { clearance?: number; };
 export function Snackbar({ message, action, onAction, onDismiss, durationMs = null, fallbackFocusId, clearance }: SnackbarProps) {
     const root = useRef<HTMLDivElement>(null);
     const previous = useRef<SnackbarContract['message']>(null);

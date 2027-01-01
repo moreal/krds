@@ -1,7 +1,7 @@
 import { useControlledMode } from '../../use-controlled-mode.js';
 import { useId, useLayoutEffect, useRef, useState, type ReactNode, type SelectHTMLAttributes } from 'react';
 import type { AccessibleName, ControlledValue, SelectOption } from '@unofficial-krds/contracts';
-export type NativeSelectProps = ControlledValue<string> & AccessibleName<ReactNode> & Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size' | 'multiple' | 'value' | 'defaultValue' | 'onChange' | 'children'> & {
+export type NativeSelectProps = ControlledValue<string> & AccessibleName<NonNullable<ReactNode>> & Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size' | 'multiple' | 'value' | 'defaultValue' | 'onChange' | 'children'> & {
   options: SelectOption[];
   label?: ReactNode;
   hint?: ReactNode;

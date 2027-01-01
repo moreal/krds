@@ -3,7 +3,7 @@ import type { Snippet } from 'svelte';
 import { untrack, tick, onMount, onDestroy } from 'svelte';
 import { highlightSegments, metadataLabels, type StructuredListContract, type StructuredListItem } from '@unofficial-krds/contracts';
 import { owned, control, resetField, ignoredKey } from './catalog-state.svelte.js';
-let p: StructuredListContract & { toolbarContent?:Snippet; actions?:Snippet<[StructuredListItem]>; onToolbarAction?:(detail:{id:string})=>void } = $props();
+let p: StructuredListContract & { toolbarContent?:Snippet; actions?:Snippet<[StructuredListItem]> } = $props();
 const labels=$derived(metadataLabels(p.items)),hasTags=$derived(p.items.some(item=>item.tags?.length));
 
 </script>

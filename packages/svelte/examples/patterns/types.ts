@@ -66,8 +66,11 @@ export interface ConsentView {
 export interface NavigationItem {
     id: string;
     label: string;
-    href?: string;
-    children?: readonly NavigationItem[];
+    children: readonly {
+        id: string;
+        label: string;
+        href: string;
+    }[];
 }
 export interface LayoutView {
     currentId: string;

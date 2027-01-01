@@ -5,7 +5,7 @@ import BadgeSubpath from '@unofficial-krds/vue/badge';
 const navigation: readonly NavigationItem[] = [{id:'home',label:'홈',href:'/local/home'},{id:'apply',label:'신청',children:[{id:'new',label:'신규 신청',href:'/local/apply'}]}];
 const logo = {src:'/local-assets/specimen-logo.svg',alt:'독립 예제 운영기관'};
 const identity = {institutionName:'독립 예제 운영기관',logo,relationshipText:'독립 예제 운영기관이 운영하는 예제 서비스입니다.'};
-const name=ref(''),reason=ref(''),choice=ref<string|null>(null),agreed=ref(false),enabled=ref(false),volume=ref(20),quantity=ref(1),open=ref(false),speech=ref<TTSContract['state']>('idle'),scale=ref('100'),files=ref<readonly FileRecord[]>([]),toast=ref<ToastMessage|null>(null),snackbar=ref<SnackbarMessage|null>(null),running=ref(false),step=ref('name');
+const name=ref(''),reason=ref(''),choice=ref<string|null>(null),agreed=ref(false),enabled=ref(false),volume=ref(20),quantity=ref(1),open=ref(false),speech=ref<TTSContract['state']>('idle'),scale=ref('100'),files=ref<readonly FileRecord[]>([]),toast=ref<ToastMessage|null>(null),snackbar=ref<SnackbarMessage|null>(null),running=ref(false),step=ref('name'),filters=ref<readonly string[]>([]);
 const panel=ref<'help'|'tutorial'>('tutorial');
 function verifyTarget(detail:CoachMarkTargetActionDetails){return detail.targetId==='example-target'&&name.value.trim().length>0;}
 function stopTutorial(_detail:TutorialStopDetails){running.value=false;panel.value='tutorial';open.value=true;}
@@ -49,11 +49,11 @@ function notifySaved(){toast.value={id:'saved',text:'신청이 저장되었습�
 <QuantityToggle v-model="quantity" label="수량" name="quantity" :min="0" :max="10" :step="1" unit="개"/>
 <button type="reset">초기화</button><button type="submit">신청 저장</button>
 </form>
-<Tag :items="[{id:'all',label:'전체'},{id:'recent',label:'최근'}]" mode="toggle" :selected-ids="[]"/>
+<Tag :items="[{id:'all',label:'전체'},{id:'recent',label:'최근'}]" mode="toggle" :selected-ids="filters" @selection-change="filters=$event.ids"/>
 <StepIndicator :steps="[{id:'write',label:'작성',status:'complete'},{id:'review',label:'확인',status:'current'},{id:'submit',label:'제출',status:'pending'}]"/>
 <Spinner :pending="false" label="저장 중" completion-message="저장이 끝났습니다." :value="100"/>
 <HelpPanel :topics="[{id:'eligibility',title:'신청 자격',content:'예제 신청 자격을 확인하세요.',relatedLinks:[{label:'상세 요건',href:'/local/eligibility'}]}]" :default-open="false"/>
-<TutorialPanel :open="open" :running="running" :active-panel="panel" :tasks="[{id:'apply',title:'신청하기',steps:[{id:'name',title:'이름 입력',targetId:'example-target',instruction:'이름을 입력하세요.'}]}]" active-task-id="apply" :active-step-id="step" start-action-id="example-start" @start="running=true" @open-change="open=$event.open" @active-panel-change="panel=$event.value" @stop="stopTutorial"/>
+<TutorialPanel :open="open" :running="running" :active-panel="panel" :tasks="[{id:'apply',title:'신청하기',steps:[{id:'name',title:'이름 입력',targetId:'example-target',instruction:'이름을 입력하세요.'}]}]" active-task-id="apply" :active-step-id="step" start-action-id="example-start" @start="running=true" @open-change="open=$event.open" @active-panel-change="panel=$event.value" @task-change="running=false" @step-change="step=$event.id??step" @stop="stopTutorial"/>
 <ContextualHelp title="이름 입력 안내" content="신청인 이름을 입력하세요." trigger-label="이름 입력 도움말"><a href="/local/name-help">상세 도움말</a></ContextualHelp>
 <button id="example-run" type="button" @click="running=true">튜토리얼 시작</button><label for="example-target">연습 이름</label><input id="example-target" v-model="name"/><span id="example-target-after"/>
 <CoachMark :open="running" :steps="[{id:'name',targetId:'example-target',title:'이름 입력',instruction:'연습 이름을 입력하세요.',requiresAction:true}]" :boundaries="[{targetId:'example-target',insertionBoundaryId:'example-target-after'}]" :step-id="step" start-action-id="example-start" :on-target-action="verifyTarget" @step-change="step=$event.id" @stop="stopTutorial"/>

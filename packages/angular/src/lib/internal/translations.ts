@@ -1,3 +1,4 @@
+import type { MonthNames, WeekdayNames } from '@unofficial-krds/contracts';
 import { oneOf, type Locale } from './behavior';
 export interface CalendarTranslations {
     previousMonth: string;
@@ -18,9 +19,9 @@ export interface CalendarTranslations {
     monthLabel: string;
     startLabel: string;
     endLabel: string;
-    weekdays: readonly string[];
-    weekdayShort: readonly string[];
-    months: readonly string[];
+    weekdays: WeekdayNames;
+    weekdayShort: WeekdayNames;
+    months: MonthNames;
 }
 export interface DateInputTranslations {
     startLabel: string;
@@ -35,7 +36,7 @@ export interface DateInputTranslations {
     minError: string;
     maxError: string;
 }
-const enMonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const enMonths: MonthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export function calendarTranslations(locale: Locale, overrides: Partial<CalendarTranslations> = {}): CalendarTranslations {
     oneOf(locale, ['ko-KR', 'en-US'], 'locale');
     const en = locale === 'en-US';
