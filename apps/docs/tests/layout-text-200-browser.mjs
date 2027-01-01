@@ -31,7 +31,7 @@ async function measure(page) {
     const box = selector => { const node = document.querySelector(selector); return node ? node.getBoundingClientRect() : null; };
     const code = document.querySelector('.native-demo-source .docs-code pre');
     const codeStyle = code && getComputedStyle(code);
-    const select = document.querySelector('.native-demo [role="tablist"]');
+    const select = [...document.querySelectorAll('.native-demo-framework-select, .native-demo-frameworks > [role="tablist"]')].find(node => node.getClientRects().length);
     const frame = box('.native-demo-frame');
     const offenders = [...document.querySelectorAll('body *')].filter(node => node.getBoundingClientRect().right > innerWidth + 1 && getComputedStyle(node).position !== 'fixed');
     return {
@@ -47,18 +47,17 @@ async function measure(page) {
 }
 
 async function interact(page, label, name) {
-  const trigger = page.locator('#docs-section-trigger');
   await page.evaluate(() => scrollTo(0, 0));
-  if (!(await trigger.isVisible())) { failures.push(`${label}: 문서 메뉴 control not visible`); return; }
-  await trigger.click();
-  try { await page.locator('#docs-section-dialog').waitFor({ state: 'visible', timeout: 5000 }); } catch { failures.push(`${label}: 문서 메뉴 dialog did not open`); return; }
-  if (!(await page.locator('#docs-section-dialog a[aria-current="page"]').count())) failures.push(`${label}: section dialog lacks current page link`);
-  await page.keyboard.press('Escape');
-  try { await page.locator('#docs-section-dialog').waitFor({ state: 'hidden', timeout: 5000 }); } catch { failures.push(`${label}: 문서 메뉴 dialog did not close`); return; }
-  const returned = await page.evaluate(() => document.activeElement?.id);
-  check(`${label} focus returns to 문서 메뉴 (${returned})`, () => assert.equal(returned, 'docs-section-trigger'));
+  if (page.viewportSize().width <= 767) {
+    await page.locator('#docs-header-mobile-trigger').click();
+    try { await page.locator('#docs-menu-dialog a[aria-current="page"]').waitFor({ state: 'visible', timeout: 5000 }); } catch { failures.push(`${label}: menu does not show the current page`); return; }
+    await page.keyboard.press('Escape');
+    try { await page.locator('#docs-menu-dialog').waitFor({ state: 'hidden', timeout: 5000 }); } catch { failures.push(`${label}: menu did not close`); return; }
+    const returned = await page.evaluate(() => document.activeElement?.id);
+    check(`${label} focus returns to the menu button (${returned})`, () => assert.equal(returned, 'docs-header-mobile-trigger'));
+  }
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-  check(`${label} no overflow after section dialog ${overflow}px`, () => assert.ok(overflow <= 1));
+  check(`${label} no overflow after menu ${overflow}px`, () => assert.ok(overflow <= 1));
   const copy = page.locator('.native-demo-source .docs-code-actions button').first();
   await copy.focus(); await page.keyboard.press('Tab');
   const focus = await page.evaluate(() => { const node = document.activeElement; return { tag: node?.tagName, inSource: !!node?.closest('.native-demo-source'), outline: node ? getComputedStyle(node).outlineStyle : 'none' }; });

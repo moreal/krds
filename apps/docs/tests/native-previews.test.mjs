@@ -102,10 +102,10 @@ test('generate-routes validation (no options, docs cwd) accepts acceptance-deriv
 });
 
 import {clampFrameHeight} from '../src/demo-frame.ts';
-test('frame size messages clamp to the registry minHeight, then layout floors, and at most 1200',()=>{
+test('frame height fits inline content, keeps a floor for overlays, and is at most 1200',()=>{
  const inline={layout:'inline',minHeight:240},tall={layout:'inline',minHeight:720},overlay={layout:'overlay',minHeight:640},tallOverlay={layout:'overlay',minHeight:900};
- assert.equal(clampFrameHeight(inline,100),240);assert.equal(clampFrameHeight(inline,500),500);
- assert.equal(clampFrameHeight(tall,300),720,'registry minimum survives size messages');assert.equal(clampFrameHeight(tall,800),800);
+ assert.equal(clampFrameHeight(inline,100),100,'no empty space under short content');assert.equal(clampFrameHeight(inline,500),500);
+ assert.equal(clampFrameHeight(tall,300),300);assert.equal(clampFrameHeight(tall,tall.minHeight),720,'registry height is reserved before the first size message');assert.equal(clampFrameHeight(tall,800),800);
  assert.equal(clampFrameHeight(overlay,300),640);assert.equal(clampFrameHeight(tallOverlay,700),900);
  assert.equal(clampFrameHeight({layout:'overlay',minHeight:240},300),640,'overlay floor applies below a smaller registry minimum');
  assert.equal(clampFrameHeight(inline,5000),1200);assert.equal(clampFrameHeight(tall,Number.NaN),720);
