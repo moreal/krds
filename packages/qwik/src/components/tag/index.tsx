@@ -1,8 +1,8 @@
-import { $, component$, useSignal, Slot, useId, useComputed$, useVisibleTask$, useTask$, type JSXChildren, type QRL } from '@builder.io/qwik';
-import type { TagContract } from '@unofficial-krds/contracts';
-import { owned, states, safeRel, useField, useReset, useNarrow, usable, focusTarget, restore, ignoredKey, type NativeContract } from '../../internal/catalog';
+import { $, component$, useSignal, Slot, useId, useComputed$, useVisibleTask$, useTask$, type JSXChildren, type QRL, type JSXOutput, type PublicProps } from '@builder.io/qwik';
+import type { TagContract, TagIds } from '@unofficial-krds/contracts';
+import { owned, states, safeRel, useField, useReset, useNarrow, usable, focusTarget, restore, ignoredKey, type NativeContract, type ComponentRest } from '../../internal/catalog';
 export type TagProps = NativeContract<TagContract>;
-export const Tag = component$<TagProps>((props) => { const uid = useId(), more = useSignal(false), visible = useComputed$(() => more.value ? props.items : props.items.slice(0, props.visibleCount)), active = useSignal(props.items.find(i => !i.disabled)?.id), list = useSignal<HTMLUListElement>(), clearing = useSignal(false), pending = useSignal<{
+export const Tag: <const Id extends string, const Used extends string>(props: PublicProps<TagProps> & TagIds<Id, Used>, ...rest: ComponentRest) => JSXOutput = component$<TagProps>((props) => { const uid = useId(), more = useSignal(false), visible = useComputed$(() => more.value ? props.items : props.items.slice(0, props.visibleCount)), active = useSignal(props.items.find(i => !i.disabled)?.id), list = useSignal<HTMLUListElement>(), clearing = useSignal(false), pending = useSignal<{
     id: string;
     order: string[];
 }>(); useVisibleTask$(({ track, cleanup }) => { const items = track(() => props.items), shown = track(() => visible.value); const eligible = shown.filter(i => !i.disabled).map(i => i.id); if (!eligible.includes(active.value ?? ''))

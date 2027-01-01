@@ -1,13 +1,13 @@
-import {$,component$,useId,useSignal,useComputed$,useVisibleTask$,type QRL}from '@builder.io/qwik';
-import type{NavigationItem,SideNavigationContract}from '@unofficial-krds/contracts';
-import{owned,useField,type NativeContract}from '../../internal/catalog';
+import {$,component$,useId,useSignal,useComputed$,useVisibleTask$,type QRL, type JSXOutput, type PublicProps }from '@builder.io/qwik';
+import type { NavigationItem, SideNavigationContract, SideNavigationIds } from '@unofficial-krds/contracts';
+import{owned,useField,type NativeContract, type ComponentRest }from '../../internal/catalog';
 import{observeCollapseFocus}from '../../internal/collapse-focus';
 function pathFor(items:readonly NavigationItem[],id?:string):NavigationItem[]{for(const item of items){if(item.id===id)return[item];const children=pathFor(item.children??[],id);if(children.length)return[item,...children];}return[];}
 const SideBranch=component$<{item:NavigationItem;uid:string;currentId?:string;expanded:readonly string[];depth:number;onToggle$:QRL<(id:string,drill:boolean)=>unknown>}>(p=>{
  const open=p.depth<1&&p.expanded.includes(p.item.id);return <li {...owned('side-navigation','item',open?'expanded':'collapsed')}>{p.item.href?<a {...owned('side-navigation','link',p.currentId===p.item.id?'current':'')} href={p.item.href} aria-current={p.currentId===p.item.id?'page':undefined}>{p.item.label}</a>:!p.item.children?.length?<span>{p.item.label}</span>:null}{!!p.item.children?.length&&<><button id={`${p.uid}-trigger-${p.item.id}`} type="button" {...owned('side-navigation','trigger')} aria-expanded={open} aria-controls={`${p.uid}-${p.item.id}`} onClick$={()=>p.onToggle$(p.item.id,p.depth===1)}>{p.item.label} {open?'접기':'펼치기'}<span {...owned('side-navigation','indicator')} aria-hidden="true"></span></button><ul id={`${p.uid}-${p.item.id}`} hidden={!open||p.depth===1} {...owned('side-navigation','submenu')}>{p.depth<1&&p.item.children.map(item=><SideBranch key={item.id} {...p} item={item} depth={p.depth+1}/>)}</ul></>}</li>;
 });
 export type SideNavigationProps=NativeContract<SideNavigationContract>;
-export const SideNavigation=component$<SideNavigationProps>(props=>{
+export const SideNavigation: <const Id extends string, const Current extends string, const Expanded extends string>(props: PublicProps<SideNavigationProps> & SideNavigationIds<Id, Current, Expanded>, ...rest: ComponentRest) => JSXOutput = component$<SideNavigationProps>(props=>{
  const uid=useId(),root=useSignal<HTMLElement>(),initialPath=pathFor(props.items,props.currentId),pendingContext=useSignal<string|null>(null),context=useSignal(initialPath.length>2?initialPath.slice(0,-2).map(item=>item.id):[]),expanded=useField<readonly string[]>(props,'expandedIds','defaultExpandedIds',initialPath.slice(0,-1).map(item=>item.id));
  const contextItem=useComputed$(()=>pathFor(props.items,context.value.at(-1)).at(-1)),items=useComputed$(()=>contextItem.value?.children??props.items);
  const change=$(async(id:string,drill:boolean)=>{const before=expanded.value.value.includes(id);if(drill&&before){context.value=pathFor(props.items,id).map(item=>item.id);return;}const ids=before?expanded.value.value.filter(value=>value!==id):[...expanded.value.value,id];if(drill)pendingContext.value=id;await expanded.request(ids,()=>props.onExpandedChange$?.({ids}));});

@@ -1,5 +1,5 @@
-import { useId, useRef, useEffect, useLayoutEffect, type ReactNode, type RefObject } from 'react';
-import type { MainMenuContract, NavigationItem } from '@unofficial-krds/contracts';
+import { useId, useRef, useEffect, useLayoutEffect, type ReactNode, type RefObject, type ReactElement } from 'react';
+import type { MainMenuContract, MainMenuIds, NavigationItem } from '@unofficial-krds/contracts';
 import { part, useValue, unique, focusSafe, usable } from '../../catalog-utils.js';
 import { NativeLayer, useNarrow } from '../../native-layer.js';
 export type MainMenuProps = MainMenuContract & {
@@ -19,6 +19,7 @@ function pathTo(items: readonly NavigationItem[], id: string | null): readonly s
 function allIds(items: readonly NavigationItem[]): string[] {
     return items.flatMap(item => [item.id, ...allIds(item.children ?? [])]);
 }
+export function MainMenu<const Id extends string, const Current extends string, const Expanded extends string>(props: MainMenuProps & MainMenuIds<Id, Current, Expanded>): ReactElement;
 export function MainMenu({ items, currentId, expandedId, defaultExpandedId, onExpandedChange, mobileOpen, defaultMobileOpen, onMobileOpenChange, query = '', onQueryChange, mobileTriggerComponent = 'main-menu', mobileTriggerRef, label = '메인 메뉴', mobileTriggerId, mobileTriggerLabel = '전체메뉴' }: MainMenuProps) {
     const id = useId();
     const expanded = useValue<string | null>(expandedId, defaultExpandedId, null, 'MainMenu.expanded');

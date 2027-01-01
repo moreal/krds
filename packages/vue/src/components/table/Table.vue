@@ -1,7 +1,7 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="const Id extends string, const Header extends string, const Sorted extends string">
 import { ref, useId, watchEffect, onMounted, onUnmounted, nextTick } from 'vue';
-import type { TableContract } from '@unofficial-krds/contracts';
-const p = defineProps<TableContract>();
+import type { TableContract, TableIds } from '@unofficial-krds/contracts';
+const p = defineProps<TableContract & /* @vue-ignore */ TableIds<Id, Header, Sorted>>();
 const emit = defineEmits<{
     sortChange: [
         detail: {

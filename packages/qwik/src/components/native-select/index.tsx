@@ -1,16 +1,16 @@
-import { $, component$, useComputed$, useId, useOnDocument, useSignal, useTask$, useVisibleTask$, type JSXChildren, type QRL, type QwikIntrinsicElements } from '@builder.io/qwik';
-import type { AccessibleName, ControlledValue, SelectOption } from '@unofficial-krds/contracts';
-import type { NativeContract } from '../../internal/catalog';
+import { $, component$, useComputed$, useId, useOnDocument, useSignal, useTask$, useVisibleTask$, type JSXChildren, type QRL, type QwikIntrinsicElements, type JSXOutput, type PublicProps } from '@builder.io/qwik';
+import type { AccessibleName, ControlledValue, NativeSelectIds, SelectOption } from '@unofficial-krds/contracts';
+import type { NativeContract, ComponentRest } from '../../internal/catalog';
 import { attrs, controlMode, states } from '../../internal/behavior';
 export type NativeSelectProps = NativeContract<ControlledValue<string>> & AccessibleName<JSXChildren> & Omit<QwikIntrinsicElements['select'], 'children' | 'value' | 'size' | 'multiple' | 'onChange$'> & {
-    options: SelectOption[];
+    options: readonly SelectOption[];
     label?: JSXChildren;
     hint?: JSXChildren;
     error?: JSXChildren;
     invalid?: boolean;
     size?: 'small' | 'medium' | 'large';
 };
-export const NativeSelect = component$<NativeSelectProps>((props) => {
+export const NativeSelect: <const Id extends string, const Used extends string>(props: PublicProps<NativeSelectProps> & NativeSelectIds<Id, Used>, ...rest: ComponentRest) => JSXOutput = component$<NativeSelectProps>((props) => {
     const generated = useId(), id = props.id ?? `krds-select-${generated}`, controlled = props.value !== undefined;
     controlMode(props.value, props.defaultValue, controlled);
     const initial = controlled ? props.value! : props.defaultValue ?? props.options.find(option => !option.disabled)?.value ?? '';

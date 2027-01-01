@@ -1,7 +1,8 @@
-import { useLayoutEffect, useRef, useState, type FocusEvent } from 'react';
-import type { TagContract } from '@unofficial-krds/contracts';
+import { useLayoutEffect, useRef, useState, type FocusEvent, type ReactElement } from 'react';
+import type { TagContract, TagIds } from '@unofficial-krds/contracts';
 import { part, usable } from '../../catalog-utils.js';
 export type TagProps = TagContract;
+export function Tag<const Id extends string, const Used extends string>(props: TagProps & TagIds<Id, Used>): ReactElement;
 export function Tag({ items, mode = 'static', selectedIds = [], onSelectionChange, onRemove, onAdd, onClear, appliedBarId, visibleCount = items.length }: TagProps) { const root = useRef<HTMLDivElement>(null); const list = useRef<HTMLUListElement>(null); const clearing = useRef(false); const [active, setActive] = useState(items.find(i => !i.disabled)?.id); const [more, setMore] = useState(false); const pending = useRef<{
     id: string;
     previous?: string;

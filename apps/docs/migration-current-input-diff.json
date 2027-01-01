@@ -226,7 +226,7 @@
     {
       "sourcePath": "packages/qwik/package.json",
       "before": "a683c9ec4841bb3dd40b578c15c9a9ab11e1806f9c9bf87265a2bee1d9736da0",
-      "after": "e7ca776d30bf7d613b8085f0ec3b16aeec9f5e6aa43135932da5ec01fc9b4e64",
+      "after": "0d8ace8b2b7fafa8d6466568b6287acc0bb8681631e10e9da126c8d004b7552c",
       "reason": "Native fix-wave test script: the package \"test\" script now also runs the existing resume, anatomy and accessible-media node tests; no dependency, peer, version, export or lockfile change."
     },
     {
@@ -238,7 +238,7 @@
     {
       "sourcePath": "packages/react/package.json",
       "before": "5ec4cfb8ed7e5780cf7fabf5e3712f173085c68a7df38054103c6b5a6777f385",
-      "after": "dbb6533ebb787b6cfa8dfb6c322bc89ec20d871d1ec70ccc22f4e5cc3ce7207e",
+      "after": "e1590d2164604e56f8afdc09cc339d32801f28d719da7e65031aaa61c771f64d",
       "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change."
     },
     {
@@ -250,7 +250,7 @@
     {
       "sourcePath": "packages/svelte/package.json",
       "before": "64e452160f5e1e0e7baee74b1daf5746e1d6cf352378476e4e9ec3f932f03f89",
-      "after": "baf877c65928c3393060604c7613e8e8de8d5e1a6d09d072cb163cbcf2721031",
+      "after": "43340a0878c139db334bf8b90db460eb9e1fdd74bea2f66db63fa3956e3b2643",
       "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change."
     },
     {
@@ -262,7 +262,7 @@
     {
       "sourcePath": "packages/vue/package.json",
       "before": "d810f02c481036a0fd9d9013df5985281c8f8bc3551fdda5a65956c027b60df2",
-      "after": "6f9ac73b2431892812c0a6bf36f44c1cbf0c8334e0ae2b3c8a31dd2fecebbbbb",
+      "after": "f838b76226f8afa2f56785cd76089d6c119c40a74b9ebe898242bc34dab25fad",
       "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change."
     },
     {

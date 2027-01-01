@@ -1,7 +1,7 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="const Id extends string, const Selected extends string">
 import { computed, nextTick } from 'vue';
-import { highlightSegments, metadataLabels, type StructuredListContract, type StructuredListItem } from '@unofficial-krds/contracts';
-const p = defineProps<StructuredListContract>();
+import { highlightSegments, metadataLabels, type StructuredListContract, type StructuredListItem, type StructuredListIds } from '@unofficial-krds/contracts';
+const p = defineProps<StructuredListContract & /* @vue-ignore */ StructuredListIds<Id, Selected>>();
 const emit = defineEmits<{
     toolbarAction: [
         detail: {

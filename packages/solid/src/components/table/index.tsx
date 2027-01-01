@@ -1,9 +1,9 @@
 import { For, Show, createEffect, createUniqueId, createSignal, onSettled } from 'solid-js';
 import type { JSX } from '@solidjs/web';
-import type { TableContract, TableColumn } from '@unofficial-krds/contracts';
+import type { TableColumn, TableContract, TableIds } from '@unofficial-krds/contracts';
 import { owned, keyedItems, validateConfiguration } from '../../internal/catalog';
 export type TableProps=TableContract & { renderHeader?: (column: TableColumn) => JSX.Element; renderCell?: (row: TableContract['rows'][number], column: TableColumn) => JSX.Element };
-export function Table(props:TableProps){
+export function Table<const Id extends string, const Header extends string, const Sorted extends string>(props: TableProps & TableIds<Id, Header, Sorted>){
  const columns=keyedItems(()=>props.columns),rows=keyedItems(()=>props.rows);const uid=createUniqueId();let region!:HTMLDivElement,table!:HTMLTableElement;const [overflow,setOverflow]=createSignal(false),[position,setPosition]=createSignal(0);const measure=()=>{if(region){setOverflow(region.scrollWidth>region.clientWidth+1);setPosition(region.scrollLeft);}};onSettled(()=>{const observer=new ResizeObserver(measure);observer.observe(region);observer.observe(table);measure();return ()=>observer.disconnect();});createEffect(()=>[props.columns,props.rows],()=>{queueMicrotask(measure);});const scroll=(direction:number)=>{region.scrollBy({left:direction*Math.max(1,region.clientWidth*.8),behavior:'instant'});measure();};
  const validate=()=>{if(props.rowHeaderColumnId&&!props.columns.some(column=>column.id===props.rowHeaderColumnId))throw new TypeError('Table row header must identify an existing column');};
  validateConfiguration(validate);

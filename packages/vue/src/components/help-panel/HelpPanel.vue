@@ -1,6 +1,6 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="const Id extends string, const Used extends string">
 import { computed, ref, useId, nextTick, watch, onMounted } from 'vue';
-import type { HelpPanelContract } from '@unofficial-krds/contracts';
+import type { HelpPanelContract, HelpPanelIds } from '@unofficial-krds/contracts';
 import { useOwned } from '../catalog-state';
 import { useLayer } from '../catalog-layer';
 import { restore, canFocus } from '../modal/stack';
@@ -9,7 +9,7 @@ const p = withDefaults(defineProps<HelpPanelContract & {
     openerId?: string;
     hideOpener?: boolean;
     hideTopicTriggers?: boolean;
-}>(), { open: undefined, defaultOpen: undefined });
+} & /* @vue-ignore */ HelpPanelIds<Id, Used>>(), { open: undefined, defaultOpen: undefined });
 const emit = defineEmits<{
     openChange: [
         detail: {
@@ -23,7 +23,7 @@ const emit = defineEmits<{
     ];
 }>();
 const state = useOwned(() => p.open, () => p.defaultOpen, true, open => emit('openChange', { open }));
-const selected = useOwned(() => p.selectedTopicId, () => p.defaultSelectedTopicId, null, id => emit('topicChange', { id }));
+const selected = useOwned<string | null>(() => p.selectedTopicId, () => p.defaultSelectedTopicId, null, id => emit('topicChange', { id }));
 const topic = computed(() => p.topics.find(x => x.id === selected.value.value));
 const id = useId();
 const portal = ref<HTMLElement>(), dialog = ref<HTMLElement>(), opener = ref<HTMLButtonElement>();

@@ -8,6 +8,7 @@ export type { CalendarSwitch, CalendarSwitchOption } from './calendar-date.js';
 export { assertDateModeUnchanged, isCommittableDate, dateRange } from './date-mode.js';
 export type { DateMode } from './date-mode.js';
 export * from './full-catalog.js';
+export type * from './listed-ids.js';
 export type { NativeCheckKind, NativeCheckReport, StableNativeVerification } from './types.js';
 export type { CatalogTypeHeading } from './catalog.js';
 export type { PublicApiVerification, PublicApiConsumerReport } from './types.js';

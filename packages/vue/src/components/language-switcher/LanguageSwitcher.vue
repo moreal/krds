@@ -1,8 +1,8 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="const Locale extends string, const Current extends string">
 import { getCurrentInstance, ref, computed, useId, onMounted, onUnmounted, nextTick } from 'vue';
-import type { LanguageOption, LanguageSwitcherContract } from '@unofficial-krds/contracts';
+import type { LanguageOption, LanguageSwitcherContract, LanguageSwitcherIds } from '@unofficial-krds/contracts';
 import { useOwned } from '../catalog-state';
-const p = withDefaults(defineProps<LanguageSwitcherContract>(), { open: undefined, defaultOpen: undefined });
+const p = withDefaults(defineProps<LanguageSwitcherContract & /* @vue-ignore */ LanguageSwitcherIds<Locale, Current>>(), { open: undefined, defaultOpen: undefined });
 const emit = defineEmits<{
     openChange: [
         detail: {

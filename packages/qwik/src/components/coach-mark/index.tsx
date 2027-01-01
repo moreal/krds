@@ -1,13 +1,14 @@
+import type { CoachMarkIds } from '@unofficial-krds/contracts';
 import{guardCoachEscape}from '../../internal/coach-event-boundary';
-import {$,component$,createContextId,useContext,useContextProvider,useComputed$,useId,useSignal,useVisibleTask$,Slot,noSerialize,type NoSerialize,type QRL,type Signal,type JSXChildren}from '@builder.io/qwik';
+import {$,component$,createContextId,useContext,useContextProvider,useComputed$,useId,useSignal,useVisibleTask$,Slot,noSerialize,type NoSerialize,type QRL,type Signal,type JSXChildren, type JSXOutput, type PublicProps }from '@builder.io/qwik';
 import{coachPosition,hostAccepted,type CoachMarkContract}from '@unofficial-krds/contracts';
-import{owned,useField,usable,restore,ignoredKey,type NativeContract}from '../../internal/catalog';
+import{owned,useField,usable,restore,ignoredKey,type NativeContract, type ComponentRest }from '../../internal/catalog';
 import{TutorialCoordinator}from '../../internal/tutorial-context';
 export type CoachMarkProps=NativeContract<CoachMarkContract>&{children?:JSXChildren};
 interface CoachScope {uid:string;props:CoachMarkProps;open:Signal<boolean>;step:Signal<string>;pending:Signal<boolean>;missing:Signal<boolean>;suspended:Signal<boolean>;stop:QRL<(reason:'stop'|'finish'|'target-removed'|'route-change')=>Promise<void>>;move:QRL<(reason:'previous'|'next'|'target-action')=>Promise<void>>;}
 const CoachContext=createContextId<CoachScope>('krds-qwik-coach-outlet');
 /** One resumable owner. Real targets and their outlets remain declarative children. */
-export const CoachMark=component$<CoachMarkProps>(props=>{
+export const CoachMark: <const Id extends string, const Used extends string>(props: PublicProps<CoachMarkProps> & CoachMarkIds<Id, Used>, ...rest: ComponentRest) => JSXOutput = component$<CoachMarkProps>(props=>{
  const coordinator=useContext(TutorialCoordinator,null),uid=useId(),scope=useSignal<HTMLElement>(),open=useField<boolean>(props,'open','defaultOpen',false),actualOpen=useComputed$(()=>coordinator?coordinator.present.value:open.value.value),step=useField<string>(props,'stepId','defaultStepId',props.steps[0]?.id??''),pending=useSignal(false),missing=useSignal(false),suspended=useSignal(false),outletMissing=useSignal(false),generation=useSignal(0),wasOpen=useSignal(actualOpen.value),seen=useSignal<NoSerialize<WeakSet<Event>>>();
  if(props.steps.some(item=>item.requiresAction)&&!props.onTargetAction$)throw new TypeError('Action-gated CoachMark requires a host verifier');
  if(new Set(props.steps.map(item=>item.id)).size!==props.steps.length||props.steps.some(item=>!item.id.trim()||!item.targetId.trim()))throw new TypeError('Coach steps require unique nonempty identities');

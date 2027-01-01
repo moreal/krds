@@ -1,12 +1,12 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="const Id extends string, const Current extends string, const Expanded extends string">
 import { computed, ref, useId, nextTick, onMounted, onUnmounted, watchEffect, watch } from 'vue';
-import type { MainMenuContract } from '@unofficial-krds/contracts';
+import type { MainMenuContract, MainMenuIds, NavigationItem } from '@unofficial-krds/contracts';
 import { useOwned, uniqueIds } from '../catalog-state';
 import { useLayer } from '../catalog-layer';
 import { restore } from '../modal/stack';
 import MainMenuBranch from './MainMenuBranch.vue';
 import { useHostOwnsMobileTrigger } from './host-trigger';
-const p = withDefaults(defineProps<MainMenuContract>(), { mobileOpen: undefined, defaultMobileOpen: undefined });
+const p = withDefaults(defineProps<MainMenuContract & /* @vue-ignore */ MainMenuIds<Id, Current, Expanded>>(), { mobileOpen: undefined, defaultMobileOpen: undefined });
 const emit = defineEmits<{
     expandedChange: [
         detail: {
@@ -24,7 +24,7 @@ const emit = defineEmits<{
         }
     ];
 }>();
-const expanded = useOwned(() => p.expandedId, () => p.defaultExpandedId, null, id => emit('expandedChange', { id }));
+const expanded = useOwned<string | null>(() => p.expandedId, () => p.defaultExpandedId, null, id => emit('expandedChange', { id }));
 const mobile = useOwned(() => p.mobileOpen, () => p.defaultMobileOpen, false, open => emit('mobileOpenChange', { open }));
 const id = useId(), root = ref<HTMLElement>(), panel = ref<HTMLElement>(), narrow = ref(false);
 const hostOwnsMobileTrigger = useHostOwnsMobileTrigger();
@@ -45,7 +45,7 @@ function findPath(items: readonly import('@unofficial-krds/contracts').Navigatio
 }
 const path = computed(() => findPath(p.items, expanded.value.value));
 const context = computed(() => {
-    let items = p.items;
+    let items: readonly NavigationItem[] = p.items;
     let label: string | undefined;
     let description: string | undefined;
     for (const ancestorId of path.value.slice(0, -2)) {

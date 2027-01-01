@@ -1,13 +1,14 @@
+import type { CoachMarkIds } from '@unofficial-krds/contracts';
 import { TutorialCoordinator } from '../../internal/tutorial-context';
 import { Show, createMemo, createEffect, createSignal, createUniqueId, onSettled, untrack, useContext } from 'solid-js';
 import { Portal } from '@solidjs/web';
 import { coachPosition, hostAccepted, type CoachMarkContract } from '@unofficial-krds/contracts';
 import { owned, stateValue, ignoredKey, restore, validateConfiguration } from '../../internal/catalog';
 export type CoachMarkProps=CoachMarkContract;
-export function CoachMark(props:CoachMarkProps){
+export function CoachMark<const Id extends string, const Used extends string>(props: CoachMarkProps & CoachMarkIds<Id, Used>){
  const coordinator=useContext(TutorialCoordinator);const linked=()=>Boolean(coordinator||props.onStop);const uid=createUniqueId();
  const open=stateValue(()=>props.open,()=>props.defaultOpen,()=>false,open=>props.onOpenChange?.({open}));
- const step=stateValue(()=>props.stepId,()=>props.defaultStepId,()=>props.steps[0]?.id??'');
+ const step=stateValue<string>(()=>props.stepId,()=>props.defaultStepId,()=>props.steps[0]?.id??'');
  const [mounted,setMounted]=createSignal(false);
  const [revision,setRevision]=createSignal(0),[pendingAction,setPendingAction]=createSignal(false),[rectangle,setRectangle]=createSignal<DOMRect>(),[presentation,setPresentation]=createSignal<HTMLDivElement>();
  const current=()=>props.steps.find(item=>item.id===step.read());

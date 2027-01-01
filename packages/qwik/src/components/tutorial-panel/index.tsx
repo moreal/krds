@@ -1,7 +1,7 @@
 import {topModal,afterLayerDisposal}from '../../internal/modal-service';
-import { $, component$, useSignal, Slot, useId, useComputed$, useVisibleTask$, useTask$, type JSXChildren, type QRL } from '@builder.io/qwik';
-import type { TutorialPanelContract } from '@unofficial-krds/contracts';
-import { owned, states, safeRel, useField, useReset, useNarrow, usable, focusTarget, restore, ignoredKey, type NativeContract } from '../../internal/catalog';
+import { $, component$, useSignal, Slot, useId, useComputed$, useVisibleTask$, useTask$, type JSXChildren, type QRL, type JSXOutput, type PublicProps } from '@builder.io/qwik';
+import type { TutorialPanelContract, TutorialPanelIds } from '@unofficial-krds/contracts';
+import { owned, states, safeRel, useField, useReset, useNarrow, usable, focusTarget, restore, ignoredKey, type NativeContract, type ComponentRest } from '../../internal/catalog';
 import { useContextProvider } from '@builder.io/qwik';
 import { TutorialCoordinator } from '../../internal/tutorial-context';
 import { usePanel,useResponsiveOpen,usePanelReturn } from '../../internal/catalog';
@@ -11,7 +11,7 @@ export type TutorialPanelProps = NativeContract<TutorialPanelContract> & {
     children?: JSXChildren;
     helpContent?: JSXChildren;
 };
-export const TutorialPanel = component$<TutorialPanelProps>((props) => { const uid = useId(), narrow = useNarrow(), open = useResponsiveOpen(props), running = useField<boolean>(props, 'running', 'defaultRunning', false), activePanel = useField<'help' | 'tutorial'>(props, 'activePanel', 'defaultActivePanel', 'tutorial'), composition=useSignal<HTMLElement>(),opener = useSignal<HTMLButtonElement>(), panel = useSignal<HTMLElement>(), pendingStop = useSignal(false),stopOwnsReturn=useSignal(false),pendingReturn=useSignal(false), wasOpen = useSignal(open.value.value), pendingStart = useSignal<{
+export const TutorialPanel: <const Task extends string, const Step extends string, const ActiveTask extends string, const ActiveStep extends string>(props: PublicProps<TutorialPanelProps> & TutorialPanelIds<Task, Step, ActiveTask, ActiveStep>, ...rest: ComponentRest) => JSXOutput = component$<TutorialPanelProps>((props) => { const uid = useId(), narrow = useNarrow(), open = useResponsiveOpen(props), running = useField<boolean>(props, 'running', 'defaultRunning', false), activePanel = useField<'help' | 'tutorial'>(props, 'activePanel', 'defaultActivePanel', 'tutorial'), composition=useSignal<HTMLElement>(),opener = useSignal<HTMLButtonElement>(), panel = useSignal<HTMLElement>(), pendingStop = useSignal(false),stopOwnsReturn=useSignal(false),pendingReturn=useSignal(false), wasOpen = useSignal(open.value.value), pendingStart = useSignal<{
     taskId: string;
     stepId: string;
 } | null>(null); const presentation=useComputed$(()=>running.value.value&&(!pendingStart.value||(props.activeTaskId===pendingStart.value.taskId&&props.activeStepId===pendingStart.value.stepId))); useTask$(({ track }) => { const pending = track(() => pendingStart.value), committed = track(() => running.value.value), taskId = track(() => props.activeTaskId), stepId = track(() => props.activeStepId);

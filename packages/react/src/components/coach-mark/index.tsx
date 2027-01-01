@@ -1,8 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { CoachMarkIds } from '@unofficial-krds/contracts';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactElement } from 'react';
 import { createPortal } from 'react-dom';
 import { hostAccepted, type CoachMarkContract, type TutorialStopDetails } from '@unofficial-krds/contracts';
 import { part, useValue, unique, focusSafe, useFloatingBox } from '../../catalog-utils.js';
 export type CoachMarkProps = CoachMarkContract;
+export function CoachMark<const Id extends string, const Used extends string>(props: CoachMarkProps & CoachMarkIds<Id, Used>): ReactElement;
 export function CoachMark({ steps, boundaries, stepId, defaultStepId, onStepChange, open, defaultOpen, onOpenChange, onTargetAction, onStop, startActionId, fallbackFocusId }: CoachMarkProps) {
     const visible = useValue(open, defaultOpen, false, 'CoachMark.open');
     const selected = useValue(stepId, defaultStepId, steps[0]?.id ?? '', 'CoachMark.step');

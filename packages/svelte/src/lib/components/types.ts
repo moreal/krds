@@ -12,7 +12,7 @@ export type NativeSelectProps = ControlledValue<string> & AccessibleName<string>
     label?: string;
     'aria-label'?: string;
     'aria-labelledby'?: string;
-    options: SelectOption[];
+    options: readonly SelectOption[];
     id?: string;
     hint?: string;
     error?: string;
@@ -59,7 +59,7 @@ export type TabsProps = ControlledValue<string> & AccessibleName<string> & {
     label?: string;
     'aria-label'?: string;
     'aria-labelledby'?: string;
-    items: TabItem[];
+    items: readonly TabItem[];
     activationMode?: 'manual' | 'automatic';
     orientation?: 'horizontal' | 'vertical';
     id?: string;

@@ -1,8 +1,8 @@
-import { $, component$, useSignal, Slot, useId, useComputed$, useVisibleTask$, useTask$, type JSXChildren, type QRL } from '@builder.io/qwik';
-import type { LanguageSwitcherContract } from '@unofficial-krds/contracts';
-import { owned, states, safeRel, useField, useReset, useNarrow, usable, focusTarget, restore, ignoredKey, type NativeContract } from '../../internal/catalog';
+import { $, component$, useSignal, Slot, useId, useComputed$, useVisibleTask$, useTask$, type JSXChildren, type QRL, type JSXOutput, type PublicProps } from '@builder.io/qwik';
+import type { LanguageSwitcherContract, LanguageSwitcherIds } from '@unofficial-krds/contracts';
+import { owned, states, safeRel, useField, useReset, useNarrow, usable, focusTarget, restore, ignoredKey, type NativeContract, type ComponentRest } from '../../internal/catalog';
 export type LanguageSwitcherProps = NativeContract<LanguageSwitcherContract>;
-export const LanguageSwitcher = component$<LanguageSwitcherProps>((props) => { const id = useId(), open = useField<boolean>(props, 'open', 'defaultOpen', false), root = useSignal<HTMLElement>(), trigger = useSignal<HTMLButtonElement>(); const request = $(async (next: boolean) => { await open.request(next, () => props.onOpenChange$?.({ open: next })); }); useVisibleTask$(({ cleanup }) => { const outside = (e: PointerEvent) => { if (open.value.value && !root.value?.contains(e.target as Node))
+export const LanguageSwitcher: <const Locale extends string, const Current extends string>(props: PublicProps<LanguageSwitcherProps> & LanguageSwitcherIds<Locale, Current>, ...rest: ComponentRest) => JSXOutput = component$<LanguageSwitcherProps>((props) => { const id = useId(), open = useField<boolean>(props, 'open', 'defaultOpen', false), root = useSignal<HTMLElement>(), trigger = useSignal<HTMLButtonElement>(); const request = $(async (next: boolean) => { await open.request(next, () => props.onOpenChange$?.({ open: next })); }); useVisibleTask$(({ cleanup }) => { const outside = (e: PointerEvent) => { if (open.value.value && !root.value?.contains(e.target as Node))
     void request(false); }; const key = (e: KeyboardEvent) => { if (!ignoredKey(e) && e.key === 'Escape' && open.value.value) {
     e.preventDefault();
     void request(false).then(() => { if (!open.value.value)

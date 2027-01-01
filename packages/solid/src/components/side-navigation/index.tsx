@@ -1,9 +1,9 @@
 import { For, Show, createEffect, createSignal, createUniqueId, flush, untrack } from 'solid-js';
-import type { SideNavigationContract, NavigationItem } from '@unofficial-krds/contracts';
+import type { NavigationItem, SideNavigationContract, SideNavigationIds } from '@unofficial-krds/contracts';
 import { owned, keyedItems, stateValue, usable } from '../../internal/catalog';
 export type SideNavigationProps = SideNavigationContract;
 
-export function SideNavigation(props: SideNavigationProps) {
+export function SideNavigation<const Id extends string, const Current extends string, const Expanded extends string>(props: SideNavigationProps & SideNavigationIds<Id, Current, Expanded>) {
   const items = keyedItems(() => props.items), uid = createUniqueId();
   function pathTo(id: string | undefined, nodes: readonly NavigationItem[] = items(), ancestors: NavigationItem[] = []): NavigationItem[] {
     for (const item of nodes) {
@@ -14,7 +14,7 @@ export function SideNavigation(props: SideNavigationProps) {
     return [];
   }
   const currentPath = untrack(() => pathTo(props.currentId));
-  const expanded = stateValue(() => props.expandedIds, () => props.defaultExpandedIds, () => currentPath.slice(0, -1).map(item => item.id), ids => props.onExpandedChange?.({ ids }));
+  const expanded = stateValue<readonly string[]>(() => props.expandedIds, () => props.defaultExpandedIds, () => currentPath.slice(0, -1).map(item => item.id), ids => props.onExpandedChange?.({ ids }));
   const { initialContext, initialIds } = untrack(() => {
     const deepestExpanded = expanded.read().map(id => pathTo(id)).sort((a, b) => b.length - a.length)[0] ?? [];
     return { initialContext: currentPath.length > 2 ? currentPath.at(-3)?.id : deepestExpanded.length > 1 ? deepestExpanded.at(-2)?.id : undefined, initialIds: [...expanded.read()] };

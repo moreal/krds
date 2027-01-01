@@ -1,6 +1,6 @@
-import { $, component$, useSignal, Slot, useId, useComputed$, useVisibleTask$, useTask$, type JSXChildren, type QRL } from '@builder.io/qwik';
-import type { InPageNavigationContract } from '@unofficial-krds/contracts';
-import { owned, states, safeRel, useField, useReset, useNarrow, usable, focusTarget, restore, ignoredKey, type NativeContract } from '../../internal/catalog';
+import { $, component$, useSignal, Slot, useId, useComputed$, useVisibleTask$, useTask$, type JSXChildren, type QRL, type JSXOutput, type PublicProps } from '@builder.io/qwik';
+import type { InPageNavigationContract, InPageNavigationIds } from '@unofficial-krds/contracts';
+import { owned, states, safeRel, useField, useReset, useNarrow, usable, focusTarget, restore, ignoredKey, type NativeContract, type ComponentRest } from '../../internal/catalog';
 import type { InPageSection } from '@unofficial-krds/contracts';
 function readingTarget(targets:HTMLElement[]){return targets.filter(target=>target.isConnected).map(target=>{const box=target.getBoundingClientRect();return{target,box,visible:Math.max(0,Math.min(innerHeight,box.bottom)-Math.max(0,box.top))/Math.max(1,Math.min(innerHeight,box.height))};}).filter(item=>item.visible>0).sort((a,b)=>b.visible-a.visible||Math.abs(a.box.top)-Math.abs(b.box.top))[0];}
 const SectionBranch = component$<{
@@ -9,7 +9,7 @@ const SectionBranch = component$<{
     onActivate$: QRL<(id: string, keyboard: boolean, link: HTMLAnchorElement) => unknown>;
 }>(p => <li {...owned('in-page-navigation', 'item')}><a {...owned('in-page-navigation', 'link', p.activeId === p.section.id ? 'active' : '')} href={`#${p.section.id}`} aria-current={p.activeId === p.section.id ? 'location' : undefined} preventdefault:click onClick$={(e, link) => p.onActivate$(p.section.id, e.detail === 0, link)}>{p.section.label}</a>{!!p.section.children?.length && <ul>{p.section.children.map(section => <SectionBranch key={section.id} {...p} section={section}/>)}</ul>}</li>);
 export type InPageNavigationProps = NativeContract<InPageNavigationContract>;
-export const InPageNavigation = component$<InPageNavigationProps>((props) => { const root=useSignal<HTMLElement>();
+export const InPageNavigation: <const Id extends string, const Active extends string>(props: PublicProps<InPageNavigationProps> & InPageNavigationIds<Id, Active>, ...rest: ComponentRest) => JSXOutput = component$<InPageNavigationProps>((props) => { const root=useSignal<HTMLElement>();
     const uid = useId(), narrow = useNarrow(), active = useSignal(props.activeId ?? props.sections[0]?.id), open = useSignal(false); useVisibleTask$(({ track, cleanup }) => { const sections = track(() => props.sections); const targets: HTMLElement[] = []; const collect = (items: typeof sections) => items.forEach(item => { const target = document.getElementById(item.id); if (target)
     targets.push(target); collect(item.children ?? []); }); collect(sections); const observer = new IntersectionObserver(() => { const candidate=readingTarget(targets); if (candidate && active.value !== candidate.target.id) {
     active.value = candidate.target.id;

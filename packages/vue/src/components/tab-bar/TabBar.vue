@@ -1,7 +1,7 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="const Id extends string, const Current extends string">
 import { watchEffect } from 'vue';
-import type { TabBarContract } from '@unofficial-krds/contracts';
-const p = defineProps<TabBarContract>();
+import type { TabBarContract, TabBarIds } from '@unofficial-krds/contracts';
+const p = defineProps<TabBarContract & /* @vue-ignore */ TabBarIds<Id, Current>>();
 const iconPaths: Record<string, string> = { home: 'M3 10 12 3l9 7v11h-6v-7H9v7H3Z', document: 'M6 3h9l4 4v14H6Zm9 0v5h4M9 12h7M9 16h7', person: 'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-3a8 8 0 0 1 16 0v3', help: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM9 9a3 3 0 1 1 5 2c-2 1-2 2-2 3m0 3v1', search: 'M18 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 6 6 6' };
 function iconName(item: TabBarContract['items'][number]) { return item.id === p.currentId ? item.currentIcon ?? item.icon : item.icon; }
 function iconPath(item: TabBarContract['items'][number]) { return iconPaths[iconName(item).replace(/-(filled|active)$/, '')]; }

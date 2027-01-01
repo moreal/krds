@@ -1,10 +1,10 @@
-import {$,component$,useComputed$,useId,useSignal,useVisibleTask$}from '@builder.io/qwik';
-import type{ResizeContract}from '@unofficial-krds/contracts';
-import{afterRender,owned,useField,ignoredKey,type NativeContract}from '../../internal/catalog';
+import {$,component$,useComputed$,useId,useSignal,useVisibleTask$, type JSXOutput, type PublicProps }from '@builder.io/qwik';
+import type { ResizeContract, ResizeIds } from '@unofficial-krds/contracts';
+import{afterRender,owned,useField,ignoredKey,type NativeContract, type ComponentRest }from '../../internal/catalog';
 export type ResizeProps=NativeContract<ResizeContract>;
 // KRDS component_10_02 L896-905: the official five scales, each with its descriptive wording (L918).
 const defaults=[{id:'90',label:'작게 90%',percent:90},{id:'100',label:'보통 100%',percent:100},{id:'110',label:'조금 크게 110%',percent:110},{id:'130',label:'크게 130%',percent:130},{id:'150',label:'가장 크게 150%',percent:150}];
-export const Resize=component$<ResizeProps>(props=>{
+export const Resize: <const Id extends string, const Used extends string>(props: PublicProps<ResizeProps> & ResizeIds<Id, Used>, ...rest: ComponentRest) => JSXOutput = component$<ResizeProps>(props=>{
  const id=useId(),value=useField<string>(props,'value','defaultValue','100'),open=useField<boolean>(props,'open','defaultOpen',false),trigger=useSignal<HTMLButtonElement>(),root=useSignal<HTMLDivElement>(),seen=useSignal<string[]>([]);
  const levels=useComputed$(()=>props.levels??defaults);
  const change=$(async(next:string)=>{await value.request(next,()=>props.onValueChange$?.({value:next}));});
