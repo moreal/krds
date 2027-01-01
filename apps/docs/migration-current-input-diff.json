@@ -106,7 +106,7 @@
     {
       "sourcePath": "compliance/provenance-dependencies.json",
       "before": "631947b46c1a15653e2b5aed100221c64cb8c7255d21f7bb1f95694df6aabebd",
-      "after": "9df3925a841fc13aefe52b7b54b86d47166f33bc1169f71be08a199dc73f6845",
+      "after": "c1a18d78b4aa2ef1c4e1758bd1628a10715b8a76a4295964df21aabfb3fbd7f7",
       "reason": "Exact dependency lock and resolution metadata after Astro pipeline installation and exact direct branding tool declarations; no resolution versions changed. Adds recorded original upstream MIT LICENSE evidence (solidjs/solid tag at commit d2323b07, retrieved 2026-11-03) for solid-js and @solidjs/web 2.0.0-rc.19, whose npm tarballs ship no LICENSE file. siheom (2026-12-07): the lock adds @siheom/solid 0.3.2, applied through a local patch: resolution whose recorded manifest is the unmodified original, and @solidjs/testing-library 1.0.0-rc.2. Security dependency update (2026-12-28): the lock resolves patched versions of vulnerable packages, among them Vite 8.3.8 and 7.3.8, Vitest 4.1.12 and SvelteKit 3.1.1."
     },
     {
