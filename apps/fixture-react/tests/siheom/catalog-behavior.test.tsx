@@ -87,7 +87,7 @@ test('RadioGroup forwards explicit public option control IDs to native labels',(
  render(<K.RadioGroup label="필수 동의" options={[{id:'required-agree-control',value:'yes',label:'동의'}]}/>);expect(screen.getByRole('radio',{name:'동의'})).toHaveAttribute('id','required-agree-control');
 });
 test('Header default navigation forwards public current identity and navigation label',()=>{
- render(<K.Header home={{href:'/local/home',label:'홈',logo:{src:'/local-assets/service-logo.svg',alt:'예제'}}} utilityItems={[]} mainNavigation={[{id:'here',label:'현재 화면',href:'/local/current'}]} currentId="here" navigationLabel="주요 메뉴"/>);expect(screen.getByRole('navigation',{name:'주요 메뉴'}).querySelector('[aria-current="page"]')).toHaveTextContent('현재 화면');
+ render(<K.PageFrame governmentService={false} header={{home:{href:'/local/home',label:'홈',logo:{src:'/local-assets/service-logo.svg',alt:'예제'}},utilityItems:[],mainNavigation:[{id:'here',label:'현재 화면',href:'/local/current'}],currentId:'here',navigationLabel:'주요 메뉴'}}>본문</K.PageFrame>);expect(screen.getByRole('navigation',{name:'주요 메뉴'}).querySelector('[aria-current="page"]')).toHaveTextContent('현재 화면');
 });
 
 test('Snackbar renders its configured information icon as a decorative native graphic',()=>{

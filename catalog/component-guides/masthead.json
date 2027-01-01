@@ -12,5 +12,7 @@
   ],
   "keyboard": [],
   "accessibility": [],
-  "notes": []
+  "notes": [
+    "React에서는 따로 내보내지 않습니다. [`PageFrame`](../compatibility/#react-page-frame)에 `governmentService`를 넘기면 표시합니다."
+  ]
 }

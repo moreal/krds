@@ -34,7 +34,7 @@
     {
       "sourcePath": "apps/fixture-react/src/CatalogExample.tsx",
       "before": "03fcb9c87e04cb962f9792f65e3455e0240c6cada98567d3452081e536fa5ac7",
-      "after": "6b98d7a8421e2bb3119dd7f23066b53871fbe07ce9b6c9b78ec4c0f3ca0e10a3",
+      "after": "d8cf54e5a80ba57fae10e7506bb7ce4f8188ed44f50c6762e03b8818e53471e9",
       "reason": "Comment cleanup (2026-12-13): the comment above CatalogExample that described the fixture and its stories is removed; the React example code is unchanged. Checkbox reset (2026-12-30): a controlled Checkbox with children recomputes its checked value from their defaults on reset."
     },
     {
@@ -160,7 +160,7 @@
     {
       "sourcePath": "docs/compatibility/react.md",
       "before": "6ffe0492427a577949d94b0eae9fc753b0f3c37d228caa99efca95e63cdda891",
-      "after": "7d5128873df6c9ba435675adbd052b55b7a703b6ed7f3974f6682038c79300a4",
+      "after": "7437b5ee84a8e4423f428edf1e1e53848805f860f01859e34d379d6002c5e8d2",
       "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8; no other statement changed."
     },
     {
@@ -232,13 +232,13 @@
     {
       "sourcePath": "packages/react/examples/catalog.tsx",
       "before": "c632e819c3668069d082757708e3a0e371dbe894be820c3e68cda26346d10536",
-      "after": "563614bc5217cb06aa4a69adf5d61f8dd57d0ff6f6ad77bb788d3a3896905fb5",
+      "after": "5ea072e22db807227bd4b1de7776ce47246f7d54cbe477c6c38b24757d8df8db",
       "reason": "Prop combinations rejected by type (2026-12-28): the example drops defaultExpanded from a FAB without actions and selectedIds from static tags, and gives the calendar the name it needs."
     },
     {
       "sourcePath": "packages/react/package.json",
       "before": "5ec4cfb8ed7e5780cf7fabf5e3712f173085c68a7df38054103c6b5a6777f385",
-      "after": "e1590d2164604e56f8afdc09cc339d32801f28d719da7e65031aaa61c771f64d",
+      "after": "e01c6d6787619e35bab652ef2cbb120a8bac83592f61517e29675d52c194a0d9",
       "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change."
     },
     {

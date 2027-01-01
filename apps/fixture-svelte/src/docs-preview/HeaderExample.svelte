@@ -2,7 +2,7 @@
   import Header from '@unofficial-krds/svelte/header';
   import SkipLink from '@unofficial-krds/svelte/skip-link';
   import type { HeaderProps } from '@unofficial-krds/svelte';
-  const props: HeaderProps = {
+  const header: HeaderProps = {
     home: {
       href: '#local-home',
       label: '예제 서비스 홈',
@@ -32,8 +32,8 @@
 <SkipLink
   links={[{ id: 'main', label: '본문 바로가기', targetId: 'main-content' }]}
 />
-<Header {...props} />
-<section id="main-content" tabindex="-1" style="min-height:400px">
+<Header {...header} />
+<main id="main-content" tabindex="-1">
   <h1>예제 신청 서비스</h1>
   <p>지역별 신청 정보를 확인하세요.</p>
-</section>
+</main>

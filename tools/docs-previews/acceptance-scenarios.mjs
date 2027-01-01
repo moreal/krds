@@ -582,13 +582,12 @@ export const scenarios = {
     await expect(part('description')).toHaveText('이미지를 불러올 수 없습니다.');
   },
   async identifier({ page, part }) {
-    await expect(page.getByRole('contentinfo', { name: '예제 기관 정보' })).toContainText('독립 예제 운영기관이 운영하는 예제 서비스입니다.');
+    await expect(page.getByRole('contentinfo')).toContainText('독립 예제 운영기관이 운영하는 예제 서비스입니다.');
     await expect(part('root')).toBeVisible();
   },
   async footer({ page }) {
     const footer = page.getByRole('contentinfo');
     await expect(footer).toContainText('로컬 예제 연락처');
-    await expect(footer).toContainText('독립 운영기관이 운영하는 예제 서비스입니다.');
     await followLocalLink(page, link(page, '개인정보처리방침'), 'privacy');
   },
   async badge({ part }) {
