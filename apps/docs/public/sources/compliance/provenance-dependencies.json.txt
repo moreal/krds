@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lockfileSha256": "11c716eaea2453c6fcfe572a8a3dd9925d388789defea6147047214d80419898",
+  "lockfileSha256": "849a0193f5fccc09ad5d0e3099900d6346646120b5d1d6b5523de22e91da6807",
   "retrievedAt": "2026-10-30T00:10:08.665961+00:00",
   "method": "All npm resolutions in yarn.lock matched to unmodified original package manifests in the integrity-protected Yarn cache. Cache is excluded from public packages. Metadata does not establish copying/bundling.",
   "lockResolutionCount": 1977,
@@ -17138,20 +17138,20 @@
       "cacheFile": "js-tokens-npm-4.0.0-0ac852e9e2-e248708d37.zip",
       "cacheSha256": "7dd22b0cf3c5aa0e2e2be6cafbe4ab905efea7d7e8e70639cddc6625e9937c75"
     },
-    "js-yaml@4.3.2": {
+    "js-yaml@4.3.3": {
       "name": "js-yaml",
-      "version": "4.3.2",
+      "version": "4.3.3",
       "licenseMetadata": "MIT",
-      "manifestPath": "compliance/provenance-dependency-manifests/js-yaml_4.3.2.json",
-      "manifestSha256": "3eeb05aa0ceb4c3686e44c9b5d9b88f914b099ba9a7426b36947e65c6373d9a5",
+      "manifestPath": "compliance/provenance-dependency-manifests/js-yaml_4.3.3.json",
+      "manifestSha256": "ac45cef1b096171fdc6e35805928607f3e20fb435f212b86d665feecb861abc6",
       "licenseDocuments": [
         {
-          "localPath": "LICENSES/dependencies/js-yaml_4.3.2/LICENSE",
+          "localPath": "LICENSES/dependencies/js-yaml_4.3.3/LICENSE",
           "sha256": "a07bc24468b9654ce76a547d47a2db282d07733b715db4c73a98bd63961f9550"
         }
       ],
-      "cacheFile": "js-yaml-npm-4.3.2-d3b0efff68-dedd34c2e8.zip",
-      "cacheSha256": "29d0a4bd1adb743dfa77226f70d01e2b0d0ece0450a3939c8f9a904d3b2422d5"
+      "cacheFile": "js-yaml-npm-4.3.3-5e3c0c8d01-263e4a8fbb.zip",
+      "cacheSha256": "26cbdb0c214e0ba2f4e82570c6b1e28acc5429bfd6aae77efc9254b9198357fe"
     },
     "jsesc@3.1.0": {
       "name": "jsesc",
@@ -27929,8 +27929,8 @@
     }
   ],
   "lastRefresh": {
-    "observedAt": "2026-12-30T12:37:46.859277+00:00",
-    "lockfileSha256": "11c716eaea2453c6fcfe572a8a3dd9925d388789defea6147047214d80419898",
+    "observedAt": "2026-12-30T23:51:59.508131+00:00",
+    "lockfileSha256": "849a0193f5fccc09ad5d0e3099900d6346646120b5d1d6b5523de22e91da6807",
     "method": "Current npm graph rebound to original local Yarn cache manifests and license bytes; original retrieval records retained."
   }
 }
