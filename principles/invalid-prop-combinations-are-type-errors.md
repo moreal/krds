@@ -23,7 +23,7 @@ These combinations are covered:
 
 These stay as checks at run time, because the types cannot decide them:
 
-- The length of a list, uniqueness, and whether an ID exists in a list.
+- The length of a list, uniqueness, and whether an ID exists in a list, when the list comes from data. For a list written in code, see [rules-are-types-before-prose](rules-are-types-before-prose.md).
 - Number ranges, date formats and bounds, and blank strings.
 - What children and slots contain, and names given through `attrs` or slots in Vue.
 - A prop that must not change after mount.

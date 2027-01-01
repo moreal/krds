@@ -9,6 +9,7 @@ Each file in this directory states one principle this repository must keep. The 
 | [krds-pattern-examples-required-guidelines](krds-pattern-examples-required-guidelines.md) | Pattern examples meet the required guidelines of their KRDS service pattern. | Review |
 | [component-docs-official-structure](component-docs-official-structure.md) | Component pages follow the official KRDS section order. | Script |
 | [krds-naming](krds-naming.md) | Names we coin follow the KRDS naming rules. | Script |
+| [rules-are-types-before-prose](rules-are-types-before-prose.md) | A rule the user of a component must keep, when their code can decide it, does not compile when broken. | Review |
 | [invalid-prop-combinations-are-type-errors](invalid-prop-combinations-are-type-errors.md) | A prop combination a component rejects, when the types can decide it, does not compile. | Script |
 | [examples-same-result-in-every-framework](examples-same-result-in-every-framework.md) | An example gives the same result in every framework. | Script |
 | [krds-definition-first](krds-definition-first.md) | What KRDS defines is used as KRDS defines it; what it does not define is marked as ours. | Script |
