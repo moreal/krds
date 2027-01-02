@@ -13,3 +13,5 @@ main form { display: grid; gap: 2.4rem; }
 [data-krds-host="bottom-layout"] [data-krds-component="snackbar"][data-krds-part="root"] { inset-block-end: calc(var(--unofficial-krds-host-navigation-height, 0px) + 1rem + env(safe-area-inset-bottom, 0px)); }
 
 [data-krds-host-layout="catalog"] [data-krds-component] { font-family: var(--krds-typo-font-type), system-ui, sans-serif; }
+
+[data-krds-host="short-page"] footer { margin-block-start: auto; }

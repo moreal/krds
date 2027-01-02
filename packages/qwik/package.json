@@ -65,14 +65,8 @@
       "import": "./dist/index.qwik.mjs",
       "require": "./dist/index.qwik.cjs"
     },
-    "./footer": {
-      "types": "./dist/components/footer/index.d.ts",
-      "qwik": "./dist/index.qwik.mjs",
-      "import": "./dist/index.qwik.mjs",
-      "require": "./dist/index.qwik.cjs"
-    },
-    "./skip-link": {
-      "types": "./dist/components/skip-link/index.d.ts",
+    "./page-frame": {
+      "types": "./dist/components/page-frame/index.d.ts",
       "qwik": "./dist/index.qwik.mjs",
       "import": "./dist/index.qwik.mjs",
       "require": "./dist/index.qwik.cjs"
@@ -227,12 +221,6 @@
       "import": "./dist/index.qwik.mjs",
       "require": "./dist/index.qwik.cjs"
     },
-    "./identifier": {
-      "types": "./dist/components/identifier/index.d.ts",
-      "qwik": "./dist/index.qwik.mjs",
-      "import": "./dist/index.qwik.mjs",
-      "require": "./dist/index.qwik.cjs"
-    },
     "./link": {
       "types": "./dist/components/link/index.d.ts",
       "qwik": "./dist/index.qwik.mjs",
@@ -329,12 +317,6 @@
       "import": "./dist/index.qwik.mjs",
       "require": "./dist/index.qwik.cjs"
     },
-    "./header": {
-      "types": "./dist/components/header/index.d.ts",
-      "qwik": "./dist/index.qwik.mjs",
-      "import": "./dist/index.qwik.mjs",
-      "require": "./dist/index.qwik.cjs"
-    },
     "./step-indicator": {
       "types": "./dist/components/step-indicator/index.d.ts",
       "qwik": "./dist/index.qwik.mjs",
@@ -343,12 +325,6 @@
     },
     "./text-input": {
       "types": "./dist/components/text-input/index.d.ts",
-      "qwik": "./dist/index.qwik.mjs",
-      "import": "./dist/index.qwik.mjs",
-      "require": "./dist/index.qwik.cjs"
-    },
-    "./masthead": {
-      "types": "./dist/components/masthead/index.d.ts",
       "qwik": "./dist/index.qwik.mjs",
       "import": "./dist/index.qwik.mjs",
       "require": "./dist/index.qwik.cjs"

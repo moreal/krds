@@ -10,7 +10,7 @@ const inventory=[];
 try {
  const page=await browser.newPage({viewport:{width:320,height:900},reducedMotion:'reduce'});
  await page.goto(`${server.origin}/gallery.html`);
- await page.waitForFunction(()=>document.querySelectorAll('#gallery > section').length===54);
+ await page.waitForFunction(()=>document.querySelectorAll('#gallery > section').length===50);
  const ids=await page.locator('#gallery > section').evaluateAll(nodes=>nodes.map(node=>node.dataset.component));
  for(const id of ids){
   await page.evaluate(id=>{for(const card of document.querySelectorAll('#gallery > section'))card.style.display=card.dataset.component===id?'':'none';},id);

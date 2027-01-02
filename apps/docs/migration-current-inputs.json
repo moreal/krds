@@ -39,27 +39,27 @@
     },
     {
       "sourcePath": "packages/react/package.json",
-      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change."
+      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change. PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     },
     {
       "sourcePath": "packages/svelte/package.json",
-      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change. The test script no longer repeats the fixture-svelte siheom suite, which fixture-svelte:test already runs (2027-01-01)."
+      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change. The test script no longer repeats the fixture-svelte siheom suite, which fixture-svelte:test already runs (2027-01-01). PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     },
     {
       "sourcePath": "packages/vue/package.json",
-      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change."
+      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change. PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     },
     {
       "sourcePath": "packages/lit/package.json",
-      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change."
+      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change. PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     },
     {
       "sourcePath": "packages/qwik/package.json",
-      "reason": "Native fix-wave test script: the package \"test\" script now also runs the existing resume, anatomy and accessible-media node tests; no dependency, peer, version, export or lockfile change."
+      "reason": "Native fix-wave test script: the package \"test\" script now also runs the existing resume, anatomy and accessible-media node tests; no dependency, peer, version, export or lockfile change. PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     },
     {
       "sourcePath": "packages/angular/package.json",
-      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change."
+      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change. PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     },
     {
       "sourcePath": "specs/components/tutorial-panel.md",
@@ -299,11 +299,11 @@
     },
     {
       "sourcePath": "docs/compatibility/solid.md",
-      "reason": "SolidJS 2 (2026-12-06): rewritten as the user guide for the single SolidJS package: peers solid-js and @solidjs/web, usage, SSR and hydration notes."
+      "reason": "SolidJS 2 (2026-12-06): rewritten as the user guide for the single SolidJS package: peers solid-js and @solidjs/web, usage, SSR and hydration notes. PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     },
     {
       "sourcePath": "packages/solid/package.json",
-      "reason": "SolidJS 2 port (2026-12-06): peers move to solid-js ^2.0.4 and @solidjs/web ^2.0.4 with the matching compiler toolchain; version, name and export map are unchanged."
+      "reason": "SolidJS 2 port (2026-12-06): peers move to solid-js ^2.0.4 and @solidjs/web ^2.0.4 with the matching compiler toolchain; version, name and export map are unchanged. PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     },
     {
       "sourcePath": "apps/fixture-lit/src/full-catalog.ts",
@@ -387,7 +387,7 @@
     },
     {
       "sourcePath": "docs/compatibility/lit.md",
-      "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8; no other statement changed."
+      "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8. PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     },
     {
       "sourcePath": "docs/compatibility/react.md",
@@ -395,11 +395,11 @@
     },
     {
       "sourcePath": "docs/compatibility/svelte.md",
-      "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8; no other statement changed."
+      "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8. PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     },
     {
       "sourcePath": "docs/compatibility/vue.md",
-      "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8; no other statement changed."
+      "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8. PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     },
     {
       "sourcePath": "apps/fixture-qwik/src/catalog-examples.tsx",
@@ -444,6 +444,26 @@
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/StructuredListExample.svelte",
       "reason": "One source for each fact (2027-01-02): the columns are listed once and each item gives a value for each."
+    },
+    {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/MastheadExample.svelte",
+      "reason": "PageFrame renders the parts of a page (2027-01-02): the example passes them as props of PageFrame."
+    },
+    {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/HeaderExample.svelte",
+      "reason": "PageFrame renders the parts of a page (2027-01-02): the example passes them as props of PageFrame."
+    },
+    {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/SkipLinkExample.svelte",
+      "reason": "PageFrame renders the parts of a page (2027-01-02): the example passes them as props of PageFrame."
+    },
+    {
+      "sourcePath": "docs/compatibility/qwik.md",
+      "reason": "PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
+    },
+    {
+      "sourcePath": "docs/compatibility/angular.md",
+      "reason": "PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     }
   ]
 }

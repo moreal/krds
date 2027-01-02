@@ -90,7 +90,7 @@ test('G8 Resize defaults include90 and a native outside pointer dismisses the op
 });
 
 test('G9 Header defaults horizontal and MainMenu renders supplied submenu heading/description', () => {
-  const host = mount(() => <><K.Header home={{ href: '#home', label: 'Home', logo: { src: '/local.svg', alt: 'Service' } }} utilityItems={[]} mainNavigation={[]}/><K.MainMenu items={[{ id: 'described', label: 'Applications', description: 'Meaningful supplied explanation', children: [{ id: 'leaf', label: 'Apply', href: '#apply', description: 'Leaf route explanation' }] }]} defaultExpandedId="described"/></>);
+  const host = mount(() => <><K.PageFrame governmentService={false} header={{ home: { href: '#home', label: 'Home', logo: { src: '/local.svg', alt: 'Service' } }, utilityItems: [], mainNavigation: [] }}>본문</K.PageFrame><K.MainMenu items={[{ id: 'described', label: 'Applications', description: 'Meaningful supplied explanation', children: [{ id: 'leaf', label: 'Apply', href: '#apply', description: 'Leaf route explanation' }] }]} defaultExpandedId="described"/></>);
   expect(host.querySelector('header')?.getAttribute('data-krds-action-layout')).toBe('horizontal');
   expect(host.querySelector('[data-krds-part="submenu-title"]')?.textContent).toBe('Applications');
   expect(host.querySelector('[data-krds-part="description"]')?.textContent).toBe('Meaningful supplied explanation');

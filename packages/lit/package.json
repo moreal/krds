@@ -7,7 +7,7 @@
     "lint": "node ../../tools/check-workspace.mjs",
     "prepublishOnly": "node ../../tools/block-publish.mjs",
     "build:local": "vite build && tsc -p tsconfig.json --emitDeclarationOnly",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json"
   },
   "devDependencies": {
     "@lit-labs/ssr": "4.1.0",
@@ -116,21 +116,13 @@
       "types": "./dist/components/file-upload/index.d.ts",
       "import": "./dist/components/file-upload/index.js"
     },
-    "./footer": {
-      "types": "./dist/components/footer/index.d.ts",
-      "import": "./dist/components/footer/index.js"
-    },
-    "./header": {
-      "types": "./dist/components/header/index.d.ts",
-      "import": "./dist/components/header/index.js"
+    "./page-frame": {
+      "types": "./dist/components/page-frame/index.d.ts",
+      "import": "./dist/components/page-frame/index.js"
     },
     "./help-panel": {
       "types": "./dist/components/help-panel/index.d.ts",
       "import": "./dist/components/help-panel/index.js"
-    },
-    "./identifier": {
-      "types": "./dist/components/identifier/index.d.ts",
-      "import": "./dist/components/identifier/index.js"
     },
     "./image": {
       "types": "./dist/components/image/index.d.ts",
@@ -151,10 +143,6 @@
     "./main-menu": {
       "types": "./dist/components/main-menu/index.d.ts",
       "import": "./dist/components/main-menu/index.js"
-    },
-    "./masthead": {
-      "types": "./dist/components/masthead/index.d.ts",
-      "import": "./dist/components/masthead/index.js"
     },
     "./modal": {
       "types": "./dist/components/modal/index.d.ts",
@@ -187,10 +175,6 @@
     "./side-navigation": {
       "types": "./dist/components/side-navigation/index.d.ts",
       "import": "./dist/components/side-navigation/index.js"
-    },
-    "./skip-link": {
-      "types": "./dist/components/skip-link/index.d.ts",
-      "import": "./dist/components/skip-link/index.js"
     },
     "./snackbar": {
       "types": "./dist/components/snackbar/index.d.ts",

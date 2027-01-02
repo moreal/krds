@@ -140,18 +140,21 @@ test('Accepted appearance properties produce native presentation and functional 
   expect(host.querySelector('[data-krds-component="badge"][data-krds-part="root"]')?.getAttribute('data-krds-state')).toContain('numeric');
 });
 
+const pageHeader={home:{href:'/local/home',label:'홈',logo:{src:'/local-assets/service-logo.svg',alt:'예제'}},utilityItems:[],mainNavigation:[]};
 test('Footer preserves target and rel and discloses every configured new-window destination', () => {
   const link={label:'정책',href:'/local/policy',target:'_blank',rel:'external'};
-  const {host}=mount(()=><K.Footer serviceLogo={{src:'/local-assets/service-logo.svg',alt:'예제'}} contacts={[]} utilityLinks={[link]} privacyPolicy={{...link,label:'개인정보'}} policyLinks={[{...link,label:'이용약관'}]} copyrightText="예제"/>);
-  const anchors=host.querySelectorAll('a');
+  const {host}=mount(()=><K.PageFrame governmentService={false} header={pageHeader} footer={{serviceLogo:{src:'/local-assets/service-logo.svg',alt:'예제'},contacts:[],utilityLinks:[link],privacyPolicy:{...link,label:'개인정보'},policyLinks:[{...link,label:'이용약관'}],copyrightText:'예제'}}>본문</K.PageFrame>);
+  const anchors=host.querySelectorAll<HTMLAnchorElement>('footer a');
   expect(anchors).toHaveLength(3);
   for(const anchor of anchors){expect(anchor.target).toBe('_blank');expect(anchor.rel).toContain('noopener');expect(anchor.rel).toContain('external');expect(anchor.textContent).toContain('새 창');}
 });
 
 test('SkipLink renders a real list and rejects more than three configured links',()=>{
-  const {host}=mount(()=><K.SkipLink links={[{id:'one',label:'본문',targetId:'main'}]}/>);
-  expect(host.querySelectorAll('nav > ul > li > a')).toHaveLength(1);
-  invalid(()=><K.SkipLink links={Array.from({length:4},(_,index)=>({id:String(index),label:String(index),targetId:`target-${index}`}))}/>);
+  const {host}=mount(()=><K.PageFrame governmentService={false} header={pageHeader}>본문</K.PageFrame>);
+  expect(host.querySelectorAll('[data-krds-component="skip-link"] > ul > li > a')).toHaveLength(1);
+  const extra=(index:number)=>({id:String(index),label:String(index),targetId:`target-${index}`});
+  // @ts-expect-error
+  invalid(()=><K.PageFrame governmentService={false} header={pageHeader} extraSkipLinks={[extra(1),extra(2),extra(3)]}>본문</K.PageFrame>);
 });
 
 test('TextList, StepIndicator and Breadcrumb reject unsupported public configurations',()=>{

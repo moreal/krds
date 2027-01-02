@@ -1,12 +1,9 @@
 import {Component,ChangeDetectionStrategy} from '@angular/core';
 import {FormControl,FormGroup,ReactiveFormsModule} from '@angular/forms';
-import {Masthead,Identifier,Header,Footer,SkipLink,MainMenu,Breadcrumb,SideNavigation,InPageNavigation,Pagination,StructuredList,CriticalAlert,Disclosure,Badge,Accordion,Image,Carousel,Table,TextList,Favicon,Link,FAB,RadioGroup,Checkbox,Tag,Switch,StepIndicator,Spinner,HelpPanel,TutorialPanel,ContextualHelp,CoachMark,Tooltip,TTS,Textarea,TextInput,FileUpload,LanguageSwitcher,Resize,AccessibleMedia,VisuallyHidden,RangeSlider,BackButton,BottomSheet,QuantityToggle,Toast,Snackbar,TabBar,Button,NativeSelect,Modal,Tabs,Calendar,DateInput,type FileRecord,type ToastMessage,type SnackbarMessage} from '@unofficial-krds/angular';
-@Component({selector:'krds-public-catalog-examples',standalone:true,changeDetection:ChangeDetectionStrategy.OnPush,imports:[ReactiveFormsModule,Masthead,Identifier,Header,Footer,SkipLink,MainMenu,Breadcrumb,SideNavigation,InPageNavigation,Pagination,StructuredList,CriticalAlert,Disclosure,Badge,Accordion,Image,Carousel,Table,TextList,Favicon,Link,FAB,RadioGroup,Checkbox,Tag,Switch,StepIndicator,Spinner,HelpPanel,TutorialPanel,ContextualHelp,CoachMark,Tooltip,TTS,Textarea,TextInput,FileUpload,LanguageSwitcher,Resize,AccessibleMedia,VisuallyHidden,RangeSlider,BackButton,BottomSheet,QuantityToggle,Toast,Snackbar,TabBar,Button,NativeSelect,Modal,Tabs,Calendar,DateInput],template:`
-<krds-masthead [governmentService]="false"/>
-<krds-identifier institutionName="독립 예제 기관" [logo]="{src:logo.src}"/>
-<krds-header [home]="home" [utilityItems]="[]" [mainNavigation]="navigation" currentId="home" mobileTriggerId="public-header-menu"/>
-<krds-footer [serviceLogo]="logo" [contacts]="[]" [utilityLinks]="[]" [privacyPolicy]="privacy" [policyLinks]="[]" copyrightText="독립 예제"/>
-<krds-skip-link [links]="[{id:'main',label:'본문 바로가기',targetId:'public-main'}]"/>
+import {PageFrame,MainMenu,Breadcrumb,SideNavigation,InPageNavigation,Pagination,StructuredList,CriticalAlert,Disclosure,Badge,Accordion,Image,Carousel,Table,TextList,Favicon,Link,FAB,RadioGroup,Checkbox,Tag,Switch,StepIndicator,Spinner,HelpPanel,TutorialPanel,ContextualHelp,CoachMark,Tooltip,TTS,Textarea,TextInput,FileUpload,LanguageSwitcher,Resize,AccessibleMedia,VisuallyHidden,RangeSlider,BackButton,BottomSheet,QuantityToggle,Toast,Snackbar,TabBar,Button,NativeSelect,Modal,Tabs,Calendar,DateInput,type FileRecord,type ToastMessage,type SnackbarMessage,type PageFrameContract} from '@unofficial-krds/angular';
+@Component({selector:'krds-public-catalog-examples',standalone:true,changeDetection:ChangeDetectionStrategy.OnPush,imports:[ReactiveFormsModule,PageFrame,MainMenu,Breadcrumb,SideNavigation,InPageNavigation,Pagination,StructuredList,CriticalAlert,Disclosure,Badge,Accordion,Image,Carousel,Table,TextList,Favicon,Link,FAB,RadioGroup,Checkbox,Tag,Switch,StepIndicator,Spinner,HelpPanel,TutorialPanel,ContextualHelp,CoachMark,Tooltip,TTS,Textarea,TextInput,FileUpload,LanguageSwitcher,Resize,AccessibleMedia,VisuallyHidden,RangeSlider,BackButton,BottomSheet,QuantityToggle,Toast,Snackbar,TabBar,Button,NativeSelect,Modal,Tabs,Calendar,DateInput],template:`
+<p>공식 정부서비스를 가정한 배너 UI 예시입니다. 실제 공식 정부서비스가 아닙니다.</p>
+<krds-page-frame [page]="page"><h1>예제 서비스</h1></krds-page-frame>
 <krds-main-menu [items]="navigation" label="메인 메뉴" mobileTriggerId="public-menu"/>
 <krds-breadcrumb [home]="home" [items]="[{id:'service',label:'서비스',href:'/local/service'}]"/>
 <krds-side-navigation [items]="navigation" title="예제 메뉴" currentId="home"/>
@@ -58,10 +55,11 @@ import {Masthead,Identifier,Header,Footer,SkipLink,MainMenu,Breadcrumb,SideNavig
 <krds-modal id="public-modal" title="확인" [open]="false"><p>안내 내용을 확인하세요.</p></krds-modal>
 <krds-tabs id="public-tabs" label="주제" [items]="[{value:'one',label:'첫 번째',panel:'첫 번째 내용'},{value:'two',label:'두 번째',panel:'두 번째 내용'}]"/>
 <krds-calendar id="public-calendar" label="날짜 선택" referenceDate="2024-02-15"/>
-<output aria-label="Public form value">{{person.value}}</output><main id="public-main" tabindex="-1"><h1>예제 서비스</h1></main>
+<output aria-label="Public form value">{{person.value}}</output>
 `})
 export class PublicCatalogExamples {
  readonly logo={src:'/local-assets/specimen-logo.svg',alt:'독립 예제 서비스'};readonly home={id:'home',href:'/local/home',label:'홈',logo:this.logo};readonly privacy={href:'/local/policy'};readonly navigation=[{id:'home',label:'홈',href:'/local/home'}];readonly options=[{value:'one',label:'첫 번째'},{value:'two',label:'두 번째'}];readonly pageHref=(page:number)=>'/local/results?page='+page;
+ readonly page:PageFrameContract={governmentService:true,institution:{institutionName:'독립 예제 기관',logo:{src:this.logo.src}},mainId:'public-main',header:{home:this.home,utilityItems:[],mainNavigation:this.navigation,currentId:'home',mobileTriggerId:'public-header-menu'},footer:{serviceLogo:this.logo,contacts:[],utilityLinks:[],privacyPolicy:this.privacy,policyLinks:[],copyrightText:'독립 예제'}};
  readonly person=new FormControl('',{nonNullable:true});readonly reason=new FormControl('',{nonNullable:true});readonly consent=new FormControl(false,{nonNullable:true});readonly notice=new FormControl(false,{nonNullable:true});readonly route=new FormControl<string|null>(null);readonly range=new FormControl(0,{nonNullable:true});readonly quantity=new FormControl(1,{nonNullable:true});readonly region=new FormControl('one',{nonNullable:true});readonly date=new FormControl<string|null>(null);
  readonly form=new FormGroup({person:this.person,reason:this.reason,consent:this.consent,notice:this.notice,route:this.route,range:this.range,quantity:this.quantity,region:this.region,date:this.date});
  files:readonly FileRecord[]=[];toast:ToastMessage|null=null;snackbar:SnackbarMessage|null=null;actions=0;

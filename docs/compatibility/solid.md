@@ -11,7 +11,7 @@
 - 앱에 `solid-js`와 `@solidjs/web`을 함께 설치합니다. 두 패키지는 같은 버전을 씁니다.
 - 공유 패키지 `@unofficial-krds/contracts`, `@unofficial-krds/tokens`, `@unofficial-krds/styles`도 설치합니다. 순서는 [설치하기](../getting-started/installation.md)에 있습니다.
 - 앱 빌드에는 `solid-js` 2를 지원하는 컴파일러(`@solidjs/vite-plugin` 3 등)를 씁니다. `vite-plugin-solid` 2와 `babel-preset-solid`로는 컴파일할 수 없습니다.
-- 컴포넌트는 `@unofficial-krds/solid/<컴포넌트 id>` 경로나 패키지 루트에서 가져옵니다. 예: `import { Modal } from '@unofficial-krds/solid/modal'`.
+- 컴포넌트는 `@unofficial-krds/solid/<컴포넌트 id>` 경로나 패키지 루트에서 가져옵니다. 예: `import { Modal } from '@unofficial-krds/solid/modal'`. 건너뛰기 링크, 공식 배너, 헤더, 푸터, 운영기관 식별자는 [`PageFrame`](README.md#page-frame)으로만 씁니다.
 
 ## 사용법
 

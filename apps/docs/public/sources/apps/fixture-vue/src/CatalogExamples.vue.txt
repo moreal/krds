@@ -3,7 +3,7 @@ import TutorialExample from './TutorialExample.vue';
 import { LocalSpeechDriver, type LocalSpeechSnapshot } from './local-speech-driver';
 import type * as Contracts from '@unofficial-krds/vue';
 import { computed, ref, watch, nextTick, onUnmounted, onMounted, onErrorCaptured } from 'vue';
-import { Masthead, Identifier, Header, Footer, SkipLink, MainMenu, Breadcrumb, SideNavigation, InPageNavigation, Pagination, StructuredList, CriticalAlert, Disclosure, Badge, Accordion, Image, Carousel, Table, TextList, Favicon, Link, FAB, RadioGroup, Checkbox, Tag, Switch, StepIndicator, Spinner, HelpPanel, TutorialPanel, ContextualHelp, CoachMark, Tooltip, TTS, Textarea, TextInput, FileUpload, LanguageSwitcher, Resize, AccessibleMedia, VisuallyHidden, RangeSlider, BackButton, BottomSheet, QuantityToggle, Toast, Snackbar, TabBar, Modal, validateQuantityConfiguration, validateBadgeConfiguration } from '@unofficial-krds/vue';
+import { PageFrame, MainMenu, Breadcrumb, SideNavigation, InPageNavigation, Pagination, StructuredList, CriticalAlert, Disclosure, Badge, Accordion, Image, Carousel, Table, TextList, Favicon, Link, FAB, RadioGroup, Checkbox, Tag, Switch, StepIndicator, Spinner, HelpPanel, TutorialPanel, ContextualHelp, CoachMark, Tooltip, TTS, Textarea, TextInput, FileUpload, LanguageSwitcher, Resize, AccessibleMedia, VisuallyHidden, RangeSlider, BackButton, BottomSheet, QuantityToggle, Toast, Snackbar, TabBar, Modal, validateQuantityConfiguration, validateBadgeConfiguration } from '@unofficial-krds/vue';
 const p = defineProps<{
     componentId: string;
     state: Record<string, any>;
@@ -176,28 +176,33 @@ watch(() => host.value.testConfiguration, configuration => {
     }
 }, { deep: true });
 onUnmounted(() => { unsubscribeSpeech(); speechDriver?.dispose(); confirmResolve?.(false); });
+const pageFrameParts = ['masthead', 'identifier', 'header', 'footer', 'skip-link'];
+const governmentSpecimen = '공식 정부서비스를 가정한 배너 UI 예시입니다. 실제 공식 정부서비스가 아닙니다.';
+const serviceHeader = { home: { href: '/local/home', label: '독립 예제 홈', logo: { src: '/local-assets/service-logo.svg', alt: '독립 예제 서비스' } }, utilityItems: [], mainNavigation: [] };
+const serviceFooter = { serviceLogo: { src: '/local-assets/service-logo.svg', alt: '독립 예제 서비스' }, contacts: [], utilityLinks: [], privacyPolicy: { href: '/local/privacy' }, policyLinks: [], copyrightText: '비공식 독립 로컬 예제' };
+const pageFrameProps = (componentId: string, state: any, host: any, search: () => unknown) => {
+  const [mainLink, ...extraSkipLinks] = state.links ?? [];
+  const { institution, ...footer } = state;
+  switch (componentId) {
+    case 'masthead': return { governmentService: state.governmentService, header: serviceHeader };
+    case 'identifier': return { governmentService: true, institution: state, header: serviceHeader, footer: serviceFooter };
+    case 'header': return { governmentService: false, header: { ...state, search: { label: state.search?.label ?? '검색', onRequest: search } } };
+    case 'footer': return { governmentService: Boolean(institution), institution, header: serviceHeader, footer };
+    default: return { governmentService: false, header: serviceHeader, mainId: host.removeTarget ? 'page-main' : mainLink.targetId, skipTargetId: mainLink.targetId, skipLinkLabel: mainLink.label, skipLinkVisibility: state.visibility, extraSkipLinks };
+  }
+};
+const inPageFrame = computed(() => mounted.value && pageFrameParts.includes(p.componentId));
+const pageFrame = computed(() => inPageFrame.value ? pageFrameProps(p.componentId, { ...s.value, onMobileOpenChange: (detail: { open: boolean }) => p.emit('mobileOpenChange', detail, { mobileOpen: detail.open }) }, host.value, () => { result.value = '검색 열림'; p.emit('searchRequest', {}); }) as any : { tabindex: -1 });
 </script>
 <template>
 <div style="min-height:100vh;display:flex;flex-direction:column" :dir="s.__environment?.direction??'ltr'" :style="{fontSize:host.textZoomPercent===200?'200%':undefined}">
-<template v-if="['masthead','skip-link'].includes(componentId)">
-<SkipLink :links="s.links??[{id:'main',label:'본문 바로가기',targetId:'main-content'}]" :visibility="s.visibility"/>
-<Masthead v-if="componentId==='masthead'&&mounted" :government-service="Boolean(s.governmentService)"/>
-<header>
-<p v-if="host.specimenLabel">{{host.specimenLabel}}</p>
-<a href="/local/home">독립 예제 서비스</a>
-</header>
-</template>
-<template v-if="componentId==='header'&&mounted">
-<SkipLink :links="[{id:'main',label:'본문 바로가기',targetId:'main-content'}]"/>
-<Masthead :government-service="Boolean(s.governmentService)"/>
-<Header @mobile-open-change="emit('mobileOpenChange',$event,{mobileOpen:$event.open})" v-bind="s as Contracts.HeaderContract" :search="{label:s.search?.label??'검색',onRequest:()=>{result='검색 열림';emit('searchRequest',{})}}"/>
-</template>
+<p v-if="inPageFrame&&(host.specimenLabel||componentId==='identifier'||s.institution)">{{host.specimenLabel??governmentSpecimen}}</p>
 <CriticalAlert v-if="componentId==='critical-alert'&&mounted" v-bind="s as Contracts.CriticalAlertContract"/>
-<main :id="!host.removeTarget&&['masthead','skip-link','header'].includes(componentId)?'main-content':undefined" tabindex="-1" style="padding:1rem">
+<component :is="inPageFrame?PageFrame:'main'" v-bind="pageFrame">
 <h1 v-if="componentId!=='critical-alert'">독립 KRDS Vue 예제</h1>
 <h2 v-if="['accordion','structured-list','coach-mark','tutorial-panel','contextual-help'].includes(componentId)">신청 안내</h2>
 <template v-if="mounted">
-<p v-if="componentId==='identifier'">독립 예제 서비스 정보</p>
+<template v-if="componentId==='skip-link'"><section v-for="link in (s.links??[]).slice(1)" :id="link.targetId" :key="link.targetId" tabindex="-1"><h2>{{link.label}}</h2></section></template>
 <MainMenu v-else-if="componentId==='main-menu'" v-bind="s as Contracts.MainMenuContract" @expanded-change="emit('expandedChange',$event,{expandedId:$event.id})" @mobile-open-change="emit('mobileOpenChange',$event,{mobileOpen:$event.open})" @query-change="emit('queryChange',$event,{query:$event.value})"/>
 <Breadcrumb v-else-if="componentId==='breadcrumb'" v-bind="s as Contracts.BreadcrumbContract"/>
 <SideNavigation v-else-if="componentId==='side-navigation'" v-bind="s as Contracts.SideNavigationContract" @expanded-change="emit('expandedChange',$event,{expandedIds:$event.ids})"/>
@@ -362,19 +367,14 @@ onUnmounted(() => { unsubscribeSpeech(); speechDriver?.dispose(); confirmResolve
 <button type="button" @click="answer(false)">{{host.confirmationDialog?.cancelLabel??'취소'}}</button>
 <button type="button" @click="answer(true)">{{host.confirmationDialog?.confirmLabel??'확인'}}</button>
 </Modal>
-</main>
-<footer v-if="componentId==='identifier'&&mounted" data-krds-component="footer" data-krds-part="root" data-krds-state="">
-<img data-krds-component="footer" data-krds-part="logo" data-krds-state="" src="/local-assets/service-logo.svg" alt="독립 예제 서비스"/>
-<Identifier v-bind="s as Contracts.IdentifierContract"/>
-</footer>
-<Footer v-if="componentId==='footer'&&mounted" v-bind="s as Contracts.FooterContract"/>
+</component>
 <TabBar v-if="host.tabBar||host.tabBarPresent||host.tabBarClearance||['fab','toast','snackbar'].includes(componentId)" :items="host.tabBar?.items??[{id:'home',label:'홈',href:'/local/home',icon:'home'}]" :current-id="host.tabBar?.currentId??'home'"/>
 </div>
 </template>
 
 <style scoped>
-main{min-width:0;padding-bottom:8rem!important;}
+div > :deep(main){min-width:0;padding:1rem 1rem 8rem;}
 main input:not([data-krds-component]){max-inline-size:100%;min-inline-size:0;box-sizing:border-box;}
-footer{margin-top:auto;}
+div > :deep(footer){margin-block-start:auto;}
 [data-krds-component="image"]{max-width:100%;height:auto;}
 </style>

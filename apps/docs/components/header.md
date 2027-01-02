@@ -9,11 +9,10 @@ title: 'Header'
 ## 사용법 {#usage}
 
 - 모든 페이지 맨 위에서 서비스 로고, 유틸리티 링크, 검색, 메인 메뉴를 한곳에 제공할 때 씁니다.
-- 건너뛰기 링크(`SkipLink`)와 공식 배너(`Masthead`)를 헤더보다 먼저 둡니다.
 
 ## 알아 둘 점 {#notes}
 
-- React에서는 따로 내보내지 않습니다. 같은 값을 [`PageFrame`](../compatibility/#react-page-frame)의 `header`로 넘깁니다.
+- 따로 가져와 쓰지 않습니다. 같은 값을 [`PageFrame`](../compatibility/#page-frame)의 `header`로 넘깁니다.
 - 헤더가 두 줄을 넘으면 아래로 스크롤할 때 숨기는 것이 좋습니다. 이 동작은 앱에서 따로 구현합니다.
 
 ## 접근성 {#accessibility}

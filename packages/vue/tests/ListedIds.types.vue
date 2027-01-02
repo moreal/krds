@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Accordion, CoachMark, Header, HelpPanel, InPageNavigation, LanguageSwitcher, MainMenu, NativeSelect, RadioGroup, Resize, SideNavigation, StepIndicator, StructuredList, TabBar, Table, Tabs, Tag, TutorialPanel } from '../src/index';
+import { Accordion, CoachMark, HelpPanel, InPageNavigation, LanguageSwitcher, MainMenu, NativeSelect, PageFrame, RadioGroup, Resize, SideNavigation, StepIndicator, StructuredList, TabBar, Table, Tabs, Tag, TutorialPanel } from '../src/index';
 declare const loaded: string;
 declare const listen: () => void;
 const tabs = [{ value: 'a', label: '', content: '' }, { value: 'b', label: '', content: '' }] as const;
@@ -58,10 +58,10 @@ const tutorial = { startActionId: 'start', onTaskChange: listen, onStepChange: l
   <MainMenu :items="navigation" current-id="z" />
   <!-- @vue-expect-error -->
   <MainMenu :items="navigation" default-expanded-id="z" />
-  <Header :home="home" :utility-items="[]" :main-navigation="navigation" current-id="child" />
-  <Header :home="home" :utility-items="[]" :main-navigation="navigation" :current-id="loaded" />
+  <PageFrame :government-service="false" :header="{ home, utilityItems: [], mainNavigation: navigation, currentId: 'child' }">본문</PageFrame>
+  <PageFrame :government-service="false" :header="{ home, utilityItems: [], mainNavigation: navigation, currentId: loaded }">본문</PageFrame>
   <!-- @vue-expect-error -->
-  <Header :home="home" :utility-items="[]" :main-navigation="navigation" current-id="z" />
+  <PageFrame :government-service="false" :header="{ home, utilityItems: [], mainNavigation: navigation, currentId: 'z' }">본문</PageFrame>
   <SideNavigation :items="navigation" current-id="child" :default-expanded-ids="['parent']" />
   <SideNavigation :items="navigation" :current-id="loaded" :default-expanded-ids="[loaded]" />
   <!-- @vue-expect-error -->

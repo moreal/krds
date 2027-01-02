@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watchEffect, nextTick } from 'vue';
-import { Button, TextInput, NativeSelect, Textarea, Spinner, StructuredList, Pagination, RadioGroup, Modal, Header, SideNavigation, Footer, SkipLink, Link, Disclosure } from '@unofficial-krds/vue';
+import { Button, TextInput, NativeSelect, Textarea, Spinner, StructuredList, Pagination, RadioGroup, Modal, PageFrame, SideNavigation, Link, Disclosure } from '@unofficial-krds/vue';
 import type { Identity, Presentation } from './presentation';
 const p = defineProps<{ presentation: Presentation; identity: Identity; hrefForPage: (page: number)=>string }>();
 const emit = defineEmits<{
@@ -29,13 +29,12 @@ const radioOptions=(required:boolean)=>[{id:`example-consent-${required?'require
 <template>
 <div class="pattern-page" :data-pattern-kind="presentation.kind">
   <template v-if="presentation.kind==='layout'">
-    <SkipLink :links="[{id:'main',label:'본문 바로가기',targetId:'example-main-heading'}]"/>
-    <Header :home="{href:presentation.homeHref,label:identity.name,logo:presentation.logo}" :utility-items="[]" :search="{label:presentation.searchLabel,onRequest:()=>emit('layoutSearch')}" :main-navigation="presentation.navigation" :current-id="presentation.currentId" :mobile-open="presentation.mobileOpen" mobile-trigger-id="example-layout-mobile-open" mobile-trigger-label="전체메뉴" navigation-label="주요 메뉴" @mobile-open-change="emit('mobile',$event.open)"/>
     <div class="pattern-layout">
-      <SideNavigation class="pattern-sidebar" title="예제 메뉴" aria-label="예제 메뉴" :items="presentation.navigation" :current-id="presentation.currentId" :expanded-ids="presentation.expandedIds" @expanded-change="emit('expanded',$event.ids)"/>
-      <main id="main-content"><h1 id="example-main-heading" tabindex="-1">{{presentation.title}}</h1><p>{{identity.name}} — {{identity.notice}}</p><p>{{presentation.body}}</p><Link :href="presentation.helpHref" label="키보드 이용 안내"/></main>
+      <PageFrame :government-service="false" skip-target-id="example-main-heading" :header="{home:{href:presentation.homeHref,label:identity.name,logo:presentation.logo},utilityItems:[],search:{label:presentation.searchLabel,onRequest:()=>emit('layoutSearch')},mainNavigation:presentation.navigation,currentId:presentation.currentId,mobileOpen:presentation.mobileOpen,mobileTriggerId:'example-layout-mobile-open',mobileTriggerLabel:'전체메뉴',navigationLabel:'주요 메뉴',onMobileOpenChange:({open})=>emit('mobile',open)}" :footer="{serviceLogo:presentation.logo,contacts:[],utilityLinks:[{label:'키보드 이용 안내',href:presentation.helpHref}],privacyPolicy:{href:presentation.privacyHref},policyLinks:[],copyrightText:identity.copyrightText}">
+        <template #before-main><SideNavigation class="pattern-sidebar" title="예제 메뉴" aria-label="예제 메뉴" :items="presentation.navigation" :current-id="presentation.currentId" :expanded-ids="presentation.expandedIds" @expanded-change="emit('expanded',$event.ids)"/></template>
+        <h1 id="example-main-heading" tabindex="-1">{{presentation.title}}</h1><p>{{identity.name}} — {{identity.notice}}</p><p>{{presentation.body}}</p><Link :href="presentation.helpHref" label="키보드 이용 안내"/>
+      </PageFrame>
     </div>
-    <Footer :service-logo="presentation.logo" :contacts="[]" :utility-links="[{label:'키보드 이용 안내',href:presentation.helpHref}]" :privacy-policy="{href:presentation.privacyHref}" :policy-links="[]" :copyright-text="identity.copyrightText"/>
   </template>
   <main v-else>
     <h1>{{presentation.kind==='form'?'예제 입력폼':presentation.kind==='search'?'로컬 자료 검색':'예제 이용 안내 확인'}}</h1>
@@ -96,8 +95,11 @@ const radioOptions=(required:boolean)=>[{id:`example-consent-${required?'require
 .pattern-page p { margin-block:.75rem; }
 .pattern-page form { display:grid; gap:1rem; }
 .pattern-actions { display:flex; flex-wrap:wrap; gap:1.5rem; margin-block:1rem; }
-.pattern-layout { display:grid; grid-template-columns:minmax(12rem,1fr) minmax(0,3fr); gap:2rem; margin-block:2rem; }
+.pattern-layout { display:grid; grid-template-columns:minmax(12rem,1fr) minmax(0,3fr); column-gap:2rem; }
+.pattern-layout > :deep(*) { grid-column:1 / -1; min-width:0; }
+.pattern-layout > .pattern-sidebar { grid-column:1; grid-row:2; margin-block:2rem; }
+.pattern-layout > :deep(main) { grid-column:2; grid-row:2; margin-block:2rem; }
 .pattern-consent-section { margin-block:2rem; }
 .pattern-stop-notice { font-weight:700; }
-@media(max-width:48rem) { .pattern-layout { display:block; } .pattern-sidebar { display:none; } }
+@media(max-width:48rem) { .pattern-layout { grid-template-columns:minmax(0,1fr); } .pattern-layout > .pattern-sidebar { display:none; } .pattern-layout > :deep(main) { grid-column:1; } }
 </style>

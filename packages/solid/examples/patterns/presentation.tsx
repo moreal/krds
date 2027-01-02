@@ -1,6 +1,6 @@
 import { For, Show, createEffect, onCleanup } from 'solid-js';
-import { Button, TextInput, NativeSelect, Textarea, Spinner, StructuredList, Pagination, RadioGroup, Modal, Header, SideNavigation, Footer, Link, SkipLink, Disclosure } from '@unofficial-krds/solid';
-import type { TextInputProps, NativeSelectProps, TextareaProps, RadioGroupProps, HeaderProps, SideNavigationProps, FooterProps } from '@unofficial-krds/solid';
+import { Button, TextInput, NativeSelect, Textarea, Spinner, StructuredList, Pagination, RadioGroup, Modal, SideNavigation, Link, Disclosure, PageFrame } from '@unofficial-krds/solid';
+import type { TextInputProps, NativeSelectProps, TextareaProps, RadioGroupProps, PageFrameProps, SideNavigationProps } from '@unofficial-krds/solid';
 export interface ExampleIdentity { notice:string;dataNotice:string; }
 export interface FormView { values:{title:string;category:string;detail:string}; errors:readonly {field:'title'|'category'|'detail';targetId:string;errorId:string;message:string}[]; busy:boolean;error:string|null;receiptText:string|null; }
 export interface FormHelp { label:string;items:readonly string[];keyboardLabel:string;keyboardHref:string; }
@@ -51,5 +51,5 @@ export function ConsentPresentation(props:ConsentPresentationProps) {
  <dl><dt>필수 안내</dt><dd>{props.view.requiredChoice?'동의함':'동의하지 않음'}</dd><dt>선택 안내</dt><dd>{props.view.optionalChoice?'동의함':'동의하지 않음'}</dd></dl><Busy pending={props.view.busy}/><Show when={props.view.modalOpen&&props.view.error}><p role="alert">{props.view.error}</p></Show></Modal></main>;
 }
 
-export interface LayoutPresentationProps { identity:ExampleIdentity;header:HeaderProps;sidebar:SideNavigationProps;footer:FooterProps;heading:string;body:string;helpHref:string; }
-export function LayoutPresentation(props:LayoutPresentationProps) {return <div class="pattern-layout"><SkipLink links={[{id:'main',label:'본문 바로가기',targetId:'example-main-heading'}]}/><Header {...props.header}/><div class="pattern-layout-body"><SideNavigation {...props.sidebar}/><main><h1 id="example-main-heading" tabindex={-1}>{props.heading}</h1><Identity identity={props.identity}/><p>{props.body}</p><Link href={props.helpHref} label="키보드 이용 안내"/></main></div><Footer {...props.footer}/></div>;}
+export interface LayoutPresentationProps { identity:ExampleIdentity;header:PageFrameProps['header'];sidebar:SideNavigationProps;footer:NonNullable<PageFrameProps['footer']>;heading:string;body:string;helpHref:string; }
+export function LayoutPresentation(props:LayoutPresentationProps) {return <div class="pattern-layout"><PageFrame governmentService={false} skipTargetId="example-main-heading" header={props.header} footer={props.footer} beforeMain={<SideNavigation {...props.sidebar}/>}><h1 id="example-main-heading" tabindex={-1}>{props.heading}</h1><Identity identity={props.identity}/><p>{props.body}</p><Link href={props.helpHref} label="키보드 이용 안내"/></PageFrame></div>;}

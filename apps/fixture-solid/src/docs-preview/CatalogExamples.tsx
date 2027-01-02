@@ -138,7 +138,7 @@ const serviceHeader = {
   },
   utilityItems: [],
   mainNavigation: [],
-} satisfies K.HeaderProps;
+} satisfies K.PageFrameProps['header'];
 const serviceFooter = {
   serviceLogo: {
     src: '/krds/previews/solid/local-assets/specimen-logo.svg',
@@ -149,7 +149,7 @@ const serviceFooter = {
   privacyPolicy: { href: '#local-privacy' },
   policyLinks: [{ id: 'policy', label: '이용약관', href: '#local-policy' }],
   copyrightText: 'Independent local specimen',
-} satisfies K.FooterProps;
+} satisfies K.PageFrameProps['footer'];
 const HeaderProps = {
   home: {
     href: '#local-home',
@@ -174,14 +174,14 @@ const HeaderProps = {
   ],
   actionLayout: 'horizontal',
   sticky: false,
-} satisfies K.HeaderProps;
+} satisfies K.PageFrameProps['header'];
 const operatingInstitution = {
   institutionName: '독립 예제 운영기관',
   logo: {
     src: '/krds/previews/solid/local-assets/specimen-logo.svg',
   },
   theme: 'light',
-} satisfies K.IdentifierProps;
+} satisfies K.PageFrameProps['institution'];
 const ImageProps = {
   src: '/krds/previews/solid/local-assets/example-landscape.svg',
   alt: '산과 강이 있는 독립 예제 그림',
@@ -504,34 +504,21 @@ export function ContextualHelpExample() {
 }
 export function FooterExample() {
   return (
-    <>
-      <K.SkipLink
-        links={[
-          { id: 'main', label: '본문 바로가기', targetId: 'main-content' },
-        ]}
-      />
-      <K.Header {...serviceHeader} />
-      <main id="main-content" tabindex={-1}>
-        <h2>독립 로컬 예제</h2>
-      </main>
-      <K.Footer {...serviceFooter} />
-    </>
+    <K.PageFrame
+      governmentService={false}
+      header={serviceHeader}
+      footer={serviceFooter}
+    >
+      <h2>독립 로컬 예제</h2>
+    </K.PageFrame>
   );
 }
 export function HeaderExample() {
   return (
-    <>
-      <K.SkipLink
-        links={[
-          { id: 'main', label: '본문 바로가기', targetId: 'main-content' },
-        ]}
-      />
-      <K.Header {...HeaderProps} />
-      <main id="main-content" tabindex={-1}>
-        <h1>예제 신청 서비스</h1>
-        <p>지역별 신청 정보를 확인하세요.</p>
-      </main>
-    </>
+    <K.PageFrame governmentService={false} header={HeaderProps}>
+      <h1>예제 신청 서비스</h1>
+      <p>지역별 신청 정보를 확인하세요.</p>
+    </K.PageFrame>
   );
 }
 export function IdentifierExample() {
@@ -541,17 +528,14 @@ export function IdentifierExample() {
         공식 정부서비스를 가정한 배너 UI 예시입니다. 실제 공식 정부서비스가
         아닙니다.
       </p>
-      <K.SkipLink
-        links={[
-          { id: 'main', label: '본문 바로가기', targetId: 'main-content' },
-        ]}
-      />
-      <K.Masthead governmentService />
-      <K.Header {...serviceHeader} />
-      <main id="main-content" tabindex={-1}>
+      <K.PageFrame
+        governmentService
+        institution={operatingInstitution}
+        header={serviceHeader}
+        footer={serviceFooter}
+      >
         <h2>독립 로컬 예제</h2>
-      </main>
-      <K.Footer {...serviceFooter} institution={operatingInstitution} />
+      </K.PageFrame>
     </>
   );
 }
@@ -576,16 +560,9 @@ export function MastheadExample() {
         공식 정부서비스를 가정한 배너 UI 예시입니다. 실제 공식 정부서비스가
         아닙니다.
       </p>
-      <K.SkipLink
-        links={[
-          { id: 'main', label: '본문 바로가기', targetId: 'main-content' },
-        ]}
-      />
-      <K.Masthead governmentService />
-      <K.Header {...serviceHeader} />
-      <main id="main-content" tabindex={-1}>
+      <K.PageFrame governmentService header={serviceHeader}>
         <h2>독립 로컬 예제</h2>
-      </main>
+      </K.PageFrame>
     </>
   );
 }
@@ -594,20 +571,12 @@ export function SideNavigationExample() {
 }
 export function SkipLinkExample() {
   return (
-    <>
-      <K.SkipLink
-        links={[
-          { id: 'main', label: '본문 바로가기', targetId: 'main-content' },
-        ]}
-      />
-      <K.Header {...serviceHeader} />
-      <main id="main-content" tabindex={-1}>
-        <h2>신청 본문</h2>
-        <K.Button variant="secondary" size="small">
-          신청서 작성
-        </K.Button>
-      </main>
-    </>
+    <K.PageFrame governmentService={false} header={serviceHeader}>
+      <h2>신청 본문</h2>
+      <K.Button variant="secondary" size="small">
+        신청서 작성
+      </K.Button>
+    </K.PageFrame>
   );
 }
 export function StepIndicatorExample() {

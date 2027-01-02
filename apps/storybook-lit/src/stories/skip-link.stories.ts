@@ -1,7 +1,7 @@
 import { LitElement, html } from 'lit';
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { fullCatalogStoryCases, type FullCatalogStoryCase } from '@unofficial-krds/test-contracts';
-import { registerKrdsElements } from '@unofficial-krds/lit';
+import { pageFrame, type PageFrameOptions, registerKrdsElements } from '@unofficial-krds/lit';
 import { LocalState } from '../support/local-state.js';
 registerKrdsElements(customElements);
 class SkipLinkStory extends LitElement {
@@ -13,39 +13,13 @@ class SkipLinkStory extends LitElement {
     override render() {
         this.local.configure(this.recipe);
         const s = this.local.state;
-        return html `<main lang=${this.local.language} @click=${(event: MouseEvent) => this.local.localLink(event)} style="max-inline-size:64rem;margin:auto;padding:1rem;overflow-wrap:anywhere"><h1>로컬 SkipLink 예제</h1><p>비공식 독립 로컬 예제</p><h2>컴포넌트 상태</h2>
-      <krds-skip-link @configuration-error=${(event: CustomEvent) => { this.local.result = event.detail.message; this.requestUpdate(); }}
-        .links=${s.links}
-        .visibility=${s.visibility ?? 'focus-revealed'}
-        @value-change=${(event: CustomEvent) => this.local.accept('value-change', event.detail)}
-        @checked-change=${(event: CustomEvent) => this.local.accept('checked-change', event.detail)}
-        @open-change=${(event: CustomEvent) => this.local.accept('open-change', event.detail)}
-        @expanded-change=${(event: CustomEvent) => this.local.accept('expanded-change', event.detail)}
-        @mobile-open-change=${(event: CustomEvent) => this.local.accept('mobile-open-change', event.detail)}
-        @page-change=${(event: CustomEvent) => this.local.accept('page-change', event.detail)}
-        @index-change=${(event: CustomEvent) => this.local.accept('index-change', event.detail)}
-        @playing-change=${(event: CustomEvent) => this.local.accept('playing-change', event.detail)}
-        @topic-change=${(event: CustomEvent) => this.local.accept('topic-change', event.detail)}
-        @step-change=${(event: CustomEvent) => this.local.accept('step-change', event.detail)}
-        @active-panel-change=${(event: CustomEvent) => this.local.accept('active-panel-change', event.detail)}
-        @running-change=${(event: CustomEvent) => this.local.accept('running-change', event.detail)}
-        @query-change=${(event: CustomEvent) => this.local.accept('query-change', event.detail)}
-        @files-change=${(event: CustomEvent) => this.local.accept('files-change', event.detail)}
-        @selection-change=${(event: CustomEvent) => this.local.accept('selection-change', event.detail)}
-        @sort-change=${(event: CustomEvent) => this.local.accept('sort-change', event.detail)}
-        @remove=${(event: CustomEvent) => this.local.accept('remove', event.detail)}
-        @clear=${(event: CustomEvent) => this.local.accept('clear', event.detail)}
-        @dismiss=${(event: CustomEvent) => this.local.accept('dismiss', event.detail)}
-        @action=${(event: CustomEvent) => this.local.accept('action', event.detail)}
-        @request=${(event: CustomEvent) => this.local.accept('request', event.detail)}
-        @back-request=${(event: CustomEvent) => this.local.accept('back-request', event.detail)}
-        @locale-request=${(event: CustomEvent) => this.local.accept('locale-request', event.detail)}
-        @stop=${(event: CustomEvent) => this.local.accept('stop', event.detail)}
-        @return-request=${(event: CustomEvent) => this.local.accept('return-request', event.detail)}
-      ></krds-skip-link>      ${this.local.host.removeTarget ? '' : s.links.map((link: any) => html`<section id=${link.targetId} tabindex="-1"><h2>${link.label}</h2><a href="/local/item">본문 링크</a></section>`)}
-
+        const [main, ...extraSkipLinks] = s.links;
+        return html `<div lang=${this.local.language} @configuration-error=${(event: CustomEvent) => { this.local.result = event.detail.message; this.requestUpdate(); }} @click=${(event: MouseEvent) => this.local.localLink(event)} style="max-inline-size:64rem;margin:auto;padding:1rem;overflow-wrap:anywhere">${pageFrame({
+        governmentService: false, header: { home: { href: '/local/home', label: '로컬 서비스 홈', logo: { src: '/local-assets/service-logo.svg', alt: '로컬 서비스' } }, utilityItems: [], mainNavigation: [{ id: 'guide', label: '안내', href: '/local/guide' }] }, mainId: this.local.host.removeTarget ? 'page-main' : main.targetId, skipTargetId: main.targetId,
+        skipLinkLabel: main.label, skipLinkVisibility: s.visibility, extraSkipLinks: extraSkipLinks as PageFrameOptions['extraSkipLinks'],
+      }, html`<h1>로컬 SkipLink 예제</h1><p>비공식 독립 로컬 예제</p><h2>신청 안내</h2><a href="/local/application">신청 안내 보기</a>${extraSkipLinks.map((link: any) => html`<section id=${link.targetId} tabindex="-1"><h2>${link.label}</h2></section>`)}`)}
       <p role="status" aria-label="로컬 작업 결과">${this.local.result}</p>
-    </main>`;
+    </div>`;
     }
 }
 if (!customElements.get('krds-skip-link-story'))

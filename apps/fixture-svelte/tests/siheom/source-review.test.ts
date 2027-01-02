@@ -1,12 +1,12 @@
 import {afterEach,expect,test,vi} from 'vitest';
-import {mount,unmount,tick} from 'svelte';
+import {createRawSnippet,mount,unmount,tick} from 'svelte';
 import {page} from 'vitest/browser';
-import {Masthead,FileUpload,TextInput,Textarea,StructuredList} from '@unofficial-krds/svelte';
+import {PageFrame,FileUpload,TextInput,Textarea,StructuredList} from '@unofficial-krds/svelte';
 import type {FileRecord} from '@unofficial-krds/svelte';
 const cleanup:(()=>Promise<void>)[]=[];afterEach(async()=>{for(const callback of cleanup.splice(0))await callback();});
 function host(parent:HTMLElement=document.body){const root=document.createElement('div');parent.append(root);cleanup.push(async()=>root.remove());return root;}
 function record(id:string,name:string):FileRecord{return{id,file:new File([name],name,{type:'text/plain'}),status:'staged'};}
-test('SV01: an unauthorized independent Masthead makes no official-government assertion',async()=>{const root=host();const app=mount(Masthead,{target:root,props:{governmentService:false}});cleanup.push(()=>unmount(app));await tick();expect(root.textContent).not.toContain('대한민국 공식 전자정부');expect(root.querySelector('[data-krds-component=masthead]')).toBeNull();});
+test('SV01: an unauthorized independent Masthead makes no official-government assertion',async()=>{const root=host();const app=mount(PageFrame,{target:root,props:{governmentService:false,children:createRawSnippet(()=>({render:()=>'<p>본문</p>'})),header:{home:{href:'/',label:'Home',logo:{src:'/local-assets/service-logo.svg',alt:'Service'}},utilityItems:[],mainNavigation:[]}}});cleanup.push(()=>unmount(app));await tick();expect(root.textContent).not.toContain('대한민국 공식 전자정부');expect(root.querySelector('[data-krds-component=masthead]')).toBeNull();});
 for(const disabled of [false,true])test(`SV03: same-name uploaders preserve other successful controls; second disabled=${disabled}`,async()=>{
  const form=document.createElement('form');document.body.append(form);cleanup.push(async()=>form.remove());const input=document.createElement('input');input.name='documents';input.value='other-field';form.append(input);
  for(const [index,file] of [record('a','a.txt'),record('b','b.txt')].entries()){const root=host(form);const app=mount(FileUpload,{target:root,props:{files:[file],name:'documents',label:`Upload ${index}`,disabled:index===1&&disabled,onFilesChange:()=>{}}});cleanup.push(()=>unmount(app));}await tick();

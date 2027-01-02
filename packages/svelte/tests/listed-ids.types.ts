@@ -1,5 +1,7 @@
-import { Accordion, CoachMark, Header, HelpPanel, InPageNavigation, LanguageSwitcher, MainMenu, NativeSelect, RadioGroup, Resize, SideNavigation, StepIndicator, StructuredList, TabBar, Table, Tabs, Tag, TutorialPanel } from '../src/lib/index.js';
+import { Accordion, CoachMark, HelpPanel, InPageNavigation, LanguageSwitcher, MainMenu, NativeSelect, PageFrame, RadioGroup, Resize, SideNavigation, StepIndicator, StructuredList, TabBar, Table, Tabs, Tag, TutorialPanel } from '../src/lib/index.js';
+import type { Snippet } from 'svelte';
 
+declare const children: Snippet;
 declare const target: HTMLElement;
 declare const loaded: string;
 declare const listen: () => void;
@@ -43,8 +45,8 @@ export const listed = () => [
   new MainMenu({ target, props: { items: navigation, currentId: 'child', defaultExpandedId: 'parent' } }),
   new MainMenu({ target, props: { items: navigation, defaultExpandedId: null } }),
   new MainMenu({ target, props: { items: navigation, currentId: loaded } }),
-  new Header({ target, props: { home: home, utilityItems: [], mainNavigation: navigation, currentId: 'child' } }),
-  new Header({ target, props: { home: home, utilityItems: [], mainNavigation: navigation, currentId: loaded } }),
+  new PageFrame({ target, props: { governmentService: false, children, header: { home, utilityItems: [], mainNavigation: navigation, currentId: 'child' } } }),
+  new PageFrame({ target, props: { governmentService: false, children, header: { home, utilityItems: [], mainNavigation: navigation, currentId: loaded } } }),
   new SideNavigation({ target, props: { items: navigation, currentId: 'child', defaultExpandedIds: ['parent'] } }),
   new SideNavigation({ target, props: { items: navigation, currentId: loaded, defaultExpandedIds: [loaded] } }),
   new InPageNavigation({ target, props: { sections: headings, onActiveChange: listen, activeId: 'child' } }),
@@ -97,7 +99,7 @@ export const unlisted = () => [
   // @ts-expect-error
   new MainMenu({ target, props: { items: navigation, defaultExpandedId: 'z' } }),
   // @ts-expect-error
-  new Header({ target, props: { home: home, utilityItems: [], mainNavigation: navigation, currentId: 'z' } }),
+  new PageFrame({ target, props: { governmentService: false, children, header: { home, utilityItems: [], mainNavigation: navigation, currentId: 'z' } } }),
   // @ts-expect-error
   new SideNavigation({ target, props: { items: navigation, currentId: 'z' } }),
   // @ts-expect-error

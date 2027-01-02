@@ -1,6 +1,6 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import { createApp, h, nextTick, type Component } from 'vue';
-import { CoachMark, DateInput, Favicon, Header, HelpPanel, MainMenu, QuantityToggle } from '../src/index';
+import { CoachMark, DateInput, Favicon, HelpPanel, MainMenu, PageFrame, QuantityToggle } from '../src/index';
 const cleanup: (() => void)[] = [];
 afterEach(() => { for (const callback of cleanup.splice(0)) callback(); vi.restoreAllMocks(); });
 function mount(render: () => ReturnType<typeof h>) {
@@ -90,7 +90,7 @@ test('Header keeps the only mobile trigger: its MainMenu renders no fallback tri
   const native = window.matchMedia.bind(window);
   vi.spyOn(window, 'matchMedia').mockImplementation(query => query.includes('max-width') ? ({ ...native(query), matches: true, addEventListener() {}, removeEventListener() {} } as MediaQueryList) : native(query));
   const items = [{ id: 'home', label: '홈', href: '/local/home' }];
-  const header = mount(() => h(Header as Component, { home: { href: '/local/home', label: '홈', logo: { src: '/local-assets/specimen-logo.svg', alt: '서비스' } }, utilityItems: [], mainNavigation: items, mobileTriggerId: 'header-menu-open' }));
+  const header = mount(() => h(PageFrame as Component, { governmentService: false, header: { home: { href: '/local/home', label: '홈', logo: { src: '/local-assets/specimen-logo.svg', alt: '서비스' } }, utilityItems: [], mainNavigation: items, mobileTriggerId: 'header-menu-open' } }, () => '본문'));
   const menu = mount(() => h(MainMenu as Component, { items }));
   await settle();
   const triggers = (root: Element) => [...root.querySelectorAll('[data-krds-part="mobile-trigger"]')].map(node => node.getAttribute('data-krds-component'));

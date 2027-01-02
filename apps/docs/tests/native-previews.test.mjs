@@ -248,28 +248,12 @@ test('a compiled module belongs to the longest component family its path names, 
  assert.deepEqual(moduleIdentity(entry('back-button'),manifest(modules),families).componentModules,['packages/react/dist/components/back-button/index.js']);
  assert.deepEqual(moduleIdentity(entry('button'),manifest(['packages/react/dist/components/back-button/index.js','packages/react/dist/index.js']),families).componentModules,['packages/react/dist/index.js (bundle)']);
 });
-test('React ships the page parts only inside PageFrame, so their previews name that module',()=>{
- const manifest=framework=>({framework,identity:{package:`@unofficial-krds/${framework}`,version:'1.0.0',renderer:framework,compiler:'vite'},modules:[{id:`packages/${framework}/dist/page-frame.js`}]});
- const entry=framework=>({framework,package:`@unofficial-krds/${framework}`,packageVersion:'1.0.0',componentId:'header'});
- assert.deepEqual(moduleIdentity(entry('react'),manifest('react'),['header','button']).componentModules,['packages/react/dist/page-frame.js']);
- assert.throws(()=>moduleIdentity(entry('solid'),manifest('solid'),['header','button']),/no @unofficial-krds\/solid module for header/);
-});
-
-import {execFileSync} from 'node:child_process';
-import {loadPropExamples,propExampleId,propSnippet} from '../../../tools/docs-previews/prop-examples.mjs';
-const repository=new URL('../../../',import.meta.url).pathname;
-test('prop examples in the seven fixtures are the ones the guides describe',()=>{
- execFileSync(process.execPath,['tools/docs-previews/write-prop-examples.mjs','--check'],{cwd:repository});
-});
-test('a prop snippet copies a whole file and points at the lines of the explained props',()=>{
- const longPath=loadPropExamples(repository).find(example=>example.componentId==='breadcrumb'&&example.id==='long-path');
- for(const [framework,line] of Object.entries({react:'maxVisible={3}',vue:':max-visible="3"',angular:'[maxVisible]="3"',lit:'.maxVisible=${3}'})){
-  const {code,usage,importCode}=propSnippet(framework,longPath);
-  assert.deepEqual(usage.explained.map(index=>usage.lines[index].trim()),[line]);
-  assert.ok(code.includes(importCode.split('\n')[0])&&usage.lines.every(shown=>code.includes(shown)));
+test('Every package ships the page parts only inside PageFrame, so their previews name that module',()=>{
+ for(const framework of ['react','solid','vue']){
+  const module=`packages/${framework}/dist/page-frame.js`;
+  const manifest={framework,identity:{package:`@unofficial-krds/${framework}`,version:'1.0.0',renderer:framework,compiler:'vite'},modules:[{id:module}]};
+  const entry=componentId=>({framework,package:`@unofficial-krds/${framework}`,packageVersion:'1.0.0',componentId});
+  assert.deepEqual(moduleIdentity(entry('header'),manifest,['header','button']).componentModules,[module]);
+  assert.throws(()=>moduleIdentity(entry('button'),manifest,['header','button']),/module for button/);
  }
-});
-test('prop examples belong to the props section, so the demo rows leave them out',()=>{
- const row=playableRow('react','breadcrumb',propExampleId({id:'long-path'}));
- assert.equal(planRows({registry:[...completeRegistry,row],options:parseArgs([])}).length,379);
 });

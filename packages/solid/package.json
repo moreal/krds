@@ -97,17 +97,11 @@
       "import": "./dist/pagination.js",
       "default": "./dist/pagination.js"
     },
-    "./footer": {
-      "types": "./dist/components/footer/index.d.ts",
-      "node": "./dist/server/footer.js",
-      "import": "./dist/footer.js",
-      "default": "./dist/footer.js"
-    },
-    "./skip-link": {
-      "types": "./dist/components/skip-link/index.d.ts",
-      "node": "./dist/server/skip-link.js",
-      "import": "./dist/skip-link.js",
-      "default": "./dist/skip-link.js"
+    "./page-frame": {
+      "types": "./dist/components/page-frame/index.d.ts",
+      "node": "./dist/server/page-frame.js",
+      "import": "./dist/page-frame.js",
+      "default": "./dist/page-frame.js"
     },
     "./in-page-navigation": {
       "types": "./dist/components/in-page-navigation/index.d.ts",
@@ -138,12 +132,6 @@
       "node": "./dist/server/image.js",
       "import": "./dist/image.js",
       "default": "./dist/image.js"
-    },
-    "./identifier": {
-      "types": "./dist/components/identifier/index.d.ts",
-      "node": "./dist/server/identifier.js",
-      "import": "./dist/identifier.js",
-      "default": "./dist/identifier.js"
     },
     "./link": {
       "types": "./dist/components/link/index.d.ts",
@@ -186,18 +174,6 @@
       "node": "./dist/server/side-navigation.js",
       "import": "./dist/side-navigation.js",
       "default": "./dist/side-navigation.js"
-    },
-    "./header": {
-      "types": "./dist/components/header/index.d.ts",
-      "node": "./dist/server/header.js",
-      "import": "./dist/header.js",
-      "default": "./dist/header.js"
-    },
-    "./masthead": {
-      "types": "./dist/components/masthead/index.d.ts",
-      "node": "./dist/server/masthead.js",
-      "import": "./dist/masthead.js",
-      "default": "./dist/masthead.js"
     },
     "./badge": {
       "types": "./dist/components/badge/index.d.ts",

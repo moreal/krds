@@ -1,12 +1,12 @@
-import {Component,signal} from '@angular/core';
+import {Component,signal,computed} from '@angular/core';
 import {render,screen,waitFor} from '@testing-library/angular';
 import userEvent from '@testing-library/user-event';
-import {Header,Modal,Pagination} from '@unofficial-krds/angular';
+import {Modal,PageFrame,Pagination,type PageFrameContract} from '@unofficial-krds/angular';
 import {afterEach,expect,test} from 'vitest';
 import {page} from 'vitest/browser';
 afterEach(async()=>{await page.viewport(1280,800);});
-@Component({standalone:true,imports:[Header],template:`<krds-header [home]="home" [mainNavigation]="navigation" [mobileOpen]="open()" (mobileOpenChange)="requests.push($event.open);open.set($event.open)"/>`})
-class HeaderHarness{readonly open=signal(false);readonly requests:boolean[]=[];readonly home={href:'/local/home',label:'홈',logo:{src:'/local-assets/specimen-logo.svg',alt:'예제'}};readonly navigation=[{id:'first',label:'첫 메뉴',children:[{id:'leaf',label:'실제 경로',href:'/local/leaf'}]}];}
+@Component({standalone:true,imports:[PageFrame],template:`<krds-page-frame [page]="page()">본문</krds-page-frame>`})
+class HeaderHarness{readonly open=signal(false);readonly requests:boolean[]=[];readonly home={href:'/local/home',label:'홈',logo:{src:'/local-assets/specimen-logo.svg',alt:'예제'}};readonly navigation=[{id:'first',label:'첫 메뉴',children:[{id:'leaf',label:'실제 경로',href:'/local/leaf'}]}];readonly page=computed<PageFrameContract>(()=>({governmentService:false,header:{home:this.home,utilityItems:[],mainNavigation:this.navigation,mobileOpen:this.open(),onMobileOpenChange:({open})=>{this.requests.push(open);this.open.set(open);}}}));}
 test('S3 official native document Escape closes controlled Header layer once and removes its actual isolation',async()=>{
  await page.viewport(390,800);const view=await render(HeaderHarness);const instance=view.fixture.componentInstance;const user=userEvent.setup();const opener=screen.getByRole('button',{name:'전체메뉴'});await user.click(opener);expect(screen.getByRole('dialog',{name:'메인 메뉴'})).toBeVisible();await user.keyboard('{Escape}');await waitFor(()=>expect(document.querySelector('[data-krds-native-layer]')).toBeNull());expect(instance.requests).toEqual([true,false]);await waitFor(()=>expect(opener).toHaveFocus());await user.click(opener);expect(screen.getByRole('dialog',{name:'메인 메뉴'})).toBeVisible();
 });

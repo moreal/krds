@@ -97,17 +97,9 @@
       "types": "./dist/components/fab/FAB.vue.d.ts",
       "import": "./dist/fab.js"
     },
-    "./footer": {
-      "types": "./dist/components/footer/Footer.vue.d.ts",
-      "import": "./dist/footer.js"
-    },
-    "./header": {
-      "types": "./dist/components/header/Header.vue.d.ts",
-      "import": "./dist/header.js"
-    },
-    "./identifier": {
-      "types": "./dist/components/identifier/Identifier.vue.d.ts",
-      "import": "./dist/identifier.js"
+    "./page-frame": {
+      "types": "./dist/components/page-frame/PageFrame.vue.d.ts",
+      "import": "./dist/page-frame.js"
     },
     "./image": {
       "types": "./dist/components/image/Image.vue.d.ts",
@@ -128,10 +120,6 @@
     "./main-menu": {
       "types": "./dist/components/main-menu/MainMenu.vue.d.ts",
       "import": "./dist/main-menu.js"
-    },
-    "./masthead": {
-      "types": "./dist/components/masthead/Masthead.vue.d.ts",
-      "import": "./dist/masthead.js"
     },
     "./pagination": {
       "types": "./dist/components/pagination/Pagination.vue.d.ts",
@@ -156,10 +144,6 @@
     "./side-navigation": {
       "types": "./dist/components/side-navigation/SideNavigation.vue.d.ts",
       "import": "./dist/side-navigation.js"
-    },
-    "./skip-link": {
-      "types": "./dist/components/skip-link/SkipLink.vue.d.ts",
-      "import": "./dist/skip-link.js"
     },
     "./spinner": {
       "types": "./dist/components/spinner/Spinner.vue.d.ts",

@@ -58,7 +58,7 @@ const bounded = (name, flags = '') => new RegExp(`(^|[/#_-])${name}([./_-]|$)`, 
 const namesFamily = (id, family) => bounded(family).test(id) || bounded(pascal(family), 'i').test(id);
 const longestFamilyNamedIn = (id, families) => families.filter(family => namesFamily(id, family)).sort((a, b) => b.length - a.length)[0];
 const pageFrameParts = ['skip-link', 'masthead', 'header', 'footer', 'identifier'];
-const publicModuleOf = ({ framework, componentId }) => framework === 'react' && pageFrameParts.includes(componentId) ? 'page-frame' : componentId;
+const publicModuleOf = ({ componentId }) => pageFrameParts.includes(componentId) ? 'page-frame' : componentId;
 export function moduleIdentity(entry, manifest, families) {
   assert.equal(manifest.framework, entry.framework, 'manifest framework');
   assert.equal(manifest.identity.package, entry.package, 'native package');
