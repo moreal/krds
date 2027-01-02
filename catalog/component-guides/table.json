@@ -56,5 +56,172 @@
     "`caption`에는 표의 목적과 헤더 구성을 풀어 적습니다. 헤더 `label`을 대신하지 않습니다.",
     "행을 대표하는 열이 있으면 `rowHeaderColumnId`로 지정합니다. 자동으로 정해지지 않습니다."
   ],
-  "notes": []
+  "notes": [],
+  "examples": [
+    {
+      "id": "columns",
+      "title": "표 만들기",
+      "description": "열은 `columns`에, 행은 `rows`에 넣습니다. 행의 `cells`는 열의 `id`로 값을 찾습니다.",
+      "props": [
+        {
+          "name": "caption",
+          "note": "표가 무엇을 보여 주는지 적습니다."
+        },
+        {
+          "name": "columns",
+          "note": "`kind`가 `number`인 열은 오른쪽으로 정렬합니다."
+        },
+        {
+          "name": "rows",
+          "note": "`id`는 행마다 달라야 합니다."
+        }
+      ],
+      "values": {
+        "caption": "증명서별 수수료와 처리 기간",
+        "columns": [
+          {
+            "id": "name",
+            "label": "서비스",
+            "kind": "text"
+          },
+          {
+            "id": "fee",
+            "label": "수수료(원)",
+            "kind": "number"
+          },
+          {
+            "id": "days",
+            "label": "처리 기간(일)",
+            "kind": "number"
+          }
+        ],
+        "rows": [
+          {
+            "id": "copy",
+            "cells": {
+              "name": "주민등록등본",
+              "fee": 400,
+              "days": 1
+            }
+          },
+          {
+            "id": "family",
+            "cells": {
+              "name": "가족관계증명서",
+              "fee": 1000,
+              "days": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "row-header",
+      "title": "행 제목 정하기",
+      "description": "각 행이 무엇에 관한 것인지 나타내는 열을 정합니다. 화면 낭독기가 값을 읽을 때 행 제목도 함께 읽습니다.",
+      "props": [
+        {
+          "name": "rowHeaderColumnId",
+          "note": "`columns`에 있는 `id`를 넣습니다."
+        }
+      ],
+      "values": {
+        "caption": "증명서별 수수료와 처리 기간",
+        "rowHeaderColumnId": "name",
+        "columns": [
+          {
+            "id": "name",
+            "label": "서비스",
+            "kind": "text"
+          },
+          {
+            "id": "fee",
+            "label": "수수료(원)",
+            "kind": "number"
+          },
+          {
+            "id": "days",
+            "label": "처리 기간(일)",
+            "kind": "number"
+          }
+        ],
+        "rows": [
+          {
+            "id": "copy",
+            "cells": {
+              "name": "주민등록등본",
+              "fee": 400,
+              "days": 1
+            }
+          },
+          {
+            "id": "family",
+            "cells": {
+              "name": "가족관계증명서",
+              "fee": 1000,
+              "days": 2
+            }
+          }
+        ]
+      },
+      "comparisons": [
+        {
+          "label": "`rowHeaderColumnId`를 빼면",
+          "without": [
+            "rowHeaderColumnId"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "empty-cell",
+      "title": "빈 값 표시하기",
+      "description": "값이 없는 칸은 비워 두지 않고 `null`을 넣습니다. 대시로 표시합니다.",
+      "props": [
+        {
+          "name": "rows",
+          "note": "빈 문자열이 아니라 `null`을 씁니다."
+        }
+      ],
+      "values": {
+        "caption": "증명서별 수수료와 처리 기간",
+        "rowHeaderColumnId": "name",
+        "columns": [
+          {
+            "id": "name",
+            "label": "서비스",
+            "kind": "text"
+          },
+          {
+            "id": "fee",
+            "label": "수수료(원)",
+            "kind": "number"
+          },
+          {
+            "id": "days",
+            "label": "처리 기간(일)",
+            "kind": "number"
+          }
+        ],
+        "rows": [
+          {
+            "id": "copy",
+            "cells": {
+              "name": "주민등록등본",
+              "fee": 400,
+              "days": 1
+            }
+          },
+          {
+            "id": "move",
+            "cells": {
+              "name": "전입신고",
+              "fee": null,
+              "days": 1
+            }
+          }
+        ]
+      }
+    }
+  ]
 }

@@ -33,6 +33,24 @@ title: 'Button'
 
 ## 속성 {#props}
 
+### 중요도에 맞는 모양 고르기 {#props-variant}
+
+한 화면에서 가장 중요한 동작 하나에만 `primary`를 씁니다.
+
+### 크기 바꾸기 {#props-size}
+
+나란히 놓는 버튼은 크기를 맞춥니다.
+
+### 폼 제출하기 {#props-submit}
+
+폼 안에 두고 `type`을 `submit`으로 바꾸면 누를 때 폼을 제출합니다.
+
+### 누를 수 없게 하기 {#props-disabled}
+
+아직 할 수 없는 동작을 막습니다. 왜 누를 수 없는지는 버튼 가까이에 글로 적습니다.
+
+### 모든 속성 {#all-props}
+
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
 | `variant` | `'primary' \| 'secondary' \| 'tertiary' \| 'text' \| 'icon'` | `"primary"` | 버튼의 모양과 강조 수준입니다. `icon`은 아이콘만 보이는 모양이며 접근 가능한 이름이 따로 필요합니다. |

@@ -25,5 +25,116 @@
   ],
   "notes": [
     "`name`, `value`, `form`, `aria-label` 등 `button` 요소의 기본 속성을 그대로 넘길 수 있습니다."
+  ],
+  "examples": [
+    {
+      "id": "variant",
+      "title": "중요도에 맞는 모양 고르기",
+      "description": "한 화면에서 가장 중요한 동작 하나에만 `primary`를 씁니다.",
+      "props": [
+        {
+          "name": "variant",
+          "note": "모양과 강조 수준을 함께 정합니다."
+        },
+        {
+          "name": "children",
+          "note": "무엇을 하는 버튼인지 동사로 적습니다."
+        }
+      ],
+      "values": {
+        "variant": "primary",
+        "children": "신청하기"
+      },
+      "comparisons": [
+        {
+          "label": "두 번째로 중요한 동작은 `secondary`",
+          "with": {
+            "variant": "secondary",
+            "children": "임시 저장"
+          }
+        },
+        {
+          "label": "그 밖의 동작은 `tertiary`",
+          "with": {
+            "variant": "tertiary",
+            "children": "이전"
+          }
+        },
+        {
+          "label": "본문 속 가벼운 동작은 `text`",
+          "with": {
+            "variant": "text",
+            "children": "자세히 보기"
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "title": "크기 바꾸기",
+      "description": "나란히 놓는 버튼은 크기를 맞춥니다.",
+      "props": [
+        {
+          "name": "size",
+          "note": "`xsmall`부터 `xlarge`까지 다섯 가지입니다."
+        }
+      ],
+      "values": {
+        "size": "large",
+        "children": "신청하기"
+      },
+      "comparisons": [
+        {
+          "label": "기본값 `medium`일 때",
+          "without": [
+            "size"
+          ]
+        },
+        {
+          "label": "`small`일 때",
+          "with": {
+            "size": "small"
+          }
+        }
+      ]
+    },
+    {
+      "id": "submit",
+      "title": "폼 제출하기",
+      "description": "폼 안에 두고 `type`을 `submit`으로 바꾸면 누를 때 폼을 제출합니다.",
+      "props": [
+        {
+          "name": "type",
+          "note": "기본값인 `button`은 폼을 제출하지 않습니다."
+        }
+      ],
+      "values": {
+        "type": "submit",
+        "children": "제출하기"
+      }
+    },
+    {
+      "id": "disabled",
+      "title": "누를 수 없게 하기",
+      "description": "아직 할 수 없는 동작을 막습니다. 왜 누를 수 없는지는 버튼 가까이에 글로 적습니다.",
+      "props": [
+        {
+          "name": "disabled",
+          "note": "초점을 받지 않으므로 화면 낭독기 사용자가 지나칠 수 있습니다."
+        }
+      ],
+      "values": {
+        "disabled": true,
+        "children": "다음"
+      },
+      "comparisons": [
+        {
+          "label": "조건을 채워 `disabled`를 빼면",
+          "without": [
+            "disabled"
+          ]
+        }
+      ]
+    }
   ]
 }
