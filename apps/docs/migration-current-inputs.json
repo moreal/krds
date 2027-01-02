@@ -43,7 +43,7 @@
     },
     {
       "sourcePath": "packages/svelte/package.json",
-      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change."
+      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change. The test script no longer repeats the fixture-svelte siheom suite, which fixture-svelte:test already runs (2027-01-01)."
     },
     {
       "sourcePath": "packages/vue/package.json",
