@@ -152,6 +152,11 @@
         "accessibility",
         "keyboard",
         "props",
+        "props-basic",
+        "props-error",
+        "props-indeterminate",
+        "props-chip",
+        "all-props",
         "styling",
         "references"
       ]
@@ -413,6 +418,11 @@
         "accessibility",
         "keyboard",
         "props",
+        "props-options",
+        "props-placeholder",
+        "props-default",
+        "props-disabled-option",
+        "all-props",
         "styling",
         "references"
       ]
@@ -451,6 +461,12 @@
         "accessibility",
         "keyboard",
         "props",
+        "props-options",
+        "props-default",
+        "props-error",
+        "props-disabled-option",
+        "props-chip",
+        "all-props",
         "styling",
         "references"
       ]
@@ -565,6 +581,11 @@
         "when-not-to-use",
         "keyboard",
         "props",
+        "props-default",
+        "props-help",
+        "props-disabled",
+        "props-size",
+        "all-props",
         "styling",
         "references"
       ]
@@ -668,6 +689,10 @@
         "accessibility",
         "keyboard",
         "props",
+        "props-count",
+        "props-rows",
+        "props-error",
+        "all-props",
         "styling",
         "references"
       ]

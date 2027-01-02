@@ -68,7 +68,10 @@ const withoutContent = ({ content: _content, ...item }) => item;
 const withPanels = values => ({ ...values, items: values.items.map(({ value, label, content, ...rest }) => ({ value, label, panel: content, ...rest })) });
 const itemContents = {
   react: { tabs: withPanels },
-  angular: { tabs: values => ({ id: 'guide-tabs', ...withPanels(values) }) },
+  angular: {
+    tabs: values => ({ id: 'guide-tabs', ...withPanels(values) }),
+    'native-select': values => ({ id: values.name, ...values }),
+  },
   vue: { tabs: ({ items, ...values }) => ({ ...values, items: items.map(withoutContent), children: items.map(({ value, content }) => `<template #${value}>${content}</template>`) }) },
 };
 

@@ -591,6 +591,150 @@
     },
     {
       "framework": "vue",
+      "componentId": "checkbox",
+      "exampleId": "props-basic",
+      "status": "playable",
+      "acceptanceId": "checkbox-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/checkbox/basic.vue",
+          "role": "example",
+          "language": "vue",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "native Vue createApp"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "vue",
+      "componentId": "checkbox",
+      "exampleId": "props-error",
+      "status": "playable",
+      "acceptanceId": "checkbox-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/checkbox/error.vue",
+          "role": "example",
+          "language": "vue",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "native Vue createApp"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "vue",
+      "componentId": "checkbox",
+      "exampleId": "props-indeterminate",
+      "status": "playable",
+      "acceptanceId": "checkbox-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/checkbox/indeterminate.vue",
+          "role": "example",
+          "language": "vue",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "native Vue createApp"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "vue",
+      "componentId": "checkbox",
+      "exampleId": "props-chip",
+      "status": "playable",
+      "acceptanceId": "checkbox-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/checkbox/chip.vue",
+          "role": "example",
+          "language": "vue",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "native Vue createApp"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "vue",
       "componentId": "coach-mark",
       "exampleId": "default",
       "status": "playable",
@@ -1197,6 +1341,150 @@
     },
     {
       "framework": "vue",
+      "componentId": "native-select",
+      "exampleId": "props-options",
+      "status": "playable",
+      "acceptanceId": "native-select-default",
+      "classification": "interactive",
+      "minHeight": 242,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/native-select/options.vue",
+          "role": "example",
+          "language": "vue",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "native Vue createApp"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "vue",
+      "componentId": "native-select",
+      "exampleId": "props-placeholder",
+      "status": "playable",
+      "acceptanceId": "native-select-default",
+      "classification": "interactive",
+      "minHeight": 242,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/native-select/placeholder.vue",
+          "role": "example",
+          "language": "vue",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "native Vue createApp"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "vue",
+      "componentId": "native-select",
+      "exampleId": "props-default",
+      "status": "playable",
+      "acceptanceId": "native-select-default",
+      "classification": "interactive",
+      "minHeight": 242,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/native-select/default.vue",
+          "role": "example",
+          "language": "vue",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "native Vue createApp"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "vue",
+      "componentId": "native-select",
+      "exampleId": "props-disabled-option",
+      "status": "playable",
+      "acceptanceId": "native-select-default",
+      "classification": "interactive",
+      "minHeight": 242,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/native-select/disabled-option.vue",
+          "role": "example",
+          "language": "vue",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "native Vue createApp"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "vue",
       "componentId": "pagination",
       "exampleId": "default",
       "status": "playable",
@@ -1282,6 +1570,186 @@
           "role": "example",
           "language": "vue",
           "symbolOrBranch": "FormExample"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "native Vue createApp"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "vue",
+      "componentId": "radio-group",
+      "exampleId": "props-options",
+      "status": "playable",
+      "acceptanceId": "radio-group-default",
+      "classification": "interactive",
+      "minHeight": 306,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/radio-group/options.vue",
+          "role": "example",
+          "language": "vue",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "native Vue createApp"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "vue",
+      "componentId": "radio-group",
+      "exampleId": "props-default",
+      "status": "playable",
+      "acceptanceId": "radio-group-default",
+      "classification": "interactive",
+      "minHeight": 306,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/radio-group/default.vue",
+          "role": "example",
+          "language": "vue",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "native Vue createApp"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "vue",
+      "componentId": "radio-group",
+      "exampleId": "props-error",
+      "status": "playable",
+      "acceptanceId": "radio-group-default",
+      "classification": "interactive",
+      "minHeight": 306,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/radio-group/error.vue",
+          "role": "example",
+          "language": "vue",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "native Vue createApp"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "vue",
+      "componentId": "radio-group",
+      "exampleId": "props-disabled-option",
+      "status": "playable",
+      "acceptanceId": "radio-group-default",
+      "classification": "interactive",
+      "minHeight": 306,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/radio-group/disabled-option.vue",
+          "role": "example",
+          "language": "vue",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "native Vue createApp"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "vue",
+      "componentId": "radio-group",
+      "exampleId": "props-chip",
+      "status": "playable",
+      "acceptanceId": "radio-group-default",
+      "classification": "interactive",
+      "minHeight": 306,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/radio-group/chip.vue",
+          "role": "example",
+          "language": "vue",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
         },
         {
           "path": "apps/fixture-vue/src/docs-preview/main.ts",
@@ -1564,6 +2032,150 @@
           "role": "example",
           "language": "vue",
           "symbolOrBranch": "FormExample"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "native Vue createApp"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "vue",
+      "componentId": "switch",
+      "exampleId": "props-default",
+      "status": "playable",
+      "acceptanceId": "switch-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/switch/default.vue",
+          "role": "example",
+          "language": "vue",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "native Vue createApp"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "vue",
+      "componentId": "switch",
+      "exampleId": "props-help",
+      "status": "playable",
+      "acceptanceId": "switch-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/switch/help.vue",
+          "role": "example",
+          "language": "vue",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "native Vue createApp"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "vue",
+      "componentId": "switch",
+      "exampleId": "props-disabled",
+      "status": "playable",
+      "acceptanceId": "switch-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/switch/disabled.vue",
+          "role": "example",
+          "language": "vue",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "native Vue createApp"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "vue",
+      "componentId": "switch",
+      "exampleId": "props-size",
+      "status": "playable",
+      "acceptanceId": "switch-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/switch/size.vue",
+          "role": "example",
+          "language": "vue",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
         },
         {
           "path": "apps/fixture-vue/src/docs-preview/main.ts",
@@ -2182,6 +2794,114 @@
           "role": "example",
           "language": "vue",
           "symbolOrBranch": "FormExample"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "native Vue createApp"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "vue",
+      "componentId": "textarea",
+      "exampleId": "props-count",
+      "status": "playable",
+      "acceptanceId": "textarea-default",
+      "classification": "interactive",
+      "minHeight": 385,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/textarea/count.vue",
+          "role": "example",
+          "language": "vue",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "native Vue createApp"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "vue",
+      "componentId": "textarea",
+      "exampleId": "props-rows",
+      "status": "playable",
+      "acceptanceId": "textarea-default",
+      "classification": "interactive",
+      "minHeight": 385,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/textarea/rows.vue",
+          "role": "example",
+          "language": "vue",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "native Vue createApp"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "vue",
+      "componentId": "textarea",
+      "exampleId": "props-error",
+      "status": "playable",
+      "acceptanceId": "textarea-default",
+      "classification": "interactive",
+      "minHeight": 385,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/textarea/error.vue",
+          "role": "example",
+          "language": "vue",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-vue/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
         },
         {
           "path": "apps/fixture-vue/src/docs-preview/main.ts",

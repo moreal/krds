@@ -878,6 +878,150 @@
     },
     {
       "framework": "solid",
+      "componentId": "checkbox",
+      "exampleId": "props-basic",
+      "status": "playable",
+      "acceptanceId": "checkbox-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/checkbox/basic.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "solid",
+      "componentId": "checkbox",
+      "exampleId": "props-error",
+      "status": "playable",
+      "acceptanceId": "checkbox-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/checkbox/error.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "solid",
+      "componentId": "checkbox",
+      "exampleId": "props-indeterminate",
+      "status": "playable",
+      "acceptanceId": "checkbox-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/checkbox/indeterminate.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "solid",
+      "componentId": "checkbox",
+      "exampleId": "props-chip",
+      "status": "playable",
+      "acceptanceId": "checkbox-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/checkbox/chip.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "solid",
       "componentId": "coach-mark",
       "exampleId": "default",
       "status": "playable",
@@ -2101,6 +2245,150 @@
     },
     {
       "framework": "solid",
+      "componentId": "native-select",
+      "exampleId": "props-options",
+      "status": "playable",
+      "acceptanceId": "native-select-default",
+      "classification": "interactive",
+      "minHeight": 242,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/native-select/options.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "solid",
+      "componentId": "native-select",
+      "exampleId": "props-placeholder",
+      "status": "playable",
+      "acceptanceId": "native-select-default",
+      "classification": "interactive",
+      "minHeight": 242,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/native-select/placeholder.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "solid",
+      "componentId": "native-select",
+      "exampleId": "props-default",
+      "status": "playable",
+      "acceptanceId": "native-select-default",
+      "classification": "interactive",
+      "minHeight": 242,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/native-select/default.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "solid",
+      "componentId": "native-select",
+      "exampleId": "props-disabled-option",
+      "status": "playable",
+      "acceptanceId": "native-select-default",
+      "classification": "interactive",
+      "minHeight": 242,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/native-select/disabled-option.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "solid",
       "componentId": "pagination",
       "exampleId": "default",
       "status": "playable",
@@ -2274,6 +2562,186 @@
               "endLine": 41
             }
           ]
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "solid",
+      "componentId": "radio-group",
+      "exampleId": "props-options",
+      "status": "playable",
+      "acceptanceId": "radio-group-default",
+      "classification": "interactive",
+      "minHeight": 306,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/radio-group/options.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "solid",
+      "componentId": "radio-group",
+      "exampleId": "props-default",
+      "status": "playable",
+      "acceptanceId": "radio-group-default",
+      "classification": "interactive",
+      "minHeight": 306,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/radio-group/default.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "solid",
+      "componentId": "radio-group",
+      "exampleId": "props-error",
+      "status": "playable",
+      "acceptanceId": "radio-group-default",
+      "classification": "interactive",
+      "minHeight": 306,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/radio-group/error.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "solid",
+      "componentId": "radio-group",
+      "exampleId": "props-disabled-option",
+      "status": "playable",
+      "acceptanceId": "radio-group-default",
+      "classification": "interactive",
+      "minHeight": 306,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/radio-group/disabled-option.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "solid",
+      "componentId": "radio-group",
+      "exampleId": "props-chip",
+      "status": "playable",
+      "acceptanceId": "radio-group-default",
+      "classification": "interactive",
+      "minHeight": 306,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/radio-group/chip.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
         },
         {
           "path": "apps/fixture-solid/src/docs-preview/main.tsx",
@@ -2830,6 +3298,150 @@
               "endLine": 50
             }
           ]
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "solid",
+      "componentId": "switch",
+      "exampleId": "props-default",
+      "status": "playable",
+      "acceptanceId": "switch-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/switch/default.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "solid",
+      "componentId": "switch",
+      "exampleId": "props-help",
+      "status": "playable",
+      "acceptanceId": "switch-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/switch/help.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "solid",
+      "componentId": "switch",
+      "exampleId": "props-disabled",
+      "status": "playable",
+      "acceptanceId": "switch-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/switch/disabled.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "solid",
+      "componentId": "switch",
+      "exampleId": "props-size",
+      "status": "playable",
+      "acceptanceId": "switch-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/switch/size.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
         },
         {
           "path": "apps/fixture-solid/src/docs-preview/main.tsx",
@@ -3651,6 +4263,114 @@
               "endLine": 57
             }
           ]
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "solid",
+      "componentId": "textarea",
+      "exampleId": "props-count",
+      "status": "playable",
+      "acceptanceId": "textarea-default",
+      "classification": "interactive",
+      "minHeight": 385,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/textarea/count.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "solid",
+      "componentId": "textarea",
+      "exampleId": "props-rows",
+      "status": "playable",
+      "acceptanceId": "textarea-default",
+      "classification": "interactive",
+      "minHeight": 385,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/textarea/rows.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/main.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "solid",
+      "componentId": "textarea",
+      "exampleId": "props-error",
+      "status": "playable",
+      "acceptanceId": "textarea-default",
+      "classification": "interactive",
+      "minHeight": 385,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/textarea/error.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-solid/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
         },
         {
           "path": "apps/fixture-solid/src/docs-preview/main.tsx",

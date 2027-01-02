@@ -1,8 +1,2207 @@
 {
   "schemaVersion": 1,
-  "added": [],
-  "removed": [],
-  "changed": [],
+  "added": [
+    {
+      "destination": "apps/docs/dist/previews/lit/assets/index-CzO2pWWA.js",
+      "framework": "lit",
+      "path": "assets/index-CzO2pWWA.js",
+      "sha256": "36a6597908a59f41532bdaf9e35c615b690b55088da37357ab35f4a9a3350001",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/assets/CHTbIV_I-bundle-graph.json",
+      "framework": "qwik",
+      "path": "assets/CHTbIV_I-bundle-graph.json",
+      "sha256": "e258b46271c15d5d2dd0b07df95290904b4518f6e65e419e3b0eebe9838f55f4",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-_ZH-PaOQ.js",
+      "framework": "qwik",
+      "path": "build/q-_ZH-PaOQ.js",
+      "sha256": "c425dcf8972bc8b215d449fdde9677a58c547dd15d2be9a96d35a2b7600fd457",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-2iqkZIq5.js",
+      "framework": "qwik",
+      "path": "build/q-2iqkZIq5.js",
+      "sha256": "86926a256e095065457bcd70a37fca35def784376cab7e1bce09aab728d7d00c",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-BEuunRfl.js",
+      "framework": "qwik",
+      "path": "build/q-BEuunRfl.js",
+      "sha256": "9764209a451e7579a58f9f5c42b23e29543b3de4dec0ee5b638ce192d9deb819",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-BJWToCB5.js",
+      "framework": "qwik",
+      "path": "build/q-BJWToCB5.js",
+      "sha256": "7ef1afddd4b42183f572f8482b4e4167b90c63b34c87c2c3fb9046cf0f6ed3ee",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-BKaq3Vn2.js",
+      "framework": "qwik",
+      "path": "build/q-BKaq3Vn2.js",
+      "sha256": "4caf27194291bc6d3eaa670ed7d87a48687e3b26640b70eb6db174f26adfa72a",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-C31gAqFh.js",
+      "framework": "qwik",
+      "path": "build/q-C31gAqFh.js",
+      "sha256": "6cb3acc0039bf427393f58855580b17fb123d7a755313eaf039cce13e939322a",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-CgB8gSu4.js",
+      "framework": "qwik",
+      "path": "build/q-CgB8gSu4.js",
+      "sha256": "9bd67a0e86ecc83f81e1d5ca6d3b20fe3fdd625ea2cfa7b0c9b21f8979491a9e",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-CpAfbr4W.js",
+      "framework": "qwik",
+      "path": "build/q-CpAfbr4W.js",
+      "sha256": "11653d207b1e27606469cabd159da8d94ee4c8d40ca9c1576c3febc2cffa0a71",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-CXGO02Lp.js",
+      "framework": "qwik",
+      "path": "build/q-CXGO02Lp.js",
+      "sha256": "0ace05f2661ce7d65edf4f92059b3b629a3d092a6d17ed8f4eb2ada2cca7409b",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-CZSXqe3P.js",
+      "framework": "qwik",
+      "path": "build/q-CZSXqe3P.js",
+      "sha256": "c1bb19fd69f807193e9af45d8dfb95b01326820a5d7af9ea88935cbb9355f8a2",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-D47KPRtB.js",
+      "framework": "qwik",
+      "path": "build/q-D47KPRtB.js",
+      "sha256": "3ed48d9b24119c00a3e7feb4b9af190be6449319c68f74eafccd75e984a780cc",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-D5WvLGGP.js",
+      "framework": "qwik",
+      "path": "build/q-D5WvLGGP.js",
+      "sha256": "a9dfb66dec7e356794984017e02fe1be997a2d5559a9968ccabfafb2d541b788",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-DHZuUx3B.js",
+      "framework": "qwik",
+      "path": "build/q-DHZuUx3B.js",
+      "sha256": "c6e34d3a2d18f7917fa8461ed843516e690d724c9d825fcb27fd7c808551d5d6",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-Dra5BPcL.js",
+      "framework": "qwik",
+      "path": "build/q-Dra5BPcL.js",
+      "sha256": "45beb25e7aca97ded3157f70e3a03ee6bc8c78584e007f97c7d22fe41645c7e8",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-m2rMghdX.js",
+      "framework": "qwik",
+      "path": "build/q-m2rMghdX.js",
+      "sha256": "bfcec037a0417b474bc5235bc1c8482d86f08200d460acc342ae0eebf715cdb8",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-n3RFYTMR.js",
+      "framework": "qwik",
+      "path": "build/q-n3RFYTMR.js",
+      "sha256": "87cf2c5efae73bdf96c7a08b126146b58919018e672f10660a27f400abfb7c98",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-oEIB6b14.js",
+      "framework": "qwik",
+      "path": "build/q-oEIB6b14.js",
+      "sha256": "7c1aa6d5b3895955c7e80c1dcfd2882acfbc845718ab093e1c3e186230ca3117",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-qp2TJt98.js",
+      "framework": "qwik",
+      "path": "build/q-qp2TJt98.js",
+      "sha256": "e5771460d57f586997b0cea8ca88a2e92a6104b4682930a121aca6fc42a2fe4a",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-v930AzDC.js",
+      "framework": "qwik",
+      "path": "build/q-v930AzDC.js",
+      "sha256": "29b6793ca37a9f04252342f8c6c3cfc47c3ded05a78d7d14c1ae3df8ccbe3822",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-WvOLzN8S.js",
+      "framework": "qwik",
+      "path": "build/q-WvOLzN8S.js",
+      "sha256": "bd1e79133f198820e53db33ed3944123f8f98cf49ecf56f409abae2485de48a6",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-yPSO4Fqx.js",
+      "framework": "qwik",
+      "path": "build/q-yPSO4Fqx.js",
+      "sha256": "f321d02143323f698fe2db5ef82a30ed17ccd95222f19ea226c4d71cd86b7d2b",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/checkbox/props-basic/index.html",
+      "framework": "qwik",
+      "path": "checkbox/props-basic/index.html",
+      "sha256": "febacc73a05adf1d906651f7c6f1e67037c25df2ba43162caa6c560b7953d07c",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/checkbox/props-chip/index.html",
+      "framework": "qwik",
+      "path": "checkbox/props-chip/index.html",
+      "sha256": "4deb3b1b3878df1e85c9d1f17fb79ad71d57cedf67cf75f5daa91f7fc1c0ebd6",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/checkbox/props-error/index.html",
+      "framework": "qwik",
+      "path": "checkbox/props-error/index.html",
+      "sha256": "0fce76ecf80aa2efed9ded5c294a9fad78e38f0be4babf2ce419c0c8c6868f7e",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/checkbox/props-indeterminate/index.html",
+      "framework": "qwik",
+      "path": "checkbox/props-indeterminate/index.html",
+      "sha256": "09d1bbf7489d2736c83564257cf6b376020f2afc9b6ba437b80f5c83a8fd1e6d",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/native-select/props-default/index.html",
+      "framework": "qwik",
+      "path": "native-select/props-default/index.html",
+      "sha256": "665037742084f5351c4a52e2ebec4f056b408cba5abb0af4986ebd0d3bbd58c9",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/native-select/props-disabled-option/index.html",
+      "framework": "qwik",
+      "path": "native-select/props-disabled-option/index.html",
+      "sha256": "cd47ad98543504838d23eaafa5263b2afb93e3bc1fe4d5bc6edf7bbfbc15b132",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/native-select/props-options/index.html",
+      "framework": "qwik",
+      "path": "native-select/props-options/index.html",
+      "sha256": "4ce18ce81a576fa546351feb7ea5f4385aec455129238ca1006314ed63ebe0d8",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/native-select/props-placeholder/index.html",
+      "framework": "qwik",
+      "path": "native-select/props-placeholder/index.html",
+      "sha256": "b6ff0fb296624384d52f7f0c3788624893ae8d4076c9001d4dca70b07945113e",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/radio-group/props-chip/index.html",
+      "framework": "qwik",
+      "path": "radio-group/props-chip/index.html",
+      "sha256": "4db89b55f431703e3a5c1a7f32217d667956d3deac5a20e60c8591b975caf893",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/radio-group/props-default/index.html",
+      "framework": "qwik",
+      "path": "radio-group/props-default/index.html",
+      "sha256": "0691b17db9febe0f050cba650b3027ff0a855556beb88d8de9cdd418ba6757a2",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/radio-group/props-disabled-option/index.html",
+      "framework": "qwik",
+      "path": "radio-group/props-disabled-option/index.html",
+      "sha256": "bcc45d4021f2c15d5b329890d433aa6f8b6175bc33c1f9c4cd4e570ce0fa04f3",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/radio-group/props-error/index.html",
+      "framework": "qwik",
+      "path": "radio-group/props-error/index.html",
+      "sha256": "c83adf25a01b1ba57615110572779c089316e1c8d119121e6daebeea7eba9377",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/radio-group/props-options/index.html",
+      "framework": "qwik",
+      "path": "radio-group/props-options/index.html",
+      "sha256": "14059f8b0e682ca1c7b1bb35e5e5691b611f05f61f6bea8178e6a59d42f7368b",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/switch/props-default/index.html",
+      "framework": "qwik",
+      "path": "switch/props-default/index.html",
+      "sha256": "c7066898ddcc0dad00a2d29b28dbbe48c3044eabc53e879b9322a4370cae053c",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/switch/props-disabled/index.html",
+      "framework": "qwik",
+      "path": "switch/props-disabled/index.html",
+      "sha256": "5d462d9a0958d7826c9352c2fb2fc89d4bcf19ce7dbec3482ebcec1e99197e2f",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/switch/props-help/index.html",
+      "framework": "qwik",
+      "path": "switch/props-help/index.html",
+      "sha256": "e210e70ab25007c15a3df8b45503d54af125f15806dd3a5541302d14b9bb9e32",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/switch/props-size/index.html",
+      "framework": "qwik",
+      "path": "switch/props-size/index.html",
+      "sha256": "bdc90089e0c73b5e8c7dd7f58cfdb635399fb14f7005e9a9a73e9decf16e1505",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/textarea/props-count/index.html",
+      "framework": "qwik",
+      "path": "textarea/props-count/index.html",
+      "sha256": "58862412b4bd0c13ae630d5a33981b48cd996afdb366b825db5a505205cfe68d",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/textarea/props-error/index.html",
+      "framework": "qwik",
+      "path": "textarea/props-error/index.html",
+      "sha256": "231fd7e683ddca825bdfc66af4b8b3b9d3547dc81f4a8c2ddc10fad5b5001fdc",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/textarea/props-rows/index.html",
+      "framework": "qwik",
+      "path": "textarea/props-rows/index.html",
+      "sha256": "49857e5f5134c36743ba4567805ecfee5ca00de283b772f002aaaf9838f90662",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/react/assets/index-uftjfdaA.js",
+      "framework": "react",
+      "path": "assets/index-uftjfdaA.js",
+      "sha256": "8888f464d6a2e1b67e28d2f0aff0727a1d86e69f02695c07712854825a2a9a22",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/solid/assets/index-CYwFGnTr.js",
+      "framework": "solid",
+      "path": "assets/index-CYwFGnTr.js",
+      "sha256": "6c533779c9bac7f0c16a6317f7b2e201e3b66c9eecd8d0feeb31abac084cb378",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/svelte/assets/index-CLiUdTS6.js",
+      "framework": "svelte",
+      "path": "assets/index-CLiUdTS6.js",
+      "sha256": "487749abebb315c00eeb660970a67c2bed223e6885d19e403a873795b143b107",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/vue/assets/index-ufKeibSv.js",
+      "framework": "vue",
+      "path": "assets/index-ufKeibSv.js",
+      "sha256": "38b6796b7c9a80f4c11b4de9d756b671ee6728baa8dd3bf75a89ed22ff3880cc",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/lit/assets/index-CzO2pWWA.js",
+      "framework": "lit",
+      "path": "assets/index-CzO2pWWA.js",
+      "sha256": "36a6597908a59f41532bdaf9e35c615b690b55088da37357ab35f4a9a3350001",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/assets/CHTbIV_I-bundle-graph.json",
+      "framework": "qwik",
+      "path": "assets/CHTbIV_I-bundle-graph.json",
+      "sha256": "e258b46271c15d5d2dd0b07df95290904b4518f6e65e419e3b0eebe9838f55f4",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-_ZH-PaOQ.js",
+      "framework": "qwik",
+      "path": "build/q-_ZH-PaOQ.js",
+      "sha256": "c425dcf8972bc8b215d449fdde9677a58c547dd15d2be9a96d35a2b7600fd457",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-2iqkZIq5.js",
+      "framework": "qwik",
+      "path": "build/q-2iqkZIq5.js",
+      "sha256": "86926a256e095065457bcd70a37fca35def784376cab7e1bce09aab728d7d00c",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-BEuunRfl.js",
+      "framework": "qwik",
+      "path": "build/q-BEuunRfl.js",
+      "sha256": "9764209a451e7579a58f9f5c42b23e29543b3de4dec0ee5b638ce192d9deb819",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-BJWToCB5.js",
+      "framework": "qwik",
+      "path": "build/q-BJWToCB5.js",
+      "sha256": "7ef1afddd4b42183f572f8482b4e4167b90c63b34c87c2c3fb9046cf0f6ed3ee",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-BKaq3Vn2.js",
+      "framework": "qwik",
+      "path": "build/q-BKaq3Vn2.js",
+      "sha256": "4caf27194291bc6d3eaa670ed7d87a48687e3b26640b70eb6db174f26adfa72a",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-C31gAqFh.js",
+      "framework": "qwik",
+      "path": "build/q-C31gAqFh.js",
+      "sha256": "6cb3acc0039bf427393f58855580b17fb123d7a755313eaf039cce13e939322a",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-CgB8gSu4.js",
+      "framework": "qwik",
+      "path": "build/q-CgB8gSu4.js",
+      "sha256": "9bd67a0e86ecc83f81e1d5ca6d3b20fe3fdd625ea2cfa7b0c9b21f8979491a9e",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-CpAfbr4W.js",
+      "framework": "qwik",
+      "path": "build/q-CpAfbr4W.js",
+      "sha256": "11653d207b1e27606469cabd159da8d94ee4c8d40ca9c1576c3febc2cffa0a71",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-CXGO02Lp.js",
+      "framework": "qwik",
+      "path": "build/q-CXGO02Lp.js",
+      "sha256": "0ace05f2661ce7d65edf4f92059b3b629a3d092a6d17ed8f4eb2ada2cca7409b",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-CZSXqe3P.js",
+      "framework": "qwik",
+      "path": "build/q-CZSXqe3P.js",
+      "sha256": "c1bb19fd69f807193e9af45d8dfb95b01326820a5d7af9ea88935cbb9355f8a2",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-D47KPRtB.js",
+      "framework": "qwik",
+      "path": "build/q-D47KPRtB.js",
+      "sha256": "3ed48d9b24119c00a3e7feb4b9af190be6449319c68f74eafccd75e984a780cc",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-D5WvLGGP.js",
+      "framework": "qwik",
+      "path": "build/q-D5WvLGGP.js",
+      "sha256": "a9dfb66dec7e356794984017e02fe1be997a2d5559a9968ccabfafb2d541b788",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-DHZuUx3B.js",
+      "framework": "qwik",
+      "path": "build/q-DHZuUx3B.js",
+      "sha256": "c6e34d3a2d18f7917fa8461ed843516e690d724c9d825fcb27fd7c808551d5d6",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-Dra5BPcL.js",
+      "framework": "qwik",
+      "path": "build/q-Dra5BPcL.js",
+      "sha256": "45beb25e7aca97ded3157f70e3a03ee6bc8c78584e007f97c7d22fe41645c7e8",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-m2rMghdX.js",
+      "framework": "qwik",
+      "path": "build/q-m2rMghdX.js",
+      "sha256": "bfcec037a0417b474bc5235bc1c8482d86f08200d460acc342ae0eebf715cdb8",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-n3RFYTMR.js",
+      "framework": "qwik",
+      "path": "build/q-n3RFYTMR.js",
+      "sha256": "87cf2c5efae73bdf96c7a08b126146b58919018e672f10660a27f400abfb7c98",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-oEIB6b14.js",
+      "framework": "qwik",
+      "path": "build/q-oEIB6b14.js",
+      "sha256": "7c1aa6d5b3895955c7e80c1dcfd2882acfbc845718ab093e1c3e186230ca3117",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-qp2TJt98.js",
+      "framework": "qwik",
+      "path": "build/q-qp2TJt98.js",
+      "sha256": "e5771460d57f586997b0cea8ca88a2e92a6104b4682930a121aca6fc42a2fe4a",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-v930AzDC.js",
+      "framework": "qwik",
+      "path": "build/q-v930AzDC.js",
+      "sha256": "29b6793ca37a9f04252342f8c6c3cfc47c3ded05a78d7d14c1ae3df8ccbe3822",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-WvOLzN8S.js",
+      "framework": "qwik",
+      "path": "build/q-WvOLzN8S.js",
+      "sha256": "bd1e79133f198820e53db33ed3944123f8f98cf49ecf56f409abae2485de48a6",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-yPSO4Fqx.js",
+      "framework": "qwik",
+      "path": "build/q-yPSO4Fqx.js",
+      "sha256": "f321d02143323f698fe2db5ef82a30ed17ccd95222f19ea226c4d71cd86b7d2b",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/checkbox/props-basic/index.html",
+      "framework": "qwik",
+      "path": "checkbox/props-basic/index.html",
+      "sha256": "febacc73a05adf1d906651f7c6f1e67037c25df2ba43162caa6c560b7953d07c",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/checkbox/props-chip/index.html",
+      "framework": "qwik",
+      "path": "checkbox/props-chip/index.html",
+      "sha256": "4deb3b1b3878df1e85c9d1f17fb79ad71d57cedf67cf75f5daa91f7fc1c0ebd6",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/checkbox/props-error/index.html",
+      "framework": "qwik",
+      "path": "checkbox/props-error/index.html",
+      "sha256": "0fce76ecf80aa2efed9ded5c294a9fad78e38f0be4babf2ce419c0c8c6868f7e",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/checkbox/props-indeterminate/index.html",
+      "framework": "qwik",
+      "path": "checkbox/props-indeterminate/index.html",
+      "sha256": "09d1bbf7489d2736c83564257cf6b376020f2afc9b6ba437b80f5c83a8fd1e6d",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/native-select/props-default/index.html",
+      "framework": "qwik",
+      "path": "native-select/props-default/index.html",
+      "sha256": "665037742084f5351c4a52e2ebec4f056b408cba5abb0af4986ebd0d3bbd58c9",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/native-select/props-disabled-option/index.html",
+      "framework": "qwik",
+      "path": "native-select/props-disabled-option/index.html",
+      "sha256": "cd47ad98543504838d23eaafa5263b2afb93e3bc1fe4d5bc6edf7bbfbc15b132",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/native-select/props-options/index.html",
+      "framework": "qwik",
+      "path": "native-select/props-options/index.html",
+      "sha256": "4ce18ce81a576fa546351feb7ea5f4385aec455129238ca1006314ed63ebe0d8",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/native-select/props-placeholder/index.html",
+      "framework": "qwik",
+      "path": "native-select/props-placeholder/index.html",
+      "sha256": "b6ff0fb296624384d52f7f0c3788624893ae8d4076c9001d4dca70b07945113e",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/radio-group/props-chip/index.html",
+      "framework": "qwik",
+      "path": "radio-group/props-chip/index.html",
+      "sha256": "4db89b55f431703e3a5c1a7f32217d667956d3deac5a20e60c8591b975caf893",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/radio-group/props-default/index.html",
+      "framework": "qwik",
+      "path": "radio-group/props-default/index.html",
+      "sha256": "0691b17db9febe0f050cba650b3027ff0a855556beb88d8de9cdd418ba6757a2",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/radio-group/props-disabled-option/index.html",
+      "framework": "qwik",
+      "path": "radio-group/props-disabled-option/index.html",
+      "sha256": "bcc45d4021f2c15d5b329890d433aa6f8b6175bc33c1f9c4cd4e570ce0fa04f3",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/radio-group/props-error/index.html",
+      "framework": "qwik",
+      "path": "radio-group/props-error/index.html",
+      "sha256": "c83adf25a01b1ba57615110572779c089316e1c8d119121e6daebeea7eba9377",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/radio-group/props-options/index.html",
+      "framework": "qwik",
+      "path": "radio-group/props-options/index.html",
+      "sha256": "14059f8b0e682ca1c7b1bb35e5e5691b611f05f61f6bea8178e6a59d42f7368b",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/switch/props-default/index.html",
+      "framework": "qwik",
+      "path": "switch/props-default/index.html",
+      "sha256": "c7066898ddcc0dad00a2d29b28dbbe48c3044eabc53e879b9322a4370cae053c",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/switch/props-disabled/index.html",
+      "framework": "qwik",
+      "path": "switch/props-disabled/index.html",
+      "sha256": "5d462d9a0958d7826c9352c2fb2fc89d4bcf19ce7dbec3482ebcec1e99197e2f",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/switch/props-help/index.html",
+      "framework": "qwik",
+      "path": "switch/props-help/index.html",
+      "sha256": "e210e70ab25007c15a3df8b45503d54af125f15806dd3a5541302d14b9bb9e32",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/switch/props-size/index.html",
+      "framework": "qwik",
+      "path": "switch/props-size/index.html",
+      "sha256": "bdc90089e0c73b5e8c7dd7f58cfdb635399fb14f7005e9a9a73e9decf16e1505",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/textarea/props-count/index.html",
+      "framework": "qwik",
+      "path": "textarea/props-count/index.html",
+      "sha256": "58862412b4bd0c13ae630d5a33981b48cd996afdb366b825db5a505205cfe68d",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/textarea/props-error/index.html",
+      "framework": "qwik",
+      "path": "textarea/props-error/index.html",
+      "sha256": "231fd7e683ddca825bdfc66af4b8b3b9d3547dc81f4a8c2ddc10fad5b5001fdc",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/textarea/props-rows/index.html",
+      "framework": "qwik",
+      "path": "textarea/props-rows/index.html",
+      "sha256": "49857e5f5134c36743ba4567805ecfee5ca00de283b772f002aaaf9838f90662",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/react/assets/index-uftjfdaA.js",
+      "framework": "react",
+      "path": "assets/index-uftjfdaA.js",
+      "sha256": "8888f464d6a2e1b67e28d2f0aff0727a1d86e69f02695c07712854825a2a9a22",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/solid/assets/index-CYwFGnTr.js",
+      "framework": "solid",
+      "path": "assets/index-CYwFGnTr.js",
+      "sha256": "6c533779c9bac7f0c16a6317f7b2e201e3b66c9eecd8d0feeb31abac084cb378",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/svelte/assets/index-CLiUdTS6.js",
+      "framework": "svelte",
+      "path": "assets/index-CLiUdTS6.js",
+      "sha256": "487749abebb315c00eeb660970a67c2bed223e6885d19e403a873795b143b107",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/vue/assets/index-ufKeibSv.js",
+      "framework": "vue",
+      "path": "assets/index-ufKeibSv.js",
+      "sha256": "38b6796b7c9a80f4c11b4de9d756b671ee6728baa8dd3bf75a89ed22ff3880cc",
+      "rights": "compiled-code"
+    }
+  ],
+  "removed": [
+    {
+      "destination": "apps/docs/dist/previews/lit/assets/index-CtqKbVhr.js",
+      "framework": "lit",
+      "path": "assets/index-CtqKbVhr.js",
+      "sha256": "5d4d004e05043351cfc6bcc2fde9e30a1716ed8451e6a2772b868a3e309a18d0",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/assets/cGA_pFMR-bundle-graph.json",
+      "framework": "qwik",
+      "path": "assets/cGA_pFMR-bundle-graph.json",
+      "sha256": "ff1e163a41ca2cd3cef7e104c6842a5ca0f96fb93bec9873f708e9bf87e90ae9",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/build/q-CfesFxhU.js",
+      "framework": "qwik",
+      "path": "build/q-CfesFxhU.js",
+      "sha256": "a8b3b334ed09ef1771610bb8905e40bfb779ebb4bb8d4537c8b632896e0369fd",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/react/assets/index-DT5bXkJO.js",
+      "framework": "react",
+      "path": "assets/index-DT5bXkJO.js",
+      "sha256": "c0131ffda4170200aa834ff652fcc72002d5e042efc342c6857807f6c44faa57",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/solid/assets/index-B5r39d2R.js",
+      "framework": "solid",
+      "path": "assets/index-B5r39d2R.js",
+      "sha256": "c60cbadc83d971959383f30fdbbfda912df410d5659cfe2e319e2e04766a6049",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/svelte/assets/index-CjFEg5DY.js",
+      "framework": "svelte",
+      "path": "assets/index-CjFEg5DY.js",
+      "sha256": "7de3bfbde897f7da450281a4522f9f1534761d63376422c6b606ee9d1ca59754",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/vue/assets/index-BEAbJpA3.js",
+      "framework": "vue",
+      "path": "assets/index-BEAbJpA3.js",
+      "sha256": "2f7540a8fab25ded1bdd05cef8bea8353c431771ae57d3856267538e8702075e",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/lit/assets/index-CtqKbVhr.js",
+      "framework": "lit",
+      "path": "assets/index-CtqKbVhr.js",
+      "sha256": "5d4d004e05043351cfc6bcc2fde9e30a1716ed8451e6a2772b868a3e309a18d0",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/assets/cGA_pFMR-bundle-graph.json",
+      "framework": "qwik",
+      "path": "assets/cGA_pFMR-bundle-graph.json",
+      "sha256": "ff1e163a41ca2cd3cef7e104c6842a5ca0f96fb93bec9873f708e9bf87e90ae9",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/build/q-CfesFxhU.js",
+      "framework": "qwik",
+      "path": "build/q-CfesFxhU.js",
+      "sha256": "a8b3b334ed09ef1771610bb8905e40bfb779ebb4bb8d4537c8b632896e0369fd",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/react/assets/index-DT5bXkJO.js",
+      "framework": "react",
+      "path": "assets/index-DT5bXkJO.js",
+      "sha256": "c0131ffda4170200aa834ff652fcc72002d5e042efc342c6857807f6c44faa57",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/solid/assets/index-B5r39d2R.js",
+      "framework": "solid",
+      "path": "assets/index-B5r39d2R.js",
+      "sha256": "c60cbadc83d971959383f30fdbbfda912df410d5659cfe2e319e2e04766a6049",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/svelte/assets/index-CjFEg5DY.js",
+      "framework": "svelte",
+      "path": "assets/index-CjFEg5DY.js",
+      "sha256": "7de3bfbde897f7da450281a4522f9f1534761d63376422c6b606ee9d1ca59754",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/vue/assets/index-BEAbJpA3.js",
+      "framework": "vue",
+      "path": "assets/index-BEAbJpA3.js",
+      "sha256": "2f7540a8fab25ded1bdd05cef8bea8353c431771ae57d3856267538e8702075e",
+      "rights": "compiled-code"
+    }
+  ],
+  "changed": [
+    {
+      "destination": "apps/docs/dist/previews/angular/main.js",
+      "framework": "angular",
+      "path": "main.js",
+      "before": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145",
+      "after": "9fffabad0ef8f70a4fdb6d37b956f3f0dcfd0645fddb42954b990fb38b225ecd",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/lit/index.html",
+      "framework": "lit",
+      "path": "index.html",
+      "before": "03b753ab5cfe79a2f52cef9ccf72bbb4d8f0ab35e52484995a4a4e3a235712c1",
+      "after": "45fd22168e32ca89b5f87e7a2b576422889abf8b0ecfba6b9995fd25b717f5ac",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/accessible-media/default/index.html",
+      "framework": "qwik",
+      "path": "accessible-media/default/index.html",
+      "before": "e9fbe7229966e345bdbcbd7d5b25cabf9cb68629f6c373c492a79a3928753e2c",
+      "after": "31a5148f29abbaf8c404278b49d693b08320818c2318cabfe8223697f653ad5a",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/accordion/default/index.html",
+      "framework": "qwik",
+      "path": "accordion/default/index.html",
+      "before": "7f1396179d9277e35bde4f295946b04a2af43793e3fe91430cdbfbeef1e56b11",
+      "after": "efbb53a4603fdc8a90fca0d8aa21935e38fbdc1670443329c7d65e539a482e36",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/back-button/default/index.html",
+      "framework": "qwik",
+      "path": "back-button/default/index.html",
+      "before": "b76ec49c704483718e76d7885a5d6825263ef7a129ed2ce556aec3357c8dfd29",
+      "after": "230b5193b931e94c883f68585d4d28fa715e2d8705ea5f21bb7ca4f94dd34e25",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/badge/default/index.html",
+      "framework": "qwik",
+      "path": "badge/default/index.html",
+      "before": "8ea1ae1c881a45a1042d927b556512f0e5f524b10e478284bdbbedf2b967c78e",
+      "after": "8ae66153aceda8442bd4cc39b8969a54370ded00021a56b002a5b4b8a8fcf4cc",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/bottom-sheet/default/index.html",
+      "framework": "qwik",
+      "path": "bottom-sheet/default/index.html",
+      "before": "ed24a9b39b19ab66a80312ac6ba998ce55b41064c17d6a1f507bcb26216c4bee",
+      "after": "b3fcd23e834c4456a0502586ae153fa9a3be38ef4113df6ee729c8d0a631cb00",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/breadcrumb/default/index.html",
+      "framework": "qwik",
+      "path": "breadcrumb/default/index.html",
+      "before": "537148a15c6265c7bbbaa75cd361fbad133cb0e89c9f96ac0f96ceb9637923d5",
+      "after": "341990e48aa30bbef717752f7b176e5d7c97893f831393804b274c8f8ab6b324",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/breadcrumb/props-current-page/index.html",
+      "framework": "qwik",
+      "path": "breadcrumb/props-current-page/index.html",
+      "before": "0aa59e26c6e2e8528857160466bc7ac3ed1a70849f48650d5a6a380e7d0393fd",
+      "after": "57292defe6964be1f016f122bd209a5cbdd55b307c1a999de6a9f58352a9c4b3",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/breadcrumb/props-long-path/index.html",
+      "framework": "qwik",
+      "path": "breadcrumb/props-long-path/index.html",
+      "before": "3d6574dd99215647add3e8ca28dca9d21503c5ccf32937f7f893143b000979bc",
+      "after": "533a4b7bf990ebd10e5b34ef95e1982bc8022887401226ef17b787c4d37b18d5",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/breadcrumb/props-parents/index.html",
+      "framework": "qwik",
+      "path": "breadcrumb/props-parents/index.html",
+      "before": "4c690b10a100be79ad8d510908b4b76d8556c22bed2cab3cdf3ad11ae85ef710",
+      "after": "6d96825d3f2c7ae35324dd4a8a061fe3bdeed6480c5a9f8bada2d338c96add0c",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/button/default/index.html",
+      "framework": "qwik",
+      "path": "button/default/index.html",
+      "before": "e7e8c8471f373e12a8f23de3b54d2d452ee4ac68a9f59ae777ab84394955fbd5",
+      "after": "4e0082e7d6fa087c490a57eaff590e1c110201abe6f9251b9a30397e13937ee3",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/button/props-disabled/index.html",
+      "framework": "qwik",
+      "path": "button/props-disabled/index.html",
+      "before": "0e87e561c80db2f9013912c9d3a7680d96147895e9d7d8aac62199878a62f46a",
+      "after": "b33c5c6f607e05a23c1b1db49d6461d3b85609df121b40444284ebc303ff1a41",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/button/props-size/index.html",
+      "framework": "qwik",
+      "path": "button/props-size/index.html",
+      "before": "7c44f34fc6b5a27db3cd7e4347da25db4f96fed9dbc333da3f3fc3091440b096",
+      "after": "6dee30ec6174b6ba7255508a390ad3f01c37db9abfbd2f083def44d021a25048",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/button/props-submit/index.html",
+      "framework": "qwik",
+      "path": "button/props-submit/index.html",
+      "before": "419be372599d5198bc48a5bde88486ffddf63baea62dcffd9f526c58875e5bca",
+      "after": "b9a25495d3e751f813639f8ae462818fefd94362a8a80965a20f60f0c7637cfa",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/button/props-variant/index.html",
+      "framework": "qwik",
+      "path": "button/props-variant/index.html",
+      "before": "f411827e27cc89f252fe9ccd3669f520d42804223f1c097e99dfd48952b89f74",
+      "after": "9cf7c05dfb9df53ffc126a512e10c6babe16f3e14f5b0eeaec9e6b131cd35682",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/button/secondary/index.html",
+      "framework": "qwik",
+      "path": "button/secondary/index.html",
+      "before": "3e82808aeab977aa9607034f0d2da5504efc2324699a54a0467370a1b669a7a6",
+      "after": "4953dc820584a0277895b7fd89865cc6e05acd418c53ffc40bfc543e8577b0f3",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/calendar/default/index.html",
+      "framework": "qwik",
+      "path": "calendar/default/index.html",
+      "before": "eaa4b7c074d320f337c74e54b506a3508c1558701e7fbd51e5357a2bfb508b32",
+      "after": "0abe7f790ad69f4119767c4aa3253a0b2a67d05310494b128434117c871fb944",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/carousel/default/index.html",
+      "framework": "qwik",
+      "path": "carousel/default/index.html",
+      "before": "476772a43432c6bf49ca888d7cfefed4dba4d178cb6d7300b1c780195e4768ac",
+      "after": "bd808cb2b30d3f54d584b9cb812ad1061a6834e0146c71da4737b68c98a51d7d",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/checkbox/default/index.html",
+      "framework": "qwik",
+      "path": "checkbox/default/index.html",
+      "before": "1d859a547a4abd2d81781f9ca30acc17d4882edc2c33d497dd9c33da57544067",
+      "after": "32fcb70def33c8bda46e8906e3a753e458e83ae8f369d09fb39c3ce6f258e031",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/coach-mark/default/index.html",
+      "framework": "qwik",
+      "path": "coach-mark/default/index.html",
+      "before": "521901e2e322d45fcf0568d09f5944d223203c5b3d07bae5619e5a7505224474",
+      "after": "25b9a4c1e3ae3f59f260ef85689dba89073aa2a2153b732a6c795ce90fdcccab",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/contextual-help/default/index.html",
+      "framework": "qwik",
+      "path": "contextual-help/default/index.html",
+      "before": "9ec215ba6b6ba58a8f05fc3565986debc7957e66414bafa82fc40df73aa63564",
+      "after": "e5d9a7e2b49c21ddf3c5dce708e2e9b71b6b651542996eb153fc70ec97f18aa1",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/critical-alert/default/index.html",
+      "framework": "qwik",
+      "path": "critical-alert/default/index.html",
+      "before": "5d9b37cc9ea6dca86c78a74229a7e35b5b5630813101e17d2cfd3f045fd6b4f2",
+      "after": "61ad4b2c34584df07c8637b89851c445abd03d4524f2f4264d817aab12682c0a",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/date-input/default/index.html",
+      "framework": "qwik",
+      "path": "date-input/default/index.html",
+      "before": "988c77ba2541fb020972b52da762ba9038a04a980d8f562dde2691c3dcb60cf8",
+      "after": "75e74fbc09b9d19c97beb251bc80578ada68369496bdb4ee2d06a2d108bb9cc3",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/disclosure/default/index.html",
+      "framework": "qwik",
+      "path": "disclosure/default/index.html",
+      "before": "89a9838fea5df9b9144785111206a9f8480fb4acf4c66937807b71f10772bf10",
+      "after": "bf0c757f71a931e71671e2047faf2e3f4d6004c30299dc14309e678dd2d0206e",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/fab/default/index.html",
+      "framework": "qwik",
+      "path": "fab/default/index.html",
+      "before": "7a5491da9a1a71d6e1d17c161b32c4d47a4a34a1cc7d5a1fae92f874f2d1bf6c",
+      "after": "076a26eaf68786af4cb1173d42d351a2665a7cf096d66b96c4d88b85017fbc3c",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/favicon/default/index.html",
+      "framework": "qwik",
+      "path": "favicon/default/index.html",
+      "before": "b54e482edf9d3a09625e9414d01d82d942b5488dd6ab1bbcb2e8afb7e096c83a",
+      "after": "489231ae74da69440548b98717f37fd2790bd00366b7697b1c38255d3a992d8e",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/file-upload/default/index.html",
+      "framework": "qwik",
+      "path": "file-upload/default/index.html",
+      "before": "c1d9c6b94f6112ff469e655a17b3a6dbd5c0d3918c5f58e57e069d85c3148347",
+      "after": "88326f8778eeea174eafc508c441b525c83924d050cb59b4e35af6fd468fc311",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/footer/default/index.html",
+      "framework": "qwik",
+      "path": "footer/default/index.html",
+      "before": "9198392d6eab07853159aa91ffe913a38cf39d8cbc89a04ff17be4f911b3f77c",
+      "after": "a18f1c7e0f8db345c50df63608b253f8e47e6fa66a8c06790ee38875ee9dbed4",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/header/default/index.html",
+      "framework": "qwik",
+      "path": "header/default/index.html",
+      "before": "a674d3bd306cd9eef000145a3e0944aa57dddfeaf65079d5cfb092bfc7333935",
+      "after": "d80db053d539e399c31d817de1328c4d1de512a0a18a98c05cb56692d81c5ec5",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/help-panel/default/index.html",
+      "framework": "qwik",
+      "path": "help-panel/default/index.html",
+      "before": "25dc345ded102eb4943c5b558e562957374cb275f53b573ea56154c196126330",
+      "after": "1a78e8479851e302c85a8d8bcb09c2841a9cb6ebfdf30071519f9d9a1c97674c",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/identifier/default/index.html",
+      "framework": "qwik",
+      "path": "identifier/default/index.html",
+      "before": "05df0b22b70031212a46fa376997cb6a45be4e8671becf6168dc9f9600de9ed5",
+      "after": "70f689591e24c97ee6b941874c3a0b7c4408cc3e0941c5729b6f47b63ff6aa77",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/image/default/index.html",
+      "framework": "qwik",
+      "path": "image/default/index.html",
+      "before": "64f6a61c6787e8570c2ef65748664cf2eec7cfcde6fc56d75bcc3b782d18def5",
+      "after": "8d425cc185b5436b2c0a5af86e37f53a3a8cec307fed6b1fe8b908d4afa6e37d",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/in-page-navigation/default/index.html",
+      "framework": "qwik",
+      "path": "in-page-navigation/default/index.html",
+      "before": "0d7d42847cb80d93dc2d51722c7e8dd36d37222ec30204629481fada8a47ce44",
+      "after": "20ff9c01263170b241995f199986a927a370417a161fcd837dc2e50ebde49d2a",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/language-switcher/default/index.html",
+      "framework": "qwik",
+      "path": "language-switcher/default/index.html",
+      "before": "596947c2362a59f1a0829e0c798adac029975bc9aba5077fdd9ad4f46f9d68f3",
+      "after": "8e6a5a1f289893eb925e2a7834063c7ed79914d1f0f9d4d7162df3d9a2eceee4",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/link/default/index.html",
+      "framework": "qwik",
+      "path": "link/default/index.html",
+      "before": "98580caec0dd5334d1a44ee14d4eac0eb3954c75acc09a1ad64e6323017f281d",
+      "after": "ddb259f0f4e718702d7b84f4950f285e39f74170d48bbbc2e280183fd84a2dbc",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/main-menu/default/index.html",
+      "framework": "qwik",
+      "path": "main-menu/default/index.html",
+      "before": "9dbdd98cf14bbfb6efeb2f8166942b63d745f6b2402e773794ac43be96f6f3c5",
+      "after": "5bceedcfdd420944ff4fa631ee2dac8c9bb711eced1df94150fac74adc5a7277",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/masthead/default/index.html",
+      "framework": "qwik",
+      "path": "masthead/default/index.html",
+      "before": "b32dad9cd3b37a334301cfd2c313bb242832215ed3a2002db686f4a3de891bb2",
+      "after": "d9bb77e8e449a7443e74965e498500b799e3de802fc6642a1c6ead8d27644492",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/modal/default/index.html",
+      "framework": "qwik",
+      "path": "modal/default/index.html",
+      "before": "b976a629da10089b6e2d27881d6d2aabaa0abb368078c29fab0410821abc4819",
+      "after": "5e0bff9625a0e9032139f14219f5eaa579fc9b8d3eadaf9b81d5b8bf1ac1fd50",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/native-select/default/index.html",
+      "framework": "qwik",
+      "path": "native-select/default/index.html",
+      "before": "84dad2bf7639988dcd16a745f06140b25694f653b5dfa45b28eff56760211e2c",
+      "after": "a0f70931bfc64f2767e556921777982f8443e217de9abeb8c862eaf20dcbc3e5",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/pagination/default/index.html",
+      "framework": "qwik",
+      "path": "pagination/default/index.html",
+      "before": "0b42b1f306ad1038ded92c64ecf079f102725d303c8cc6727127931bbb8f4869",
+      "after": "3fdfa3905213b727548abe4bc9f669474eed293a72900a3fc0b0fcc27fc2ab58",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/q-manifest.json",
+      "framework": "qwik",
+      "path": "q-manifest.json",
+      "before": "0f914b64a6eb773f7948a7065c5008fede4db08ee7457ad6daffca436666deaf",
+      "after": "81b868fc1599631c5007fc4a9e72c3aaa78718bfdc8df3ab524a17da9acedf7f",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/quantity-toggle/default/index.html",
+      "framework": "qwik",
+      "path": "quantity-toggle/default/index.html",
+      "before": "985f76f0c3cd543957adad281f8ae68f8509e668b930f1d821cc198779bb7875",
+      "after": "a5483ddb69337c55509565d7a4ec85fddefcee25a905fc8f1a9d5fbc449d1464",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/radio-group/default/index.html",
+      "framework": "qwik",
+      "path": "radio-group/default/index.html",
+      "before": "3fda503899c786c227c068249bd06c3195cc3106d3c0e1472ac63770eb91c28b",
+      "after": "1c5d906b3644ad0ef574108e7f07b897013fe0f0d7321dfb7751d678c8674427",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/range-slider/default/index.html",
+      "framework": "qwik",
+      "path": "range-slider/default/index.html",
+      "before": "785761a9297d84e7ad014957a3606e27971bd93df8c31cf2a8164007c510b4a4",
+      "after": "0333d271d8094c0e8f094e061275808c0868dceeab5ff06247a45513d5e4ebf0",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/resize/default/index.html",
+      "framework": "qwik",
+      "path": "resize/default/index.html",
+      "before": "f4c612e4758f3be1e34e0277b35df654164af3bdf556702554fe7f78447fdbd5",
+      "after": "3c1af69a2f2a8ea07766737dd158cd70270e9041e4a5c2a88438becb96675b4d",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/side-navigation/default/index.html",
+      "framework": "qwik",
+      "path": "side-navigation/default/index.html",
+      "before": "a7383be3b4f100ddbdd1bba7041bc258f61a205d2045ce5927a2c137c3d8102c",
+      "after": "5b19cc56decf93711a6fc77bc210d5a8622f7d4cf479a47c5bdb9b4e1eeb280b",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/skip-link/default/index.html",
+      "framework": "qwik",
+      "path": "skip-link/default/index.html",
+      "before": "a8cbf38d35ed430870272e1c645cb46c4a9e27c1363d4833c4d18afe3964afb3",
+      "after": "5a418b551ab4c38bcdc4d975a783fba1b62240bc7218d8c1c812dc2ffa9ebb1f",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/snackbar/default/index.html",
+      "framework": "qwik",
+      "path": "snackbar/default/index.html",
+      "before": "ec1487a0a0a411b707828e04c0a480c63de0627b2289acd27a34c4e253a63b37",
+      "after": "15afa8e7c0d0bc3c492967fbb15d94a46e0e9077abf672515cb9927291d10ac0",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/spinner/default/index.html",
+      "framework": "qwik",
+      "path": "spinner/default/index.html",
+      "before": "89fc3ac42f33bb24cb7061878112f0be87c8b66e46019d8b8323014493006968",
+      "after": "7ffdc293d61fd21c622f34ea6e0df72ee2036d9971285f8b676ef5d77c29e4d7",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/step-indicator/default/index.html",
+      "framework": "qwik",
+      "path": "step-indicator/default/index.html",
+      "before": "fd9f1afc59bda0db44266ca2de66d5c85eba08326509b3ce3e0505ee16d09012",
+      "after": "35359315199c721d981c968e4abab0879decef8d8a551c5245d57f6783cc0515",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/structured-list/default/index.html",
+      "framework": "qwik",
+      "path": "structured-list/default/index.html",
+      "before": "dccccc30aace71e0b73715aaf334061a7ec28e6d83ca65b67e8623c3ef968ab3",
+      "after": "24619bfbaa26c8297231a9fba0487ea3dc6cf1321f67bb5a8e7284a624d940dd",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/switch/default/index.html",
+      "framework": "qwik",
+      "path": "switch/default/index.html",
+      "before": "f68b10a48134a178476ab9ef195d7946508a9faf088574f4fd310fc182879b00",
+      "after": "329b757f4c272e50f0f6a78ae9008db7708dc9a646946d632ef3f0c2ece0e20f",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/tab-bar/default/index.html",
+      "framework": "qwik",
+      "path": "tab-bar/default/index.html",
+      "before": "456c6d5edf94da204ed54a66a52b1bed4aa67c3c0c3ce6df1094655e0513b792",
+      "after": "614711f174212fc6965fcc9846e39fd1d753a070f86b95004d49ab7f571bdbf5",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/table/default/index.html",
+      "framework": "qwik",
+      "path": "table/default/index.html",
+      "before": "e48ddb9fa27d76ef01e7c7e1d880285920e8b3bea047efd8a927fd4cc9910d86",
+      "after": "9714f89de37f2c756b8b8fc8310f85be91326a22101b547e96f03fdf4e9117e3",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/table/props-columns/index.html",
+      "framework": "qwik",
+      "path": "table/props-columns/index.html",
+      "before": "885d6d5ee74ad54c3d864045f64d8cbd0557c7cb303747acaa8aa1a889acfc6d",
+      "after": "a0bc8896194b80c1f507cc8fc4ba30c20b2a0d0cf0c038c75a937daafb75446e",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/table/props-empty-cell/index.html",
+      "framework": "qwik",
+      "path": "table/props-empty-cell/index.html",
+      "before": "aa1d35ba0b0dc219ff3fa3ad62402ca9f18c98059ac80ba5d5146987f12b3fc8",
+      "after": "39004a350aa8b93b0edd8f3c3965f4a0b3f45b9e57aa2178080c95ab2696ef80",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/table/props-row-header/index.html",
+      "framework": "qwik",
+      "path": "table/props-row-header/index.html",
+      "before": "758cd5545be16ac22927ce71982352723577c274c5f5188126ac6de7625a006b",
+      "after": "83fc99c3ceb3d24e55443de1cc90ebff45cc48eb7428f0e6fe8b841555c9b3ed",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/tabs/default/index.html",
+      "framework": "qwik",
+      "path": "tabs/default/index.html",
+      "before": "76f7a67c2cb3526b0045647a673fc15306da0c64b8a947e81a86f1b9e7972142",
+      "after": "fe231ca4e5db03fc0d98a61cbd47fbaef2023d00f0427a131c00340794874237",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/tabs/props-disabled-tab/index.html",
+      "framework": "qwik",
+      "path": "tabs/props-disabled-tab/index.html",
+      "before": "022456020db1edfa1e8b8c25746fd0e5eb084b0e5851bb414d45ffbe0fa31c3c",
+      "after": "97f470444d639148e3b41d9a0016f29dbdf391340d1d9692b181c2eece6fe67f",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/tabs/props-first/index.html",
+      "framework": "qwik",
+      "path": "tabs/props-first/index.html",
+      "before": "70bf1c918e80de4b35cb4b2be6ca469ddd5047cce140ef5fe1b6216ec596ff26",
+      "after": "4519555eee94b56254cd1a0636d201b5a8aaa8b32ebc817d24707f400cbe0857",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/tabs/props-items/index.html",
+      "framework": "qwik",
+      "path": "tabs/props-items/index.html",
+      "before": "eaa46dfdac03410d99d2e320f295efab05ff5c59285b216f4cf064f85a7f813b",
+      "after": "f31e27c302f3f5b14f874195fa8d1bbfbb3d6da710930d69cfebef24880c11b6",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/tag/default/index.html",
+      "framework": "qwik",
+      "path": "tag/default/index.html",
+      "before": "523db5084b741cd44f61256f6eca751e24e09ffd93962a7881e908d2891e11d5",
+      "after": "c96bd3dd915ad76b2fb64bd66825b26a2f37052fe8bef0054a1fd48045a82624",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/text-input/default/index.html",
+      "framework": "qwik",
+      "path": "text-input/default/index.html",
+      "before": "0490a0c3b37b67232f66a37a497fad2660aed764967be28fbf08b8419471dc7c",
+      "after": "5e54acc5d5d297d77465679058bce4e6493da69d7a83d081686572b9304c7da3",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/text-input/props-error/index.html",
+      "framework": "qwik",
+      "path": "text-input/props-error/index.html",
+      "before": "822b1a511c6c749fda8d53551fad0d2d4ed24a7ade1f5d74b491dd29d878754f",
+      "after": "a7bb965c8148a604940372415aefa2ccbdcd3886eb2a8a28f7f506a1102c1c04",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/text-input/props-help/index.html",
+      "framework": "qwik",
+      "path": "text-input/props-help/index.html",
+      "before": "138a1987c4a4a553da8a1275bd3c14f734ee89ac577171ddd41b05a89b6386ab",
+      "after": "3c720c635dd0263b1f6661bea554a7a5e150774f3750d21f225054d7b4f6a91e",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/text-input/props-keyboard/index.html",
+      "framework": "qwik",
+      "path": "text-input/props-keyboard/index.html",
+      "before": "0a9cd2f532cc2a5539886ca08365e59e8fd5759b13eb746c989b9836524f3a95",
+      "after": "3e834110db3922b54864abe6a11b96b5cbf9b20882aab12a9ab62dcc24d17247",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/text-input/props-locked/index.html",
+      "framework": "qwik",
+      "path": "text-input/props-locked/index.html",
+      "before": "59570dcc94d800d044cc8e2be7cc9c5d32dadb50b8ec4962292e90c8fbef56a8",
+      "after": "d25f9d07132e337bb818b1478351cbdaed18c1828af04007212faf59e9ef17b8",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/text-input/props-size/index.html",
+      "framework": "qwik",
+      "path": "text-input/props-size/index.html",
+      "before": "853e9e34505dae938164e00da1c0f846fc53437ddf98d5b8d761d0be9afe8863",
+      "after": "5d8df0e90ec9fd4e4b5f2870c96bcd69c3dd23fdd634beb8dce68622d91c3df8",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/text-list/default/index.html",
+      "framework": "qwik",
+      "path": "text-list/default/index.html",
+      "before": "f9ff6a63ad212a0a64c1f1db26cf0bead2b19f040b86a89cb9e579748085a2d4",
+      "after": "1d53687fa7ad201036af45b9699d643fad3fe968475f816533868f9ebf3c1b14",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/textarea/default/index.html",
+      "framework": "qwik",
+      "path": "textarea/default/index.html",
+      "before": "eba86de1a34217f527becb95d68f2769dc355ae46c734d0689c9ab4ad1a4f071",
+      "after": "8232e5ec1c5821085d82d6f4461bab174a62859c4dfd5064904532a1a8336c80",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/toast/default/index.html",
+      "framework": "qwik",
+      "path": "toast/default/index.html",
+      "before": "711d03f6c645a3b77e50abb1a78f4551a0f6e8135d48606539b4ca972e8ca3c9",
+      "after": "22c196348500b0c964ada5414f424210a38ebb550363b944a3e5bd4adf4ae84e",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/tooltip/default/index.html",
+      "framework": "qwik",
+      "path": "tooltip/default/index.html",
+      "before": "baa8996f05908e705eb1503eaff0f01505408f558da411b0cbece3907fc3849e",
+      "after": "db25a7a8bc7c5eb55f82d2ecf355e22482fc7883dbaace2d1f97226253088b9c",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/tts/default/index.html",
+      "framework": "qwik",
+      "path": "tts/default/index.html",
+      "before": "f1db0cc4fa19f4be25285640f6f9c7633195b08369863321f3fd837f5534b24d",
+      "after": "0c221318a79906f58421a72aa06a7873e03933228ba99beef9f4d92f43a546e8",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/tutorial-panel/default/index.html",
+      "framework": "qwik",
+      "path": "tutorial-panel/default/index.html",
+      "before": "fd3bcbc8346c0db470d5f63226c45b2df05c4582f740e0731c36d51249c94107",
+      "after": "9683c1f4490cf55720d14d65115c8c3efb3ab34daf1d8dcce335e47e6b653f0e",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/qwik/visually-hidden/default/index.html",
+      "framework": "qwik",
+      "path": "visually-hidden/default/index.html",
+      "before": "710d803d13e8b445a328510e851b9e10a1e7fac269c843d9ff2de1ddbaf1cbc4",
+      "after": "87eb9155fe23b9c38da97b3d3cd94b5e8f1b6f12b47671a096306a46e8ffff09",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/react/index.html",
+      "framework": "react",
+      "path": "index.html",
+      "before": "652836d56cf128e26ceda5a97ec132476487aa23216877a34fd9fb329fb60ba2",
+      "after": "18c1b1c9432813ed5f2a3226ff59e02192f2f9335653546e4c0ef226bb85656e",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/solid/index.html",
+      "framework": "solid",
+      "path": "index.html",
+      "before": "47dadb12262a7ebd48d3973cc6c42be5174486ed1acb55533a6c26efd56619b6",
+      "after": "a8df77f988bdad23152033d6ad84c0ec4647408b01ddc5bc7ea29519976f639d",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/svelte/index.html",
+      "framework": "svelte",
+      "path": "index.html",
+      "before": "09609c008e203476136d01173ff81843f99b48fe5b2b3d131a7f63798ca684a2",
+      "after": "7b95247cfb3b14e56de5d5aaed6d6aa3ec45acda1979ba292054da714bb084e6",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/dist/previews/vue/index.html",
+      "framework": "vue",
+      "path": "index.html",
+      "before": "3576a8bb9ce0e3926734451137b43fb3e9f9bec0b5b3c1279d4b1a9fafbc28ef",
+      "after": "f574678478d5e82a4e8237595a9fede7ca19bac19f9455b784002e2ae14aa6e1",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/angular/main.js",
+      "framework": "angular",
+      "path": "main.js",
+      "before": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145",
+      "after": "9fffabad0ef8f70a4fdb6d37b956f3f0dcfd0645fddb42954b990fb38b225ecd",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/lit/index.html",
+      "framework": "lit",
+      "path": "index.html",
+      "before": "03b753ab5cfe79a2f52cef9ccf72bbb4d8f0ab35e52484995a4a4e3a235712c1",
+      "after": "45fd22168e32ca89b5f87e7a2b576422889abf8b0ecfba6b9995fd25b717f5ac",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/accessible-media/default/index.html",
+      "framework": "qwik",
+      "path": "accessible-media/default/index.html",
+      "before": "e9fbe7229966e345bdbcbd7d5b25cabf9cb68629f6c373c492a79a3928753e2c",
+      "after": "31a5148f29abbaf8c404278b49d693b08320818c2318cabfe8223697f653ad5a",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/accordion/default/index.html",
+      "framework": "qwik",
+      "path": "accordion/default/index.html",
+      "before": "7f1396179d9277e35bde4f295946b04a2af43793e3fe91430cdbfbeef1e56b11",
+      "after": "efbb53a4603fdc8a90fca0d8aa21935e38fbdc1670443329c7d65e539a482e36",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/back-button/default/index.html",
+      "framework": "qwik",
+      "path": "back-button/default/index.html",
+      "before": "b76ec49c704483718e76d7885a5d6825263ef7a129ed2ce556aec3357c8dfd29",
+      "after": "230b5193b931e94c883f68585d4d28fa715e2d8705ea5f21bb7ca4f94dd34e25",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/badge/default/index.html",
+      "framework": "qwik",
+      "path": "badge/default/index.html",
+      "before": "8ea1ae1c881a45a1042d927b556512f0e5f524b10e478284bdbbedf2b967c78e",
+      "after": "8ae66153aceda8442bd4cc39b8969a54370ded00021a56b002a5b4b8a8fcf4cc",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/bottom-sheet/default/index.html",
+      "framework": "qwik",
+      "path": "bottom-sheet/default/index.html",
+      "before": "ed24a9b39b19ab66a80312ac6ba998ce55b41064c17d6a1f507bcb26216c4bee",
+      "after": "b3fcd23e834c4456a0502586ae153fa9a3be38ef4113df6ee729c8d0a631cb00",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/breadcrumb/default/index.html",
+      "framework": "qwik",
+      "path": "breadcrumb/default/index.html",
+      "before": "537148a15c6265c7bbbaa75cd361fbad133cb0e89c9f96ac0f96ceb9637923d5",
+      "after": "341990e48aa30bbef717752f7b176e5d7c97893f831393804b274c8f8ab6b324",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/breadcrumb/props-current-page/index.html",
+      "framework": "qwik",
+      "path": "breadcrumb/props-current-page/index.html",
+      "before": "0aa59e26c6e2e8528857160466bc7ac3ed1a70849f48650d5a6a380e7d0393fd",
+      "after": "57292defe6964be1f016f122bd209a5cbdd55b307c1a999de6a9f58352a9c4b3",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/breadcrumb/props-long-path/index.html",
+      "framework": "qwik",
+      "path": "breadcrumb/props-long-path/index.html",
+      "before": "3d6574dd99215647add3e8ca28dca9d21503c5ccf32937f7f893143b000979bc",
+      "after": "533a4b7bf990ebd10e5b34ef95e1982bc8022887401226ef17b787c4d37b18d5",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/breadcrumb/props-parents/index.html",
+      "framework": "qwik",
+      "path": "breadcrumb/props-parents/index.html",
+      "before": "4c690b10a100be79ad8d510908b4b76d8556c22bed2cab3cdf3ad11ae85ef710",
+      "after": "6d96825d3f2c7ae35324dd4a8a061fe3bdeed6480c5a9f8bada2d338c96add0c",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/button/default/index.html",
+      "framework": "qwik",
+      "path": "button/default/index.html",
+      "before": "e7e8c8471f373e12a8f23de3b54d2d452ee4ac68a9f59ae777ab84394955fbd5",
+      "after": "4e0082e7d6fa087c490a57eaff590e1c110201abe6f9251b9a30397e13937ee3",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/button/props-disabled/index.html",
+      "framework": "qwik",
+      "path": "button/props-disabled/index.html",
+      "before": "0e87e561c80db2f9013912c9d3a7680d96147895e9d7d8aac62199878a62f46a",
+      "after": "b33c5c6f607e05a23c1b1db49d6461d3b85609df121b40444284ebc303ff1a41",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/button/props-size/index.html",
+      "framework": "qwik",
+      "path": "button/props-size/index.html",
+      "before": "7c44f34fc6b5a27db3cd7e4347da25db4f96fed9dbc333da3f3fc3091440b096",
+      "after": "6dee30ec6174b6ba7255508a390ad3f01c37db9abfbd2f083def44d021a25048",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/button/props-submit/index.html",
+      "framework": "qwik",
+      "path": "button/props-submit/index.html",
+      "before": "419be372599d5198bc48a5bde88486ffddf63baea62dcffd9f526c58875e5bca",
+      "after": "b9a25495d3e751f813639f8ae462818fefd94362a8a80965a20f60f0c7637cfa",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/button/props-variant/index.html",
+      "framework": "qwik",
+      "path": "button/props-variant/index.html",
+      "before": "f411827e27cc89f252fe9ccd3669f520d42804223f1c097e99dfd48952b89f74",
+      "after": "9cf7c05dfb9df53ffc126a512e10c6babe16f3e14f5b0eeaec9e6b131cd35682",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/button/secondary/index.html",
+      "framework": "qwik",
+      "path": "button/secondary/index.html",
+      "before": "3e82808aeab977aa9607034f0d2da5504efc2324699a54a0467370a1b669a7a6",
+      "after": "4953dc820584a0277895b7fd89865cc6e05acd418c53ffc40bfc543e8577b0f3",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/calendar/default/index.html",
+      "framework": "qwik",
+      "path": "calendar/default/index.html",
+      "before": "eaa4b7c074d320f337c74e54b506a3508c1558701e7fbd51e5357a2bfb508b32",
+      "after": "0abe7f790ad69f4119767c4aa3253a0b2a67d05310494b128434117c871fb944",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/carousel/default/index.html",
+      "framework": "qwik",
+      "path": "carousel/default/index.html",
+      "before": "476772a43432c6bf49ca888d7cfefed4dba4d178cb6d7300b1c780195e4768ac",
+      "after": "bd808cb2b30d3f54d584b9cb812ad1061a6834e0146c71da4737b68c98a51d7d",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/checkbox/default/index.html",
+      "framework": "qwik",
+      "path": "checkbox/default/index.html",
+      "before": "1d859a547a4abd2d81781f9ca30acc17d4882edc2c33d497dd9c33da57544067",
+      "after": "32fcb70def33c8bda46e8906e3a753e458e83ae8f369d09fb39c3ce6f258e031",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/coach-mark/default/index.html",
+      "framework": "qwik",
+      "path": "coach-mark/default/index.html",
+      "before": "521901e2e322d45fcf0568d09f5944d223203c5b3d07bae5619e5a7505224474",
+      "after": "25b9a4c1e3ae3f59f260ef85689dba89073aa2a2153b732a6c795ce90fdcccab",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/contextual-help/default/index.html",
+      "framework": "qwik",
+      "path": "contextual-help/default/index.html",
+      "before": "9ec215ba6b6ba58a8f05fc3565986debc7957e66414bafa82fc40df73aa63564",
+      "after": "e5d9a7e2b49c21ddf3c5dce708e2e9b71b6b651542996eb153fc70ec97f18aa1",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/critical-alert/default/index.html",
+      "framework": "qwik",
+      "path": "critical-alert/default/index.html",
+      "before": "5d9b37cc9ea6dca86c78a74229a7e35b5b5630813101e17d2cfd3f045fd6b4f2",
+      "after": "61ad4b2c34584df07c8637b89851c445abd03d4524f2f4264d817aab12682c0a",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/date-input/default/index.html",
+      "framework": "qwik",
+      "path": "date-input/default/index.html",
+      "before": "988c77ba2541fb020972b52da762ba9038a04a980d8f562dde2691c3dcb60cf8",
+      "after": "75e74fbc09b9d19c97beb251bc80578ada68369496bdb4ee2d06a2d108bb9cc3",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/disclosure/default/index.html",
+      "framework": "qwik",
+      "path": "disclosure/default/index.html",
+      "before": "89a9838fea5df9b9144785111206a9f8480fb4acf4c66937807b71f10772bf10",
+      "after": "bf0c757f71a931e71671e2047faf2e3f4d6004c30299dc14309e678dd2d0206e",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/fab/default/index.html",
+      "framework": "qwik",
+      "path": "fab/default/index.html",
+      "before": "7a5491da9a1a71d6e1d17c161b32c4d47a4a34a1cc7d5a1fae92f874f2d1bf6c",
+      "after": "076a26eaf68786af4cb1173d42d351a2665a7cf096d66b96c4d88b85017fbc3c",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/favicon/default/index.html",
+      "framework": "qwik",
+      "path": "favicon/default/index.html",
+      "before": "b54e482edf9d3a09625e9414d01d82d942b5488dd6ab1bbcb2e8afb7e096c83a",
+      "after": "489231ae74da69440548b98717f37fd2790bd00366b7697b1c38255d3a992d8e",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/file-upload/default/index.html",
+      "framework": "qwik",
+      "path": "file-upload/default/index.html",
+      "before": "c1d9c6b94f6112ff469e655a17b3a6dbd5c0d3918c5f58e57e069d85c3148347",
+      "after": "88326f8778eeea174eafc508c441b525c83924d050cb59b4e35af6fd468fc311",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/footer/default/index.html",
+      "framework": "qwik",
+      "path": "footer/default/index.html",
+      "before": "9198392d6eab07853159aa91ffe913a38cf39d8cbc89a04ff17be4f911b3f77c",
+      "after": "a18f1c7e0f8db345c50df63608b253f8e47e6fa66a8c06790ee38875ee9dbed4",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/header/default/index.html",
+      "framework": "qwik",
+      "path": "header/default/index.html",
+      "before": "a674d3bd306cd9eef000145a3e0944aa57dddfeaf65079d5cfb092bfc7333935",
+      "after": "d80db053d539e399c31d817de1328c4d1de512a0a18a98c05cb56692d81c5ec5",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/help-panel/default/index.html",
+      "framework": "qwik",
+      "path": "help-panel/default/index.html",
+      "before": "25dc345ded102eb4943c5b558e562957374cb275f53b573ea56154c196126330",
+      "after": "1a78e8479851e302c85a8d8bcb09c2841a9cb6ebfdf30071519f9d9a1c97674c",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/identifier/default/index.html",
+      "framework": "qwik",
+      "path": "identifier/default/index.html",
+      "before": "05df0b22b70031212a46fa376997cb6a45be4e8671becf6168dc9f9600de9ed5",
+      "after": "70f689591e24c97ee6b941874c3a0b7c4408cc3e0941c5729b6f47b63ff6aa77",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/image/default/index.html",
+      "framework": "qwik",
+      "path": "image/default/index.html",
+      "before": "64f6a61c6787e8570c2ef65748664cf2eec7cfcde6fc56d75bcc3b782d18def5",
+      "after": "8d425cc185b5436b2c0a5af86e37f53a3a8cec307fed6b1fe8b908d4afa6e37d",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/in-page-navigation/default/index.html",
+      "framework": "qwik",
+      "path": "in-page-navigation/default/index.html",
+      "before": "0d7d42847cb80d93dc2d51722c7e8dd36d37222ec30204629481fada8a47ce44",
+      "after": "20ff9c01263170b241995f199986a927a370417a161fcd837dc2e50ebde49d2a",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/language-switcher/default/index.html",
+      "framework": "qwik",
+      "path": "language-switcher/default/index.html",
+      "before": "596947c2362a59f1a0829e0c798adac029975bc9aba5077fdd9ad4f46f9d68f3",
+      "after": "8e6a5a1f289893eb925e2a7834063c7ed79914d1f0f9d4d7162df3d9a2eceee4",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/link/default/index.html",
+      "framework": "qwik",
+      "path": "link/default/index.html",
+      "before": "98580caec0dd5334d1a44ee14d4eac0eb3954c75acc09a1ad64e6323017f281d",
+      "after": "ddb259f0f4e718702d7b84f4950f285e39f74170d48bbbc2e280183fd84a2dbc",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/main-menu/default/index.html",
+      "framework": "qwik",
+      "path": "main-menu/default/index.html",
+      "before": "9dbdd98cf14bbfb6efeb2f8166942b63d745f6b2402e773794ac43be96f6f3c5",
+      "after": "5bceedcfdd420944ff4fa631ee2dac8c9bb711eced1df94150fac74adc5a7277",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/masthead/default/index.html",
+      "framework": "qwik",
+      "path": "masthead/default/index.html",
+      "before": "b32dad9cd3b37a334301cfd2c313bb242832215ed3a2002db686f4a3de891bb2",
+      "after": "d9bb77e8e449a7443e74965e498500b799e3de802fc6642a1c6ead8d27644492",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/modal/default/index.html",
+      "framework": "qwik",
+      "path": "modal/default/index.html",
+      "before": "b976a629da10089b6e2d27881d6d2aabaa0abb368078c29fab0410821abc4819",
+      "after": "5e0bff9625a0e9032139f14219f5eaa579fc9b8d3eadaf9b81d5b8bf1ac1fd50",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/native-select/default/index.html",
+      "framework": "qwik",
+      "path": "native-select/default/index.html",
+      "before": "84dad2bf7639988dcd16a745f06140b25694f653b5dfa45b28eff56760211e2c",
+      "after": "a0f70931bfc64f2767e556921777982f8443e217de9abeb8c862eaf20dcbc3e5",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/pagination/default/index.html",
+      "framework": "qwik",
+      "path": "pagination/default/index.html",
+      "before": "0b42b1f306ad1038ded92c64ecf079f102725d303c8cc6727127931bbb8f4869",
+      "after": "3fdfa3905213b727548abe4bc9f669474eed293a72900a3fc0b0fcc27fc2ab58",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/q-manifest.json",
+      "framework": "qwik",
+      "path": "q-manifest.json",
+      "before": "0f914b64a6eb773f7948a7065c5008fede4db08ee7457ad6daffca436666deaf",
+      "after": "81b868fc1599631c5007fc4a9e72c3aaa78718bfdc8df3ab524a17da9acedf7f",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/quantity-toggle/default/index.html",
+      "framework": "qwik",
+      "path": "quantity-toggle/default/index.html",
+      "before": "985f76f0c3cd543957adad281f8ae68f8509e668b930f1d821cc198779bb7875",
+      "after": "a5483ddb69337c55509565d7a4ec85fddefcee25a905fc8f1a9d5fbc449d1464",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/radio-group/default/index.html",
+      "framework": "qwik",
+      "path": "radio-group/default/index.html",
+      "before": "3fda503899c786c227c068249bd06c3195cc3106d3c0e1472ac63770eb91c28b",
+      "after": "1c5d906b3644ad0ef574108e7f07b897013fe0f0d7321dfb7751d678c8674427",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/range-slider/default/index.html",
+      "framework": "qwik",
+      "path": "range-slider/default/index.html",
+      "before": "785761a9297d84e7ad014957a3606e27971bd93df8c31cf2a8164007c510b4a4",
+      "after": "0333d271d8094c0e8f094e061275808c0868dceeab5ff06247a45513d5e4ebf0",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/resize/default/index.html",
+      "framework": "qwik",
+      "path": "resize/default/index.html",
+      "before": "f4c612e4758f3be1e34e0277b35df654164af3bdf556702554fe7f78447fdbd5",
+      "after": "3c1af69a2f2a8ea07766737dd158cd70270e9041e4a5c2a88438becb96675b4d",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/side-navigation/default/index.html",
+      "framework": "qwik",
+      "path": "side-navigation/default/index.html",
+      "before": "a7383be3b4f100ddbdd1bba7041bc258f61a205d2045ce5927a2c137c3d8102c",
+      "after": "5b19cc56decf93711a6fc77bc210d5a8622f7d4cf479a47c5bdb9b4e1eeb280b",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/skip-link/default/index.html",
+      "framework": "qwik",
+      "path": "skip-link/default/index.html",
+      "before": "a8cbf38d35ed430870272e1c645cb46c4a9e27c1363d4833c4d18afe3964afb3",
+      "after": "5a418b551ab4c38bcdc4d975a783fba1b62240bc7218d8c1c812dc2ffa9ebb1f",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/snackbar/default/index.html",
+      "framework": "qwik",
+      "path": "snackbar/default/index.html",
+      "before": "ec1487a0a0a411b707828e04c0a480c63de0627b2289acd27a34c4e253a63b37",
+      "after": "15afa8e7c0d0bc3c492967fbb15d94a46e0e9077abf672515cb9927291d10ac0",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/spinner/default/index.html",
+      "framework": "qwik",
+      "path": "spinner/default/index.html",
+      "before": "89fc3ac42f33bb24cb7061878112f0be87c8b66e46019d8b8323014493006968",
+      "after": "7ffdc293d61fd21c622f34ea6e0df72ee2036d9971285f8b676ef5d77c29e4d7",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/step-indicator/default/index.html",
+      "framework": "qwik",
+      "path": "step-indicator/default/index.html",
+      "before": "fd9f1afc59bda0db44266ca2de66d5c85eba08326509b3ce3e0505ee16d09012",
+      "after": "35359315199c721d981c968e4abab0879decef8d8a551c5245d57f6783cc0515",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/structured-list/default/index.html",
+      "framework": "qwik",
+      "path": "structured-list/default/index.html",
+      "before": "dccccc30aace71e0b73715aaf334061a7ec28e6d83ca65b67e8623c3ef968ab3",
+      "after": "24619bfbaa26c8297231a9fba0487ea3dc6cf1321f67bb5a8e7284a624d940dd",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/switch/default/index.html",
+      "framework": "qwik",
+      "path": "switch/default/index.html",
+      "before": "f68b10a48134a178476ab9ef195d7946508a9faf088574f4fd310fc182879b00",
+      "after": "329b757f4c272e50f0f6a78ae9008db7708dc9a646946d632ef3f0c2ece0e20f",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/tab-bar/default/index.html",
+      "framework": "qwik",
+      "path": "tab-bar/default/index.html",
+      "before": "456c6d5edf94da204ed54a66a52b1bed4aa67c3c0c3ce6df1094655e0513b792",
+      "after": "614711f174212fc6965fcc9846e39fd1d753a070f86b95004d49ab7f571bdbf5",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/table/default/index.html",
+      "framework": "qwik",
+      "path": "table/default/index.html",
+      "before": "e48ddb9fa27d76ef01e7c7e1d880285920e8b3bea047efd8a927fd4cc9910d86",
+      "after": "9714f89de37f2c756b8b8fc8310f85be91326a22101b547e96f03fdf4e9117e3",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/table/props-columns/index.html",
+      "framework": "qwik",
+      "path": "table/props-columns/index.html",
+      "before": "885d6d5ee74ad54c3d864045f64d8cbd0557c7cb303747acaa8aa1a889acfc6d",
+      "after": "a0bc8896194b80c1f507cc8fc4ba30c20b2a0d0cf0c038c75a937daafb75446e",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/table/props-empty-cell/index.html",
+      "framework": "qwik",
+      "path": "table/props-empty-cell/index.html",
+      "before": "aa1d35ba0b0dc219ff3fa3ad62402ca9f18c98059ac80ba5d5146987f12b3fc8",
+      "after": "39004a350aa8b93b0edd8f3c3965f4a0b3f45b9e57aa2178080c95ab2696ef80",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/table/props-row-header/index.html",
+      "framework": "qwik",
+      "path": "table/props-row-header/index.html",
+      "before": "758cd5545be16ac22927ce71982352723577c274c5f5188126ac6de7625a006b",
+      "after": "83fc99c3ceb3d24e55443de1cc90ebff45cc48eb7428f0e6fe8b841555c9b3ed",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/tabs/default/index.html",
+      "framework": "qwik",
+      "path": "tabs/default/index.html",
+      "before": "76f7a67c2cb3526b0045647a673fc15306da0c64b8a947e81a86f1b9e7972142",
+      "after": "fe231ca4e5db03fc0d98a61cbd47fbaef2023d00f0427a131c00340794874237",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/tabs/props-disabled-tab/index.html",
+      "framework": "qwik",
+      "path": "tabs/props-disabled-tab/index.html",
+      "before": "022456020db1edfa1e8b8c25746fd0e5eb084b0e5851bb414d45ffbe0fa31c3c",
+      "after": "97f470444d639148e3b41d9a0016f29dbdf391340d1d9692b181c2eece6fe67f",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/tabs/props-first/index.html",
+      "framework": "qwik",
+      "path": "tabs/props-first/index.html",
+      "before": "70bf1c918e80de4b35cb4b2be6ca469ddd5047cce140ef5fe1b6216ec596ff26",
+      "after": "4519555eee94b56254cd1a0636d201b5a8aaa8b32ebc817d24707f400cbe0857",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/tabs/props-items/index.html",
+      "framework": "qwik",
+      "path": "tabs/props-items/index.html",
+      "before": "eaa46dfdac03410d99d2e320f295efab05ff5c59285b216f4cf064f85a7f813b",
+      "after": "f31e27c302f3f5b14f874195fa8d1bbfbb3d6da710930d69cfebef24880c11b6",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/tag/default/index.html",
+      "framework": "qwik",
+      "path": "tag/default/index.html",
+      "before": "523db5084b741cd44f61256f6eca751e24e09ffd93962a7881e908d2891e11d5",
+      "after": "c96bd3dd915ad76b2fb64bd66825b26a2f37052fe8bef0054a1fd48045a82624",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/text-input/default/index.html",
+      "framework": "qwik",
+      "path": "text-input/default/index.html",
+      "before": "0490a0c3b37b67232f66a37a497fad2660aed764967be28fbf08b8419471dc7c",
+      "after": "5e54acc5d5d297d77465679058bce4e6493da69d7a83d081686572b9304c7da3",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/text-input/props-error/index.html",
+      "framework": "qwik",
+      "path": "text-input/props-error/index.html",
+      "before": "822b1a511c6c749fda8d53551fad0d2d4ed24a7ade1f5d74b491dd29d878754f",
+      "after": "a7bb965c8148a604940372415aefa2ccbdcd3886eb2a8a28f7f506a1102c1c04",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/text-input/props-help/index.html",
+      "framework": "qwik",
+      "path": "text-input/props-help/index.html",
+      "before": "138a1987c4a4a553da8a1275bd3c14f734ee89ac577171ddd41b05a89b6386ab",
+      "after": "3c720c635dd0263b1f6661bea554a7a5e150774f3750d21f225054d7b4f6a91e",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/text-input/props-keyboard/index.html",
+      "framework": "qwik",
+      "path": "text-input/props-keyboard/index.html",
+      "before": "0a9cd2f532cc2a5539886ca08365e59e8fd5759b13eb746c989b9836524f3a95",
+      "after": "3e834110db3922b54864abe6a11b96b5cbf9b20882aab12a9ab62dcc24d17247",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/text-input/props-locked/index.html",
+      "framework": "qwik",
+      "path": "text-input/props-locked/index.html",
+      "before": "59570dcc94d800d044cc8e2be7cc9c5d32dadb50b8ec4962292e90c8fbef56a8",
+      "after": "d25f9d07132e337bb818b1478351cbdaed18c1828af04007212faf59e9ef17b8",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/text-input/props-size/index.html",
+      "framework": "qwik",
+      "path": "text-input/props-size/index.html",
+      "before": "853e9e34505dae938164e00da1c0f846fc53437ddf98d5b8d761d0be9afe8863",
+      "after": "5d8df0e90ec9fd4e4b5f2870c96bcd69c3dd23fdd634beb8dce68622d91c3df8",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/text-list/default/index.html",
+      "framework": "qwik",
+      "path": "text-list/default/index.html",
+      "before": "f9ff6a63ad212a0a64c1f1db26cf0bead2b19f040b86a89cb9e579748085a2d4",
+      "after": "1d53687fa7ad201036af45b9699d643fad3fe968475f816533868f9ebf3c1b14",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/textarea/default/index.html",
+      "framework": "qwik",
+      "path": "textarea/default/index.html",
+      "before": "eba86de1a34217f527becb95d68f2769dc355ae46c734d0689c9ab4ad1a4f071",
+      "after": "8232e5ec1c5821085d82d6f4461bab174a62859c4dfd5064904532a1a8336c80",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/toast/default/index.html",
+      "framework": "qwik",
+      "path": "toast/default/index.html",
+      "before": "711d03f6c645a3b77e50abb1a78f4551a0f6e8135d48606539b4ca972e8ca3c9",
+      "after": "22c196348500b0c964ada5414f424210a38ebb550363b944a3e5bd4adf4ae84e",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/tooltip/default/index.html",
+      "framework": "qwik",
+      "path": "tooltip/default/index.html",
+      "before": "baa8996f05908e705eb1503eaff0f01505408f558da411b0cbece3907fc3849e",
+      "after": "db25a7a8bc7c5eb55f82d2ecf355e22482fc7883dbaace2d1f97226253088b9c",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/tts/default/index.html",
+      "framework": "qwik",
+      "path": "tts/default/index.html",
+      "before": "f1db0cc4fa19f4be25285640f6f9c7633195b08369863321f3fd837f5534b24d",
+      "after": "0c221318a79906f58421a72aa06a7873e03933228ba99beef9f4d92f43a546e8",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/tutorial-panel/default/index.html",
+      "framework": "qwik",
+      "path": "tutorial-panel/default/index.html",
+      "before": "fd3bcbc8346c0db470d5f63226c45b2df05c4582f740e0731c36d51249c94107",
+      "after": "9683c1f4490cf55720d14d65115c8c3efb3ab34daf1d8dcce335e47e6b653f0e",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/qwik/visually-hidden/default/index.html",
+      "framework": "qwik",
+      "path": "visually-hidden/default/index.html",
+      "before": "710d803d13e8b445a328510e851b9e10a1e7fac269c843d9ff2de1ddbaf1cbc4",
+      "after": "87eb9155fe23b9c38da97b3d3cd94b5e8f1b6f12b47671a096306a46e8ffff09",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/react/index.html",
+      "framework": "react",
+      "path": "index.html",
+      "before": "652836d56cf128e26ceda5a97ec132476487aa23216877a34fd9fb329fb60ba2",
+      "after": "18c1b1c9432813ed5f2a3226ff59e02192f2f9335653546e4c0ef226bb85656e",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/solid/index.html",
+      "framework": "solid",
+      "path": "index.html",
+      "before": "47dadb12262a7ebd48d3973cc6c42be5174486ed1acb55533a6c26efd56619b6",
+      "after": "a8df77f988bdad23152033d6ad84c0ec4647408b01ddc5bc7ea29519976f639d",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/svelte/index.html",
+      "framework": "svelte",
+      "path": "index.html",
+      "before": "09609c008e203476136d01173ff81843f99b48fe5b2b3d131a7f63798ca684a2",
+      "after": "7b95247cfb3b14e56de5d5aaed6d6aa3ec45acda1979ba292054da714bb084e6",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    },
+    {
+      "destination": "apps/docs/public/previews/vue/index.html",
+      "framework": "vue",
+      "path": "index.html",
+      "before": "3576a8bb9ce0e3926734451137b43fb3e9f9bec0b5b3c1279d4b1a9fafbc28ef",
+      "after": "f574678478d5e82a4e8237595a9fede7ca19bac19f9455b784002e2ae14aa6e1",
+      "rightsBefore": "compiled-code",
+      "rights": "compiled-code"
+    }
+  ],
   "dependencies": {
     "added": [],
     "removed": []
