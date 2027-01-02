@@ -92,3 +92,19 @@ test('explicit heading anchors keep stable IDs independent of localized wording'
  assert.deepEqual(page.blocks[3].children.map(c=>c.type),['code','text']);
  assert.throws(()=>parseDocument('## A {#dup}\n\n## B {#dup}','dup.md'),/dup.md:3.*duplicate heading anchor/);
 });
+test('framework parts keep one body per framework and reject an incomplete set',async()=>{
+ const {parseDocument}=await api();
+ const names={react:'React',vue:'Vue',svelte:'Svelte',angular:'Angular',lit:'Lit',qwik:'Qwik',solid:'SolidJS'};
+ const written=Object.entries(names).map(([id,label])=>`**${label}**. ${label} 설명\n\n\`\`\`ts\n\timport '${id}';\n\`\`\`\n`).join('\n');
+ const page=parseDocument(`# 제목\n\n<!-- framework-select -->\n\n<!-- frameworks react -->\n\n\`\`\`sh\nbuild krds-react\n\`\`\`\n\n<!-- /frameworks -->\n\n<!-- frameworks -->\n\n${written}\n<!-- /frameworks -->\n`,'getting-started/example.md');
+ const [,select,commands,parts]=page.blocks;
+ assert.deepEqual(select.frameworks.map(({id})=>id).sort(),Object.keys(names).sort());
+ for(const [id,label] of Object.entries(names)){
+  assert.equal(commands.blocks[id][0].value,`build krds-${id}`);
+  assert.deepEqual(parts.blocks[id].map(block=>block.type),['paragraph','code']);
+  assert.equal(parts.blocks[id][0].children[0].value,`${label} 설명`);
+  assert.equal(parts.blocks[id][1].value,`  import '${id}';`);
+ }
+ assert.throws(()=>parseDocument(`# 제목\n\n<!-- frameworks -->\n\n**Vue**\n\n내용\n\n<!-- /frameworks -->\n`,'getting-started/example.md'),/framework part without/);
+ assert.throws(()=>parseDocument('# 제목\n\n<!-- frameworks react -->\n\n내용\n','getting-started/example.md'),/framework marker/);
+});

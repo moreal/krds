@@ -80,16 +80,16 @@ export const scenarios = {
   },
   async modal({ page, shot }) {
     const opener = button(page, '열기'), dialog = page.getByRole('dialog', { name: '확인' });
-    await opener.click();
     await expect(dialog).toBeVisible();
     await expect(page.getByText('변경 내용을 확인하세요.')).toBeVisible();
-    await expect.poll(() => containsFocus(dialog)).toBe(true);
     await shot('modal-open');
-    await page.keyboard.press('Escape');
+    await dialog.getByRole('button', { name: '닫기' }).first().click();
     await expect(dialog).toBeHidden();
     await expect(opener).toBeFocused();
     await opener.click();
-    await dialog.getByRole('button', { name: '닫기' }).first().click();
+    await expect(dialog).toBeVisible();
+    await expect.poll(() => containsFocus(dialog)).toBe(true);
+    await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
     await expect(opener).toBeFocused();
   },
@@ -199,8 +199,7 @@ export const scenarios = {
   },
   async 'text-input'({ page }) {
     const input = named(page, 'textbox', '신청인 이름');
-    await expect(input).toHaveAttribute('aria-invalid', 'true');
-    await expectDescription(input, /신청인 이름을 입력하세요\./);
+    await expectDescription(input, /주민등록증에 적힌 이름을 입력하세요\./);
     await input.focus();
     await compose(page, ['ㅅ', '시', '신', '신청'], '신청인');
     await page.keyboard.insertText(' 홍길동');

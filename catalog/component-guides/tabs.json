@@ -11,6 +11,7 @@
     {
       "name": "items",
       "type": "readonly TabItem[]",
+      "required": true,
       "default": null,
       "description": "탭 목록입니다. 항목마다 서로 다른 `value`, 탭에 보일 `label`, 패널에 넣을 `content`가 필요합니다. `disabled`인 탭은 선택할 수 없고, `id`를 주면 탭의 `id`로 쓰며 패널은 그 뒤에 `-panel`을 붙인 `id`를 가집니다. 선택하지 않은 패널도 사라지지 않고 상태를 유지합니다."
     },

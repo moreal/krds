@@ -4,22 +4,30 @@ Unofficial KRDS는 KRDS를 React, Vue, Svelte, Angular, Lit, Qwik, SolidJS 컴�
 
 패키지는 아직 npm에 게시하지 않았습니다. 저장소에서 패키지를 빌드하고 tarball로 묶어 앱에 설치합니다.
 
+<!-- framework-select -->
+
 ## 패키지 빌드하기 {#도구와-의존성-설치}
 
 Node 24.18.0이 필요합니다. Yarn 4.14.1은 저장소에 들어 있으므로 따로 설치하지 않습니다.
 
-[저장소](https://github.com/moreal/krds)를 내려받고 루트에서 다음 명령을 실행합니다. 이 예시는 React 패키지를 빌드합니다.
+[저장소](https://github.com/moreal/krds)를 내려받고 루트에서 다음 명령을 실행합니다.
+
+<!-- frameworks react -->
 
 ```sh
 node tools/yarn.mjs install --immutable
 node tools/yarn.mjs nx run krds-react:build
 ```
 
-`react` 자리에 `vue`, `svelte`, `angular`, `lit`, `qwik`, `solid` 중 하나를 넣습니다. 공유 패키지 `contracts`, `tokens`, `styles`도 함께 빌드됩니다.
+<!-- /frameworks -->
+
+명령에 들어가는 프레임워크 이름은 `react`, `vue`, `svelte`, `angular`, `lit`, `qwik`, `solid` 중 하나입니다. 공유 패키지 `contracts`, `tokens`, `styles`도 함께 빌드됩니다.
 
 ## 앱에 설치하기 {#로컬-패키지-파일-검사}
 
 프레임워크 패키지와 공유 패키지 세 개를 tarball로 묶습니다. 저장소 루트에서 실행합니다.
+
+<!-- frameworks react -->
 
 ```sh
 mkdir -p /tmp/krds
@@ -33,6 +41,8 @@ done
 ```sh
 npm install /tmp/krds/contracts.tgz /tmp/krds/tokens.tgz /tmp/krds/styles.tgz /tmp/krds/react.tgz
 ```
+
+<!-- /frameworks -->
 
 앱에는 프레임워크 런타임도 있어야 합니다. 필요한 버전은 [프레임워크 호환성](../compatibility/)의 피어 의존성 열에 있습니다.
 
@@ -55,6 +65,10 @@ Lit은 컴포넌트 CSS가 각 요소의 Shadow DOM에 이미 들어 있습니�
 
 [Toggle switch](../components/switch)를 켜야 [Button](../components/button)을 누를 수 있는 예시입니다. 컴포넌트는 `@unofficial-krds/<프레임워크>/<컴포넌트 id>` 경로에서 가져옵니다.
 
+<!-- framework-select -->
+
+<!-- frameworks -->
+
 **React**
 
 ```tsx
@@ -75,7 +89,7 @@ export function Notifications() {
 }
 ```
 
-**Vue**. Vue와 Svelte는 컴포넌트 경로에서 default export로 가져옵니다.
+**Vue**. 컴포넌트 경로에서 default export로 가져옵니다.
 
 ```vue
 <script setup lang="ts">
@@ -94,7 +108,7 @@ const enabled = ref(false);
 </template>
 ```
 
-**Svelte**
+**Svelte**. 컴포넌트 경로에서 default export로 가져옵니다.
 
 ```svelte
 <script lang="ts">
@@ -190,17 +204,17 @@ export function Notifications() {
 }
 ```
 
+<!-- /frameworks -->
+
 프레임워크마다 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크별 콘텐츠와 이벤트](../compatibility/#native-content-and-event-transport)에 정리되어 있습니다.
 
 ## 로케일 바꾸기 {#set-the-locale}
 
 기본 로케일은 `ko-KR`, 글 방향은 `ltr`입니다. 영어(`en-US`)나 오른쪽에서 왼쪽(`rtl`)이 필요하면 다음과 같이 지정합니다.
 
-| 프레임워크 | 지정 방법 |
-| --- | --- |
-| React, Vue, Svelte, Qwik, SolidJS | 앱을 `<KrdsProvider locale="en-US">`로 감쌉니다. `KrdsProvider`는 패키지 루트에서 가져옵니다. |
-| Angular | `providers`에 `provideKrds({ locale: 'en-US' })`를 넣습니다. |
-| Lit | 요소마다 `locale="en-US"`와 `dir="rtl"` 속성을 씁니다. |
+<!-- frameworks -->
+
+**React**. `KrdsProvider`로 앱을 감쌉니다. 패키지 루트에서 가져옵니다.
 
 ```tsx
 import { KrdsProvider } from '@unofficial-krds/react';
@@ -209,5 +223,73 @@ import { KrdsProvider } from '@unofficial-krds/react';
 	<App />
 </KrdsProvider>;
 ```
+
+**Vue**. `KrdsProvider`로 앱을 감쌉니다. 패키지 루트에서 가져옵니다.
+
+```vue
+<script setup lang="ts">
+import { KrdsProvider } from '@unofficial-krds/vue';
+import App from './App.vue';
+</script>
+
+<template>
+	<KrdsProvider locale="en-US" direction="ltr">
+		<App />
+	</KrdsProvider>
+</template>
+```
+
+**Svelte**. `KrdsProvider`로 앱을 감쌉니다. 패키지 루트에서 가져옵니다.
+
+```svelte
+<script lang="ts">
+	import { KrdsProvider } from '@unofficial-krds/svelte';
+	import App from './App.svelte';
+</script>
+
+<KrdsProvider locale="en-US" direction="ltr">
+	<App />
+</KrdsProvider>
+```
+
+**Angular**. 앱의 `providers`에 `provideKrds`를 넣습니다.
+
+```ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideKrds } from '@unofficial-krds/angular';
+import { App } from './app';
+
+bootstrapApplication(App, {
+	providers: [provideKrds({ locale: 'en-US', direction: 'ltr' })],
+});
+```
+
+**Lit**. 요소마다 `locale`과 `dir` 속성을 씁니다.
+
+```html
+<krds-calendar locale="en-US" dir="ltr"></krds-calendar>
+```
+
+**Qwik**. `KrdsProvider`로 앱을 감쌉니다. 패키지 루트에서 가져옵니다.
+
+```tsx
+import { KrdsProvider } from '@unofficial-krds/qwik';
+
+<KrdsProvider locale="en-US" direction="ltr">
+	<App />
+</KrdsProvider>;
+```
+
+**SolidJS**. `KrdsProvider`로 앱을 감쌉니다. 패키지 루트에서 가져옵니다.
+
+```tsx
+import { KrdsProvider } from '@unofficial-krds/solid';
+
+<KrdsProvider locale="en-US" direction="ltr">
+	<App />
+</KrdsProvider>;
+```
+
+<!-- /frameworks -->
 
 날짜 값과 문서 지정은 [로케일과 날짜 값](./locale-dates)에 있습니다. 컴포넌트별 속성과 키보드 동작은 [컴포넌트 목록](../components/)에서 찾습니다.

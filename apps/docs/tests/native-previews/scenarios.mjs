@@ -65,7 +65,7 @@ export async function exercise(p, scenario, hooks = {}) {
       assert.ok(next, 'native-select has a second enabled option'); await s.selectOption(next); await expect(s).toHaveValue(next); await changed(); break;
     }
     case 'modal': {
-      const open = button(/열기/); await open.click(); const dialog = p.getByRole('dialog').first(); await expect(dialog).toBeVisible(); await changed();
+      const open = button(/열기/); const dialog = p.getByRole('dialog').first(); await expect(dialog).toBeVisible(); await dialog.getByRole('button', { name: '닫기' }).first().click(); await expect(dialog).toBeHidden(); await changed(); await open.click(); await expect(dialog).toBeVisible();
       await keyboard.press('Escape'); await expect(dialog).toBeHidden(); await expect.poll(() => isFocused(open), { message: 'focus returns to the modal opener' }).toBe(true); break;
     }
     case 'tabs': {
