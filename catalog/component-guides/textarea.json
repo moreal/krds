@@ -30,5 +30,84 @@
   "accessibility": [
     "`helpId`와 `errorId`가 가리키는 요소는 직접 렌더링합니다."
   ],
-  "notes": []
+  "notes": [],
+  "examples": [
+    {
+      "id": "count",
+      "title": "글자 수 보여 주기",
+      "description": "`maxLength`를 넣으면 쓴 글자 수와 최대 글자 수를 함께 보여 줍니다.",
+      "props": [
+        {
+          "name": "maxLength",
+          "note": "한글도 한 글자를 하나로 셉니다."
+        }
+      ],
+      "values": {
+        "label": "신청 사유",
+        "name": "reason",
+        "defaultValue": "이사한 곳의 주소를 바꾸려고 합니다.",
+        "maxLength": 200
+      },
+      "comparisons": [
+        {
+          "label": "`maxLength`를 빼면",
+          "without": [
+            "maxLength"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "title": "높이 바꾸기",
+      "description": "기대하는 글의 길이에 맞춥니다.",
+      "props": [
+        {
+          "name": "rows",
+          "note": "처음 보이는 줄 수입니다."
+        }
+      ],
+      "values": {
+        "label": "신청 사유",
+        "name": "reason",
+        "rows": 8
+      },
+      "comparisons": [
+        {
+          "label": "기본값 5일 때",
+          "without": [
+            "rows"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "error",
+      "title": "잘못된 값 알려 주기",
+      "description": "검사에 걸리면 `invalid`를 켜고, 고치는 방법을 적은 문구를 `errorId`로 연결합니다.",
+      "props": [
+        {
+          "name": "invalid",
+          "note": "테두리를 오류 색으로 바꿉니다."
+        },
+        {
+          "name": "errorId",
+          "note": "`invalid`가 꺼져 있으면 연결하지 않습니다."
+        }
+      ],
+      "values": {
+        "label": "신청 사유",
+        "name": "reason",
+        "rows": 2,
+        "invalid": true,
+        "errorId": "reason-error"
+      },
+      "after": [
+        {
+          "id": "reason-error",
+          "text": "신청 사유를 10자 이상 적으세요."
+        }
+      ]
+    }
+  ]
 }

@@ -13,11 +13,12 @@ export function focusTarget(node:HTMLElement|null|undefined){if(!node?.isConnect
 export function restore(preferred?:string,fallback?:string,saved?:HTMLElement|null){const doc=saved?.ownerDocument??document,modal=topModal(doc);const target=[preferred?doc.getElementById(preferred):null,fallback?doc.getElementById(fallback):null,saved].find(n=>usable(n)&&(!modal||modal.contains(n)));if(target)focusTarget(target);else if(modal)focusTarget([...modal.querySelectorAll<HTMLElement>(focusSelector)].find(usable)??modal);else focusTarget(doc.body);}
 export function ignoredKey(e:KeyboardEvent){return e.defaultPrevented||e.isComposing||e.keyCode===229||e.ctrlKey||e.altKey||e.metaKey;}
 export function useField<T>(props:Record<string,any>,key:string,defaultKey:string,fallback:T){
- const controlled=useSignal(props[key]!==undefined),baseline=useSignal<T>(props[defaultKey]===undefined?fallback:props[defaultKey]),local=useSignal<T>(baseline.value),revision=useSignal(0),alive=useSignal(true);
+ const controlled=useSignal(props[key]!==undefined),baseline=useSignal<T>(props[defaultKey]===undefined?fallback:props[defaultKey]),local=useSignal<T>(baseline.value),revision=useSignal(0),alive=useSignal(true),newest=useSignal(0);
  if(props[key]!==undefined&&props[defaultKey]!==undefined)throw new TypeError('Controlled and default values cannot be combined');
  const value=useComputed$(()=>{if((props[key]!==undefined)!==controlled.value)throw new TypeError('Controlled mode cannot change');return controlled.value?props[key] as T:local.value;});
  useVisibleTask$(({cleanup})=>{alive.value=true;cleanup(()=>{alive.value=false;revision.value++;});},{strategy:'document-ready'});
- const request=$(async(next:T,notify?:()=>unknown)=>{if(!alive.value||Object.is(next,controlled.value?props[key]:local.value))return false;const version=revision.value;if(!controlled.value)local.value=next;await notify?.();return alive.value&&version===revision.value;});
+ /** `at` is the time of the user's event. Handlers load separately, so an earlier event can arrive here after a later one and must not replace its value. */
+ const request=$(async(next:T,notify?:()=>unknown,at?:number)=>{if(at!==undefined){if(at<newest.value)return false;newest.value=at;}if(!alive.value||Object.is(next,controlled.value?props[key]:local.value))return false;const version=revision.value;if(!controlled.value)local.value=next;await notify?.();return alive.value&&version===revision.value;});
  const reset=$(()=>{revision.value++;if(!controlled.value)local.value=baseline.value;});
  return {value,request,reset,local,baseline,controlled,revision,alive};
 }

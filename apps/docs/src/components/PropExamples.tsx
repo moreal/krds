@@ -1,4 +1,4 @@
-import { For, Show } from 'solid-js';
+import { For, onSettled, Show } from 'solid-js';
 import { NativeSelect } from '@unofficial-krds/solid/native-select';
 import type { PropCode, PropExample, PropExamplesBlock } from '../content';
 import { chooseFramework, frameworkOfThisPage } from '../framework-choice';
@@ -13,8 +13,11 @@ function PropList(props:{props:PropExample['props']}) {
  </div>}</For></dl>;
 }
 
+const showPartialSelection=(results:HTMLElement)=>{for(const input of results.querySelectorAll<HTMLInputElement>('[data-krds-state~="mixed"] input[type="checkbox"]'))input.indeterminate=true;};
 function Results(props:{results:PropExample['results']}) {
- return <div class="prop-example-results"><For each={props.results}>{result=><figure>
+ let shown!:HTMLDivElement;
+ onSettled(()=>showPartialSelection(shown));
+ return <div class="prop-example-results" ref={shown}><For each={props.results}>{result=><figure>
   <figcaption><DocInline nodes={result.label}/></figcaption>
   <div role="img" aria-label={result.spoken}><div inert innerHTML={result.html}/></div>
  </figure>}</For></div>;

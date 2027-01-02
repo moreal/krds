@@ -96,5 +96,106 @@
   "accessibility": [
     "여러 체크박스를 묶을 때는 `fieldset`과 `legend`로 감싸 그룹의 목적을 알려 줍니다."
   ],
-  "notes": []
+  "notes": [],
+  "examples": [
+    {
+      "id": "basic",
+      "title": "동의받기",
+      "description": "항목 하나를 켜고 끕니다. 꼭 동의해야 하면 `required`를 켭니다.",
+      "props": [
+        {
+          "name": "label",
+          "note": "누르면 무엇에 동의하는지 적습니다."
+        },
+        {
+          "name": "required",
+          "note": "체크하지 않으면 폼이 제출되지 않습니다."
+        }
+      ],
+      "values": {
+        "label": "개인정보 수집에 동의합니다",
+        "name": "privacy",
+        "required": true
+      }
+    },
+    {
+      "id": "error",
+      "title": "체크하지 않았다고 알려 주기",
+      "description": "제출할 때 빠진 것을 알려 줍니다. 문구의 `id`를 `errorId`에 넣으면 화면 낭독기가 함께 읽습니다.",
+      "props": [
+        {
+          "name": "invalid",
+          "note": "오류 상태로 표시합니다."
+        },
+        {
+          "name": "errorId",
+          "note": "문구의 `id`와 같아야 합니다."
+        }
+      ],
+      "values": {
+        "label": "개인정보 수집에 동의합니다",
+        "name": "privacy",
+        "invalid": true,
+        "errorId": "privacy-error"
+      },
+      "after": [
+        {
+          "id": "privacy-error",
+          "text": "신청하려면 동의해야 합니다."
+        }
+      ]
+    },
+    {
+      "id": "indeterminate",
+      "title": "일부만 골랐다고 표시하기",
+      "description": "전체 선택 체크박스에서 아래 항목 중 일부만 골랐을 때 씁니다.",
+      "props": [
+        {
+          "name": "indeterminate",
+          "note": "아래 항목의 상태를 보고 직접 계산해 넣습니다."
+        }
+      ],
+      "values": {
+        "label": "약관 전체 동의",
+        "name": "all",
+        "indeterminate": true
+      },
+      "comparisons": [
+        {
+          "label": "모두 골랐으면 `defaultChecked`",
+          "with": {
+            "defaultChecked": true
+          },
+          "without": [
+            "indeterminate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chip",
+      "title": "칩 모양으로 바꾸기",
+      "description": "짧은 조건을 여러 개 늘어놓고 고를 때 씁니다.",
+      "props": [
+        {
+          "name": "appearance",
+          "note": "모양만 바뀌고 동작은 같습니다."
+        }
+      ],
+      "values": {
+        "label": "주말 가능",
+        "name": "weekend",
+        "defaultChecked": true,
+        "appearance": "chip"
+      },
+      "comparisons": [
+        {
+          "label": "고르지 않았을 때",
+          "without": [
+            "defaultChecked"
+          ]
+        }
+      ]
+    }
+  ]
 }

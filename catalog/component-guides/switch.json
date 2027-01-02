@@ -84,5 +84,106 @@
     }
   ],
   "accessibility": [],
-  "notes": []
+  "notes": [],
+  "examples": [
+    {
+      "id": "default",
+      "title": "처음부터 켜 두기",
+      "description": "이미 켜진 설정을 보여 줍니다.",
+      "props": [
+        {
+          "name": "label",
+          "note": "켜면 무엇이 되는지 적습니다."
+        },
+        {
+          "name": "defaultChecked",
+          "note": "처음 한 번만 읽습니다."
+        }
+      ],
+      "values": {
+        "label": "문자로 알림 받기",
+        "name": "sms",
+        "defaultChecked": true
+      },
+      "comparisons": [
+        {
+          "label": "`defaultChecked`를 빼면",
+          "without": [
+            "defaultChecked"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "help",
+      "title": "무엇이 달라지는지 알려 주기",
+      "description": "켰을 때 생기는 일을 아래에 적고 `helpId`로 연결합니다.",
+      "props": [
+        {
+          "name": "helpId",
+          "note": "문구의 `id`와 같아야 합니다."
+        }
+      ],
+      "values": {
+        "label": "문자로 알림 받기",
+        "name": "sms",
+        "helpId": "sms-help"
+      },
+      "after": [
+        {
+          "id": "sms-help",
+          "text": "심사 결과가 나오면 문자를 보냅니다."
+        }
+      ]
+    },
+    {
+      "id": "disabled",
+      "title": "바꿀 수 없게 하기",
+      "description": "지금 바꿀 수 없는 설정을 보여 줍니다.",
+      "props": [
+        {
+          "name": "disabled",
+          "note": "초점을 받지 않습니다."
+        }
+      ],
+      "values": {
+        "label": "문자로 알림 받기",
+        "name": "sms",
+        "defaultChecked": true,
+        "disabled": true
+      },
+      "comparisons": [
+        {
+          "label": "꺼진 채로 막으면",
+          "without": [
+            "defaultChecked"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "title": "크기 바꾸기",
+      "description": "같은 목록에서는 한 가지 크기만 씁니다.",
+      "props": [
+        {
+          "name": "size",
+          "note": "`medium`과 `large` 중에서 고릅니다."
+        }
+      ],
+      "values": {
+        "label": "문자로 알림 받기",
+        "name": "sms",
+        "size": "large"
+      },
+      "comparisons": [
+        {
+          "label": "기본값 `medium`일 때",
+          "without": [
+            "size"
+          ]
+        }
+      ]
+    }
+  ]
 }

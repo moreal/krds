@@ -100,5 +100,168 @@
   "accessibility": [
     "`helpId`와 `errorId`가 가리키는 요소는 직접 렌더링합니다."
   ],
-  "notes": []
+  "notes": [],
+  "examples": [
+    {
+      "id": "options",
+      "title": "하나만 고르게 하기",
+      "description": "선택지를 모두 보여 주고 그중 하나를 고르게 합니다.",
+      "props": [
+        {
+          "name": "label",
+          "note": "무엇을 고르는지 적습니다."
+        },
+        {
+          "name": "options",
+          "note": "`value`는 서로 달라야 합니다."
+        }
+      ],
+      "values": {
+        "label": "받는 방법",
+        "name": "delivery",
+        "options": [
+          {
+            "value": "online",
+            "label": "온라인으로 받기"
+          },
+          {
+            "value": "visit",
+            "label": "창구에서 받기"
+          }
+        ]
+      }
+    },
+    {
+      "id": "default",
+      "title": "처음 고른 값 정하기",
+      "description": "많은 사람이 고르는 값이 있으면 미리 골라 둡니다.",
+      "props": [
+        {
+          "name": "defaultValue",
+          "note": "`options`에 있는 `value`를 넣습니다."
+        }
+      ],
+      "values": {
+        "label": "받는 방법",
+        "name": "delivery",
+        "defaultValue": "online",
+        "options": [
+          {
+            "value": "online",
+            "label": "온라인으로 받기"
+          },
+          {
+            "value": "visit",
+            "label": "창구에서 받기"
+          }
+        ]
+      },
+      "comparisons": [
+        {
+          "label": "`defaultValue`를 빼면",
+          "without": [
+            "defaultValue"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "error",
+      "title": "고르지 않았다고 알려 주기",
+      "description": "그룹 전체를 오류로 표시하고 문구를 연결합니다.",
+      "props": [
+        {
+          "name": "invalid",
+          "note": "그룹 전체를 오류 상태로 표시합니다."
+        },
+        {
+          "name": "errorId",
+          "note": "문구의 `id`와 같아야 합니다."
+        }
+      ],
+      "values": {
+        "label": "받는 방법",
+        "name": "delivery",
+        "invalid": true,
+        "errorId": "delivery-error",
+        "options": [
+          {
+            "value": "online",
+            "label": "온라인으로 받기"
+          },
+          {
+            "value": "visit",
+            "label": "창구에서 받기"
+          }
+        ]
+      },
+      "after": [
+        {
+          "id": "delivery-error",
+          "text": "받는 방법을 고르세요."
+        }
+      ]
+    },
+    {
+      "id": "disabled-option",
+      "title": "고를 수 없는 선택지 표시하기",
+      "description": "지금 고를 수 없는 선택지도 지우지 않고 보여 줄 수 있습니다.",
+      "props": [
+        {
+          "name": "options",
+          "note": "막을 항목에 `disabled`를 켭니다."
+        }
+      ],
+      "values": {
+        "label": "받는 방법",
+        "name": "delivery",
+        "options": [
+          {
+            "value": "online",
+            "label": "온라인으로 받기"
+          },
+          {
+            "value": "visit",
+            "label": "창구에서 받기",
+            "disabled": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "chip",
+      "title": "칩 모양으로 바꾸기",
+      "description": "선택지의 글자가 짧을 때 씁니다.",
+      "props": [
+        {
+          "name": "appearance",
+          "note": "모양만 바뀌고 동작은 같습니다."
+        }
+      ],
+      "values": {
+        "label": "방문 시간",
+        "name": "time",
+        "defaultValue": "am",
+        "appearance": "chip",
+        "options": [
+          {
+            "value": "am",
+            "label": "오전"
+          },
+          {
+            "value": "pm",
+            "label": "오후"
+          }
+        ]
+      },
+      "comparisons": [
+        {
+          "label": "기본 모양일 때",
+          "without": [
+            "appearance"
+          ]
+        }
+      ]
+    }
+  ]
 }

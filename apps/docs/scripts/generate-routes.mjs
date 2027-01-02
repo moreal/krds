@@ -39,6 +39,8 @@ for(const page of pages){
 
 const searchRecords=buildSearchRecords(pages,searchAliases);
 const propExamples=Map.groupBy(loadPropExamples(resolve(site,'../..')),example=>example.componentId);
+const documentLayout=await readFile(resolve(site,'src/layouts/Document.astro'),'utf8');
+for(const componentId of propExamples.keys())if(!documentLayout.includes(`'@unofficial-krds/styles/${componentId}.css'`))throw new Error(`Document.astro must import ${componentId}.css to show its prop examples`);
 for(const page of pages){const examples=propExamples.get(componentPages.get(page.sourcePath));if(examples)page.blocks=await replacePropsProseWithExamples(page.blocks,examples);}
 
 const routes=pages.map(page=>({sourcePath:page.sourcePath,outputPath:page.outputPath,title:page.title}));
