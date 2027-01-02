@@ -28,7 +28,7 @@ import { Footer, Header, SkipLink } from '@unofficial-krds/vue';
     }"
     :contacts="[{ label: '예제 문의', text: '로컬 예제 연락처' }]"
     :utility-links="[{ id: 'policy', label: '이용약관', href: '#local-policy' }]"
-    :privacy-policy="{ label: '개인정보처리방침', href: '#local-privacy' }"
+    :privacy-policy="{ href: '#local-privacy' }"
     :policy-links="[{ id: 'policy', label: '이용약관', href: '#local-policy' }]"
     copyright-text="Independent local specimen"
   />

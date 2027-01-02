@@ -18,7 +18,7 @@
 
 ## API와 기본값 {#plain-semantic-api}
 
-독립 API: items {id,title,href?,metadata:{label,value}[],image?,tags?}[], variant=list|table, 툴바 의미 컨트롤, 선택적 selection {ids,onChange}, 선택적 sort {key,direction,onChange}, 선택적 highlightTerms(문자열 배열). 항목의 링크·동작 계약을 명시적으로 제공합니다. 카드 전체가 버튼 안에 버튼을 담는 중첩 버튼이 되어서는 안 됩니다.
+독립 API: columns {id,label}[], items {id,title,href?,metadata:{[열 id]:string|null},image?,tags?}[], variant=list|table, 툴바 의미 컨트롤, 선택적 selection {ids,onChange}, 선택적 sort {key,direction,onChange}, 선택적 highlightTerms(문자열 배열). 항목의 링크·동작 계약을 명시적으로 제공합니다. 카드 전체가 버튼 안에 버튼을 담는 중첩 버튼이 되어서는 안 됩니다.
 
 `table`은 KRDS 키트 1.1.0의 표형(`structured_list_table.html`)을 따릅니다. 열은 선택(선택을 쓸 때), 제목, 메타데이터 레이블마다 하나, 태그(태그가 있는 항목이 있을 때), 작업(동작이 있을 때) 순서입니다. 제목 셀이 행 머리글이고, 값이 없으면 `-`를 넣습니다. 좁은 화면에서는 표를 감싼 이름 있는 영역만 가로로 스크롤합니다. 열 이름 “태그”와 “작업”은 KRDS가 정하지 않은 독립 문구입니다.
 

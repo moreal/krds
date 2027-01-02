@@ -47,7 +47,7 @@ import type {PatternView,PatternContent,Interaction,FormView,SearchView,ConsentV
       <p id="example-search-count" aria-live="polite">{{countText}}</p>
       @if(searchView.total){
        <h2>검색 결과</h2>
-       <krds-structured-list id="example-search-resources" [items]="resourceItems" [highlightTerms]="highlightTerms"/>
+       <krds-structured-list id="example-search-resources" [columns]="[{ id: 'type', label: '자료 유형' }, { id: 'registeredAt', label: '등록일' }, { id: 'description', label: '설명' }]" [items]="resourceItems" [highlightTerms]="highlightTerms"/>
       }@else{<p role="status">검색 결과가 없습니다. 검색어나 자료 유형을 바꿔 보세요.</p>}
      }
      @if(searchView.pageCount>0&&(searchView.phase==='success'||searchView.phase==='loading')){<section aria-label="검색 결과 페이지" [attr.aria-busy]="busy"><krds-pagination [page]="searchView.page" [pageCount]="searchView.pageCount" [hrefForPage]="pageHref" (pageChange)="send({type:'page',page:$event.page})"/></section>}
@@ -83,10 +83,10 @@ export class PatternPresentation implements OnChanges,OnDestroy{
  readonly skipLinks=[{id:'main',label:'본문 바로가기',targetId:'example-main-heading'}];
  // Self-authored independent text mark; no original KRDS or third-party image is embedded.
  readonly logo={src:'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="240" height="48" viewBox="0 0 240 48"%3E%3Crect width="240" height="48" fill="%23ffffff"/%3E%3Ctext x="8" y="32" font-size="23" fill="%23171717"%3EKRDS Practice%3C/text%3E%3C/svg%3E',alt:'독립 KRDS 조합 예제'};
- get home(){return {href:this.destination('overview'),label:this.content.identity.name,logo:this.logo};}get utilities(){return [{id:'accessibility',label:'키보드 이용 안내',href:this.destination('accessibility')}];}get headerSearch(){return {label:this.content.layoutSearch.label,onRequest:()=>this.searchRequest.emit()};}get privacy(){return {label:'개인정보 처리방침',href:this.destination('privacy')};}get policies(){return [{label:'키보드 이용 안내',href:this.destination('accessibility')}];}
+ get home(){return {href:this.destination('overview'),label:this.content.identity.name,logo:this.logo};}get utilities(){return [{id:'accessibility',label:'키보드 이용 안내',href:this.destination('accessibility')}];}get headerSearch(){return {label:this.content.layoutSearch.label,onRequest:()=>this.searchRequest.emit()};}get privacy(){return {href:this.destination('privacy')};}get policies(){return [{label:'키보드 이용 안내',href:this.destination('accessibility')}];}
  get busy(){return this.view.phase==='loading';}get formView(){return this.view as FormView;}get searchView(){return this.view as SearchView;}get consentView(){return this.view as ConsentView;}get layout(){return this.view as LayoutView;}
  get navigation():readonly NavigationEntry[]{return this.content.navigation.map(group=>({...group,children:group.children.map(item=>({...item,href:this.destination(item.id as Destination)}))}));}
- get resourceItems(){return this.searchView.items.map(item=>({id:item.id,title:item.title,metadata:[{label:'자료 유형',value:this.categoryLabel(item.category)},{label:'등록일',value:item.date},{label:'설명',value:item.summary}],tags:[]}));}
+ get resourceItems(){return this.searchView.items.map(item=>({id:item.id,title:item.title,metadata: { type: this.categoryLabel(item.category), registeredAt: item.date, description: item.summary },tags:[]}));}
  get countText(){const view=this.searchView,sort=view.sort==='default'?'':' · '+(this.content.resourceSorts.find(item=>item.value===view.sort)?.label??view.sort);return '검색어 '+(view.appliedQuery||'전체')+' · '+this.categoryLabel(view.category)+sort+' · '+view.total+'개 결과';}
  readonly pageHref=(page:number)=>this.urls.pages[page]??'#';destination(id:Destination){return this.urls.destinations[id];}
  categoryLabel(category:string){return this.content.resourceCategories.find(item=>item.value===category)?.label??category;}

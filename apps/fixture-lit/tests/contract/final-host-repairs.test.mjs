@@ -62,7 +62,7 @@ for (const engine of ['chromium', 'webkit']) {
   const proof = await page.evaluate(() => {
    const fixture = document.querySelector('krds-coach-mark-fixture');
    const targetId = fixture.local.state.steps[0].targetId;
-   const boundaryId = fixture.local.state.boundaries.find(item => item.targetId === targetId).insertionBoundaryId;
+   const boundaryId = fixture.local.state.steps.find(item => item.targetId === targetId).insertionBoundaryId;
    const target = document.getElementById(targetId);
    const rect = target.getBoundingClientRect();
    return {configuredOffscreen: fixture.local.host.targetOffscreen, receipt: window.coachNativeScrollCalls.find(item => item.id === targetId), sameTarget: target === window.coachOriginalTarget, adjacentBoundary: target.nextElementSibling.id === boundaryId, actualVisible: rect.y >= 0 && rect.bottom <= innerHeight, tutorialCount: document.querySelectorAll('krds-tutorial-panel').length};

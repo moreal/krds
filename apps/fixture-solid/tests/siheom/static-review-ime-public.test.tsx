@@ -103,7 +103,7 @@ test('RangeSlider rejects invalid finite bounds, step and contradictory committe
 
 test('StructuredList reset keeps controlled native selection and cancellation emits no request', async () => {
   let changes = 0;
-  const { host } = mount(() => <form><K.StructuredList items={[{id:'one',title:'하나',metadata:[]}]} selection={{ids:['one'],onChange:()=>changes++}}/></form>);
+  const { host } = mount(() => <form><K.StructuredList columns={[]} items={[{id:'one',title:'하나',metadata: {}}]} selection={{ids:['one'],onChange:()=>changes++}}/></form>);
   const form = host.querySelector('form')!;
   const field = host.querySelector('input')!;
   expect(field.checked).toBe(true);
@@ -157,7 +157,8 @@ test('SkipLink renders a real list and rejects more than three configured links'
 test('TextList, StepIndicator and Breadcrumb reject unsupported public configurations',()=>{
   // @ts-expect-error
   invalid(()=><K.TextList items={[{id:'one',content:'1',children:[{id:'two',content:'2',children:[{id:'three',content:'3',children:[{id:'four',content:'4'}]}]}]}]}/>);
-  invalid(()=><K.StepIndicator steps={[{id:'only',label:'한 단계',status:'current'}]}/>);
+  // @ts-expect-error
+  invalid(()=><K.StepIndicator currentId="only" steps={[{id:'only',label:'한 단계'}]}/>);
   // @ts-expect-error
   invalid(()=><K.Breadcrumb home={{label:'홈',href:'/local/home'}} items={[]} omitCurrent={false}/>);
 });

@@ -32,8 +32,7 @@ export function createLitCatalogExamples(registry: CustomElementRegistry) {
     exampleCheckbox.label = "동의";
     exampleCheckbox.name = "consent";
     const exampleCoachMark: CoachMark = new CoachMark();
-    exampleCoachMark.steps = [{ "id": "a", "title": "이름 입력", "targetId": "example-main", "instruction": "이름을 입력하세요" }];
-    exampleCoachMark.boundaries = [{ "targetId": "example-main", "insertionBoundaryId": "example-after" }];
+    exampleCoachMark.steps = [{ "id": "a", "title": "이름 입력", "targetId": "example-main", "insertionBoundaryId": "example-after", "instruction": "이름을 입력하세요" }];
     exampleCoachMark.startActionId = "example-start";
     const exampleContextualHelp: ContextualHelp = new ContextualHelp();
     exampleContextualHelp.title = "신청 안내";
@@ -63,7 +62,7 @@ export function createLitCatalogExamples(registry: CustomElementRegistry) {
     exampleFooter.serviceLogo = { "src": "/local-assets/service-logo.svg", "alt": "예제 서비스" };
     exampleFooter.contacts = [{ "label": "전화", "text": "02-123", "href": "tel:02123" }];
     exampleFooter.utilityLinks = [];
-    exampleFooter.privacyPolicy = { "label": "개인정보 처리방침", "href": "#privacy" };
+    exampleFooter.privacyPolicy = { "href": "#privacy" };
     exampleFooter.policyLinks = [];
     exampleFooter.copyrightText = "독립 예제";
     const exampleHeader: Header = new Header();
@@ -75,8 +74,7 @@ export function createLitCatalogExamples(registry: CustomElementRegistry) {
     exampleHelpPanel.defaultOpen = false;
     const exampleIdentifier: Identifier = new Identifier();
     exampleIdentifier.institutionName = "독립 예제 기관";
-    exampleIdentifier.logo = { "src": "/local-assets/specimen-logo.svg", "alt": "독립 예제 기관" };
-    exampleIdentifier.relationshipText = "독립 예제 운영 기관";
+    exampleIdentifier.logo = { "src": "/local-assets/specimen-logo.svg" };
     const exampleImage: Image = new Image();
     exampleImage.src = "/local-assets/specimen-landscape.svg";
     exampleImage.alt = "파란 배경, 초록 영역과 세로 파란 띠";
@@ -129,9 +127,11 @@ export function createLitCatalogExamples(registry: CustomElementRegistry) {
     exampleSpinner.pending = true;
     exampleSpinner.completionMessage = "완료";
     const exampleStepIndicator: StepIndicator = new StepIndicator();
-    exampleStepIndicator.steps = [{ "id": "a", "label": "신청", "status": "current" }];
+    exampleStepIndicator.steps = [{ "id": "a", "label": "약관 확인" }, { "id": "b", "label": "신청" }, { "id": "c", "label": "완료" }];
+    exampleStepIndicator.currentId = "b";
     const exampleStructuredList: StructuredList = new StructuredList();
-    exampleStructuredList.items = [{ "id": "notice", "title": "신청 공고", "href": "#apply", "metadata": [{ "label": "담당", "value": null }] }];
+    exampleStructuredList.columns = [{ "id": "agency", "label": "담당" }];
+    exampleStructuredList.items = [{ "id": "notice", "title": "신청 공고", "href": "#apply", "metadata": { "agency": null } }];
     const exampleSwitch: Switch = new Switch();
     exampleSwitch.label = "알림";
     exampleSwitch.name = "notification";

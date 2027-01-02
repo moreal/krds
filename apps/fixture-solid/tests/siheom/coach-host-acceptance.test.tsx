@@ -7,7 +7,7 @@ afterEach(() => cleanups.splice(0).forEach(dispose => dispose()));
 test('Standalone controlled Coach host rejects Stop until actual host acceptance changes', async () => {
   const host = document.createElement('div'); document.body.append(host);
   const events: { name: string; detail: unknown }[] = [];
-  const [state, setState] = createSignal<Record<string, any>>({ open: true, stepId: 'one', startActionId: 'guarded-start', steps: [{ id: 'one', targetId: 'guarded-target', title: 'Guarded', instruction: 'Act' }], __host: { acceptStop: false } });
+  const [state, setState] = createSignal<Record<string, any>>({ open: true, stepId: 'one', startActionId: 'guarded-start', steps: [{ id: 'one', targetId: 'guarded-target', insertionBoundaryId: 'guarded-target', title: 'Guarded', instruction: 'Act' }], __host: { acceptStop: false } });
   const patch = (change: Record<string, any>) => setState(previous => ({ ...previous, ...change }));
   const dispose = render(() => <CatalogView componentId="coach-mark" state={state} emit={(name, detail, change) => { events.push({ name, detail }); if (change) patch(change); }} patch={patch}/>, host);
   cleanups.push(() => { dispose(); host.remove(); });

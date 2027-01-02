@@ -1,6 +1,6 @@
 import { html, render as renderNative } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { hostAccepted, type CoachMarkStep, type CoachMarkBoundary, type CoachMarkContract, type TutorialStopDetails } from '@unofficial-krds/contracts';
+import { hostAccepted, type CoachMarkStep, type CoachMarkContract, type TutorialStopDetails } from '@unofficial-krds/contracts';
 import { shadowStyles } from '@unofficial-krds/styles/lit';
 import { KrdsElement, ValueState, unique, composedParent } from '../base.js';
 import { target, usable } from '../catalog-support.js';
@@ -9,11 +9,10 @@ const presentations = new WeakMap<Document, CoachMark>();
 let serial = 0;
 /** Adjacent native insertion preserves the actual host target, its input state and IME. */
 export class CoachMark extends KrdsElement {
-    static override properties = { open: { type: Boolean }, defaultOpen: { type: Boolean, attribute: 'default-open' }, steps: { attribute: false }, boundaries: { attribute: false }, stepId: { type: String, attribute: 'step-id' }, defaultStepId: { type: String, attribute: 'default-step-id' }, onTargetAction: { attribute: false }, startActionId: { type: String, attribute: 'start-action-id' }, fallbackFocusId: { type: String, attribute: 'fallback-focus-id' }, waiting: { state: true }, missing: { state: true }, linked: { type: Boolean } };
+    static override properties = { open: { type: Boolean }, defaultOpen: { type: Boolean, attribute: 'default-open' }, steps: { attribute: false }, stepId: { type: String, attribute: 'step-id' }, defaultStepId: { type: String, attribute: 'default-step-id' }, onTargetAction: { attribute: false }, startActionId: { type: String, attribute: 'start-action-id' }, fallbackFocusId: { type: String, attribute: 'fallback-focus-id' }, waiting: { state: true }, missing: { state: true }, linked: { type: Boolean } };
     declare open: boolean | undefined;
     declare defaultOpen: boolean | undefined;
     declare steps: readonly CoachMarkStep[];
-    declare boundaries: readonly CoachMarkBoundary[];
     declare stepId: string | undefined;
     declare defaultStepId: string | undefined;
     declare onTargetAction: CoachMarkContract['onTargetAction'];
@@ -32,7 +31,7 @@ export class CoachMark extends KrdsElement {
     private generation = 0;
     private pendingStop = false;
     private readonly uid = `krds-coach-mark-${++serial}`;
-    constructor() { super(); this.steps = []; this.boundaries = []; this.startActionId = ''; this.fallbackFocusId = ''; this.waiting = false; this.missing = false; this.linked = false; }
+    constructor() { super(); this.steps = []; this.startActionId = ''; this.fallbackFocusId = ''; this.waiting = false; this.missing = false; this.linked = false; }
     get committedOpen() { return this.openState.read(this.open, this.defaultOpen, () => false); }
     get committedStep() { const id = this.stepState.read(this.stepId, this.defaultStepId, () => this.steps[0]?.id ?? ''); const step = this.steps.find(step => step.id === id); if (!step)
         throw new TypeError('Coach mark requires a valid step'); return step; }
@@ -113,8 +112,7 @@ export class CoachMark extends KrdsElement {
             throw new TypeError('Only one coach presentation may be active');
         const step = this.committedStep;
         const nativeTarget = target(this, step.targetId);
-        const boundaryId = this.boundaries.find(boundary => boundary.targetId === step.targetId)?.insertionBoundaryId;
-        const boundary = boundaryId ? target(this, boundaryId) : null;
+        const boundary = target(this, step.insertionBoundaryId);
         if (!usable(nativeTarget) || !boundary) {
             if (!this.missing || this.boundary !== boundary) this.clear();
             if (!this.missing) { this.missing = true; this.emit('target-missing', { id: step.targetId }); }
@@ -151,7 +149,7 @@ export class CoachMark extends KrdsElement {
     private position() { const popup = this.boundary?.querySelector<HTMLElement>('[part="root"]'); if (!popup || !this.nativeTarget)
         return; const rect = this.nativeTarget.getBoundingClientRect(); const spotlight = popup.querySelector<HTMLElement>('[part="spotlight"]'); if (spotlight) { spotlight.style.left = `${rect.left}px`; spotlight.style.top = `${rect.top}px`; spotlight.style.width = `${rect.width}px`; spotlight.style.height = `${rect.height}px`; } const view = this.ownerDocument.defaultView!; let ancestor: Element | null = this.nativeTarget; while (ancestor && !ancestor.matches('dialog:modal')) ancestor = composedParent(ancestor); if (ancestor) { popup.style.position = 'static'; popup.style.maxInlineSize = '100%'; popup.style.maxBlockSize = 'none'; popup.style.overflow = 'visible'; popup.style.left = 'auto'; popup.style.top = 'auto'; return; } popup.style.position = 'fixed'; popup.style.maxInlineSize = 'min(36rem,calc(100vw - 3.2rem))'; popup.style.maxBlockSize = 'calc(100dvh - 16px)'; popup.style.overflow = 'auto'; popup.style.zIndex = '1000'; const below = Math.max(0, view.innerHeight - rect.bottom - 16); const above = Math.max(0, rect.top - 16); const placeBelow = below >= 160 || below >= above; popup.style.maxBlockSize = `${Math.max(1, placeBelow ? below : above)}px`; const content = popup.querySelector<HTMLElement>('[part="popover"]'); if (content) { content.style.maxBlockSize = popup.style.maxBlockSize; content.style.boxSizing = 'border-box'; } const box = popup.getBoundingClientRect(); popup.style.left = `${Math.max(8, Math.min(rect.left, view.innerWidth - box.width - 8))}px`; popup.style.top = `${placeBelow ? rect.bottom + 8 : Math.max(8, rect.top - box.height - 8)}px`; }
     override render() { unique(this.steps.map(step => step.id)); if (this.steps.length > 15)
-        throw new RangeError('Coach mark supports at most fifteen steps'); unique(this.boundaries.map(boundary => boundary.targetId)); if (this.steps.some(step => step.requiresAction) && !this.onTargetAction)
+        throw new RangeError('Coach mark supports at most fifteen steps'); if (this.steps.some(step => step.requiresAction) && !this.onTargetAction)
         throw new TypeError('Action-gated coach steps require a committed-state verifier'); if (!this.startActionId)
         throw new TypeError('Coach requires a usable start action ID'); if (this.steps.length)
         void this.committedStep; if (this.committedOpen && (!this.missing || this.boundary)) return html``; return html `<div data-krds-component="coach-mark" data-krds-part="root" data-krds-state=${this.committedOpen ? this.missing ? 'open missing-target' : 'open current-step' : 'closed'} part="root">${this.committedOpen && this.missing && !this.boundary ? this.surface(this.committedStep, false) : ''}</div>`; }

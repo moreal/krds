@@ -14,7 +14,6 @@ const decidedAtRunTime = new Map([
   ['contextual-help', ['한 과업 흐름에서 도움 패널과 함께 쓰지도']],
   ['pagination', ['무한 스크롤과 함께 쓰지']],
   ['spinner', ['범위를 벗어나면']],
-  ['step-indicator', ['3개에서 7개까지']],
   ['table', ['`columns`에 없는 `id`이면']],
   ['tooltip', ['HTML `title` 속성 대신']],
 ]);

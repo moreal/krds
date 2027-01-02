@@ -21,7 +21,6 @@ class CoachMarkFixture extends LitElement {
         .open=${this.local.host.linkedTutorial ? this.local.running : s.open ?? s.coachOpen ?? s.defaultOpen ?? false}
         .stepId=${this.local.host.linkedTutorial ? this.local.coachStepId : s.stepId ?? s.coachStepId ?? s.defaultStepId ?? s.steps[0]?.id}
         .linked=${!!this.local.host.linkedTutorial}
-        .boundaries=${s.boundaries}
         .defaultOpen=${undefined}
         .defaultStepId=${undefined}
         .fallbackFocusId=${s.fallbackFocusId}

@@ -100,7 +100,7 @@ const observers={
     const footer=page.getByRole('contentinfo');await native(footer,'footer');const root=catalogRoot(page,'identifier');await expect(root).toHaveCount(1);
     expect(await lastComposedSubdivision(root,footer)).toBe(true);
     await localImage(page,root.getByRole('img',{name:s.institutionName,exact:true}),s.logo.src);
-    await expect(root).toContainText(s.relationshipText);await noInteractive(root);await quiet(driver);
+    await expect(root).toContainText(s.relationshipText??`이 누리집은 ${s.institutionName}에서 운영하는 누리집입니다.`);await noInteractive(root);await quiet(driver);
   },
   async header(page,driver,{initialState:s}) {
     const root=page.getByRole('banner');await native(root,'header');const home=root.getByRole('link',{name:s.home.label,exact:true});await anchor(home,s.home.href);
@@ -112,7 +112,7 @@ const observers={
   },
   async footer(page,driver,{initialState:s}) {
     const root=page.getByRole('contentinfo');await native(root,'footer');
-    await anchor(root.getByRole('link',{name:s.privacyPolicy.label,exact:true}),s.privacyPolicy.href);
+    await anchor(root.getByRole('link',{name:s.privacyPolicy.label??'개인정보 처리방침',exact:true}),s.privacyPolicy.href);
     await expect(root).toContainText(s.copyrightText);for(const contact of s.contacts)await expect(root).toContainText(contact.text);
     const identifier=root.locator('[data-krds-component="identifier"][data-krds-part="root"]');await expect(identifier).toHaveCount(1);
     expect(await lastComposedSubdivision(identifier,root)).toBe(true);
@@ -158,7 +158,7 @@ const observers={
     const root=catalogRoot(page,'structured-list');await expect(root).toHaveCount(1);
     await expect(root.locator('[data-krds-part="item"]')).toHaveCount(s.items.length);
     expect(await root.evaluate(node => node.matches('ul,ol,table') || Boolean(node.querySelector('ul,ol,table')))).toBe(true);
-    for(const item of s.items){const link=root.getByRole('link',{name:item.title,exact:true});await anchor(link,item.href);for(const metadata of item.metadata)await expect(root).toContainText(metadata.value??'-');}
+    for(const item of s.items){const link=root.getByRole('link',{name:item.title,exact:true});await anchor(link,item.href);for(const {id,label} of s.columns){await expect(root).toContainText(label);await expect(root).toContainText(item.metadata[id]??'-');}}
     expect(await root.evaluate(node=>[...node.querySelectorAll('[data-krds-part="item"]')].every(item=>{const content=item.querySelector('[data-krds-part="content"]');return [...item.querySelectorAll('[data-krds-part="actions"]')].every(actions=>content&&(content.compareDocumentPosition(actions)&4));}))).toBe(true);await quiet(driver);
   },
   async 'critical-alert'(page,driver,{initialState:s}) {
@@ -221,7 +221,7 @@ const observers={
   },
   async tag(page,driver,{initialState:s}) {const tag=role(page,'button',s.items[0].label);await native(tag,'button');await expect(tag).toHaveAttribute('aria-pressed','false');await tag.focus();await page.keyboard.press('Space');await expect(tag).toHaveAttribute('aria-pressed','true');await expect(tag).toBeFocused();await nextEvent(driver,'selectionChange',{ids:[s.items[0].id]});await expect(page.locator('[data-krds-host="filtered-results"]')).toContainText(s.items[0].label);},
   async switch(page,driver,{initialState:s,host}) {const control=role(page,'switch',s.label);await native(control,'input');await expect(control).toHaveAttribute('type','checkbox');await expect(control).not.toBeChecked();await resolvedIds(control,'aria-describedby',host.helpText);await control.focus();await page.keyboard.press('Space');await expect(control).toBeChecked();await expect(control).toHaveAccessibleName(s.label);await formValue(control,s.name,[s.value??'on']);await nextEvent(driver,'checkedChange',{checked:true});},
-  async 'step-indicator'(page,driver,{initialState:s}) {const root=catalogRoot(page,'step-indicator');const list=await ownedList(page,'step-indicator','ol');await expect(list.locator(':scope > li')).toHaveCount(s.steps.length);for(const step of s.steps){const item=root.getByRole('listitem').filter({hasText:step.label});await expect(item).toHaveCount(1);if(step.status==='current')await expect(item).toHaveAttribute('aria-current','step');if(step.status==='complete')await expect(item).toContainText('완료');}await quiet(driver);},
+  async 'step-indicator'(page,driver,{initialState:s}) {const root=catalogRoot(page,'step-indicator');const list=await ownedList(page,'step-indicator','ol');await expect(list.locator(':scope > li')).toHaveCount(s.steps.length);const current=s.currentId===null?s.steps.length:s.steps.findIndex(step=>step.id===s.currentId);for(const [index,step] of s.steps.entries()){const item=root.getByRole('listitem').filter({hasText:step.label});await expect(item).toHaveCount(1);if(index===current)await expect(item).toHaveAttribute('aria-current','step');else if(s.completedIds?.includes(step.id)??index<current)await expect(item).toContainText('완료');}await quiet(driver);},
   async spinner(page,driver,{initialState:s}) {const progress=role(page,'progressbar',s.label);await expect(progress).toHaveAttribute('aria-valuemin','0');await expect(progress).toHaveAttribute('aria-valuemax','100');await expect(progress).toHaveAttribute('aria-valuenow',String(s.value));await driver.setState({value:70});await expect(progress).toHaveAttribute('aria-valuenow','70');await quiet(driver);},
   async 'help-panel'(page,driver,{initialState:s}) {
     const root=catalogRoot(page,'help-panel');await expect(root).toBeVisible();await expect(role(page,'button','도움말 접어두기')).toBeVisible();await expect(root).toContainText('도움말');

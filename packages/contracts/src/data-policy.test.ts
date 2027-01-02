@@ -15,10 +15,11 @@ describe('reviewed catalog data policy', () => {
     }
     for (const state of [story('step-indicator--optional-skip').state, outcome('step-indicator', 'outcome-05').initialState]) {
       expect(state.steps).toEqual([
-        { id: 'prerequisite', label: '기본 정보 확인', status: 'complete' },
-        { id: 'a', label: '선택 단계', status: 'current', optional: true },
-        { id: 'b', label: '최종 검토', status: 'pending' },
+        { id: 'prerequisite', label: '기본 정보 확인' },
+        { id: 'a', label: '선택 단계', optional: true },
+        { id: 'b', label: '최종 검토' },
       ]);
+      expect(state.currentId).toBe('a');
     }
     expect(outcome('step-indicator', 'outcome-05').host.skipDestination).toBe('/local/review');
   });

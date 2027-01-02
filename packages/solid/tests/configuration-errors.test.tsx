@@ -64,7 +64,7 @@ test('CoachMark treats a rejected host target-action verification as not complet
   const insertion = document.createElement('span'); insertion.id = 'rejected-boundary';
   document.body.append(target, insertion); cleanups.push(() => { target.remove(); insertion.remove(); });
   const changes: unknown[] = [];
-  mount(() => <K.CoachMark defaultOpen={true} steps={[{ id: 'a', targetId: target.id, title: 'First', instruction: 'Act', requiresAction: true }, { id: 'b', targetId: target.id, title: 'Second', instruction: 'Done' }]} boundaries={[{ targetId: target.id, insertionBoundaryId: insertion.id }]} startActionId="outside" onTargetAction={() => Promise.reject(new Error('host failed'))} onStepChange={detail => changes.push(detail)}/>);
+  mount(() => <K.CoachMark defaultOpen={true} steps={[{ id: 'a', targetId: target.id, insertionBoundaryId: insertion.id, title: 'First', instruction: 'Act', requiresAction: true }, { id: 'b', targetId: target.id, insertionBoundaryId: insertion.id, title: 'Second', instruction: 'Done' }]} startActionId="outside" onTargetAction={() => Promise.reject(new Error('host failed'))} onStepChange={detail => changes.push(detail)}/>);
   await new Promise(resolve => setTimeout(resolve, 0));
   target.click();
   await new Promise(resolve => setTimeout(resolve, 20));

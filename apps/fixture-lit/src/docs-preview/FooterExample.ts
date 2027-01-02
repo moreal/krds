@@ -26,7 +26,7 @@ export class FooterExample extends Example {
         .serviceLogo=${{ src: '/krds/previews/lit/local-assets/specimen-logo.svg', alt: '예제 서비스' }}
         .contacts=${[{ label: '예제 문의', text: '로컬 예제 연락처' }]}
         .utilityLinks=${[{ id: 'policy', label: '이용약관', href: '#local-policy' }]}
-        .privacyPolicy=${{ label: '개인정보처리방침', href: '#local-privacy' }}
+        .privacyPolicy=${{ href: '#local-privacy' }}
         .policyLinks=${[{ id: 'policy', label: '이용약관', href: '#local-policy' }]}
         .copyrightText=${'Independent local specimen'}
       ></krds-footer>

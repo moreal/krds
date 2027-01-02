@@ -45,5 +45,5 @@ export class FooterExample {
   };
   readonly contacts = [{ label: '예제 문의', text: '로컬 예제 연락처' }];
   readonly links = [{ id: 'policy', label: '이용약관', href: '#local-policy' }];
-  readonly privacy = { label: '개인정보처리방침', href: '#local-privacy' };
+  readonly privacy = { href: '#local-privacy' };
 }

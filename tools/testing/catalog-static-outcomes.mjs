@@ -8,7 +8,7 @@ export const staticOutcomes={
   },
   identifier:{
     2:async(p,d,{initialState:s})=>{const img=root(p,'identifier').getByRole('img');await tag(img,'img');await expect(img).toHaveAttribute('alt',s.institutionName);await expect(img).toHaveAccessibleName(s.institutionName);await quiet(d);},
-    3:async(p,d,{initialState:s})=>{const institution=part(p,'identifier','logo');await expect(institution).toHaveAttribute('src',s.logo.src);const service=part(p,'footer','logo');await expect(service).toHaveCount(1);expect(await service.evaluate((node,other)=>node!==document.querySelector(other),'[data-krds-component="identifier"][data-krds-part="logo"]')).toBe(true);await expect(root(p,'identifier')).toContainText(s.relationshipText);},
+    3:async(p,d,{initialState:s})=>{const institution=part(p,'identifier','logo');await expect(institution).toHaveAttribute('src',s.logo.src);const service=part(p,'footer','logo');await expect(service).toHaveCount(1);expect(await service.evaluate((node,other)=>node!==document.querySelector(other),'[data-krds-component="identifier"][data-krds-part="logo"]')).toBe(true);await expect(root(p,'identifier')).toContainText(s.relationshipText??`이 누리집은 ${s.institutionName}에서 운영하는 누리집입니다.`);},
     4:manual('Human visual review of institution logo recognition and contrast across light/dark narrow layouts is required; DOM dimensions cannot establish readability.'),
   },
   header:{
@@ -30,7 +30,7 @@ export const staticOutcomes={
   },
   footer:{
     2:async(p,d)=>{await p.setViewportSize({width:360,height:800});const r=root(p,'footer');await expect(r).toBeVisible();await noHorizontalOverflow(p);const order=await r.evaluate(node=>[...node.querySelectorAll('a')].map(link=>link.textContent));await p.setViewportSize({width:1280,height:800});expect(await r.evaluate(node=>[...node.querySelectorAll('a')].map(link=>link.textContent))).toEqual(order);},
-    3:async(p,d,{initialState:s})=>{const privacy=part(p,'footer','privacy-link');await anchor(privacy,s.privacyPolicy.href);await expect(privacy).toHaveAccessibleName(s.privacyPolicy.label);const style=await privacy.evaluate(node=>({weight:getComputedStyle(node).fontWeight,decoration:getComputedStyle(node).textDecorationLine}));expect(Number(style.weight)>=600||style.decoration.includes('underline')).toBe(true);},
+    3:async(p,d,{initialState:s})=>{const privacy=part(p,'footer','privacy-link');await anchor(privacy,s.privacyPolicy.href);await expect(privacy).toHaveAccessibleName(s.privacyPolicy.label??'개인정보 처리방침');const style=await privacy.evaluate(node=>({weight:getComputedStyle(node).fontWeight,decoration:getComputedStyle(node).textDecorationLine}));expect(Number(style.weight)>=600||style.decoration.includes('underline')).toBe(true);},
     4:async(p,d)=>{const r=root(p,'footer');await r.scrollIntoViewIfNeeded();const box=await r.boundingBox();expect(box.y+box.height).toBeGreaterThanOrEqual(p.viewportSize().height-1);expect(await r.evaluate(node=>!['fixed','absolute'].includes(getComputedStyle(node).position))).toBe(true);},
     5:async(p,d,{initialState:s})=>{const contacts=s.contacts.filter(contact=>contact.href);expect(contacts.length,'Contact URI fixture must contain an actionable contact').toBeGreaterThan(0);for(const contact of contacts){await anchor(role(p,'link',contact.text),contact.href);expect(contact.href).toMatch(/^(tel:|mailto:)/);}},
   },

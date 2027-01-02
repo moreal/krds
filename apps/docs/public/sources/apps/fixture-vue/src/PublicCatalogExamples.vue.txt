@@ -4,7 +4,7 @@ import { Masthead, Identifier, Header, Footer, SkipLink, MainMenu, Breadcrumb, S
 import BadgeSubpath from '@unofficial-krds/vue/badge';
 const navigation: readonly NavigationItem[] = [{id:'home',label:'홈',href:'/local/home'},{id:'apply',label:'신청',children:[{id:'new',label:'신규 신청',href:'/local/apply'}]}];
 const logo = {src:'/local-assets/specimen-logo.svg',alt:'독립 예제 운영기관'};
-const identity = {institutionName:'독립 예제 운영기관',logo,relationshipText:'독립 예제 운영기관이 운영하는 예제 서비스입니다.'};
+const identity = {institutionName:'독립 예제 운영기관',logo:{src:logo.src}};
 const name=ref(''),reason=ref(''),choice=ref<string|null>(null),agreed=ref(false),enabled=ref(false),volume=ref(20),quantity=ref(1),open=ref(false),speech=ref<TTSContract['state']>('idle'),scale=ref('100'),files=ref<readonly FileRecord[]>([]),toast=ref<ToastMessage|null>(null),snackbar=ref<SnackbarMessage|null>(null),running=ref(false),step=ref('name'),filters=ref<readonly string[]>([]);
 const panel=ref<'help'|'tutorial'>('tutorial');
 function verifyTarget(detail:CoachMarkTargetActionDetails){return detail.targetId==='example-target'&&name.value.trim().length>0;}
@@ -26,7 +26,7 @@ function notifySaved(){toast.value={id:'saved',text:'신청이 저장되었습�
 <InPageNavigation :sections="[{id:'example-details',label:'신청 내용'}]" title="이 페이지의 구성"/>
 <section id="example-details" tabindex="-1"><h2>신청 내용</h2><p>실제 페이지의 목적지입니다.</p></section>
 <Pagination :page-count="3" :href-for-page="page=>`/local/results?page=${page}`"/>
-<StructuredList :items="[{id:'notice',title:'신청 공고',href:'/local/notice',metadata:[{label:'담당 부서',value:'예제 부서'}]}]"><template #actions><button type="button" @click="notifySaved">저장</button></template></StructuredList>
+<StructuredList :columns="[{ id: 'department', label: '담당 부서' }]" :items="[{id:'notice',title:'신청 공고',href:'/local/notice',metadata: { department: '예제 부서' }}]"><template #actions><button type="button" @click="notifySaved">저장</button></template></StructuredList>
 <CriticalAlert urgency="low" label="서비스 안내" message="이 페이지는 독립 로컬 예제입니다." :details="{label:'상세 안내',href:'/local/details',destinationTitle:'상세 안내'}"/>
 <Disclosure label="신청 도움말" content-id="example-disclosure"><p>제출 전에 내용을 확인하세요.</p></Disclosure>
 <Badge label="접수 중" tone="information"/><BadgeSubpath label="하위 경로"/>
@@ -50,13 +50,13 @@ function notifySaved(){toast.value={id:'saved',text:'신청이 저장되었습�
 <button type="reset">초기화</button><button type="submit">신청 저장</button>
 </form>
 <Tag :items="[{id:'all',label:'전체'},{id:'recent',label:'최근'}]" mode="toggle" :selected-ids="filters" @selection-change="filters=$event.ids"/>
-<StepIndicator :steps="[{id:'write',label:'작성',status:'complete'},{id:'review',label:'확인',status:'current'},{id:'submit',label:'제출',status:'pending'}]"/>
+<StepIndicator current-id="review" :steps="[{id:'write',label:'작성'},{id:'review',label:'확인'},{id:'submit',label:'제출'}]"/>
 <Spinner :pending="false" label="저장 중" completion-message="저장이 끝났습니다." :value="100"/>
 <HelpPanel :topics="[{id:'eligibility',title:'신청 자격',content:'예제 신청 자격을 확인하세요.',relatedLinks:[{label:'상세 요건',href:'/local/eligibility'}]}]" :default-open="false"/>
 <TutorialPanel :open="open" :running="running" :active-panel="panel" :tasks="[{id:'apply',title:'신청하기',steps:[{id:'name',title:'이름 입력',targetId:'example-target',instruction:'이름을 입력하세요.'}]}]" active-task-id="apply" :active-step-id="step" start-action-id="example-start" @start="running=true" @open-change="open=$event.open" @active-panel-change="panel=$event.value" @task-change="running=false" @step-change="step=$event.id??step" @stop="stopTutorial"/>
 <ContextualHelp title="이름 입력 안내" content="신청인 이름을 입력하세요." trigger-label="이름 입력 도움말"><a href="/local/name-help">상세 도움말</a></ContextualHelp>
 <button id="example-run" type="button" @click="running=true">튜토리얼 시작</button><label for="example-target">연습 이름</label><input id="example-target" v-model="name"/><span id="example-target-after"/>
-<CoachMark :open="running" :steps="[{id:'name',targetId:'example-target',title:'이름 입력',instruction:'연습 이름을 입력하세요.',requiresAction:true}]" :boundaries="[{targetId:'example-target',insertionBoundaryId:'example-target-after'}]" :step-id="step" start-action-id="example-start" :on-target-action="verifyTarget" @step-change="step=$event.id" @stop="stopTutorial"/>
+<CoachMark :open="running" :steps="[{id:'name',targetId:'example-target', insertionBoundaryId: 'example-target-after',title:'이름 입력',instruction:'연습 이름을 입력하세요.',requiresAction:true}]" :step-id="step" start-action-id="example-start" :on-target-action="verifyTarget" @step-change="step=$event.id" @stop="stopTutorial"/>
 <Tooltip text="입력한 내용을 저장합니다." trigger-label="저장 도움말" trigger-id="example-tooltip" text-id="example-tooltip-text"/>
 <TTS summary="신청 내용을 작성하고 확인한 뒤 저장합니다." locale="ko-KR" :state="speech" label="신청 절차 안내" @request="speechRequest"/>
 <LanguageSwitcher current-locale="ko" :options="[{locale:'ko',nativeLabel:'한국어',translatedLabel:'한국어',href:'/local/ko'},{locale:'en',nativeLabel:'English',translatedLabel:'영어',href:'/local/en'}]"/>
@@ -68,7 +68,7 @@ function notifySaved(){toast.value={id:'saved',text:'신청이 저장되었습�
 <p id="example-result">신청이 저장되었습니다.</p><Toast :message="toast" @dismiss="toast=null"/>
 <Snackbar :message="snackbar" :action="{kind:'link',id:'result',label:'신청 내역',href:'/local/history'}" @dismiss="snackbar=null"/>
 </main>
-<Footer :service-logo="logo" :contacts="[{label:'예제 문의',text:'example@example.test',href:'mailto:example@example.test'}]" :utility-links="[]" :privacy-policy="{label:'개인정보 처리방침',href:'/local/privacy'}" :policy-links="[]" copyright-text="독립 로컬 예제 콘텐츠" :institution="identity"/>
+<Footer :service-logo="logo" :contacts="[{label:'예제 문의',text:'example@example.test',href:'mailto:example@example.test'}]" :utility-links="[]" :privacy-policy="{href:'/local/privacy'}" :policy-links="[]" copyright-text="독립 로컬 예제 콘텐츠" :institution="identity"/>
 <TabBar :items="[{id:'home',label:'홈',href:'/local/home',icon:'home'},{id:'apply',label:'신청',href:'/local/apply',icon:'document'}]" current-id="home"/>
 </div>
 </template>

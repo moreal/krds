@@ -368,7 +368,7 @@ const serviceFooter = {
   },
   contacts: [{ label: '예제 문의', text: '로컬 예제 연락처' }],
   utilityLinks: [{ id: 'policy', label: '이용약관', href: '#local-policy' }],
-  privacyPolicy: { href: '#local-privacy', label: '개인정보처리방침' },
+  privacyPolicy: { href: '#local-privacy' },
   policyLinks: [{ id: 'policy', label: '이용약관', href: '#local-policy' }],
   copyrightText: 'Independent local specimen',
 };
@@ -377,9 +377,7 @@ const operatingInstitution = {
   institutionName: '독립 예제 운영기관',
   logo: {
     src: '/krds/previews/qwik/local-assets/specimen-logo.svg',
-    alt: '독립 예제 운영기관',
   },
-  relationshipText: '독립 예제 운영기관이 운영하는 예제 서비스입니다.',
   theme: 'light' as const,
 };
 
@@ -589,21 +587,22 @@ export const PaginationExample = component$(() => {
 
 export const StructuredListExample = component$(() => (
   <StructuredList
+    columns={[
+      { id: 'deadline', label: '마감일' },
+      { id: 'department', label: '담당 부서' },
+    ]}
     items={[
       {
         id: 'a',
         title: '예제 신청 공고',
         href: '#local-notice-a',
-        metadata: [
-          { label: '마감일', value: '2026-11-30' },
-          { label: '담당 부서', value: '예제 부서' },
-        ],
+        metadata: { deadline: '2026-11-30', department: '예제 부서' },
       },
       {
         id: 'b',
         title: '다음 신청 공고',
         href: '#local-notice-b',
-        metadata: [{ label: '마감일', value: '2026-12-31' }],
+        metadata: { deadline: '2026-12-31', department: null },
       },
     ]}
   />
@@ -799,10 +798,11 @@ export const TagExample = component$(() => {
 export const StepIndicatorExample = component$(() => (
   <StepIndicator
     mode="sequential"
+    currentId="b"
     steps={[
-      { id: 'a', label: '약관 확인', status: 'complete' },
-      { id: 'b', label: '정보 입력', status: 'current' },
-      { id: 'c', label: '신청 완료', status: 'pending' },
+      { id: 'a', label: '약관 확인' },
+      { id: 'b', label: '정보 입력' },
+      { id: 'c', label: '신청 완료' },
     ]}
   />
 ));
@@ -961,14 +961,9 @@ export const CoachMarkExample = component$(() => {
         {
           id: 'name',
           targetId: 'example-target',
+          insertionBoundaryId: 'example-target-after',
           title: '이름 입력',
           instruction: '신청인 이름을 입력하세요.',
-        },
-      ]}
-      boundaries={[
-        {
-          targetId: 'example-target',
-          insertionBoundaryId: 'example-target-after',
         },
       ]}
     >

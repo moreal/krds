@@ -1,9 +1,10 @@
-import type { AccordionContract, CoachMarkStep, HelpTopic, InPageSection, LanguageOption, NavigationItem, NonEmptyList, OneToFive, ResizeLevel, StructuredListItem, TabBarItem, TableColumn, TagItem, TutorialPanelContract, TutorialStep } from './full-catalog.js';
+import type { AccordionContract, CoachMarkStep, HelpTopic, InPageSection, LanguageOption, NavigationItem, NonEmptyList, OneToFive, ResizeLevel, StepIndicatorStep, StructuredListColumn, StructuredListItem, TabBarItem, TableColumn, TagItem, ThreeToSeven, TutorialPanelContract, TutorialStep } from './full-catalog.js';
 import type { SelectOption } from './types.js';
 
 type Listed<Id extends string, Used extends string> = [Used] extends [Id] ? Used : string extends Used ? Used : NoInfer<Id>;
 type NavigationNode<Id extends string> = NavigationItem & { id: Id; children?: readonly NavigationNode<Id>[]; };
 type SectionNode<Id extends string> = InPageSection & { id: Id; children?: readonly SectionNode<Id>[]; };
+type ColumnValues<Column extends string, Key extends string> = { readonly [K in Key]?: string | null } & (string extends Key ? unknown : Readonly<Record<NoInfer<Column>, string | null>> & { readonly [K in Exclude<Key, Column>]?: never });
 
 /** The `…Ids` types accept an ID written in code only when the list names it. An ID or a list typed `string` is accepted and checked at run time. */
 export type TabsIds<Item, Id extends string, Used extends string> = { items: readonly (Item & { value: Id; })[]; value?: Listed<Id, Used>; defaultValue?: Listed<Id, Used>; };
@@ -22,4 +23,5 @@ export type TagIds<Id extends string, Used extends string> = { items: readonly (
 export type ResizeIds<Id extends string, Used extends string> = { levels?: never; value?: Listed<'90' | '100' | '110' | '130' | '150', Used>; defaultValue?: Listed<'90' | '100' | '110' | '130' | '150', Used>; } | { levels: OneToFive<ResizeLevel & { id: Id; }>; value?: Listed<Id, Used>; defaultValue?: Listed<Id, Used>; };
 export type TabBarIds<Id extends string, Current extends string> = { items: OneToFive<TabBarItem & { id: Id; }>; currentId: Listed<Id, Current>; };
 export type LanguageSwitcherIds<Locale extends string, Current extends string> = { options: readonly (LanguageOption & { locale: Locale; })[]; currentLocale: Listed<Locale, Current>; };
-export type StructuredListIds<Id extends string, Selected extends string> = { items: readonly (StructuredListItem & { id: Id; })[]; selection?: { ids: readonly Listed<Id, Selected>[]; onChange: unknown; }; };
+export type StructuredListIds<Id extends string, Selected extends string, Column extends string, Key extends string> = { columns: readonly (StructuredListColumn & { id: Column; })[]; items: readonly (StructuredListItem & { id: Id; metadata: ColumnValues<Column, Key>; })[]; selection?: { ids: readonly Listed<Id, Selected>[]; onChange: unknown; }; };
+export type StepIndicatorIds<Id extends string, Current extends string, Completed extends string> = { steps: ThreeToSeven<StepIndicatorStep & { id: Id; }>; currentId: Listed<Id, Current> | null; completedIds?: readonly Listed<Id, Completed>[]; };

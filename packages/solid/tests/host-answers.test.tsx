@@ -25,7 +25,7 @@ test('CoachMark advances an action step only when the host verification answers 
   const insertion = document.createElement('span'); insertion.id = 'answer-boundary';
   document.body.append(target, insertion); cleanups.push(() => { target.remove(); insertion.remove(); });
   const changes: unknown[] = [], verify = nextAnswer();
-  mount(() => <K.CoachMark defaultOpen={true} steps={[{ id: 'a', targetId: target.id, title: 'First', instruction: 'Act', requiresAction: true }, { id: 'b', targetId: target.id, title: 'Second', instruction: 'Done' }]} boundaries={[{ targetId: target.id, insertionBoundaryId: insertion.id }]} startActionId="outside" onTargetAction={verify} onStepChange={detail => changes.push(detail)}/>);
+  mount(() => <K.CoachMark defaultOpen={true} steps={[{ id: 'a', targetId: target.id, insertionBoundaryId: insertion.id, title: 'First', instruction: 'Act', requiresAction: true }, { id: 'b', targetId: target.id, insertionBoundaryId: insertion.id, title: 'Second', instruction: 'Done' }]} startActionId="outside" onTargetAction={verify} onStepChange={detail => changes.push(detail)}/>);
   await settle();
   for (let attempt = 1; attempt < answers.length; attempt++) {
     target.click(); await settle();

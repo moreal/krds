@@ -1,4 +1,4 @@
-import type { AccessibleName, ActionName, CalendarSelection, CoachMarkBoundary, CoachMarkStep, ControlledOpen, ControlledText, ControlledValue, DateSelection, FABAction, FileRecord, FullCatalogContractMap, HiddenText, LinkTagItem, ModalExit, MonthNames, NavigationItem, NestedTextListItem, PaginationContract, PassiveCoachMarkStep, TagItem, TextListItem, TutorialPanelContract, WeekdayNames, WrittenAlt } from '../src/index.js';
+import type { AccessibleName, ActionName, CalendarSelection, CoachMarkStep, ControlledOpen, ControlledText, ControlledValue, DateSelection, FABAction, FileRecord, FullCatalogContractMap, HiddenText, LinkTagItem, ModalExit, MonthNames, NavigationItem, NestedTextListItem, PaginationContract, PassiveCoachMarkStep, TagItem, TextListItem, TutorialPanelContract, WeekdayNames, WrittenAlt } from '../src/index.js';
 
 type ControlledName<Default> = Default extends `default${infer Name}` ? Uncapitalize<Name> : never;
 type Accepts<Props, Name> = Name extends keyof Props ? ([NonNullable<Props[Name]>] extends [never] ? false : true) : false;
@@ -84,7 +84,7 @@ export type StaticTagsRejectSelection = Expect<Rejects<Of<'tag'>, { items: reado
 export type ToggleTagsRejectRemoval = Expect<Rejects<Of<'tag'>, { items: readonly TagItem[]; mode: 'toggle'; onRemove: Run }>>;
 export type OnlyAddFilterHasAppliedBar = Expect<Rejects<Of<'tag'>, { items: readonly TagItem[]; mode: 'removable'; appliedBarId: string }>>;
 
-type Tour<Props> = { boundaries: readonly CoachMarkBoundary[]; startActionId: string } & Props;
+type Tour<Props> = { startActionId: string } & Props;
 type Passive = readonly [PassiveCoachMarkStep];
 export type StoppableTourFits = Expect<Fits<Of<'coach-mark'>, Tour<{ steps: Passive; open: boolean; onStop: Run }>>>;
 export type OnStopNeedsOpen = Expect<Rejects<Of<'coach-mark'>, Tour<{ steps: Passive; onStop: Run }>>>;

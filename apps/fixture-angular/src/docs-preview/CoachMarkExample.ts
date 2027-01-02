@@ -22,7 +22,6 @@ import { CoachMark } from '@unofficial-krds/angular/coach-mark';
     </div>
     <krds-coach-mark
       [steps]="steps"
-      [boundaries]="boundaries"
       [open]="open()"
       startActionId="example-tour-start"
       (openChange)="open.set($event.open)"
@@ -34,11 +33,9 @@ export class CoachMarkExample {
     {
       id: 'name',
       targetId: 'example-target',
+      insertionBoundaryId: 'example-target-after',
       title: '이름 입력',
       instruction: '신청인 이름을 입력하세요.',
     },
-  ];
-  readonly boundaries = [
-    { targetId: 'example-target', insertionBoundaryId: 'example-target-after' },
   ];
 }

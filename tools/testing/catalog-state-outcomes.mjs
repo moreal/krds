@@ -69,9 +69,9 @@ export const stateOutcomes={
     },
   },
   'step-indicator':{
-    2:async(p,d,{initialState:s})=>{const pending=s.steps.find(step=>step.status==='pending');const item=root(p,'step-indicator').getByRole('listitem').filter({hasText:pending.label});await expect(item.getByRole('link')).toHaveCount(0);await expect(item.getByRole('button')).toHaveCount(0);await item.dispatchEvent('click');await quiet(d);},
+    2:async(p,d,{initialState:s})=>{const pending=s.steps[s.steps.findIndex(step=>step.id===s.currentId)+1];const item=root(p,'step-indicator').getByRole('listitem').filter({hasText:pending.label});await expect(item.getByRole('link')).toHaveCount(0);await expect(item.getByRole('button')).toHaveCount(0);await item.dispatchEvent('click');await quiet(d);},
     3:async(p,d,{initialState:s})=>{const navigable=s.steps.find(step=>step.href);expect(navigable,'Adaptive source fixture must configure an actual step destination').toBeDefined();const link=role(p,'link',navigable.label);await tag(link,'a');await expect(link).toHaveAttribute('href',navigable.href);await link.focus();await expect(link).toBeFocused();},
-    4:async(p,d,{initialState:s})=>{const current=s.steps.findIndex(step=>step.status==='current')+1;await expect(root(p,'step-indicator')).toContainText(String(current));await expect(root(p,'step-indicator')).toContainText(String(s.steps.length));await expect(root(p,'step-indicator').locator('[aria-current="step"]')).toContainText(s.steps[current-1].label);},
+    4:async(p,d,{initialState:s})=>{const current=s.steps.findIndex(step=>step.id===s.currentId)+1;await expect(root(p,'step-indicator')).toContainText(String(current));await expect(root(p,'step-indicator')).toContainText(String(s.steps.length));await expect(root(p,'step-indicator').locator('[aria-current="step"]')).toContainText(s.steps[current-1].label);},
     5:async(p,d,f)=>{await host(p,'skip-action').click();await expect(host(p,'route')).toHaveText(f.host.skipDestination);expect((await d.readEvents()).filter(e=>e.name==='stepRequest')).toHaveLength(1);},
   },
   'back-button':{

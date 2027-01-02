@@ -424,6 +424,26 @@
     {
       "sourcePath": "apps/fixture-vue/src/PublicCatalogExamples.vue",
       "reason": "Controlled props and actions need handlers (2027-01-01): the toggle tags and the tutorial panel handle the changes they ask for."
+    },
+    {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/CoachMarkExample.svelte",
+      "reason": "One source for each fact (2027-01-02): each step names its own insertion boundary."
+    },
+    {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/FooterExample.svelte",
+      "reason": "One source for each fact (2027-01-02): the component writes the label of the privacy policy link."
+    },
+    {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/IdentifierExample.svelte",
+      "reason": "One source for each fact (2027-01-02): the institution name fills the logo text and the sentence."
+    },
+    {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/StepIndicatorExample.svelte",
+      "reason": "One source for each fact (2027-01-02): the current step is named once instead of a status on each step."
+    },
+    {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/StructuredListExample.svelte",
+      "reason": "One source for each fact (2027-01-02): the columns are listed once and each item gives a value for each."
     }
   ]
 }

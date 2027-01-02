@@ -10,13 +10,13 @@
     {
       "sourcePath": "apps/fixture-angular/src/public-catalog-examples.ts",
       "before": "d3ab112ccc88d186fdf177e25022d4cc433c5e168d595b751401e5691666d4c1",
-      "after": "51eebc8c2b2915541d82852a085381ef0ce2f942b72ba701491823ed53376a0d",
+      "after": "d9b3adff886cd60c9d6cf809aea93acb16e8d9924835d5e90bbf689b8a2da8b7",
       "reason": "Comment cleanup (2026-12-13): the leading comment that described how the fixture checks its own declarations is removed; the Angular example template, imports and component code are unchanged."
     },
     {
       "sourcePath": "apps/fixture-lit/src/examples/catalog.ts",
       "before": "31eda727a5cbf37dd2c329a8d61c5fe8a4bbcc549d663e8a3bc0b0d98ee16292",
-      "after": "24a6daedb679b3301b6ea83bda6c7c7d545452e9ca0f1466f403574ec88201be",
+      "after": "e407a1887924f1f63d29ed039e5bd16638f097d24f34f1747b1362e6e359d91f",
       "reason": "Comment cleanup (2026-12-13): the leading comment that described the fixture compiler check is removed; the Lit example code is unchanged."
     },
     {
@@ -28,19 +28,19 @@
     {
       "sourcePath": "apps/fixture-qwik/src/catalog-examples.tsx",
       "before": "bbc15bd26bd38eb323fb666532031ca204c7930b8ca8ef0b2e843e61b37c4a30",
-      "after": "3d4e22e6e23ee307f8034dc210593ad21de42aadafc1e87f8306efa81d4b56a6",
+      "after": "842a04ef585467d26eb486e3094f1b6a7f65e3dace88100e870d210cc7723849",
       "reason": "Controlled props and actions need handlers (2027-01-01): the load-more pagination passes only loadMore, and the tutorial panel handles task and step changes."
     },
     {
       "sourcePath": "apps/fixture-react/src/CatalogExample.tsx",
       "before": "03fcb9c87e04cb962f9792f65e3455e0240c6cada98567d3452081e536fa5ac7",
-      "after": "d8cf54e5a80ba57fae10e7506bb7ce4f8188ed44f50c6762e03b8818e53471e9",
+      "after": "29d246116059ea1157bd7534f0cbb422e547448299fff35ca73f0037b43734be",
       "reason": "Comment cleanup (2026-12-13): the comment above CatalogExample that described the fixture and its stories is removed; the React example code is unchanged. Checkbox reset (2026-12-30): a controlled Checkbox with children recomputes its checked value from their defaults on reset."
     },
     {
       "sourcePath": "apps/fixture-solid/src/catalog-examples.tsx",
       "before": "92672a7d08d81ba64f999450da0ec3355091fabfdf211bfc44175157632b739f",
-      "after": "fa7b8969b9ca8e5a2eb4952b76291f88ea92db5307dd765b63346e492ed7b00f",
+      "after": "543612139ee02b686a78c00323b6bf189410dc5bffcb4d88c3a35f70c7895557",
       "reason": "SolidJS 2 port (2026-12-06): the 48 catalog examples moved to solid-js 2.0.4 and @solidjs/web APIs; the SolidJS compiler checkpoint in apps/docs/compiler-checkpoints/solidjs/solid binds these new bytes."
     },
     {
@@ -68,6 +68,12 @@
       "reason": "Controlled props and actions need handlers (2027-01-01): the button props are written in the markup, because a button type now needs its content or a name."
     },
     {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/CoachMarkExample.svelte",
+      "before": "fbc8a42dc6532a0ef2993e57ba6dbad52b5e66c515f7729ba5a4f1f2c995e823",
+      "after": "d0e69092dff356770a1d43f1e0e79f25b7b4f791a0e16846b99ab636c966dfb9",
+      "reason": "One source for each fact (2027-01-02): each step names its own insertion boundary."
+    },
+    {
       "sourcePath": "apps/fixture-svelte/src/public-examples/FABExample.svelte",
       "before": "e314203f36096c3967d2042ebbe6058fd851c19f254335f4cbfaba484fb85b63",
       "after": "ac301b1e8306995b68b67e8f89306f6bbd194d5adfa5dd0c40656efd3302d77e",
@@ -80,6 +86,18 @@
       "reason": "Prop combinations rejected by type (2026-12-28): the example drops maxFiles from a single-file upload."
     },
     {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/FooterExample.svelte",
+      "before": "684b7233cead62f93943b35607411e389cb874dfe9ec0b3da3b4c65219330d23",
+      "after": "cf4597a4f1db77bed85f4acafc84cb5224ef2d3cd4502c6cb46f203f1891f88a",
+      "reason": "One source for each fact (2027-01-02): the component writes the label of the privacy policy link."
+    },
+    {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/IdentifierExample.svelte",
+      "before": "e77921b67cb2e4410197bfcb6d975adb4060f9801bf58c12cb2be194d2ee3316",
+      "after": "cdbf507825b8e27c8435a1e9cfded13842ac87395ee89c54d8a2f4b9c8a344fa",
+      "reason": "One source for each fact (2027-01-02): the institution name fills the logo text and the sentence."
+    },
+    {
       "sourcePath": "apps/fixture-svelte/src/public-examples/InPageNavigationExample.svelte",
       "before": "a4da0b7107c3170dc080dd6f8b08704a8bd808988500e5811aa2d8fe9644f39a",
       "after": "5975e9b2bc7e4b299e716327dce003272e13fd3281473adb53fc0fcea0c7be3b",
@@ -90,6 +108,18 @@
       "before": "51fafda76351bf338e5c3dff1426cb51516bc1fb162270227d095d4705e566b4",
       "after": "f796d83a4f88a98bb3d5c642b863ee61abfe09390308a7cabaaa29e0bab7341a",
       "reason": "Controlled props and actions need handlers (2027-01-01): the custom levels name the one to start from."
+    },
+    {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/StepIndicatorExample.svelte",
+      "before": "0ca32726208376a9cdb10662755a1ef06728a287a114d57ba28fa252a7169778",
+      "after": "328e5895e3932707fbe73d339b8a7e8235d3a391417ed6848cad20d5a35288a5",
+      "reason": "One source for each fact (2027-01-02): the current step is named once instead of a status on each step."
+    },
+    {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/StructuredListExample.svelte",
+      "before": "d56874681350ff75d421c3c036293f7be23eccb916760210fd9f379def01c1fc",
+      "after": "b7194d19139205eefa77279488112580884012c007e9057822776b7c083ae703",
+      "reason": "One source for each fact (2027-01-02): the columns are listed once and each item gives a value for each."
     },
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/TagExample.svelte",
@@ -118,7 +148,7 @@
     {
       "sourcePath": "apps/fixture-vue/src/PublicCatalogExamples.vue",
       "before": "4ccde4d891310f5367d4b333be2faacb057a1e8e228bff50d82f08ee316d44f7",
-      "after": "328e9a7afb92faf43b93bb2333cc02e96251fe433babc5cd90b9f069c767a904",
+      "after": "fca6544c7f95a532e8401fd39e11eaf85377fd3249eccbdd5d37c58f1734aa9e",
       "reason": "Controlled props and actions need handlers (2027-01-01): the toggle tags and the tutorial panel handle the changes they ask for."
     },
     {
@@ -232,7 +262,7 @@
     {
       "sourcePath": "packages/react/examples/catalog.tsx",
       "before": "c632e819c3668069d082757708e3a0e371dbe894be820c3e68cda26346d10536",
-      "after": "5ea072e22db807227bd4b1de7776ce47246f7d54cbe477c6c38b24757d8df8db",
+      "after": "aa01462f203827348ae83cb4cbca254227dffdcc048d6689502ded3800ed4dca",
       "reason": "Prop combinations rejected by type (2026-12-28): the example drops defaultExpanded from a FAB without actions and selectedIds from static tags, and gives the calendar the name it needs."
     },
     {
@@ -334,7 +364,7 @@
     {
       "sourcePath": "specs/components/coach-mark.md",
       "before": "c53a2cc584f22213e5b814b38292f33aea743a4e840c176e0cd8ab5e135e0702",
-      "after": "c34b5752cb68f69bf1949be9868a3b45f37bc5e4659302c034df65638abdcfe6",
+      "after": "64a39c6a06c7b7c3649da23fe33bfb12019c73a43e656bd08f859707408c4a7e",
       "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed. siheom (2026-12-07): the testing paragraph names only Lit as lacking a supported siheom adapter; SolidJS behavior tests use the shared siheom path through the patched @siheom/solid."
     },
     {
@@ -382,7 +412,7 @@
     {
       "sourcePath": "specs/components/footer.md",
       "before": "b8a41ef7fb379991a2f7e48cca369fdc21d53d33e9cd5bfa9e27962391c2f1f2",
-      "after": "a607877fbfa72fdb35d34839b50c76fd8c488a000e6a55f00a8f35eec89b0a75",
+      "after": "c3140186169f0efa8e498bbc38c6e22633d445ee6016271e73f72589f1d22324",
       "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed. siheom (2026-12-07): the testing paragraph names only Lit as lacking a supported siheom adapter; SolidJS behavior tests use the shared siheom path through the patched @siheom/solid."
     },
     {
@@ -400,7 +430,7 @@
     {
       "sourcePath": "specs/components/identifier.md",
       "before": "761c74fa10beef81f7b8492c2d92d65cbd2bec5bb02b25239f3b7b2f24a3beee",
-      "after": "50bfe47714da9b3e22b81dfba2014a11bc3100e6cc3932074f87e5a010f1483a",
+      "after": "229f49c26a62711106174e6ce268bf432520a5a0d539e84c54296ad900c8e583",
       "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed. siheom (2026-12-07): the testing paragraph names only Lit as lacking a supported siheom adapter; SolidJS behavior tests use the shared siheom path through the patched @siheom/solid."
     },
     {
@@ -508,13 +538,13 @@
     {
       "sourcePath": "specs/components/step-indicator.md",
       "before": "358cd145db93b2ba7b5580098411aafd17d223e91eafc0473ae901d09e8fecda",
-      "after": "db47e55d8e219bfd8d103eb7b74586c0cb9667ee8f411672827c7027dff37e24",
+      "after": "54fd235a140337477addb9b5db621d4761b5d7bcb178e9df09116cca673da600",
       "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed. siheom (2026-12-07): the testing paragraph names only Lit as lacking a supported siheom adapter; SolidJS behavior tests use the shared siheom path through the patched @siheom/solid."
     },
     {
       "sourcePath": "specs/components/structured-list.md",
       "before": "60228e8db5929fe95cb1015b18cec37233d4e1702b57b9f954d6a653b351ce05",
-      "after": "467803e791ff22e49337c65b04038e5b665c6bd8ad47d5bd46da1eecc08989aa",
+      "after": "5d0d2eba1d544c2b1a1d394035215b72e46a4bddff49f34d17227d42b5598fc9",
       "reason": "Korean localization (2026-11-07): the independent specification wording was rewritten in concise Korean; every heading keeps its previous English anchor as an explicit {#id}; requirements, defaults, enumerations, part/state tokens, links and the KRDS attribution are unchanged in substance. SolidJS (2026-12-06): the renderer lists name the single SolidJS adapter, and the separate Solid preview sentences are removed. siheom (2026-12-07): the testing paragraph names only Lit as lacking a supported siheom adapter; SolidJS behavior tests use the shared siheom path through the patched @siheom/solid."
     },
     {

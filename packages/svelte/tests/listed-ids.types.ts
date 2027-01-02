@@ -1,4 +1,4 @@
-import { Accordion, CoachMark, Header, HelpPanel, InPageNavigation, LanguageSwitcher, MainMenu, NativeSelect, RadioGroup, Resize, SideNavigation, StructuredList, TabBar, Table, Tabs, Tag, TutorialPanel } from '../src/lib/index.js';
+import { Accordion, CoachMark, Header, HelpPanel, InPageNavigation, LanguageSwitcher, MainMenu, NativeSelect, RadioGroup, Resize, SideNavigation, StepIndicator, StructuredList, TabBar, Table, Tabs, Tag, TutorialPanel } from '../src/lib/index.js';
 
 declare const target: HTMLElement;
 declare const loaded: string;
@@ -11,13 +11,18 @@ const navigation = [{ id: 'parent', label: '', children: [{ id: 'child', label: 
 const home = { label: '', href: '/', logo: { src: '', alt: '' } };
 const headings = [{ id: 'parent', label: '', children: [{ id: 'child', label: '' }] }] as const;
 const topics = [{ id: 'a', title: '', content: '', relatedLinks: [] }] as const;
-const steps = [{ id: 'step', title: '', targetId: '', instruction: '' }] as const;
+const steps = [{ id: 'step', title: '', targetId: '', insertionBoundaryId: '', instruction: '' }] as const;
 const tasks = [{ id: 'task', title: '', steps }] as const;
 const tags = [{ id: 'a', label: '' }] as const;
 const levels = [{ id: 'a', label: '', percent: 100 }] as const;
 const bar = [{ id: 'a', label: '', href: '/', icon: 'home' }] as const;
 const languages = [{ locale: 'ko', nativeLabel: '', translatedLabel: '', href: '/' }] as const;
-const records = [{ id: 'a', title: '', metadata: [] }] as const;
+const records = [{ id: 'a', title: '', metadata: { agency: '', period: null } }] as const;
+const recordsWithUnknownColumn = [{ id: 'a', title: '', metadata: { agency: '', period: null, phone: '' } }] as const;
+const fields = [{ id: 'agency', label: '' }, { id: 'period', label: '' }] as const;
+declare const loadedRecords: readonly { id: string; title: string; metadata: Readonly<Record<string, string | null>> }[];
+declare const loadedFields: readonly { id: string; label: string }[];
+const stages = [{ id: 'a', label: '' }, { id: 'b', label: '' }, { id: 'c', label: '' }] as const;
 const tutorial = { startActionId: 'start', onTaskChange: listen, onStepChange: listen };
 
 export const listed = () => [
@@ -49,8 +54,8 @@ export const listed = () => [
   new HelpPanel({ target, props: { topics: topics, defaultSelectedTopicId: loaded } }),
   new TutorialPanel({ target, props: { ...tutorial, tasks: tasks, activeTaskId: 'task', activeStepId: 'step' } }),
   new TutorialPanel({ target, props: { ...tutorial, tasks: tasks, activeTaskId: loaded, activeStepId: null } }),
-  new CoachMark({ target, props: { steps: steps, boundaries: [], startActionId: 'start', defaultStepId: 'step' } }),
-  new CoachMark({ target, props: { steps: steps, boundaries: [], startActionId: 'start', defaultStepId: loaded } }),
+  new CoachMark({ target, props: { steps: steps, startActionId: 'start', defaultStepId: 'step' } }),
+  new CoachMark({ target, props: { steps: steps, startActionId: 'start', defaultStepId: loaded } }),
   new Tag({ target, props: { items: tags, mode: 'toggle', onSelectionChange: listen, selectedIds: ['a'] } }),
   new Tag({ target, props: { items: tags, mode: 'toggle', onSelectionChange: listen, selectedIds: [loaded] } }),
   new Resize({ target, props: { defaultValue: '110' } }),
@@ -60,8 +65,19 @@ export const listed = () => [
   new TabBar({ target, props: { items: bar, currentId: loaded } }),
   new LanguageSwitcher({ target, props: { options: languages, currentLocale: 'ko' } }),
   new LanguageSwitcher({ target, props: { options: languages, currentLocale: loaded } }),
-  new StructuredList({ target, props: { items: records, selection: { ids: ['a'], onChange: listen } } }),
-  new StructuredList({ target, props: { items: records, selection: { ids: [loaded], onChange: listen } } }),
+  new StructuredList({ target, props: { columns: fields, items: records, selection: { ids: ['a'], onChange: listen } } }),
+  new StructuredList({ target, props: { columns: fields, items: records, selection: { ids: [loaded], onChange: listen } } }),
+  new StructuredList({ target, props: { columns: fields, items: [{ id: 'a', title: '', metadata: { agency: '', period: null } }] } }),
+  new StructuredList({ target, props: { columns: fields, items: loadedRecords } }),
+  new StructuredList({ target, props: { columns: loadedFields, items: records } }),
+  new StructuredList({ target, props: { columns: [], items: [{ id: 'a', title: '', metadata: {} }] } }),
+  new StepIndicator({ target, props: { steps: stages, currentId: 'b' } }),
+  new StepIndicator({ target, props: { steps: stages, currentId: null } }),
+  new StepIndicator({ target, props: { steps: stages, currentId: loaded } }),
+  new StepIndicator({ target, props: { steps: [{ id: 'a', label: '' }, { id: 'b', label: '' }, { id: 'c', label: '' }], currentId: 'b' } }),
+  new StepIndicator({ target, props: { mode: 'adaptive', steps: stages, currentId: 'b', completedIds: ['a', 'c'] } }),
+  new StepIndicator({ target, props: { mode: 'adaptive', steps: stages, currentId: 'b', completedIds: [loaded] } }),
+  new StepIndicator({ target, props: { mode: 'adaptive', steps: stages, currentId: null } }),
 ];
 export const unlisted = () => [
   // @ts-expect-error
@@ -95,7 +111,7 @@ export const unlisted = () => [
   // @ts-expect-error
   new TutorialPanel({ target, props: { ...tutorial, tasks: tasks, activeTaskId: 'task', activeStepId: 'z' } }),
   // @ts-expect-error
-  new CoachMark({ target, props: { steps: steps, boundaries: [], startActionId: 'start', defaultStepId: 'z' } }),
+  new CoachMark({ target, props: { steps: steps, startActionId: 'start', defaultStepId: 'z' } }),
   // @ts-expect-error
   new Tag({ target, props: { items: tags, mode: 'toggle', onSelectionChange: listen, selectedIds: ['z'] } }),
   // @ts-expect-error
@@ -107,5 +123,23 @@ export const unlisted = () => [
   // @ts-expect-error
   new LanguageSwitcher({ target, props: { options: languages, currentLocale: 'z' } }),
   // @ts-expect-error
-  new StructuredList({ target, props: { items: records, selection: { ids: ['z'], onChange: listen } } }),
+  new StructuredList({ target, props: { columns: fields, items: records, selection: { ids: ['z'], onChange: listen } } }),
+  // @ts-expect-error
+  new StructuredList({ target, props: { columns: fields, items: [{ id: 'a', title: '', metadata: { agency: '' } }] } }),
+  // @ts-expect-error
+  new StructuredList({ target, props: { columns: fields, items: [{ id: 'a', title: '', metadata: { agency: '', period: null, phone: '' } }] } }),
+  // @ts-expect-error
+  new StructuredList({ target, props: { columns: fields, items: recordsWithUnknownColumn } }),
+  // @ts-expect-error
+  new StepIndicator({ target, props: { steps: stages, currentId: 'z' } }),
+  // @ts-expect-error
+  new StepIndicator({ target, props: { steps: [{ id: 'a', label: '' }, { id: 'b', label: '' }], currentId: 'b' } }),
+  // @ts-expect-error
+  new StepIndicator({ target, props: { steps: stages, currentId: 'b', completedIds: ['a'] } }),
+  // @ts-expect-error
+  new StepIndicator({ target, props: { mode: 'adaptive', steps: stages, currentId: 'b' } }),
+  // @ts-expect-error
+  new StepIndicator({ target, props: { mode: 'adaptive', steps: stages, currentId: 'b', completedIds: ['z'] } }),
+  // @ts-expect-error
+  new StepIndicator({ target, props: { mode: 'adaptive', steps: stages, currentId: null, completedIds: ['a'] } }),
 ];

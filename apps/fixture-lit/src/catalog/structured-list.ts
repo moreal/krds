@@ -17,6 +17,7 @@ class StructuredListFixture extends LitElement {
         return html `<main lang=${this.local.language} @click=${(event: MouseEvent) => this.local.localLink(event)} style="max-inline-size:64rem;margin:auto;padding:1rem;overflow-wrap:anywhere"><p role="status" aria-label="Fixture health">ready</p><h1>로컬 StructuredList 예제</h1><p>비공식 독립 로컬 예제</p><h2>컴포넌트 상태</h2>
       
       <krds-structured-list
+        .columns=${s.columns}
         .items=${s.items}
         .selection=${s.selection ? s.selection : undefined}
         .sort=${s.sort ? s.sort : undefined}

@@ -22,11 +22,54 @@ title: 'Step indicator'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `steps` **필수** | `readonly {id: string; label: string; status: 'pending' \| 'current' \| 'complete'; href?: string; optional?: boolean}[]` | — | 단계 목록입니다. 각 단계의 `status`로 `pending`, `current`, `complete` 중 하나를 지정합니다. `href`를 주면 `mode`에 따라 그 단계가 링크가 되고, `optional`을 주면 단계 이름 옆에 '선택'을 표시합니다. 3개에서 7개까지 넘길 수 있고, 벗어나면 오류가 납니다. `status`는 진행 상황에 맞춰 직접 갱신합니다. |
+| `steps` **필수** | `ThreeToSeven<StepIndicatorStep>` | — | 단계 목록입니다. 3개에서 7개까지 넘길 수 있습니다. `href`를 주면 `mode`에 따라 그 단계가 링크가 되고, `optional`을 주면 단계 이름 옆에 '선택'을 표시합니다. |
+| `currentId` **필수** | `string \| null \| string \| null` | — | 현재 단계의 `id`입니다. `sequential`에서는 그 앞 단계를 완료, 뒤 단계를 예정으로 표시합니다. 모든 단계를 끝냈으면 `null`을 넘깁니다. |
 | `mode` | `'sequential' \| 'adaptive'` | `"sequential"` | `sequential`은 순서대로 진행하는 절차로, `href`가 있는 완료 단계만 링크가 됩니다. `adaptive`는 `href`가 있는 단계라면 상태와 관계없이 링크가 됩니다. |
+| `completedIds` | `readonly string[]` | — | 끝낸 단계의 `id` 목록입니다. 순서가 자유로워 위치로 완료 여부를 알 수 없는 `adaptive`에서 진행 중일 때 넘깁니다. 끝낸 단계로 돌아가 있으면 그 단계는 현재 단계로 표시합니다. |
 | `onStepRequest` | `(detail: {id: string}) => void` | — | 사용자가 링크로 표시된 단계를 누르면 불리고, 그 단계의 `id`를 받습니다. 넘기면 링크의 기본 이동을 막으므로, 단계 이동을 직접 처리할 때만 넘깁니다. |
 
 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
+
+```ts
+export type ThreeToSeven<T> = readonly [
+    T,
+    T,
+    T
+] | readonly [
+    T,
+    T,
+    T,
+    T
+] | readonly [
+    T,
+    T,
+    T,
+    T,
+    T
+] | readonly [
+    T,
+    T,
+    T,
+    T,
+    T,
+    T
+] | readonly [
+    T,
+    T,
+    T,
+    T,
+    T,
+    T,
+    T
+];
+
+export interface StepIndicatorStep {
+    id: string;
+    label: string;
+    href?: string;
+    optional?: boolean;
+}
+```
 
 ## 스타일링 {#styling}
 

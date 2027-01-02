@@ -5,7 +5,7 @@ import { hostAccepted, type CoachMarkContract, type TutorialStopDetails } from '
 import { part, useValue, unique, focusSafe, useFloatingBox } from '../../catalog-utils.js';
 export type CoachMarkProps = CoachMarkContract;
 export function CoachMark<const Id extends string, const Used extends string>(props: CoachMarkProps & CoachMarkIds<Id, Used>): ReactElement;
-export function CoachMark({ steps, boundaries, stepId, defaultStepId, onStepChange, open, defaultOpen, onOpenChange, onTargetAction, onStop, startActionId, fallbackFocusId }: CoachMarkProps) {
+export function CoachMark({ steps, stepId, defaultStepId, onStepChange, open, defaultOpen, onOpenChange, onTargetAction, onStop, startActionId, fallbackFocusId }: CoachMarkProps) {
     const visible = useValue(open, defaultOpen, false, 'CoachMark.open');
     const selected = useValue(stepId, defaultStepId, steps[0]?.id ?? '', 'CoachMark.step');
     unique(steps.map(s => s.id), 'CoachMark');
@@ -41,8 +41,7 @@ export function CoachMark({ steps, boundaries, stepId, defaultStepId, onStepChan
     } wasOpen.current = visible.current; }, [visible.current]);
     const session=useRef({open:visible.current,stepId:step.id,targetId:step.targetId});
     session.current={open:visible.current,stepId:step.id,targetId:step.targetId};
-    const stepIdentity=JSON.stringify(steps.map(item=>[item.id,item.targetId,item.requiresAction??false]));
-    const boundaryIdentity=JSON.stringify(boundaries);
+    const stepIdentity=JSON.stringify(steps.map(item=>[item.id,item.targetId,item.insertionBoundaryId,item.requiresAction??false]));
     useLayoutEffect(()=>{
         if(!visible.current){setBoundary(null);return;}
         generation.current++;pending.current=false;setWaiting(false);
@@ -50,7 +49,6 @@ export function CoachMark({ steps, boundaries, stepId, defaultStepId, onStepChan
         const scope=root&&'getElementById' in root?root as Document|ShadowRoot:document;
         const doc=scope instanceof Document?scope:scope.ownerDocument;
         const view=doc.defaultView;if(!view)return;
-        const registration=boundaries.find(item=>item.targetId===step.targetId);
         let target:HTMLElement|null=null;
         let composing=false;
         let verificationTimer:ReturnType<typeof setTimeout>|undefined;
@@ -83,7 +81,7 @@ export function CoachMark({ steps, boundaries, stepId, defaultStepId, onStepChan
                 detach(target);if(target)resize.unobserve(target);target=live;attach(target);if(target)resize.observe(target);
             }
             targetRef.current=target;
-            const insertion=registration?scope.getElementById(registration.insertionBoundaryId):null;
+            const insertion=scope.getElementById(step.insertionBoundaryId);
             const valid=!!target&&!!insertion&&target.getRootNode()===insertion.getRootNode()&&insertion.previousElementSibling===target;
             setBoundary(valid?insertion:null);setMissing(!valid);
             if(target){const box=target.getBoundingClientRect();setBox({left:box.left,top:box.top,width:box.width,height:box.height});}
@@ -94,7 +92,7 @@ export function CoachMark({ steps, boundaries, stepId, defaultStepId, onStepChan
         const key=(event:KeyboardEvent)=>{if(event.key==='Escape'&&!event.defaultPrevented&&!event.isComposing&&event.keyCode!==229){event.preventDefault();stop('stop');}};
         view.addEventListener('scroll',update,true);view.addEventListener('resize',update);view.addEventListener('popstate',route);doc.addEventListener('keydown',key);
         return()=>{generation.current++;pending.current=false;detach(target);if(verificationTimer!==undefined)clearTimeout(verificationTimer);observer.disconnect();resize.disconnect();view.removeEventListener('scroll',update,true);view.removeEventListener('resize',update);view.removeEventListener('popstate',route);doc.removeEventListener('keydown',key);};
-    },[visible.current,selected.current,stepIdentity,boundaryIdentity]);
+    },[visible.current,selected.current,stepIdentity]);
     useLayoutEffect(() => { if (visible.current && boundary)
         title.current?.focus(); }, [visible.current, selected.current, boundary]);
     if (!visible.current)

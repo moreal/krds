@@ -26,7 +26,7 @@ test('BackButton navigates only when the host confirmation answers true', async 
 test('CoachMark advances an action step only when the host verification answers true', async () => {
   const target = document.createElement('button'), boundary = document.createElement('span'), coach = document.createElement('krds-coach-mark') as Host, changes: unknown[] = [];
   target.id = 'answer-target'; target.textContent = '대상'; boundary.id = 'answer-boundary';
-  Object.assign(coach, { open: true, startActionId: 'outside', onTargetAction: nextAnswer(), boundaries: [{ targetId: target.id, insertionBoundaryId: boundary.id }], steps: [{ id: 'a', targetId: target.id, title: 'First', instruction: 'Act', requiresAction: true }, { id: 'b', targetId: target.id, title: 'Second', instruction: 'Done' }] });
+  Object.assign(coach, { open: true, startActionId: 'outside', onTargetAction: nextAnswer(), steps: [{ id: 'a', targetId: target.id, insertionBoundaryId: boundary.id, title: 'First', instruction: 'Act', requiresAction: true }, { id: 'b', targetId: target.id, insertionBoundaryId: boundary.id, title: 'Second', instruction: 'Done' }] });
   coach.addEventListener('step-change', event => changes.push((event as CustomEvent).detail));
   document.body.append(target, boundary, coach); cleanup.push(() => { coach.remove(); target.remove(); boundary.remove(); }); await coach.updateComplete; await settle();
   for (let attempt = 1; attempt < answers.length; attempt++) {

@@ -3,12 +3,12 @@ import { mount, unmount, tick } from 'svelte';
 import { CoachMark } from '../src/lib/index';
 const cleanup: (() => unknown)[] = [];
 afterEach(async () => { for (const callback of cleanup.splice(0)) await callback(); });
-const steps = [{ id: 'one', targetId: 'verify-target', title: '이름 입력', instruction: '이름을 입력하세요', requiresAction: true }, { id: 'two', targetId: 'verify-target', title: '저장', instruction: '저장하세요' }];
+const steps = [{ id: 'one', targetId: 'verify-target', insertionBoundaryId: 'verify-after', title: '이름 입력', instruction: '이름을 입력하세요', requiresAction: true }, { id: 'two', targetId: 'verify-target', insertionBoundaryId: 'verify-after', title: '저장', instruction: '저장하세요' }];
 async function tour(onTargetAction: () => boolean | Promise<boolean>) {
   const target = document.createElement('button'), boundary = document.createElement('span'), host = document.createElement('div');
   target.id = 'verify-target'; target.textContent = '대상'; boundary.id = 'verify-after'; document.body.append(target, boundary, host);
   const onStepChange = vi.fn();
-  const app = mount(CoachMark, { target: host, props: { steps, boundaries: [{ targetId: target.id, insertionBoundaryId: boundary.id }], open: true, startActionId: 'verify-start', onTargetAction, onStepChange } });
+  const app = mount(CoachMark, { target: host, props: { steps, open: true, startActionId: 'verify-start', onTargetAction, onStepChange } });
   cleanup.push(async () => { await unmount(app); target.remove(); boundary.remove(); host.remove(); }); await tick();
   return { target, onStepChange };
 }

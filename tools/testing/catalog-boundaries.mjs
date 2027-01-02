@@ -30,7 +30,7 @@ export async function assertCatalogBoundary(page,fixture) {
       return;
     }
     case 'masthead': await assertMastheadPolicy(page,fixture);return;
-    case 'identifier': await expect(root(page,id)).toContainText(s.relationshipText);await tag(root(page,id).getByRole('img',{name:s.institutionName,exact:true}),'img');return;
+    case 'identifier': await expect(root(page,id)).toContainText(s.institutionName);await tag(root(page,id).getByRole('img',{name:s.institutionName,exact:true}),'img');return;
     case 'header': await tag(root(page,id),'header');await tag(role(page,'link',s.home.label),'a');return;
     case 'footer': await tag(root(page,id),'footer');await expect(root(page,id)).toContainText(s.copyrightText);await expect(part(page,id,'policies').locator('[data-krds-component="footer"][data-krds-part="privacy-link"]')).toHaveCount(1);return;
     case 'skip-link': for(const link of s.links)await tag(role(page,'link',link.label),'a');return;

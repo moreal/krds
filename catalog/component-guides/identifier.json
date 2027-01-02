@@ -1,18 +1,17 @@
 {
   "usage": [
     "서비스 운영을 최종적으로 책임지는 기관을 푸터 맨 아래에서 알릴 때 씁니다.",
-    "공식 디지털 정부 서비스가 아닌 사이트에서는 쓰지 않습니다.",
-    "`relationshipText`는 '이 누리집은 [운영기관명]에서 운영하는 누리집입니다.' 형식으로 씁니다."
+    "공식 디지털 정부 서비스가 아닌 사이트에서는 쓰지 않습니다."
   ],
   "props": [
-    { "name": "institutionName", "default": null, "description": "운영기관의 이름입니다. 화면에는 보이지 않고, 화면 낭독기가 이 구획을 읽을 때 이름으로 씁니다." },
-    { "name": "logo", "default": null, "description": "운영기관 로고 이미지입니다. `src`와 함께 기관 이름을 가리키는 대체 텍스트 `alt`를 넘깁니다." },
-    { "name": "relationshipText", "default": null, "description": "이 기관이 서비스를 운영한다는 안내 문구입니다. 기본 문구가 없으므로 직접 넘깁니다." },
+    { "name": "institutionName", "default": null, "description": "운영기관의 이름입니다. 안내 문구와 로고의 대체 텍스트, 이 구획의 접근성 이름에 모두 이 이름을 씁니다." },
+    { "name": "logo", "default": null, "description": "운영기관 로고 이미지의 `src`입니다. 대체 텍스트는 `institutionName`으로 채웁니다." },
+    { "name": "relationshipText", "default": "`이 누리집은 {institutionName}에서 운영하는 누리집입니다.`", "description": "안내 문구를 바꿉니다. 외국어 화면에서 쓰며, 문구 안의 기관 이름이 `institutionName`과 같아야 합니다." },
     { "name": "theme", "default": "`\"light\"`", "description": "배경 테마입니다. 밝은 배경은 `light`, 어두운 배경은 `dark`를 씁니다." }
   ],
   "keyboard": [],
   "accessibility": [
-    "`logo.alt`에는 실제 운영기관의 이름을 넣습니다."
+    "`institutionName`에는 실제 운영기관의 이름을 넣습니다."
   ],
   "notes": [
     "React에서는 따로 내보내지 않습니다. 같은 값을 [`PageFrame`](../compatibility/#react-page-frame)의 `institution`으로 넘기며, 정부 서비스가 아니면 컴파일되지 않습니다."

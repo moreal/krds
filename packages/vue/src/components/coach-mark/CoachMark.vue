@@ -84,9 +84,8 @@ function resolve() {
     const related = current.value;
     if (!related)
         return;
-    const record = p.boundaries.find(x => x.targetId === related.targetId);
     const nextTarget = document.getElementById(related.targetId);
-    const nextBoundary = record ? document.getElementById(record.insertionBoundaryId) : null;
+    const nextBoundary = document.getElementById(related.insertionBoundaryId);
     const valid = nextTarget instanceof HTMLElement && nextBoundary instanceof HTMLElement && nextTarget.getRootNode() === nextBoundary.getRootNode() && nextTarget.nextElementSibling === nextBoundary;
     if (target.value === nextTarget && boundary.value === nextBoundary && valid) {
         enterStep();

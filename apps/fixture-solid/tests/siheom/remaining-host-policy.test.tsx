@@ -12,7 +12,7 @@ test('Actual false Masthead host prop never exposes the official sentence', () =
 });
 test('Undeclared Tutorial composition leaves standalone Coach Stop as one openChange request', async () => {
   const host = document.createElement('div'); document.body.append(host); const events: string[] = [];
-  const [state, setState] = createSignal<Record<string, any>>({ open: true, stepId: 'one', startActionId: 'standalone-start', steps: [{ id: 'one', targetId: 'standalone-target', title: 'Standalone', instruction: 'Act' }], __host: {} });
+  const [state, setState] = createSignal<Record<string, any>>({ open: true, stepId: 'one', startActionId: 'standalone-start', steps: [{ id: 'one', targetId: 'standalone-target', insertionBoundaryId: 'standalone-target', title: 'Standalone', instruction: 'Act' }], __host: {} });
   const dispose = render(() => <CatalogView componentId="coach-mark" state={state} emit={(name, _detail, patch) => { events.push(name); if (patch) setState(previous => ({ ...previous, ...patch })); }} patch={patch => setState(previous => ({ ...previous, ...patch }))}/>, host);
   cleanups.push(() => { dispose(); host.remove(); });
   await Promise.resolve(); await Promise.resolve();
