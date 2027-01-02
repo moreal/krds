@@ -1,8 +1,8 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="const Id extends string, const Current extends string, const Expanded extends string">
 import { computed, ref, useId, nextTick, watch } from 'vue';
-import type { SideNavigationContract, NavigationItem } from '@unofficial-krds/contracts';
+import type { SideNavigationContract, NavigationItem, SideNavigationIds } from '@unofficial-krds/contracts';
 import { useOwned } from '../catalog-state';
-const p = defineProps<SideNavigationContract>();
+const p = defineProps<SideNavigationContract & /* @vue-ignore */ SideNavigationIds<Id, Current, Expanded>>();
 const emit = defineEmits<{
     expandedChange: [
         detail: {

@@ -172,7 +172,7 @@ test('G14 MainMenu accepts deeper drilldown data without exposing a fourth level
 test('G14 InPageNavigation rejects a fourth level', () => { expect(() => mount(() => <K.InPageNavigation sections={deep}/>)).toThrow(TypeError); });
 test('G14 Accordion rejects duplicate item IDs and unknown committed open IDs', () => {
   expect(() => mount(() => <K.Accordion items={[{ id: 'same', title: 'One', content: 'One' }, { id: 'same', title: 'Two', content: 'Two' }]}/>)).toThrow(TypeError);
-  expect(() => mount(() => <K.Accordion items={[{ id: 'one', title: 'One', content: 'One' }]} defaultOpenIds={['unknown']}/>)).toThrow(TypeError);
+  expect(() => mount(() => <K.Accordion items={[{ id: 'one', title: 'One', content: 'One' }]} defaultOpenIds={['unknown' as string]}/>)).toThrow(TypeError);
 });
 
 test('G15 Tag keyboard reentry starts at the first enabled item after roving away', async () => {

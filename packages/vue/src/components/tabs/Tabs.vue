@@ -1,20 +1,21 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="const Id extends string, const Used extends string">
 import { useKrds } from '../context';
-const context = useKrds();
 import { controlContract, oneOf } from '../control';
 import { computed, nextTick, ref, useAttrs, useId, watchEffect } from 'vue';
 import type { TabItem } from '../types';
+import type { TabsIds } from '@unofficial-krds/contracts';
+const context = useKrds();
 const p = withDefaults(defineProps<(
     | { value?: string; modelValue?: never; defaultValue?: never; onValueChange: (detail: { value: string }) => void; }
     | { value?: never; modelValue?: string; defaultValue?: never; onValueChange?: (detail: { value: string }) => void; }
     | { value?: never; modelValue?: never; defaultValue?: string; onValueChange?: (detail: { value: string }) => void; }
 ) & {
-    items: TabItem[];
+    items: readonly TabItem[];
     label?: string;
     id?: string;
     activationMode?: 'manual' | 'automatic';
     orientation?: 'horizontal' | 'vertical';
-}>(), { activationMode: 'manual', orientation: 'horizontal' });
+} & /* @vue-ignore */ TabsIds<TabItem, Id, Used>>(), { activationMode: 'manual', orientation: 'horizontal' });
 controlContract(() => ({ value: p.value, modelValue: p.modelValue, defaultValue: p.defaultValue }));
 defineOptions({ inheritAttrs: false });
 const attrs = useAttrs();

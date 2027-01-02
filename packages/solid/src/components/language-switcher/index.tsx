@@ -1,8 +1,8 @@
 import { For, Show, createUniqueId, onSettled } from 'solid-js';
-import type { LanguageSwitcherContract } from '@unofficial-krds/contracts';
+import type { LanguageSwitcherContract, LanguageSwitcherIds } from '@unofficial-krds/contracts';
 import { owned, keyedItems, stateValue, ignoredKey, safeRel } from '../../internal/catalog';
 export type LanguageSwitcherProps=LanguageSwitcherContract;
-export function LanguageSwitcher(props:LanguageSwitcherProps){
+export function LanguageSwitcher<const Locale extends string, const Current extends string>(props: LanguageSwitcherProps & LanguageSwitcherIds<Locale, Current>){
  const options=keyedItems(()=>props.options,'locale');
  // Two languages (component_10_01 L934–935): link only to the other language.
  const shown=()=>props.options.length===2?options().filter(option=>option.locale!==props.currentLocale):options();

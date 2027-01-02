@@ -1,9 +1,9 @@
-import { $, component$, useSignal, Slot, useId, useComputed$, useVisibleTask$, useTask$, type JSXChildren, type QRL } from '@builder.io/qwik';
-import type { HeaderContract } from '@unofficial-krds/contracts';
-import { owned, states, safeRel, useField, useReset, useNarrow, usable, focusTarget, restore, ignoredKey, type NativeContract } from '../../internal/catalog';
+import { $, component$, useSignal, Slot, useId, useComputed$, useVisibleTask$, useTask$, type JSXChildren, type QRL, type JSXOutput, type PublicProps } from '@builder.io/qwik';
+import type { HeaderContract, HeaderIds } from '@unofficial-krds/contracts';
+import { owned, states, safeRel, useField, useReset, useNarrow, usable, focusTarget, restore, ignoredKey, type NativeContract, type ComponentRest } from '../../internal/catalog';
 import { MainMenu } from '../main-menu';
 export type HeaderProps = NativeContract<HeaderContract>;
-export const Header = component$<HeaderProps>((props) => { const uid = useId(), open = useField<boolean>(props,'mobileOpen','defaultMobileOpen',false), utilities = useSignal(false), root = useSignal<HTMLDivElement>(), trigger = useSignal<HTMLButtonElement>(); useVisibleTask$(({ cleanup }) => { const outside = (e: PointerEvent) => { if (utilities.value && !root.value?.contains(e.target as Node))
+export const Header: <const Id extends string, const Current extends string>(props: PublicProps<HeaderProps> & HeaderIds<Id, Current>, ...rest: ComponentRest) => JSXOutput = component$<HeaderProps>((props) => { const uid = useId(), open = useField<boolean>(props,'mobileOpen','defaultMobileOpen',false), utilities = useSignal(false), root = useSignal<HTMLDivElement>(), trigger = useSignal<HTMLButtonElement>(); useVisibleTask$(({ cleanup }) => { const outside = (e: PointerEvent) => { if (utilities.value && !root.value?.contains(e.target as Node))
     utilities.value = false; }; const key = (e: KeyboardEvent) => { if (!ignoredKey(e) && e.key === 'Escape' && utilities.value) {
     e.preventDefault();
     utilities.value = false;

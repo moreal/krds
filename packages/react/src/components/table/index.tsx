@@ -1,7 +1,8 @@
-import { useId, useRef, useState, useLayoutEffect } from 'react';
-import type { TableContract } from '@unofficial-krds/contracts';
+import { useId, useRef, useState, useLayoutEffect, type ReactElement } from 'react';
+import type { TableContract, TableIds } from '@unofficial-krds/contracts';
 import { part, unique } from '../../catalog-utils.js';
 export type TableProps = TableContract;
+export function Table<const Id extends string, const Header extends string, const Sorted extends string>(props: TableProps & TableIds<Id, Header, Sorted>): ReactElement;
 export function Table({ caption, columns, rows, sort, onSortChange, rowHeaderColumnId }: TableProps) { const id = useId(); const scroll = useRef<HTMLDivElement>(null);
     const [overflow,setOverflow]=useState(false);const [position,setPosition]=useState({start:true,end:true});
     const measure=()=>{const node=scroll.current;if(!node)return;setOverflow(node.scrollWidth>node.clientWidth+1);setPosition({start:node.scrollLeft<=0,end:node.scrollLeft>=node.scrollWidth-node.clientWidth-1});};

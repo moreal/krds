@@ -1,10 +1,10 @@
 import { createSignal, createUniqueId, flush, For, omit, onSettled, Show, untrack } from 'solid-js';
 import { isServer, type JSX } from '@solidjs/web';
-import type { AccessibleName, ControlledValue, SelectOption } from '@unofficial-krds/contracts';
+import type { AccessibleName, ControlledValue, NativeSelectIds, SelectOption } from '@unofficial-krds/contracts';
 import { settleThenNotify, validateConfiguration } from '../../internal/catalog';
 
 export type NativeSelectProps = ControlledValue<string> & AccessibleName<JSX.Element> & Omit<JSX.SelectHTMLAttributes<HTMLSelectElement>, 'children' | 'value' | 'size' | 'multiple'> & {
-  options: SelectOption[];
+  options: readonly SelectOption[];
   label?: JSX.Element;
   hint?: JSX.Element;
   error?: JSX.Element;
@@ -12,7 +12,7 @@ export type NativeSelectProps = ControlledValue<string> & AccessibleName<JSX.Ele
   size?: 'small' | 'medium' | 'large';
 };
 
-export function NativeSelect(props: NativeSelectProps): JSX.Element {
+export function NativeSelect<const Id extends string, const Used extends string>(props: NativeSelectProps & NativeSelectIds<Id, Used>): JSX.Element {
   const native = omit(props, 'options', 'value', 'defaultValue', 'label', 'hint', 'error', 'invalid', 'size', 'id', 'disabled', 'onValueChange', 'onChange', 'ref', 'aria-describedby');
   const generatedId = `krds-select-${createUniqueId()}`;
   // `false` is Solid 2's attribute-removal value; like `undefined` it selects the generated id.

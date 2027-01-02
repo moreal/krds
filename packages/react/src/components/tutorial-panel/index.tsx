@@ -1,5 +1,5 @@
-import { useId, useRef, useLayoutEffect, useSyncExternalStore, type ReactNode } from 'react';
-import type { TutorialPanelContract, TutorialStopDetails } from '@unofficial-krds/contracts';
+import { useId, useRef, useLayoutEffect, useSyncExternalStore, type ReactNode, type ReactElement } from 'react';
+import type { TutorialPanelContract, TutorialPanelIds, TutorialStopDetails } from '@unofficial-krds/contracts';
 import { part, useValue, focusSafe } from '../../catalog-utils.js';
 import { NativeLayer, useNarrow } from '../../native-layer.js';
 const narrowQuery = '(max-width: 767px)';
@@ -11,6 +11,7 @@ export type TutorialPanelProps = TutorialPanelContract & {
     delegateRestoration?: boolean; startActionVisible?:boolean;
     children?: ReactNode;
 };
+export function TutorialPanel<const Task extends string, const Step extends string, const ActiveTask extends string, const ActiveStep extends string>(props: TutorialPanelProps & TutorialPanelIds<Task, Step, ActiveTask, ActiveStep>): ReactElement;
 export function TutorialPanel({ tasks, activeTaskId, activeStepId, running, defaultRunning, open, defaultOpen, activePanel, defaultActivePanel, onOpenChange, onTaskChange, onStepChange, onActivePanelChange, onStop, onStart, startActionId, fallbackFocusId, helpContent, children, delegateRestoration=false, startActionVisible=true }: TutorialPanelProps) {
     const id = useId();
     const narrow = useNarrow();

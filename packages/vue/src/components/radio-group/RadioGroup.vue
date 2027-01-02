@@ -1,11 +1,11 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="const Id extends string, const Used extends string">
 import { controlContract } from '../control';
 import { nextTick, ref, useId, watchEffect } from 'vue';
-import type { RadioGroupContract } from '@unofficial-krds/contracts';
+import type { RadioGroupContract, RadioGroupIds } from '@unofficial-krds/contracts';
 import { useOwned, useNativeReset } from '../catalog-state';
 const p = defineProps<RadioGroupContract & ({ modelValue?: never; } | { modelValue?: string | null; value?: never; defaultValue?: never; }) & {
     form?: string;
-}>();
+} & /* @vue-ignore */ RadioGroupIds<Id, Used>>();
 controlContract(() => ({ value: p.value, modelValue: p.modelValue, defaultValue: p.defaultValue }));
 const emit = defineEmits<{
     valueChange: [

@@ -31,7 +31,7 @@ export async function render(options: {
                     <DateInput mode="range" defaultValue={{ start: '2024-02-29', end: null }} label="Invalid configuration"/> :
                     options.configuration === 'calendar-reference' ? <Calendar label="Invalid configuration" referenceDate="2023-02-29"/> :
                         options.configuration === 'select-duplicate' ? <NativeSelect label="Invalid configuration" options={[{ value: 'x', label: 'One' }, { value: 'x', label: 'Two' }]}/> :
-                            options.configuration === 'tabs-value' ? <Tabs label="Invalid configuration" defaultValue="missing" items={[{ value: 'first', label: 'First', content: 'First' }]}/> :
+                            options.configuration === 'tabs-value' ? <Tabs label="Invalid configuration" defaultValue={'missing' as string} items={[{ value: 'first', label: 'First', content: 'First' }]}/> :
                                 options.configuration === 'button-variant' ? <Button variant={'invalid' as never}>Invalid configuration</Button> :
                                     options.sourceFileContract ? <SourceFileContracts caseId={options.sourceFileContract}/> : options.sourceContract ? <SourceContracts caseId={options.sourceContract}/> : options.pattern ? <PatternRoute {...options.pattern}/> : options.catalog ? <CatalogProduction componentId={options.catalog.componentId} caseId={options.catalog.caseId}/> : options.fix1 ? <Fix1 /> : options.examples ? <Examples /> : options.resume ? <Resume /> : <Root />}</body></>, { manifest, base: '/build/', containerTagName: 'html', containerAttributes: { lang: 'ko' } });
 }

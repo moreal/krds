@@ -1,10 +1,10 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="const Id extends string, const Used extends string">
 import { computed, ref, useId, watch, nextTick, onMounted, onUnmounted } from 'vue';
-import { coachPosition, hostAccepted, type CoachMarkContract, type TutorialStopDetails } from '@unofficial-krds/contracts';
+import { coachPosition, hostAccepted, type CoachMarkContract, type TutorialStopDetails, type CoachMarkIds } from '@unofficial-krds/contracts';
 import { useOwned, restoreStop } from '../catalog-state';
 const p = withDefaults(defineProps<CoachMarkContract & {
     returnPanelOpenerId?: string;
-}>(), { open: undefined, defaultOpen: undefined });
+} & /* @vue-ignore */ CoachMarkIds<Id, Used>>(), { open: undefined, defaultOpen: undefined });
 const emit = defineEmits<{
     openChange: [
         detail: {
@@ -23,7 +23,7 @@ const emit = defineEmits<{
 }>();
 const state = useOwned(() => p.open, () => p.defaultOpen, false, open => emit('openChange', { open }));
 const reason = ref<'previous' | 'next' | 'target-action'>('next');
-const step = useOwned(() => p.stepId, () => p.defaultStepId, p.steps[0]?.id ?? '', id => emit('stepChange', { id, reason: reason.value }));
+const step = useOwned<string>(() => p.stepId, () => p.defaultStepId, p.steps[0]?.id ?? '', id => emit('stepChange', { id, reason: reason.value }));
 const current = computed(() => p.steps.find(x => x.id === step.value.value));
 const boundary = ref<HTMLElement>(), target = ref<HTMLElement>(), missing = ref(false), pending = ref(false), heading = ref<HTMLElement>();
 const rect = ref({ left: 0, top: 0, width: 0, height: 0 });

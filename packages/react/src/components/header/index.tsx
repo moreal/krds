@@ -1,5 +1,5 @@
-import { useId, useRef, useState, type ReactNode } from 'react';
-import type { HeaderContract } from '@unofficial-krds/contracts';
+import { useId, useRef, useState, type ReactNode, type ReactElement } from 'react';
+import type { HeaderContract, HeaderIds } from '@unofficial-krds/contracts';
 import { part, safeRel, useValue } from '../../catalog-utils.js';
 import { MainMenu } from '../main-menu/index.js';
 import { Masthead } from '../masthead/index.js';
@@ -11,6 +11,7 @@ export type HeaderProps = HeaderContract & {
     utilityContent?: ReactNode;
     navigationContent?:ReactNode;
 };
+export function Header<const Id extends string, const Current extends string>(props: HeaderProps & HeaderIds<Id, Current>): ReactElement;
 export function Header({ home, utilityItems, search, mainNavigation, actionLayout = 'horizontal', sticky = false, governmentService = false, specimen = false, mainContentId = 'main-content', utilityContent, navigationContent, currentId, mobileOpen, defaultMobileOpen, onMobileOpenChange, mobileTriggerId, mobileTriggerLabel = '전체메뉴', navigationLabel }: HeaderProps) {
     const id = useId();
     const [expanded, setExpanded] = useState(false);

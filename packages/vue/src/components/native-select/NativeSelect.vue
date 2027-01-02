@@ -1,16 +1,17 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="const Id extends string, const Used extends string">
 import { useKrds } from '../context';
-const context = useKrds();
 import { controlContract, oneOf } from '../control';
 import { computed, nextTick, onMounted, onUnmounted, ref, useAttrs, useSlots, useId, watchEffect } from 'vue';
 import type { SelectOption } from '../types';
+import type { NativeSelectIds } from '@unofficial-krds/contracts';
+const context = useKrds();
 defineOptions({ inheritAttrs: false });
 const p = withDefaults(defineProps<(
     | { value?: string; modelValue?: never; defaultValue?: never; onValueChange: (detail: { value: string }) => void; }
     | { value?: never; modelValue?: string; defaultValue?: never; onValueChange?: (detail: { value: string }) => void; }
     | { value?: never; modelValue?: never; defaultValue?: string; onValueChange?: (detail: { value: string }) => void; }
 ) & {
-    options: SelectOption[];
+    options: readonly SelectOption[];
     id?: string;
     name?: string;
     form?: string;
@@ -21,7 +22,7 @@ const p = withDefaults(defineProps<(
     disabled?: boolean;
     invalid?: boolean;
     size?: 'small' | 'medium' | 'large';
-}>(), { required: false, disabled: false, invalid: false, size: 'medium' });
+} & /* @vue-ignore */ NativeSelectIds<Id, Used>>(), { required: false, disabled: false, invalid: false, size: 'medium' });
 controlContract(() => ({ value: p.value, modelValue: p.modelValue, defaultValue: p.defaultValue }));
 const attrs = useAttrs(); const slots = useSlots();
 if (!p.label && !slots.label && !attrs['aria-label'] && !attrs['aria-labelledby']) throw new TypeError('Select needs a label.');

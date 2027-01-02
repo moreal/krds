@@ -1,7 +1,8 @@
-import { useId, useRef, useEffect } from 'react';
-import type { LanguageSwitcherContract } from '@unofficial-krds/contracts';
+import { useId, useRef, useEffect, type ReactElement } from 'react';
+import type { LanguageSwitcherContract, LanguageSwitcherIds } from '@unofficial-krds/contracts';
 import { part, useValue, focusSafe, useFloatingBox } from '../../catalog-utils.js';
 export type LanguageSwitcherProps = LanguageSwitcherContract;
+export function LanguageSwitcher<const Locale extends string, const Current extends string>(props: LanguageSwitcherProps & LanguageSwitcherIds<Locale, Current>): ReactElement;
 export function LanguageSwitcher({ currentLocale, options, onLocaleRequest, open, defaultOpen, onOpenChange }: LanguageSwitcherProps) { const id = useId(); const state = useValue(open, defaultOpen, false, 'LanguageSwitcher'); const root = useRef<HTMLElement>(null); const trigger = useRef<HTMLButtonElement>(null);const popup=useRef<HTMLUListElement>(null);const floating=useFloatingBox(state.current,trigger,popup); const request = (next: boolean) => { if (next === state.current)
     return; state.commit(next); onOpenChange?.({ open: next }); }; useEffect(() => { if (!state.current)
     return; const outside = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node))

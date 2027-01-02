@@ -1,7 +1,7 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="const Id extends string, const Used extends string">
 import { computed, getCurrentInstance, nextTick, ref, watch } from 'vue';
-import type { TagContract } from '@unofficial-krds/contracts';
-const p = defineProps<TagContract>();
+import type { TagContract, TagIds } from '@unofficial-krds/contracts';
+const p = defineProps<TagContract & /* @vue-ignore */ TagIds<Id, Used>>();
 const emit = defineEmits<{
     selectionChange: [
         detail: {

@@ -1,12 +1,12 @@
 import { For, Show, createEffect, createSignal, createUniqueId, flush, untrack } from 'solid-js';
-import type { InPageNavigationContract, InPageSection } from '@unofficial-krds/contracts';
+import type { InPageNavigationContract, InPageNavigationIds, InPageSection } from '@unofficial-krds/contracts';
 import { owned, keyedItems, focusTarget, ignoredKey, assertTreeDepth, settleThenNotify, validateConfiguration } from '../../internal/catalog';
 import { narrowViewport } from '../../internal/panel';
 export type InPageNavigationProps=InPageNavigationContract;
-export function InPageNavigation(props:InPageNavigationProps){
+export function InPageNavigation<const Id extends string, const Active extends string>(props: InPageNavigationProps & InPageNavigationIds<Id, Active>){
  const validate=()=>assertTreeDepth(props.sections,3);
  validateConfiguration(validate);
- const uid=createUniqueId(),narrow=narrowViewport();const sections=keyedItems(()=>props.sections);const [active,setActive]=createSignal(untrack(()=>props.activeId??props.sections[0]?.id)),[open,setOpen]=createSignal(false);
+ const uid=createUniqueId(),narrow=narrowViewport();const sections=keyedItems(()=>props.sections);const [active,setActive]=createSignal<string | undefined>(untrack(()=>props.activeId??props.sections[0]?.id)),[open,setOpen]=createSignal(false);
  createEffect(()=>{const ids:string[]=[];const collect=(items:readonly InPageSection[])=>items.forEach(item=>{ids.push(item.id);collect(item.children??[]);});collect(props.sections);return ids;},ids=>{
   if(!('IntersectionObserver' in window))return;
   const targets:HTMLElement[]=[];

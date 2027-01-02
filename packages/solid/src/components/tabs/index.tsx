@@ -1,6 +1,6 @@
 import { createMemo, createSignal, createUniqueId, For, omit, onSettled, untrack } from 'solid-js';
 import type { JSX } from '@solidjs/web';
-import type { AccessibleName, ControlledValue } from '@unofficial-krds/contracts';
+import type { AccessibleName, ControlledValue, TabsIds } from '@unofficial-krds/contracts';
 import { useKrdsEnvironment } from '../../providers';
 import { settleThenNotify, validateConfiguration } from '../../internal/catalog';
 
@@ -23,7 +23,7 @@ const rendered = (element: JSX.Element | (() => JSX.Element)) => typeof element 
 const focusableSelector = 'a[href],button:not(:disabled),input:not(:disabled):not([type="hidden"]),select:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex="-1"]),[contenteditable="true"]';
 
 /** Native Solid tabs. All enabled tabs participate in sequential keyboard navigation. */
-export function Tabs(props: TabsProps) {
+export function Tabs<const Id extends string, const Used extends string>(props: TabsProps & TabsIds<TabItem, Id, Used>) {
   const rest = omit(props, 'items', 'label', 'value', 'defaultValue', 'onValueChange', 'activationMode', 'orientation', 'id', 'aria-label', 'aria-labelledby');
   const environment = useKrdsEnvironment();
   const generated = `krds-tabs-${createUniqueId()}`;

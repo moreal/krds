@@ -1,10 +1,10 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="const Id extends string, const Current extends string">
 import { ref, useId, watchEffect } from 'vue';
-import type { HeaderContract } from '@unofficial-krds/contracts';
+import type { HeaderContract, HeaderIds, NavigationItem } from '@unofficial-krds/contracts';
 import MainMenu from '../main-menu/MainMenu.vue';
 import { useOwned } from '../catalog-state';
 import { provideHostMobileTrigger } from '../main-menu/host-trigger';
-const p = withDefaults(defineProps<HeaderContract>(), { mobileOpen: undefined, defaultMobileOpen: undefined });
+const p = withDefaults(defineProps<HeaderContract & /* @vue-ignore */ HeaderIds<Id, Current>>(), { mobileOpen: undefined, defaultMobileOpen: undefined });
 const emit = defineEmits<{
     mobileOpenChange: [
         detail: {
@@ -40,7 +40,7 @@ provideHostMobileTrigger();
 <slot name="actions"/>
 </div>
 <div v-if="mainNavigation.length" :id="`${uid}-navigation`" data-krds-component="header" data-krds-part="navigation" data-krds-state="">
-<MainMenu :items="mainNavigation" :current-id="currentId" :label="navigationLabel" :mobile-open="mobile.value.value" :mobile-trigger-id="mobileTriggerId" :mobile-trigger-label="mobileTriggerLabel" @mobile-open-change="mobile.request($event.open)"/>
+<MainMenu :items="(mainNavigation as readonly NavigationItem[])" :current-id="currentId" :label="navigationLabel" :mobile-open="mobile.value.value" :mobile-trigger-id="mobileTriggerId" :mobile-trigger-label="mobileTriggerLabel" @mobile-open-change="mobile.request($event.open)"/>
 </div>
 </header>
 </template>

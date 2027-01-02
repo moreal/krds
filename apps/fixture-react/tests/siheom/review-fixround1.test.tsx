@@ -94,7 +94,7 @@ test('F7 failed load-more never focuses the previous insertion target',()=>{
 });
 
 test('F10 unknown row header identity is rejected rather than emitting dangling cell headers',()=>{
- expect(()=>render(<K.Table caption="내역" columns={[{id:'name',label:'이름',kind:'text'}]} rows={[{id:'a',cells:{name:'가'}}]} rowHeaderColumnId="missing"/>)).toThrow(RangeError);
+ expect(()=>render(<K.Table caption="내역" columns={[{id:'name',label:'이름',kind:'text'}]} rows={[{id:'a',cells:{name:'가'}}]} rowHeaderColumnId={'missing' as string}/>)).toThrow(RangeError);
 });
 
 test('F8 accepted Snackbar close returns to the actual usable initiating control',async()=>{

@@ -1,16 +1,16 @@
 import { For, Show, createEffect, createSignal, createUniqueId, flush, untrack } from 'solid-js';
 import { Portal } from '@solidjs/web';
-import type { MainMenuContract, NavigationItem } from '@unofficial-krds/contracts';
+import type { MainMenuContract, MainMenuIds, NavigationItem } from '@unofficial-krds/contracts';
 import { owned, keyedItems, stateValue, ignoredKey, restore, usable, assertTreeDepth, validateConfiguration } from '../../internal/catalog';
 import { narrowViewport, panelLifecycle } from '../../internal/panel';
 import { activeModalContent } from '../../internal/modal-layer';
 
 export type MainMenuProps = MainMenuContract & { mobileTriggerRef?: () => HTMLButtonElement | undefined; };
-export function MainMenu(props: MainMenuProps) {
+export function MainMenu<const Id extends string, const Current extends string, const Expanded extends string>(props: MainMenuProps & MainMenuIds<Id, Current, Expanded>) {
   const validate = () => assertTreeDepth(props.items, Number.MAX_SAFE_INTEGER);
   validateConfiguration(validate);
   const items = keyedItems(() => props.items), uid = createUniqueId(), narrow = narrowViewport();
-  const expanded = stateValue(() => props.expandedId, () => props.defaultExpandedId, () => null, id => props.onExpandedChange?.({ id }));
+  const expanded = stateValue<string | null>(() => props.expandedId, () => props.defaultExpandedId, () => null, id => props.onExpandedChange?.({ id }));
   const mobile = stateValue(() => props.mobileOpen, () => props.defaultMobileOpen, () => false, open => props.onMobileOpenChange?.({ open }));
   const query = stateValue(() => props.query, () => undefined, () => '', value => props.onQueryChange?.({ value }));
   const [childrenOpen, setChildrenOpen] = createSignal<readonly string[]>([]);

@@ -1,8 +1,9 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import type { InPageNavigationContract, InPageSection } from '@unofficial-krds/contracts';
+import { useEffect, useId, useRef, useState, type ReactNode, type ReactElement } from 'react';
+import type { InPageNavigationContract, InPageNavigationIds, InPageSection } from '@unofficial-krds/contracts';
 import { part } from '../../catalog-utils.js';
 import { useNarrow } from '../../native-layer.js';
 export type InPageNavigationProps = InPageNavigationContract;
+export function InPageNavigation<const Id extends string, const Active extends string>(props: InPageNavigationProps & InPageNavigationIds<Id, Active>): ReactElement;
 export function InPageNavigation({ sections, title = '이 페이지의 구성', activeId, onActiveChange, narrowMode = 'inline' }: InPageNavigationProps) {
     const id = useId();
     const narrow = useNarrow();

@@ -1,7 +1,8 @@
-import { useId, useLayoutEffect, useRef } from 'react';
-import type { RadioGroupContract } from '@unofficial-krds/contracts';
+import { useId, useLayoutEffect, useRef, type ReactElement } from 'react';
+import type { RadioGroupContract, RadioGroupIds } from '@unofficial-krds/contracts';
 import { part, states, useValue, unique, described, useFormReset } from '../../catalog-utils.js';
 export type RadioGroupProps = RadioGroupContract & {optionIds?:Readonly<Record<string,string>>;};
+export function RadioGroup<const Id extends string, const Used extends string>(props: RadioGroupProps & RadioGroupIds<Id, Used>): ReactElement;
 export function RadioGroup({ value, defaultValue, onValueChange, options, label, id: provided, name, required, disabled, invalid, helpId, errorId, appearance = 'default', size = 'medium', optionIds }: RadioGroupProps) {
     const generated = useId();
     const id = provided ?? generated;

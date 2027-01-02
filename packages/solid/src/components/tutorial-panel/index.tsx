@@ -1,11 +1,11 @@
 import { For, createEffect, createSignal, createUniqueId, isHydrating, onSettled, Show, untrack } from 'solid-js';
 import { Portal, dynamic, type JSX } from '@solidjs/web';
-import type { TutorialPanelContract, TutorialStopDetails } from '@unofficial-krds/contracts';
+import type { TutorialPanelContract, TutorialPanelIds, TutorialStopDetails } from '@unofficial-krds/contracts';
 import { owned, keyedItems, stateValue, restore, ignoredKey } from '../../internal/catalog';
 import { narrowViewport, panelLifecycle } from '../../internal/panel';
 import { TutorialCoordinator } from '../../internal/tutorial-context';
 export type TutorialPanelProps = TutorialPanelContract & {startActionVisible?:boolean;children?:JSX.Element;helpContent?:JSX.Element;};
-export function TutorialPanel(props:TutorialPanelProps){
+export function TutorialPanel<const Task extends string, const Step extends string, const ActiveTask extends string, const ActiveStep extends string>(props: TutorialPanelProps & TutorialPanelIds<Task, Step, ActiveTask, ActiveStep>){
  const tasks=keyedItems(()=>props.tasks),uid=createUniqueId(),narrow=narrowViewport();
  const open=stateValue(()=>props.open,()=>props.defaultOpen,()=>!narrow(),open=>props.onOpenChange?.({open}));
  const running=stateValue(()=>props.running,()=>props.defaultRunning,()=>false);
