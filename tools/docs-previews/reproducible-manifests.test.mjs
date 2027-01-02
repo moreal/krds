@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
-import { hashCode, instanceId, normalizeClientManifest } from './qwik-manifest.mjs';
+import { hashCode, instanceId, normalizeClientManifest, sortBundleGraph } from './qwik-manifest.mjs';
 import { portableSvelteHeadIds, svelteHash } from './svelte-head.mjs';
 const root = join(import.meta.dirname, '../..');
 
@@ -19,6 +19,14 @@ test('qwik client manifest normalization removes host-dependent order, OS name a
  const { manifestHash, platform, ...hashed } = a;
  assert.equal(manifestHash, hashCode(JSON.stringify(hashed)), 'hash covers exactly what the optimizer hashes');
  assert.match(manifestHash, /^[0-9a-z]+$/);
+});
+test('qwik manifest and bundle graph do not depend on which module finished transforming first', () => {
+ const early = { version: '1', mapping: { s_b: 'q-b.js', s_a: 'q-a.js' }, symbols: { s_b: { hash: 'b' }, s_a: { hash: 'a' } } };
+ const late = { version: '1', mapping: { s_a: 'q-a.js', s_b: 'q-b.js' }, symbols: { s_a: { hash: 'a' }, s_b: { hash: 'b' } } };
+ assert.equal(JSON.stringify(normalizeClientManifest(early)), JSON.stringify(normalizeClientManifest(late)));
+ const graph = { bundles: { 'q-b.js': { size: 1 }, b: {}, a: {} } };
+ sortBundleGraph(graph);
+ assert.deepEqual(Object.entries(graph.bundles), [['a', {}], ['b', {}], ['q-b.js', { size: 1 }]]);
 });
 test('qwik instance ids are stable per preview identity and valid base-36 tokens', () => {
  assert.equal(instanceId('badge', 'default'), instanceId('badge', 'default'));

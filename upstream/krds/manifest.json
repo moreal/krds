@@ -17120,7 +17120,7 @@
         },
         {
           "framework": "qwik",
-          "artifactSha256": "ec9cf642a6eaf52534e9bd2a059fb3e7293cb1e6d462007ed21b0c28c1c38804",
+          "artifactSha256": "957093895fa0a585a4eedfb014536be330eca9ebf628f8311bf3a826196a3075",
           "identity": {
             "package": "@unofficial-krds/qwik",
             "version": "0.1.0",
@@ -17130,8 +17130,8 @@
           "files": [
             {
               "path": "accessible-media/default/index.html",
-              "sha256": "5a4a9dd5fad3e137b0954d476d64cc457737b637c6b9db818277dadddffb7520",
-              "size": 5823,
+              "sha256": "619f8802804889567530e0f14fa20bf8c61ab387b2bdd8ccf52250f0e01f6bcd",
+              "size": 5822,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/accessible-media/default/index.html",
@@ -17140,22 +17140,12 @@
             },
             {
               "path": "accordion/default/index.html",
-              "sha256": "ca5a0d4f2e47b8e12e4bcf6ff693db5754c44221524b178d1f7858a0b1d8d939",
-              "size": 6922,
+              "sha256": "e9232692d1989f33092c9e5de1b19b3c73f33e6b2ec01bd8e47099f12dabbfa0",
+              "size": 6921,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/accordion/default/index.html",
                 "apps/docs/dist/previews/qwik/accordion/default/index.html"
-              ]
-            },
-            {
-              "path": "assets/BvOs59w8-bundle-graph.json",
-              "sha256": "bd75754b4a19f41eac3f9420ecdfc22d6aef1cb9880617ffcf509e42ee54bc27",
-              "size": 15504,
-              "rights": "compiled-code",
-              "destinations": [
-                "apps/docs/public/previews/qwik/assets/BvOs59w8-bundle-graph.json",
-                "apps/docs/dist/previews/qwik/assets/BvOs59w8-bundle-graph.json"
               ]
             },
             {
@@ -17169,9 +17159,19 @@
               ]
             },
             {
+              "path": "assets/mMULMHgI-bundle-graph.json",
+              "sha256": "f9847c0f738f4dffec587ef86f5b2c31c5c4c1be2b5ac9976bcbd17569725e03",
+              "size": 16482,
+              "rights": "compiled-code",
+              "destinations": [
+                "apps/docs/public/previews/qwik/assets/mMULMHgI-bundle-graph.json",
+                "apps/docs/dist/previews/qwik/assets/mMULMHgI-bundle-graph.json"
+              ]
+            },
+            {
               "path": "back-button/default/index.html",
-              "sha256": "287e34a1032b72b6f0730152bc87b151b716d5549725e84ce4b2b064b16f66fc",
-              "size": 5172,
+              "sha256": "b2899b46aab18877273d7f551678b3cda607a60de6562bb0e3790bbe3bcd89e5",
+              "size": 5171,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/back-button/default/index.html",
@@ -17180,8 +17180,8 @@
             },
             {
               "path": "badge/default/index.html",
-              "sha256": "97e9aaac5849f48210b426f2f3d62c7818f66102d610ff6b1cbeb4af955903b1",
-              "size": 4468,
+              "sha256": "520eb9f1df5368417f112a0ccbc8ca1d75060c6d1f0417c6e6b5c27d78102154",
+              "size": 4467,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/badge/default/index.html",
@@ -17190,8 +17190,8 @@
             },
             {
               "path": "bottom-sheet/default/index.html",
-              "sha256": "885feac999ee83318d1f486f104b353559960d98465f6f0fe35e44d5db6182b6",
-              "size": 12560,
+              "sha256": "64d2abd2c91996b3052a24f34f781e360d08a4418628564b979207fd14a8703d",
+              "size": 12559,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/bottom-sheet/default/index.html",
@@ -17200,8 +17200,8 @@
             },
             {
               "path": "breadcrumb/default/index.html",
-              "sha256": "bc85558b1ec3146a2c9c5e92360cd690ed4c278eb17664d73c015413744f1e0a",
-              "size": 5417,
+              "sha256": "f7f35c7f0c79d4e4b8ceb7add3209ca5e039bdc58bfa12a5b57500a15c51e9eb",
+              "size": 5416,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/breadcrumb/default/index.html",
@@ -17210,8 +17210,8 @@
             },
             {
               "path": "breadcrumb/props-current-page/index.html",
-              "sha256": "935cf456d0991ddb775d0bb06d7beb5a5fcdbe50986cffbe15c4675879c1aeff",
-              "size": 5721,
+              "sha256": "9c4c0b18c4c03457b643abfb50f21ab1c3c4d6dcee12f015ef498ccacdfb71bb",
+              "size": 5720,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/breadcrumb/props-current-page/index.html",
@@ -17220,8 +17220,8 @@
             },
             {
               "path": "breadcrumb/props-long-path/index.html",
-              "sha256": "e2124f41b6513f6e850e9f63881bce71247162f83cd896d9982709569cd47789",
-              "size": 6139,
+              "sha256": "06d672e1bf04c052067dd7a49ae0ddabcdd5e2db4b83e8c12894c535c244438d",
+              "size": 6138,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/breadcrumb/props-long-path/index.html",
@@ -17230,8 +17230,8 @@
             },
             {
               "path": "breadcrumb/props-parents/index.html",
-              "sha256": "97e1c0402ad97ef7d08adbd9ed855470e77e2e2b23d603f67f6c856f5f560424",
-              "size": 5284,
+              "sha256": "fa9f11641d91f86d9d5172ae27ad165613a66b05dbd22ab29363ea40831ff629",
+              "size": 5283,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/breadcrumb/props-parents/index.html",
@@ -19470,8 +19470,8 @@
             },
             {
               "path": "button/default/index.html",
-              "sha256": "6bd44aa7f91421875b45131f4c284f7de829666ab2ef71b54e7de04ba84fd219",
-              "size": 4858,
+              "sha256": "c064a09615843df1fcc6a66a83c4a58be7038f20939a2fe05f65600aa69c2ae6",
+              "size": 4857,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/button/default/index.html",
@@ -19480,8 +19480,8 @@
             },
             {
               "path": "button/props-disabled/index.html",
-              "sha256": "2ce90e744a3aefa645fd2052c28d92370c8ed7d2958bc03692e15c23982b9c94",
-              "size": 4497,
+              "sha256": "d7d8f51c73476049ce5e100d6d71858e28b81d9bb7e9202b264c08a56ba02da1",
+              "size": 4496,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/button/props-disabled/index.html",
@@ -19490,8 +19490,8 @@
             },
             {
               "path": "button/props-size/index.html",
-              "sha256": "b47b2cb6d75d2b0d53d584edf1b7f272c3e743afe56a0e0dfedf1e3b26a90093",
-              "size": 4481,
+              "sha256": "66c087cc9ceceec562b9d17a4a01ac810c88a56615fc521c1ae019210cf7b828",
+              "size": 4480,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/button/props-size/index.html",
@@ -19500,8 +19500,8 @@
             },
             {
               "path": "button/props-submit/index.html",
-              "sha256": "c35d5b1df720106593c074a667fd4fffb898eb353d6a3269f1a8433ee0e18b61",
-              "size": 4484,
+              "sha256": "e6d83edf959fe52837484f02c93738c66a303f2421c4cdd316a46b1967dc5604",
+              "size": 4483,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/button/props-submit/index.html",
@@ -19510,8 +19510,8 @@
             },
             {
               "path": "button/props-variant/index.html",
-              "sha256": "0e5a6d373207a99e693daed5440eb3a9a50a365825d3bb235da8e6682739c7ac",
-              "size": 4485,
+              "sha256": "34fc9d1649bbd47cfef31f1d3478c24fefb111dd5d41f0b938a7553e94577fd7",
+              "size": 4484,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/button/props-variant/index.html",
@@ -19520,8 +19520,8 @@
             },
             {
               "path": "button/secondary/index.html",
-              "sha256": "ff97de30b5b8e3f179db1b9e86d8ac4f9dd0062cdf24938fa4e93d74b4648ab0",
-              "size": 4762,
+              "sha256": "ab1df325006874cd2d648bf12bb9b4e757a5d3efaec18aad369500ec8a815975",
+              "size": 4761,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/button/secondary/index.html",
@@ -19530,8 +19530,8 @@
             },
             {
               "path": "calendar/default/index.html",
-              "sha256": "bb0b37f9d89b941d96142470a436cdaab3b331cde0bfb1aa30f1673d65a387e4",
-              "size": 31745,
+              "sha256": "839d4ec5b29258d10207d2c911225cee9b875a97327c42f1dca6cc050c4e6c64",
+              "size": 31744,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/calendar/default/index.html",
@@ -19540,8 +19540,8 @@
             },
             {
               "path": "carousel/default/index.html",
-              "sha256": "7926aa7e1b40a138492c434bcfeb2c7bdae82ba39f3b6607dd98da638eb9bdeb",
-              "size": 10280,
+              "sha256": "a3e75c5ff38ea5a0755dbf5829a22ff4e7ef4a0a5d8019acca3dca016187778b",
+              "size": 10279,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/carousel/default/index.html",
@@ -19550,8 +19550,8 @@
             },
             {
               "path": "checkbox/default/index.html",
-              "sha256": "f532fea1811314c330fcdd6eb403ff699f53d68f5452680d303cabe9d34917da",
-              "size": 9632,
+              "sha256": "cdebfc71af8c0714300d236d128d9926aa09368b9d0d5c4f8d7d31cb78a44dba",
+              "size": 9631,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/checkbox/default/index.html",
@@ -19560,8 +19560,8 @@
             },
             {
               "path": "checkbox/props-basic/index.html",
-              "sha256": "3fb7baed4dd89293abe56e846a71cb949c9ad1006f57d30390f5d864a7458f04",
-              "size": 8511,
+              "sha256": "5df2d2b7801611e83490cbed6378957559bb7526fdf3eb4dfcb000a6aed9ef03",
+              "size": 8510,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/checkbox/props-basic/index.html",
@@ -19570,8 +19570,8 @@
             },
             {
               "path": "checkbox/props-chip/index.html",
-              "sha256": "396593df3eda7302eabace83d848bf77e1623365495e453ea580cb9a6034e8ac",
-              "size": 8487,
+              "sha256": "d5d46b500bd5676616df741713d63000f63cb59cefe98b3ca1856480bedde680",
+              "size": 8486,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/checkbox/props-chip/index.html",
@@ -19580,8 +19580,8 @@
             },
             {
               "path": "checkbox/props-error/index.html",
-              "sha256": "4aa31e7c16607c4fe090647bb9a06af6052ded598b3489110cfd53e1ea43285e",
-              "size": 8682,
+              "sha256": "cd6976a4bcfdb3a05f774710884ccd24dc7b4b9fc1ec40d19a584a40339a30c0",
+              "size": 8681,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/checkbox/props-error/index.html",
@@ -19590,8 +19590,8 @@
             },
             {
               "path": "checkbox/props-indeterminate/index.html",
-              "sha256": "1af3615239a4c27f93833333c1f4946cd7540b84ab30639adc4498b5fcc21f97",
-              "size": 8460,
+              "sha256": "7cfecb97b8910bbe5ab85200b88678e4bc8647ce9ac69e7203451bd80d52407b",
+              "size": 8459,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/checkbox/props-indeterminate/index.html",
@@ -19600,8 +19600,8 @@
             },
             {
               "path": "coach-mark/default/index.html",
-              "sha256": "8c9c88017bfe5d63da0a950b68fb6ad79d2eb2fc4c57e668115ecc239a387716",
-              "size": 9035,
+              "sha256": "6273397ae076202c50aa3f55ff2ce66d2c883b437a42adcb969717c14a7f8d10",
+              "size": 9034,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/coach-mark/default/index.html",
@@ -19610,8 +19610,8 @@
             },
             {
               "path": "contextual-help/default/index.html",
-              "sha256": "4e94f96955635c2aeb48671bd1b98a7c2d1556aeb090065576d138bcdd78b6fe",
-              "size": 5904,
+              "sha256": "68ab624cbf3bf433b66fa562465b635a2035ddd5a6fe736b99d080dd32263e4e",
+              "size": 5903,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/contextual-help/default/index.html",
@@ -19620,8 +19620,8 @@
             },
             {
               "path": "critical-alert/default/index.html",
-              "sha256": "822731957b4a91f4034d90585a4f9b124eb5dbe097cdff9de5aa56646537a10b",
-              "size": 4858,
+              "sha256": "86524f3dfa2cb47c37b64d59c28a4a3cfb021ca7979f1b5de2690bfc0d5fdb4f",
+              "size": 4857,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/critical-alert/default/index.html",
@@ -19630,8 +19630,8 @@
             },
             {
               "path": "date-input/default/index.html",
-              "sha256": "e81f6d5db260350c9d1d829b7d07fab8855c43ed056cf891eb743fc4ddc5ecf7",
-              "size": 10036,
+              "sha256": "68f540abb7928ba6041d51a9682ba100eabaf105e4804ab97a4fadee7409df39",
+              "size": 10035,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/date-input/default/index.html",
@@ -19640,8 +19640,8 @@
             },
             {
               "path": "disclosure/default/index.html",
-              "sha256": "249b31e571aa2a91092a4b1defb32e9c22ac52c285d6407844d973add8defa0e",
-              "size": 5945,
+              "sha256": "12f0569f01b39416a784261ffbbc8208593a614b37be931858e96b5985038def",
+              "size": 5944,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/disclosure/default/index.html",
@@ -19650,8 +19650,8 @@
             },
             {
               "path": "fab/default/index.html",
-              "sha256": "9a3d6c979c4a11544469286aaa542d0902e1ba2a1ab29af61e9a5ea0588e4550",
-              "size": 5988,
+              "sha256": "d6985527c5e4c5fd0e4b0584b1b357e54834a9255a07a8def75132643a804b8e",
+              "size": 5987,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/fab/default/index.html",
@@ -19660,8 +19660,8 @@
             },
             {
               "path": "favicon/default/index.html",
-              "sha256": "16961341e48fd5e7fb06531ba7d3f9655861a4263d454bf6c6d18a7facc52c14",
-              "size": 4800,
+              "sha256": "bfeea55a19a233cc98354ef19bed6adeec51abbc5c2e25af776fa706c9a78ff8",
+              "size": 4799,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/favicon/default/index.html",
@@ -19670,8 +19670,8 @@
             },
             {
               "path": "file-upload/default/index.html",
-              "sha256": "b846d2091a3f4592e22d2df2e71e75952eea5b6f7b3ebde6a9d6f0e827bbd69f",
-              "size": 8411,
+              "sha256": "1263295d4c085a9b42ac36be18d39202e51c8633aa687d3d6b6bff6dba966f12",
+              "size": 8410,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/file-upload/default/index.html",
@@ -19680,8 +19680,8 @@
             },
             {
               "path": "footer/default/index.html",
-              "sha256": "37b89d6c992ea3599161d10a7b29d3e485f80c8f5d8d7aeb82194381b512b7ce",
-              "size": 7006,
+              "sha256": "17c491833cc01858dd90b7078df7e56325e44f5a3b3f1301c4bda9457104f91c",
+              "size": 7005,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/footer/default/index.html",
@@ -19690,8 +19690,8 @@
             },
             {
               "path": "header/default/index.html",
-              "sha256": "26931223d9938379662c28ca4dc4d68621190b39e26e9726509b70f43a9ef18e",
-              "size": 15140,
+              "sha256": "e70c2083f3ef2344f209b0f986b4cc1fde7553e63a7907cc65d8e12b38f31506",
+              "size": 15139,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/header/default/index.html",
@@ -19700,8 +19700,8 @@
             },
             {
               "path": "help-panel/default/index.html",
-              "sha256": "9c9184f5bcbe10bcda1a4078c7f05756600224d02ebfa2e66122e958525859f5",
-              "size": 8498,
+              "sha256": "4bcfbeb86718a538f1a122ff6a9669691ec2d4d1beb9c796cdbffa54a88e56e8",
+              "size": 8497,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/help-panel/default/index.html",
@@ -19710,8 +19710,8 @@
             },
             {
               "path": "identifier/default/index.html",
-              "sha256": "be3e3f6c51b34c5b2244aadc5e1211ba9a0b802b4209f8c606df5c4c904cc6d0",
-              "size": 8000,
+              "sha256": "9f5e9b5c73a7cb6b6fa3353b5b4e4a76f68b91077bc4fcdd138e674f076402e3",
+              "size": 7999,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/identifier/default/index.html",
@@ -19720,8 +19720,8 @@
             },
             {
               "path": "image/default/index.html",
-              "sha256": "fc0a2107f240b1567e77f5db0f8a4476e98f13cfeb854e1821c6915363f1bfd6",
-              "size": 6050,
+              "sha256": "a7a461c5b690908d846e338797fa126d3f292f1a7d4dd5343f2ea0cdb166fda0",
+              "size": 6049,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/image/default/index.html",
@@ -19730,8 +19730,8 @@
             },
             {
               "path": "in-page-navigation/default/index.html",
-              "sha256": "9a9f841a7526460c7d9434533fe613801f06e8a871acb6aa6d6ab8893366baff",
-              "size": 7626,
+              "sha256": "2e50394b5c6d6e3431f5d71d3a1a98145ed0482d877fa683d3ce64e30653deb3",
+              "size": 7625,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/in-page-navigation/default/index.html",
@@ -19740,8 +19740,8 @@
             },
             {
               "path": "language-switcher/default/index.html",
-              "sha256": "aa4152fa02a6a66b6e61ab59a308d303b2d9604262b8d41e67f66dfb761ba0bc",
-              "size": 6285,
+              "sha256": "ae6df86dc981c2960441326d2a6f6d8ddfa2eb78b55260a9741c33f906840b60",
+              "size": 6284,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/language-switcher/default/index.html",
@@ -19750,8 +19750,8 @@
             },
             {
               "path": "link/default/index.html",
-              "sha256": "6c1f66fce3e5a531565ffa4d5bb93a80b163827c3c5338a1671c20fe58533070",
-              "size": 4483,
+              "sha256": "4bf7561993d8b364af9786ae4be71c93659f6965e971ec9fd24c4c7b436297a1",
+              "size": 4482,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/link/default/index.html",
@@ -19815,8 +19815,8 @@
             },
             {
               "path": "main-menu/default/index.html",
-              "sha256": "9c4cdf9ef023e60230e471c1387e84cd28e1ef7612bfe287bf28fc05f3ac91cd",
-              "size": 9696,
+              "sha256": "1cbc8dcf84ffc5293aa191cf0f7cb405f8e5a1de4f44e145d675ad7e1f108e07",
+              "size": 9695,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/main-menu/default/index.html",
@@ -19825,8 +19825,8 @@
             },
             {
               "path": "masthead/default/index.html",
-              "sha256": "266835122fdea3d0d261fe9f0839ade3ff29411d111e29c293ee33ff2c3a5d74",
-              "size": 6355,
+              "sha256": "dce14fa65c03e18b528902efb21296444cffdb828a90d75e5193a30b8b6ed025",
+              "size": 6354,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/masthead/default/index.html",
@@ -19835,8 +19835,8 @@
             },
             {
               "path": "modal/default/index.html",
-              "sha256": "92c534bf18b303d86bfbb4ddec6fa0d7a632c7b9ca15d80fe2dc4058ea29ef0f",
-              "size": 7403,
+              "sha256": "dbc7cf13b0ebf6767a1f11fe9f25e2724b247944b56cf332d574e40f85508064",
+              "size": 7402,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/modal/default/index.html",
@@ -19845,8 +19845,8 @@
             },
             {
               "path": "native-select/default/index.html",
-              "sha256": "c3b4d28ce9bad628a6f797a2bcb70c58cd405aeb8e8dd4892c58056b243812dd",
-              "size": 6777,
+              "sha256": "8d59d7b36e3cc7b31e853d53f6dada447421df72642bcd6daf6c77fdd5e6132d",
+              "size": 6776,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/native-select/default/index.html",
@@ -19855,8 +19855,8 @@
             },
             {
               "path": "native-select/props-default/index.html",
-              "sha256": "53e26f9aa2ee16a134489dd0b7b18de8a22df76e0c62c32d9e9bc24da4b8a0e6",
-              "size": 5756,
+              "sha256": "2e702a1d4b2dd86a0333a69e717fefa824ecb7a818250c289329130f177e75b3",
+              "size": 5755,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/native-select/props-default/index.html",
@@ -19865,8 +19865,8 @@
             },
             {
               "path": "native-select/props-disabled-option/index.html",
-              "sha256": "3592a25420290b9dd47ac14a9a5bd5ca7859648b303986de8aaec0568b2ac064",
-              "size": 5769,
+              "sha256": "47be07bf13ef92df1c6dbf398241c952907b75c3059436d92e1910eb75ed97b2",
+              "size": 5768,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/native-select/props-disabled-option/index.html",
@@ -19875,8 +19875,8 @@
             },
             {
               "path": "native-select/props-options/index.html",
-              "sha256": "a0bd382c6529bb391473017345e7b5bd909d39b12fcc851681b639955fa525a0",
-              "size": 5737,
+              "sha256": "eaf97a1cf7fccc78e57a4b50c258cdfdb5081c3cb4cfd65dbf389e46319a2672",
+              "size": 5736,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/native-select/props-options/index.html",
@@ -19885,8 +19885,8 @@
             },
             {
               "path": "native-select/props-placeholder/index.html",
-              "sha256": "f91c4d4004e0e7495cae737c196f03d647c17791dc77a3ade0c0c2bb5d603271",
-              "size": 5875,
+              "sha256": "87efa1b02d5107ea73b0fddb4f129bb7fcb7b89a818d5770d96b4ff18eed4d95",
+              "size": 5874,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/native-select/props-placeholder/index.html",
@@ -19895,8 +19895,8 @@
             },
             {
               "path": "pagination/default/index.html",
-              "sha256": "9c6bab5283fc46a77d368323913b80c77f23b60767c29ec63e5f2dad5cdaff5e",
-              "size": 18341,
+              "sha256": "ac40882f24cb11d6b3fc704fe2900afd94c0be91e4afc7b3396a55abbac8bbd1",
+              "size": 18340,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/pagination/default/index.html",
@@ -19905,8 +19905,8 @@
             },
             {
               "path": "q-manifest.json",
-              "sha256": "02954a9efcf789edcf7edc7060468a9c03209a184777e2e18af55cc0518d8eb2",
-              "size": 273421,
+              "sha256": "d8d3f3c1458f9d9edfbe7c762eae545326f9aa1406a1b1d5c7c6976b854681b4",
+              "size": 273420,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/q-manifest.json",
@@ -19915,8 +19915,8 @@
             },
             {
               "path": "quantity-toggle/default/index.html",
-              "sha256": "b6212ee194997b15d6139d117aac1379da0af6826792302c2695bbf8ac4795e6",
-              "size": 7613,
+              "sha256": "f3c79cb48776f081844cd2eb572a35c810ad6b8d289ab551739db87ac182afd9",
+              "size": 7612,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/quantity-toggle/default/index.html",
@@ -19925,8 +19925,8 @@
             },
             {
               "path": "radio-group/default/index.html",
-              "sha256": "219eca076e4c7103c3fdf224cc477fcbcdd494856f53c63702d284dbe109a837",
-              "size": 8412,
+              "sha256": "15d6cb93540bd45a0dbbe52be35d5aff18870e334050f79447170ce3544715fd",
+              "size": 8411,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/radio-group/default/index.html",
@@ -19935,8 +19935,8 @@
             },
             {
               "path": "radio-group/props-chip/index.html",
-              "sha256": "49dfbfd838c4024d452a2460eebe020214222c5d20fcc278ab98e7ab50f071a2",
-              "size": 6523,
+              "sha256": "1b260b7d70d71c0c35b1abfdab6a7ea96170585e2d347e5ecd853714eda6c08b",
+              "size": 6522,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/radio-group/props-chip/index.html",
@@ -19945,8 +19945,8 @@
             },
             {
               "path": "radio-group/props-default/index.html",
-              "sha256": "15df83782808f8bc708beb1898cf280e537c23a86a7f806eda6d6c88cad80ea9",
-              "size": 6634,
+              "sha256": "bb53e913316a7ef6c09bbe4ff39478c160dc8634b5ba52a1487a91e7c015ce66",
+              "size": 6633,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/radio-group/props-default/index.html",
@@ -19955,8 +19955,8 @@
             },
             {
               "path": "radio-group/props-disabled-option/index.html",
-              "sha256": "c4ff25e5848458966e8c5a104fdf6f1a39209d106fd9639fbe292654efe17eb8",
-              "size": 6659,
+              "sha256": "c898e96a8c639acc68aff15fa55b85dbae7e6e97e673ee221596e9d92120ee30",
+              "size": 6658,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/radio-group/props-disabled-option/index.html",
@@ -19965,8 +19965,8 @@
             },
             {
               "path": "radio-group/props-error/index.html",
-              "sha256": "281bf5061f710a5f70092ef26eefa7affca1acc258aac32e31e38873e6a5bba1",
-              "size": 6793,
+              "sha256": "4bc9813125cc5c3dbd429b66e8278787d5cc19cc1a1006bdf5f092a5c05444cc",
+              "size": 6792,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/radio-group/props-error/index.html",
@@ -19975,8 +19975,8 @@
             },
             {
               "path": "radio-group/props-options/index.html",
-              "sha256": "da54eabae4823997e272789933d107449cf215f8782b8e7d64094b263492bbd3",
-              "size": 6618,
+              "sha256": "b70f55e4410ed8c78f2a3b2abec9ae2f851f459ba5fb2bbb0ac6f6d054087ec7",
+              "size": 6617,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/radio-group/props-options/index.html",
@@ -19985,8 +19985,8 @@
             },
             {
               "path": "range-slider/default/index.html",
-              "sha256": "07d04e27d62c310875a1c710f9333facaf7ff1bfff3262bb60ff266fc723911b",
-              "size": 10208,
+              "sha256": "aff51b24edd7cde8b9c2c6721a7f100cc53fae46bfb074c94ebf608cacca0e20",
+              "size": 10207,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/range-slider/default/index.html",
@@ -19995,8 +19995,8 @@
             },
             {
               "path": "resize/default/index.html",
-              "sha256": "83d728033732fa24ab8684522938f16366d9dd257b5989cc820dff4303e5e18c",
-              "size": 8941,
+              "sha256": "3cf89ada31c3e5f94ecffe229ead5b175a89a8facfe8fd3d6b80b339283208cf",
+              "size": 8940,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/resize/default/index.html",
@@ -20005,8 +20005,8 @@
             },
             {
               "path": "side-navigation/default/index.html",
-              "sha256": "5f0c0efb312915f10dd16bca2f27f1034e5d21cb8cce889918cceb81c4f9471b",
-              "size": 9984,
+              "sha256": "5bc9e8e8e77b060c2024e84460d54bd348aac89254f5b88afffc030359fe4933",
+              "size": 9983,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/side-navigation/default/index.html",
@@ -20015,8 +20015,8 @@
             },
             {
               "path": "skip-link/default/index.html",
-              "sha256": "d7add22a2decba447537690ce085292ff38f90c84c59c68aedbbc9491fb08374",
-              "size": 6291,
+              "sha256": "3779b556aa81313e269dd0f945c816093387b4cfda91fcb5f317d89bbda561eb",
+              "size": 6290,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/skip-link/default/index.html",
@@ -20025,8 +20025,8 @@
             },
             {
               "path": "snackbar/default/index.html",
-              "sha256": "dceb10b60738424bc6e3c42d0120690e6cdebd9aa99f11566de0ff83dcceb3a6",
-              "size": 7483,
+              "sha256": "b5b912b8cc5c33210ccdea7c1e491eeab7ae865da2798ad650ec560a2bf32948",
+              "size": 7482,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/snackbar/default/index.html",
@@ -20035,8 +20035,8 @@
             },
             {
               "path": "spinner/default/index.html",
-              "sha256": "a713456f37bac6ce0ad6d10394b2e1d1a899c9490a929deb85cfb86a4dbc3966",
-              "size": 6304,
+              "sha256": "5065eae8916cb028cb1f00a6a10db2860be2ac43e3060c25f6c7634fd54f6690",
+              "size": 6303,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/spinner/default/index.html",
@@ -20045,8 +20045,8 @@
             },
             {
               "path": "step-indicator/default/index.html",
-              "sha256": "ae86a8cf3a14f5f0e7b5e7aa72ee369c023b4100d2f4abe18a93f19ca1bfc419",
-              "size": 5816,
+              "sha256": "10dd7801de1fb512f30ff6bb49b2fae0ef6b350b2b38bdb086243e2a4abedf8e",
+              "size": 5815,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/step-indicator/default/index.html",
@@ -20055,8 +20055,8 @@
             },
             {
               "path": "structured-list/default/index.html",
-              "sha256": "4ca99d8c39c4c940f8fe200c3e5349be01cabfd78961899751b03f33ac952226",
-              "size": 6136,
+              "sha256": "9bd9173816cdd3f3de4acc84e3454732a60fad225cb31f051e63e4f8c2a4fea3",
+              "size": 6135,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/structured-list/default/index.html",
@@ -20065,8 +20065,8 @@
             },
             {
               "path": "switch/default/index.html",
-              "sha256": "f589e4afc6022183a702432aed93657c8c3a187faf6b153fde38ac390eb1801b",
-              "size": 9673,
+              "sha256": "b08af678d071b7ff9704d9a52b1949fb6d548b229235ab72d5ce6fd3c511eb35",
+              "size": 9672,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/switch/default/index.html",
@@ -20075,8 +20075,8 @@
             },
             {
               "path": "switch/props-default/index.html",
-              "sha256": "9591a546f235787c86c6668f416bb5e6e97ff42c77e216c88ba8d6881f3b9ca5",
-              "size": 8534,
+              "sha256": "3536fb287cb211d58259296e75d1190b8a444d41cc09886dc9f19167db66643a",
+              "size": 8533,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/switch/props-default/index.html",
@@ -20085,8 +20085,8 @@
             },
             {
               "path": "switch/props-disabled/index.html",
-              "sha256": "57b6f9caceb49d0b13e42632e1e762c5812f6ea2914272683498d7466b12ced0",
-              "size": 8553,
+              "sha256": "5558f01efe4de2efbd423512b8517a45523de67ec5b70dff8271ad9d4420c222",
+              "size": 8552,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/switch/props-disabled/index.html",
@@ -20095,8 +20095,8 @@
             },
             {
               "path": "switch/props-help/index.html",
-              "sha256": "5f6acc9a4e878e4da5c954df4cae8484a2b7b4cd520dfed7d6978401bb36509b",
-              "size": 8659,
+              "sha256": "be54d1ecb918537c2899094689d1e512297b7f0808937034969efa6684ee721a",
+              "size": 8658,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/switch/props-help/index.html",
@@ -20105,8 +20105,8 @@
             },
             {
               "path": "switch/props-size/index.html",
-              "sha256": "195870433776eebfa7c254847cc67f680b86b51e63dccf56cf1df96a37a9abd8",
-              "size": 8524,
+              "sha256": "92331342c425df7b067e7335f79e8d794499c6e2cf770e76356e395fa4751b2a",
+              "size": 8523,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/switch/props-size/index.html",
@@ -20115,8 +20115,8 @@
             },
             {
               "path": "tab-bar/default/index.html",
-              "sha256": "168876e6ffcd765ee89c2e51a65ba0710a172521935ae78ceb0b029e0faf480b",
-              "size": 6473,
+              "sha256": "c08ddcb8fb701d4d04cccbd614d43a6d1391cbd9e133b58dba83015ee1a6785d",
+              "size": 6472,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/tab-bar/default/index.html",
@@ -20125,8 +20125,8 @@
             },
             {
               "path": "table/default/index.html",
-              "sha256": "2eba566ecb00f47ea8f638033cf91a1dcfc46652bec45735461af52bdfc78725",
-              "size": 7045,
+              "sha256": "de0af35edb474cbcbe9cc3690295a9d683bcb1d6179047958673fd34bd3c88aa",
+              "size": 7044,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/table/default/index.html",
@@ -20135,8 +20135,8 @@
             },
             {
               "path": "table/props-columns/index.html",
-              "sha256": "6618365a533a41127d165486b595c15e58f2dff7d1961a06da3741a1936caab8",
-              "size": 7607,
+              "sha256": "b64c407cf6460547be00e7e62cb3850ef7a3b37512149c6e1b29343d211a0311",
+              "size": 7606,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/table/props-columns/index.html",
@@ -20145,8 +20145,8 @@
             },
             {
               "path": "table/props-empty-cell/index.html",
-              "sha256": "8d5627006d75428ec42e961bc56cde941173937ad10a278e25c7aa08875d7d85",
-              "size": 7797,
+              "sha256": "c8a2c7dddd103ce5d7dbddc47623c4dc3a5f8715f7510cca233727a6ad7b5303",
+              "size": 7796,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/table/props-empty-cell/index.html",
@@ -20155,8 +20155,8 @@
             },
             {
               "path": "table/props-row-header/index.html",
-              "sha256": "1c381c39b324e79a8f3434aa4b0ddd4b91862a883f4741e1fa1224a45f0c4ab6",
-              "size": 7818,
+              "sha256": "156d1bb2f44e9a05384c996ce3ef3a286fd2803ff6c305702d1aebe8674b6214",
+              "size": 7817,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/table/props-row-header/index.html",
@@ -20165,8 +20165,8 @@
             },
             {
               "path": "tabs/default/index.html",
-              "sha256": "fde7e14114b081cfb5f7636630a5af8cc8b8564c32c42ca4640193124108270f",
-              "size": 9122,
+              "sha256": "9f0667a7a49f22088975499662abec9d969008e814cc9a851b32800cad93f240",
+              "size": 9121,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/tabs/default/index.html",
@@ -20175,8 +20175,8 @@
             },
             {
               "path": "tabs/props-disabled-tab/index.html",
-              "sha256": "deee12d5a563d4a1bae4c13a570f0028db4f0553c0d20ca84ff87a0f8429b367",
-              "size": 10291,
+              "sha256": "0df1f00ba8eafe1892e5a61ea263e5999ab638c1165e27e2590d2c8f98bd5759",
+              "size": 10290,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/tabs/props-disabled-tab/index.html",
@@ -20185,8 +20185,8 @@
             },
             {
               "path": "tabs/props-first/index.html",
-              "sha256": "7aa40f6f36524c1537d766c8578bacad7b78be20c77245d6e9a80f311f39a1d9",
-              "size": 10270,
+              "sha256": "3e2f5ebfd665ff6eb4ac624363fcc3afde67348902ab8550d6bf2743f10bef59",
+              "size": 10269,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/tabs/props-first/index.html",
@@ -20195,8 +20195,8 @@
             },
             {
               "path": "tabs/props-items/index.html",
-              "sha256": "419d9a4badb667c0fceaf7a61171620de013367a0ffa623a75b82d52ad426b82",
-              "size": 10251,
+              "sha256": "6c7b82a0496fc215b78804279ea2a0323745e71917547fd56d096571d5cb646b",
+              "size": 10250,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/tabs/props-items/index.html",
@@ -20205,8 +20205,8 @@
             },
             {
               "path": "tag/default/index.html",
-              "sha256": "72e146590d447ad4f7355a47059ad3cbaf586b8aa9ac1a7cf7cf129c7bb58742",
-              "size": 6907,
+              "sha256": "b156fc4425743103cf242e60f6349267d848190e389e3f5f554ab65638382d6f",
+              "size": 6906,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/tag/default/index.html",
@@ -20215,8 +20215,8 @@
             },
             {
               "path": "text-input/default/index.html",
-              "sha256": "682c82a44449917529034161adaecc62f01d94dcf75f96727e332ee6db470d72",
-              "size": 10682,
+              "sha256": "bfa3557a6493a9a3a7bce2b116d3370c19d71bb90c46cb3a26f048494e18c30b",
+              "size": 10681,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/text-input/default/index.html",
@@ -20225,8 +20225,8 @@
             },
             {
               "path": "text-input/props-error/index.html",
-              "sha256": "3cce60507a146b3ca7bb8e48f9881ab9bd3f9e555bb59e2db25e4ccb0efae9a1",
-              "size": 9060,
+              "sha256": "9ca71656c5428eac5cc3e77b24863f4234ddab94766c3550220e92f0e5157999",
+              "size": 9059,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/text-input/props-error/index.html",
@@ -20235,8 +20235,8 @@
             },
             {
               "path": "text-input/props-help/index.html",
-              "sha256": "2a0077b09fe9132522f250aa2910ec0ae24edb81d9d664c8c06879d5ae86c774",
-              "size": 9014,
+              "sha256": "1eb752b7d2b181ff848ab25fc9f32925f65bd7d1bc45fde0d1e8c70cf622824a",
+              "size": 9013,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/text-input/props-help/index.html",
@@ -20245,8 +20245,8 @@
             },
             {
               "path": "text-input/props-keyboard/index.html",
-              "sha256": "dfcb56c795859582f34e76a719822d4d41c02eefe87ef33f97da84967f470a5f",
-              "size": 8925,
+              "sha256": "cc17aeea888f7b81ace62603ee13b7f6ab121b164702c90be33ccf9b33198104",
+              "size": 8924,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/text-input/props-keyboard/index.html",
@@ -20255,8 +20255,8 @@
             },
             {
               "path": "text-input/props-locked/index.html",
-              "sha256": "d07f934dfb8f5f18ba3763e291d4e186ce0ddf8eb5e625d668b3692cceaf24ba",
-              "size": 8870,
+              "sha256": "fef16f8cc62df161d5844f1c27a17c13443bd2b043015992d27a05952cefc413",
+              "size": 8869,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/text-input/props-locked/index.html",
@@ -20265,8 +20265,8 @@
             },
             {
               "path": "text-input/props-size/index.html",
-              "sha256": "884d44f9870bd2de024f92a3004de7fe76ab61e3309c1abb75c0ff9505a1f234",
-              "size": 8827,
+              "sha256": "f2f3e075ae068222546ad4a428547f250f2d8a67ce261ef180985f4a6b1269f7",
+              "size": 8826,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/text-input/props-size/index.html",
@@ -20275,8 +20275,8 @@
             },
             {
               "path": "text-list/default/index.html",
-              "sha256": "2e99d1e06a2fa83ff946296e056f8fc847e41414b1a021e49ea375b27014c97b",
-              "size": 4810,
+              "sha256": "9583c9e11fc6c8d2a0926045a32278de1021aea8dcd714f4e8661e7f918efa79",
+              "size": 4809,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/text-list/default/index.html",
@@ -20285,8 +20285,8 @@
             },
             {
               "path": "textarea/default/index.html",
-              "sha256": "619099b380b3e02a4d9416481e5c2e62fddc737eb5ac5f557e4f9ef838448cf9",
-              "size": 10093,
+              "sha256": "d0e56cea120f5d170a574356e744bd7315479145faaa1e2b974dea5df3bd22e5",
+              "size": 10092,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/textarea/default/index.html",
@@ -20295,8 +20295,8 @@
             },
             {
               "path": "textarea/props-count/index.html",
-              "sha256": "a7612cb7da9907e609dd4bc5a7d38310cdbaeedd26d1a98bf6065362ab9b4479",
-              "size": 9092,
+              "sha256": "f5b7fb011c9ee8dd120db55d300c95a2646d0b44c3b942ac8994b223cfaa8b9a",
+              "size": 9091,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/textarea/props-count/index.html",
@@ -20305,8 +20305,8 @@
             },
             {
               "path": "textarea/props-error/index.html",
-              "sha256": "1940afd13afc0baf92926fd7579449c42a70ee8d4d6ae54a957adf3b693b3323",
-              "size": 9144,
+              "sha256": "51922bd04153487bcf609cd1f40eba6715411e052205d60c6585aa57c48fee37",
+              "size": 9143,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/textarea/props-error/index.html",
@@ -20315,8 +20315,8 @@
             },
             {
               "path": "textarea/props-rows/index.html",
-              "sha256": "7984e0e59d5acea715fc07a07788a091e2fe5b7afba9c1adb2801990c5ec8979",
-              "size": 8942,
+              "sha256": "e1323c5f47bd700f7312f582e93d3586f26efc59bfe8a724ce6a577e361de9fe",
+              "size": 8941,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/textarea/props-rows/index.html",
@@ -20325,8 +20325,8 @@
             },
             {
               "path": "toast/default/index.html",
-              "sha256": "8b3b8cfa186bc3c574edce89b81a70ddd4fbae53fda255def66aa7c0a67dcb5e",
-              "size": 5616,
+              "sha256": "34b009514c723a1121d45ee45a111c8b1bf7ad6d8df8ee453b00892a0480946b",
+              "size": 5615,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/toast/default/index.html",
@@ -20335,8 +20335,8 @@
             },
             {
               "path": "tooltip/default/index.html",
-              "sha256": "08c63222341f5f5a8aed1709b852f3078cef41537446b5468f50dad1bfe4ea33",
-              "size": 6538,
+              "sha256": "8119d3c8fa286cc57e68e82d33b4b7ee2a05169ef9d91a81f16d0f613366f6c9",
+              "size": 6537,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/tooltip/default/index.html",
@@ -20345,8 +20345,8 @@
             },
             {
               "path": "tts/default/index.html",
-              "sha256": "e11ccec645aa81849b9d34feabb47cc678d9ca1f05ca7a0acbbf200db009f00f",
-              "size": 5504,
+              "sha256": "a117c08740d45b8fa3c53b86de8a41742753ba735b8c64f143e23b186cf5b5f4",
+              "size": 5503,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/tts/default/index.html",
@@ -20355,8 +20355,8 @@
             },
             {
               "path": "tutorial-panel/default/index.html",
-              "sha256": "f1d3ce420221fcc16fbf24cc4d3a5ecdf4db3cd19d30a771117c3c387bd65070",
-              "size": 14130,
+              "sha256": "185911998eb6dae00b5a5eddb01cdb250fd62a66574793c6cd885905507760d9",
+              "size": 14129,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/tutorial-panel/default/index.html",
@@ -20365,8 +20365,8 @@
             },
             {
               "path": "visually-hidden/default/index.html",
-              "sha256": "460e9986986b80937b6f4a807d185af13ae70f858fcb4e640f19a1668a44802d",
-              "size": 4950,
+              "sha256": "83eb72e4d41de14b77c687b9baee3fb662fafe4ece860eb4d79cf3b856c16abc",
+              "size": 4949,
               "rights": "compiled-code",
               "destinations": [
                 "apps/docs/public/previews/qwik/visually-hidden/default/index.html",
