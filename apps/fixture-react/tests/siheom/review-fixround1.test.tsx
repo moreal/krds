@@ -177,8 +177,8 @@ test('Catalog configuration evidence comes from the actual native Badge error bo
  render(<CatalogExample componentId="badge" initialState={{label:'실제 배지',tone:'information'}} host={{testConfiguration:{tone:'unsupported-local-tone'}}}/>);expect(document.querySelector('[data-krds-host="configuration-error"]')).toHaveTextContent('TypeError');
 });
 
-test('Masthead false never emits the official sentence even with legacy specimen data',()=>{
- const legacy={governmentService:false,specimen:true};render(<K.Masthead {...legacy}/>);expect(screen.queryByText('이 누리집은 대한민국 공식 전자정부 누리집입니다.')).toBeNull();
+test('A page that is not a government service never emits the official sentence',()=>{
+ render(<K.PageFrame governmentService={false} header={{home:{href:'/local/home',label:'홈',logo:{src:'/local-assets/service-logo.svg',alt:'예제'}},utilityItems:[],mainNavigation:[]}}>본문</K.PageFrame>);expect(screen.queryByText('이 누리집은 대한민국 공식 전자정부 누리집입니다.')).toBeNull();
 });
 
 test('F3 focused child Tooltip consumes Escape before its containing public Modal',async()=>{

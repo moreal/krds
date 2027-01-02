@@ -28,7 +28,7 @@ export function catalogRanges(bytes, symbol) {
   const text = bytes.toString();
   const main = declaration(bytes, text, re(symbol), symbol);
   const ranges = [main];
-  for (const helper of ['FormExample', 'tutorialTargets', `${symbol.replace(/Example$/, '')}ExampleProps`, `${symbol.replace(/Example$/, '')}FailureProps`]) {
+  for (const helper of ['FormExample', 'tutorialTargets', 'serviceHeader', 'serviceFooter', 'operatingInstitution', `${symbol.replace(/Example$/, '')}ExampleProps`, `${symbol.replace(/Example$/, '')}FailureProps`]) {
     if (!new RegExp(`\\b${helper}\\b`).test(main.text) && helper !== `${symbol.replace(/Example$/, '')}ExampleProps`) continue;
     if (!re(helper).test(text)) continue;
     ranges.push(declaration(bytes, text, re(helper), helper));

@@ -18,18 +18,18 @@
           "symbolOrBranch": "AccessibleMediaExample",
           "ranges": [
             {
-              "start": 28766,
-              "end": 29154,
+              "start": 28254,
+              "end": 28642,
               "sha256": "2eb7d78ea3d370141ce1316803658445956e403c36d72561528141965e7b1ca8",
-              "startLine": 1131,
-              "endLine": 1142
+              "startLine": 1123,
+              "endLine": 1134
             },
             {
-              "start": 29156,
-              "end": 29263,
+              "start": 28644,
+              "end": 28751,
               "sha256": "7136898ae36d55cbcc6f31e774bae416f95309a71b4efa884e23b5fdf68fd217",
-              "startLine": 1144,
-              "endLine": 1146
+              "startLine": 1136,
+              "endLine": 1138
             }
           ]
         },
@@ -124,11 +124,11 @@
           "symbolOrBranch": "BackButtonExample",
           "ranges": [
             {
-              "start": 29995,
-              "end": 30304,
+              "start": 29483,
+              "end": 29792,
               "sha256": "411ae948b8b07cbed613812373c0fc1f1fb9a6ce883e0c8fc56f73d9180c753e",
-              "startLine": 1183,
-              "endLine": 1195
+              "startLine": 1175,
+              "endLine": 1187
             }
           ]
         },
@@ -178,18 +178,18 @@
           "symbolOrBranch": "BadgeExample",
           "ranges": [
             {
-              "start": 14079,
-              "end": 14237,
+              "start": 13567,
+              "end": 13725,
               "sha256": "f86acbcfc0b3aa57c54b21873bf757e02c0e76e8ad086993aa91f085984c2ef7",
-              "startLine": 540,
-              "endLine": 546
+              "startLine": 532,
+              "endLine": 538
             },
             {
-              "start": 14239,
-              "end": 14316,
+              "start": 13727,
+              "end": 13804,
               "sha256": "fc8e1800a7f131382139ec278e6d8731a915597cc5cefb452af7aaf2c9b84e15",
-              "startLine": 548,
-              "endLine": 550
+              "startLine": 540,
+              "endLine": 542
             }
           ]
         },
@@ -239,11 +239,11 @@
           "symbolOrBranch": "BottomSheetExample",
           "ranges": [
             {
-              "start": 30306,
-              "end": 31387,
+              "start": 29794,
+              "end": 30875,
               "sha256": "09e917e55af89bccd038a11a67304e56ac53c9b2accc5a63453ddab8ae755c05",
-              "startLine": 1197,
-              "endLine": 1234
+              "startLine": 1189,
+              "endLine": 1226
             }
           ]
         },
@@ -293,18 +293,18 @@
           "symbolOrBranch": "BreadcrumbExample",
           "ranges": [
             {
-              "start": 10513,
-              "end": 10783,
+              "start": 10001,
+              "end": 10271,
               "sha256": "b9398f781868f8bea7a98fe0cd2790aadbab2b0a0c184530ad0d52be6aafa5f6",
-              "startLine": 409,
-              "endLine": 415
+              "startLine": 401,
+              "endLine": 407
             },
             {
-              "start": 10785,
-              "end": 10877,
+              "start": 10273,
+              "end": 10365,
               "sha256": "eefc5b680dbe99cec4f5aedaf439a204bf52a3916115707cc5ead5da675eb978",
-              "startLine": 417,
-              "endLine": 419
+              "startLine": 409,
+              "endLine": 411
             }
           ]
         },
@@ -507,11 +507,11 @@
           "symbolOrBranch": "CalendarExample",
           "ranges": [
             {
-              "start": 5766,
-              "end": 6120,
+              "start": 5451,
+              "end": 5805,
               "sha256": "358396fa6a7939547bfd4892e1a36237aa4e6a1f1ccffc85cb6b61940e3eed6a",
-              "startLine": 238,
-              "endLine": 251
+              "startLine": 230,
+              "endLine": 243
             }
           ]
         },
@@ -561,18 +561,18 @@
           "symbolOrBranch": "CarouselExample",
           "ranges": [
             {
-              "start": 14911,
-              "end": 15311,
+              "start": 14399,
+              "end": 14799,
               "sha256": "62a44fcb0b9ce62c757ac89315e985d823e57db27bc87b7c3c02b2dc92f59829",
-              "startLine": 575,
-              "endLine": 586
+              "startLine": 567,
+              "endLine": 578
             },
             {
-              "start": 15313,
-              "end": 15648,
+              "start": 14801,
+              "end": 15136,
               "sha256": "de5433c91bbe36625310ad97f4f3ed216c7f90d716f75d7a8a3767a2c9c8eedb",
-              "startLine": 588,
-              "endLine": 601
+              "startLine": 580,
+              "endLine": 593
             }
           ]
         },
@@ -622,25 +622,25 @@
           "symbolOrBranch": "CheckboxExample",
           "ranges": [
             {
-              "start": 18129,
-              "end": 18305,
+              "start": 17617,
+              "end": 17793,
               "sha256": "192d8b448816148be204173e0f099a700877752f21ea6a014c18ad22e2229c21",
+              "startLine": 697,
+              "endLine": 703
+            },
+            {
+              "start": 17795,
+              "end": 17930,
+              "sha256": "87e884084f1d021a921e249c60b547377b448da82beac5f3fad00cf15322449b",
               "startLine": 705,
               "endLine": 711
             },
             {
-              "start": 18307,
-              "end": 18442,
-              "sha256": "87e884084f1d021a921e249c60b547377b448da82beac5f3fad00cf15322449b",
-              "startLine": 713,
-              "endLine": 719
-            },
-            {
-              "start": 33894,
-              "end": 34651,
+              "start": 33382,
+              "end": 34139,
               "sha256": "17ad7936fbb551c78fd4769e0ec6898e06fa15e7cf4440819f0e237304d20daf",
-              "startLine": 1334,
-              "endLine": 1359
+              "startLine": 1326,
+              "endLine": 1351
             }
           ]
         },
@@ -690,11 +690,11 @@
           "symbolOrBranch": "CoachMarkExample",
           "ranges": [
             {
-              "start": 23835,
-              "end": 24857,
+              "start": 23323,
+              "end": 24345,
               "sha256": "b7585b487d2637fd6a4b06ff96dfddfa2b1762647148ca85a752e0db2d353957",
-              "startLine": 930,
-              "endLine": 968
+              "startLine": 922,
+              "endLine": 960
             }
           ]
         },
@@ -744,18 +744,18 @@
           "symbolOrBranch": "ContextualHelpExample",
           "ranges": [
             {
-              "start": 23440,
-              "end": 23727,
+              "start": 22928,
+              "end": 23215,
               "sha256": "6f24fecfb39279f6f9086d42356e5118abcc99fdc34c9cd96d3a2f2dc2fa13c9",
-              "startLine": 917,
-              "endLine": 924
+              "startLine": 909,
+              "endLine": 916
             },
             {
-              "start": 23729,
-              "end": 23833,
+              "start": 23217,
+              "end": 23321,
               "sha256": "3cee0c20048cf689e3c76c31babed3ff928a57064ab922e8955ab7eee2c6c538",
-              "startLine": 926,
-              "endLine": 928
+              "startLine": 918,
+              "endLine": 920
             }
           ]
         },
@@ -805,18 +805,18 @@
           "symbolOrBranch": "CriticalAlertExample",
           "ranges": [
             {
-              "start": 13343,
-              "end": 13654,
+              "start": 12831,
+              "end": 13142,
               "sha256": "71bb0312dda50093c57b37fe7e50c30a03d3d561ccfc847c76426693df217ebf",
-              "startLine": 511,
-              "endLine": 520
+              "startLine": 503,
+              "endLine": 512
             },
             {
-              "start": 13656,
-              "end": 13757,
+              "start": 13144,
+              "end": 13245,
               "sha256": "af711466191d9b42a84c8fcb5e7cb2c7098eb6c7a690a49c08da29970b8b5747",
-              "startLine": 522,
-              "endLine": 524
+              "startLine": 514,
+              "endLine": 516
             }
           ]
         },
@@ -866,11 +866,11 @@
           "symbolOrBranch": "DateInputExample",
           "ranges": [
             {
-              "start": 6122,
-              "end": 6495,
+              "start": 5807,
+              "end": 6180,
               "sha256": "c484c2a5d97b97e9a4c5120d4718333d63028af3cd7910630e8dfa818d143f66",
-              "startLine": 253,
-              "endLine": 267
+              "startLine": 245,
+              "endLine": 259
             }
           ]
         },
@@ -920,18 +920,18 @@
           "symbolOrBranch": "DisclosureExample",
           "ranges": [
             {
-              "start": 13759,
-              "end": 13904,
+              "start": 13247,
+              "end": 13392,
               "sha256": "5c46eff48ad9ac187ebd034d987325472fc1f71d2d8de65a4ebcf406d348864b",
-              "startLine": 526,
-              "endLine": 530
+              "startLine": 518,
+              "endLine": 522
             },
             {
-              "start": 13906,
-              "end": 14077,
+              "start": 13394,
+              "end": 13565,
               "sha256": "7caab20300ca4e74f7e39867a618297cc4870636f2df952680cfc60cd9b08ac9",
-              "startLine": 532,
-              "endLine": 538
+              "startLine": 524,
+              "endLine": 530
             }
           ]
         },
@@ -981,18 +981,18 @@
           "symbolOrBranch": "FABExample",
           "ranges": [
             {
-              "start": 17338,
-              "end": 17428,
+              "start": 16826,
+              "end": 16916,
               "sha256": "41ccd810f4bfd932a48c0a03872b0e0afc952a75b362075ee54c39adbc3cda88",
-              "startLine": 672,
-              "endLine": 672
+              "startLine": 664,
+              "endLine": 664
             },
             {
-              "start": 17430,
-              "end": 17656,
+              "start": 16918,
+              "end": 17144,
               "sha256": "5d07bee26619bd9c01969f1a5c88bcc6a7b19a4055e9f92f2acc2643c544e944",
-              "startLine": 674,
-              "endLine": 682
+              "startLine": 666,
+              "endLine": 674
             }
           ]
         },
@@ -1042,18 +1042,18 @@
           "symbolOrBranch": "FaviconExample",
           "ranges": [
             {
-              "start": 16387,
-              "end": 16704,
+              "start": 15875,
+              "end": 16192,
               "sha256": "2b93abd24061ddc7f58a0bc6685ddd1d5d07fd074ce16e942f68ccbd21d93b78",
-              "startLine": 632,
-              "endLine": 643
+              "startLine": 624,
+              "endLine": 635
             },
             {
-              "start": 16706,
-              "end": 17093,
+              "start": 16194,
+              "end": 16581,
               "sha256": "65d591850f262fbffa4597dde89d5432e1a5b7d36c3868f056f917c12c376972",
-              "startLine": 645,
-              "endLine": 658
+              "startLine": 637,
+              "endLine": 650
             }
           ]
         },
@@ -1103,11 +1103,11 @@
           "symbolOrBranch": "FileUploadExample",
           "ranges": [
             {
-              "start": 27165,
-              "end": 27698,
+              "start": 26653,
+              "end": 27186,
               "sha256": "85df49c422b422afa7cd799f869e6a1a7bb170c5ceb58d70c79dcf61d2266b59",
-              "startLine": 1069,
-              "endLine": 1087
+              "startLine": 1061,
+              "endLine": 1079
             }
           ]
         },
@@ -1157,18 +1157,25 @@
           "symbolOrBranch": "FooterExample",
           "ranges": [
             {
-              "start": 8710,
-              "end": 9550,
-              "sha256": "50cc89a4868c3dce515647cccd08bd70ae9804580a55b17ddde7d9eee1c8de49",
-              "startLine": 350,
-              "endLine": 369
+              "start": 6182,
+              "end": 6480,
+              "sha256": "9a5b27e173e51543b0340b1929643eb3aab36732a2aaef45524bc1cab7768213",
+              "startLine": 261,
+              "endLine": 272
             },
             {
-              "start": 9552,
-              "end": 9632,
-              "sha256": "d23c23714e88b2c3b545696b26124808c3df9639aea1e7903cf3897e8b894943",
-              "startLine": 371,
-              "endLine": 373
+              "start": 6827,
+              "end": 7368,
+              "sha256": "60b3043c39c5ab03e1254ae0fdecab07c7e7fb475fdf4d06b9d52a9ff6c558d1",
+              "startLine": 288,
+              "endLine": 298
+            },
+            {
+              "start": 9171,
+              "end": 9386,
+              "sha256": "6050bddd88e30159e3eb2455047cc48cbdd19ff8b6d32cb7a54fcadf3a3a0b68",
+              "startLine": 364,
+              "endLine": 374
             }
           ]
         },
@@ -1218,18 +1225,18 @@
           "symbolOrBranch": "HeaderExample",
           "ranges": [
             {
-              "start": 7654,
-              "end": 8407,
-              "sha256": "ad8ceec2801e7228088ff3f26096c0e68704a3d04b08d63c67b47bd60e174870",
-              "startLine": 312,
-              "endLine": 336
+              "start": 8167,
+              "end": 8933,
+              "sha256": "d8627c3368831f7b08f3e820ed4bbc2489d21eaba7c35e570cb5335fdecaf657",
+              "startLine": 329,
+              "endLine": 353
             },
             {
-              "start": 8409,
-              "end": 8708,
-              "sha256": "8eec6bd3a23ff7df4625aaa14d87df824bf26668e1aeb60f58c6ec57e275bc82",
-              "startLine": 338,
-              "endLine": 348
+              "start": 8935,
+              "end": 9169,
+              "sha256": "ac4ee1057efd2d49991a8c25b283e4c4962cbae2d2f0f723255eb9f95df32847",
+              "startLine": 355,
+              "endLine": 362
             }
           ]
         },
@@ -1279,11 +1286,11 @@
           "symbolOrBranch": "HelpPanelExample",
           "ranges": [
             {
-              "start": 20498,
-              "end": 21032,
+              "start": 19986,
+              "end": 20520,
               "sha256": "e6276ef88b7f1b6a725be97f64d000c24827d320d60b347af35e387241502254",
-              "startLine": 810,
-              "endLine": 832
+              "startLine": 802,
+              "endLine": 824
             }
           ]
         },
@@ -1333,18 +1340,32 @@
           "symbolOrBranch": "IdentifierExample",
           "ranges": [
             {
-              "start": 7095,
-              "end": 7434,
-              "sha256": "ad85dd86cc902b6aae8686b281bdb3f2d2e33d5a3aded40b4d5b1175a4144ee9",
-              "startLine": 293,
-              "endLine": 301
+              "start": 6182,
+              "end": 6480,
+              "sha256": "9a5b27e173e51543b0340b1929643eb3aab36732a2aaef45524bc1cab7768213",
+              "startLine": 261,
+              "endLine": 272
             },
             {
-              "start": 7436,
-              "end": 7652,
-              "sha256": "5d9eb2b2a02c3e4dbbd957b15dc0224b146bb3c8df3c3042be31196836e8b65c",
-              "startLine": 303,
-              "endLine": 310
+              "start": 6827,
+              "end": 7368,
+              "sha256": "60b3043c39c5ab03e1254ae0fdecab07c7e7fb475fdf4d06b9d52a9ff6c558d1",
+              "startLine": 288,
+              "endLine": 298
+            },
+            {
+              "start": 7370,
+              "end": 7721,
+              "sha256": "ee757b4615d9ad1aa5b91fede3557d822de7f7de793613e551cd96e855d08b8e",
+              "startLine": 300,
+              "endLine": 308
+            },
+            {
+              "start": 7723,
+              "end": 8165,
+              "sha256": "aa2937dc7c25b7f1e6d9a2069323395413552bc09ec8768da3d9fd16c5e8bece",
+              "startLine": 310,
+              "endLine": 327
             }
           ]
         },
@@ -1394,25 +1415,25 @@
           "symbolOrBranch": "ImageExample",
           "ranges": [
             {
-              "start": 14318,
-              "end": 14536,
+              "start": 13806,
+              "end": 14024,
               "sha256": "723210a639a0b2fac4c3dc393ad9b848f26010baf0b50f40424aea6e1dcb915b",
-              "startLine": 552,
-              "endLine": 558
+              "startLine": 544,
+              "endLine": 550
             },
             {
-              "start": 14538,
-              "end": 14732,
+              "start": 14026,
+              "end": 14220,
               "sha256": "5f8dfcd1fd88d1c7b9ddd387c45b1ee12e4cd18e50435037b9b2ec5031081d21",
-              "startLine": 560,
-              "endLine": 564
+              "startLine": 552,
+              "endLine": 556
             },
             {
-              "start": 14734,
-              "end": 14909,
+              "start": 14222,
+              "end": 14397,
               "sha256": "6352ecb5c63a16bd05a9add55a78ed8dbe7e54291930c28f33fa80d4a17667c3",
-              "startLine": 566,
-              "endLine": 573
+              "startLine": 558,
+              "endLine": 565
             }
           ]
         },
@@ -1462,18 +1483,18 @@
           "symbolOrBranch": "InPageNavigationExample",
           "ranges": [
             {
-              "start": 11482,
-              "end": 11734,
+              "start": 10970,
+              "end": 11222,
               "sha256": "3defff12f6129b4e921bc34ef64300c3acd365c96458ab616d3b64c668737278",
-              "startLine": 442,
-              "endLine": 449
+              "startLine": 434,
+              "endLine": 441
             },
             {
-              "start": 11736,
-              "end": 12474,
+              "start": 11224,
+              "end": 11962,
               "sha256": "55e5580911529474e98361900cfd12139ee9d37ca5518f5380a043e57cf6e4b3",
-              "startLine": 451,
-              "endLine": 472
+              "startLine": 443,
+              "endLine": 464
             }
           ]
         },
@@ -1523,11 +1544,11 @@
           "symbolOrBranch": "LanguageSwitcherExample",
           "ranges": [
             {
-              "start": 27700,
-              "end": 28381,
+              "start": 27188,
+              "end": 27869,
               "sha256": "53605ebb8360239183b0931f4ef9c82525785974e95f5929e117c2d0ab43c077",
-              "startLine": 1089,
-              "endLine": 1114
+              "startLine": 1081,
+              "endLine": 1106
             }
           ]
         },
@@ -1577,18 +1598,18 @@
           "symbolOrBranch": "LinkExample",
           "ranges": [
             {
-              "start": 17095,
-              "end": 17260,
+              "start": 16583,
+              "end": 16748,
               "sha256": "0af65dba0c1d23aa45c8586b5201f299b12cf37b39a214e20ea4a3d78d581891",
-              "startLine": 660,
-              "endLine": 666
+              "startLine": 652,
+              "endLine": 658
             },
             {
-              "start": 17262,
-              "end": 17336,
+              "start": 16750,
+              "end": 16824,
               "sha256": "a511e78f0dba22b77a7fae54359b5015644e7dee59bed5573600fd1ea8c0ac21",
-              "startLine": 668,
-              "endLine": 670
+              "startLine": 660,
+              "endLine": 662
             }
           ]
         },
@@ -1638,18 +1659,18 @@
           "symbolOrBranch": "MainMenuExample",
           "ranges": [
             {
-              "start": 10155,
-              "end": 10423,
+              "start": 9643,
+              "end": 9911,
               "sha256": "9d66cd62f1c5501d961f6fbd625d153a54e49e78be40b0ff0222005ad8aab29d",
-              "startLine": 395,
-              "endLine": 403
+              "startLine": 387,
+              "endLine": 395
             },
             {
-              "start": 10425,
-              "end": 10511,
+              "start": 9913,
+              "end": 9999,
               "sha256": "6b1de31104b41ade698e0a168b29a74d095137246d6205819d5306d7cdff206f",
-              "startLine": 405,
-              "endLine": 407
+              "startLine": 397,
+              "endLine": 399
             }
           ]
         },
@@ -1699,18 +1720,18 @@
           "symbolOrBranch": "MastheadExample",
           "ranges": [
             {
-              "start": 6497,
-              "end": 6581,
-              "sha256": "62039aa169f463c7bee3e3c78381824c27f09686f83dfe5ea09402e3f85bb848",
-              "startLine": 269,
-              "endLine": 271
+              "start": 6182,
+              "end": 6480,
+              "sha256": "9a5b27e173e51543b0340b1929643eb3aab36732a2aaef45524bc1cab7768213",
+              "startLine": 261,
+              "endLine": 272
             },
             {
-              "start": 6583,
-              "end": 7093,
-              "sha256": "c539aa46e02c5788102d1b8bcdd84ea5cf9f7f2fab8a7379bf6cc49c9826c70e",
-              "startLine": 273,
-              "endLine": 291
+              "start": 6482,
+              "end": 6825,
+              "sha256": "8985e074b0f3dfbdb78a0bf1f7a00c02c86a25d77908fcbca9b93f36d3bec58b",
+              "startLine": 274,
+              "endLine": 286
             }
           ]
         },
@@ -1760,11 +1781,11 @@
           "symbolOrBranch": "ModalExample",
           "ranges": [
             {
-              "start": 4955,
-              "end": 5508,
+              "start": 4640,
+              "end": 5193,
               "sha256": "1f1282a533981e5bda0bb8910c1dc324326b775cad03c056191c71e9fc3b54e6",
-              "startLine": 200,
-              "endLine": 224
+              "startLine": 192,
+              "endLine": 216
             }
           ]
         },
@@ -1814,18 +1835,18 @@
           "symbolOrBranch": "NativeSelectExample",
           "ranges": [
             {
-              "start": 4632,
-              "end": 4953,
+              "start": 4317,
+              "end": 4638,
               "sha256": "e4b22505029544a7c2cc851e2cdbd07509ff928b6c4d96c39440866d99909c8a",
-              "startLine": 184,
-              "endLine": 198
+              "startLine": 176,
+              "endLine": 190
             },
             {
-              "start": 33894,
-              "end": 34651,
+              "start": 33382,
+              "end": 34139,
               "sha256": "17ad7936fbb551c78fd4769e0ec6898e06fa15e7cf4440819f0e237304d20daf",
-              "startLine": 1334,
-              "endLine": 1359
+              "startLine": 1326,
+              "endLine": 1351
             }
           ]
         },
@@ -1875,11 +1896,11 @@
           "symbolOrBranch": "PaginationExample",
           "ranges": [
             {
-              "start": 12476,
-              "end": 12734,
+              "start": 11964,
+              "end": 12222,
               "sha256": "39dec19b16329107bcbce3c610e68e55de83dee7d09181ff537058445b367f2f",
-              "startLine": 474,
-              "endLine": 484
+              "startLine": 466,
+              "endLine": 476
             }
           ]
         },
@@ -1929,25 +1950,25 @@
           "symbolOrBranch": "QuantityToggleExample",
           "ranges": [
             {
-              "start": 31389,
-              "end": 31570,
+              "start": 30877,
+              "end": 31058,
               "sha256": "b82842c5c0c22f512035b9a714ebd5ee0d444f231cffe496353c8912adb96659",
-              "startLine": 1236,
+              "startLine": 1228,
+              "endLine": 1236
+            },
+            {
+              "start": 31060,
+              "end": 31213,
+              "sha256": "d8b1711eb4d8770795daa28242082d7e55f36faae11fac9e5ceb05975c3101e9",
+              "startLine": 1238,
               "endLine": 1244
             },
             {
-              "start": 31572,
-              "end": 31725,
-              "sha256": "d8b1711eb4d8770795daa28242082d7e55f36faae11fac9e5ceb05975c3101e9",
-              "startLine": 1246,
-              "endLine": 1252
-            },
-            {
-              "start": 33894,
-              "end": 34651,
+              "start": 33382,
+              "end": 34139,
               "sha256": "17ad7936fbb551c78fd4769e0ec6898e06fa15e7cf4440819f0e237304d20daf",
-              "startLine": 1334,
-              "endLine": 1359
+              "startLine": 1326,
+              "endLine": 1351
             }
           ]
         },
@@ -1997,25 +2018,25 @@
           "symbolOrBranch": "RadioGroupExample",
           "ranges": [
             {
-              "start": 17658,
-              "end": 17984,
+              "start": 17146,
+              "end": 17472,
               "sha256": "099cf0ec6b41896cf6eea5257c49c4d9452dabfb0cd830d1a1ec938f7bc0ff21",
-              "startLine": 684,
+              "startLine": 676,
+              "endLine": 687
+            },
+            {
+              "start": 17474,
+              "end": 17615,
+              "sha256": "221c896a1b42314512a5560bd59386e13dca5a27d6116b0d63de805dd57bd2ca",
+              "startLine": 689,
               "endLine": 695
             },
             {
-              "start": 17986,
-              "end": 18127,
-              "sha256": "221c896a1b42314512a5560bd59386e13dca5a27d6116b0d63de805dd57bd2ca",
-              "startLine": 697,
-              "endLine": 703
-            },
-            {
-              "start": 33894,
-              "end": 34651,
+              "start": 33382,
+              "end": 34139,
               "sha256": "17ad7936fbb551c78fd4769e0ec6898e06fa15e7cf4440819f0e237304d20daf",
-              "startLine": 1334,
-              "endLine": 1359
+              "startLine": 1326,
+              "endLine": 1351
             }
           ]
         },
@@ -2065,25 +2086,25 @@
           "symbolOrBranch": "RangeSliderExample",
           "ranges": [
             {
-              "start": 29687,
-              "end": 29847,
+              "start": 29175,
+              "end": 29335,
               "sha256": "dfabe63f860d3d6b17c6a02fd7d626d8c27ccfc66e4198b3948b439e7bcef2d9",
-              "startLine": 1166,
+              "startLine": 1158,
+              "endLine": 1165
+            },
+            {
+              "start": 29337,
+              "end": 29481,
+              "sha256": "6315afcbef2a9ed1d77f1f91a77ea25fd27a8da29910cfad01c060e6692f784e",
+              "startLine": 1167,
               "endLine": 1173
             },
             {
-              "start": 29849,
-              "end": 29993,
-              "sha256": "6315afcbef2a9ed1d77f1f91a77ea25fd27a8da29910cfad01c060e6692f784e",
-              "startLine": 1175,
-              "endLine": 1181
-            },
-            {
-              "start": 33894,
-              "end": 34651,
+              "start": 33382,
+              "end": 34139,
               "sha256": "17ad7936fbb551c78fd4769e0ec6898e06fa15e7cf4440819f0e237304d20daf",
-              "startLine": 1334,
-              "endLine": 1359
+              "startLine": 1326,
+              "endLine": 1351
             }
           ]
         },
@@ -2133,11 +2154,11 @@
           "symbolOrBranch": "ResizeExample",
           "ranges": [
             {
-              "start": 28383,
-              "end": 28764,
+              "start": 27871,
+              "end": 28252,
               "sha256": "16eaf6db30030dced4b70dec5af028e6fc34672a4224c84bcde1a5d64358bc1a",
-              "startLine": 1116,
-              "endLine": 1129
+              "startLine": 1108,
+              "endLine": 1121
             }
           ]
         },
@@ -2187,18 +2208,18 @@
           "symbolOrBranch": "SideNavigationExample",
           "ranges": [
             {
-              "start": 10879,
-              "end": 11374,
+              "start": 10367,
+              "end": 10862,
               "sha256": "69c12606ea565662876d92a15168ffa464a729403ce0c85edb51c6ba6e0589fe",
-              "startLine": 421,
-              "endLine": 436
+              "startLine": 413,
+              "endLine": 428
             },
             {
-              "start": 11376,
-              "end": 11480,
+              "start": 10864,
+              "end": 10968,
               "sha256": "d849cf3ee2f144cbdd8f5d01ed9eb308c3e92aa5d20180af3bba4594fc63b82a",
-              "startLine": 438,
-              "endLine": 440
+              "startLine": 430,
+              "endLine": 432
             }
           ]
         },
@@ -2248,18 +2269,18 @@
           "symbolOrBranch": "SkipLinkExample",
           "ranges": [
             {
-              "start": 9634,
-              "end": 9806,
-              "sha256": "6d0c9ad359461f863454b8f3dd61819b72ec085bceb60869b7e220d40dd869b9",
-              "startLine": 375,
-              "endLine": 378
+              "start": 6182,
+              "end": 6480,
+              "sha256": "9a5b27e173e51543b0340b1929643eb3aab36732a2aaef45524bc1cab7768213",
+              "startLine": 261,
+              "endLine": 272
             },
             {
-              "start": 9808,
-              "end": 10153,
-              "sha256": "524bc89a395dbc9f1eed80d7f25a3b343b84516e4236480a520fdb9bc6ff0331",
-              "startLine": 380,
-              "endLine": 393
+              "start": 9388,
+              "end": 9641,
+              "sha256": "76687f8e1328cf007e82424ac108cbfdbfd3ca63b4c87a882507a6c8a8ee0d66",
+              "startLine": 376,
+              "endLine": 385
             }
           ]
         },
@@ -2309,11 +2330,11 @@
           "symbolOrBranch": "SnackbarExample",
           "ranges": [
             {
-              "start": 32480,
-              "end": 33487,
+              "start": 31968,
+              "end": 32975,
               "sha256": "61cf39a74f14bdcfc0abee51b0b200808852c867181f895b403046c23f3a4277",
-              "startLine": 1282,
-              "endLine": 1319
+              "startLine": 1274,
+              "endLine": 1311
             }
           ]
         },
@@ -2363,18 +2384,18 @@
           "symbolOrBranch": "SpinnerExample",
           "ranges": [
             {
-              "start": 19861,
-              "end": 20068,
+              "start": 19349,
+              "end": 19556,
               "sha256": "63b4a2632deb01e74b26bfc3ed3f68397f38e15d0ea6d34d8c22c2870b786785",
-              "startLine": 781,
-              "endLine": 787
+              "startLine": 773,
+              "endLine": 779
             },
             {
-              "start": 20070,
-              "end": 20496,
+              "start": 19558,
+              "end": 19984,
               "sha256": "2efc725f808ecf1a67541a2a06a757cd5e6d7752a04e35f51d78bcd15d605c28",
-              "startLine": 789,
-              "endLine": 808
+              "startLine": 781,
+              "endLine": 800
             }
           ]
         },
@@ -2424,18 +2445,18 @@
           "symbolOrBranch": "StepIndicatorExample",
           "ranges": [
             {
-              "start": 19470,
-              "end": 19756,
+              "start": 18958,
+              "end": 19244,
               "sha256": "91be99a2d860ac30a87dd1bd5dce969eede2741aa2dea5f64fbe735ef628a438",
-              "startLine": 768,
-              "endLine": 775
+              "startLine": 760,
+              "endLine": 767
             },
             {
-              "start": 19758,
-              "end": 19859,
+              "start": 19246,
+              "end": 19347,
               "sha256": "39028ac4076f838d85027d40f166bfc0e2c797773458282a5a9989af8f2c781b",
-              "startLine": 777,
-              "endLine": 779
+              "startLine": 769,
+              "endLine": 771
             }
           ]
         },
@@ -2485,18 +2506,18 @@
           "symbolOrBranch": "StructuredListExample",
           "ranges": [
             {
-              "start": 12736,
-              "end": 13235,
+              "start": 12224,
+              "end": 12723,
               "sha256": "602478677663e3c4d4c41c945bdea7d43fa0f1369a8031fc0cc9faa8e221e974",
-              "startLine": 486,
-              "endLine": 505
+              "startLine": 478,
+              "endLine": 497
             },
             {
-              "start": 13237,
-              "end": 13341,
+              "start": 12725,
+              "end": 12829,
               "sha256": "33b9d2b3cf4b857bfa37048c6e44aef30c74fa74b44ddb9490b0ac6bab40e539",
-              "startLine": 507,
-              "endLine": 509
+              "startLine": 499,
+              "endLine": 501
             }
           ]
         },
@@ -2546,25 +2567,25 @@
           "symbolOrBranch": "SwitchExample",
           "ranges": [
             {
-              "start": 19184,
-              "end": 19337,
+              "start": 18672,
+              "end": 18825,
               "sha256": "74f46c8f132e62b5416d25905f07e8a8dcd744453cf71837f1a2a341bbc404e4",
-              "startLine": 753,
+              "startLine": 745,
+              "endLine": 750
+            },
+            {
+              "start": 18827,
+              "end": 18956,
+              "sha256": "4779ad023fddbaad150c8e62199a248726197e7448ab56ac36435d8a4b63bc2d",
+              "startLine": 752,
               "endLine": 758
             },
             {
-              "start": 19339,
-              "end": 19468,
-              "sha256": "4779ad023fddbaad150c8e62199a248726197e7448ab56ac36435d8a4b63bc2d",
-              "startLine": 760,
-              "endLine": 766
-            },
-            {
-              "start": 33894,
-              "end": 34651,
+              "start": 33382,
+              "end": 34139,
               "sha256": "17ad7936fbb551c78fd4769e0ec6898e06fa15e7cf4440819f0e237304d20daf",
-              "startLine": 1334,
-              "endLine": 1359
+              "startLine": 1326,
+              "endLine": 1351
             }
           ]
         },
@@ -2614,18 +2635,18 @@
           "symbolOrBranch": "TabBarExample",
           "ranges": [
             {
-              "start": 33489,
-              "end": 33810,
+              "start": 32977,
+              "end": 33298,
               "sha256": "f6a8b4816f0f7dacc85f99bfb7eb36f067c80515fc5f2e346afac2e1fa7d36f7",
-              "startLine": 1321,
-              "endLine": 1328
+              "startLine": 1313,
+              "endLine": 1320
             },
             {
-              "start": 33812,
-              "end": 33892,
+              "start": 33300,
+              "end": 33380,
               "sha256": "08bda6afdcb6b9f601dd59213ed8bdbcd8f2ff2c82ecf5fccc7ceb269a53ff4d",
-              "startLine": 1330,
-              "endLine": 1332
+              "startLine": 1322,
+              "endLine": 1324
             }
           ]
         },
@@ -2675,18 +2696,18 @@
           "symbolOrBranch": "TableExample",
           "ranges": [
             {
-              "start": 15650,
-              "end": 16022,
+              "start": 15138,
+              "end": 15510,
               "sha256": "a3ab9c00fdc3e7116b3dfb0650b3eaf925537369306085e715d45d29642adec4",
-              "startLine": 603,
-              "endLine": 614
+              "startLine": 595,
+              "endLine": 606
             },
             {
-              "start": 16024,
-              "end": 16101,
+              "start": 15512,
+              "end": 15589,
               "sha256": "88ac33411813a8aa8ab4110283aeeea9e23ea1b4c0b4e719b4db6b4a523a4cf5",
-              "startLine": 616,
-              "endLine": 618
+              "startLine": 608,
+              "endLine": 610
             }
           ]
         },
@@ -2736,11 +2757,11 @@
           "symbolOrBranch": "TabsExample",
           "ranges": [
             {
-              "start": 5510,
-              "end": 5764,
+              "start": 5195,
+              "end": 5449,
               "sha256": "e961a2603cfc261cd306c6076e8d2764aa11e23ffe6229ee04f0a40a0783d114",
-              "startLine": 226,
-              "endLine": 236
+              "startLine": 218,
+              "endLine": 228
             }
           ]
         },
@@ -2790,18 +2811,18 @@
           "symbolOrBranch": "TagExample",
           "ranges": [
             {
-              "start": 18444,
-              "end": 18696,
+              "start": 17932,
+              "end": 18184,
               "sha256": "06b3a091efe57a369ae0fcf6e66d5e3c80e51ffac00f0154ed82892f2bf32ca4",
-              "startLine": 721,
-              "endLine": 730
+              "startLine": 713,
+              "endLine": 722
             },
             {
-              "start": 18698,
-              "end": 19182,
+              "start": 18186,
+              "end": 18670,
               "sha256": "219bf52fe3b09c0e2b35bb25cf2083281bf6918abfd90eacde74094c3af39ab0",
-              "startLine": 732,
-              "endLine": 751
+              "startLine": 724,
+              "endLine": 743
             }
           ]
         },
@@ -2851,25 +2872,25 @@
           "symbolOrBranch": "TextInputExample",
           "ranges": [
             {
-              "start": 26237,
-              "end": 26468,
+              "start": 25725,
+              "end": 25956,
               "sha256": "9e925e5d83b427e8bf5fb193539dbbcc2afc0ad4c56bcc297634c402f81befa0",
-              "startLine": 1029,
-              "endLine": 1038
+              "startLine": 1021,
+              "endLine": 1030
             },
             {
-              "start": 26470,
-              "end": 26950,
+              "start": 25958,
+              "end": 26438,
               "sha256": "0f9fb7b9db702904e4ff9e6cfd385dc4328ede1a5fcbe4953a907898315d8470",
-              "startLine": 1040,
-              "endLine": 1057
+              "startLine": 1032,
+              "endLine": 1049
             },
             {
-              "start": 33894,
-              "end": 34651,
+              "start": 33382,
+              "end": 34139,
               "sha256": "17ad7936fbb551c78fd4769e0ec6898e06fa15e7cf4440819f0e237304d20daf",
-              "startLine": 1334,
-              "endLine": 1359
+              "startLine": 1326,
+              "endLine": 1351
             }
           ]
         },
@@ -2919,18 +2940,18 @@
           "symbolOrBranch": "TextListExample",
           "ranges": [
             {
-              "start": 16103,
-              "end": 16297,
+              "start": 15591,
+              "end": 15785,
               "sha256": "6218a4e4549b2e947f9ec2c3d6f7196d87b8fd570d2132c6c6365ad2f67b109e",
-              "startLine": 620,
-              "endLine": 626
+              "startLine": 612,
+              "endLine": 618
             },
             {
-              "start": 16299,
-              "end": 16385,
+              "start": 15787,
+              "end": 15873,
               "sha256": "69378aec60c2d2dcd8d4436b96843c3f05d64e0477fe02321cd26154a3b01c36",
-              "startLine": 628,
-              "endLine": 630
+              "startLine": 620,
+              "endLine": 622
             }
           ]
         },
@@ -2980,25 +3001,25 @@
           "symbolOrBranch": "TextareaExample",
           "ranges": [
             {
-              "start": 25928,
-              "end": 26098,
+              "start": 25416,
+              "end": 25586,
               "sha256": "83f2cdc99316f7a135ee8557c08074959cb5cec0a7b09b81bb8de266077ead00",
-              "startLine": 1012,
+              "startLine": 1004,
+              "endLine": 1011
+            },
+            {
+              "start": 25588,
+              "end": 25723,
+              "sha256": "2b665b34646225c6571691f735d18461ee25a4b7585d1fcd26f6c52144ac996e",
+              "startLine": 1013,
               "endLine": 1019
             },
             {
-              "start": 26100,
-              "end": 26235,
-              "sha256": "2b665b34646225c6571691f735d18461ee25a4b7585d1fcd26f6c52144ac996e",
-              "startLine": 1021,
-              "endLine": 1027
-            },
-            {
-              "start": 33894,
-              "end": 34651,
+              "start": 33382,
+              "end": 34139,
               "sha256": "17ad7936fbb551c78fd4769e0ec6898e06fa15e7cf4440819f0e237304d20daf",
-              "startLine": 1334,
-              "endLine": 1359
+              "startLine": 1326,
+              "endLine": 1351
             }
           ]
         },
@@ -3048,11 +3069,11 @@
           "symbolOrBranch": "ToastExample",
           "ranges": [
             {
-              "start": 31727,
-              "end": 32478,
+              "start": 31215,
+              "end": 31966,
               "sha256": "754ac8eaec5025edcbc2ba84e49d7f086a8701db2a07d53ab7218859b5fb0765",
-              "startLine": 1254,
-              "endLine": 1280
+              "startLine": 1246,
+              "endLine": 1272
             }
           ]
         },
@@ -3102,18 +3123,18 @@
           "symbolOrBranch": "TooltipExample",
           "ranges": [
             {
-              "start": 24859,
-              "end": 25128,
+              "start": 24347,
+              "end": 24616,
               "sha256": "49bc7f81172b025cdff63066c6fc9bbeca824e231592a225f5a09dc9a0d58a9b",
-              "startLine": 970,
-              "endLine": 978
+              "startLine": 962,
+              "endLine": 970
             },
             {
-              "start": 25130,
-              "end": 25213,
+              "start": 24618,
+              "end": 24701,
               "sha256": "839e7a404b000efbe252d1349f61f15307ee8b3cd99f94e9bb2461b3c975683a",
-              "startLine": 980,
-              "endLine": 982
+              "startLine": 972,
+              "endLine": 974
             }
           ]
         },
@@ -3163,11 +3184,11 @@
           "symbolOrBranch": "TTSExample",
           "ranges": [
             {
-              "start": 25215,
-              "end": 25926,
+              "start": 24703,
+              "end": 25414,
               "sha256": "7a65e2b931506af4f15b11b77e98511c7c40db124049b6ca566bc58468197600",
-              "startLine": 984,
-              "endLine": 1010
+              "startLine": 976,
+              "endLine": 1002
             }
           ]
         },
@@ -3217,25 +3238,25 @@
           "symbolOrBranch": "TutorialPanelExample",
           "ranges": [
             {
-              "start": 21034,
-              "end": 21746,
+              "start": 20522,
+              "end": 21234,
               "sha256": "11b7a918de6bf74f93b4e964cb3af18547da8473a37be79a261f7afa3498d9ff",
-              "startLine": 834,
-              "endLine": 861
+              "startLine": 826,
+              "endLine": 853
             },
             {
-              "start": 21748,
-              "end": 21942,
+              "start": 21236,
+              "end": 21430,
               "sha256": "ee0a6d091fdc6153e424da1c3fc3f3c98596b7eb7c615220b0131a805da77db4",
-              "startLine": 863,
-              "endLine": 866
+              "startLine": 855,
+              "endLine": 858
             },
             {
-              "start": 21944,
-              "end": 23438,
+              "start": 21432,
+              "end": 22926,
               "sha256": "d96503d8e80421923bd75395b1f1739d032b541eaf5876b989939ce6f9935224",
-              "startLine": 868,
-              "endLine": 915
+              "startLine": 860,
+              "endLine": 907
             }
           ]
         },
@@ -3285,18 +3306,18 @@
           "symbolOrBranch": "VisuallyHiddenExample",
           "ranges": [
             {
-              "start": 29265,
-              "end": 29435,
+              "start": 28753,
+              "end": 28923,
               "sha256": "7f1582f5275ac5831a615490cbac13ae5098680f81759a13fc6647458317f78f",
-              "startLine": 1148,
-              "endLine": 1153
+              "startLine": 1140,
+              "endLine": 1145
             },
             {
-              "start": 29437,
-              "end": 29685,
+              "start": 28925,
+              "end": 29173,
               "sha256": "1fdd7dba652c6662757c739b81b121949254602754c4f2df14f2fcf72b9daacb",
-              "startLine": 1155,
-              "endLine": 1164
+              "startLine": 1147,
+              "endLine": 1156
             }
           ]
         },

@@ -127,7 +127,19 @@ const FaviconProps = {
     sizes: 'any',
   },
 } satisfies K.FaviconProps;
-const FooterProps = {
+const serviceHeader = {
+  home: {
+    href: '#local-home',
+    label: '예제 서비스 홈',
+    logo: {
+      src: '/krds/previews/solid/local-assets/specimen-logo.svg',
+      alt: '예제 서비스 홈',
+    },
+  },
+  utilityItems: [],
+  mainNavigation: [],
+} satisfies K.HeaderProps;
+const serviceFooter = {
   serviceLogo: {
     src: '/krds/previews/solid/local-assets/specimen-logo.svg',
     alt: '예제 서비스',
@@ -137,15 +149,6 @@ const FooterProps = {
   privacyPolicy: { href: '#local-privacy', label: '개인정보처리방침' },
   policyLinks: [{ id: 'policy', label: '이용약관', href: '#local-policy' }],
   copyrightText: 'Independent local specimen',
-  institution: {
-    institutionName: '독립 예제 운영기관',
-    logo: {
-      src: '/krds/previews/solid/local-assets/specimen-logo.svg',
-      alt: '독립 예제 운영기관',
-    },
-    theme: 'light',
-    relationshipText: '독립 운영기관이 운영하는 예제 서비스입니다.',
-  },
 } satisfies K.FooterProps;
 const HeaderProps = {
   home: {
@@ -172,7 +175,7 @@ const HeaderProps = {
   actionLayout: 'horizontal',
   sticky: false,
 } satisfies K.HeaderProps;
-const IdentifierProps = {
+const operatingInstitution = {
   institutionName: '독립 예제 운영기관',
   logo: {
     src: '/krds/previews/solid/local-assets/specimen-logo.svg',
@@ -219,7 +222,6 @@ const MainMenuProps = {
   defaultExpandedId: null,
   defaultMobileOpen: false,
 } satisfies K.MainMenuProps;
-const MastheadProps = { governmentService: true } satisfies K.MastheadProps;
 const QuantityToggleProps = {
   label: '신청 수량',
   name: 'quantity',
@@ -265,10 +267,6 @@ const SideNavigationProps = {
   currentId: 'apply-new',
   defaultExpandedIds: ['apply'],
 } satisfies K.SideNavigationProps;
-const SkipLinkProps = {
-  links: [{ id: 'main', label: '본문 바로가기', targetId: 'main-content' }],
-  visibility: 'focus-revealed',
-} satisfies K.SkipLinkProps;
 const SpinnerProps = {
   pending: true,
   label: '신청 내역 불러오는 중',
@@ -506,7 +504,20 @@ export function ContextualHelpExample() {
   return <K.ContextualHelp {...ContextualHelpProps} />;
 }
 export function FooterExample() {
-  return <K.Footer {...FooterProps} />;
+  return (
+    <>
+      <K.SkipLink
+        links={[
+          { id: 'main', label: '본문 바로가기', targetId: 'main-content' },
+        ]}
+      />
+      <K.Header {...serviceHeader} />
+      <main id="main-content" tabindex={-1}>
+        <h2>독립 로컬 예제</h2>
+      </main>
+      <K.Footer {...serviceFooter} />
+    </>
+  );
 }
 export function HeaderExample() {
   return (
@@ -517,23 +528,32 @@ export function HeaderExample() {
         ]}
       />
       <K.Header {...HeaderProps} />
-      <section
-        id="main-content"
-        tabindex={-1}
-        style={{ 'min-height': '400px' }}
-      >
+      <main id="main-content" tabindex={-1}>
         <h1>예제 신청 서비스</h1>
         <p>지역별 신청 정보를 확인하세요.</p>
-      </section>
+      </main>
     </>
   );
 }
 export function IdentifierExample() {
   return (
-    <footer aria-label="예제 기관 정보">
-      <p>로컬 예제 서비스 문의 안내</p>
-      <K.Identifier {...IdentifierProps} />
-    </footer>
+    <>
+      <p role="note">
+        공식 정부서비스를 가정한 배너 UI 예시입니다. 실제 공식 정부서비스가
+        아닙니다.
+      </p>
+      <K.SkipLink
+        links={[
+          { id: 'main', label: '본문 바로가기', targetId: 'main-content' },
+        ]}
+      />
+      <K.Masthead governmentService />
+      <K.Header {...serviceHeader} />
+      <main id="main-content" tabindex={-1}>
+        <h2>독립 로컬 예제</h2>
+      </main>
+      <K.Footer {...serviceFooter} institution={operatingInstitution} />
+    </>
   );
 }
 export function ImageExample() {
@@ -553,19 +573,20 @@ export function MainMenuExample() {
 export function MastheadExample() {
   return (
     <>
+      <p role="note">
+        공식 정부서비스를 가정한 배너 UI 예시입니다. 실제 공식 정부서비스가
+        아닙니다.
+      </p>
       <K.SkipLink
         links={[
           { id: 'main', label: '본문 바로가기', targetId: 'main-content' },
         ]}
       />
-      <p role="note">
-        공식 정부서비스를 가정한 배너 UI 예시입니다. 실제 공식 정부서비스가
-        아닙니다.
-      </p>
-      <K.Masthead {...MastheadProps} />
-      <section id="main-content" tabindex={-1}>
+      <K.Masthead governmentService />
+      <K.Header {...serviceHeader} />
+      <main id="main-content" tabindex={-1}>
         <h2>독립 로컬 예제</h2>
-      </section>
+      </main>
     </>
   );
 }
@@ -575,14 +596,18 @@ export function SideNavigationExample() {
 export function SkipLinkExample() {
   return (
     <>
-      <K.SkipLink {...SkipLinkProps} />
-      <p>본문 앞의 예제 안내</p>
-      <section id="main-content" tabindex={-1}>
+      <K.SkipLink
+        links={[
+          { id: 'main', label: '본문 바로가기', targetId: 'main-content' },
+        ]}
+      />
+      <K.Header {...serviceHeader} />
+      <main id="main-content" tabindex={-1}>
         <h2>신청 본문</h2>
         <K.Button variant="secondary" size="small">
           신청서 작성
         </K.Button>
-      </section>
+      </main>
     </>
   );
 }

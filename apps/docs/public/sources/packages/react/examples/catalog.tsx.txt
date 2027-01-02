@@ -12,16 +12,6 @@ import { Calendar, type CalendarProps } from '@unofficial-krds/react/calendar';
 
 import { DateInput, type DateInputProps } from '@unofficial-krds/react/date-input';
 
-import { Masthead, type MastheadProps } from '@unofficial-krds/react/masthead';
-
-import { Identifier, type IdentifierProps } from '@unofficial-krds/react/identifier';
-
-import { Header, type HeaderProps } from '@unofficial-krds/react/header';
-
-import { Footer, type FooterProps } from '@unofficial-krds/react/footer';
-
-import { SkipLink, type SkipLinkProps } from '@unofficial-krds/react/skip-link';
-
 import { MainMenu, type MainMenuProps } from '@unofficial-krds/react/main-menu';
 
 import { Breadcrumb, type BreadcrumbProps } from '@unofficial-krds/react/breadcrumb';
@@ -29,6 +19,8 @@ import { Breadcrumb, type BreadcrumbProps } from '@unofficial-krds/react/breadcr
 import { SideNavigation, type SideNavigationProps } from '@unofficial-krds/react/side-navigation';
 
 import { InPageNavigation, type InPageNavigationProps } from '@unofficial-krds/react/in-page-navigation';
+
+import { PageFrame, type PageFrameProps } from '@unofficial-krds/react/page-frame';
 
 import { Pagination, type PaginationProps } from '@unofficial-krds/react/pagination';
 
@@ -122,25 +114,23 @@ export function CalendarExample(){return <Calendar label="방문 날짜" referen
 
 export function DateInputExample(){return <DateInput label="방문일" name="visit" referenceDate="2024-02-15"/>;}
 
-const MastheadExampleProps = {"governmentService": true} satisfies MastheadProps;
+const GovernmentSpecimen = '공식 정부서비스를 가정한 배너 UI 예시입니다. 실제 공식 정부서비스가 아닙니다.';
 
-export function MastheadExample(){return <><p role="note">공식 정부서비스를 가정한 배너 UI 예시입니다. 실제 공식 정부서비스가 아닙니다.</p><Masthead {...MastheadExampleProps}/></>;}
+const HeaderExampleProps = {"home": {"href": "/local/home", "label": "예제 서비스 홈", "logo": {"src": "/local-assets/specimen-logo.svg", "alt": "예제 서비스 홈"}}, "utilityItems": [{"id": "policy", "label": "이용약관", "href": "/local/policy"}], "mainNavigation": [{"id": "home", "label": "홈", "href": "/local/home"}, {"id": "apply", "label": "신청", "children": [{"id": "apply-new", "label": "신규 신청", "href": "/local/apply"}, {"id": "history", "label": "신청 내역", "href": "/local/history"}]}, {"id": "support", "label": "지원", "href": "/local/support"}], "actionLayout": "horizontal", "sticky": false} satisfies PageFrameProps['header'];
 
-const IdentifierExampleProps = {"institutionName": "독립 예제 운영기관", "logo": {"src": "/local-assets/specimen-logo.svg", "alt": "독립 예제 운영기관"}, "relationshipText": "독립 예제 운영기관이 운영하는 예제 서비스입니다.", "theme": "light"} satisfies IdentifierProps;
+const FooterExampleProps = {"serviceLogo": {"src": "/local-assets/specimen-logo.svg", "alt": "예제 서비스"}, "contacts": [{"label": "예제 문의", "text": "로컬 예제 연락처"}], "utilityLinks": [{"id": "policy", "label": "이용약관", "href": "/local/policy"}], "privacyPolicy": {"href": "/local/privacy", "label": "개인정보처리방침"}, "policyLinks": [{"id": "policy", "label": "이용약관", "href": "/local/policy"}], "copyrightText": "Independent local specimen"} satisfies PageFrameProps['footer'];
 
-export function IdentifierExample(){return <Identifier {...IdentifierExampleProps}/>;}
+const IdentifierExampleProps = {"institutionName": "독립 예제 운영기관", "logo": {"src": "/local-assets/specimen-logo.svg", "alt": "독립 예제 운영기관"}, "relationshipText": "독립 예제 운영기관이 운영하는 예제 서비스입니다.", "theme": "light"} satisfies PageFrameProps['institution'];
 
-const HeaderExampleProps = {"home": {"href": "/local/home", "label": "예제 서비스 홈", "logo": {"src": "/local-assets/specimen-logo.svg", "alt": "예제 서비스 홈"}}, "utilityItems": [{"id": "policy", "label": "이용약관", "href": "/local/policy"}], "mainNavigation": [{"id": "home", "label": "홈", "href": "/local/home"}, {"id": "apply", "label": "신청", "children": [{"id": "apply-new", "label": "신규 신청", "href": "/local/apply"}, {"id": "history", "label": "신청 내역", "href": "/local/history"}]}, {"id": "support", "label": "지원", "href": "/local/support"}], "actionLayout": "horizontal", "sticky": false} satisfies HeaderProps;
+export function MastheadExample(){return <><p role="note">{GovernmentSpecimen}</p><PageFrame governmentService header={HeaderExampleProps}>본문</PageFrame></>;}
 
-export function HeaderExample(){return <Header {...HeaderExampleProps}/>;}
+export function IdentifierExample(){return <><p role="note">{GovernmentSpecimen}</p><PageFrame governmentService institution={IdentifierExampleProps} header={HeaderExampleProps} footer={FooterExampleProps}>본문</PageFrame></>;}
 
-const FooterExampleProps = {"serviceLogo": {"src": "/local-assets/specimen-logo.svg", "alt": "예제 서비스"}, "contacts": [{"label": "예제 문의", "text": "로컬 예제 연락처"}], "utilityLinks": [{"id": "policy", "label": "이용약관", "href": "/local/policy"}], "privacyPolicy": {"href": "/local/privacy", "label": "개인정보처리방침"}, "policyLinks": [{"id": "policy", "label": "이용약관", "href": "/local/policy"}], "copyrightText": "Independent local specimen"} satisfies FooterProps;
+export function HeaderExample(){return <PageFrame governmentService={false} header={HeaderExampleProps}>본문</PageFrame>;}
 
-export function FooterExample(){return <Footer {...FooterExampleProps}/>;}
+export function FooterExample(){return <PageFrame governmentService={false} header={HeaderExampleProps} footer={FooterExampleProps}>본문</PageFrame>;}
 
-const SkipLinkExampleProps = {"links": [{"id": "main", "label": "본문 바로가기", "targetId": "main-content"}], "visibility": "visible"} satisfies SkipLinkProps;
-
-export function SkipLinkExample(){return <SkipLink {...SkipLinkExampleProps}/>;}
+export function SkipLinkExample(){return <PageFrame governmentService={false} header={HeaderExampleProps} skipLinkVisibility="visible">본문</PageFrame>;}
 
 const MainMenuExampleProps = {"items": [{"id": "home", "label": "홈", "href": "/local/home"}, {"id": "support", "label": "지원", "href": "/local/support"}], "currentId": "apply-new", "defaultExpandedId": null, "defaultMobileOpen": false} satisfies MainMenuProps;
 

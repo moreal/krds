@@ -17,7 +17,7 @@
     {
       "framework": "react",
       "sourcePath": "packages/react/examples/catalog.tsx",
-      "sourceSha256": "563614bc5217cb06aa4a69adf5d61f8dd57d0ff6f6ad77bb788d3a3896905fb5",
+      "sourceSha256": "5ea072e22db807227bd4b1de7776ce47246f7d54cbe477c6c38b24757d8df8db",
       "componentIds": [
         "button",
         "native-select",
@@ -4859,26 +4859,26 @@
     {
       "sourcePath": "packages/react/package.json",
       "outputPath": "sources/packages/react/package.json.txt",
-      "bytes": 8475,
-      "sha256": "e1590d2164604e56f8afdc09cc339d32801f28d719da7e65031aaa61c771f64d"
+      "bytes": 8004,
+      "sha256": "e01c6d6787619e35bab652ef2cbb120a8bac83592f61517e29675d52c194a0d9"
     },
     {
       "sourcePath": "docs/compatibility/react.md",
       "outputPath": "sources/docs/compatibility/react.md.txt",
-      "bytes": 3482,
-      "sha256": "7d5128873df6c9ba435675adbd052b55b7a703b6ed7f3974f6682038c79300a4"
+      "bytes": 3620,
+      "sha256": "7437b5ee84a8e4423f428edf1e1e53848805f860f01859e34d379d6002c5e8d2"
     },
     {
       "sourcePath": "packages/react/examples/catalog.tsx",
       "outputPath": "sources/packages/react/examples/catalog.tsx.txt",
-      "bytes": 22503,
-      "sha256": "563614bc5217cb06aa4a69adf5d61f8dd57d0ff6f6ad77bb788d3a3896905fb5"
+      "bytes": 22413,
+      "sha256": "5ea072e22db807227bd4b1de7776ce47246f7d54cbe477c6c38b24757d8df8db"
     },
     {
       "sourcePath": "apps/fixture-react/src/CatalogExample.tsx",
       "outputPath": "sources/apps/fixture-react/src/CatalogExample.tsx.txt",
-      "bytes": 37822,
-      "sha256": "6b98d7a8421e2bb3119dd7f23066b53871fbe07ce9b6c9b78ec4c0f3ca0e10a3"
+      "bytes": 38901,
+      "sha256": "d8cf54e5a80ba57fae10e7506bb7ce4f8188ed44f50c6762e03b8818e53471e9"
     },
     {
       "sourcePath": "apps/fixture-react/src/main.tsx",
@@ -9826,8 +9826,8 @@
     },
     {
       "path": "packages/react/package.json",
-      "bytes": 8475,
-      "sha256": "e1590d2164604e56f8afdc09cc339d32801f28d719da7e65031aaa61c771f64d"
+      "bytes": 8004,
+      "sha256": "e01c6d6787619e35bab652ef2cbb120a8bac83592f61517e29675d52c194a0d9"
     },
     {
       "path": "packages/solid/package.json",
@@ -9907,12 +9907,12 @@
     {
       "path": "apps/docs/example-evidence.json",
       "bytes": 198708,
-      "sha256": "d111492a6ceb88ff2670a768d7878bddffbcaabcaf0914ae9f264b250a67360c"
+      "sha256": "3f6471edf256f6f6fa827d106fb8b8d3c0cea3d7aae5c7a0f476cc548d231a3f"
     },
     {
       "path": "packages/react/examples/catalog.tsx",
-      "bytes": 22503,
-      "sha256": "563614bc5217cb06aa4a69adf5d61f8dd57d0ff6f6ad77bb788d3a3896905fb5"
+      "bytes": 22413,
+      "sha256": "5ea072e22db807227bd4b1de7776ce47246f7d54cbe477c6c38b24757d8df8db"
     },
     {
       "path": "apps/docs/compiler-checkpoints/final-versions/react/proof.json",
@@ -10476,8 +10476,8 @@
     },
     {
       "path": "catalog/component-guides/masthead.json",
-      "bytes": 692,
-      "sha256": "5bd6eec2b2e4494c68b596716bfe79d96db602ab388784e5e6119c954def808b"
+      "bytes": 853,
+      "sha256": "d1ce802cdbc5097eded26833b661aff6a6631748e399335b4f1bfd382bc02c0f"
     },
     {
       "path": "upstream/krds/raw/components/component_02_02.html",
@@ -10491,8 +10491,8 @@
     },
     {
       "path": "catalog/component-guides/identifier.json",
-      "bytes": 1235,
-      "sha256": "9bd8344c070c7bcd78e02eaa20ebb797f3360882a668c22174e915a2bdfbb616"
+      "bytes": 1451,
+      "sha256": "2b2f3bfe21b5027ee171324a9a52699ac9f6cc2cf84a6eaabea1a6fd812ec4c3"
     },
     {
       "path": "upstream/krds/raw/components/component_02_03.html",
@@ -10506,8 +10506,8 @@
     },
     {
       "path": "catalog/component-guides/header.json",
-      "bytes": 3643,
-      "sha256": "dd8831d447f8ff84182444fc99ed8ef78cf698ef0ebdb2f276f0c402974145ec"
+      "bytes": 3792,
+      "sha256": "08f058cce36db06b62bfb38670c53e4523d05b22a902c26bd3eb798b49b545d4"
     },
     {
       "path": "upstream/krds/raw/components/component_02_04.html",
@@ -10521,8 +10521,8 @@
     },
     {
       "path": "catalog/component-guides/footer.json",
-      "bytes": 2154,
-      "sha256": "a38efd79058d7fe7fcaf537217b80efe0c14bae5b16ec1bc447af6f6218a8644"
+      "bytes": 2357,
+      "sha256": "ed87990a8cd1775b7dd1246b24d52c948abec805980894fd46a2518f3e70efa8"
     },
     {
       "path": "upstream/krds/raw/components/component_03_01.html",
@@ -10536,8 +10536,8 @@
     },
     {
       "path": "catalog/component-guides/skip-link.json",
-      "bytes": 1857,
-      "sha256": "d8240b23452431511e1f2ceb3889d4ddd9d74664386ac7fb66b33fe6dd4503ea"
+      "bytes": 2062,
+      "sha256": "775602671335a358ad0bf38228e5020e5360397585560cd8eaef4357479029f1"
     },
     {
       "path": "upstream/krds/raw/components/component_03_02.html",
@@ -11276,8 +11276,8 @@
     },
     {
       "path": "docs/compatibility/framework-usage.md",
-      "bytes": 3642,
-      "sha256": "1f3e1fc1e577368b1c060333d70641a200af5594d3b9bb48dfb264b256bc9bd0"
+      "bytes": 5493,
+      "sha256": "b2042d2943871d639cf57551a36a22d2fb15dd5f3ec2253fac03286f4bbe5cca"
     },
     {
       "path": "apps/docs/artifact-checkpoint.json",
@@ -11376,13 +11376,13 @@
     },
     {
       "path": "docs/compatibility/react.md",
-      "bytes": 3482,
-      "sha256": "7d5128873df6c9ba435675adbd052b55b7a703b6ed7f3974f6682038c79300a4"
+      "bytes": 3620,
+      "sha256": "7437b5ee84a8e4423f428edf1e1e53848805f860f01859e34d379d6002c5e8d2"
     },
     {
       "path": "apps/fixture-react/src/CatalogExample.tsx",
-      "bytes": 37822,
-      "sha256": "6b98d7a8421e2bb3119dd7f23066b53871fbe07ce9b6c9b78ec4c0f3ca0e10a3"
+      "bytes": 38901,
+      "sha256": "d8cf54e5a80ba57fae10e7506bb7ce4f8188ed44f50c6762e03b8818e53471e9"
     },
     {
       "path": "apps/fixture-react/src/main.tsx",

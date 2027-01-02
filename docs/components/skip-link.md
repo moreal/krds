@@ -17,6 +17,7 @@ title: 'Skip link'
 
 ## 알아 둘 점 {#notes}
 
+- React에서는 따로 내보내지 않습니다. [`PageFrame`](../compatibility/README.md#react-page-frame)이 첫 링크를 본문에 연결하고, 더 필요한 링크는 `extraSkipLinks`로 받습니다.
 - Lit처럼 목적지가 Shadow DOM 안에 있으면 링크로 찾을 수 없습니다. 건너뛰기 링크와 같은 루트 안이나 light DOM에 둡니다.
 
 ## 접근성 {#accessibility}

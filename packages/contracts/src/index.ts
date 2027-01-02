@@ -21,3 +21,4 @@ export { formatFileSize } from './file-size.js';
 export { metadataLabels } from './metadata-labels.js';
 export { coachPosition } from './coach-position.js';
 export type { CoachPosition } from './coach-position.js';
+export type * from './page-frame.js';

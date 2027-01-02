@@ -29,7 +29,6 @@ import {
   Footer,
   Header,
   HelpPanel,
-  Identifier,
   Image,
   InPageNavigation,
   LanguageSwitcher,
@@ -349,23 +348,32 @@ export const FileUploadExample = component$(() => {
   );
 });
 
-export const MastheadExample = component$(() => (
-  <>
-    <SkipLink
-      links={[{ id: 'main', label: '본문 바로가기', targetId: 'main-content' }]}
-    />
-    <p role="note">
-      공식 정부서비스를 가정한 배너 UI 예시입니다. 실제 공식 정부서비스가
-      아닙니다.
-    </p>
-    <Masthead governmentService={true} />
-    <section id="main-content" tabIndex={-1}>
-      <h2>독립 로컬 예제</h2>
-    </section>
-  </>
-));
+const serviceHeader = {
+  home: {
+    href: '#local-home',
+    label: '예제 서비스 홈',
+    logo: {
+      src: '/krds/previews/qwik/local-assets/specimen-logo.svg',
+      alt: '예제 서비스 홈',
+    },
+  },
+  utilityItems: [],
+  mainNavigation: [],
+};
 
-const identifier = {
+const serviceFooter = {
+  serviceLogo: {
+    src: '/krds/previews/qwik/local-assets/specimen-logo.svg',
+    alt: '예제 서비스',
+  },
+  contacts: [{ label: '예제 문의', text: '로컬 예제 연락처' }],
+  utilityLinks: [{ id: 'policy', label: '이용약관', href: '#local-policy' }],
+  privacyPolicy: { href: '#local-privacy', label: '개인정보처리방침' },
+  policyLinks: [{ id: 'policy', label: '이용약관', href: '#local-policy' }],
+  copyrightText: 'Independent local specimen',
+};
+
+const operatingInstitution = {
   institutionName: '독립 예제 운영기관',
   logo: {
     src: '/krds/previews/qwik/local-assets/specimen-logo.svg',
@@ -375,17 +383,51 @@ const identifier = {
   theme: 'light' as const,
 };
 
+export const MastheadExample = component$(() => (
+  <>
+    <p role="note">
+      공식 정부서비스를 가정한 배너 UI 예시입니다. 실제 공식 정부서비스가
+      아닙니다.
+    </p>
+    <SkipLink
+      links={[
+        { id: 'main', label: '본문 바로가기', targetId: 'main-content' },
+      ]}
+    />
+    <Masthead governmentService />
+    <Header {...serviceHeader} />
+    <main id="main-content" tabIndex={-1}>
+      <h2>독립 로컬 예제</h2>
+    </main>
+  </>
+));
+
 export const IdentifierExample = component$(() => (
-  <footer aria-label="예제 기관 정보">
-    <p>로컬 예제 서비스 문의 안내</p>
-    <Identifier {...identifier} />
-  </footer>
+  <>
+    <p role="note">
+      공식 정부서비스를 가정한 배너 UI 예시입니다. 실제 공식 정부서비스가
+      아닙니다.
+    </p>
+    <SkipLink
+      links={[
+        { id: 'main', label: '본문 바로가기', targetId: 'main-content' },
+      ]}
+    />
+    <Masthead governmentService />
+    <Header {...serviceHeader} />
+    <main id="main-content" tabIndex={-1}>
+      <h2>독립 로컬 예제</h2>
+    </main>
+    <Footer {...serviceFooter} institution={operatingInstitution} />
+  </>
 ));
 
 export const HeaderExample = component$(() => (
   <>
     <SkipLink
-      links={[{ id: 'main', label: '본문 바로가기', targetId: 'main-content' }]}
+      links={[
+        { id: 'main', label: '본문 바로가기', targetId: 'main-content' },
+      ]}
     />
     <Header
       actionLayout="horizontal"
@@ -414,48 +456,42 @@ export const HeaderExample = component$(() => (
         { id: 'support', label: '지원', href: '#local-support' },
       ]}
     />
-    <section id="main-content" tabIndex={-1} style={{ 'min-height': '400px' }}>
+    <main id="main-content" tabIndex={-1}>
       <h1>예제 신청 서비스</h1>
       <p>지역별 신청 정보를 확인하세요.</p>
-    </section>
+    </main>
   </>
 ));
 
 export const FooterExample = component$(() => (
   <>
-    <Footer
-      serviceLogo={{
-        src: '/krds/previews/qwik/local-assets/specimen-logo.svg',
-        alt: '예제 서비스',
-      }}
-      contacts={[{ label: '예제 문의', text: '로컬 예제 연락처' }]}
-      utilityLinks={[
-        { id: 'policy', label: '이용약관', href: '#local-policy' },
+    <SkipLink
+      links={[
+        { id: 'main', label: '본문 바로가기', targetId: 'main-content' },
       ]}
-      privacyPolicy={{ href: '#local-privacy', label: '개인정보처리방침' }}
-      policyLinks={[{ id: 'policy', label: '이용약관', href: '#local-policy' }]}
-      copyrightText="Independent local specimen"
-      institution={{
-        ...identifier,
-        relationshipText: '독립 운영기관이 운영하는 예제 서비스입니다.',
-      }}
     />
+    <Header {...serviceHeader} />
+    <main id="main-content" tabIndex={-1}>
+      <h2>독립 로컬 예제</h2>
+    </main>
+    <Footer {...serviceFooter} />
   </>
 ));
 
 export const SkipLinkExample = component$(() => (
   <>
     <SkipLink
-      links={[{ id: 'main', label: '본문 바로가기', targetId: 'main-content' }]}
-      visibility="focus-revealed"
+      links={[
+        { id: 'main', label: '본문 바로가기', targetId: 'main-content' },
+      ]}
     />
-    <p>본문 앞의 예제 안내</p>
-    <section id="main-content" tabIndex={-1}>
+    <Header {...serviceHeader} />
+    <main id="main-content" tabIndex={-1}>
       <h2>신청 본문</h2>
       <Button variant="secondary" size="small">
         신청서 작성
       </Button>
-    </section>
+    </main>
   </>
 ));
 
