@@ -1,8 +1,9 @@
 import { defineConfig, type Plugin } from 'vite';
-import { qwikVite } from '@builder.io/qwik/optimizer';
+import { qwikVite, type QwikVitePlugin } from '@builder.io/qwik/optimizer';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { sha256 } from '../../tools/docs-previews/contract.mjs';
+import { sortBundleGraph } from '../../tools/docs-previews/qwik-manifest.mjs';
 
 const app = process.cwd();
 const root = resolve(app, '../..');
@@ -61,11 +62,23 @@ function deployedInventory(): Plugin {
   };
 }
 
+function stableBundleGraph(): Plugin {
+  return {
+    name: 'krds-docs-stable-bundle-graph',
+    configResolved({ plugins }) {
+      const qwik = plugins.find(plugin => plugin.name === 'vite-plugin-qwik') as QwikVitePlugin | undefined;
+      if (!qwik) throw new Error('vite-plugin-qwik not found');
+      qwik.api.registerBundleGraphAdder(manifest => { sortBundleGraph(manifest); return {}; });
+    },
+  };
+}
+
 export default defineConfig({
   base: '/krds/previews/qwik/',
   publicDir: false,
   plugins: [
     deployedInventory(),
+    stableBundleGraph(),
     qwikVite({
       client: { input: 'src/docs-preview/entry.client.tsx', outDir: 'dist/docs-preview' },
       // build.mjs passes the normalized client manifest; without it the optimizer would read a shared os.tmpdir() file.
