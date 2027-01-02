@@ -1,0 +1,36 @@
+{
+  "patterns": [
+    {
+      "id": "form-errors",
+      "componentId": "text-input",
+      "exportName": "FormErrors",
+      "title": "입력과 오류",
+      "description": "틀린 곳을 알려 주고 고치게 합니다.",
+      "components": ["text-input", "radio-group"]
+    },
+    {
+      "id": "search-results",
+      "componentId": "structured-list",
+      "exportName": "SearchResults",
+      "title": "검색과 목록",
+      "description": "찾고, 거르고, 페이지를 넘깁니다.",
+      "components": ["native-select", "structured-list", "pagination"]
+    },
+    {
+      "id": "consent",
+      "componentId": "modal",
+      "exportName": "Consent",
+      "title": "동의와 확인",
+      "description": "약관에 동의하고 제출 전에 확인합니다.",
+      "components": ["checkbox", "modal"]
+    },
+    {
+      "id": "service-layout",
+      "componentId": "header",
+      "exportName": "ServiceLayout",
+      "title": "서비스 화면 틀",
+      "description": "헤더, 메뉴, 푸터를 배치합니다.",
+      "components": ["header", "footer", "skip-link"]
+    }
+  ]
+}

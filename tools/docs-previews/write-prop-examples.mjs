@@ -3,9 +3,10 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { dirname, resolve } from 'node:path';
 import { frameworks } from './contract.mjs';
 import { isPropExample, loadPropExamples, propExampleId, propSnippet } from './prop-examples.mjs';
+import { isPatternExample, loadPatternExamples, patternExampleId, patternSource } from './pattern-examples.mjs';
 
 const root = resolve(import.meta.dirname, '../..');
-const examples = loadPropExamples(root);
+const examples = loadPropExamples(root), patterns = loadPatternExamples(root);
 const outputs = new Map();
 const generatedDirectories = [];
 
@@ -14,20 +15,28 @@ for (const framework of frameworks) {
   generatedDirectories.push(directory);
   const definitionsPath = `${previews}/definitions.json`;
   const written = JSON.parse(readFileSync(resolve(root, definitionsPath), 'utf8'));
-  const demos = written.demos.filter(demo => !isPropExample(demo.exampleId));
+  const demos = written.demos.filter(demo => !isPropExample(demo.exampleId) && !isPatternExample(demo.exampleId));
   const imports = [], entries = [];
-  examples.forEach((example, index) => {
-    const { componentId } = example, { code, extension, language, symbol } = propSnippet(framework, example);
-    const path = `${directory}/${componentId}/${example.id}.${extension}`, name = `Example${index}`;
-    const specifier = `./${componentId}/${example.id}${['svelte', 'vue'].includes(framework) ? `.${extension}` : ''}`;
-    outputs.set(path, code);
-    imports.push(['svelte', 'vue'].includes(framework) ? `import ${name} from '${specifier}';` : `import { ${symbol} as ${name} } from '${specifier}';`);
-    entries.push(`  '${componentId}/${propExampleId(example)}': ${name},`);
+  const modules = [
+    ...examples.map(example => {
+      const { code, extension, language, symbol } = propSnippet(framework, example), file = `${example.componentId}/${example.id}.${extension}`;
+      outputs.set(`${directory}/${file}`, code);
+      return { componentId: example.componentId, exampleId: propExampleId(example), path: `${directory}/${file}`, specifier: `./${file}`, language, symbol };
+    }),
+    ...patterns.map(pattern => {
+      const { file, language, symbol } = patternSource(framework, pattern);
+      return { componentId: pattern.componentId, exampleId: patternExampleId(pattern), path: `${previews}/${file}`, specifier: `../${file}`, language, symbol };
+    }),
+  ];
+  modules.forEach(({ componentId, exampleId, path, specifier, language, symbol }, index) => {
+    const name = `Example${index}`;
+    imports.push(['svelte', 'vue'].includes(framework) ? `import ${name} from '${specifier}';` : `import { ${symbol} as ${name} } from '${specifier.replace(/\.tsx?$/, '')}';`);
+    entries.push(`  '${componentId}/${exampleId}': ${name},`);
     const defaultAt = demos.findIndex(demo => demo.componentId === componentId && demo.exampleId === 'default');
     const before = demos[defaultAt], { ranges: _ranges, ...sourceStyle } = before.sources.find(source => source.role === 'style');
     const siblings = demos.filter(demo => demo.componentId === componentId).length;
     demos.splice(defaultAt + siblings, 0, {
-      ...before, exampleId: propExampleId(example),
+      ...before, exampleId,
       sources: [
         { path, role: 'example', language, symbolOrBranch: symbol },
         { path: `${directory}/index.ts`, role: 'host', language: 'ts', symbolOrBranch: 'propExamples' },

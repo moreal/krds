@@ -6,7 +6,9 @@
   "pages": [
     {
       "path": "404.html",
-      "headingIds": []
+      "headingIds": [
+        "page-not-found"
+      ]
     },
     {
       "path": "_legal/index.html",
@@ -842,7 +844,7 @@
     {
       "path": "patterns/index.html",
       "headingIds": [
-        "local-service-pattern-examples"
+        "patterns"
       ]
     },
     {
@@ -851,6 +853,38 @@
         "guidance-provenance-and-rights",
         "source-to-contract-mapping",
         "supplemental-source-hashes"
+      ]
+    },
+    {
+      "path": "patterns/form-errors.html",
+      "headingIds": [
+        "form-errors",
+        "behavior",
+        "components"
+      ]
+    },
+    {
+      "path": "patterns/search-results.html",
+      "headingIds": [
+        "search-results",
+        "behavior",
+        "components"
+      ]
+    },
+    {
+      "path": "patterns/consent.html",
+      "headingIds": [
+        "consent",
+        "behavior",
+        "components"
+      ]
+    },
+    {
+      "path": "patterns/service-layout.html",
+      "headingIds": [
+        "service-layout",
+        "behavior",
+        "components"
       ]
     }
   ],

@@ -4467,36 +4467,6 @@
       "sha256": "c1a18d78b4aa2ef1c4e1758bd1628a10715b8a76a4295964df21aabfb3fbd7f7"
     },
     {
-      "sourcePath": "examples/pattern-specs/form-errors.md",
-      "outputPath": "sources/examples/pattern-specs/form-errors.md.txt",
-      "bytes": 5839,
-      "sha256": "73ebabb4d424105ce9ea20dc954d77c0551aed0bb70cd687a7353ba8854dbe79"
-    },
-    {
-      "sourcePath": "examples/pattern-specs/search-results.md",
-      "outputPath": "sources/examples/pattern-specs/search-results.md.txt",
-      "bytes": 6589,
-      "sha256": "ee6ace3155753fde60e662fb38d9e556cabffc1fe6e15043da22ed93280ab20c"
-    },
-    {
-      "sourcePath": "examples/pattern-specs/consent-confirmation.md",
-      "outputPath": "sources/examples/pattern-specs/consent-confirmation.md.txt",
-      "bytes": 6066,
-      "sha256": "19409da63f6ddc64a00c6c16064ae32a47b15050edcf987041b9680f086f6f98"
-    },
-    {
-      "sourcePath": "examples/pattern-specs/service-layout.md",
-      "outputPath": "sources/examples/pattern-specs/service-layout.md.txt",
-      "bytes": 5745,
-      "sha256": "3610fdb66790545a5979bebe8ece10a8dd10cb84691d5df531f7c01737388015"
-    },
-    {
-      "sourcePath": "packages/test-contracts/src/patterns/index.ts",
-      "outputPath": "sources/packages/test-contracts/src/patterns/index.ts.txt",
-      "bytes": 782,
-      "sha256": "53e51dd5d7b63c09cc9123fc1969080cc3ed4037f46892971a336c8bfe25934d"
-    },
-    {
       "sourcePath": "ATTRIBUTION.md",
       "outputPath": "sources/ATTRIBUTION.md.txt",
       "bytes": 2409,
@@ -4519,6 +4489,36 @@
       "outputPath": "sources/docs/patterns/evidence/sources.json.txt",
       "bytes": 5237,
       "sha256": "f90a8fb1b5cf7fe3a8e11813ed5dba7af76958411a1b5d7f9924b41e94829d06"
+    },
+    {
+      "sourcePath": "packages/test-contracts/src/patterns/index.ts",
+      "outputPath": "sources/packages/test-contracts/src/patterns/index.ts.txt",
+      "bytes": 782,
+      "sha256": "53e51dd5d7b63c09cc9123fc1969080cc3ed4037f46892971a336c8bfe25934d"
+    },
+    {
+      "sourcePath": "examples/pattern-specs/form-errors.md",
+      "outputPath": "sources/examples/pattern-specs/form-errors.md.txt",
+      "bytes": 5839,
+      "sha256": "73ebabb4d424105ce9ea20dc954d77c0551aed0bb70cd687a7353ba8854dbe79"
+    },
+    {
+      "sourcePath": "examples/pattern-specs/search-results.md",
+      "outputPath": "sources/examples/pattern-specs/search-results.md.txt",
+      "bytes": 6589,
+      "sha256": "ee6ace3155753fde60e662fb38d9e556cabffc1fe6e15043da22ed93280ab20c"
+    },
+    {
+      "sourcePath": "examples/pattern-specs/consent-confirmation.md",
+      "outputPath": "sources/examples/pattern-specs/consent-confirmation.md.txt",
+      "bytes": 6066,
+      "sha256": "19409da63f6ddc64a00c6c16064ae32a47b15050edcf987041b9680f086f6f98"
+    },
+    {
+      "sourcePath": "examples/pattern-specs/service-layout.md",
+      "outputPath": "sources/examples/pattern-specs/service-layout.md.txt",
+      "bytes": 5745,
+      "sha256": "3610fdb66790545a5979bebe8ece10a8dd10cb84691d5df531f7c01737388015"
     },
     {
       "sourcePath": "specs/components/header.md",
@@ -9890,9 +9890,34 @@
       "sha256": "be0ebf063a6951a34e468a0cfb883489d95ff4afc0802b37da279cb06a75b841"
     },
     {
+      "path": "catalog/pattern-examples.json",
+      "bytes": 1109,
+      "sha256": "2f391e2e3d91d97fd1ef68c6e1127e30b0d4aa51ccd6167ba3b3135ebe24488a"
+    },
+    {
       "path": "docs/patterns/README.md",
-      "bytes": 1655,
-      "sha256": "79b4cabeb540770bd9d1c9e353d49999fcfe6e6e11dba2970c9b87912e12b778"
+      "bytes": 915,
+      "sha256": "048155779c42b5ddfb15ec0bb4411e235f08e200961943c110cb97b81008b59a"
+    },
+    {
+      "path": "docs/patterns/form-errors.md",
+      "bytes": 751,
+      "sha256": "6aa65092c00a20b42e948a23a7e80f5e9656473f42ad0efe0004c52baecf35ed"
+    },
+    {
+      "path": "docs/patterns/search-results.md",
+      "bytes": 672,
+      "sha256": "47171dbd88832472467d04a134883006b7a84dce93ce5130379ad297be78119d"
+    },
+    {
+      "path": "docs/patterns/consent.md",
+      "bytes": 596,
+      "sha256": "3d8ec48665e4c890211f2ab0c5cef0ec720ea774f37197456da278c4eda787c3"
+    },
+    {
+      "path": "docs/patterns/service-layout.md",
+      "bytes": 759,
+      "sha256": "1899687eaa21813bfb58317c95415aafe053355cf3e5d56142597e5e228d97f9"
     },
     {
       "path": "docs/patterns/native-handoff.md",
@@ -9901,8 +9926,8 @@
     },
     {
       "path": "docs/patterns/sources.md",
-      "bytes": 7006,
-      "sha256": "2eccc036bb927c21477bc5a1b64e83f3a32b32600a7035a3e216254e0989a333"
+      "bytes": 7634,
+      "sha256": "0b4f0201be352a3014bda71761aa4686e8c1f3c9eb560c5734ba9e889d04371d"
     },
     {
       "path": "apps/docs/example-evidence.json",
@@ -11335,6 +11360,21 @@
       "sha256": "c1a18d78b4aa2ef1c4e1758bd1628a10715b8a76a4295964df21aabfb3fbd7f7"
     },
     {
+      "path": "ATTRIBUTION.md",
+      "bytes": 2409,
+      "sha256": "cca428ecc1b7e3495031a1adf9b3b9c90d6ddbb63f0e430d88520d1096bed00a"
+    },
+    {
+      "path": "THIRD-PARTY-NOTICES.md",
+      "bytes": 49869,
+      "sha256": "69af0d9d2281f522c32b3917600547315767fdcc7b0303926db4c052df01b4af"
+    },
+    {
+      "path": "packages/test-contracts/src/patterns/index.ts",
+      "bytes": 782,
+      "sha256": "53e51dd5d7b63c09cc9123fc1969080cc3ed4037f46892971a336c8bfe25934d"
+    },
+    {
       "path": "examples/pattern-specs/form-errors.md",
       "bytes": 5839,
       "sha256": "73ebabb4d424105ce9ea20dc954d77c0551aed0bb70cd687a7353ba8854dbe79"
@@ -11353,21 +11393,6 @@
       "path": "examples/pattern-specs/service-layout.md",
       "bytes": 5745,
       "sha256": "3610fdb66790545a5979bebe8ece10a8dd10cb84691d5df531f7c01737388015"
-    },
-    {
-      "path": "packages/test-contracts/src/patterns/index.ts",
-      "bytes": 782,
-      "sha256": "53e51dd5d7b63c09cc9123fc1969080cc3ed4037f46892971a336c8bfe25934d"
-    },
-    {
-      "path": "ATTRIBUTION.md",
-      "bytes": 2409,
-      "sha256": "cca428ecc1b7e3495031a1adf9b3b9c90d6ddbb63f0e430d88520d1096bed00a"
-    },
-    {
-      "path": "THIRD-PARTY-NOTICES.md",
-      "bytes": 49869,
-      "sha256": "69af0d9d2281f522c32b3917600547315767fdcc7b0303926db4c052df01b4af"
     },
     {
       "path": "specs/components/README.md",

@@ -52,6 +52,39 @@ export async function exercise(p, scenario, hooks = {}) {
   };
   const formReset = async check => { const reset = button(/^(입력 초기화|예제 초기화)$/); if (await reset.count()) { await reset.click(); await check(); } };
   switch (id) {
+    case 'text-input/pattern-form-errors': {
+      const name = p.getByLabel('신청인 이름').first(), radios = p.getByRole('radio'), submit = button('신청하기', true);
+      const focused = (target, message) => expect.poll(() => isFocused(target), { message }).toBe(true);
+      await submit.click(); await visibleText('신청인 이름을 입력하세요.'); await visibleText('받는 방법을 고르세요.');
+      await focused(name, 'focus moves to the first missing field'); await hooks.shot?.('errors');
+      await name.fill('김모두'); await expect(p.getByText('신청인 이름을 입력하세요.')).toHaveCount(0);
+      await submit.click(); await focused(radios.first(), 'focus moves to the missing choice');
+      await p.getByText('창구에서 받기', { exact: true }).click(); await expect(radios.last()).toBeChecked();
+      await submit.click(); await expect(p.getByRole('status')).toHaveText('신청을 접수했습니다.'); await expect(name).toHaveValue('김모두'); await changed(); break;
+    }
+    case 'structured-list/pattern-search-results': {
+      const status = p.getByRole('status').first(), select = p.getByRole('combobox').first(), query = p.getByRole('searchbox').first(), search = button('검색', true);
+      await expect(status).toHaveText('안내 7건'); await visibleText('이사한 뒤 주소 바꾸기');
+      const last = p.getByRole('navigation').first().getByText('3', { exact: true }).first(); await last.click(); await visibleText('무료 공연 예약하기');
+      await select.selectOption('culture'); await expect(status).toHaveText('안내 3건'); await visibleText('도서관 회원 가입하기');
+      await select.selectOption('all'); await query.fill('신청'); await expect(status).toHaveText('안내 7건');
+      await search.click(); await expect(status).toHaveText('안내 2건'); await hooks.shot?.('found');
+      await query.fill('여권'); await query.press('Enter'); await expect(status).toHaveText('찾는 안내가 없습니다. 검색어나 분야를 바꿔 보세요.'); await changed(); break;
+    }
+    case 'modal/pattern-consent': {
+      const required = p.getByRole('checkbox').first(), submit = button('신청하기', true), dialog = p.getByRole('dialog').first();
+      await submit.click(); await visibleText('신청하려면 필수 안내에 동의해야 합니다.'); await expect(dialog).toBeHidden();
+      await expect.poll(() => isFocused(required), { message: 'focus moves to the required consent' }).toBe(true); await hooks.shot?.('refused');
+      await keyboard.press('Space'); await expect(required).toBeChecked(); await expect(p.getByText('신청하려면 필수 안내에 동의해야 합니다.')).toHaveCount(0);
+      await submit.click(); await expect(dialog).toBeVisible(); await visibleText('문자 소식: 받지 않음'); await hooks.shot?.('confirming');
+      await button('돌아가기', true).click(); await expect(dialog).toBeHidden(); await expect(p.getByText('신청을 접수했습니다.')).toHaveCount(0);
+      await submit.click(); await expect(dialog).toBeVisible(); await button('신청', true).click(); await expect(dialog).toBeHidden(); await visibleText('신청을 접수했습니다.'); await changed(); break;
+    }
+    case 'header/pattern-service-layout': {
+      await expect(p.getByRole('heading', { name: '이사한 뒤 할 일' })).toBeVisible();
+      await expect(p.locator('header, [role=banner]').first()).toBeVisible(); await expect(p.locator('footer, [role=contentinfo]').first()).toBeVisible();
+      await changed(); break;
+    }
     case 'button': case 'button/secondary': {
       const b = example('[data-krds-component="button"][data-krds-part="root"]').first();
       await expectChange(() => b.click(), 'button activation'); await changed(); break;

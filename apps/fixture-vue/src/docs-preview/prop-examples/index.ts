@@ -44,6 +44,10 @@ import Example42 from './text-input/size.vue';
 import Example43 from './textarea/count.vue';
 import Example44 from './textarea/rows.vue';
 import Example45 from './textarea/error.vue';
+import Example46 from '../patterns/form-errors.vue';
+import Example47 from '../patterns/search-results.vue';
+import Example48 from '../patterns/consent.vue';
+import Example49 from '../patterns/service-layout.vue';
 
 export const propExamples = {
   'accordion/props-items': Example0,
@@ -92,4 +96,8 @@ export const propExamples = {
   'textarea/props-count': Example43,
   'textarea/props-rows': Example44,
   'textarea/props-error': Example45,
+  'text-input/pattern-form-errors': Example46,
+  'structured-list/pattern-search-results': Example47,
+  'modal/pattern-consent': Example48,
+  'header/pattern-service-layout': Example49,
 };

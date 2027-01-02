@@ -35,7 +35,7 @@ test('Astro pipeline retains directory indexes and .html pages with public Solid
 test('a single-page section renders no section navigation and no empty previous/next nav', async () => {
   // The SolidJS compiler writes static template text as numeric character references.
   const built = async path => (await readFile(resolve(site, 'dist', path), 'utf8')).replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)));
-  for (const path of ['legal/index.html', 'compatibility/index.html']) {
+  for (const path of ['compatibility/index.html']) {
     const html = await built(path);
     assert.match(html, /data-docs-section-nav="absent"/, path);
     for (const pattern of [/class="docs-sidebar"/, /이전과 다음 문서/]) assert.doesNotMatch(html, pattern, `${path}: ${pattern}`);

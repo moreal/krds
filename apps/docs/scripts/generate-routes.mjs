@@ -3,9 +3,11 @@ import { readFileSync } from 'node:fs';
 import { resolve, relative, dirname } from 'node:path';
 import { validateRegistry } from '../../../tools/docs-previews/contract.mjs';
 import { buildPages, buildSearchRecords, buildNavigation } from './content.mjs';
+import { linkComponentNames } from './component-links.mjs';
 import { demoFiles, withoutArtifactHash } from './demo-files.mjs';
 import { replacePropsProseWithExamples } from './prop-examples.mjs';
 import { isPropExample, loadPropExamples } from '../../../tools/docs-previews/prop-examples.mjs';
+import { isPatternExample, loadPatternExamples, patternExampleId } from '../../../tools/docs-previews/pattern-examples.mjs';
 const site=resolve(import.meta.dirname,'..');
 const routesDirectory=resolve(site,'src/pages'); const generatedDirectory=resolve(site,'src/generated');
 const pages=await buildPages(site);
@@ -27,16 +29,24 @@ componentIndex.blocks[componentTable]={type:'cards',label:'컴포넌트',filterL
 const searchAliases=new Map(webComponents.map(component=>[`components/${component.id}.md`,[component.nameKo]]));
 const publishedTokenFiles=new Map();
 const publishTokenFile=async(url,text)=>{if(publishedTokenFiles.has(url)){if(publishedTokenFiles.get(url)!==text)throw new Error(`${url}: inconsistent highlight tokens`);return;}publishedTokenFiles.set(url,text);await writeFile(publicSource(url),text);};
+const patterns=loadPatternExamples(resolve(site,'../..'));
+const patternPages=new Map(patterns.map(pattern=>[`patterns/${pattern.id}.md`,pattern]));
+const nameOf=new Map(webComponents.map(component=>[component.id,component.nameEn]));
+const patternIndex=pages.find(page=>page.sourcePath==='patterns/index.md');
+const patternTable=patternIndex.blocks.findIndex(block=>block.type==='table');
+if(patternTable<0)throw new Error('patterns/index.md: the pattern table is missing');
+patternIndex.blocks[patternTable]={type:'patterns',items:patterns.map(({id,title,description,components})=>({id,href:`/krds/patterns/${id}.html`,title,description,components:components.map(component=>nameOf.get(component)).join(', ')}))};
 for(const page of pages){
- const componentId=componentPages.get(page.sourcePath);
- const records=registry.filter(record=>record.componentId===componentId&&!isPropExample(record.exampleId));
+ const pattern=patternPages.get(page.sourcePath),componentId=pattern?.componentId??componentPages.get(page.sourcePath);
+ const records=registry.filter(record=>record.componentId===componentId&&(pattern?record.exampleId===patternExampleId(pattern):!isPropExample(record.exampleId)&&!isPatternExample(record.exampleId)));
  if(!componentId||!records.length)continue;
  page.demos=await Promise.all(records.map(async record=>({...withoutArtifactHash(record),files:await demoFiles(record,url=>readFile(publicSource(url)),publishTokenFile)})));
  const title=page.blocks.findIndex(block=>block.type==='heading'&&block.level===1);
  const summary=page.blocks[title+1]?.type==='paragraph'?1:0;
- page.blocks.splice(title+1+summary,0,{type:'demo',componentId});
+ page.blocks.splice(title+1+summary,0,{type:'demo',componentId,...(pattern?{name:pattern.title}:{})});
 }
 
+for(const page of pages){const own=componentPages.get(page.sourcePath);page.blocks=linkComponentNames(page.blocks,new Map(webComponents.filter(component=>component.id!==own).map(component=>[component.exportName,`/krds/components/${component.id}.html`])));}
 const searchRecords=buildSearchRecords(pages,searchAliases);
 const propExamples=Map.groupBy(loadPropExamples(resolve(site,'../..')),example=>example.componentId);
 const documentLayout=await readFile(resolve(site,'src/layouts/Document.astro'),'utf8');

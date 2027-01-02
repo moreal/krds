@@ -1,3 +1,5 @@
+import { loadPatternExamples } from '../../../tools/docs-previews/pattern-examples.mjs';
+import { readFileSync } from 'node:fs';
 import { readFile, readdir } from 'node:fs/promises';
 import { resolve, relative } from 'node:path';
 import { marked } from 'marked';
@@ -106,11 +108,14 @@ export function parseDocument(markdown, sourcePath) {
  const outputPath=sourcePath.replace(/\.md$/,'.html');const route=docUrl('/'+outputPath,sourcePath);
  return {sourcePath,outputPath,route,title,lang:'ko-KR',blocks:parsed,headings,breadcrumbs:[],currentId:sourcePath};
 }
-const readingOrder={'getting-started':['getting-started/installation.md','getting-started/styling.md','getting-started/forms.md','getting-started/locale-dates.md','getting-started/ssr-portals.md']};
+const componentIds=JSON.parse(readFileSync(resolve(import.meta.dirname,'../../../catalog/components.json'),'utf8')).components.map(component=>component.id);
+const readingOrder={components:componentIds.map(id=>`components/${id}.md`),patterns:loadPatternExamples(resolve(import.meta.dirname,'../../..')).map(pattern=>`patterns/${pattern.id}.md`),'getting-started':['getting-started/installation.md','getting-started/styling.md','getting-started/forms.md','getting-started/locale-dates.md','getting-started/ssr-portals.md']};
 const sections=[['getting-started','빠른 시작','getting-started/installation.md'],['components','컴포넌트','components/index.md'],['patterns','패턴','patterns/index.md'],['compatibility','호환성','compatibility/index.md'],['legal','출처와 권리','legal/index.md']];
+const listedUnder={'patterns/sources.md':'legal'};
+const sectionOf=path=>listedUnder[path]??path?.split('/')[0];
 export function buildNavigation(pages) {
  return sections.map(([section,label,landing])=>{
-  const members=pages.filter(page=>page.sourcePath?.startsWith(section+'/'));
+  const members=pages.filter(page=>sectionOf(page.sourcePath)===section);
   const first=members.find(page=>page.sourcePath===landing);
   if(!first)throw new Error(`Missing navigation landing page: ${landing}`);
   const rank=page=>{const index=(readingOrder[section]??[]).indexOf(page.sourcePath);return index<0?Infinity:index;};
@@ -123,7 +128,7 @@ export function buildNavigation(pages) {
 export async function buildPages(root) {
  async function files(directory){return (await Promise.all((await readdir(directory,{withFileTypes:true})).filter(e=>!excluded.has(e.name)).map(e=>e.isDirectory()?files(resolve(directory,e.name)):e.name.endsWith('.md')&&!(directory===root&&e.name==='README.md')?[resolve(directory,e.name)]:[]))).flat();}
  const pages=await Promise.all((await files(root)).sort().map(async file=>parseDocument(await readFile(file,'utf8'),relative(root,file).replaceAll('\\','/'))));
- pages.push({sourcePath:null,outputPath:'404.html',route:'/krds/404.html',title:'페이지를 찾을 수 없습니다',lang:'ko-KR',blocks:[{type:'paragraph',children:[{type:'text',value:'요청한 페이지를 찾을 수 없습니다.'}]}],headings:[],breadcrumbs:[],currentId:'404'});
+ pages.push({sourcePath:null,outputPath:'404.html',route:'/krds/404.html',title:'페이지를 찾을 수 없습니다',lang:'ko-KR',blocks:[{type:'heading',level:1,id:'page-not-found',children:[{type:'text',value:'페이지를 찾을 수 없습니다'}]},{type:'paragraph',children:[{type:'text',value:'주소가 바뀌었거나 잘못 입력되었을 수 있습니다.'}]},{type:'lost'}],headings:[{id:'page-not-found',title:'페이지를 찾을 수 없습니다',level:1}],breadcrumbs:[],currentId:'404'});
  pages.sort((a,b)=>a.outputPath.localeCompare(b.outputPath,'en'));
  const navigation=buildNavigation(pages);
  for(const page of pages){const group=navigation.find(item=>item.children?.some(child=>child.id===page.currentId));const siblings=group?.children??[];const index=siblings.findIndex(child=>child.id===page.currentId);const nav=p=>p;page.breadcrumbs=[{id:'home',label:'홈',href:'/krds/'},...(group?[{id:group.id,label:group.label,href:group.href}]:[])];if(index>0)page.previous=nav(siblings[index-1]);if(index>=0&&index<siblings.length-1)page.next=nav(siblings[index+1]);}
@@ -135,7 +140,7 @@ export async function buildPages(root) {
  */
 export function buildSearchRecords(pages,aliases=new Map()) {
  return pages.flatMap(page=>{
-  const common={title:page.title,aliases:aliases.get(page.sourcePath)??[],section:sections.find(([id])=>page.sourcePath?.startsWith(id+'/'))?.[1]??unsectioned,lang:page.lang};
+  const common={title:page.title,aliases:aliases.get(page.sourcePath)??[],section:sections.find(([id])=>sectionOf(page.sourcePath)===id)?.[1]??unsectioned,lang:page.lang};
   const result=[{id:page.currentId,href:page.route,heading:'',text:blockText(page.blocks),...common}];
   page.headings.forEach(heading=>{const start=page.blocks.findIndex(b=>b.type==='heading'&&b.id===heading.id);const end=page.blocks.findIndex((b,i)=>i>start&&b.type==='heading');result.push({id:`${page.currentId}#${heading.id}`,href:`${page.route}#${heading.id}`,heading:heading.title,text:blockText(page.blocks.slice(start,end<0?undefined:end)),...common});});return result;
  });
