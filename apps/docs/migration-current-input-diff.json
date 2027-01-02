@@ -250,8 +250,8 @@
     {
       "sourcePath": "packages/svelte/package.json",
       "before": "64e452160f5e1e0e7baee74b1daf5746e1d6cf352378476e4e9ec3f932f03f89",
-      "after": "43340a0878c139db334bf8b90db460eb9e1fdd74bea2f66db63fa3956e3b2643",
-      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change."
+      "after": "e4cb527f56feabbc32c8cd515134d226e822420f1d5ef4c211d900d35f5e6175",
+      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change. The test script no longer repeats the fixture-svelte siheom suite, which fixture-svelte:test already runs (2027-01-01)."
     },
     {
       "sourcePath": "packages/test-contracts/src/patterns/index.ts",
