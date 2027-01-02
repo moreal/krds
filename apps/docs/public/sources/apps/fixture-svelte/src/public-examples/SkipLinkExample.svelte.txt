@@ -1,15 +1,17 @@
 <script lang="ts">
-import SkipLink from '@unofficial-krds/svelte/skip-link';
-import type { SkipLinkProps } from '@unofficial-krds/svelte';
-const props: SkipLinkProps = {
-  "links": [
-    {
-      "id": "main",
-      "label": "본문 바로가기",
-      "targetId": "main-content"
+import PageFrame from '@unofficial-krds/svelte/page-frame';
+import type { PageFrameProps } from '@unofficial-krds/svelte';
+const header: PageFrameProps['header'] = {
+  "home": {
+    "href": "/local/home",
+    "label": "예제 서비스 홈",
+    "logo": {
+      "src": "/local-assets/specimen-logo.svg",
+      "alt": "예제 서비스 홈"
     }
-  ],
-  "visibility": "visible"
+  },
+  "utilityItems": [],
+  "mainNavigation": []
 };
 </script>
-<section data-example="skip-link"><SkipLink {...props}/></section>
+<section data-example="skip-link"><PageFrame governmentService={false} {header} skipLinkVisibility="visible"><h2>본문</h2></PageFrame></section>

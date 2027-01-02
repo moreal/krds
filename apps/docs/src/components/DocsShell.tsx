@@ -1,11 +1,9 @@
 import { createEffect, createSignal, onSettled, Show } from 'solid-js';
-import { SkipLink } from '@unofficial-krds/solid/skip-link';
-import { Header } from '@unofficial-krds/solid/header';
+import { PageFrame } from '@unofficial-krds/solid/page-frame';
 import { SideNavigation } from '@unofficial-krds/solid/side-navigation';
 import { Breadcrumb } from '@unofficial-krds/solid/breadcrumb';
 import { Modal } from '@unofficial-krds/solid/modal';
 import { Link } from '@unofficial-krds/solid/link';
-import { Footer } from '@unofficial-krds/solid/footer';
 import type { DocPage, NavigationItem } from '../content';
 import { DocArticle } from './DocArticle';
 import { PageContents } from './PageContents';
@@ -33,20 +31,19 @@ export default function DocsShell(props:{page:DocPage;navigation:NavigationItem[
   document.addEventListener('keydown',shortcut);media.addEventListener('change',resize);
   return ()=>{document.removeEventListener('keydown',shortcut);media.removeEventListener('change',resize);};
  });
- return <div class="docs-shell" data-docs-ready={ready()?'true':'false'}>
-  <SkipLink links={[{id:'main',label:'본문 바로가기',targetId:'docs-main'}]} />
-  <div class="docs-header"><Header home={{href:'/krds/',label:'Unofficial KRDS 홈',logo:{src:branding.wordmark,alt:branding.alt}}} utilityItems={[]} mainNavigation={mainNavigation()} currentId={props.page.currentId} search={ready()?{label:narrow()?'검색':'문서 검색',onRequest:()=>request('search')}:undefined} searchTriggerId="docs-search-trigger" mobileTriggerId="docs-header-mobile-trigger" mobileTriggerLabel="메뉴" navigationLabel="주 탐색" mobileOpen={false} onMobileOpenChange={()=>request('menu')} /></div>
-  <aside class="docs-project-note" aria-label="프로젝트 안내"><span class="docs-project-note-detail">독립적으로 구현한 </span>비공식 프로젝트입니다. 공식 KRDS 또는 정부 서비스가 아닙니다.</aside>
-  <noscript><aside class="docs-project-note" aria-label="JavaScript 안내">문서 링크와 다운로드를 사용할 수 있습니다. 검색·코드 복사·상태 예시에는 JavaScript가 필요합니다.</aside></noscript>
-  <div class="docs-frame"><div class={['docs-layout',{'docs-layout-landing':landing()}]} data-docs-section-nav={sectionNav()?'present':'absent'}>
-   <Show when={sectionNav()}>{nav=><aside ref={sidebar} class="docs-sidebar" aria-label="문서 탐색"><SideNavigation title={nav().title} items={nav().items} currentId={props.page.currentId} /></aside>}</Show>
-   <div class="docs-body">
+ return <div class="docs-frame"><div class={['docs-shell',{'docs-shell-landing':landing()}]} data-docs-ready={ready()?'true':'false'} data-docs-section-nav={sectionNav()?'present':'absent'}>
+  <PageFrame governmentService={false} mainId="docs-main"
+   header={{home:{href:'/krds/',label:'Unofficial KRDS 홈',logo:{src:branding.wordmark,alt:branding.alt}},utilityItems:[],mainNavigation:mainNavigation(),currentId:props.page.currentId,search:ready()?{label:narrow()?'검색':'문서 검색',onRequest:()=>request('search')}:undefined,searchTriggerId:'docs-search-trigger',mobileTriggerId:'docs-header-mobile-trigger',mobileTriggerLabel:'메뉴',navigationLabel:'주 탐색',mobileOpen:false,onMobileOpenChange:()=>request('menu')}}
+   footer={{serviceLogo:{src:branding.wordmark,alt:branding.alt},contacts:[],utilityLinks:[{href:'https://github.com/moreal/krds',label:'GitHub 저장소'},{href:'/krds/_legal/',label:'원본 출처와 라이선스 파일'}],privacyPolicy:{href:'/krds/legal/',label:'출처와 권리'},policyLinks:[],copyrightText:'Independent code © 2026 Lee Dogeon. KRDS and third-party materials retain their own terms.'}}
+   beforeMain={<>
+    <aside class="docs-project-note" aria-label="프로젝트 안내"><span class="docs-project-note-detail">독립적으로 구현한 </span>비공식 프로젝트입니다. 공식 KRDS 또는 정부 서비스가 아닙니다.</aside>
+    <noscript><aside class="docs-project-note" aria-label="JavaScript 안내">문서 링크와 다운로드를 사용할 수 있습니다. 검색·코드 복사·상태 예시에는 JavaScript가 필요합니다.</aside></noscript>
+    <Show when={sectionNav()}>{nav=><aside ref={sidebar} class="docs-sidebar" aria-label="문서 탐색"><SideNavigation title={nav().title} items={nav().items} currentId={props.page.currentId} /></aside>}</Show>
     <Show when={!landing()}><Breadcrumb home={{href:'/krds/',label:'홈'}} items={props.page.breadcrumbs.filter(item=>item.id!=='home'&&item.href!==props.page.route)} currentItem={{id:props.page.currentId,label:props.page.title}} omitCurrent={false} maxVisible={3} /></Show>
-    <main id="docs-main" tabindex={-1}><DocArticle page={props.page} contents={landing()?undefined:<PageContents headings={props.page.headings} />} /><Show when={props.page.previous||props.page.next}><nav class="docs-previous-next" aria-label="이전과 다음 문서"><Show when={props.page.previous}>{previous=><Link href={previous().href} label={`이전: ${previous().label}`} />}</Show><Show when={props.page.next}>{next=><Link href={next().href} label={`다음: ${next().label}`} />}</Show></nav></Show></main>
-   </div>
-  </div></div>
-  <Footer serviceLogo={{src:branding.wordmark,alt:branding.alt}} contacts={[]} utilityLinks={[{href:'https://github.com/moreal/krds',label:'GitHub 저장소'},{href:'/krds/_legal/',label:'원본 출처와 라이선스 파일'}]} privacyPolicy={{href:'/krds/legal/',label:'출처와 권리'}} policyLinks={[]} copyrightText="Independent code © 2026 Lee Dogeon. KRDS and third-party materials retain their own terms." />
+   </>}>
+   <DocArticle page={props.page} contents={landing()?undefined:<PageContents headings={props.page.headings} />} /><Show when={props.page.previous||props.page.next}><nav class="docs-previous-next" aria-label="이전과 다음 문서"><Show when={props.page.previous}>{previous=><Link href={previous().href} label={`이전: ${previous().label}`} />}</Show><Show when={props.page.next}>{next=><Link href={next().href} label={`다음: ${next().label}`} />}</Show></nav></Show>
+  </PageFrame>
   <Show when={active()==='search'}><SearchDialog sections={[...props.navigation.map(item=>item.label),unsectioned]} onClose={()=>request(null)} /></Show>
   <Modal id="docs-menu-dialog" class="docs-menu" title="메뉴" closeLabel="닫기" open={active()==='menu'} initialFocusId="docs-menu-dialog" returnFocusId="docs-header-mobile-trigger" onOpenChange={({open})=>{if(!open)request(null);}}><SideNavigation items={mainNavigation()} currentId={props.page.currentId} /></Modal>
- </div>;
+ </div></div>;
 }

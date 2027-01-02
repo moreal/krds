@@ -26,24 +26,21 @@ import {
   FAB,
   Favicon,
   FileUpload,
-  Footer,
-  Header,
   HelpPanel,
   Image,
   InPageNavigation,
   LanguageSwitcher,
   Link,
   MainMenu,
-  Masthead,
   Modal,
   NativeSelect,
+  PageFrame,
   Pagination,
   QuantityToggle,
   RadioGroup,
   RangeSlider,
   Resize,
   SideNavigation,
-  SkipLink,
   Snackbar,
   Spinner,
   StepIndicator,
@@ -386,16 +383,9 @@ export const MastheadExample = component$(() => (
       공식 정부서비스를 가정한 배너 UI 예시입니다. 실제 공식 정부서비스가
       아닙니다.
     </p>
-    <SkipLink
-      links={[
-        { id: 'main', label: '본문 바로가기', targetId: 'main-content' },
-      ]}
-    />
-    <Masthead governmentService />
-    <Header {...serviceHeader} />
-    <main id="main-content" tabIndex={-1}>
+    <PageFrame governmentService header={serviceHeader}>
       <h2>독립 로컬 예제</h2>
-    </main>
+    </PageFrame>
   </>
 ));
 
@@ -405,42 +395,33 @@ export const IdentifierExample = component$(() => (
       공식 정부서비스를 가정한 배너 UI 예시입니다. 실제 공식 정부서비스가
       아닙니다.
     </p>
-    <SkipLink
-      links={[
-        { id: 'main', label: '본문 바로가기', targetId: 'main-content' },
-      ]}
-    />
-    <Masthead governmentService />
-    <Header {...serviceHeader} />
-    <main id="main-content" tabIndex={-1}>
+    <PageFrame
+      governmentService
+      institution={operatingInstitution}
+      header={serviceHeader}
+      footer={serviceFooter}
+    >
       <h2>독립 로컬 예제</h2>
-    </main>
-    <Footer {...serviceFooter} institution={operatingInstitution} />
+    </PageFrame>
   </>
 ));
 
 export const HeaderExample = component$(() => (
-  <>
-    <SkipLink
-      links={[
-        { id: 'main', label: '본문 바로가기', targetId: 'main-content' },
-      ]}
-    />
-    <Header
-      actionLayout="horizontal"
-      sticky={false}
-      home={{
+  <PageFrame
+    governmentService={false}
+    header={{
+      home: {
         href: '#local-home',
         label: '예제 서비스 홈',
         logo: {
           src: '/krds/previews/qwik/local-assets/specimen-logo.svg',
           alt: '예제 서비스 홈',
         },
-      }}
-      utilityItems={[
+      },
+      utilityItems: [
         { id: 'policy', label: '이용약관', href: '#local-policy' },
-      ]}
-      mainNavigation={[
+      ],
+      mainNavigation: [
         { id: 'home', label: '홈', href: '#local-home' },
         {
           id: 'apply',
@@ -451,45 +432,31 @@ export const HeaderExample = component$(() => (
           ],
         },
         { id: 'support', label: '지원', href: '#local-support' },
-      ]}
-    />
-    <main id="main-content" tabIndex={-1}>
-      <h1>예제 신청 서비스</h1>
-      <p>지역별 신청 정보를 확인하세요.</p>
-    </main>
-  </>
+      ],
+    }}
+  >
+    <h1>예제 신청 서비스</h1>
+    <p>지역별 신청 정보를 확인하세요.</p>
+  </PageFrame>
 ));
 
 export const FooterExample = component$(() => (
-  <>
-    <SkipLink
-      links={[
-        { id: 'main', label: '본문 바로가기', targetId: 'main-content' },
-      ]}
-    />
-    <Header {...serviceHeader} />
-    <main id="main-content" tabIndex={-1}>
-      <h2>독립 로컬 예제</h2>
-    </main>
-    <Footer {...serviceFooter} />
-  </>
+  <PageFrame
+    governmentService={false}
+    header={serviceHeader}
+    footer={serviceFooter}
+  >
+    <h2>독립 로컬 예제</h2>
+  </PageFrame>
 ));
 
 export const SkipLinkExample = component$(() => (
-  <>
-    <SkipLink
-      links={[
-        { id: 'main', label: '본문 바로가기', targetId: 'main-content' },
-      ]}
-    />
-    <Header {...serviceHeader} />
-    <main id="main-content" tabIndex={-1}>
-      <h2>신청 본문</h2>
-      <Button variant="secondary" size="small">
-        신청서 작성
-      </Button>
-    </main>
-  </>
+  <PageFrame governmentService={false} header={serviceHeader}>
+    <h2>신청 본문</h2>
+    <Button variant="secondary" size="small">
+      신청서 작성
+    </Button>
+  </PageFrame>
 ));
 
 export const MainMenuExample = component$(() => (

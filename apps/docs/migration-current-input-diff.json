@@ -10,13 +10,13 @@
     {
       "sourcePath": "apps/fixture-angular/src/public-catalog-examples.ts",
       "before": "d3ab112ccc88d186fdf177e25022d4cc433c5e168d595b751401e5691666d4c1",
-      "after": "d9b3adff886cd60c9d6cf809aea93acb16e8d9924835d5e90bbf689b8a2da8b7",
+      "after": "4a2c7e05e9e7fbb5ed32c9f093a75bc2453f6b56df7f78abf79f1b9efc9566c4",
       "reason": "Comment cleanup (2026-12-13): the leading comment that described how the fixture checks its own declarations is removed; the Angular example template, imports and component code are unchanged."
     },
     {
       "sourcePath": "apps/fixture-lit/src/examples/catalog.ts",
       "before": "31eda727a5cbf37dd2c329a8d61c5fe8a4bbcc549d663e8a3bc0b0d98ee16292",
-      "after": "e407a1887924f1f63d29ed039e5bd16638f097d24f34f1747b1362e6e359d91f",
+      "after": "6a5f9f313967f5a8a04d65447041c39e9b3d71e9326eab3fcb8f521c7bef5820",
       "reason": "Comment cleanup (2026-12-13): the leading comment that described the fixture compiler check is removed; the Lit example code is unchanged."
     },
     {
@@ -28,7 +28,7 @@
     {
       "sourcePath": "apps/fixture-qwik/src/catalog-examples.tsx",
       "before": "bbc15bd26bd38eb323fb666532031ca204c7930b8ca8ef0b2e843e61b37c4a30",
-      "after": "842a04ef585467d26eb486e3094f1b6a7f65e3dace88100e870d210cc7723849",
+      "after": "b979207fb4fc7d81fd59851baefcc91909dfcf830fbe2e14b32a6c2c143aaf96",
       "reason": "Controlled props and actions need handlers (2027-01-01): the load-more pagination passes only loadMore, and the tutorial panel handles task and step changes."
     },
     {
@@ -40,7 +40,7 @@
     {
       "sourcePath": "apps/fixture-solid/src/catalog-examples.tsx",
       "before": "92672a7d08d81ba64f999450da0ec3355091fabfdf211bfc44175157632b739f",
-      "after": "543612139ee02b686a78c00323b6bf189410dc5bffcb4d88c3a35f70c7895557",
+      "after": "a15a1d4353bc4e97e77c74730a588addfc6280bea2aa85ff5c234ecd1f68fe5f",
       "reason": "SolidJS 2 port (2026-12-06): the 48 catalog examples moved to solid-js 2.0.4 and @solidjs/web APIs; the SolidJS compiler checkpoint in apps/docs/compiler-checkpoints/solidjs/solid binds these new bytes."
     },
     {
@@ -88,13 +88,19 @@
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/FooterExample.svelte",
       "before": "684b7233cead62f93943b35607411e389cb874dfe9ec0b3da3b4c65219330d23",
-      "after": "cf4597a4f1db77bed85f4acafc84cb5224ef2d3cd4502c6cb46f203f1891f88a",
+      "after": "8ef37f571be70524f1c32a4f1ea6a5c42b4d31550cec2a5cb356fce176fe3c2e",
       "reason": "One source for each fact (2027-01-02): the component writes the label of the privacy policy link."
+    },
+    {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/HeaderExample.svelte",
+      "before": "e838fa4ef72a748067476d3e3563742302b9b47a6e881c81aa5d233ff27d670a",
+      "after": "c7568c613e273a8ea889cbc2b11ac87ec3922e1740206afbe7f1507b7be54f17",
+      "reason": "PageFrame renders the parts of a page (2027-01-02): the example passes them as props of PageFrame."
     },
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/IdentifierExample.svelte",
       "before": "e77921b67cb2e4410197bfcb6d975adb4060f9801bf58c12cb2be194d2ee3316",
-      "after": "cdbf507825b8e27c8435a1e9cfded13842ac87395ee89c54d8a2f4b9c8a344fa",
+      "after": "46e031f4098aa5bf460fea28423998b3e02707e56352cd5348c032fbbb8e4ade",
       "reason": "One source for each fact (2027-01-02): the institution name fills the logo text and the sentence."
     },
     {
@@ -104,10 +110,22 @@
       "reason": "Controlled props and actions need handlers (2027-01-01): the example drops activeId, because a controlled section needs onActiveChange."
     },
     {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/MastheadExample.svelte",
+      "before": "6df9efbc6edd9549030fc41c73c54944987d560a3b0ac4639f8a889521ca9cd2",
+      "after": "33b71128888098212e63ef0e08dfd52cb7382a7cc58d965c5522cc478ec51826",
+      "reason": "PageFrame renders the parts of a page (2027-01-02): the example passes them as props of PageFrame."
+    },
+    {
       "sourcePath": "apps/fixture-svelte/src/public-examples/ResizeExample.svelte",
       "before": "51fafda76351bf338e5c3dff1426cb51516bc1fb162270227d095d4705e566b4",
       "after": "f796d83a4f88a98bb3d5c642b863ee61abfe09390308a7cabaaa29e0bab7341a",
       "reason": "Controlled props and actions need handlers (2027-01-01): the custom levels name the one to start from."
+    },
+    {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/SkipLinkExample.svelte",
+      "before": "8128a4ccce8fad8e87ad77aea8db8204d177d281e9b7921912bdc1ba8719b0d5",
+      "after": "8ab9a51d1238002c2c67e4c4c70d34a066c5da2efbac68127606b74a87cea8c9",
+      "reason": "PageFrame renders the parts of a page (2027-01-02): the example passes them as props of PageFrame."
     },
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/StepIndicatorExample.svelte",
@@ -136,7 +154,7 @@
     {
       "sourcePath": "apps/fixture-vue/src/CatalogExamples.vue",
       "before": "49c6e734da07ed5d5465812da47bb6db95f7bc53471ec681a77b76d28cf22f9b",
-      "after": "ddf6da1be8428a3130d72a83b4b7ebd5365d8c2f55501af984cf72180ab75b14",
+      "after": "f084246c9391400d58da4e6f7e61e5545bb16fec4474f89c77cf117c193ee5f8",
       "reason": "KRDS definition first (2026-12-28): the menu dialog title is 전체메뉴 and an empty table cell shows -, as KRDS writes them."
     },
     {
@@ -148,7 +166,7 @@
     {
       "sourcePath": "apps/fixture-vue/src/PublicCatalogExamples.vue",
       "before": "4ccde4d891310f5367d4b333be2faacb057a1e8e228bff50d82f08ee316d44f7",
-      "after": "fca6544c7f95a532e8401fd39e11eaf85377fd3249eccbdd5d37c58f1734aa9e",
+      "after": "3fc951e2287d28ca1edb838116fa30a2eb6cbbcdc502664d2c4af9352354a517",
       "reason": "Controlled props and actions need handlers (2027-01-01): the toggle tags and the tutorial panel handle the changes they ask for."
     },
     {
@@ -182,10 +200,22 @@
       "reason": "Styles lane provenance correction: the shared styles source record changeSummary now also documents the bounded BottomSheet handle correction (touch-action none on the existing handle part) and the independent BottomSheet-in-Modal composition correction; no source hash, license, rights status or attribution change. Follow-up C-a: the same record's changeSummary now also documents the bounded TutorialPanel control styling correction (close, back and stop adopt the shared secondary button tokens); again no source hash, license, rights status or attribution change. siheom (2026-12-07): restores the unmodified package-@siheom/solid@0.3.2 record, adds a modified local-patch record for the Yarn patch that moves only its solid-js and @solidjs/testing-library peer ranges to Solid 2, and adds dependency-@solidjs/testing-library@1.0.0-rc.2; no distributed material, license or attribution changes."
     },
     {
+      "sourcePath": "docs/compatibility/angular.md",
+      "before": "1762e8fbebac182965b1b4cf596f478733054b556e549079fbb24be632f72248",
+      "after": "652ff744d4f61569f2e71553558d0d72da4f33a4be74fd78f7d79f6584beff44",
+      "reason": "PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
+    },
+    {
       "sourcePath": "docs/compatibility/lit.md",
       "before": "4d92514fa38a1af16f4291cb89a468b32ae6e3f1a0b4505941200a4049e7fa45",
-      "after": "e0a0b3f663c5de0005becf1dd8aacea208eaa8d48e0f64442c284ba2ad2fde23",
-      "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8; no other statement changed."
+      "after": "9b3e9aba1f0d924b5faaf30737ef66fbb12d999ce794896477d2e799111d2a38",
+      "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8. PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
+    },
+    {
+      "sourcePath": "docs/compatibility/qwik.md",
+      "before": "d1d8795663bf7548b33ae6e7058de9400f84977a3d8d0fbb0d66b90cbbfc8da9",
+      "after": "bdd56096f3012683e75d32038d2d16bd7dc5f80bfad162b5461c99aaca55f0d1",
+      "reason": "PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     },
     {
       "sourcePath": "docs/compatibility/react.md",
@@ -196,20 +226,20 @@
     {
       "sourcePath": "docs/compatibility/solid.md",
       "before": "5ba1672ab9642c3cea56649ebcb169582131df84d870b0b0008b8a205edc8eac",
-      "after": "c42a474f1dc536b9ec53bdc3845f8ab426f644e6f8b62f8e009910c024b9d484",
-      "reason": "SolidJS 2 (2026-12-06): rewritten as the user guide for the single SolidJS package: peers solid-js and @solidjs/web, usage, SSR and hydration notes."
+      "after": "f2e083453401d4c95a5427a22ebfbbf9af08b726ab83f6a5e210b66ee6620e29",
+      "reason": "SolidJS 2 (2026-12-06): rewritten as the user guide for the single SolidJS package: peers solid-js and @solidjs/web, usage, SSR and hydration notes. PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     },
     {
       "sourcePath": "docs/compatibility/svelte.md",
       "before": "8bc223e598439aa8619900c86399d3f5a4b407d6cd2cb635067431dd5edc2423",
-      "after": "a728c6b0f03f410a82c030d75bc5384cdc1dbf50be92e545afbcf292aac8efec",
-      "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8; no other statement changed."
+      "after": "0fa4b49206a8357d587a1252705d42ccb1ab0367c0a13dc922150c154a0666b2",
+      "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8. PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     },
     {
       "sourcePath": "docs/compatibility/vue.md",
       "before": "e96ef68f932be638db6671f7d6e48f6fe2b8b964adba9e2d3085aac39122369b",
-      "after": "0e7c7af724b3316397dba8328034565c1b842d2cdf6ed0c5440ab2362849d9bb",
-      "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8; no other statement changed."
+      "after": "312f53da8eb9a4ff0259f18fda2ecc9596470cf1c2e117eb84d13ffaece169bf",
+      "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8. PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     },
     {
       "sourcePath": "examples/pattern-specs/consent-confirmation.md",
@@ -238,8 +268,8 @@
     {
       "sourcePath": "packages/angular/package.json",
       "before": "6f2ca28dc003545ae273842023240c079510c8d4c7f48a29ffbc9fc58d7888de",
-      "after": "5652e54bcbb9464b04bd9b869fe8e7c5b138f2e8b8fb0d5d9df932de15c97a1d",
-      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change."
+      "after": "b65dba9ddf5f8a19ee8ad468d087ea7bcda6538e55c32d58a30acb007a96e732",
+      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change. PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     },
     {
       "sourcePath": "packages/contracts/src/types.ts",
@@ -250,14 +280,14 @@
     {
       "sourcePath": "packages/lit/package.json",
       "before": "9392fcc939fc1df1702aec7c0294d47f40b0aed50966cae036e3ce893900e66e",
-      "after": "c4aa704af7b46e54e0499f0ba5ee9ecbf399057af6dee16d5a84f5393bc444e8",
-      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change."
+      "after": "63073a88a503a2f4fbf13cdde30f6ce83cc5907b5c3e2b79eb43cf51abce5f9e",
+      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change. PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     },
     {
       "sourcePath": "packages/qwik/package.json",
       "before": "a683c9ec4841bb3dd40b578c15c9a9ab11e1806f9c9bf87265a2bee1d9736da0",
-      "after": "0d8ace8b2b7fafa8d6466568b6287acc0bb8681631e10e9da126c8d004b7552c",
-      "reason": "Native fix-wave test script: the package \"test\" script now also runs the existing resume, anatomy and accessible-media node tests; no dependency, peer, version, export or lockfile change."
+      "after": "f951f18858eea3977e028c7c27c990d85be645c4940b999c5f3d6ce56ed960a5",
+      "reason": "Native fix-wave test script: the package \"test\" script now also runs the existing resume, anatomy and accessible-media node tests; no dependency, peer, version, export or lockfile change. PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     },
     {
       "sourcePath": "packages/react/examples/catalog.tsx",
@@ -269,19 +299,19 @@
       "sourcePath": "packages/react/package.json",
       "before": "5ec4cfb8ed7e5780cf7fabf5e3712f173085c68a7df38054103c6b5a6777f385",
       "after": "e01c6d6787619e35bab652ef2cbb120a8bac83592f61517e29675d52c194a0d9",
-      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change."
+      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change. PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     },
     {
       "sourcePath": "packages/solid/package.json",
       "before": "cc4097697cdeb607093b50b8997654304517f2e47c1cf57adc2c92f4c2b6782d",
-      "after": "214fc0b1fd16e911baaf4290bd14c75e95d7a62c4b59e673b6cadc3c2dd63b03",
-      "reason": "SolidJS 2 port (2026-12-06): peers move to solid-js ^2.0.4 and @solidjs/web ^2.0.4 with the matching compiler toolchain; version, name and export map are unchanged."
+      "after": "bc95d246660a2384f2c97227df481df99eb50a6a16b1ce5a3dd7511cf8edb955",
+      "reason": "SolidJS 2 port (2026-12-06): peers move to solid-js ^2.0.4 and @solidjs/web ^2.0.4 with the matching compiler toolchain; version, name and export map are unchanged. PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     },
     {
       "sourcePath": "packages/svelte/package.json",
       "before": "64e452160f5e1e0e7baee74b1daf5746e1d6cf352378476e4e9ec3f932f03f89",
-      "after": "e4cb527f56feabbc32c8cd515134d226e822420f1d5ef4c211d900d35f5e6175",
-      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change. The test script no longer repeats the fixture-svelte siheom suite, which fixture-svelte:test already runs (2027-01-01)."
+      "after": "6fdb9ba962b10e38f77b6fe59dc90a4012e35f6ee4e3b6a941679a33dc01f7c9",
+      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change. The test script no longer repeats the fixture-svelte siheom suite, which fixture-svelte:test already runs (2027-01-01). PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     },
     {
       "sourcePath": "packages/test-contracts/src/patterns/index.ts",
@@ -292,8 +322,8 @@
     {
       "sourcePath": "packages/vue/package.json",
       "before": "d810f02c481036a0fd9d9013df5985281c8f8bc3551fdda5a65956c027b60df2",
-      "after": "f838b76226f8afa2f56785cd76089d6c119c40a74b9ebe898242bc34dab25fad",
-      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change."
+      "after": "e15e75d0ec4bd8393a0805c5980df2d90842b66248df8b4a5a3e784f0e24b511",
+      "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change. PageFrame replaces the separate skip-link, masthead, header, footer and identifier exports (2027-01-02)."
     },
     {
       "sourcePath": "specs/components/README.md",

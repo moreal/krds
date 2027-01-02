@@ -160,7 +160,7 @@ test('docs compose public Solid widgets and unmodified registered fonts globally
     assert.doesNotMatch(source, /(?:@unofficial-krds\/(?:vue|react|lit|svelte|qwik|angular)|packages\/solid\/src)/, entry);
     for (const match of source.matchAll(/from ['"]@unofficial-krds\/solid\/([^'"]+)['"]/g)) imports.add(match[1]);
   }
-  for (const component of ['skip-link','header','side-navigation','breadcrumb','in-page-navigation','footer','modal','text-input','structured-list','link','badge','button','switch','text-list','table']) assert.ok(imports.has(component), component);
+  for (const component of ['page-frame','side-navigation','breadcrumb','in-page-navigation','modal','text-input','structured-list','link','badge','button','switch','text-list','table']) assert.ok(imports.has(component), component);
   const layout = await readFile(resolve(site, 'src/layouts/Document.astro'), 'utf8');
   assert.ok(layout.includes("import '@unofficial-krds/styles/reset.css'"));
   assert.ok(layout.includes("import '@unofficial-krds/fonts/fonts.css'"));

@@ -23,7 +23,7 @@ const origin = `http://127.0.0.1:${server.address().port}`, results = [];
 const part = (component, name) => `[data-krds-component="${component}"][data-krds-part="${name}"]`;
 const measurements = page => page.evaluate(() => {
  const rect = selector => { const element = document.querySelector(selector), r = element?.getBoundingClientRect(); return r ? { x: r.x, y: r.y, width: r.width, height: r.height } : null; };
- return { bodyFont: getComputedStyle(document.body).fontSize, width: innerWidth, scrollWidth: document.documentElement.scrollWidth, header: rect('.docs-header > header'), identity: rect('.docs-header [data-krds-part="identity"]'), actions: rect('.docs-header [data-krds-component="header"][data-krds-part="actions"]'), navigation: rect('.docs-header [data-krds-component="header"][data-krds-part="navigation"]'), main: rect('#docs-main') };
+ return { bodyFont: getComputedStyle(document.body).fontSize, width: innerWidth, scrollWidth: document.documentElement.scrollWidth, header: rect('.docs-shell > header'), identity: rect('.docs-shell > header [data-krds-part="identity"]'), actions: rect('.docs-shell > header [data-krds-component="header"][data-krds-part="actions"]'), navigation: rect('.docs-shell > header [data-krds-component="header"][data-krds-part="navigation"]'), main: rect('#docs-main') };
 });
 const settle = async page => { await page.waitForFunction(() => document.querySelector('[data-docs-ready="true"]') && !document.querySelector('astro-island[ssr]')); await page.evaluate(() => document.fonts.ready); };
 const resize = async (page, width) => {
@@ -44,7 +44,7 @@ try {
     const before = await measurements(page), tag = `${name}-${width}-${doubled ? 'text200' : 'text100'}`;
     assert.equal(before.bodyFont, doubled ? '34px' : '17px');
     assert.ok(before.scrollWidth <= width + 1, `${tag} horizontal page fit`);
-    const logo = page.locator('.docs-header img');
+    const logo = page.locator('.docs-shell > header img');
     const ratio = await logo.evaluate(img => img.naturalWidth / img.naturalHeight); assert.ok(Math.abs(ratio - 338 / 40) < .01);
     assert.equal(await page.locator(part('breadcrumb', 'root')).count(), 0, `${tag} the landing page has no breadcrumb`);
     const search = page.locator('#docs-search-trigger');
@@ -54,7 +54,7 @@ try {
      assert.ok(before.navigation.y >= before.identity.y + before.identity.height - 1, `${tag} full-width navigation below identity`);
      assert.ok(before.navigation.y >= before.actions.y + before.actions.height - 1, `${tag} navigation below actions`);
      assert.ok(before.navigation.width >= before.header.width - 1, `${tag} navigation has full header width`);
-     const catalog = page.locator('.docs-header button[aria-label="컴포넌트"]'); await catalog.click();
+     const catalog = page.locator('.docs-shell > header button[aria-label="컴포넌트"]'); await catalog.click();
      const panel = page.locator('#' + await catalog.getAttribute('aria-controls'));
      const opened = await measurements(page);
      for (const item of ['header', 'identity', 'main']) for (const key of ['x', 'y', 'width', 'height']) assert.ok(Math.abs(opened[item][key] - before[item][key]) <= 1, `${tag} ${item}.${key} stable`);
@@ -71,7 +71,7 @@ try {
      await page.keyboard.press('Escape'); assert.equal(await catalog.getAttribute('aria-expanded'), 'false'); assert.ok(await catalog.evaluate(element => element === document.activeElement));
      await catalog.click(); await page.locator('#docs-main').click({ position: { x: 8, y: 800 > opened.main.height ? 8 : 800 } });
      assert.equal(await catalog.getAttribute('aria-expanded'), 'false');
-     const legal = page.locator('.docs-header a[href="/krds/legal/index.html"]'); assert.equal(await legal.count(), 1); assert.ok(await legal.isVisible());
+     const legal = page.locator('.docs-shell > header a[href="/krds/legal/index.html"]'); assert.equal(await legal.count(), 1); assert.ok(await legal.isVisible());
      await catalog.click(); await legal.focus(); assert.equal(await catalog.getAttribute('aria-expanded'), 'true'); await page.keyboard.press(name==='webkit'&&process.platform==='darwin'?'Alt+Tab':'Tab');
      assert.equal(await catalog.getAttribute('aria-expanded'), 'false');
      await page.screenshot({ path: resolve(evidence, tag + '-legal-leaf.png') });
@@ -90,13 +90,13 @@ try {
     }
    }
    await resize(page, 1440); await page.goto(origin + '/krds/components/badge.html', { waitUntil: 'networkidle' }); await settle(page);
-   const currentRoot = page.locator('.docs-header button[aria-label="컴포넌트"]'); assert.equal(await currentRoot.getAttribute('aria-current'), 'true'); await currentRoot.click();
-   assert.equal(await page.locator('.docs-header a[aria-current="page"]').getAttribute('href'), '/krds/components/badge.html');
+   const currentRoot = page.locator('.docs-shell > header button[aria-label="컴포넌트"]'); assert.equal(await currentRoot.getAttribute('aria-current'), 'true'); await currentRoot.click();
+   assert.equal(await page.locator('.docs-shell > header a[aria-current="page"]').getAttribute('href'), '/krds/components/badge.html');
    assert.match(await page.locator(part('breadcrumb', 'root')).textContent(), /홈.*컴포넌트.*Badge/);
    await page.goto(origin + '/krds/getting-started/forms.html', { waitUntil: 'networkidle' }); await settle(page);
    assert.equal(await page.locator('.docs-sidebar a[href="/krds/getting-started/installation.html"]').count(), 1);
    await page.goto(origin + '/krds/getting-started/styling.html', { waitUntil: 'networkidle' }); await settle(page);
-   assert.equal(await page.locator('.docs-header button[aria-label="빠른 시작"]').getAttribute('aria-current'), 'true');
+   assert.equal(await page.locator('.docs-shell > header button[aria-label="빠른 시작"]').getAttribute('aria-current'), 'true');
    await resize(page, 320); await page.evaluate(() => document.documentElement.style.fontSize = '125%');
    const crumb = page.locator(part('breadcrumb', 'root')); assert.match(await crumb.textContent(), /홈.*빠른 시작/);
    assert.ok(await crumb.evaluate(element => element.scrollWidth <= element.clientWidth + 1));

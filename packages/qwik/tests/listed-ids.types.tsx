@@ -1,5 +1,5 @@
 import type { QRL } from '@builder.io/qwik';
-import { Accordion, CoachMark, Header, HelpPanel, InPageNavigation, LanguageSwitcher, MainMenu, NativeSelect, RadioGroup, Resize, SideNavigation, StepIndicator, StructuredList, TabBar, Table, Tabs, Tag, TutorialPanel } from '../src/index.js';
+import { Accordion, CoachMark, HelpPanel, InPageNavigation, LanguageSwitcher, MainMenu, NativeSelect, PageFrame, RadioGroup, Resize, SideNavigation, StepIndicator, StructuredList, TabBar, Table, Tabs, Tag, TutorialPanel } from '../src/index.js';
 
 declare const loaded: string;
 declare const listen: QRL<() => void>;
@@ -47,8 +47,8 @@ export const listed = [
   <MainMenu items={navigation} currentId="child" defaultExpandedId="parent" />,
   <MainMenu items={navigation} defaultExpandedId={null} />,
   <MainMenu items={navigation} currentId={loaded} />,
-  <Header home={home} utilityItems={[]} mainNavigation={navigation} currentId="child" />,
-  <Header home={home} utilityItems={[]} mainNavigation={navigation} currentId={loaded} />,
+  <PageFrame governmentService={false} header={{ home, utilityItems: [], mainNavigation: navigation, currentId: 'child' }}>본문</PageFrame>,
+  <PageFrame governmentService={false} header={{ home, utilityItems: [], mainNavigation: navigation, currentId: loaded }}>본문</PageFrame>,
   <SideNavigation items={navigation} currentId="child" defaultExpandedIds={['parent']} />,
   <SideNavigation items={navigation} currentId={loaded} defaultExpandedIds={[loaded]} />,
   <InPageNavigation sections={headings} onActiveChange$={listen} activeId="child" />,
@@ -102,7 +102,7 @@ export const unlisted = [
   // @ts-expect-error
   <MainMenu items={navigation} defaultExpandedId="z" />,
   // @ts-expect-error
-  <Header home={home} utilityItems={[]} mainNavigation={navigation} currentId="z" />,
+  <PageFrame governmentService={false} header={{ home, utilityItems: [], mainNavigation: navigation, currentId: 'z' }}>본문</PageFrame>,
   // @ts-expect-error
   <SideNavigation items={navigation} currentId="z" />,
   // @ts-expect-error

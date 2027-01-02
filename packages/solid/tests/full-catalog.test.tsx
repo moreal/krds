@@ -15,34 +15,35 @@ function mount(name: string, props: object, children?: JSX.Element) {
     cleanups.push(() => { dispose(); host.remove(); });
     return host;
 }
-test('Masthead is eligibility-gated static readable government wording', () => {
-    expect(mount('Masthead', { governmentService: false }).textContent).toBe('');
-    const host = mount('Masthead', { governmentService: true });
-    expect(host.textContent).toBe('이 누리집은 대한민국 공식 전자정부 누리집입니다.');
-    expect(host.querySelector('button,a,input,[tabindex]')).toBeNull();
+const header = { home: { href: '#home', label: '홈', logo: { src: '/logo.svg', alt: '시험 서비스' } }, utilityItems: [], mainNavigation: [{ id: 'a', label: '신청', href: '#apply' }] };
+const footer = { serviceLogo: { src: '/service.svg', alt: '서비스' }, contacts: [], utilityLinks: [], privacyPolicy: { href: '#privacy' }, policyLinks: [], copyrightText: '시험' };
+const institution = { institutionName: '시험기관', logo: { src: '/institution.svg' }, relationshipText: '시험기관에서 관리합니다.' };
+test('PageFrame shows the static government wording only for a government service', () => {
+    const official = '이 누리집은 대한민국 공식 전자정부 누리집입니다.';
+    expect(mount('PageFrame', { governmentService: false, header }, '본문').textContent).not.toContain(official);
+    const masthead = mount('PageFrame', { governmentService: true, header }, '본문').querySelector('[data-krds-component="masthead"][data-krds-part="root"]')!;
+    expect(masthead.textContent).toBe(official);
+    expect(masthead.querySelector('button,a,input,[tabindex]')).toBeNull();
 });
-test('Identifier exposes the supplied institution alternative and relationship', () => {
-    const host = mount('Identifier', { institutionName: '시험기관', logo: { src: '/logo.svg' }, relationshipText: '시험기관에서 관리합니다.' });
-    expect(host.querySelector('img')?.alt).toBe('시험기관');
-    expect(host.textContent).toContain('관리합니다');
+test('PageFrame keeps the identifier last in the footer and names the institution', () => {
+    const host = mount('PageFrame', { governmentService: true, institution, header, footer }, '본문');
+    const identifier = host.querySelector('footer')!.lastElementChild!;
+    expect(identifier.getAttribute('data-krds-component')).toBe('identifier');
+    expect(identifier.querySelector('img')?.alt).toBe('시험기관');
+    expect(identifier.textContent).toContain('관리합니다');
 });
-test('Header has actual home and navigation destinations', () => {
-    const host = mount('Header', { home: { href: '#home', label: '홈', logo: { src: '/logo.svg', alt: '시험 서비스' } }, utilityItems: [], mainNavigation: [{ id: 'a', label: '신청', href: '#apply' }] });
+test('PageFrame header has actual home and navigation destinations', () => {
+    const host = mount('PageFrame', { governmentService: false, header }, '본문');
     expect(host.querySelector('header a')?.getAttribute('href')).toBe('#home');
-    expect(host.querySelector('nav a')?.getAttribute('href')).toBe('#apply');
+    expect(host.querySelector('header nav a')?.getAttribute('href')).toBe('#apply');
 });
-test('Footer distinguishes service and institution images and keeps identifier last', () => {
-    const host = mount('Footer', { serviceLogo: { src: '/service.svg', alt: '서비스' }, contacts: [], utilityLinks: [], privacyPolicy: { href: '#privacy' }, policyLinks: [], copyrightText: '시험', institution: { institutionName: '기관', logo: { src: '/institution.svg' }, relationshipText: '관리' } });
-    expect(host.querySelector('footer')?.lastElementChild?.getAttribute('data-krds-component')).toBe('identifier');
-});
-test('SkipLink focuses its actual target without inventing a button', () => {
-    const target = document.createElement('main');
-    target.id = 'skip-destination';
-    document.body.append(target);
-    cleanups.push(() => target.remove());
-    const host = mount('SkipLink', { links: [{ id: 'main', label: '본문', targetId: target.id }] });
-    (host.querySelector('a') as HTMLElement).click();
-    expect(document.activeElement).toBe(target);
+test('PageFrame orders its parts and its skip link focuses main', () => {
+    const host = mount('PageFrame', { governmentService: true, header, footer, beforeMain: '안내' }, '본문');
+    const parts = ['[data-krds-component="skip-link"]', '[data-krds-component="masthead"]', 'header', 'main', 'footer'].map(selector => host.querySelector(selector)!);
+    for (const [index, part] of parts.slice(1).entries()) expect(parts[index].compareDocumentPosition(part) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(host.querySelector('main')?.previousSibling?.textContent).toBe('안내');
+    host.querySelector<HTMLAnchorElement>('[data-krds-component="skip-link"] a')!.click();
+    expect(document.activeElement).toBe(host.querySelector('main'));
 });
 test('MainMenu disclosure leaves destination as real link', () => {
     const host = mount('MainMenu', { items: [{ id: 'a', label: '신청', href: '#apply', children: [{ id: 'b', label: '상세', href: '#detail' }] }] });

@@ -1,9 +1,6 @@
 <script lang="ts">
-  import Footer from '@unofficial-krds/svelte/footer';
-  import Header from '@unofficial-krds/svelte/header';
-  import SkipLink from '@unofficial-krds/svelte/skip-link';
-  import type { FooterProps, HeaderProps } from '@unofficial-krds/svelte';
-  const header: HeaderProps = {
+  import PageFrame from '@unofficial-krds/svelte/page-frame';
+  const header = {
     home: {
       href: '#local-home',
       label: '예제 서비스 홈',
@@ -15,7 +12,7 @@
     utilityItems: [],
     mainNavigation: [],
   };
-  const footer: FooterProps = {
+  const footer = {
     serviceLogo: {
       src: '/krds/previews/svelte/local-assets/specimen-logo.svg',
       alt: '예제 서비스',
@@ -28,11 +25,6 @@
   };
 </script>
 
-<SkipLink
-  links={[{ id: 'main', label: '본문 바로가기', targetId: 'main-content' }]}
-/>
-<Header {...header} />
-<main id="main-content" tabindex="-1">
+<PageFrame governmentService={false} {header} {footer}>
   <h2>독립 로컬 예제</h2>
-</main>
-<Footer {...footer} />
+</PageFrame>

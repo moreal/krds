@@ -27,6 +27,6 @@ try{
  await page.getByRole('button',{name:'Increment 0',exact:true}).click();await page.getByRole('button',{name:'Increment 1',exact:true}).waitFor();
  await page.getByRole('button',{name:'Open confirmation',exact:true}).click();await page.getByRole('dialog',{name:'Confirmation',exact:true}).waitFor();await page.keyboard.press('Escape');await page.getByRole('dialog',{name:'Confirmation',exact:true}).waitFor({state:'hidden'});
  assert.equal(await page.evaluate(()=>document.body.style.overflow),'');assert.deepEqual(errors,[]);
- results.push({browser:'chromium',timezone:'Asia/Seoul',ssrNodeReused:true,entrypointIdentities:54,firstNativeTextEditNotifications:1,firstNativeCheckboxNotifications:1,formData:true,disabledOmission:true,reset:true,zonelessFirstClick:true,modalCleanup:true,runtimeErrors:errors,passed:true,coverageAwarded:false});await context.close();
+ results.push({browser:'chromium',timezone:'Asia/Seoul',ssrNodeReused:true,entrypointIdentities:50,firstNativeTextEditNotifications:1,firstNativeCheckboxNotifications:1,formData:true,disabledOmission:true,reset:true,zonelessFirstClick:true,modalCleanup:true,runtimeErrors:errors,passed:true,coverageAwarded:false});await context.close();
 }finally{await browser.close();await server.close();await mkdir(evidence,{recursive:true});await writeFile(join(evidence,'full-catalog-hydration.json'),JSON.stringify({consumer,results},null,2)+'\n');}
 console.log(JSON.stringify(results,null,2));

@@ -17,7 +17,7 @@
       "headingIds": [
         "framework-compatibility",
         "native-content-and-event-transport",
-        "react-page-frame",
+        "page-frame",
         "package-and-browser-boundaries"
       ]
     },
@@ -2088,7 +2088,7 @@
       "outputPath": "sources/apps/fixture-svelte/src/public-examples/HeaderExample.svelte.txt",
       "bytes": 1116,
       "sha256": "e838fa4ef72a748067476d3e3563742302b9b47a6e881c81aa5d233ff27d670a",
-      "kind": "historical"
+      "kind": "current-input"
     },
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/HelpPanelExample.svelte",
@@ -2144,7 +2144,7 @@
       "outputPath": "sources/apps/fixture-svelte/src/public-examples/MastheadExample.svelte.txt",
       "bytes": 277,
       "sha256": "6df9efbc6edd9549030fc41c73c54944987d560a3b0ac4639f8a889521ca9cd2",
-      "kind": "historical"
+      "kind": "current-input"
     },
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/ModalExample.svelte",
@@ -2207,7 +2207,7 @@
       "outputPath": "sources/apps/fixture-svelte/src/public-examples/SkipLinkExample.svelte.txt",
       "bytes": 397,
       "sha256": "8128a4ccce8fad8e87ad77aea8db8204d177d281e9b7921912bdc1ba8719b0d5",
-      "kind": "historical"
+      "kind": "current-input"
     },
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/SnackbarExample.svelte",

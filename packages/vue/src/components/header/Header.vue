@@ -21,8 +21,6 @@ const mobile = useOwned(() => p.mobileOpen, () => p.defaultMobileOpen, false, op
 provideHostMobileTrigger();
 </script>
 <template>
-<slot name="skip-link"/>
-<slot name="masthead"/>
 <header data-krds-part="root" :data-krds-state="sticky?'sticky':''" :data-krds-action-layout="actionLayout??'horizontal'" data-krds-component="header">
 <a data-krds-part="identity" :href="home.href" :target="home.target" :rel="home.target==='_blank'?[home.rel,'noopener noreferrer'].filter(Boolean).join(' '):home.rel" :aria-label="home.label" :aria-describedby="home.target==='_blank'?`${uid}-identity-window`:undefined" data-krds-component="header" data-krds-state=""><img :src="home.logo.src" :alt="home.logo.alt"/><span v-if="home.target==='_blank'" :id="`${uid}-identity-window`"> (새 창 열림)</span></a>
 <div data-krds-part="utilities" data-krds-component="header" data-krds-state="">
@@ -37,7 +35,6 @@ provideHostMobileTrigger();
 <div data-krds-component="header" data-krds-part="actions" data-krds-state="">
 <button v-if="search" data-krds-part="search" type="button" @click="search.onRequest()" data-krds-component="header" data-krds-state="">{{search.label}}</button>
 <button v-if="mainNavigation.length" :id="mobileTriggerId" type="button" data-krds-component="header" data-krds-part="mobile-trigger" :data-krds-state="mobile.value.value?'expanded':'collapsed'" :aria-expanded="mobile.value.value" :aria-controls="`${uid}-navigation`" @click="mobile.request(!mobile.value.value)">{{mobileTriggerLabel??'전체메뉴'}}</button>
-<slot name="actions"/>
 </div>
 <div v-if="mainNavigation.length" :id="`${uid}-navigation`" data-krds-component="header" data-krds-part="navigation" data-krds-state="">
 <MainMenu :items="(mainNavigation as readonly NavigationItem[])" :current-id="currentId" :label="navigationLabel" :mobile-open="mobile.value.value" :mobile-trigger-id="mobileTriggerId" :mobile-trigger-label="mobileTriggerLabel" @mobile-open-change="mobile.request($event.open)"/>

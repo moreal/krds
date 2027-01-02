@@ -1,8 +1,6 @@
 <script lang="ts">
-  import Header from '@unofficial-krds/svelte/header';
-  import SkipLink from '@unofficial-krds/svelte/skip-link';
-  import type { HeaderProps } from '@unofficial-krds/svelte';
-  const header: HeaderProps = {
+  import PageFrame from '@unofficial-krds/svelte/page-frame';
+  const header = {
     home: {
       href: '#local-home',
       label: '예제 서비스 홈',
@@ -24,16 +22,10 @@
       },
       { id: 'support', label: '지원', href: '#local-support' },
     ],
-    actionLayout: 'horizontal',
-    sticky: false,
   };
 </script>
 
-<SkipLink
-  links={[{ id: 'main', label: '본문 바로가기', targetId: 'main-content' }]}
-/>
-<Header {...header} />
-<main id="main-content" tabindex="-1">
+<PageFrame governmentService={false} {header}>
   <h1>예제 신청 서비스</h1>
   <p>지역별 신청 정보를 확인하세요.</p>
-</main>
+</PageFrame>

@@ -1,4 +1,4 @@
-import { Carousel, FAB, Tag, BackButton, TTS, Resize, AccessibleMedia, Toast, Snackbar, BottomSheet, ContextualHelp, Tooltip, HelpPanel, TutorialPanel, CoachMark, Header, Footer, SkipLink, MainMenu, Breadcrumb, SideNavigation, InPageNavigation, Pagination, StructuredList, LanguageSwitcher, TabBar, Masthead, Identifier, CriticalAlert, Badge, Image, Link, VisuallyHidden, Spinner, Disclosure, Accordion, TextList, Table, StepIndicator, Favicon, TextInput, Textarea, Checkbox, Switch, RadioGroup, RangeSlider, QuantityToggle, FileUpload, Button, NativeSelect, Modal, Tabs, Calendar, DateInput, registerKrdsElements } from '@unofficial-krds/lit';
+import { Carousel, FAB, Tag, BackButton, TTS, Resize, AccessibleMedia, Toast, Snackbar, BottomSheet, ContextualHelp, Tooltip, HelpPanel, TutorialPanel, CoachMark, MainMenu, Breadcrumb, SideNavigation, InPageNavigation, Pagination, StructuredList, LanguageSwitcher, TabBar, CriticalAlert, Badge, Image, Link, VisuallyHidden, Spinner, Disclosure, Accordion, TextList, Table, StepIndicator, Favicon, TextInput, Textarea, Checkbox, Switch, RadioGroup, RangeSlider, QuantityToggle, FileUpload, Button, NativeSelect, Modal, Tabs, Calendar, DateInput, registerKrdsElements } from '@unofficial-krds/lit';
 import '@unofficial-krds/tokens/tokens.css';
 export function createLitCatalogExamples(registry: CustomElementRegistry) {
     registerKrdsElements(registry);
@@ -58,23 +58,9 @@ export function createLitCatalogExamples(registry: CustomElementRegistry) {
     exampleFileUpload.label = "증빙 서류";
     exampleFileUpload.name = "documents";
     exampleFileUpload.files = [];
-    const exampleFooter: Footer = new Footer();
-    exampleFooter.serviceLogo = { "src": "/local-assets/service-logo.svg", "alt": "예제 서비스" };
-    exampleFooter.contacts = [{ "label": "전화", "text": "02-123", "href": "tel:02123" }];
-    exampleFooter.utilityLinks = [];
-    exampleFooter.privacyPolicy = { "href": "#privacy" };
-    exampleFooter.policyLinks = [];
-    exampleFooter.copyrightText = "독립 예제";
-    const exampleHeader: Header = new Header();
-    exampleHeader.home = { "label": "서비스 홈", "href": "#home", "logo": { "src": "/local-assets/service-logo.svg", "alt": "예제 서비스" } };
-    exampleHeader.utilityItems = [];
-    exampleHeader.mainNavigation = [{ "id": "apply", "label": "신청", "href": "#apply" }];
     const exampleHelpPanel: HelpPanel = new HelpPanel();
     exampleHelpPanel.topics = [{ "id": "a", "title": "신청 안내", "content": "로컬 도움말", "relatedLinks": [] }];
     exampleHelpPanel.defaultOpen = false;
-    const exampleIdentifier: Identifier = new Identifier();
-    exampleIdentifier.institutionName = "독립 예제 기관";
-    exampleIdentifier.logo = { "src": "/local-assets/specimen-logo.svg" };
     const exampleImage: Image = new Image();
     exampleImage.src = "/local-assets/specimen-landscape.svg";
     exampleImage.alt = "파란 배경, 초록 영역과 세로 파란 띠";
@@ -88,8 +74,6 @@ export function createLitCatalogExamples(registry: CustomElementRegistry) {
     exampleLink.href = "#apply";
     const exampleMainMenu: MainMenu = new MainMenu();
     exampleMainMenu.items = [{ "id": "apply", "label": "신청", "href": "#apply" }];
-    const exampleMasthead: Masthead = new Masthead();
-    exampleMasthead.governmentService = false;
     const exampleModal: Modal = new Modal();
     exampleModal.title = "신청 확인";
     const exampleNativeSelect: NativeSelect = new NativeSelect();
@@ -118,8 +102,6 @@ export function createLitCatalogExamples(registry: CustomElementRegistry) {
     const exampleSideNavigation: SideNavigation = new SideNavigation();
     exampleSideNavigation.items = [{ "id": "apply", "label": "신청", "href": "#apply" }];
     exampleSideNavigation.currentId = "apply";
-    const exampleSkipLink: SkipLink = new SkipLink();
-    exampleSkipLink.links = [{ "id": "skip", "label": "본문 바로가기", "targetId": "example-main" }];
     const exampleSnackbar: Snackbar = new Snackbar();
     exampleSnackbar.message = null;
     const exampleSpinner: Spinner = new Spinner();
@@ -193,16 +175,12 @@ export function createLitCatalogExamples(registry: CustomElementRegistry) {
         'fab': exampleFAB,
         'favicon': exampleFavicon,
         'file-upload': exampleFileUpload,
-        'footer': exampleFooter,
-        'header': exampleHeader,
         'help-panel': exampleHelpPanel,
-        'identifier': exampleIdentifier,
         'image': exampleImage,
         'in-page-navigation': exampleInPageNavigation,
         'language-switcher': exampleLanguageSwitcher,
         'link': exampleLink,
         'main-menu': exampleMainMenu,
-        'masthead': exampleMasthead,
         'modal': exampleModal,
         'native-select': exampleNativeSelect,
         'pagination': examplePagination,
@@ -211,7 +189,6 @@ export function createLitCatalogExamples(registry: CustomElementRegistry) {
         'range-slider': exampleRangeSlider,
         'resize': exampleResize,
         'side-navigation': exampleSideNavigation,
-        'skip-link': exampleSkipLink,
         'snackbar': exampleSnackbar,
         'spinner': exampleSpinner,
         'step-indicator': exampleStepIndicator,

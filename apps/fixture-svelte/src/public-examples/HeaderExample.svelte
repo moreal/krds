@@ -1,7 +1,7 @@
 <script lang="ts">
-import Header from '@unofficial-krds/svelte/header';
-import type { HeaderProps } from '@unofficial-krds/svelte';
-const props: HeaderProps = {
+import PageFrame from '@unofficial-krds/svelte/page-frame';
+import type { PageFrameProps } from '@unofficial-krds/svelte';
+const header: PageFrameProps['header'] = {
   "home": {
     "href": "/local/home",
     "label": "예제 서비스 홈",
@@ -49,4 +49,4 @@ const props: HeaderProps = {
   "sticky": false
 };
 </script>
-<section data-example="header"><Header {...props}/></section>
+<section data-example="header"><PageFrame governmentService={false} {header}><h2>본문</h2></PageFrame></section>

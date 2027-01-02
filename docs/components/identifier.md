@@ -13,7 +13,7 @@ title: 'Identifier'
 
 ## 알아 둘 점 {#notes}
 
-- React에서는 따로 내보내지 않습니다. 같은 값을 [`PageFrame`](../compatibility/README.md#react-page-frame)의 `institution`으로 넘기며, 정부 서비스가 아니면 컴파일되지 않습니다.
+- 따로 가져와 쓰지 않습니다. 같은 값을 [`PageFrame`](../compatibility/README.md#page-frame)의 `institution`으로 넘기며, 정부 서비스가 아니면 컴파일되지 않습니다.
 
 ## 접근성 {#accessibility}
 

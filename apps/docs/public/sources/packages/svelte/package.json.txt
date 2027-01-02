@@ -43,30 +43,10 @@
       "svelte": "./dist/index.js",
       "import": "./dist/index.js"
     },
-    "./masthead": {
-      "types": "./dist/components/Masthead.svelte.d.ts",
-      "svelte": "./dist/components/Masthead.svelte",
-      "import": "./dist/components/Masthead.svelte"
-    },
-    "./identifier": {
-      "types": "./dist/components/Identifier.svelte.d.ts",
-      "svelte": "./dist/components/Identifier.svelte",
-      "import": "./dist/components/Identifier.svelte"
-    },
-    "./header": {
-      "types": "./dist/components/Header.svelte.d.ts",
-      "svelte": "./dist/components/Header.svelte",
-      "import": "./dist/components/Header.svelte"
-    },
-    "./footer": {
-      "types": "./dist/components/Footer.svelte.d.ts",
-      "svelte": "./dist/components/Footer.svelte",
-      "import": "./dist/components/Footer.svelte"
-    },
-    "./skip-link": {
-      "types": "./dist/components/SkipLink.svelte.d.ts",
-      "svelte": "./dist/components/SkipLink.svelte",
-      "import": "./dist/components/SkipLink.svelte"
+    "./page-frame": {
+      "types": "./dist/components/PageFrame.svelte.d.ts",
+      "svelte": "./dist/components/PageFrame.svelte",
+      "import": "./dist/components/PageFrame.svelte"
     },
     "./main-menu": {
       "types": "./dist/components/MainMenu.svelte.d.ts",

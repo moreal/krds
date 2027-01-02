@@ -132,7 +132,7 @@ export interface PatternContent {
     layoutNavigation: readonly {
         id: string;
         label: string;
-        children?: readonly {
+        children: readonly {
             id: string;
             label: string;
         }[];

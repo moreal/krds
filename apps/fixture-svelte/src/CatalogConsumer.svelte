@@ -1,9 +1,5 @@
 <script lang="ts">
-import MastheadExample from './public-examples/MastheadExample.svelte';
 import IdentifierExample from './public-examples/IdentifierExample.svelte';
-import HeaderExample from './public-examples/HeaderExample.svelte';
-import FooterExample from './public-examples/FooterExample.svelte';
-import SkipLinkExample from './public-examples/SkipLinkExample.svelte';
 import MainMenuExample from './public-examples/MainMenuExample.svelte';
 import BreadcrumbExample from './public-examples/BreadcrumbExample.svelte';
 import SideNavigationExample from './public-examples/SideNavigationExample.svelte';
@@ -54,12 +50,8 @@ import ToastExample from './public-examples/ToastExample.svelte';
 import SnackbarExample from './public-examples/SnackbarExample.svelte';
 import TabBarExample from './public-examples/TabBarExample.svelte';
 </script>
-<main><h1>Public native Svelte catalog</h1>
-<MastheadExample/>
 <IdentifierExample/>
-<HeaderExample/>
-<FooterExample/>
-<SkipLinkExample/>
+<div><h1>Public native Svelte catalog</h1>
 <MainMenuExample/>
 <BreadcrumbExample/>
 <SideNavigationExample/>
@@ -109,4 +101,4 @@ import TabBarExample from './public-examples/TabBarExample.svelte';
 <ToastExample/>
 <SnackbarExample/>
 <TabBarExample/>
-</main>
+</div>

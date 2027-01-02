@@ -7,7 +7,7 @@
     "lint": "node ../../tools/check-workspace.mjs",
     "prepublishOnly": "node ../../tools/block-publish.mjs",
     "build:local": "ng build krds-angular --configuration production",
-    "typecheck": "ngc -p tsconfig.lib.prod.json --noEmit",
+    "typecheck": "ngc -p tsconfig.lib.prod.json --noEmit && tsc -p tsconfig.test.json",
     "test:toolchain": "node --test ../../tools/workspace-probe.test.mjs",
     "test:apf": "node ../../tests/ssr/angular/verify.mjs"
   },
@@ -144,21 +144,13 @@
       "types": "./dist/types/unofficial-krds-angular-file-upload.d.ts",
       "default": "./dist/fesm2022/unofficial-krds-angular-file-upload.mjs"
     },
-    "./footer": {
-      "types": "./dist/types/unofficial-krds-angular-footer.d.ts",
-      "default": "./dist/fesm2022/unofficial-krds-angular-footer.mjs"
-    },
-    "./header": {
-      "types": "./dist/types/unofficial-krds-angular-header.d.ts",
-      "default": "./dist/fesm2022/unofficial-krds-angular-header.mjs"
+    "./page-frame": {
+      "types": "./dist/types/unofficial-krds-angular-page-frame.d.ts",
+      "default": "./dist/fesm2022/unofficial-krds-angular-page-frame.mjs"
     },
     "./help-panel": {
       "types": "./dist/types/unofficial-krds-angular-help-panel.d.ts",
       "default": "./dist/fesm2022/unofficial-krds-angular-help-panel.mjs"
-    },
-    "./identifier": {
-      "types": "./dist/types/unofficial-krds-angular-identifier.d.ts",
-      "default": "./dist/fesm2022/unofficial-krds-angular-identifier.mjs"
     },
     "./image": {
       "types": "./dist/types/unofficial-krds-angular-image.d.ts",
@@ -179,10 +171,6 @@
     "./main-menu": {
       "types": "./dist/types/unofficial-krds-angular-main-menu.d.ts",
       "default": "./dist/fesm2022/unofficial-krds-angular-main-menu.mjs"
-    },
-    "./masthead": {
-      "types": "./dist/types/unofficial-krds-angular-masthead.d.ts",
-      "default": "./dist/fesm2022/unofficial-krds-angular-masthead.mjs"
     },
     "./pagination": {
       "types": "./dist/types/unofficial-krds-angular-pagination.d.ts",
@@ -207,10 +195,6 @@
     "./side-navigation": {
       "types": "./dist/types/unofficial-krds-angular-side-navigation.d.ts",
       "default": "./dist/fesm2022/unofficial-krds-angular-side-navigation.mjs"
-    },
-    "./skip-link": {
-      "types": "./dist/types/unofficial-krds-angular-skip-link.d.ts",
-      "default": "./dist/fesm2022/unofficial-krds-angular-skip-link.mjs"
     },
     "./snackbar": {
       "types": "./dist/types/unofficial-krds-angular-snackbar.d.ts",

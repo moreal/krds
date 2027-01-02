@@ -187,7 +187,7 @@
     {
       "framework": "solid",
       "sourcePath": "apps/fixture-solid/src/catalog-examples.tsx",
-      "sourceSha256": "543612139ee02b686a78c00323b6bf189410dc5bffcb4d88c3a35f70c7895557",
+      "sourceSha256": "a15a1d4353bc4e97e77c74730a588addfc6280bea2aa85ff5c234ecd1f68fe5f",
       "componentIds": [
         "masthead",
         "identifier",
@@ -296,7 +296,7 @@
     {
       "framework": "svelte",
       "sourcePath": "apps/fixture-svelte/src/public-examples/MastheadExample.svelte",
-      "sourceSha256": "6df9efbc6edd9549030fc41c73c54944987d560a3b0ac4639f8a889521ca9cd2",
+      "sourceSha256": "33b71128888098212e63ef0e08dfd52cb7382a7cc58d965c5522cc478ec51826",
       "componentIds": [
         "masthead"
       ],
@@ -358,7 +358,7 @@
     {
       "framework": "svelte",
       "sourcePath": "apps/fixture-svelte/src/public-examples/IdentifierExample.svelte",
-      "sourceSha256": "cdbf507825b8e27c8435a1e9cfded13842ac87395ee89c54d8a2f4b9c8a344fa",
+      "sourceSha256": "46e031f4098aa5bf460fea28423998b3e02707e56352cd5348c032fbbb8e4ade",
       "componentIds": [
         "identifier"
       ],
@@ -420,7 +420,7 @@
     {
       "framework": "svelte",
       "sourcePath": "apps/fixture-svelte/src/public-examples/HeaderExample.svelte",
-      "sourceSha256": "e838fa4ef72a748067476d3e3563742302b9b47a6e881c81aa5d233ff27d670a",
+      "sourceSha256": "c7568c613e273a8ea889cbc2b11ac87ec3922e1740206afbe7f1507b7be54f17",
       "componentIds": [
         "header"
       ],
@@ -482,7 +482,7 @@
     {
       "framework": "svelte",
       "sourcePath": "apps/fixture-svelte/src/public-examples/FooterExample.svelte",
-      "sourceSha256": "cf4597a4f1db77bed85f4acafc84cb5224ef2d3cd4502c6cb46f203f1891f88a",
+      "sourceSha256": "8ef37f571be70524f1c32a4f1ea6a5c42b4d31550cec2a5cb356fce176fe3c2e",
       "componentIds": [
         "footer"
       ],
@@ -544,7 +544,7 @@
     {
       "framework": "svelte",
       "sourcePath": "apps/fixture-svelte/src/public-examples/SkipLinkExample.svelte",
-      "sourceSha256": "8128a4ccce8fad8e87ad77aea8db8204d177d281e9b7921912bdc1ba8719b0d5",
+      "sourceSha256": "8ab9a51d1238002c2c67e4c4c70d34a066c5da2efbac68127606b74a87cea8c9",
       "componentIds": [
         "skip-link"
       ],
@@ -3644,7 +3644,7 @@
     {
       "framework": "vue",
       "sourcePath": "apps/fixture-vue/src/PublicCatalogExamples.vue",
-      "sourceSha256": "fca6544c7f95a532e8401fd39e11eaf85377fd3249eccbdd5d37c58f1734aa9e",
+      "sourceSha256": "3fc951e2287d28ca1edb838116fa30a2eb6cbbcdc502664d2c4af9352354a517",
       "componentIds": [
         "accessible-media",
         "accordion",
@@ -3820,7 +3820,7 @@
     {
       "framework": "lit",
       "sourcePath": "apps/fixture-lit/src/examples/catalog.ts",
-      "sourceSha256": "e407a1887924f1f63d29ed039e5bd16638f097d24f34f1747b1362e6e359d91f",
+      "sourceSha256": "6a5f9f313967f5a8a04d65447041c39e9b3d71e9326eab3fcb8f521c7bef5820",
       "componentIds": [
         "masthead",
         "identifier",
@@ -3935,7 +3935,7 @@
     {
       "framework": "qwik",
       "sourcePath": "apps/fixture-qwik/src/catalog-examples.tsx",
-      "sourceSha256": "842a04ef585467d26eb486e3094f1b6a7f65e3dace88100e870d210cc7723849",
+      "sourceSha256": "b979207fb4fc7d81fd59851baefcc91909dfcf830fbe2e14b32a6c2c143aaf96",
       "componentIds": [
         "masthead",
         "identifier",
@@ -4050,7 +4050,7 @@
     {
       "framework": "angular",
       "sourcePath": "apps/fixture-angular/src/public-catalog-examples.ts",
-      "sourceSha256": "d9b3adff886cd60c9d6cf809aea93acb16e8d9924835d5e90bbf689b8a2da8b7",
+      "sourceSha256": "4a2c7e05e9e7fbb5ed32c9f093a75bc2453f6b56df7f78abf79f1b9efc9566c4",
       "componentIds": [
         "accessible-media",
         "accordion",

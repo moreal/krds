@@ -4,7 +4,7 @@ import { renderToString, ssr } from '@solidjs/web';
 import { TextList } from '@unofficial-krds/solid/text-list';
 import { Table } from '@unofficial-krds/solid/table';
 import { Link } from '@unofficial-krds/solid/link';
-import { Header } from '@unofficial-krds/solid/header';
+import { PageFrame } from '@unofficial-krds/solid/page-frame';
 import { parseDocument } from '../scripts/content.mjs';
 test('actual public server subpaths render rich props and keep string fallbacks',()=>{
  const list=renderToString(()=>TextList({ordered:true,items:[{id:'a',content:'fallback'}],renderItem:item=>ssr('<strong>'+item.content+'</strong>')}));
@@ -26,10 +26,10 @@ test('parsed zero-start ordered Markdown reaches the real public ol unchanged',(
  assert.match(result,/<ol[^>]*start="0"/);
 });
 
-test('public Header search ID is optional and belongs to its own button',()=>{
- const props={home:{href:'/krds/',label:'Home',logo:{src:'/krds/mark.svg',alt:'Unofficial KRDS'}},utilityItems:[],mainNavigation:[],search:{label:'문서 검색',onRequest(){}}};
- const old=renderToString(()=>Header(props));assert.match(old,/data-krds-part="search"/);assert.doesNotMatch(old,/id="docs-search-trigger"/);
- const named=renderToString(()=>Header({...props,searchTriggerId:'docs-search-trigger'}));assert.match(named,/<button[^>]*id="docs-search-trigger"[^>]*data-krds-part="search"/);
+test('PageFrame header search ID is optional and belongs to its own button',()=>{
+ const header={home:{href:'/krds/',label:'Home',logo:{src:'/krds/mark.svg',alt:'Unofficial KRDS'}},utilityItems:[],mainNavigation:[],search:{label:'문서 검색',onRequest(){}}};
+ const old=renderToString(()=>PageFrame({governmentService:false,header,children:'본문'}));assert.match(old,/data-krds-part="search"/);assert.doesNotMatch(old,/id="docs-search-trigger"/);
+ const named=renderToString(()=>PageFrame({governmentService:false,header:{...header,searchTriggerId:'docs-search-trigger'},children:'본문'}));assert.match(named,/<button[^>]*id="docs-search-trigger"[^>]*data-krds-part="search"/);
 });
 
 test('NativeDemoSource SSR shows a named excerpt with a full-file toggle and download, and full files unchanged', async () => {

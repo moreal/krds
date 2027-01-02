@@ -24,7 +24,8 @@ for (const [id, props, text] of recipes) test(`native ${id} emits meaningful sta
     assert.match(root, /data-krds-state="[^"]*"/);
     assert.match(root, /\spart="root"/);
   }
-  assert.ok(manifest.exports[`./${id}`], `${id} has an independent public subpath`);
+  const subpath = ['skip-link', 'masthead', 'header', 'footer', 'identifier'].includes(id) ? 'page-frame' : id;
+  assert.ok(manifest.exports[`./${subpath}`], `${id} has an independent public subpath`);
 });
 
 test('all 54 explicit definitions preflight the complete registry before any writes', () => {
@@ -32,7 +33,7 @@ test('all 54 explicit definitions preflight the complete registry before any wri
   const registry = { get: name => entries.get(name), define: (name, value) => { writes++; entries.set(name, value); } };
   assert.throws(() => library.registerKrdsElements(registry), /collision/i);
   assert.equal(writes, 0);
-  assert.equal(Object.keys(manifest.exports).length, 56);
+  assert.equal(Object.keys(manifest.exports).length, 52);
 });
 
 test('public Favicon helper emits actual local head links for selected standalone SSR', () => {
@@ -70,6 +71,14 @@ test('Masthead never serializes an official-government claim for false or omitte
   const ineligible = [...render(html`<krds-masthead .governmentService=${false}></krds-masthead>`)].join('');
   const hypothetical = [...render(html`<krds-masthead .governmentService=${true}></krds-masthead>`)].join('');
   assert.ok(!absent.includes(claim)); assert.ok(!ineligible.includes(claim)); assert.ok(hypothetical.includes(claim));
+});
+
+test('pageFrame serializes every page part in order without browser globals', () => {
+  const logo = { src: '/local-assets/service-logo.svg', alt: '예제 서비스' };
+  const page = { governmentService: true, institution: { institutionName: '예제 기관', logo: { src: logo.src } }, header: { home: { href: '#home', label: '홈', logo }, utilityItems: [], mainNavigation: [] }, footer: { serviceLogo: logo, contacts: [], utilityLinks: [], privacyPolicy: { href: '#privacy' }, policyLinks: [], copyrightText: '예제' } };
+  const markup = [...render(library.pageFrame(page, html`<h1>본문</h1>`))].join('');
+  const positions = ['<krds-skip-link', '<krds-masthead', '<krds-header', '<main id="main-content"', '<krds-footer', '<krds-identifier'].map(tag => markup.indexOf(tag));
+  assert.ok(positions.every((position, index) => position > (positions[index - 1] ?? -1)), positions.join());
 });
 
 test('F10: autoplay permission serializes without browser globals and stays truthfully paused before mounting', () => {

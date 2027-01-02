@@ -9,7 +9,6 @@ title: 'Skip link'
 ## 사용법 {#usage}
 
 - 키보드나 화면 낭독기 사용자가 헤더와 메뉴처럼 페이지마다 반복되는 영역을 건너뛰고 본문으로 바로 갈 수 있게 할 때 씁니다.
-- 문서의 가장 첫 요소로, 마스트헤드와 헤더보다 앞에 둡니다.
 
 ### 쓰지 않는 경우 {#when-not-to-use}
 
@@ -17,12 +16,12 @@ title: 'Skip link'
 
 ## 알아 둘 점 {#notes}
 
-- React에서는 따로 내보내지 않습니다. [`PageFrame`](../compatibility/#react-page-frame)이 첫 링크를 본문에 연결하고, 더 필요한 링크는 `extraSkipLinks`로 받습니다.
+- 따로 가져와 쓰지 않습니다. [`PageFrame`](../compatibility/#page-frame)이 첫 링크를 본문에 연결하고, 더 필요한 링크는 `extraSkipLinks`로 받습니다.
 - Lit처럼 목적지가 Shadow DOM 안에 있으면 링크로 찾을 수 없습니다. 건너뛰기 링크와 같은 루트 안이나 light DOM에 둡니다.
 
 ## 접근성 {#accessibility}
 
-- `targetId`가 가리키는 요소는 직접 준비합니다. 변하지 않는 `id`를 가진 본문 영역이나 제목을 목적지로 씁니다.
+- `skipTargetId`와 `extraSkipLinks`가 가리키는 요소는 직접 준비합니다. 변하지 않는 `id`를 가진 본문 영역이나 제목을 목적지로 씁니다.
 - 고정 헤더가 있다면 이동한 목적지가 헤더에 가려지지 않게 합니다.
 
 ## 키보드 조작 {#keyboard}

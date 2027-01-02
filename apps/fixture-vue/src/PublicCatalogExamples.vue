@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { Masthead, Identifier, Header, Footer, SkipLink, MainMenu, Breadcrumb, SideNavigation, InPageNavigation, Pagination, StructuredList, CriticalAlert, Disclosure, Badge, Accordion, Image, Carousel, Table, TextList, Favicon, Link, FAB, RadioGroup, Checkbox, Tag, Switch, StepIndicator, Spinner, HelpPanel, TutorialPanel, ContextualHelp, CoachMark, Tooltip, TTS, Textarea, TextInput, FileUpload, LanguageSwitcher, Resize, AccessibleMedia, VisuallyHidden, RangeSlider, BackButton, BottomSheet, QuantityToggle, Toast, Snackbar, TabBar, type FileRecord, type NavigationItem, type ToastMessage, type SnackbarMessage, type CoachMarkTargetActionDetails, type TTSContract, type TutorialStopDetails } from '@unofficial-krds/vue';
+import { PageFrame, MainMenu, Breadcrumb, SideNavigation, InPageNavigation, Pagination, StructuredList, CriticalAlert, Disclosure, Badge, Accordion, Image, Carousel, Table, TextList, Favicon, Link, FAB, RadioGroup, Checkbox, Tag, Switch, StepIndicator, Spinner, HelpPanel, TutorialPanel, ContextualHelp, CoachMark, Tooltip, TTS, Textarea, TextInput, FileUpload, LanguageSwitcher, Resize, AccessibleMedia, VisuallyHidden, RangeSlider, BackButton, BottomSheet, QuantityToggle, Toast, Snackbar, TabBar, type FileRecord, type NavigationItem, type ToastMessage, type SnackbarMessage, type CoachMarkTargetActionDetails, type TTSContract, type TutorialStopDetails } from '@unofficial-krds/vue';
 import BadgeSubpath from '@unofficial-krds/vue/badge';
 const navigation: readonly NavigationItem[] = [{id:'home',label:'홈',href:'/local/home'},{id:'apply',label:'신청',children:[{id:'new',label:'신규 신청',href:'/local/apply'}]}];
 const logo = {src:'/local-assets/specimen-logo.svg',alt:'독립 예제 운영기관'};
@@ -14,12 +14,9 @@ function notifySaved(){toast.value={id:'saved',text:'신청이 저장되었습�
 </script>
 <template>
 <div>
-<SkipLink :links="[{id:'main',label:'본문 바로가기',targetId:'example-main'}]"/>
-<Masthead :government-service="false"/>
-<Header :home="{href:'/local/home',label:'독립 예제 홈',logo}" :utility-items="[{id:'policy',label:'이용약관',href:'/local/policy'}]" :main-navigation="navigation" :search="{label:'검색',onRequest:()=>name='검색 요청'}"/>
-<main id="example-main" tabindex="-1">
+<p>공식 정부서비스를 가정한 배너 UI 예시입니다. 실제 공식 정부서비스가 아닙니다.</p>
+<PageFrame government-service :institution="identity" main-id="example-main" :header="{home:{href:'/local/home',label:'독립 예제 홈',logo},utilityItems:[{id:'policy',label:'이용약관',href:'/local/policy'}],mainNavigation:navigation,search:{label:'검색',onRequest:()=>{name='검색 요청';}}}" :footer="{serviceLogo:logo,contacts:[{label:'예제 문의',text:'example@example.test',href:'mailto:example@example.test'}],utilityLinks:[],privacyPolicy:{href:'/local/privacy'},policyLinks:[],copyrightText:'독립 로컬 예제 콘텐츠'}">
 <h1>Native Vue public package examples</h1>
-<Identifier v-bind="identity"/>
 <MainMenu :items="navigation" current-id="home"/>
 <Breadcrumb :home="{label:'홈',href:'/local/home'}" :items="[{id:'apply',label:'신청',href:'/local/apply'}]"/>
 <SideNavigation :items="navigation" current-id="new" title="신청 안내"/>
@@ -67,8 +64,7 @@ function notifySaved(){toast.value={id:'saved',text:'신청이 저장되었습�
 <BottomSheet title="지역 선택" :default-open="false"><template #trigger="{open:show}"><button type="button" @click="show">지역 선택 열기</button></template><p>지역을 선택하세요.</p></BottomSheet>
 <p id="example-result">신청이 저장되었습니다.</p><Toast :message="toast" @dismiss="toast=null"/>
 <Snackbar :message="snackbar" :action="{kind:'link',id:'result',label:'신청 내역',href:'/local/history'}" @dismiss="snackbar=null"/>
-</main>
-<Footer :service-logo="logo" :contacts="[{label:'예제 문의',text:'example@example.test',href:'mailto:example@example.test'}]" :utility-links="[]" :privacy-policy="{href:'/local/privacy'}" :policy-links="[]" copyright-text="독립 로컬 예제 콘텐츠" :institution="identity"/>
+</PageFrame>
 <TabBar :items="[{id:'home',label:'홈',href:'/local/home',icon:'home'},{id:'apply',label:'신청',href:'/local/apply',icon:'document'}]" current-id="home"/>
 </div>
 </template>

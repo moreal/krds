@@ -18,7 +18,7 @@ Tabs/Calendar host `aria-label` and `aria-labelledby` reach the actual internal 
 
 ## T10 full catalog candidate
 
-The adapter now contains 54 explicit native classes and 54 typed component subpaths. The original six-component acceptance is preserved in `docs/execution/evidence/T08-lit/INDEX.md`; it does not accept this expansion. New source, tests, examples and stories are tracked separately under `.superpowers/sdd/PLAN/t10-lit-logs/`.
+The adapter now contains 54 explicit native classes and 50 typed component subpaths. The skip link, masthead, header, footer and identifier elements are placed only by the `pageFrame` template function; their classes are not exported. The original six-component acceptance is preserved in `docs/execution/evidence/T08-lit/INDEX.md`; it does not accept this expansion. New source, tests, examples and stories are tracked separately under `.superpowers/sdd/PLAN/t10-lit-logs/`.
 
 All new form-bearing controls use ElementInternals as their sole successful contribution. Internal native controls have real names and same-root labels but do not acquire a light-DOM form owner across the shadow boundary. Tests must inspect the FACE owner's actual form rather than invent a second hidden input. Native `dialog.showModal()` supplies browser isolation even when no literal `inert` attribute is added to background elements. Focus observations must traverse open shadow roots and composed ancestry.
 

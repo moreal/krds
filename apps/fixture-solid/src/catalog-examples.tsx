@@ -4,11 +4,7 @@ const logo={src:'/local-assets/specimen-logo.svg',alt:'독립 예제 운영기�
 const home={label:'예제 서비스 홈',href:'/local/home',logo:{src:'/local-assets/service-logo.svg',alt:'예제 서비스 홈'}};
 const links=[{id:'home',label:'홈',href:'/local/home'},{id:'help',label:'도움말',href:'/local/help'}];
 const options=[{value:'seoul',label:'서울'},{value:'busan',label:'부산'}];
-export function MastheadExample(){return <section aria-label="공식 배너의 비공식 예제"><p>비공식 독립 로컬 예제</p><K.Masthead governmentService={true}/></section>;}
-export function IdentifierExample(){return <footer><K.Identifier institutionName="독립 예제 운영기관" logo={{src:logo.src}}/></footer>;}
-export function HeaderExample(){return <K.Header home={home} utilityItems={links} mainNavigation={links}/>;}
-export function FooterExample(){return <K.Footer serviceLogo={home.logo} contacts={[{label:'이메일',text:'local@example.invalid',href:'mailto:local@example.invalid'}]} utilityLinks={links} privacyPolicy={{href:'/local/privacy'}} policyLinks={[]} copyrightText="Independent local example"/>;}
-export function SkipLinkExample(){return <><K.SkipLink links={[{id:'main',label:'본문 바로가기',targetId:'example-main'}]}/><main id="example-main"><h1>본문</h1><button>본문 작업</button></main></>;}
+export function PageFrameExample(){return <><p>공식 정부서비스를 가정한 배너 UI 예시입니다. 실제 공식 정부서비스가 아닙니다.</p><K.PageFrame governmentService institution={{institutionName:'독립 예제 운영기관',logo:{src:logo.src}}} header={{home,utilityItems:links,mainNavigation:links}} footer={{serviceLogo:home.logo,contacts:[{label:'이메일',text:'local@example.invalid',href:'mailto:local@example.invalid'}],utilityLinks:links,privacyPolicy:{href:'/local/privacy'},policyLinks:[],copyrightText:'Independent local example'}}><h1>본문</h1><button>본문 작업</button></K.PageFrame></>;}
 export function MainMenuExample(){return <K.MainMenu items={[...links,{id:'apply',label:'신청',children:[{id:'new',label:'신규 신청',href:'/local/apply'}]}]}/>;}
 export function BreadcrumbExample(){return <K.Breadcrumb home={home} items={[{id:'apply',label:'신청',href:'/local/apply'}]} currentItem={{id:'detail',label:'신청 상세'}} omitCurrent={false}/>;}
 export function SideNavigationExample(){return <K.SideNavigation title="신청 안내" items={links} currentId="home"/>;}
