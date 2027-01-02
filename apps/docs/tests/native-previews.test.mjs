@@ -24,7 +24,7 @@ test('typed demo block and page-scoped validated source join are explicit',async
  const join=await readFile(new URL('../scripts/demo-files.mjs',import.meta.url),'utf8');assert.match(join,/sha256\(bytes\)!==expected/);
  const page=JSON.parse(await readFile(new URL('../src/generated/pages.json',import.meta.url))).find(page=>page.sourcePath==='components/button.md');
  assert.equal(page.blocks.filter(block=>block.type==='demo').length,1);
- assert.deepEqual(page.headings.map(heading=>heading.id),page.blocks.filter(block=>block.type==='heading').map(block=>block.id));
+ assert.deepEqual(page.headings.map(heading=>heading.id),page.blocks.flatMap(block=>block.type==='heading'?[block.id]:block.type==='prop-examples'?[block.id,...block.examples.map(example=>example.id)]:[]));
  assert.equal(page.blocks[2].type,'demo');assert.equal(new Set(page.headings.map(heading=>heading.id)).size,page.headings.length);
 });
 test('pages carry what the demo shell uses, not the build identity of every framework',async()=>{
@@ -268,6 +268,16 @@ test('a prop snippet copies a whole file and points at the lines of the explaine
   assert.deepEqual(usage.explained.map(index=>usage.lines[index].trim()),[line]);
   assert.ok(code.includes(importCode.split('\n')[0])&&usage.lines.every(shown=>code.includes(shown)));
  }
+});
+test('a prop snippet writes the label, tab contents and connected text the way each framework takes them',()=>{
+ const find=(componentId,id)=>loadPropExamples(repository).find(example=>example.componentId===componentId&&example.id===id);
+ const code=(framework,...example)=>propSnippet(framework,find(...example)).code;
+ assert.ok(code('react','button','variant').includes('<Button variant="primary">신청하기</Button>'));
+ assert.ok(code('angular','button','variant').includes('<button krdsButton variant="primary">신청하기</button>'));
+ assert.ok(code('lit','button','variant').includes("<krds-button .variant=${'primary'}>신청하기</krds-button>"));
+ assert.ok(code('vue','tabs','items').includes('<template #guide>신청 자격과 기간을 확인하세요.</template>'));
+ assert.ok(code('angular','tabs','items').includes("panel: '신청 자격과 기간을 확인하세요.'"));
+ for(const framework of ['react','solid','qwik'])assert.match(code(framework,'text-input','error'),/<>[\s\S]*<p id="phone-error">[\s\S]*<\/>/,framework);
 });
 test('prop examples belong to the props section, so the demo rows leave them out',()=>{
  const row=playableRow('react','breadcrumb',propExampleId({id:'long-path'}));

@@ -14353,7 +14353,7 @@
         "url": "https://www.krds.go.kr/html/site/service/service_02_04.html"
       }
     ],
-    "metadataSha256": "372d3ac1c1c5de9cca0d3af6027b939392e164b263900243c2bd8647f4f9f25c",
+    "metadataSha256": "8de4fec5ec39ad87f94dbe1fdd45b45ce3d2f25f3b5d4731552d64ffc8bced91",
     "reboundAt": "2026-11-01"
   },
   "exclusions": [
@@ -21955,7 +21955,7 @@
     "artifacts": [
       {
         "framework": "react",
-        "artifactSha256": "918afeecd308d463cced1e943bdb7a76e4aa6942dd2b6d72fa69d2bb97e4691e",
+        "artifactSha256": "885599e1bb51377314b5311be49afd4245a65ef9c5293e766ea4b08a7fa876c3",
         "identity": {
           "package": "@unofficial-krds/react",
           "version": "0.1.0",
@@ -21974,18 +21974,18 @@
             ]
           },
           {
-            "path": "assets/index-N6gcgNmF.js",
-            "sha256": "1df92fe5cf5b62c9f18ef9c03759c4b3024f00816c90b2cf67b806782bb4273a",
-            "size": 384598,
+            "path": "assets/index-DT5bXkJO.js",
+            "sha256": "c0131ffda4170200aa834ff652fcc72002d5e042efc342c6857807f6c44faa57",
+            "size": 388352,
             "rights": "compiled-code",
             "destinations": [
-              "apps/docs/public/previews/react/assets/index-N6gcgNmF.js",
-              "apps/docs/dist/previews/react/assets/index-N6gcgNmF.js"
+              "apps/docs/public/previews/react/assets/index-DT5bXkJO.js",
+              "apps/docs/dist/previews/react/assets/index-DT5bXkJO.js"
             ]
           },
           {
             "path": "index.html",
-            "sha256": "e36582e67fc61dc0c85110890203a310e448255cf59bc547966a04c4b9c0bb8f",
+            "sha256": "652836d56cf128e26ceda5a97ec132476487aa23216877a34fd9fb329fb60ba2",
             "size": 406,
             "rights": "compiled-code",
             "destinations": [
@@ -22105,8 +22105,98 @@
             "licenseTextPath": "LICENSES/MIT.txt"
           },
           {
+            "path": "apps/fixture-react/src/docs-preview/prop-examples/button/disabled.tsx",
+            "sha256": "fffcb9e8584018aeb4a83518231ba036181364ba7bec4cb83925666b8cdbc006",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-react/src/docs-preview/prop-examples/button/size.tsx",
+            "sha256": "daaf2d3490ef005c16c22e866f4c60e6c567b7ea7249c68752d53799c3974662",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-react/src/docs-preview/prop-examples/button/submit.tsx",
+            "sha256": "50fa80f72a6555721420a6c99c26d87cbadbc47a2edcb5b54eed4c3f60194e04",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-react/src/docs-preview/prop-examples/button/variant.tsx",
+            "sha256": "8e9a04eaa7947c8bbf53d531389d29f32f555d0b6ecf2d6088544992e4e58145",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
             "path": "apps/fixture-react/src/docs-preview/prop-examples/index.ts",
-            "sha256": "7c7e8168aad5e79f274bc338a7f35bf812fc9303824c8daa5066812c30932977",
+            "sha256": "e6ca93b033ee82a0da08a59f88d0464d568d484f403f5e39d16eb37ac85a36fa",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-react/src/docs-preview/prop-examples/table/columns.tsx",
+            "sha256": "309a175de2cccd61373d0cf6c319b6f86ae8624a0b3572dd6870a6242fc95559",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-react/src/docs-preview/prop-examples/table/empty-cell.tsx",
+            "sha256": "eef1ed3f70db4ffa782649cf8d1365cab8941a32fb71ab31cad4ba019f55001d",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-react/src/docs-preview/prop-examples/table/row-header.tsx",
+            "sha256": "7ab2300161877e1ee6e665456f064af48db3db698470b416b39fcff5993cf87d",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-react/src/docs-preview/prop-examples/tabs/disabled-tab.tsx",
+            "sha256": "3395e51692f80d0e97561b6e6f17a3a9721e93cf264593a8fd096a6d177edcef",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-react/src/docs-preview/prop-examples/tabs/first.tsx",
+            "sha256": "c6294ae1e535a95edfcbfc2555cfecd6ec78917885af1bfeda2bf862aea1b077",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-react/src/docs-preview/prop-examples/tabs/items.tsx",
+            "sha256": "0caf6c9c839e918e84880d0b4a6fdf06b47cdd59e5944dd793d1186db692aae6",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-react/src/docs-preview/prop-examples/text-input/error.tsx",
+            "sha256": "a977fdbbe35a40492016edec93fde983ac2711c6d4fdcb4cf89d04ce6750b824",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-react/src/docs-preview/prop-examples/text-input/help.tsx",
+            "sha256": "6c65e93ef266f11f65800480fa71f826ce20e099fa72201270e26b48c55a9c29",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-react/src/docs-preview/prop-examples/text-input/keyboard.tsx",
+            "sha256": "3dcea411246e8bd82586e09e628e6eb573433bc72a6c7561f95f3392fb1581e5",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-react/src/docs-preview/prop-examples/text-input/locked.tsx",
+            "sha256": "cbc8f93c7828dd045a1c759f80ff590de1e4114128993b18696a2055f8e8651f",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-react/src/docs-preview/prop-examples/text-input/size.tsx",
+            "sha256": "c8424e8c81a129c4631d9628513eedf418cbd1f90b8a60f6387926e828157f0b",
             "rights": "independent",
             "licenseTextPath": "LICENSES/MIT.txt"
           },
@@ -22708,7 +22798,7 @@
       },
       {
         "framework": "solid",
-        "artifactSha256": "b082c40d13206d2ee211329e72d3b4c62c450af1e4dda44b4b2101981221e0b1",
+        "artifactSha256": "36e733537d92908e9d131ae73bc0bce015ca5f2cb83693e71b22ddc9c9418362",
         "identity": {
           "package": "@unofficial-krds/solid",
           "version": "0.1.0",
@@ -22716,6 +22806,16 @@
           "compiler": "@solidjs/vite-plugin@3.0.1"
         },
         "files": [
+          {
+            "path": "assets/index-B5r39d2R.js",
+            "sha256": "c60cbadc83d971959383f30fdbbfda912df410d5659cfe2e319e2e04766a6049",
+            "size": 289832,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/solid/assets/index-B5r39d2R.js",
+              "apps/docs/dist/previews/solid/assets/index-B5r39d2R.js"
+            ]
+          },
           {
             "path": "assets/index-BNXR8vUA.css",
             "sha256": "f3bfcc3a7e9db1e8ff8a5a2571cacc1255ea8f1c57c2f1905f3ebda09527cfcc",
@@ -22727,18 +22827,8 @@
             ]
           },
           {
-            "path": "assets/index-DlcEzmV2.js",
-            "sha256": "e77953777a81b81b65048744efa7f1edee74603520ef6c860e40c8e8225b98cc",
-            "size": 286255,
-            "rights": "compiled-code",
-            "destinations": [
-              "apps/docs/public/previews/solid/assets/index-DlcEzmV2.js",
-              "apps/docs/dist/previews/solid/assets/index-DlcEzmV2.js"
-            ]
-          },
-          {
             "path": "index.html",
-            "sha256": "c53f986676138fa9d3e7c67c7ba2a7adf33a288c882b7703fc899eb1b7bdea87",
+            "sha256": "47dadb12262a7ebd48d3973cc6c42be5174486ed1acb55533a6c26efd56619b6",
             "size": 373,
             "rights": "compiled-code",
             "destinations": [
@@ -22870,8 +22960,98 @@
             "licenseTextPath": "LICENSES/MIT.txt"
           },
           {
+            "path": "apps/fixture-solid/src/docs-preview/prop-examples/button/disabled.tsx",
+            "sha256": "bfd7233ce56632d248179c1a4f55290871505e4966b7c5f59dc299e9f0a88d01",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-solid/src/docs-preview/prop-examples/button/size.tsx",
+            "sha256": "1e2b73ec67e4b3600ace1180b055ce315927b58c13f8e057c5ad9db7d743d23b",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-solid/src/docs-preview/prop-examples/button/submit.tsx",
+            "sha256": "9295dfaeda6ce00e46f3f737d6bfbc7bf84ecad1fcfae6d94f0e3c0ffc734819",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-solid/src/docs-preview/prop-examples/button/variant.tsx",
+            "sha256": "ae7e764cb52e569d5fbefbe43dec6499b54a61014f07c60d34ab5eecca9cf2fc",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
             "path": "apps/fixture-solid/src/docs-preview/prop-examples/index.ts",
-            "sha256": "7c7e8168aad5e79f274bc338a7f35bf812fc9303824c8daa5066812c30932977",
+            "sha256": "e6ca93b033ee82a0da08a59f88d0464d568d484f403f5e39d16eb37ac85a36fa",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-solid/src/docs-preview/prop-examples/table/columns.tsx",
+            "sha256": "03266ff26b507ff3d95a95fc0c8dd43ee51f46e66066d5e3d7abc101211f093b",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-solid/src/docs-preview/prop-examples/table/empty-cell.tsx",
+            "sha256": "ee29afeeacd8b785bb2f97e4672febe379fc35f8523c3996d538f4a23764ed5b",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-solid/src/docs-preview/prop-examples/table/row-header.tsx",
+            "sha256": "8c92465a5f088e2124004733d6bc8ddd455c20f1cff2d7f31645250645cdc312",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-solid/src/docs-preview/prop-examples/tabs/disabled-tab.tsx",
+            "sha256": "826986876c2b72f5ad0433c3b31a6d2f593a0439fdcf2cd0f1be11ea556d8ef1",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-solid/src/docs-preview/prop-examples/tabs/first.tsx",
+            "sha256": "959dc2c3893b4f77a5cf247ca9d60a554e29a03dff843199d83a2750b5b859e5",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-solid/src/docs-preview/prop-examples/tabs/items.tsx",
+            "sha256": "19891e497f9c3b370c43044130b574c7713ca5f34ef8fcf0e94ce476c2e3a133",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-solid/src/docs-preview/prop-examples/text-input/error.tsx",
+            "sha256": "31617d921e6cba46fa4c25a1f20a2293a8779234301ed315b06d91cdd1b21305",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-solid/src/docs-preview/prop-examples/text-input/help.tsx",
+            "sha256": "5c8c6149c9e6b8fa8ff55ed2a8f06b2b49734976699f3ac7017d9a7f8d879aea",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-solid/src/docs-preview/prop-examples/text-input/keyboard.tsx",
+            "sha256": "a653ecb02cf21de68c0cb90b80020eafcc2ad6042cbab14ba5e7de17c8f149d8",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-solid/src/docs-preview/prop-examples/text-input/locked.tsx",
+            "sha256": "092afc69472608a9dd1c0d880242fbf505527d92f6527dfadfd74089ae087a1d",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-solid/src/docs-preview/prop-examples/text-input/size.tsx",
+            "sha256": "bee88c8c42ea21c899bbdb3811600ed18c9a0268af10728486ffc8d061d642a2",
             "rights": "independent",
             "licenseTextPath": "LICENSES/MIT.txt"
           },
@@ -23657,7 +23837,7 @@
       },
       {
         "framework": "svelte",
-        "artifactSha256": "eba91841f057043156deaf99f69c29f3fa8080bfc7a5724d9beabdcd0bb654de",
+        "artifactSha256": "7f06dfc1506fb76c25ec11e5c98567ed1b5e3fc47c8c611328ab16416dd79fb7",
         "identity": {
           "package": "@unofficial-krds/svelte",
           "version": "0.1.0",
@@ -23666,13 +23846,13 @@
         },
         "files": [
           {
-            "path": "assets/index-B3tTUCYU.js",
-            "sha256": "854e9e96dabcd0dde3081e25d0bfe83d9006536709fde3066678fca5e6b2041d",
-            "size": 240530,
+            "path": "assets/index-CjFEg5DY.js",
+            "sha256": "7de3bfbde897f7da450281a4522f9f1534761d63376422c6b606ee9d1ca59754",
+            "size": 244263,
             "rights": "compiled-code",
             "destinations": [
-              "apps/docs/public/previews/svelte/assets/index-B3tTUCYU.js",
-              "apps/docs/dist/previews/svelte/assets/index-B3tTUCYU.js"
+              "apps/docs/public/previews/svelte/assets/index-CjFEg5DY.js",
+              "apps/docs/dist/previews/svelte/assets/index-CjFEg5DY.js"
             ]
           },
           {
@@ -23687,7 +23867,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "1316f364f5fe38efdd9abe9eec6d67901ab1b23a64113aa25e55ee9e7c49ec79",
+            "sha256": "09609c008e203476136d01173ff81843f99b48fe5b2b3d131a7f63798ca684a2",
             "size": 410,
             "rights": "compiled-code",
             "destinations": [
@@ -23975,8 +24155,98 @@
             "licenseTextPath": "LICENSES/MIT.txt"
           },
           {
+            "path": "apps/fixture-svelte/src/docs-preview/prop-examples/button/disabled.svelte",
+            "sha256": "1be19980bf237b1c35f3417851289b6425e6370cf1e5c980a8f6e6b7267fb610",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-svelte/src/docs-preview/prop-examples/button/size.svelte",
+            "sha256": "e197c8f60f0ee88cac0547c0f25e85c2559bdc50bad0078fc6c5002ea4b4ba9e",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-svelte/src/docs-preview/prop-examples/button/submit.svelte",
+            "sha256": "6c6591b137b0248dff20a81d9a644117b5daf969bb50aa29ee4988ebccb971fe",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-svelte/src/docs-preview/prop-examples/button/variant.svelte",
+            "sha256": "885f8c1a8714abf23aa47f85b89fb05fb279db9da205e98ec18a76c8204bc414",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
             "path": "apps/fixture-svelte/src/docs-preview/prop-examples/index.ts",
-            "sha256": "48c3b5a6f8bdf88fabc6762f75d614c9a8191eb8027ad38edc27b21f026e3cb9",
+            "sha256": "30b0b7b429a7b0477a9ed1715ee5490c88cad821e68879738421ebd8fb55e930",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-svelte/src/docs-preview/prop-examples/table/columns.svelte",
+            "sha256": "1760f2dcc7fd405d1a059f3a031621c26fc197531404382832831af23df82ed5",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-svelte/src/docs-preview/prop-examples/table/empty-cell.svelte",
+            "sha256": "a84821ab0a46ad8bb8bec8877d64bb77a7fbd8d3033dc0f19505797e32e5dcca",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-svelte/src/docs-preview/prop-examples/table/row-header.svelte",
+            "sha256": "2d2ddabd006bc5de2c393e492e871d05a593f845628229727cee8b41986231a9",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-svelte/src/docs-preview/prop-examples/tabs/disabled-tab.svelte",
+            "sha256": "342959c4f6a8be4248e68afdc5fa69fc89f2e5bc06e0f074e5ffe1881b285beb",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-svelte/src/docs-preview/prop-examples/tabs/first.svelte",
+            "sha256": "a8a30b45397d4f9d693c295c9d77b44c9ea72fbc1cdb91640e00e588fdc28151",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-svelte/src/docs-preview/prop-examples/tabs/items.svelte",
+            "sha256": "930d032773fe330b9d0df76c0753e9c9263744e64e2d4bd491406a4e696c21ae",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-svelte/src/docs-preview/prop-examples/text-input/error.svelte",
+            "sha256": "f88e4eb7188f2c735a52c28ff9badbc32c02a4df22519749598b7a8a6c0a130a",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-svelte/src/docs-preview/prop-examples/text-input/help.svelte",
+            "sha256": "641ee8ce6ae92e61963ac43aa481679061b6e01de30fcb28e79221049f2d7e47",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-svelte/src/docs-preview/prop-examples/text-input/keyboard.svelte",
+            "sha256": "3f02a5c1b305e5ff40a19f7c6e0abed014763b47ca33e50b353187fe5dc12450",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-svelte/src/docs-preview/prop-examples/text-input/locked.svelte",
+            "sha256": "1d6785e54f0306e78d4e420aca74c0087362045173f56cbdf84a94cc095b2368",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-svelte/src/docs-preview/prop-examples/text-input/size.svelte",
+            "sha256": "007ea8c8a5d81892aa4b73f225b39c63d094e5832e4b6d08d2fadf4092bddbd7",
             "rights": "independent",
             "licenseTextPath": "LICENSES/MIT.txt"
           },
@@ -25144,7 +25414,7 @@
       },
       {
         "framework": "vue",
-        "artifactSha256": "b386e4c872dec5f81d713afd8a70ca6f956f252a19439f5fe60ca37e6bfc8223",
+        "artifactSha256": "81b6795ca46db78791fa93de0e403c643eeaba8e512f224e3e9278f0c590dd91",
         "identity": {
           "package": "@unofficial-krds/vue",
           "version": "0.1.0",
@@ -25153,13 +25423,13 @@
         },
         "files": [
           {
-            "path": "assets/index-BDnyECO1.js",
-            "sha256": "2e5df410c3e2681a9d6cd392418fd7765c1db71126e873cc1d7c9212973c661b",
-            "size": 291159,
+            "path": "assets/index-BEAbJpA3.js",
+            "sha256": "2f7540a8fab25ded1bdd05cef8bea8353c431771ae57d3856267538e8702075e",
+            "size": 295637,
             "rights": "compiled-code",
             "destinations": [
-              "apps/docs/public/previews/vue/assets/index-BDnyECO1.js",
-              "apps/docs/dist/previews/vue/assets/index-BDnyECO1.js"
+              "apps/docs/public/previews/vue/assets/index-BEAbJpA3.js",
+              "apps/docs/dist/previews/vue/assets/index-BEAbJpA3.js"
             ]
           },
           {
@@ -25174,7 +25444,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "cf0feeeefbf435cd717d360acf2a8c14a9fb6024a20a7e79e4f137747aa375ca",
+            "sha256": "3576a8bb9ce0e3926734451137b43fb3e9f9bec0b5b3c1279d4b1a9fafbc28ef",
             "size": 393,
             "rights": "compiled-code",
             "destinations": [
@@ -25462,8 +25732,98 @@
             "licenseTextPath": "LICENSES/MIT.txt"
           },
           {
+            "path": "apps/fixture-vue/src/docs-preview/prop-examples/button/disabled.vue",
+            "sha256": "abeb85ebaccd379318eb1b6d0767e84788fe82d3ef532bb03da83cd13e5fbdf6",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-vue/src/docs-preview/prop-examples/button/size.vue",
+            "sha256": "048efd5456237794f1a35ec8d4b34657c0b1cdce53ed8e5c9bbd335891e6d7a6",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-vue/src/docs-preview/prop-examples/button/submit.vue",
+            "sha256": "c8990bc7c8c88f02f49454dcb9cb445d149e650edb64305809a3e27c74a1129c",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-vue/src/docs-preview/prop-examples/button/variant.vue",
+            "sha256": "35def059b100c3093dfd85e8d28acc4c5fb665695c03121771fe534b83450fd6",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
             "path": "apps/fixture-vue/src/docs-preview/prop-examples/index.ts",
-            "sha256": "3ce0fdf5daae3b17d4c25eda4f379e5f1d9cc2cd51771e30350e2087e9bfe549",
+            "sha256": "340b5ddad1fe78a5b21e670446dd9d4aef3de7381433de7e257028ab3026a10d",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-vue/src/docs-preview/prop-examples/table/columns.vue",
+            "sha256": "31d3261b800257abd4c575446cde57dcd379acbdccf378c2405feced99e5c993",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-vue/src/docs-preview/prop-examples/table/empty-cell.vue",
+            "sha256": "dffec6d3ffb879f487078a0df0ba14a6490db1989a76692ebc496c42a794c67f",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-vue/src/docs-preview/prop-examples/table/row-header.vue",
+            "sha256": "7d89790a1bf16d9cdeac6143d710ae9a27e6cd678c6826bfd86f8e69d650ca4f",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-vue/src/docs-preview/prop-examples/tabs/disabled-tab.vue",
+            "sha256": "73526e3485ebf0dc9a660507421161ffb7de4293359018612e95b1a5458b0e1a",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-vue/src/docs-preview/prop-examples/tabs/first.vue",
+            "sha256": "5e9ccd4f2eaa6638c8d47799e5fa6241adce8444496eec5386a1026f3cf8b59d",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-vue/src/docs-preview/prop-examples/tabs/items.vue",
+            "sha256": "5ff67f14dd1a1886376ea538aee796b91afad6ee60075e369f7ad1a0c6f1e29f",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-vue/src/docs-preview/prop-examples/text-input/error.vue",
+            "sha256": "56af2bc8f4ee259cb096941775f663bf8b500d6b627f4432ff29eb546a52d736",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-vue/src/docs-preview/prop-examples/text-input/help.vue",
+            "sha256": "4acb738754174582b602af412dca85dd6b1bc6e0c033835fe1f717cc30a18f4c",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-vue/src/docs-preview/prop-examples/text-input/keyboard.vue",
+            "sha256": "c05ad36ec598862945e7525c213af34cdfc6552c2b682dad833a97b8f693f895",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-vue/src/docs-preview/prop-examples/text-input/locked.vue",
+            "sha256": "773891522dcc678d3bfa457f97d3e718eb7c6f87d3f0fb92e325de40ddfea8a4",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-vue/src/docs-preview/prop-examples/text-input/size.vue",
+            "sha256": "7f22ed52c82adaa5f1b1977b74663e86db6055102b694d168d39558d58fe3656",
             "rights": "independent",
             "licenseTextPath": "LICENSES/MIT.txt"
           },
@@ -25776,6 +26136,12 @@
             "licenseTextPath": "LICENSES/MIT.txt"
           },
           {
+            "path": "packages/vue/dist/button.js",
+            "sha256": "902f63647e6c93bebbd6dbfac02ad6123255e9e15a165bec483fe1e5907513e7",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
             "path": "packages/vue/dist/Calendar-BB0XLLQS.js",
             "sha256": "ba3211c2111aea1b8240dd9159fb516500d57b2c5c43ce4a6d0d2bec468cba70",
             "rights": "independent",
@@ -26046,14 +26412,32 @@
             "licenseTextPath": "LICENSES/MIT.txt"
           },
           {
+            "path": "packages/vue/dist/table.js",
+            "sha256": "2518133b3633099d22052ee9656acaa478e6f0a08c760deb1320a5b112b2e970",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
             "path": "packages/vue/dist/Tabs-NR-5n1fe.js",
             "sha256": "c55089c2b56783cdd8f86c4553df60f0c3ef4f6af005c0eb07fd3570552ca7b4",
             "rights": "independent",
             "licenseTextPath": "LICENSES/MIT.txt"
           },
           {
+            "path": "packages/vue/dist/tabs.js",
+            "sha256": "9e49052914c25e8b5dddb316c5c9e19cb64c01e3ae6d3dc869dc8cd1d3f5e756",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
             "path": "packages/vue/dist/Tag-DBAh_NtG.js",
             "sha256": "2603de489d582a3f45752cfeb7f4399836305c9e5260a93cde83e940f0e06a50",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "packages/vue/dist/text-input.js",
+            "sha256": "81c266132d4f1f3391e92aa9ab2637e8e73bb18990d3e888c9932836ba76d3ef",
             "rights": "independent",
             "licenseTextPath": "LICENSES/MIT.txt"
           },
@@ -26241,7 +26625,7 @@
       },
       {
         "framework": "angular",
-        "artifactSha256": "f135dd6dab8038299b0d5f2d9091ed443949a325ee972b1bbe6499749965e8b6",
+        "artifactSha256": "53d6562f0318593b4840f6011e8cd5996690de916e4435bd99ef6525ee929973",
         "identity": {
           "package": "@unofficial-krds/angular",
           "version": "0.1.0",
@@ -26326,8 +26710,8 @@
           },
           {
             "path": "main.js",
-            "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b",
-            "size": 1138838,
+            "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145",
+            "size": 1151123,
             "rights": "compiled-code",
             "destinations": [
               "apps/docs/public/previews/angular/main.js",
@@ -26575,8 +26959,98 @@
             "licenseTextPath": "LICENSES/MIT.txt"
           },
           {
+            "path": "apps/fixture-angular/src/docs-preview/prop-examples/button/disabled.ts",
+            "sha256": "152c812a09375c0e1a603217529c3d271889a60318b2507c7f6eaeca80d4b346",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-angular/src/docs-preview/prop-examples/button/size.ts",
+            "sha256": "265b2e620dc5374f04e5e32d85ce23892d548d501bfd26b65c422ab6a18ca95f",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-angular/src/docs-preview/prop-examples/button/submit.ts",
+            "sha256": "e4867c7c0c1ba1e2739459de374edc75a27c23d20c17fa175efdc483f1aa6287",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-angular/src/docs-preview/prop-examples/button/variant.ts",
+            "sha256": "fe270b504ce9bcc9a9c75503718cfe5b9637206bd2ccbdc81fe50cb39f35e01c",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
             "path": "apps/fixture-angular/src/docs-preview/prop-examples/index.ts",
-            "sha256": "7c7e8168aad5e79f274bc338a7f35bf812fc9303824c8daa5066812c30932977",
+            "sha256": "e6ca93b033ee82a0da08a59f88d0464d568d484f403f5e39d16eb37ac85a36fa",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-angular/src/docs-preview/prop-examples/table/columns.ts",
+            "sha256": "8db04cff9fd9c7c527cf336d0e8a65ae64ffd9dbcd2433dd93168c0c0e305d29",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-angular/src/docs-preview/prop-examples/table/empty-cell.ts",
+            "sha256": "9a75ff4f382c9b550b12b848ce894123a313afd80677f90787c27e82fb62281e",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-angular/src/docs-preview/prop-examples/table/row-header.ts",
+            "sha256": "3ee1457ff961985bbe36afd3e0c40e11c866a8c39f37301860c174d1645495d3",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-angular/src/docs-preview/prop-examples/tabs/disabled-tab.ts",
+            "sha256": "abbb883b67b29946546e13c558847e18458a364b05aac6b423c19589ba42ebed",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-angular/src/docs-preview/prop-examples/tabs/first.ts",
+            "sha256": "52c52a274d3245d9d9c4d8808a7a7f907bd811ff3388131b429d7c1e567ff72e",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-angular/src/docs-preview/prop-examples/tabs/items.ts",
+            "sha256": "d03a622f90970a1c7081da7cb17dedf4b9d5c7bd995e792fb0bf66df9b964343",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-angular/src/docs-preview/prop-examples/text-input/error.ts",
+            "sha256": "6788ab4af63ed16839fcc73cbc017f43c5df40a591241bbc6e1a5e8883159732",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-angular/src/docs-preview/prop-examples/text-input/help.ts",
+            "sha256": "9791e277fae77a4b2f7d734d2582892c9d91347007d70744fdb0094f683f270e",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-angular/src/docs-preview/prop-examples/text-input/keyboard.ts",
+            "sha256": "75c4db9ced64507a5466640f43ca0216fa6c2401a7339fc23016314aff463541",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-angular/src/docs-preview/prop-examples/text-input/locked.ts",
+            "sha256": "e23b44bbe064ca1992caac4f889ed0b8945aeffd407f70cd0ccd8e13776f1f2b",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-angular/src/docs-preview/prop-examples/text-input/size.ts",
+            "sha256": "5c977c33fa1a8a627467ee08cf1df9aa51609cbe0ddfe951fe85a4d660c4478e",
             "rights": "independent",
             "licenseTextPath": "LICENSES/MIT.txt"
           },
@@ -27186,19 +27660,19 @@
             "modules": [
               {
                 "id": "main.js#../../node_modules/.store/@angular-common-virtual-052e88347a/package/fesm2022/_common_module-chunk.mjs",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/@angular-common-virtual-052e88347a/package/fesm2022/_platform_location-chunk.mjs",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/@angular-common-virtual-052e88347a/package/fesm2022/_xhr-chunk.mjs",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/@angular-common-virtual-052e88347a/package/fesm2022/common.mjs",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               }
             ]
           },
@@ -27216,43 +27690,43 @@
             "modules": [
               {
                 "id": "main.js#../../node_modules/.store/@angular-core-virtual-805aef41c6/package/fesm2022/_attribute-chunk.mjs",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/@angular-core-virtual-805aef41c6/package/fesm2022/_debug_node-chunk.mjs",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/@angular-core-virtual-805aef41c6/package/fesm2022/_effect-chunk.mjs",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/@angular-core-virtual-805aef41c6/package/fesm2022/_not_found-chunk.mjs",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/@angular-core-virtual-805aef41c6/package/fesm2022/_pending_tasks-chunk.mjs",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/@angular-core-virtual-805aef41c6/package/fesm2022/_resource-chunk.mjs",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/@angular-core-virtual-805aef41c6/package/fesm2022/_untracked-chunk.mjs",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/@angular-core-virtual-805aef41c6/package/fesm2022/core.mjs",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/@angular-core-virtual-805aef41c6/package/fesm2022/primitives-di.mjs",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/@angular-core-virtual-805aef41c6/package/fesm2022/primitives-signals.mjs",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               }
             ]
           },
@@ -27270,7 +27744,7 @@
             "modules": [
               {
                 "id": "main.js#../../node_modules/.store/@angular-forms-virtual-b1463c0de5/package/fesm2022/forms.mjs",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               }
             ]
           },
@@ -27288,15 +27762,15 @@
             "modules": [
               {
                 "id": "main.js#../../node_modules/.store/@angular-platform-browser-virtual-2b92abfd04/package/fesm2022/_browser-chunk.mjs",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/@angular-platform-browser-virtual-2b92abfd04/package/fesm2022/_dom_renderer-chunk.mjs",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/@angular-platform-browser-virtual-2b92abfd04/package/fesm2022/platform-browser.mjs",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               }
             ]
           },
@@ -27314,199 +27788,199 @@
             "modules": [
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/index.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/BehaviorSubject.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/config.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/NotificationFactories.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/Observable.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/observable/forkJoin.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/observable/from.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/observable/innerFrom.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/operators/map.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/operators/observeOn.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/operators/OperatorSubscriber.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/operators/subscribeOn.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/scheduled/scheduleArray.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/scheduled/scheduleAsyncIterable.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/scheduled/scheduled.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/scheduled/scheduleIterable.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/scheduled/scheduleObservable.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/scheduled/schedulePromise.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/scheduled/scheduleReadableStreamLike.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/scheduler/timeoutProvider.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/Subject.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/Subscriber.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/Subscription.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/symbol/iterator.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/symbol/observable.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/args.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/argsArgArrayOrObject.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/arrRemove.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/createErrorClass.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/createObject.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/errorContext.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/executeSchedule.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/identity.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/isArrayLike.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/isAsyncIterable.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/isFunction.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/isInteropObservable.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/isIterable.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/isPromise.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/isReadableStreamLike.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/lift.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/mapOneOrManyArgs.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/noop.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/ObjectUnsubscribedError.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/pipe.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/reportUnhandledError.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/throwUnobservableError.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/internal/util/UnsubscriptionError.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               },
               {
                 "id": "main.js#../../node_modules/.store/rxjs-npm-7.8.2-80ecda9013/package/dist/esm/operators/index.js",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               }
             ]
           },
@@ -27524,7 +27998,7 @@
             "modules": [
               {
                 "id": "main.js#../../node_modules/.store/tslib-npm-2.8.1-66590b21b8/package/tslib.es6.mjs",
-                "sha256": "a63427adf04d521c7d621c58102d0018a54443822cb481259627cbba1844299b"
+                "sha256": "333db0bfaf2915961c7c9b24b6dcb9f85df941012c1fccb82275c4e232b6a145"
               }
             ]
           }
@@ -27532,7 +28006,7 @@
       },
       {
         "framework": "lit",
-        "artifactSha256": "f4600338f81d9cd07cccefeb50b6ed772c2c5575b28e4523d7249722f7477e47",
+        "artifactSha256": "b116c104b5ba8fea2de074c2bd1fb17e251f04c069b78f11c4411b72707d943f",
         "identity": {
           "package": "@unofficial-krds/lit",
           "version": "0.1.0",
@@ -27551,18 +28025,18 @@
             ]
           },
           {
-            "path": "assets/index-D4bAZaDZ.js",
-            "sha256": "aee93c112fb9f54a072469b689dca8902c05f44f15bf9625b76db7a8b127ea8b",
-            "size": 858349,
+            "path": "assets/index-CtqKbVhr.js",
+            "sha256": "5d4d004e05043351cfc6bcc2fde9e30a1716ed8451e6a2772b868a3e309a18d0",
+            "size": 862783,
             "rights": "compiled-code",
             "destinations": [
-              "apps/docs/public/previews/lit/assets/index-D4bAZaDZ.js",
-              "apps/docs/dist/previews/lit/assets/index-D4bAZaDZ.js"
+              "apps/docs/public/previews/lit/assets/index-CtqKbVhr.js",
+              "apps/docs/dist/previews/lit/assets/index-CtqKbVhr.js"
             ]
           },
           {
             "path": "index.html",
-            "sha256": "951543964bed10104fa05005324ac3057b2713a7ef569cdc022cb95c585c4cb2",
+            "sha256": "03b753ab5cfe79a2f52cef9ccf72bbb4d8f0ab35e52484995a4a4e3a235712c1",
             "size": 400,
             "rights": "compiled-code",
             "destinations": [
@@ -27862,8 +28336,98 @@
             "licenseTextPath": "LICENSES/MIT.txt"
           },
           {
+            "path": "apps/fixture-lit/src/docs-preview/prop-examples/button/disabled.ts",
+            "sha256": "c48f7c7c30cbbfe3478ec6b931702dc01d5435a06513a01e935acc2203275ce2",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-lit/src/docs-preview/prop-examples/button/size.ts",
+            "sha256": "e1772c7c86e7b2b34e56bf058ffc5a1dec95a7e99acce0404699bf58631578e3",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-lit/src/docs-preview/prop-examples/button/submit.ts",
+            "sha256": "c3025185dc80747e1a734a025244f051013e9bd2d144c6d2f0cddca3891fef3c",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-lit/src/docs-preview/prop-examples/button/variant.ts",
+            "sha256": "9fccda1fddbe4989b4badb0d52656c6e492db21f64297bc0e15ee805023c7e81",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
             "path": "apps/fixture-lit/src/docs-preview/prop-examples/index.ts",
-            "sha256": "aad689693aae4eb9cbb1daab8993225bbfec4e1485195f8f285997c69d2218cd",
+            "sha256": "62200807574821f1dc8e8fd491ffb5f1ae357d8962353df18e87e403c69f2e1d",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-lit/src/docs-preview/prop-examples/table/columns.ts",
+            "sha256": "75301eb8284b124c64bb5db9966092f51af3ac40c5337af851acd34f46ebf4b2",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-lit/src/docs-preview/prop-examples/table/empty-cell.ts",
+            "sha256": "5006ca9909e19a8ecd7d4d50b8b3e4aefbac5725ebca40ff4e8e34f92f7a07a7",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-lit/src/docs-preview/prop-examples/table/row-header.ts",
+            "sha256": "a6196b5932443a2a97f66177754ddaa365105542e5e5f99ae972d33d57e37dc7",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-lit/src/docs-preview/prop-examples/tabs/disabled-tab.ts",
+            "sha256": "e55398a1f0013be332af3d7e47f72e2f083e6e1f232f15aa9e3fff63469877f4",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-lit/src/docs-preview/prop-examples/tabs/first.ts",
+            "sha256": "38b1384c008c9140074fb5d0c3951ff850cdde0ccadd2f64c30a01ba74b36a65",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-lit/src/docs-preview/prop-examples/tabs/items.ts",
+            "sha256": "6514d9cff9497ceb2b4081c8278f2de43ae4344a971a353871e9f02c3480b36b",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-lit/src/docs-preview/prop-examples/text-input/error.ts",
+            "sha256": "2f177e554dd2f15800b1220957db700f0e25936cd73150a0bc162d6138c2c9d9",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-lit/src/docs-preview/prop-examples/text-input/help.ts",
+            "sha256": "fd4f96b602e204b42d6cd2ac71fe28c848a7cd1e3e4c0f82ef0cbaf24cf2eaf7",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-lit/src/docs-preview/prop-examples/text-input/keyboard.ts",
+            "sha256": "32d6c64284aeb8304050e43fe9f9a0f8ceabe931e4f81f30cac0d6920dc307f7",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-lit/src/docs-preview/prop-examples/text-input/locked.ts",
+            "sha256": "4d972b1562dffdc929fca766aba8a4208a254c9d4f0fd7e7ddf32c346e8b647c",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-lit/src/docs-preview/prop-examples/text-input/size.ts",
+            "sha256": "10db8feb4a3c061c6b5d5507a399a902032ebe9c0b73c79ae56485b5baf68a09",
             "rights": "independent",
             "licenseTextPath": "LICENSES/MIT.txt"
           },
@@ -29145,7 +29709,7 @@
       },
       {
         "framework": "qwik",
-        "artifactSha256": "cef8283ebe0603b36a7afb329a0e3bc085519c2f01e3f4d35e58ff58464b7816",
+        "artifactSha256": "d0cf30becd680fbbe74e0664ae5d14a4b6a41d1a5b9f9479b66f3bf0175ba842",
         "identity": {
           "package": "@unofficial-krds/qwik",
           "version": "0.1.0",
@@ -29155,7 +29719,7 @@
         "files": [
           {
             "path": "accessible-media/default/index.html",
-            "sha256": "762fb6800f95e922834f6c78e9ea721e0ca6712551db97dae468db700983a88f",
+            "sha256": "429062cbd920fd941fb6ffe68ad5f85e9251089b22c207232964e9582688f42d",
             "size": 5823,
             "rights": "compiled-code",
             "destinations": [
@@ -29165,7 +29729,7 @@
           },
           {
             "path": "accordion/default/index.html",
-            "sha256": "b0b73483d7bd5b2a539c1fb7deff31e7963ab2c2c6451f87bd3d7aaf72598fad",
+            "sha256": "acda2196df5d31c039ee8ddf438dc3d3a8c129d59d925fb49ce58ee27a6323e9",
             "size": 6907,
             "rights": "compiled-code",
             "destinations": [
@@ -29174,13 +29738,13 @@
             ]
           },
           {
-            "path": "assets/BFCmGv5M-bundle-graph.json",
-            "sha256": "05039ac39dfe6b4fd0c743b84e40ce38924c73753c189185297f151360d2485f",
-            "size": 14977,
+            "path": "assets/Cc04eR13-bundle-graph.json",
+            "sha256": "25fc22e027e388a444a80c8cade5fc548e15555b4fa8243143f3e8d77c11b677",
+            "size": 15622,
             "rights": "compiled-code",
             "destinations": [
-              "apps/docs/public/previews/qwik/assets/BFCmGv5M-bundle-graph.json",
-              "apps/docs/dist/previews/qwik/assets/BFCmGv5M-bundle-graph.json"
+              "apps/docs/public/previews/qwik/assets/Cc04eR13-bundle-graph.json",
+              "apps/docs/dist/previews/qwik/assets/Cc04eR13-bundle-graph.json"
             ]
           },
           {
@@ -29195,7 +29759,7 @@
           },
           {
             "path": "back-button/default/index.html",
-            "sha256": "4d1c8624435270a8a3a25fc8d98a8cc1228507f46c554837e3c19361e4dbc85c",
+            "sha256": "410e6e01e6de7137e4fd3072d27211bbac47621fb0147c5037833311dada3681",
             "size": 5172,
             "rights": "compiled-code",
             "destinations": [
@@ -29205,7 +29769,7 @@
           },
           {
             "path": "badge/default/index.html",
-            "sha256": "626c6779ba954c6332a10018bb7eeef51acd455a2f5f8524dbe5bcd458dcfca3",
+            "sha256": "b95d3f7522ede4fbab6113fd2d18eba9ff0cb17272cf1017e08189afaaf2bd5f",
             "size": 4468,
             "rights": "compiled-code",
             "destinations": [
@@ -29215,7 +29779,7 @@
           },
           {
             "path": "bottom-sheet/default/index.html",
-            "sha256": "67d8b94fcaf0ab29a37615abc7d266ae3e34f783e7eace373ec603f310884806",
+            "sha256": "00cac5f16a73c06fc22fe51097b937f4e815fde50b8beaf97bf1b7332c547a38",
             "size": 12529,
             "rights": "compiled-code",
             "destinations": [
@@ -29225,7 +29789,7 @@
           },
           {
             "path": "breadcrumb/default/index.html",
-            "sha256": "4cc826a33f5a542b46528972884e100ef69aa638ff6084386d1d8b0756f34d2e",
+            "sha256": "c97706edecb9da02277e304dc89cbc93428c599b05bda8c6d2c40304634e01da",
             "size": 5417,
             "rights": "compiled-code",
             "destinations": [
@@ -29235,7 +29799,7 @@
           },
           {
             "path": "breadcrumb/props-current-page/index.html",
-            "sha256": "bac2dfbfb8304a3e907f34dc82622000bc61f7bb09b4797a2f32454e173d0383",
+            "sha256": "3b13445a9357ca1fa84577240fc88ef129e2afcf035d99595e633b9626ca41c1",
             "size": 5721,
             "rights": "compiled-code",
             "destinations": [
@@ -29245,7 +29809,7 @@
           },
           {
             "path": "breadcrumb/props-long-path/index.html",
-            "sha256": "de06f42c539153bda833f50710912c8072c4b75d71793074d39fef9953f8396b",
+            "sha256": "2b8852581c88d2528cde90185f431b1a1a1e3b1f3215930e1c15ffe80a1b8a33",
             "size": 6139,
             "rights": "compiled-code",
             "destinations": [
@@ -29255,7 +29819,7 @@
           },
           {
             "path": "breadcrumb/props-parents/index.html",
-            "sha256": "b40590732d8ea7eddab78a6b5eab84cb74d46a2bf57de552b3dacd9a2254ae12",
+            "sha256": "049b82e5986a7abed76ee7a801d014eb338ba48d320e29c5550f8ecd1338838a",
             "size": 5284,
             "rights": "compiled-code",
             "destinations": [
@@ -29504,6 +30068,16 @@
             ]
           },
           {
+            "path": "build/q-bb1wMOK1.js",
+            "sha256": "0a4e2c92de1ae1c5187b95a1641261033254227e5b0d1224acfddf61384ef11d",
+            "size": 449,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/build/q-bb1wMOK1.js",
+              "apps/docs/dist/previews/qwik/build/q-bb1wMOK1.js"
+            ]
+          },
+          {
             "path": "build/q-BboiFw1h.js",
             "sha256": "6161fe4be6d15602e973110ced0533228ac0b2a5c075664932fe229435971abd",
             "size": 984,
@@ -29524,6 +30098,16 @@
             ]
           },
           {
+            "path": "build/q-BcL_wQKt.js",
+            "sha256": "b5963df65cb6cfb1d84a0f463e96c303a095fa17307f0f48f9e21a2d42d4fece",
+            "size": 477,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/build/q-BcL_wQKt.js",
+              "apps/docs/dist/previews/qwik/build/q-BcL_wQKt.js"
+            ]
+          },
+          {
             "path": "build/q-BcTNZNtF.js",
             "sha256": "22b181c101e39ee01e23407572a0f068f0f0319236bb98f2c81d99fcdfca1754",
             "size": 5904,
@@ -29531,6 +30115,16 @@
             "destinations": [
               "apps/docs/public/previews/qwik/build/q-BcTNZNtF.js",
               "apps/docs/dist/previews/qwik/build/q-BcTNZNtF.js"
+            ]
+          },
+          {
+            "path": "build/q-BeD6bz4f.js",
+            "sha256": "9ce8372f40d0d6e78494fc3df4e84290dae1d44d4c38857ca9226de51b8f4e50",
+            "size": 148,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/build/q-BeD6bz4f.js",
+              "apps/docs/dist/previews/qwik/build/q-BeD6bz4f.js"
             ]
           },
           {
@@ -29581,6 +30175,16 @@
             "destinations": [
               "apps/docs/public/previews/qwik/build/q-BI4X92sy.js",
               "apps/docs/dist/previews/qwik/build/q-BI4X92sy.js"
+            ]
+          },
+          {
+            "path": "build/q-BiAoeO7o.js",
+            "sha256": "9cd20c315ee872f2b72fb22376db6a5875867abaaf7b3524af123c5884c85c91",
+            "size": 512,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/build/q-BiAoeO7o.js",
+              "apps/docs/dist/previews/qwik/build/q-BiAoeO7o.js"
             ]
           },
           {
@@ -29641,6 +30245,16 @@
             "destinations": [
               "apps/docs/public/previews/qwik/build/q-BkBvo5e0.js",
               "apps/docs/dist/previews/qwik/build/q-BkBvo5e0.js"
+            ]
+          },
+          {
+            "path": "build/q-BktaQYJS.js",
+            "sha256": "bda1da621ae6efb6336b29f78e8c49b70d5fdac5d123479dafe044ef28439d2a",
+            "size": 437,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/build/q-BktaQYJS.js",
+              "apps/docs/dist/previews/qwik/build/q-BktaQYJS.js"
             ]
           },
           {
@@ -29711,6 +30325,16 @@
             "destinations": [
               "apps/docs/public/previews/qwik/build/q-BoNAgJyl.js",
               "apps/docs/dist/previews/qwik/build/q-BoNAgJyl.js"
+            ]
+          },
+          {
+            "path": "build/q-BoUgaiLe.js",
+            "sha256": "7f311cdadc59867df9b03f533ac49533a9bbe3f9067d5a55e45cef63f0f9d3ce",
+            "size": 477,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/build/q-BoUgaiLe.js",
+              "apps/docs/dist/previews/qwik/build/q-BoUgaiLe.js"
             ]
           },
           {
@@ -29834,6 +30458,16 @@
             ]
           },
           {
+            "path": "build/q-C_x6abS4.js",
+            "sha256": "fcd4c56d84170772952ae282b529abe92460040cd66c93ed26210aa46bc18bc6",
+            "size": 256,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/build/q-C_x6abS4.js",
+              "apps/docs/dist/previews/qwik/build/q-C_x6abS4.js"
+            ]
+          },
+          {
             "path": "build/q-C-fyH5Hk.js",
             "sha256": "54356a68e4a7f7e23958d47b9825da333e5f4e6e6060b251cf10a7fa8c7c36b0",
             "size": 3664,
@@ -29841,16 +30475,6 @@
             "destinations": [
               "apps/docs/public/previews/qwik/build/q-C-fyH5Hk.js",
               "apps/docs/dist/previews/qwik/build/q-C-fyH5Hk.js"
-            ]
-          },
-          {
-            "path": "build/q-C1dMGzKR.js",
-            "sha256": "66bdb89cffc9dbc3a41dc38cc7ba534b2dd2ab388ac098dc304c399d728c8d01",
-            "size": 2340,
-            "rights": "compiled-code",
-            "destinations": [
-              "apps/docs/public/previews/qwik/build/q-C1dMGzKR.js",
-              "apps/docs/dist/previews/qwik/build/q-C1dMGzKR.js"
             ]
           },
           {
@@ -29924,6 +30548,16 @@
             ]
           },
           {
+            "path": "build/q-CE5pN9bA.js",
+            "sha256": "f83892082007e68c40214ed5d896a4d70764af4213dd4301cf70e4df7b85486d",
+            "size": 157,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/build/q-CE5pN9bA.js",
+              "apps/docs/dist/previews/qwik/build/q-CE5pN9bA.js"
+            ]
+          },
+          {
             "path": "build/q-CEHLyQuU.js",
             "sha256": "648a44ce5cf6abd3522b98783f5d6be37d2c124a53249a4658c1f974677b4817",
             "size": 455,
@@ -29951,6 +30585,16 @@
             "destinations": [
               "apps/docs/public/previews/qwik/build/q-CFCw8F7n.js",
               "apps/docs/dist/previews/qwik/build/q-CFCw8F7n.js"
+            ]
+          },
+          {
+            "path": "build/q-CfesFxhU.js",
+            "sha256": "a8b3b334ed09ef1771610bb8905e40bfb779ebb4bb8d4537c8b632896e0369fd",
+            "size": 3727,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/build/q-CfesFxhU.js",
+              "apps/docs/dist/previews/qwik/build/q-CfesFxhU.js"
             ]
           },
           {
@@ -30051,6 +30695,16 @@
             "destinations": [
               "apps/docs/public/previews/qwik/build/q-CJC1kTjv.js",
               "apps/docs/dist/previews/qwik/build/q-CJC1kTjv.js"
+            ]
+          },
+          {
+            "path": "build/q-CjI7qpf7.js",
+            "sha256": "b1252cd51f755147e3f696591e0a8f41c72c0f7fd21ca04c57de611147b58bde",
+            "size": 164,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/build/q-CjI7qpf7.js",
+              "apps/docs/dist/previews/qwik/build/q-CjI7qpf7.js"
             ]
           },
           {
@@ -30334,6 +30988,16 @@
             ]
           },
           {
+            "path": "build/q-D1EB9RYp.js",
+            "sha256": "39fbc008dc2c19b0f056bcdbd4e674755c388a36bb1c11cb11cd43093353edd2",
+            "size": 233,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/build/q-D1EB9RYp.js",
+              "apps/docs/dist/previews/qwik/build/q-D1EB9RYp.js"
+            ]
+          },
+          {
             "path": "build/q-D4S9mgbX.js",
             "sha256": "5d9f0c5681eceee04de4f20ced2317470d7536a062eeab8f2e8f397a450656c9",
             "size": 2266,
@@ -30524,6 +31188,16 @@
             ]
           },
           {
+            "path": "build/q-DJ6qtHRz.js",
+            "sha256": "66511b499ccf6d1716a464c02e20688356082598ea0d10237790375eb9cd22c9",
+            "size": 190,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/build/q-DJ6qtHRz.js",
+              "apps/docs/dist/previews/qwik/build/q-DJ6qtHRz.js"
+            ]
+          },
+          {
             "path": "build/q-DjsD-gvD.js",
             "sha256": "61b5f319330a975154f870b5e44273ee904a0c3a9b8df8c28966e29042939366",
             "size": 505,
@@ -30554,6 +31228,16 @@
             ]
           },
           {
+            "path": "build/q-DL8kYzOI.js",
+            "sha256": "6e191a883acdec30b651975f17ac9c329f4dd43f79a1bc5b294a40dd54d12ee3",
+            "size": 365,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/build/q-DL8kYzOI.js",
+              "apps/docs/dist/previews/qwik/build/q-DL8kYzOI.js"
+            ]
+          },
+          {
             "path": "build/q-DlrINKng.js",
             "sha256": "4c7a71cbdbf885f840d93691b674fa87d12b28eebe4a737e0e6c129ee7b4c25d",
             "size": 934,
@@ -30561,6 +31245,16 @@
             "destinations": [
               "apps/docs/public/previews/qwik/build/q-DlrINKng.js",
               "apps/docs/dist/previews/qwik/build/q-DlrINKng.js"
+            ]
+          },
+          {
+            "path": "build/q-DMoPNXn7.js",
+            "sha256": "3c8fdf84a5c67ddb3a6761ca64f6be0da28fbf8af1a339ff9e406b427a726c55",
+            "size": 409,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/build/q-DMoPNXn7.js",
+              "apps/docs/dist/previews/qwik/build/q-DMoPNXn7.js"
             ]
           },
           {
@@ -30661,6 +31355,16 @@
             "destinations": [
               "apps/docs/public/previews/qwik/build/q-DVL56vv1.js",
               "apps/docs/dist/previews/qwik/build/q-DVL56vv1.js"
+            ]
+          },
+          {
+            "path": "build/q-Dw_xGBvF.js",
+            "sha256": "c95c650943e2dc2543fd954da9c76d670f57ea2901811157af4b2198774f7711",
+            "size": 522,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/build/q-Dw_xGBvF.js",
+              "apps/docs/dist/previews/qwik/build/q-Dw_xGBvF.js"
             ]
           },
           {
@@ -30934,6 +31638,16 @@
             ]
           },
           {
+            "path": "build/q-nMKR1r4D.js",
+            "sha256": "4fca067db7ad603844a15f4f8905667b68b926f931d9bd73e4151cd8c14ff639",
+            "size": 156,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/build/q-nMKR1r4D.js",
+              "apps/docs/dist/previews/qwik/build/q-nMKR1r4D.js"
+            ]
+          },
+          {
             "path": "build/q-o1aV-1oK.js",
             "sha256": "3b4ffb715ac9f5d506ba8dabf3e432ad8060f7160423e283823a7a2594681cbb",
             "size": 1177,
@@ -31145,7 +31859,7 @@
           },
           {
             "path": "button/default/index.html",
-            "sha256": "63d5f2d149151e75ee5f123198c99adcc5268db2d26f819ea0d819dce75f2013",
+            "sha256": "796a5849931a8cc923c3b31ff5c31ba4bf7ac5dcc62a163c04c6652cb508f145",
             "size": 4858,
             "rights": "compiled-code",
             "destinations": [
@@ -31154,8 +31868,48 @@
             ]
           },
           {
+            "path": "button/props-disabled/index.html",
+            "sha256": "43b194fef5c8355465cd143686e406ae4de0c00c44b65447483dc766a0e13518",
+            "size": 4497,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/button/props-disabled/index.html",
+              "apps/docs/dist/previews/qwik/button/props-disabled/index.html"
+            ]
+          },
+          {
+            "path": "button/props-size/index.html",
+            "sha256": "eca9cd5d504fabcb006a19637efdf76126b01da65ee10b8a1813c5cd923add3a",
+            "size": 4481,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/button/props-size/index.html",
+              "apps/docs/dist/previews/qwik/button/props-size/index.html"
+            ]
+          },
+          {
+            "path": "button/props-submit/index.html",
+            "sha256": "d423499e8fbc73df7fc62307b08058dc0f8e4b3976fba3ef825a61eed9d2c20a",
+            "size": 4484,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/button/props-submit/index.html",
+              "apps/docs/dist/previews/qwik/button/props-submit/index.html"
+            ]
+          },
+          {
+            "path": "button/props-variant/index.html",
+            "sha256": "79c7cc0c0e35ceb4eebfc85a97dcc4e0aada6125840400291a2b3a1e6a31b1f6",
+            "size": 4485,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/button/props-variant/index.html",
+              "apps/docs/dist/previews/qwik/button/props-variant/index.html"
+            ]
+          },
+          {
             "path": "button/secondary/index.html",
-            "sha256": "58230a4b4a3a729d248b6f8f263a97812d0157345300e0905bd87d73669a2974",
+            "sha256": "409e6c4fbf8e13adccfc35580ad50a6adca584d5f5cf59efe8348f37691c8bbd",
             "size": 4762,
             "rights": "compiled-code",
             "destinations": [
@@ -31165,7 +31919,7 @@
           },
           {
             "path": "calendar/default/index.html",
-            "sha256": "847da622e1341c28be1e7c6ef1e0b8a091989ac1bbc9110e8e4f220ac223f299",
+            "sha256": "1adaac7964cce32127375cc8e1fbac41c3cc5d801ae8c562d0af408a2be71cb1",
             "size": 31745,
             "rights": "compiled-code",
             "destinations": [
@@ -31175,7 +31929,7 @@
           },
           {
             "path": "carousel/default/index.html",
-            "sha256": "d330a8ed5a9ecac3f338a3bd63462d96c5077da0af051e9f3e046d0219c5a5d8",
+            "sha256": "2f584a2d3df28b8cc3e0e6b413158dab27ac1e85e15189ed8aacd056aebd5c43",
             "size": 10248,
             "rights": "compiled-code",
             "destinations": [
@@ -31185,7 +31939,7 @@
           },
           {
             "path": "checkbox/default/index.html",
-            "sha256": "f703190e2afed85c9776608028b83a2c8bbf65cfb5c86265c91da7ed41632649",
+            "sha256": "a6462cff75feb9ded4fc7b2680ea8382ddb0b0f151f802dc61cf7db633581ca7",
             "size": 9614,
             "rights": "compiled-code",
             "destinations": [
@@ -31195,7 +31949,7 @@
           },
           {
             "path": "coach-mark/default/index.html",
-            "sha256": "9de93ffb11163b0ce3a1fbafaf073eda674b842d524e8984616549d3df73d8cb",
+            "sha256": "453890f0e469712b3f760da0ccef09d910955569da0a5c71a6ff19003fbe649e",
             "size": 9001,
             "rights": "compiled-code",
             "destinations": [
@@ -31205,7 +31959,7 @@
           },
           {
             "path": "contextual-help/default/index.html",
-            "sha256": "4e2c6d7c6bd2da7cbeeeb7afc3555a26a29b8cd5d02350b67532163f4fc086e1",
+            "sha256": "7043fb7463744e25dd70fca1506e43a1dc40f5c1210860477416dce69b2fec36",
             "size": 5889,
             "rights": "compiled-code",
             "destinations": [
@@ -31215,7 +31969,7 @@
           },
           {
             "path": "critical-alert/default/index.html",
-            "sha256": "24e61e6cc542bfac03acae4cbb7e4c41a378b1f62b00056d57e1c6f868ecbb14",
+            "sha256": "6e138109ae7afed772ba8dcd5854a2fe7120875ba02a4e9faa547425e1e78111",
             "size": 4858,
             "rights": "compiled-code",
             "destinations": [
@@ -31225,7 +31979,7 @@
           },
           {
             "path": "date-input/default/index.html",
-            "sha256": "0954f779a3a4d8022bd9f556ba89cf01f1a254328a83adacdd84cb46912a550c",
+            "sha256": "9ac57389126bbf54ac006ce040fa2bbda98af29c223effe643ff5a9f8cdf4108",
             "size": 10036,
             "rights": "compiled-code",
             "destinations": [
@@ -31235,7 +31989,7 @@
           },
           {
             "path": "disclosure/default/index.html",
-            "sha256": "bbba7bb8dd0e99415d0e473126bb33f3fbd976c939a4c5de2f002fec92decb90",
+            "sha256": "6dbc0bd493eeede2214f8f897b0c5dcc9796ff5f06005e4d040fd3b84f49290f",
             "size": 5931,
             "rights": "compiled-code",
             "destinations": [
@@ -31245,7 +31999,7 @@
           },
           {
             "path": "fab/default/index.html",
-            "sha256": "de65fd7f9a9ed35592dfed103fb630cd034dd0c4821de52cb43eec5f1fd5aab7",
+            "sha256": "3064b09f239910223ddab79866d13990ebd36a0c4c0cea4ac281f96c9b2f76ea",
             "size": 5974,
             "rights": "compiled-code",
             "destinations": [
@@ -31255,7 +32009,7 @@
           },
           {
             "path": "favicon/default/index.html",
-            "sha256": "c95d0d923dea030aee20b423e531f61f0c4e7dad3f434ecb39b88dc7726dc3bf",
+            "sha256": "2a020b533746b571b8eb8fa42b73cdc620d3c0c11eab48a324c6e4500df4ba67",
             "size": 4800,
             "rights": "compiled-code",
             "destinations": [
@@ -31265,7 +32019,7 @@
           },
           {
             "path": "file-upload/default/index.html",
-            "sha256": "8562bf919ca231a12e7e0f0a9fddc83aa38b04d513486a2993a5f6d1fcf0ce02",
+            "sha256": "5866c28e046ea39ef068cd7e132e40dcc17c9cb67c45dc03b4d2448f829ddbce",
             "size": 8411,
             "rights": "compiled-code",
             "destinations": [
@@ -31275,7 +32029,7 @@
           },
           {
             "path": "footer/default/index.html",
-            "sha256": "29799101e388bc8fa9006e4b29da4145271207ba061077390e8913e5536f1328",
+            "sha256": "4d2849b06f55e8794da981cff83dc06ed16bf928bb77de4ae8a9b9675995ea99",
             "size": 7006,
             "rights": "compiled-code",
             "destinations": [
@@ -31285,7 +32039,7 @@
           },
           {
             "path": "header/default/index.html",
-            "sha256": "a9ce1a687be2c2ea66bac5ee0c17987ba1f6e3c4ce0d91410ebdd507021c1dae",
+            "sha256": "356ad63eb981f0f25b7140b81007b8ef18ffb42c1ae57f59ac0c712c2abe6e02",
             "size": 15074,
             "rights": "compiled-code",
             "destinations": [
@@ -31295,7 +32049,7 @@
           },
           {
             "path": "help-panel/default/index.html",
-            "sha256": "fe8eff6f3d698af42f055bfa4d00b6488f615b60898ab2630221d6ab6e8ac76e",
+            "sha256": "818f37ec8505541a46128937523fb388c4ca242057cb332a26fb01366e6bd2e5",
             "size": 8464,
             "rights": "compiled-code",
             "destinations": [
@@ -31305,7 +32059,7 @@
           },
           {
             "path": "identifier/default/index.html",
-            "sha256": "2f58fd0b9f5fcb2f8722dd531a3deefaf24592c7c421376abf90e00fea1db189",
+            "sha256": "c973068b77b5a0a0e964e88950d21f9cc00212c4d6a9a05612a3b291a4405cc8",
             "size": 8000,
             "rights": "compiled-code",
             "destinations": [
@@ -31315,7 +32069,7 @@
           },
           {
             "path": "image/default/index.html",
-            "sha256": "b7f7079d674347a57c6560d7fedcd1e457373d255d385e688e25ef8470fdeee2",
+            "sha256": "76f5596fbed77faffd435b3f5477d21d69fc0a58ce1562dd6c07ebe250e9c9c6",
             "size": 6050,
             "rights": "compiled-code",
             "destinations": [
@@ -31325,7 +32079,7 @@
           },
           {
             "path": "in-page-navigation/default/index.html",
-            "sha256": "c2f781cf82cfdd13a14a43c27de1a1f44506d5f4cf616784db6af131f9563482",
+            "sha256": "358bf36225705c81648cb8706b56e165d28c80e55545f414e06d1c15d7846e20",
             "size": 7626,
             "rights": "compiled-code",
             "destinations": [
@@ -31335,7 +32089,7 @@
           },
           {
             "path": "language-switcher/default/index.html",
-            "sha256": "7b59f06c0062225ed33c06c9e995604ac888bd01ceee19474bffc164a91daa99",
+            "sha256": "b3ce640c7b0a7e5ed2bbb0195da912dbdc1086db9933c94720fe079419517408",
             "size": 6269,
             "rights": "compiled-code",
             "destinations": [
@@ -31345,7 +32099,7 @@
           },
           {
             "path": "link/default/index.html",
-            "sha256": "4f3a233d8e08cab6f4830abae8258c1b5b7cf9a06c1f5d0dc479ad06fc2233d9",
+            "sha256": "de5285d8a43d2a97a6c54bc7e3d3554f0dc574e64e9bbad4cc5eb0f087f4429a",
             "size": 4483,
             "rights": "compiled-code",
             "destinations": [
@@ -31410,7 +32164,7 @@
           },
           {
             "path": "main-menu/default/index.html",
-            "sha256": "2ba1838b1c8eae52d14c968bec0bd1ab1f84961857f7823a3cbb83358a05173b",
+            "sha256": "9d4b364444468d764988b7bc227ee0e37d1de3e6cfede9ece79caf0240fafc0d",
             "size": 9647,
             "rights": "compiled-code",
             "destinations": [
@@ -31420,7 +32174,7 @@
           },
           {
             "path": "masthead/default/index.html",
-            "sha256": "d6f4834961fe400f346d7ef888f8cc723d932c1fcd3376aa957dfcd3a8c58af4",
+            "sha256": "2fc7e183644b2c9623623e52e406d440cdf2065014912945485985783282828f",
             "size": 6355,
             "rights": "compiled-code",
             "destinations": [
@@ -31430,7 +32184,7 @@
           },
           {
             "path": "modal/default/index.html",
-            "sha256": "63ed509c1781f4392a12ca716f034c6f29b19faf2e98388f11cdd42e40f3a268",
+            "sha256": "90cce57110a77d3d10dc901e2934ff79d9c0467a649f5487425631938db3a099",
             "size": 7403,
             "rights": "compiled-code",
             "destinations": [
@@ -31440,7 +32194,7 @@
           },
           {
             "path": "native-select/default/index.html",
-            "sha256": "15169f6fb0c3204d32dfc363215d9ddd4c5b70666c59e71cd24caa468556fb94",
+            "sha256": "1a0cf201de356b4bdc49099e5b4feca9367993368a7e4a70bdc96be45913e2d0",
             "size": 6777,
             "rights": "compiled-code",
             "destinations": [
@@ -31450,7 +32204,7 @@
           },
           {
             "path": "pagination/default/index.html",
-            "sha256": "e37fffc8f06da3dc94db0322cd0b5857b539dfc9442df604337e3561a661f7a9",
+            "sha256": "b81822c1439bf8f7528df9f601216f7ceeabd14934c3aed6f1d53085c0a4cd3c",
             "size": 18325,
             "rights": "compiled-code",
             "destinations": [
@@ -31460,8 +32214,8 @@
           },
           {
             "path": "q-manifest.json",
-            "sha256": "b6bf805e53b57b62a179b47ac0419e738b5ce34d30aae10879efabe20c43f2b7",
-            "size": 252862,
+            "sha256": "e0ad9852551382f695975487a80345b89bd4b2f79109e09e7f924f4e7451ba11",
+            "size": 261590,
             "rights": "compiled-code",
             "destinations": [
               "apps/docs/public/previews/qwik/q-manifest.json",
@@ -31470,7 +32224,7 @@
           },
           {
             "path": "quantity-toggle/default/index.html",
-            "sha256": "9e06afa1d952ae7cf4f6389fac6691eff4c317f5fcd9c2bd599d80e156ec8ce1",
+            "sha256": "3761bacbe415726d2a67fe86bf503d3ba280b42a847e7cb0aaf856b6da8d42a6",
             "size": 7598,
             "rights": "compiled-code",
             "destinations": [
@@ -31480,7 +32234,7 @@
           },
           {
             "path": "radio-group/default/index.html",
-            "sha256": "7e67077224ea34f0795c060feb43ae69c5def19283e5a395cf8a5852dcc86364",
+            "sha256": "7f516447a3b4ccb83dec87f9a7c0a7a23493030cc6913a406de81ad625adb565",
             "size": 8396,
             "rights": "compiled-code",
             "destinations": [
@@ -31490,7 +32244,7 @@
           },
           {
             "path": "range-slider/default/index.html",
-            "sha256": "a1044d8965e5f2bb6fe08fe711c92473296c420d3c44236750b217222d5f12e3",
+            "sha256": "17949cc136b5cb196d026d8351e47b1f4b2ad8d4bd465499c22f192fdfa7ff91",
             "size": 10192,
             "rights": "compiled-code",
             "destinations": [
@@ -31500,7 +32254,7 @@
           },
           {
             "path": "resize/default/index.html",
-            "sha256": "a414e55b1c8747a921e8e2a215ca6386abf6039b5de323242bc818b059cb5d51",
+            "sha256": "5b76fb63cd8448ac68107b80193567ddfc02195573a687ee6987527139247640",
             "size": 8910,
             "rights": "compiled-code",
             "destinations": [
@@ -31510,7 +32264,7 @@
           },
           {
             "path": "side-navigation/default/index.html",
-            "sha256": "6f12da7fffe42d86dc31f8809022a9d0b20e6eb541dbcbdcc72b3730ed787636",
+            "sha256": "c078c35bb0f64a2c0ca4dabffd082f36e3918bd088f375581cfc3541675b2c04",
             "size": 9968,
             "rights": "compiled-code",
             "destinations": [
@@ -31520,7 +32274,7 @@
           },
           {
             "path": "skip-link/default/index.html",
-            "sha256": "5f6ef0202af00644e4b0faa5a3ea0889b06d8ccfba483beb5513841b75a439c6",
+            "sha256": "c3b290fa15cf9e267cd5d4e332aef1e4938612738fe8de4986fd1845e91b105d",
             "size": 6291,
             "rights": "compiled-code",
             "destinations": [
@@ -31530,7 +32284,7 @@
           },
           {
             "path": "snackbar/default/index.html",
-            "sha256": "09ab9436813c1372268e0c24cd03c9a13e31c10ddad4a97d791060775a12c5ee",
+            "sha256": "3264e092dfc83f7d1e3630bbdbdfaefaf531301ed2afb6a6bbc3e5db28a37842",
             "size": 7483,
             "rights": "compiled-code",
             "destinations": [
@@ -31540,7 +32294,7 @@
           },
           {
             "path": "spinner/default/index.html",
-            "sha256": "04bb0b476b8f9d11106fb73a71eb72062e9a11bdee27051b14c77ce20b320254",
+            "sha256": "ac27980b401481b7861fe119b57b08a40f5f86b36a1b43991d33f6fcebd96027",
             "size": 6304,
             "rights": "compiled-code",
             "destinations": [
@@ -31550,7 +32304,7 @@
           },
           {
             "path": "step-indicator/default/index.html",
-            "sha256": "c2b25048fe4b5df334ce86a34888890e58bce4fc5abd55479e23f0c8bbc0e3e8",
+            "sha256": "ed7fb9831530e908d9294c00030d701a41e5378e6e32452ecb9841176215eed3",
             "size": 5816,
             "rights": "compiled-code",
             "destinations": [
@@ -31560,7 +32314,7 @@
           },
           {
             "path": "structured-list/default/index.html",
-            "sha256": "eaeb9784c80fcd7a9537697a1a0db8f41cfb38f5ce70addde7c10f47592df780",
+            "sha256": "398939fea5bc4080e03d8b48a9651d768921bd477f66833483d6f4f3ede0600d",
             "size": 6136,
             "rights": "compiled-code",
             "destinations": [
@@ -31570,7 +32324,7 @@
           },
           {
             "path": "switch/default/index.html",
-            "sha256": "7f2bc5f53ccd61046c56524a7eed889f1478af036ae82d1eef40096b13033d58",
+            "sha256": "b5b085268fb5acaadf20f9d9517fe42ec4115e50a3aa7ee60e2a5d3f4a74feec",
             "size": 9655,
             "rights": "compiled-code",
             "destinations": [
@@ -31580,7 +32334,7 @@
           },
           {
             "path": "tab-bar/default/index.html",
-            "sha256": "f8ff9f4c9433d4d7da050f425722b6a3b6782c6c449022c1252e539344bde093",
+            "sha256": "1459b5355dfb6e3f09db71bdd61aac4f938fd037e33c651c8c8c613ccbdcdb07",
             "size": 6473,
             "rights": "compiled-code",
             "destinations": [
@@ -31590,7 +32344,7 @@
           },
           {
             "path": "table/default/index.html",
-            "sha256": "21ba68d2ee78e828bec3fd2712da01b17a393ad9a27b49f8840b4b9bd3db8fbb",
+            "sha256": "51224bbe7ae908a893c91217427f091622b9fa85fcae6852c15b5f3f46fc97df",
             "size": 7045,
             "rights": "compiled-code",
             "destinations": [
@@ -31599,8 +32353,38 @@
             ]
           },
           {
+            "path": "table/props-columns/index.html",
+            "sha256": "329cd72aa10e86a9527c3944589ca1bb2778976b6ddfd207695ee40d2be45830",
+            "size": 7607,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/table/props-columns/index.html",
+              "apps/docs/dist/previews/qwik/table/props-columns/index.html"
+            ]
+          },
+          {
+            "path": "table/props-empty-cell/index.html",
+            "sha256": "8a9d2f5e783e3b2182ef0884d7a1e491246c570823fccf36b6ecc04b343ba965",
+            "size": 7797,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/table/props-empty-cell/index.html",
+              "apps/docs/dist/previews/qwik/table/props-empty-cell/index.html"
+            ]
+          },
+          {
+            "path": "table/props-row-header/index.html",
+            "sha256": "eede29f43e0cfd09e45689234612aea63225fe5b3bf66d8d37deb1851f43612d",
+            "size": 7818,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/table/props-row-header/index.html",
+              "apps/docs/dist/previews/qwik/table/props-row-header/index.html"
+            ]
+          },
+          {
             "path": "tabs/default/index.html",
-            "sha256": "4468187689af3b68484780a797be9a7010e2ea18bd1a589f00591db210c9ee33",
+            "sha256": "c8b2da1442374bf89146bdba25313948c12d6f7606ba080665aff150b7895292",
             "size": 9122,
             "rights": "compiled-code",
             "destinations": [
@@ -31609,8 +32393,38 @@
             ]
           },
           {
+            "path": "tabs/props-disabled-tab/index.html",
+            "sha256": "e3c71df97cc162e311649d6acce482ba3cf004c3acde19763b3384e70624e48f",
+            "size": 10291,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/tabs/props-disabled-tab/index.html",
+              "apps/docs/dist/previews/qwik/tabs/props-disabled-tab/index.html"
+            ]
+          },
+          {
+            "path": "tabs/props-first/index.html",
+            "sha256": "7f8b7dd08291278c728688710e8c55f7fb3adb8eedefbe988b2a598748c6f2f8",
+            "size": 10270,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/tabs/props-first/index.html",
+              "apps/docs/dist/previews/qwik/tabs/props-first/index.html"
+            ]
+          },
+          {
+            "path": "tabs/props-items/index.html",
+            "sha256": "1c93f8a27f7388fa90a7e5bb5930c2dec027868a0f7d7fd274e971e80d168244",
+            "size": 10251,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/tabs/props-items/index.html",
+              "apps/docs/dist/previews/qwik/tabs/props-items/index.html"
+            ]
+          },
+          {
             "path": "tag/default/index.html",
-            "sha256": "8445a8a722d51753b6979da14e737766cdb88a89bcaff1bb27ca682e1e431d6d",
+            "sha256": "16cade74bffe6b222a82a7ded1f78185c35b251b7f37ad51e83cfe0595ba22c4",
             "size": 6907,
             "rights": "compiled-code",
             "destinations": [
@@ -31620,7 +32434,7 @@
           },
           {
             "path": "text-input/default/index.html",
-            "sha256": "49d2b4d41ab069f54d74db3a756359dde9730f16bc344917662c41e2ccfd3e65",
+            "sha256": "988d033915a9c30ed8ccdc6e787b8d84291124628a380df0941940a1abc3d2b9",
             "size": 10666,
             "rights": "compiled-code",
             "destinations": [
@@ -31629,8 +32443,58 @@
             ]
           },
           {
+            "path": "text-input/props-error/index.html",
+            "sha256": "9cfc17234a341a8fb09406836fde1c706a105544652092e8a04f90950214461f",
+            "size": 9044,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/text-input/props-error/index.html",
+              "apps/docs/dist/previews/qwik/text-input/props-error/index.html"
+            ]
+          },
+          {
+            "path": "text-input/props-help/index.html",
+            "sha256": "67182db1c4f5c55075bacc38685c2ea1b9d85562e4583427507b83298a015978",
+            "size": 8998,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/text-input/props-help/index.html",
+              "apps/docs/dist/previews/qwik/text-input/props-help/index.html"
+            ]
+          },
+          {
+            "path": "text-input/props-keyboard/index.html",
+            "sha256": "545c9f9e8f34a84475ae321d80d28f9d284e2efdcf3769bafdb910ddfe00278a",
+            "size": 8909,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/text-input/props-keyboard/index.html",
+              "apps/docs/dist/previews/qwik/text-input/props-keyboard/index.html"
+            ]
+          },
+          {
+            "path": "text-input/props-locked/index.html",
+            "sha256": "ebfcaa6b37f4c7e47eb0554dc1ce6782be95499a9fda407d6084ea953636e788",
+            "size": 8854,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/text-input/props-locked/index.html",
+              "apps/docs/dist/previews/qwik/text-input/props-locked/index.html"
+            ]
+          },
+          {
+            "path": "text-input/props-size/index.html",
+            "sha256": "f68517361ebb01426056287b9c4b5bae3fcd8a6dd2d2e78f3293888eb8c8fd8a",
+            "size": 8811,
+            "rights": "compiled-code",
+            "destinations": [
+              "apps/docs/public/previews/qwik/text-input/props-size/index.html",
+              "apps/docs/dist/previews/qwik/text-input/props-size/index.html"
+            ]
+          },
+          {
             "path": "text-list/default/index.html",
-            "sha256": "69bcd9f940916b5e60ee384b71b77d956781ae7a169c03d65927390fc4385ee1",
+            "sha256": "1cbe7b3f00e0c52f2c7e84cb584f9173d673acff2cc013a195553de95bbe9b7a",
             "size": 4810,
             "rights": "compiled-code",
             "destinations": [
@@ -31640,7 +32504,7 @@
           },
           {
             "path": "textarea/default/index.html",
-            "sha256": "5848f7113fd3f8c9c46f3b4a6db7d135c56cc27f09e1df38db7c425cb12d97e6",
+            "sha256": "db7d3c35b534179f9667b1009345c88c04feebbf2a1d4587d8025309628f9b2e",
             "size": 10077,
             "rights": "compiled-code",
             "destinations": [
@@ -31650,7 +32514,7 @@
           },
           {
             "path": "toast/default/index.html",
-            "sha256": "c340eae070e5877583f29b1e736a59519a889c111182e4445214cebd705e8a39",
+            "sha256": "3d6e2df503498daae8d3434ff7be82fbc4318a7bb4f04c546fdb1199c9541cec",
             "size": 5616,
             "rights": "compiled-code",
             "destinations": [
@@ -31660,7 +32524,7 @@
           },
           {
             "path": "tooltip/default/index.html",
-            "sha256": "d396c3478fbe01d64b91fc5eaa3e7339e20436d885b69a77a7979e816d77b491",
+            "sha256": "0aca4ba6095ec93972a09cf9005ffe65e51bf5023dedf7492102f8aac1ce8692",
             "size": 6520,
             "rights": "compiled-code",
             "destinations": [
@@ -31670,7 +32534,7 @@
           },
           {
             "path": "tts/default/index.html",
-            "sha256": "6adc0a76d1d70d8415b9aab63e026acaecdf4bfd15fc454dd61f5e50e36ef7ee",
+            "sha256": "523bade6d809027ab5db0084fb657cb1fcfd8ea2430bbc5af3897642ee68caee",
             "size": 5504,
             "rights": "compiled-code",
             "destinations": [
@@ -31680,7 +32544,7 @@
           },
           {
             "path": "tutorial-panel/default/index.html",
-            "sha256": "6bcc3c4ec9311e9e868b69518ed6690688fbd5dc9d866f265f246871eef7e39d",
+            "sha256": "eb4b8fa698c3027e1bfdd0ed21b587fabe26e343af2195e05b3a791c8a8a339d",
             "size": 14078,
             "rights": "compiled-code",
             "destinations": [
@@ -31690,7 +32554,7 @@
           },
           {
             "path": "visually-hidden/default/index.html",
-            "sha256": "767b52217b27cabb8f361bf02a7c5f9ae2b37574584f920c5ad7c82eef33f041",
+            "sha256": "8b9e0f578bccb4358056abfccf4d56a23ec562e29cd2cbb7a0e4e5544f1294be",
             "size": 4950,
             "rights": "compiled-code",
             "destinations": [
@@ -31737,8 +32601,98 @@
             "licenseTextPath": "LICENSES/MIT.txt"
           },
           {
+            "path": "apps/fixture-qwik/src/docs-preview/prop-examples/button/disabled.tsx",
+            "sha256": "9cf84eccd2822138c580a8aed83eac0c5cdf265e68111fcf2ee7db0069d44f49",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-qwik/src/docs-preview/prop-examples/button/size.tsx",
+            "sha256": "0c3f6ce6302e8bb17be78c4c7225deed769fac6b2c55ae628bb25b48ea49a33b",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-qwik/src/docs-preview/prop-examples/button/submit.tsx",
+            "sha256": "75b8037d6f18df160d3ecf1f051f10be6b92084512c2e6ddc6290923d5f9699b",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-qwik/src/docs-preview/prop-examples/button/variant.tsx",
+            "sha256": "bedf792cbbce33879c365f415a47e904c182ddbf6cdf40427ddd78336b797de4",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
             "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
-            "sha256": "7c7e8168aad5e79f274bc338a7f35bf812fc9303824c8daa5066812c30932977",
+            "sha256": "e6ca93b033ee82a0da08a59f88d0464d568d484f403f5e39d16eb37ac85a36fa",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-qwik/src/docs-preview/prop-examples/table/columns.tsx",
+            "sha256": "b96d0dcf341454d8ececf534388201d5d4dc3cdfdd9c5dfa25f90f283b38c385",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-qwik/src/docs-preview/prop-examples/table/empty-cell.tsx",
+            "sha256": "7be88410aca382227addf11c1135ce3f78e0690f515247653402abf63b241812",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-qwik/src/docs-preview/prop-examples/table/row-header.tsx",
+            "sha256": "697a7f51e0ab41a60ff2be739bc8bb4959608f7946eb568f7ae8f90252ea7a97",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-qwik/src/docs-preview/prop-examples/tabs/disabled-tab.tsx",
+            "sha256": "da2d8f095637bd3e10dcde48c3126fa37b1cb0a73a0f8c188c9905a441125da2",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-qwik/src/docs-preview/prop-examples/tabs/first.tsx",
+            "sha256": "8aa9d61393a401b8ce9b7334f94916a742184bd31146a22946bf30f0030ae092",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-qwik/src/docs-preview/prop-examples/tabs/items.tsx",
+            "sha256": "1cb2b25662e7cb7197a87a9f558c37fc03faedd326f74fb7993329cbab5586cb",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-qwik/src/docs-preview/prop-examples/text-input/error.tsx",
+            "sha256": "3351cc63f1f2d6a9deb3b746e320a3efeb35e3db6285a57f45dca837878cff77",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-qwik/src/docs-preview/prop-examples/text-input/help.tsx",
+            "sha256": "ca8fe548b84c39db00a5a37fbf3b33a05bf28f1b97fbe8ac063ba92c787c8325",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-qwik/src/docs-preview/prop-examples/text-input/keyboard.tsx",
+            "sha256": "16e87ccec44c3eb22c901f1934c671765a22e6a1b4ec801c960265c189ea2b80",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-qwik/src/docs-preview/prop-examples/text-input/locked.tsx",
+            "sha256": "d02486d9a991bb759df5831463071182ef74b19667b1a17754220f20977ba97d",
+            "rights": "independent",
+            "licenseTextPath": "LICENSES/MIT.txt"
+          },
+          {
+            "path": "apps/fixture-qwik/src/docs-preview/prop-examples/text-input/size.tsx",
+            "sha256": "79f531b8660fa8205656b7de99eca1ee2e2a7f08389ae808b79b7be5aa8f7454",
             "rights": "independent",
             "licenseTextPath": "LICENSES/MIT.txt"
           },

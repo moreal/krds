@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const PREFIX = 'props-';
+const ONE_LINE_LIMIT = 80;
 export const isPropExample = exampleId => exampleId.startsWith(PREFIX);
 export const propExampleId = example => `${PREFIX}${example.id}`;
 
@@ -39,7 +40,8 @@ function literal(value) {
 
 const literalLines = value => Array.isArray(value) && value.length > 1 ? ['[', ...value.map(item => `  ${literal(item)},`), ']'] : [literal(value)];
 
-function attributeLines([name, value], { attribute, open, close, plainStrings = true }) {
+function attributeLines([name, value], { attribute, open, close, plainStrings = true, bareTrue = false }) {
+  if (bareTrue && value === true) return [attribute(name, true)];
   if (plainStrings && typeof value === 'string') return [`${attribute(name, true)}="${quoted(value).slice(1, -1)}"`];
   const lines = literalLines(value);
   lines[0] = `${attribute(name, false)}=${open}${lines[0]}`;
@@ -47,18 +49,33 @@ function attributeLines([name, value], { attribute, open, close, plainStrings = 
   return lines;
 }
 
-const jsx = { attribute: name => name, open: '{', close: '}' };
-const vue = { attribute: (name, plain) => `${plain ? '' : ':'}${kebab(name)}`, open: '"', close: '"' };
+const jsx = { attribute: name => name, open: '{', close: '}', bareTrue: true };
+const vue = { attribute: (name, plain) => `${plain ? '' : ':'}${kebab(name)}`, open: '"', close: '"', bareTrue: true };
 const angular = { attribute: (name, plain) => plain ? name : `[${name}]`, open: '"', close: '"' };
 const lit = { attribute: name => `.${name}`, open: '${', close: '}', plainStrings: false };
 
 const namedImport = (framework, { componentId, exportName }) => `import { ${exportName} } from '@unofficial-krds/${framework}/${componentId}';`;
 const defaultImport = (framework, { componentId, exportName }) => `import ${exportName} from '@unofficial-krds/${framework}/${componentId}';`;
-const component = syntax => ({ syntax, open: ({ exportName }) => `<${exportName}`, close: () => '/>' });
+const component = syntax => ({ syntax, tag: ({ exportName }) => ({ open: `<${exportName}`, end: `</${exportName}>`, selfCloses: true }) });
+const fragment = (lines, several) => several ? ['<>', ...indent(lines, 2), '</>'] : lines;
 const functionFile = framework => ({
   ...component(jsx), extension: 'tsx', language: 'tsx', symbol: 'Example', importLine: example => namedImport(framework, example),
-  file: (usage, importLine) => [importLine, '', 'export function Example() {', '  return (', ...indent(usage, 4), '  );', '}'],
+  file: (usage, importLine, { several }) => [importLine, '', 'export function Example() {', '  return (', ...indent(fragment(usage, several), 4), '  );', '}'],
 });
+
+const angularAttributeTags = { button: { open: '<button krdsButton', end: '</button>', selfCloses: false } };
+const withoutContent = ({ content: _content, ...item }) => item;
+const withPanels = values => ({ ...values, items: values.items.map(({ value, label, content, ...rest }) => ({ value, label, panel: content, ...rest })) });
+const itemContents = {
+  react: { tabs: withPanels },
+  angular: { tabs: values => ({ id: 'guide-tabs', ...withPanels(values) }) },
+  vue: { tabs: ({ items, ...values }) => ({ ...values, items: items.map(withoutContent), children: items.map(({ value, content }) => `<template #${value}>${content}</template>`) }) },
+};
+
+/** The elements an example puts after its component, such as the message `errorId` names. */
+export function namedElements(example, values) {
+  return (example.after ?? []).filter(({ id }) => Object.values(values).includes(id));
+}
 
 const snippetFormats = {
   react: functionFile('react'),
@@ -72,7 +89,7 @@ const snippetFormats = {
     file: (usage, importLine) => ['<script setup lang="ts">', importLine, '</script>', '', '<template>', ...indent(usage, 2), '</template>'],
   },
   angular: {
-    syntax: angular, open: ({ componentId }) => `<krds-${componentId}`, close: () => '/>',
+    syntax: angular, tag: ({ componentId }) => angularAttributeTags[componentId] ?? { open: `<krds-${componentId}`, end: `</krds-${componentId}>`, selfCloses: true },
     extension: 'ts', language: 'typescript', symbol: 'Example', importLine: example => namedImport('angular', example),
     setup: ({ exportName }) => ['', '// @Component', `imports: [${exportName}],`],
     file: (usage, importLine, { exportName }) => [
@@ -81,29 +98,41 @@ const snippetFormats = {
     ],
   },
   lit: {
-    syntax: lit, open: ({ componentId }) => `<krds-${componentId}`, close: ({ componentId }) => `></krds-${componentId}>`,
+    syntax: lit, tag: ({ componentId }) => ({ open: `<krds-${componentId}`, end: `</krds-${componentId}>`, selfCloses: false }),
     extension: 'ts', language: 'ts', symbol: 'example', importLine: () => "import { registerKrdsElements } from '@unofficial-krds/lit/register';",
     setup: () => ['registerKrdsElements(customElements);'],
     file: (usage, importLine) => ["import { html } from 'lit';", importLine, '', 'registerKrdsElements(customElements);', '', 'export const example = () => html`', ...indent(usage, 2), '`;'],
   },
   qwik: {
     ...component(jsx), extension: 'tsx', language: 'tsx', symbol: 'Example', importLine: example => namedImport('qwik', example),
-    file: (usage, importLine) => ["import { component$ } from '@builder.io/qwik';", importLine, '', 'export const Example = component$(() => (', ...indent(usage, 2), '));'],
+    file: (usage, importLine, { several }) => ["import { component$ } from '@builder.io/qwik';", importLine, '', 'export const Example = component$(() => (', ...indent(fragment(usage, several), 2), '));'],
   },
 };
 
 export function propSnippet(framework, example) {
   const format = snippetFormats[framework];
   const explained = new Set(example.props.map(prop => prop.name));
-  const usage = [format.open(example)], explainedUsageLines = [];
-  for (const property of Object.entries(example.values)) {
-    const lines = indent(attributeLines(property, format.syntax), 2);
-    if (explained.has(property[0])) explainedUsageLines.push(...lines.map((_, offset) => usage.length + offset));
+  const { children, ...attributes } = itemContents[framework]?.[example.componentId]?.(example.values) ?? example.values;
+  const { open, end, selfCloses } = format.tag(example), content = [children ?? []].flat();
+  const usage = [open], explainedUsageLines = [];
+  const append = (name, lines) => {
+    if (explained.has(name)) explainedUsageLines.push(...lines.map((_, offset) => usage.length + offset));
     usage.push(...lines);
+  };
+  const written = Object.entries(attributes).map(property => [property[0], attributeLines(property, format.syntax)]);
+  const oneLine = content.length === 1 && written.every(([, lines]) => lines.length === 1) && `${[open, ...written.map(([, lines]) => lines[0])].join(' ')}>${content[0]}${end}`;
+  if (oneLine && oneLine.length <= ONE_LINE_LIMIT) {
+    usage[0] = oneLine;
+    explainedUsageLines.push(0);
+  } else {
+    for (const [name, lines] of written) append(name, indent(lines, 2));
+    if (content.length) { usage.push('>'); append(example.values.children ? 'children' : 'items', indent(content, 2)); usage.push(end); }
+    else usage.push(selfCloses ? '/>' : `>${end}`);
   }
-  usage.push(format.close(example));
+  const named = namedElements(example, example.values);
+  usage.push(...named.map(({ id, text }) => `<p id="${id}">${text}</p>`));
   const importLine = format.importLine(example);
-  const file = format.file(usage, importLine, example);
+  const file = format.file(usage, importLine, { ...example, several: named.length > 0 });
   const usageStart = file.findIndex(line => line.trim() === usage[0]);
   return {
     language: format.language, extension: format.extension, symbol: format.symbol,

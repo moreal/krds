@@ -37,5 +37,163 @@
     "`helpId`와 `errorId`가 가리키는 요소는 직접 렌더링합니다.",
     "아이콘 버튼에는 기능을 설명하는 `label`을 반드시 줍니다."
   ],
-  "notes": []
+  "notes": [],
+  "examples": [
+    {
+      "id": "help",
+      "title": "입력 방법 알려 주기",
+      "description": "도움말 문구를 입력란 아래에 두고, 그 문구의 `id`를 `helpId`에 넣습니다. 화면 낭독기가 입력란과 함께 읽습니다.",
+      "props": [
+        {
+          "name": "label",
+          "note": "도움말이 있어도 빼지 않습니다."
+        },
+        {
+          "name": "helpId",
+          "note": "문구의 `id`와 같아야 합니다."
+        }
+      ],
+      "values": {
+        "label": "신청인 이름",
+        "name": "applicant",
+        "autocomplete": "name",
+        "helpId": "name-help"
+      },
+      "after": [
+        {
+          "id": "name-help",
+          "text": "주민등록증에 적힌 이름을 입력하세요."
+        }
+      ]
+    },
+    {
+      "id": "error",
+      "title": "잘못된 값 알려 주기",
+      "description": "검사에 걸리면 `invalid`를 켜고, 고치는 방법을 적은 문구를 `errorId`로 연결합니다.",
+      "props": [
+        {
+          "name": "invalid",
+          "note": "테두리를 오류 색으로 바꾸고 화면 낭독기에도 알립니다."
+        },
+        {
+          "name": "errorId",
+          "note": "`invalid`가 꺼져 있으면 연결하지 않습니다."
+        }
+      ],
+      "values": {
+        "label": "휴대전화 번호",
+        "name": "phone",
+        "type": "tel",
+        "defaultValue": "010-1234",
+        "invalid": true,
+        "errorId": "phone-error"
+      },
+      "after": [
+        {
+          "id": "phone-error",
+          "text": "휴대전화 번호 11자리를 입력하세요."
+        }
+      ],
+      "comparisons": [
+        {
+          "label": "값을 고친 뒤 두 속성을 빼면",
+          "with": {
+            "defaultValue": "010-1234-5678"
+          },
+          "without": [
+            "invalid",
+            "errorId"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keyboard",
+      "title": "값에 맞는 자판 띄우기",
+      "description": "모바일에서 숫자나 전화번호 자판을 띄우고, 저장해 둔 값을 자동으로 채우게 합니다.",
+      "props": [
+        {
+          "name": "type",
+          "note": "전화번호는 `tel`, 전자우편은 `email`을 씁니다."
+        },
+        {
+          "name": "inputMode",
+          "note": "값은 글자이지만 숫자 자판이 필요할 때 씁니다."
+        },
+        {
+          "name": "autocomplete",
+          "note": "브라우저가 저장한 값 중 무엇을 채울지 정합니다."
+        }
+      ],
+      "values": {
+        "label": "인증번호",
+        "name": "code",
+        "type": "text",
+        "inputMode": "numeric",
+        "autocomplete": "one-time-code"
+      }
+    },
+    {
+      "id": "locked",
+      "title": "고칠 수 없는 값 보여 주기",
+      "description": "이미 확인한 값은 `readOnly`로 보여 줍니다. 폼을 제출할 때 값이 함께 전송됩니다.",
+      "props": [
+        {
+          "name": "readOnly",
+          "note": "초점을 받으므로 값을 복사할 수 있습니다."
+        },
+        {
+          "name": "disabled",
+          "note": "초점도 받지 않고 제출에서도 빠집니다."
+        }
+      ],
+      "values": {
+        "label": "신청인 이름",
+        "name": "applicant",
+        "defaultValue": "홍길동",
+        "readOnly": true
+      },
+      "comparisons": [
+        {
+          "label": "`readOnly` 대신 `disabled`를 쓰면",
+          "with": {
+            "disabled": true
+          },
+          "without": [
+            "readOnly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "title": "크기 바꾸기",
+      "description": "같은 폼 안에서는 한 가지 크기만 씁니다.",
+      "props": [
+        {
+          "name": "size",
+          "note": "`small`, `medium`, `large` 중에서 고릅니다."
+        }
+      ],
+      "values": {
+        "label": "신청인 이름",
+        "name": "applicant",
+        "size": "large"
+      },
+      "comparisons": [
+        {
+          "label": "기본값 `medium`일 때",
+          "without": [
+            "size"
+          ]
+        },
+        {
+          "label": "`small`일 때",
+          "with": {
+            "size": "small"
+          }
+        }
+      ]
+    }
+  ]
 }
