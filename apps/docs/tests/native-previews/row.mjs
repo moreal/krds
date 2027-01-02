@@ -1,3 +1,4 @@
+import { docsPageOf } from '../../../../tools/docs-previews/pattern-examples.mjs';
 import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
 import { createHash } from 'node:crypto';
@@ -107,7 +108,7 @@ export async function runRow({ browser, browserName, origin, entry, manifest, re
   };
   const started = Date.now();
   try {
-    await page.goto(`${origin}/krds/components/${entry.componentId}.html?framework=${entry.framework}&example=${entry.exampleId}`);
+    await page.goto(`${origin}/krds/${docsPageOf(entry)}?framework=${entry.framework}&example=${entry.exampleId}`);
     await page.waitForFunction(() => document.querySelector('[data-docs-ready]')?.dataset.docsReady === 'true');
     const demo = page.locator('.native-demo');
     assert.equal(await demo.count(), 1, 'exactly one native demo section');
@@ -123,7 +124,7 @@ export async function runRow({ browser, browserName, origin, entry, manifest, re
     row.readyMs = Date.now() - started;
     const iframe = demo.locator('iframe');
     assert.equal(await iframe.count(), 1, 'one native frame');
-    assert.equal(await iframe.getAttribute('sandbox'), 'allow-scripts allow-same-origin', 'sandbox');
+    assert.equal(await iframe.getAttribute('sandbox'), 'allow-forms allow-scripts allow-same-origin', 'sandbox');
     const src = new URL(await iframe.getAttribute('src'));
     const expected = new URL(entry.entryUrl, origin);
     assert.equal(src.pathname, expected.pathname, 'entry document');

@@ -1,3 +1,4 @@
+import { docsPageOf } from '../../../../tools/docs-previews/pattern-examples.mjs';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { dirname, relative, resolve } from 'node:path';
@@ -19,7 +20,7 @@ export async function captureVisual({ browser, browserName, origin, entry, evide
       out.screenshots[`${width}-${name}`] = relative(site, path);
     };
     try {
-      await page.goto(`${origin}/krds/components/${entry.componentId}.html?framework=${entry.framework}&example=${entry.exampleId}`);
+      await page.goto(`${origin}/krds/${docsPageOf(entry)}?framework=${entry.framework}&example=${entry.exampleId}`);
       await page.waitForFunction(() => document.querySelector('[data-docs-ready]')?.dataset.docsReady === 'true');
       await page.locator('.native-demo').scrollIntoViewIfNeeded();
       await page.locator('.native-demo-status').filter({ hasText: READY }).waitFor({ timeout: 20000 });

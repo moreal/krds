@@ -3,6 +3,8 @@ import { For, Show } from 'solid-js';
 import { TextList } from '@unofficial-krds/solid/text-list';
 import { HomeIntro } from './HomeIntro';
 import { DocCards } from './DocCards';
+import { PatternCards } from './PatternCards';
+import { LostPage } from './LostPage';
 import { DocTable } from './DocTable';
 import type { DocBlock } from '../content';
 import { DocInline } from './DocInline';
@@ -13,7 +15,7 @@ import { frameworkOfThisPage } from '../framework-choice';
 export function DocBlocks(props: { blocks: DocBlock[]; demos?: NativeDemoRecord[]; listDepth?: number }) {
  return <For each={props.blocks}>{block=>{
   switch(block.type){
-   case 'demo': return <NativeDemo componentId={block.componentId} demos={props.demos??[]} />;
+   case 'demo': return <NativeDemo componentId={block.componentId} name={block.name} demos={props.demos??[]} />;
    case 'prop-examples': return <PropExamples {...block} />;
    case 'framework-select': return <FrameworkSelect frameworks={block.frameworks} />;
    case 'frameworks': return <Show when={block.blocks[frameworkOfThisPage()]} keyed>{blocks=><DocBlocks blocks={blocks} />}</Show>;
@@ -31,6 +33,8 @@ export function DocBlocks(props: { blocks: DocBlock[]; demos?: NativeDemoRecord[
     return <TextList {...(block.ordered?{ordered:true as const,start:block.start}:{marker:(['dot','hollow','dash'] as const)[(props.listDepth??0)%3]})} items={items} renderItem={item=><DocBlocks blocks={lookup.get(item.id)!} listDepth={(props.listDepth??0)+1} />} />;
    }
    case 'table': return <DocTable {...block} />;
+   case 'patterns': return <PatternCards items={block.items} />;
+   case 'lost': return <LostPage />;
    case 'home': return <HomeIntro />;
    case 'cards': return <DocCards label={block.label} filterLabel={block.filterLabel} items={block.items} />;
   }

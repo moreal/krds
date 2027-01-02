@@ -170,12 +170,13 @@ for (const group of ['getting-started', 'legal']) {
     docPages.push(path);
   }
 }
-for (const name of ['README.md', 'native-handoff.md', 'sources.md']) {
+const patternIds = (await trackedJson('catalog/pattern-examples.json')).patterns.map(pattern => pattern.id);
+for (const name of ['README.md', ...patternIds.map(id => `${id}.md`), 'native-handoff.md', 'sources.md']) {
   const path = `docs/patterns/${name}`;
   if (!existsSync(resolve(root, path))) continue;
   const markdown = await trackedRead(path);
   const destinationOf = target => relative(root, resolve(root, dirname(path), target));
-  const patternPage = destination => /^docs\/patterns\/[^/]+\.md$/.test(destination) ? `/patterns/${destination.endsWith('/README.md') ? '' : destination.split('/').at(-1).replace(/\.md$/, '')}` : undefined;
+  const patternPage = destination => /^docs\/patterns\/[^/]+\.md$/.test(destination) ? `/patterns/${destination.endsWith('/README.md') ? '' : destination.split('/').at(-1).replace(/\.md$/, '')}` : /^docs\/components\/[^/]+\.md$/.test(destination) ? destination.replace(/^docs|\.md$/g, '') : undefined;
   if (name === 'native-handoff.md') {
     for (const destination of localLinkTargets(markdown).map(destinationOf)) if (!patternPage(destination)) publish(destination);
     staleOutputs.push(resolve(site, 'patterns', name));

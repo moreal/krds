@@ -1341,6 +1341,42 @@
     },
     {
       "framework": "lit",
+      "componentId": "header",
+      "exampleId": "pattern-service-layout",
+      "status": "playable",
+      "acceptanceId": "header-default",
+      "classification": "interactive",
+      "minHeight": 1200,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-lit/src/docs-preview/patterns/service-layout.ts",
+          "role": "example",
+          "language": "ts",
+          "symbolOrBranch": "example"
+        },
+        {
+          "path": "apps/fixture-lit/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-lit/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "registerKrdsElements"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "lit",
       "componentId": "help-panel",
       "exampleId": "default",
       "status": "playable",
@@ -1747,6 +1783,42 @@
       "sources": [
         {
           "path": "apps/fixture-lit/src/docs-preview/prop-examples/modal/outside.ts",
+          "role": "example",
+          "language": "ts",
+          "symbolOrBranch": "example"
+        },
+        {
+          "path": "apps/fixture-lit/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-lit/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "registerKrdsElements"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "lit",
+      "componentId": "modal",
+      "exampleId": "pattern-consent",
+      "status": "playable",
+      "acceptanceId": "modal-default",
+      "classification": "interactive",
+      "minHeight": 640,
+      "layout": "overlay",
+      "sources": [
+        {
+          "path": "apps/fixture-lit/src/docs-preview/patterns/consent.ts",
           "role": "example",
           "language": "ts",
           "symbolOrBranch": "example"
@@ -2553,6 +2625,42 @@
     },
     {
       "framework": "lit",
+      "componentId": "structured-list",
+      "exampleId": "pattern-search-results",
+      "status": "playable",
+      "acceptanceId": "structured-list-default",
+      "classification": "static",
+      "minHeight": 347,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-lit/src/docs-preview/patterns/search-results.ts",
+          "role": "example",
+          "language": "ts",
+          "symbolOrBranch": "example"
+        },
+        {
+          "path": "apps/fixture-lit/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-lit/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "registerKrdsElements"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "lit",
       "componentId": "switch",
       "exampleId": "default",
       "status": "playable",
@@ -3295,6 +3403,42 @@
       "sources": [
         {
           "path": "apps/fixture-lit/src/docs-preview/prop-examples/text-input/size.ts",
+          "role": "example",
+          "language": "ts",
+          "symbolOrBranch": "example"
+        },
+        {
+          "path": "apps/fixture-lit/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-lit/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "registerKrdsElements"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "lit",
+      "componentId": "text-input",
+      "exampleId": "pattern-form-errors",
+      "status": "playable",
+      "acceptanceId": "text-input-default",
+      "classification": "interactive",
+      "minHeight": 333,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-lit/src/docs-preview/patterns/form-errors.ts",
           "role": "example",
           "language": "ts",
           "symbolOrBranch": "example"

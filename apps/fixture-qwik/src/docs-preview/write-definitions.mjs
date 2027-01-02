@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { isPropExample } from '../../../../tools/docs-previews/prop-examples.mjs';
+import { isPatternExample } from '../../../../tools/docs-previews/pattern-examples.mjs';
 
 const dir = fileURLToPath(new URL('.', import.meta.url));
 const definitionsPath = `${dir}definitions.json`;
@@ -27,7 +28,7 @@ const strip = ({ text: _text, ...range }) => range;
 const helpers = [['FormExample', /<FormExample\b/], ...['serviceHeader', 'serviceFooter', 'operatingInstitution'].map(name => [name, new RegExp(`\\b${name}\\b`)])];
 
 const definitions = JSON.parse(readFileSync(definitionsPath, 'utf8'));
-for (const demo of definitions.demos.filter(demo => !isPropExample(demo.exampleId))) {
+for (const demo of definitions.demos.filter(demo => !isPropExample(demo.exampleId) && !isPatternExample(demo.exampleId))) {
   const example = demo.sources.find(source => source.role === 'example');
   const main = rangeOf(example.symbolOrBranch);
   const ranges = [strip(main)];

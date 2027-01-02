@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isPropExample } from '../../../../tools/docs-previews/prop-examples.mjs';
+import { isPatternExample } from '../../../../tools/docs-previews/pattern-examples.mjs';
 import { createHash } from 'node:crypto';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../../../..');
@@ -45,7 +46,7 @@ export function selectionRange(bytes, componentId, exampleId) {
 }
 const definitions = JSON.parse(readFileSync(file, 'utf8'));
 const catalog = readFileSync(resolve(here, 'CatalogExamples.tsx')), selection = readFileSync(resolve(here, 'examples.ts'));
-for (const demo of definitions.demos.filter(demo => !isPropExample(demo.exampleId))) {
+for (const demo of definitions.demos.filter(demo => !isPropExample(demo.exampleId) && !isPatternExample(demo.exampleId))) {
   const sources = demo.sources.filter(source => source.path !== `${dir}/examples.ts`);
   for (const source of sources) {
     if (source.path === `${dir}/CatalogExamples.tsx`) source.ranges = catalogRanges(catalog, source.symbolOrBranch);

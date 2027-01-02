@@ -44,6 +44,10 @@ import { example as Example42 } from './text-input/size';
 import { example as Example43 } from './textarea/count';
 import { example as Example44 } from './textarea/rows';
 import { example as Example45 } from './textarea/error';
+import { example as Example46 } from '../patterns/form-errors';
+import { example as Example47 } from '../patterns/search-results';
+import { example as Example48 } from '../patterns/consent';
+import { example as Example49 } from '../patterns/service-layout';
 
 export const propExamples = {
   'accordion/props-items': Example0,
@@ -92,4 +96,8 @@ export const propExamples = {
   'textarea/props-count': Example43,
   'textarea/props-rows': Example44,
   'textarea/props-error': Example45,
+  'text-input/pattern-form-errors': Example46,
+  'structured-list/pattern-search-results': Example47,
+  'modal/pattern-consent': Example48,
+  'header/pattern-service-layout': Example49,
 };

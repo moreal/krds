@@ -9,7 +9,7 @@ import { chromium, expect } from '@playwright/test';
 import { clockedComponents, scenarios } from './acceptance-scenarios.mjs';
 
 const root = resolve(import.meta.dirname, '../..');
-const SANDBOX = 'allow-scripts allow-same-origin';
+const SANDBOX = 'allow-forms allow-scripts allow-same-origin';
 const PARENT_PATH = '/preview-parent.html';
 const MISSING_IMAGE = 'local-assets/intentional-missing-image.svg';
 /** Chromium keeps a frame from taking focus until the reader uses it, so a sheet that starts open logs this. */

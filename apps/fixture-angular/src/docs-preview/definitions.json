@@ -1563,6 +1563,48 @@
     },
     {
       "framework": "angular",
+      "componentId": "header",
+      "exampleId": "pattern-service-layout",
+      "status": "playable",
+      "acceptanceId": "header-default",
+      "classification": "interactive",
+      "minHeight": 1200,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-angular/src/docs-preview/patterns/service-layout.ts",
+          "role": "example",
+          "language": "ts",
+          "symbolOrBranch": "ServiceLayout"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/app.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "PreviewApplication"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "main.ts"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "styles.css"
+        }
+      ]
+    },
+    {
+      "framework": "angular",
       "componentId": "help-panel",
       "exampleId": "default",
       "status": "playable",
@@ -2038,6 +2080,48 @@
           "role": "example",
           "language": "typescript",
           "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/app.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "PreviewApplication"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "main.ts"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "styles.css"
+        }
+      ]
+    },
+    {
+      "framework": "angular",
+      "componentId": "modal",
+      "exampleId": "pattern-consent",
+      "status": "playable",
+      "acceptanceId": "modal-default",
+      "classification": "interactive",
+      "minHeight": 640,
+      "layout": "overlay",
+      "sources": [
+        {
+          "path": "apps/fixture-angular/src/docs-preview/patterns/consent.ts",
+          "role": "example",
+          "language": "ts",
+          "symbolOrBranch": "Consent"
         },
         {
           "path": "apps/fixture-angular/src/docs-preview/prop-examples/index.ts",
@@ -2973,6 +3057,48 @@
     },
     {
       "framework": "angular",
+      "componentId": "structured-list",
+      "exampleId": "pattern-search-results",
+      "status": "playable",
+      "acceptanceId": "structured-list-default",
+      "classification": "static",
+      "minHeight": 347,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-angular/src/docs-preview/patterns/search-results.ts",
+          "role": "example",
+          "language": "ts",
+          "symbolOrBranch": "SearchResults"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/app.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "PreviewApplication"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "main.ts"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "styles.css"
+        }
+      ]
+    },
+    {
+      "framework": "angular",
       "componentId": "switch",
       "exampleId": "default",
       "status": "playable",
@@ -3838,6 +3964,48 @@
           "role": "example",
           "language": "typescript",
           "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/app.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "PreviewApplication"
+        },
+        {
+          "path": "apps/fixture-angular/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "typescript",
+          "symbolOrBranch": "main.ts"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "styles.css"
+        }
+      ]
+    },
+    {
+      "framework": "angular",
+      "componentId": "text-input",
+      "exampleId": "pattern-form-errors",
+      "status": "playable",
+      "acceptanceId": "text-input-default",
+      "classification": "interactive",
+      "minHeight": 333,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-angular/src/docs-preview/patterns/form-errors.ts",
+          "role": "example",
+          "language": "ts",
+          "symbolOrBranch": "FormErrors"
         },
         {
           "path": "apps/fixture-angular/src/docs-preview/prop-examples/index.ts",

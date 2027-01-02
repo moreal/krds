@@ -13,7 +13,7 @@ import { frameworkMark } from '../framework-marks';
 import { chooseFramework, frameworkOfThisPage, rememberedFramework, rememberFramework } from '../framework-choice';
 export type NativeDemoRecord=Omit<DemoRegistryEntry,'artifactSha256'> & {files:DemoSourceFile[]};
 const exampleLabels:Record<string,string>={default:'기본',secondary:'보조 버튼'};
-export function NativeDemo(props:{componentId:string;demos:NativeDemoRecord[]}) {
+export function NativeDemo(props:{name?:string;componentId:string;demos:NativeDemoRecord[]}) {
  const [selection,setSelection]=createSignal(untrack(()=>resolveDemoSelection({records:props.demos})));
  const [mounted,setMounted]=createSignal(false),[generation,setGeneration]=createSignal(0),[status,setStatus]=createSignal('미리보기를 준비하고 있습니다.'),[failed,setFailed]=createSignal(false);
  const announce=(message:string,failure=false)=>{setStatus(message);setFailed(failure);};
@@ -52,7 +52,7 @@ export function NativeDemo(props:{componentId:string;demos:NativeDemoRecord[]}) 
  function skipPreview(){const next=region?.nextElementSibling;if(!(next instanceof HTMLElement))return;next.tabIndex=-1;next.focus();}
  const Preview=()=><>
  <span class="native-demo-skip"><Button size="small" variant="text" onClick={skipPreview}>미리보기 건너뛰기</Button></span><p class={['native-demo-status',{'native-demo-status-failed':failed()}]} role="status" aria-live="polite">{status()}</p>
- <div class="native-demo-frame" style={{'min-height':`${height()}px`}}><Show when={url()} keyed>{src=><iframe ref={frame} src={src} title={`${selected().label} ${props.componentId} ${selected().exampleId} 네이티브 미리보기`} sandbox="allow-scripts allow-same-origin" style={{height:`${height()}px`}} onLoad={initialize}/>}</Show></div>
+ <div class="native-demo-frame" style={{'min-height':`${height()}px`}}><Show when={url()} keyed>{src=><iframe ref={frame} src={src} title={props.name?`${selected().label} ${props.name} 미리보기`:`${selected().label} ${props.componentId} ${selected().exampleId} 네이티브 미리보기`} sandbox="allow-forms allow-scripts allow-same-origin" style={{height:`${height()}px`}} onLoad={initialize}/>}</Show></div>
  <noscript><p>미리보기 실행에는 JavaScript가 필요합니다. 아래 코드를 읽거나 전체 화면 링크를 여세요.</p><style>{'.native-demo-views > [role="tabpanel"] { display: block !important; }'}</style></noscript>
  </>;
  const Body=()=><>
@@ -63,7 +63,7 @@ export function NativeDemo(props:{componentId:string;demos:NativeDemoRecord[]}) 
  const frameworks=untrack(()=>[...new Map(props.demos.map(record=>[record.framework,record.label])).entries()]).map(([framework,label])=>({value:framework,name:label,
   label:()=><span class="native-demo-framework"><Show when={frameworkMark(framework)}>{d=><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d()}/></svg>}</Show><span class="native-demo-framework-name">{label}</span></span>,
   content:()=><Show when={selected().framework===framework}><Body/></Show>}));
- return <section class="native-demo" ref={region} aria-label={`${props.componentId} 예제`}>
+ return <section class="native-demo" ref={region} aria-label={`${props.name??props.componentId} 예제`}>
  <div class="native-demo-framework-select"><NativeSelect label="프레임워크" value={selected().framework} options={frameworks.map(({value,name})=>({value,label:name}))} disabled={!mounted()} onValueChange={({value})=>change(value)}/></div>
  <Tabs class="native-demo-frameworks" aria-label="프레임워크" value={selected().framework} items={frameworks} onValueChange={({value})=>change(value)}/>
  </section>;

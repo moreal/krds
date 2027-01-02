@@ -1,4 +1,4 @@
-# 가이드, 출처 기록, 권리 {#guidance-provenance-and-rights}
+# 패턴의 출처 {#guidance-provenance-and-rights}
 
 패턴 예시는 이 프로젝트가 독립적으로 작성한 학습용 흐름입니다. 행정안전부 KRDS 가이드를 참조했지만 공식 기관 서비스가 아닙니다.
 
@@ -10,6 +10,15 @@
 - 패턴 가이드 페이지 8개는 컴포넌트 기준선과 별도로 받아 보존했습니다. 그래서 키트 1.1.0 시점의 웹사이트와 내용이 다를 수 있습니다. 원본 URL, 받은 시각, 크기, SHA-256은 [`evidence/sources.json`](evidence/sources.json)에 있습니다.
 
 보존한 HTML은 참고 자료입니다. 그 안의 스크립트나 원격 자산을 예시에서 실행하거나 렌더링하지 않습니다. 예시는 원본 KRDS JavaScript를 복사하지 않았고 공식 이미지, 글꼴, 로고도 쓰지 않습니다.
+
+저장소에는 동작을 자세히 점검하는 화면이 따로 있습니다. 상태 모델은 [`test-contracts/patterns`](../../packages/test-contracts/src/patterns/index.ts)에, 화면마다 지켜야 할 동작은 다음 명세에 있습니다.
+
+- [입력 폼과 오류](../../examples/pattern-specs/form-errors.md)
+- [검색, 필터, 목록, 페이지 이동](../../examples/pattern-specs/search-results.md)
+- [동의와 확인](../../examples/pattern-specs/consent-confirmation.md)
+- [서비스 레이아웃](../../examples/pattern-specs/service-layout.md)
+
+아래 표의 구간은 이 점검용 화면을 기준으로 적었습니다.
 
 ## 소스-계약 매핑 {#source-to-contract-mapping}
 
