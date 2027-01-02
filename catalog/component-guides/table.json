@@ -20,7 +20,12 @@
     {
       "name": "columns",
       "default": null,
-      "description": "열 정의 목록입니다. `label`은 열 헤더 문구이고, `kind`가 `number`인 열은 끝쪽(오른쪽)으로, `text`와 `date`인 열은 시작쪽(왼쪽)으로 정렬합니다. `sortable`이 `true`인 열은 `onSortChange`를 함께 넘겼을 때 헤더에 정렬 버튼이 생깁니다. 우편번호처럼 양을 나타내지 않는 숫자는 `text`로 지정합니다."
+      "description": "열 정의 목록입니다. `label`은 열 헤더 문구이고, `kind`가 `number`인 열은 끝쪽(오른쪽)으로, `text`와 `date`인 열은 시작쪽(왼쪽)으로 정렬합니다. `sortable`이 `true`인 열은 헤더에 정렬 버튼이 생기며, 이때 `onSortChange`가 필수입니다. 우편번호처럼 양을 나타내지 않는 숫자는 `text`로 지정합니다."
+    },
+    {
+      "name": "onSortChange",
+      "default": null,
+      "description": "사용자가 열 헤더의 정렬 버튼을 누르면 불리고, 요청한 `columnId`와 `direction`을 받습니다. 지금 오름차순으로 정렬된 열을 누르면 `descending`을, 그 밖에는 `ascending`을 요청합니다. 여기서 `rows`를 다시 정렬하고 `sort`를 갱신합니다."
     },
     {
       "name": "rows",
@@ -31,11 +36,6 @@
       "name": "sort",
       "default": null,
       "description": "현재 정렬 기준 열과 방향입니다. 해당 열 헤더에 정렬 방향을 표시합니다. 생략하면 어느 열도 정렬된 상태로 표시하지 않습니다. 정렬을 제공한다면 처음에는 첫 번째 열을 기준으로 정렬해 둡니다."
-    },
-    {
-      "name": "onSortChange",
-      "default": null,
-      "description": "사용자가 열 헤더의 정렬 버튼을 누르면 불리고, 요청한 `columnId`와 `direction`을 받습니다. 지금 오름차순으로 정렬된 열을 누르면 `descending`을, 그 밖에는 `ascending`을 요청합니다. 넘기지 않으면 정렬 버튼이 생기지 않습니다. 여기서 `rows`를 다시 정렬하고 `sort`를 갱신합니다."
     }
   ],
   "keyboard": [

@@ -111,7 +111,7 @@ test('an initially open modal has no opener and uses fallback even if another co
 
 test('removing an open parent with its nested modal restores the outer opener', async () => {
   const Modal = modal(); let remove!: () => void;
-  render(() => { const [open, setOpen] = createSignal(false); const [mounted, setMounted] = createSignal(true); const [child, setChild] = createSignal(false); remove = () => setMounted(false); return <><button id="outer-opener" onClick={() => setOpen(true)}>바깥 열기</button><Show when={mounted()}><Modal open={open()} title="부모 제거"><button id="nested-opener" onClick={() => setChild(true)}>안쪽 열기</button><Modal open={child()} title="자식 제거" /></Modal></Show></>; });
+  render(() => { const [open, setOpen] = createSignal(false); const [mounted, setMounted] = createSignal(true); const [child, setChild] = createSignal(false); remove = () => setMounted(false); return <><button id="outer-opener" onClick={() => setOpen(true)}>바깥 열기</button><Show when={mounted()}><Modal open={open()} onOpenChange={detail => setOpen(detail.open)} title="부모 제거"><button id="nested-opener" onClick={() => setChild(true)}>안쪽 열기</button><Modal open={child()} onOpenChange={detail => setChild(detail.open)} title="자식 제거" /></Modal></Show></>; });
   document.getElementById('outer-opener')!.focus(); document.getElementById('outer-opener')!.click(); await tick();
   document.getElementById('nested-opener')!.focus(); document.getElementById('nested-opener')!.click(); await tick();
   remove(); await tick(); expect(document.querySelector('[role="dialog"]')).toBeNull(); expect(document.activeElement).toBe(document.getElementById('outer-opener')); expect(document.body.style.overflow).not.toBe('hidden');

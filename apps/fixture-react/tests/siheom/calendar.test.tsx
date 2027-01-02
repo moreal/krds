@@ -121,7 +121,7 @@ test('native DateInput pending valid submit commits before FormData; rejected co
   const input = screen.getByRole('textbox'); fireEvent.change(input, { target: { value: '2024-02-29' } });
   let prevented = false; input.closest('form')!.addEventListener('submit', event => { prevented = event.defaultPrevented; submitted = new FormData(input.closest('form')!); });
   await act(async () => { input.closest('form')!.requestSubmit(); }); expect(prevented).toBe(false); expect(submitted?.get('pending')).toBe('2024-02-29'); expect(values).toEqual([{ value: '2024-02-29' }]); mounted.unmount();
-  render(<form><DateInput label="Rejected" value="2024-02-28" name="rejected" withCalendar={false} /></form>);
+  render(<form><DateInput label="Rejected" value="2024-02-28" name="rejected" withCalendar={false} onValueChange={() => {}} /></form>);
   const rejected = screen.getByRole('textbox') as HTMLInputElement; fireEvent.change(rejected, { target: { value: '2024-02-29' } });
   let blocked = false; rejected.form!.addEventListener('submit', event => { blocked = event.defaultPrevented; event.preventDefault(); });
   await act(async () => { rejected.form!.requestSubmit(); }); expect(blocked).toBe(true); expect(rejected.value).toBe('2024-02-28');
@@ -162,7 +162,7 @@ test('canceled native reset keeps DateInput and select user values without extra
 
 test('unmounting an open nested modal tree restores document isolation and scroll once', async () => {
   const overflow = document.body.style.overflow; document.body.style.overflow = 'clip';
-  const mounted = render(<Modal open title="Outer initial"><Modal open title="Inner initial">Nested body</Modal></Modal>);
+  const mounted = render(<Modal open onOpenChange={() => {}} title="Outer initial"><Modal open onOpenChange={() => {}} title="Inner initial">Nested body</Modal></Modal>);
   expect(screen.getByRole('dialog', { name: 'Inner initial' })).toHaveFocus(); mounted.unmount();
   expect(document.body.style.overflow).toBe('clip'); expect(document.querySelector('[data-krds-component="modal"][data-krds-part="root"]')).toBeNull(); document.body.style.overflow = overflow;
 });
@@ -277,35 +277,35 @@ class ReviewConfigurationBoundary extends Component<{ children: ReactNode }, { e
 const reviewOwnershipCases = [
   {
     name: 'NativeSelect',
-    controlled: () => <NativeSelect label="Ownership" value="" options={[{ value: '', label: 'Empty' }]} />,
+    controlled: () => <NativeSelect label="Ownership" value="" onValueChange={() => {}} options={[{ value: '', label: 'Empty' }]} />,
     uncontrolled: () => <NativeSelect label="Ownership" options={[{ value: '', label: 'Empty' }]} />,
     // @ts-expect-error
     conflict: () => <NativeSelect label="Ownership" value="" defaultValue="" options={[{ value: '', label: 'Empty' }]} />,
   },
   {
     name: 'Tabs',
-    controlled: () => <Tabs aria-label="Ownership" value="" items={[]} />,
+    controlled: () => <Tabs aria-label="Ownership" value="" onValueChange={() => {}} items={[]} />,
     uncontrolled: () => <Tabs aria-label="Ownership" items={[]} />,
     // @ts-expect-error
     conflict: () => <Tabs aria-label="Ownership" value="" defaultValue="" items={[]} />,
   },
   {
     name: 'Calendar',
-    controlled: () => <Calendar aria-label="Visit" value={null} />,
+    controlled: () => <Calendar aria-label="Visit" value={null} onValueChange={() => {}} />,
     uncontrolled: () => <Calendar aria-label="Visit" />,
     // @ts-expect-error
     conflict: () => <Calendar aria-label="Visit" value={null} defaultValue={null} />,
   },
   {
     name: 'DateInput',
-    controlled: () => <DateInput label="Ownership" value={null} />,
+    controlled: () => <DateInput label="Ownership" value={null} onValueChange={() => {}} />,
     uncontrolled: () => <DateInput label="Ownership" />,
     // @ts-expect-error
     conflict: () => <DateInput label="Ownership" value={null} defaultValue={null} />,
   },
   {
     name: 'Modal',
-    controlled: () => <Modal title="Ownership" open={false} />,
+    controlled: () => <Modal title="Ownership" open={false} onOpenChange={() => {}} />,
     uncontrolled: () => <Modal title="Ownership" />,
     // @ts-expect-error
     conflict: () => <Modal title="Ownership" open={false} defaultOpen={false} />,

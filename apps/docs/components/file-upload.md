@@ -35,7 +35,7 @@ title: 'File upload'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `files` **필수** | `readonly FileRecord[]` | — | 현재 첨부된 파일 목록입니다. 항상 직접 관리하며 처음에는 `[]`를 넘깁니다. 각 항목은 고유한 `id`, 실제 `file`, `status`(`staged`, `uploading`, `success`, `error`)와 선택적인 `progress`, `error`를 가집니다. `status`와 `progress`는 전송 상황에 맞춰 직접 갱신합니다. |
+| `files` **필수** | `readonly FileRecord[]` | — | 현재 첨부된 파일 목록입니다. 항상 직접 관리하며 처음에는 `[]`를 넘깁니다. 각 항목은 고유한 `id`, 실제 `file`, `status`(`staged`, `uploading`, `success`, `error`)를 가집니다. `uploading`인 항목에는 진행률 `progress`를 더할 수 있고, `error`인 항목에는 실패 이유 `error`를 넣습니다. `status`와 `progress`는 전송 상황에 맞춰 직접 갱신합니다. |
 | `storedFiles` | `readonly StoredFile[]` | `[]` | 이미 제출해서 서비스에 저장된 파일 목록입니다. 각 항목은 고유한 `id`, `name`, 바이트 단위 `size`와 선택적인 `downloadHref`, `viewHref`를 가집니다. 첨부한 파일 뒤에 이어서 보여 주며, 주소를 넘긴 항목에만 다운로드와 바로보기 링크가 붙습니다. 삭제 버튼은 없고 `files`에도 들어가지 않습니다. |
 | `name` **필수** | `string` | — | 제출할 때 파일을 담을 필드 이름입니다. |
 | `label` **필수** | `string` | — | 업로드 영역의 레이블입니다. 어떤 용도의 파일을 올려야 하는지 알 수 있게 씁니다. |
@@ -50,13 +50,22 @@ title: 'File upload'
 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
 
 ```ts
-export interface FileRecord {
+export type FileRecord = {
     id: string;
     file: File;
-    status: 'staged' | 'uploading' | 'success' | 'error';
+} & ({
+    status: 'staged' | 'success';
+    progress?: never;
+    error?: never;
+} | {
+    status: 'uploading';
     progress?: number;
-    error?: string;
-}
+    error?: never;
+} | {
+    status: 'error';
+    progress?: never;
+    error: string;
+});
 
 /** A file the service already keeps: listed with links to download or open it, and never submitted again. */
 export interface StoredFile {

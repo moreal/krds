@@ -13,7 +13,6 @@ const props: InPageNavigationProps = {
     }
   ],
   "title": "이 페이지의 구성",
-  "activeId": "overview",
   "narrowMode": "inline"
 };
 </script>

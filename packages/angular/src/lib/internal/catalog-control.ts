@@ -15,7 +15,7 @@ export abstract class CatalogControl<T> implements OnInit, OnChanges, OnDestroy,
  protected initial():T {return '' as T;}
  current():T{return this.forms?this.local():this.value===undefined?this.local():this.value;}
  isDisabled():boolean{return this.disabled||this.formDisabled();}
- description():string|null{return [this.helpId,this.errorId].filter(Boolean).join(' ')||null;}
+ showsError():boolean{return this.invalid;}description():string|null{return [this.helpId,this.showsError()?this.errorId:''].filter(Boolean).join(' ')||null;}
  state():string{return [this.isDisabled()&&'disabled',this.invalid&&'invalid'].filter(Boolean).join(' ');}
  constructor(){afterEveryRender(()=>{this.sync();const owner=this.element.closest('form');if(owner!==this.owner){this.owner?.removeEventListener('reset',this.reset);this.owner=owner;owner?.addEventListener('reset',this.reset);}});}
  private reset=(event:Event)=>queueMicrotask(()=>{if(event.defaultPrevented)return;if(!this.forms&&this.value===undefined)this.local.set(this.baseline);this.composing=false;this.resetTransient();this.sync();});

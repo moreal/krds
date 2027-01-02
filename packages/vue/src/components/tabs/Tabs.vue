@@ -5,9 +5,9 @@ import { controlContract, oneOf } from '../control';
 import { computed, nextTick, ref, useAttrs, useId, watchEffect } from 'vue';
 import type { TabItem } from '../types';
 const p = withDefaults(defineProps<(
-    | { value?: string; modelValue?: never; defaultValue?: never; }
-    | { value?: never; modelValue?: string; defaultValue?: never; }
-    | { value?: never; modelValue?: never; defaultValue?: string; }
+    | { value?: string; modelValue?: never; defaultValue?: never; onValueChange: (detail: { value: string }) => void; }
+    | { value?: never; modelValue?: string; defaultValue?: never; onValueChange?: (detail: { value: string }) => void; }
+    | { value?: never; modelValue?: never; defaultValue?: string; onValueChange?: (detail: { value: string }) => void; }
 ) & {
     items: TabItem[];
     label?: string;

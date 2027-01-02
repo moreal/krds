@@ -1,7 +1,9 @@
 <script lang="ts">
 import TutorialPanel from '@unofficial-krds/svelte/tutorial-panel';
 import type { TutorialPanelProps } from '@unofficial-krds/svelte';
-const props: TutorialPanelProps = {
+let task = $state<string | null>('apply');
+let step = $state<string | null>(null);
+const props = {
   "tasks": [
     {
       "id": "apply",
@@ -22,13 +24,11 @@ const props: TutorialPanelProps = {
       ]
     }
   ],
-  "activeTaskId": "apply",
-  "activeStepId": null,
   "defaultRunning": false,
   "defaultOpen": true,
   "defaultActivePanel": "tutorial",
   "startActionId": "tutorial-start",
   "fallbackFocusId": "tutorial-fallback"
-};
+} satisfies Partial<TutorialPanelProps>;
 </script>
-<section data-example="tutorial-panel"><TutorialPanel {...props}/></section>
+<section data-example="tutorial-panel"><TutorialPanel {...props} activeTaskId={task} activeStepId={step} onTaskChange={({id})=>{task=id;step=null;}} onStepChange={({id})=>{step=id;}}/></section>

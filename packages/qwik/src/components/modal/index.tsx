@@ -1,25 +1,22 @@
 import { useKrdsEnvironment } from '../../providers';
 import { $, component$, noSerialize, Slot, useComputed$, useContext, useId, useOnDocument, useSignal, useVisibleTask$, type JSXChildren, type NoSerialize, type QRL } from '@builder.io/qwik';
-import type { ControlledOpen } from '@unofficial-krds/contracts';
+import type { ControlledOpen, ModalExit } from '@unofficial-krds/contracts';
 import type { NativeContract } from '../../internal/catalog';
 import { attrs, controlMode, type Locale } from '../../internal/behavior';
 import { captureModalPointer, clearModalPointer } from '../../internal/event-props';
 import { startModal } from '../../internal/modal-service';
 import { ModalComposition, type ModalComposed } from '../../internal/modal-composition';
-export type ModalProps = NativeContract<ControlledOpen> & {
+export type ModalProps = NativeContract<ControlledOpen> & ModalExit<JSXChildren, JSXChildren> & {
     id?: string;
     title: JSXChildren;
     titleId?: string;
     description?: JSXChildren;
     descriptionId?: string;
-    actions?: JSXChildren;
     closeOnOutsideClick?: boolean;
-    showCloseButton?: boolean;
     initialFocusId?: string;
     returnFocusId?: string;
     closeLabel?: string;
     locale?: Locale;
-    children?: JSXChildren;
 };
 export const Modal = component$<ModalProps>((props) => {
     const environment = useKrdsEnvironment();

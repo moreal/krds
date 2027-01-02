@@ -36,10 +36,10 @@ title: 'Radio button'
 | `value` | `string \| null` | — | 선택된 값을 직접 제어합니다. `null`은 아무것도 선택하지 않은 상태입니다. `onValueChange`에서 받은 값으로 갱신해야 선택이 바뀝니다. |
 | `defaultValue` | `string \| null` | `null` | 직접 제어하지 않을 때 처음 선택 값입니다. |
 | `onValueChange` | `(detail: ValueChangeDetails<string \| null>) => void` | — | 사용자가 다른 선택지를 고르면 `{value}`를 받아 불립니다. 이미 선택된 항목을 다시 누르거나 `value`를 바깥에서 바꿀 때는 불리지 않습니다. |
+| `disabled` | `boolean` | `false` | `true`이면 그룹 전체를 조작할 수 없고 폼 제출 값에서도 빠집니다. |
 | `id` | `string` | — | 그룹 전체를 감싸는 `fieldset`의 `id`입니다. |
 | `name` | `string` | — | 폼을 제출할 때 쓰는 이름입니다. 그룹 안의 모든 라디오 버튼이 같은 이름을 씁니다. 주지 않으면 자동으로 만든 이름을 씁니다. |
 | `label` **필수** | `string` | — | 그룹 레이블입니다. 무엇을 고르는지 알려 주며 `legend`로 표시합니다. |
-| `disabled` | `boolean` | `false` | `true`이면 그룹 전체를 조작할 수 없고 폼 제출 값에서도 빠집니다. |
 | `required` | `boolean` | `false` | 필수 항목으로 만듭니다. 아무것도 고르지 않으면 폼이 제출되지 않습니다. |
 | `invalid` | `boolean` | `false` | 그룹을 오류 상태로 표시합니다. 오류 내용은 `errorId`가 가리키는 문구로 알려 줍니다. |
 | `helpId` | `string` | — | 도움말 문구 요소의 `id`입니다. 그룹의 설명으로 연결합니다. |
@@ -51,6 +51,16 @@ title: 'Radio button'
 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
 
 ```ts
+export type ControlledValue<T> = {
+    value?: T;
+    defaultValue?: never;
+    onValueChange: (detail: ValueChangeDetails<T>) => void;
+} | {
+    value?: never;
+    defaultValue?: T;
+    onValueChange?: (detail: ValueChangeDetails<T>) => void;
+};
+
 export interface ValueChangeDetails<T> {
     value: T;
 }

@@ -55,7 +55,7 @@ export const consentContent: readonly { id: 'requiredChoice' | 'optionalChoice';
     paragraphs: ['완료 화면에서 추가 연습 안내를 표시합니다.', '동의하지 않아도 예제를 완료할 수 있습니다. 연락처 수집이나 메시지 발송은 없습니다.'] },
 ]);
 
-export interface LayoutNavigationItem { id: string; label: string; href?: string; children?: readonly LayoutNavigationItem[] }
+export interface LayoutNavigationItem { id: string; label: string; children: readonly { id: string; label: string; href: string }[] }
 export const layoutNavigation: readonly LayoutNavigationItem[] = Object.freeze([
   { id: 'examples', label: '예제 둘러보기', children: [
     { id: 'overview', label: '예제 소개', href: '?section=overview' },

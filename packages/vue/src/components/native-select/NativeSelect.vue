@@ -6,9 +6,9 @@ import { computed, nextTick, onMounted, onUnmounted, ref, useAttrs, useSlots, us
 import type { SelectOption } from '../types';
 defineOptions({ inheritAttrs: false });
 const p = withDefaults(defineProps<(
-    | { value?: string; modelValue?: never; defaultValue?: never; }
-    | { value?: never; modelValue?: string; defaultValue?: never; }
-    | { value?: never; modelValue?: never; defaultValue?: string; }
+    | { value?: string; modelValue?: never; defaultValue?: never; onValueChange: (detail: { value: string }) => void; }
+    | { value?: never; modelValue?: string; defaultValue?: never; onValueChange?: (detail: { value: string }) => void; }
+    | { value?: never; modelValue?: never; defaultValue?: string; onValueChange?: (detail: { value: string }) => void; }
 ) & {
     options: SelectOption[];
     id?: string;

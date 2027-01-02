@@ -14,9 +14,6 @@ const ListItem = component$<{
 }>(p => <><Preview item={p.item}/><div {...owned('structured-list', 'content')}><h3>{heading(p.item, p.highlightTerms)}</h3><dl {...owned('structured-list', 'metadata')}>{p.item.metadata.map(m => <div key={m.label}><dt>{m.label}</dt><dd>{m.value == null ? '-' : marked(m.value, p.highlightTerms)}</dd></div>)}</dl><div {...owned('structured-list', 'tags')}>{p.item.tags?.map(tag => <span key={tag}>{tag}</span>)}</div></div>{p.selection && <Selection item={p.item} selection={p.selection}/>}{p.actions && <div {...owned('structured-list', 'actions')}>{p.actions}</div>}</>);
 export type StructuredListProps = NativeContract<StructuredListContract & {
     title?: string;
-    onToolbarAction?: (detail: {
-        id: string;
-    }) => void;
 }> & { itemActionsById?: Readonly<Record<string, JSXChildren>>; pagination?: JSXChildren; };
 const Rows = component$<StructuredListProps>(p => {
     const caption = p.title ?? '목록', labels = metadataLabels(p.items), hasTags = p.items.some(item => item.tags?.length);

@@ -142,7 +142,7 @@ export function CatalogExample({ componentId, initialState, host: initialHost = 
         case 'pagination': {
             const shown=data.loadMore?.shown??0;const initialShown=initialState.loadMore?.shown??0;
             content=<>{data.loadMore&&<ul aria-label="검색 결과">{Array.from({length:shown},(_,index)=><li key={index} id={appended&&index===initialShown?'first-added-result':undefined} data-krds-host={appended&&index===initialShown?'first-added-result':undefined} tabIndex={appended&&index===initialShown?-1:undefined}><a href={`/local/result/${index+1}`}>결과 {index+1}</a></li>)}</ul>}
-            <K.Pagination {...data as K.PaginationProps} hrefForPage={page=>(data.hrefTemplate??'/local/results?page={page}').replace('{page}',String(page))} onPageChange={d=>change('pageChange','page',d)} loadMore={data.loadMore?{...data.loadMore,firstNewItemId:appended?'first-added-result':undefined,onLoadMore:()=>{
+            <K.Pagination {...data as any} hrefForPage={page=>(data.hrefTemplate??'/local/results?page={page}').replace('{page}',String(page))} onPageChange={d=>change('pageChange','page',d)} loadMore={data.loadMore?{...data.loadMore,firstNewItemId:appended?'first-added-result':undefined,onLoadMore:()=>{
                 record('loadMore',{});commit({loadMore:{...data.loadMore,pending:true}});
                 loadTimer.current=setTimeout(()=>{loadTimer.current=undefined;if(liveHost.current.mounted===false||liveHost.current.routeChange)return;
                     if(liveHost.current.loadMoreSucceeds===false){commit({loadMore:{...data.loadMore,pending:false}});return;}
@@ -175,8 +175,8 @@ export function CatalogExample({ componentId, initialState, host: initialHost = 
             content = <K.Carousel {...data as K.CarouselProps} index={data.index ?? data.defaultIndex ?? 0} defaultIndex={undefined} playing={data.playing ?? data.defaultPlaying ?? data.autoplay ?? false} defaultPlaying={undefined} onIndexChange={d => change('indexChange', 'index', d)} onPlayingChange={d => change('playingChange', 'playing', d)}/>;
             break;
         case 'table':
-            content = <K.Table {...data as K.TableProps} layout={host.layout} onSortChange={data.columns.some((c: Data) => c.sortable) ? d => { record('sortChange', d); if (host.acceptChanges !== false)
-                commit({ sort: d, rows: [...data.rows].reverse() }); } : undefined}/>;
+            content = <K.Table {...data as K.TableProps} onSortChange={d => { record('sortChange', d); if (host.acceptChanges !== false)
+                commit({ sort: d, rows: [...data.rows].reverse() }); }}/>;
             break;
         case 'text-list':
             content = <K.TextList {...data as K.TextListProps}/>;
@@ -236,7 +236,7 @@ export function CatalogExample({ componentId, initialState, host: initialHost = 
                 pendingStop.current=true;commit({running:false,open:false,panelOpen:host.acceptPanelExposure===false?panelOpen:host.acceptOpenTrue!==false,activePanel:host.acceptTutorialTab===false?active:'tutorial'});
             };
             content=<>{!targetInPanel&&targetFields}{fallback}{!host.linkedTutorial&&!running&&!panelOpen&&<button id={data.startActionId} type="button" onClick={()=>{record('openChange',{open:true});commit({open:true,running:true});}}>따라하기 시작</button>}
-              {host.linkedTutorial&&<K.TutorialPanel helpContent={targetInPanel?targetFields:undefined} tasks={[{id:'coach-task',title:'예제 신청',steps:data.steps}]} activeTaskId="coach-task" activeStepId={data.stepId??data.defaultStepId??data.steps[0].id} running={running} open={panelOpen} activePanel={active} delegateRestoration startActionVisible={host.startActionPresent!==false} startActionId={data.startActionId} fallbackFocusId={data.fallbackFocusId} onOpenChange={d=>{record('panelOpenChange',d);commit({panelOpen:d.open});}} onActivePanelChange={d=>change('activePanelChange','activePanel',d)} onStop={stopCoach} onStart={d=>{record('start',d);commit({running:true,open:true,stepId:d.stepId});}}/>}
+              {host.linkedTutorial&&<K.TutorialPanel helpContent={targetInPanel?targetFields:undefined} tasks={[{id:'coach-task',title:'예제 신청',steps:data.steps}]} activeTaskId="coach-task" activeStepId={data.stepId??data.defaultStepId??data.steps[0].id} running={running} open={panelOpen} activePanel={active} delegateRestoration startActionVisible={host.startActionPresent!==false} startActionId={data.startActionId} fallbackFocusId={data.fallbackFocusId} onOpenChange={d=>{record('panelOpenChange',d);commit({panelOpen:d.open});}} onActivePanelChange={d=>change('activePanelChange','activePanel',d)} onTaskChange={d=>record('taskChange',d)} onStepChange={d=>change('stepChange','stepId',d)} onStop={stopCoach} onStart={d=>{record('start',d);commit({running:true,open:true,stepId:d.stepId});}}/>}
               <K.CoachMark {...data as any} open={running} defaultOpen={undefined} stepId={data.stepId??data.defaultStepId??data.steps[0].id} defaultStepId={undefined} onStepChange={d=>change('stepChange','stepId',d)} onOpenChange={d=>{record('openChange',d);if(host.acceptChanges!==false&&(d.open||host.acceptStop!==false))commit({open:d.open,...(!host.linkedTutorial?{running:d.open}:{})});}} onStop={host.linkedTutorial?stopCoach:undefined} onTargetAction={detail=>host.targetActionVerified===true&&(detail.targetId==='save-application'?result==='신청 저장 완료':result.trim().length>0)}/></>;
             break;
         }
@@ -254,7 +254,7 @@ export function CatalogExample({ componentId, initialState, host: initialHost = 
             content = !onEvent && host.samples?.length ? body(<><K.TextInput {...data as K.TextInputProps}/>{host.samples.map((sample:Data,index:number)=><K.TextInput key={index} {...data as K.TextInputProps} {...sample} label={`${data.label} ${sample.disabled?'사용 불가':'읽기 전용'}`}/>)}</>) : body(<K.TextInput {...data as K.TextInputProps} error={data.invalid || data.status === 'error' ? host.errorText : undefined} onValueChange={d => change('valueChange', 'value', d)} iconAction={data.iconAction ? { ...data.iconAction, onAction: () => record('iconAction', {}) } : undefined}/>);
             break;
         case 'file-upload':
-            content = <form onSubmit={e => { e.preventDefault(); const formData = new FormData(e.currentTarget); setResult([...formData.getAll(data.name)].map(file => typeof file === 'string' ? file : `${file.name} (${file.size} bytes)`).join(', ')); setFiles(files.map(record => ({ ...record, status: 'success', progress: 100 }))); }} onReset={e => { if(e.defaultPrevented)return;if (host.cancelReset)
+            content = <form onSubmit={e => { e.preventDefault(); const formData = new FormData(e.currentTarget); setResult([...formData.getAll(data.name)].map(file => typeof file === 'string' ? file : `${file.name} (${file.size} bytes)`).join(', ')); setFiles(files.map(({ progress: _, error: __, ...record }) => ({ ...record, status: 'success' as const }))); }} onReset={e => { if(e.defaultPrevented)return;if (host.cancelReset)
                 e.preventDefault();
             else if (host.hostResetClears)
                 setFiles([]); }} ref={node => { if (!node)
@@ -298,7 +298,7 @@ export function CatalogExample({ componentId, initialState, host: initialHost = 
                 commit({ message: null }); }}/></>;
             break;
         case 'tab-bar':
-            content = <><K.TabBar {...data as K.TabBarProps} menuAction={host.menuAction || data.menuAction ? { label: '전체메뉴', onRequest: () => commit({ menuOpen: true }) } : undefined}/><K.Modal open={!!data.menuOpen} title="전체메뉴" onOpenChange={d => commit({ menuOpen: d.open })}>로컬 전체메뉴</K.Modal><div style={{ height: host.pageHeight ?? 1000 }}/><button type="button" data-krds-host="last-content-action">마지막 작업</button></>;
+            content = <><K.TabBar {...data as any} menuAction={host.menuAction || data.menuAction ? { label: '전체메뉴', onRequest: () => commit({ menuOpen: true }) } : undefined}/><K.Modal open={!!data.menuOpen} title="전체메뉴" onOpenChange={d => commit({ menuOpen: d.open })}>로컬 전체메뉴</K.Modal><div style={{ height: host.pageHeight ?? 1000 }}/><button type="button" data-krds-host="last-content-action">마지막 작업</button></>;
             break;
         default: content = <p role="note">Component not implemented: {componentId}</p>;
     }

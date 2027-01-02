@@ -4,8 +4,8 @@ import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, calenda
 import { computed, nextTick, onMounted, onUnmounted, ref, useId, watch } from 'vue';
 import { useKrds } from '../context';
 import { bounds, calendarWords, copy, dictionary, empty, ends, equal, interpolate, validate } from '../date-model';
-import type { CalendarTranslations, DateSelectionProps, DateValue } from '../types';
-const p = withDefaults(defineProps<DateSelectionProps & {
+import type { CalendarTranslations, CalendarSelectionProps, DateValue } from '../types';
+const p = withDefaults(defineProps<CalendarSelectionProps & {
     min?: string;
     max?: string;
     disabled?: boolean;

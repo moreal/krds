@@ -1,14 +1,18 @@
-import type { DateRangeValue, SelectOption, ValueChangeDetails, OpenChangeDetails } from '@unofficial-krds/contracts';
+import type { DateRangeValue, MonthNames, SelectOption, ValueChangeDetails, OpenChangeDetails, WeekdayNames } from '@unofficial-krds/contracts';
 export type { DateRangeValue, SelectOption, ValueChangeDetails, OpenChangeDetails };
 export type DateValue = string | null | DateRangeValue;
 export type DateMode = 'single' | 'range';
 export type DateSelectionProps =
-    | { mode?: 'single'; value?: string | null; modelValue?: never; defaultValue?: never; }
-    | { mode?: 'single'; value?: never; modelValue?: string | null; defaultValue?: never; }
-    | { mode?: 'single'; value?: never; modelValue?: never; defaultValue?: string | null; }
-    | { mode: 'range'; value?: DateRangeValue; modelValue?: never; defaultValue?: never; }
-    | { mode: 'range'; value?: never; modelValue?: DateRangeValue; defaultValue?: never; }
-    | { mode: 'range'; value?: never; modelValue?: never; defaultValue?: DateRangeValue; };
+    | { mode?: 'single'; value?: string | null; modelValue?: never; defaultValue?: never; onValueChange: (detail: ValueChangeDetails<DateValue>) => void; }
+    | { mode?: 'single'; value?: never; modelValue?: string | null; defaultValue?: never; onValueChange?: (detail: ValueChangeDetails<DateValue>) => void; }
+    | { mode?: 'single'; value?: never; modelValue?: never; defaultValue?: string | null; onValueChange?: (detail: ValueChangeDetails<DateValue>) => void; }
+    | { mode: 'range'; value?: DateRangeValue; modelValue?: never; defaultValue?: never; onValueChange: (detail: ValueChangeDetails<DateValue>) => void; }
+    | { mode: 'range'; value?: never; modelValue?: DateRangeValue; defaultValue?: never; onValueChange?: (detail: ValueChangeDetails<DateValue>) => void; }
+    | { mode: 'range'; value?: never; modelValue?: never; defaultValue?: DateRangeValue; onValueChange?: (detail: ValueChangeDetails<DateValue>) => void; };
+export type CalendarSelectionProps =
+    | DateSelectionProps
+    | { mode?: 'single'; value: string | null; modelValue?: never; defaultValue?: never; onValueChange?: (detail: ValueChangeDetails<DateValue>) => void; onConfirm: (detail: ValueChangeDetails<DateValue>) => void; }
+    | { mode: 'range'; value: DateRangeValue; modelValue?: never; defaultValue?: never; onValueChange?: (detail: ValueChangeDetails<DateValue>) => void; onConfirm: (detail: ValueChangeDetails<DateValue>) => void; };
 export interface TabItem {
     value: string;
     label: string;
@@ -46,7 +50,7 @@ export interface CalendarTranslations {
     monthLabel: string;
     startLabel: string;
     endLabel: string;
-    weekdays: string[];
-    weekdayLabels: string[];
-    months: string[];
+    weekdays: WeekdayNames;
+    weekdayLabels: WeekdayNames;
+    months: MonthNames;
 }

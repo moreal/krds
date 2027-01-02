@@ -46,7 +46,7 @@ useNativeReset(control, state.reset, sync);
 <template>
 <div data-krds-component="range-slider" data-krds-part="root" :data-krds-state="disabled?'disabled':''">
 <label :for="id" data-krds-component="range-slider" data-krds-part="label" data-krds-state="">{{label}}</label>
-<input ref="control" data-krds-component="range-slider" data-krds-part="control" data-krds-state="" type="range" :id="id" :name="name" :form="form" :min="min" :max="max" :step="step" :value="state.value.value" :disabled="disabled" :aria-valuetext="valueText?.(state.value.value)" @input="input"/>
+<input ref="control" data-krds-component="range-slider" data-krds-part="control" data-krds-state="" type="range" :id="id" :name="name" :form="form" :min="min" :max="max" :step="step" :value="state.value.value" :disabled="disabled" :aria-invalid="invalid||undefined" :aria-describedby="[helpId,invalid?errorId:undefined].filter(Boolean).join(' ')||undefined" :aria-valuetext="valueText?.(state.value.value)" @input="input"/>
 <output :for="id" data-krds-component="range-slider" data-krds-part="output" data-krds-state="">{{valueText?valueText(state.value.value):state.value.value}}</output>
 <span data-krds-component="range-slider" data-krds-part="minimum" data-krds-state="">{{min}}</span>
 <span data-krds-component="range-slider" data-krds-part="maximum" data-krds-state="">{{max}}</span>

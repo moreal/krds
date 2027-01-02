@@ -28,11 +28,10 @@ title: 'Quantity toggle'
 | `value` | `number` | — | 현재 수량을 직접 제어합니다. `onValueChange`에서 받은 값으로 갱신해야 합니다. |
 | `defaultValue` | `number` | `min` 값 | 직접 제어하지 않을 때 처음 수량입니다. |
 | `onValueChange` | `(detail: ValueChangeDetails<number>) => void` | — | 사용자가 감소·증가 버튼으로 수량을 바꾸면 `{value}`를 받아 불립니다. 최솟값이나 최댓값에서 더 누를 때는 불리지 않습니다. |
+| `disabled` | `boolean` | `false` | `true`이면 두 버튼 모두 조작할 수 없고 폼 제출 값에서도 빠집니다. |
 | `id` | `string` | — | 컨트롤에 붙일 `id`입니다. 바깥의 레이블이나 설명에서 이 컨트롤을 가리킬 때 씁니다. |
 | `name` | `string` | — | 폼을 제출할 때 쓰는 이름입니다. 주면 현재 수량이 이 이름으로 제출됩니다. |
 | `label` **필수** | `string` | — | 어떤 수량인지 알려 주는 레이블입니다. 감소·증가 버튼의 이름에도 쓰입니다. |
-| `disabled` | `boolean` | `false` | `true`이면 두 버튼 모두 조작할 수 없고 폼 제출 값에서도 빠집니다. |
-| `required` | `boolean` | `false` | 반드시 값을 골라야 하는 항목임을 나타냅니다. |
 | `invalid` | `boolean` | `false` | 입력값에 오류가 있는 상태로 표시합니다. 오류 내용은 `errorId`가 가리키는 문구로 알려 줍니다. |
 | `helpId` | `string` | — | 도움말 문구 요소의 `id`입니다. 화면 낭독기가 컨트롤과 함께 읽도록 설명으로 연결합니다. |
 | `errorId` | `string` | — | 오류 문구 요소의 `id`입니다. `invalid`일 때 설명으로 연결합니다. |
@@ -44,8 +43,29 @@ title: 'Quantity toggle'
 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 
 ```ts
+export type ControlledValue<T> = {
+    value?: T;
+    defaultValue?: never;
+    onValueChange: (detail: ValueChangeDetails<T>) => void;
+} | {
+    value?: never;
+    defaultValue?: T;
+    onValueChange?: (detail: ValueChangeDetails<T>) => void;
+};
+
 export interface ValueChangeDetails<T> {
     value: T;
+}
+
+export interface FieldContract {
+    id?: string;
+    name?: string;
+    label: string;
+    disabled?: boolean;
+    required?: boolean;
+    invalid?: boolean;
+    helpId?: string;
+    errorId?: string;
 }
 ```
 

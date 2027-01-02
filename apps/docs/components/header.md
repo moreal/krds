@@ -66,13 +66,17 @@ export interface LogoData {
     alt: string;
 }
 
-export interface NavigationItem {
+export type NavigationItem = {
     id: string;
     label: string;
-    href?: string;
     description?: string;
+} & ({
+    href: string;
     children?: readonly NavigationItem[];
-}
+} | {
+    href?: never;
+    children: readonly NavigationItem[];
+});
 ```
 
 ## 스타일링 {#styling}

@@ -25,7 +25,7 @@ test('B passive SideNavigation context collapse preserves unrelated outside focu
 
 for (const clearPrevious of [false, true]) test(`C successive accepted appends resolve actual new target IDs; clearPrevious=${clearPrevious}`, async () => {
   const [shown, setShown] = createSignal(1), [pending, setPending] = createSignal(false), [firstId, setFirstId] = createSignal<string>();
-  const host = mount(() => <><K.Pagination variant="load-more" pageCount={4} hrefForPage={n => `#${n}`} loadMore={{ shown: shown(), total: 4, pending: pending(), firstNewItemId: firstId(), onLoadMore: () => { setPending(true); if (clearPrevious) setFirstId(undefined); } }}/><article id="new-one">First append</article><article id="new-two">Second append</article></>);
+  const host = mount(() => <><K.Pagination variant="load-more" loadMore={{ shown: shown(), total: 4, pending: pending(), firstNewItemId: firstId(), onLoadMore: () => { setPending(true); if (clearPrevious) setFirstId(undefined); } }}/><article id="new-one">First append</article><article id="new-two">Second append</article></>);
   const load = host.querySelector<HTMLButtonElement>('[data-krds-part="load-more"]')!;
   load.click(); setFirstId('new-one'); setShown(2); setPending(false); await flush(); expect(document.activeElement?.id).toBe('new-one');
   load.focus(); load.click(); setFirstId('new-two'); setShown(3); setPending(false); await flush(); expect(document.activeElement?.id).toBe('new-two');
@@ -33,7 +33,7 @@ for (const clearPrevious of [false, true]) test(`C successive accepted appends r
 
 test('C actual dataset replacement cancels an accepted append focus ticket', async () => {
   const [total, setTotal] = createSignal(4), [shown, setShown] = createSignal(1), [pending, setPending] = createSignal(false);
-  const host = mount(() => <><K.Pagination variant="load-more" pageCount={4} hrefForPage={n => `#${n}`} loadMore={{ shown: shown(), total: total(), pending: pending(), firstNewItemId: 'replacement-result', onLoadMore: () => setPending(true) }}/><input id="replacement-outside" aria-label="Outside"/><article id="replacement-result">Different dataset</article></>);
+  const host = mount(() => <><K.Pagination variant="load-more" loadMore={{ shown: shown(), total: total(), pending: pending(), firstNewItemId: 'replacement-result', onLoadMore: () => setPending(true) }}/><input id="replacement-outside" aria-label="Outside"/><article id="replacement-result">Different dataset</article></>);
   host.querySelector<HTMLButtonElement>('[data-krds-part="load-more"]')!.click(); host.querySelector<HTMLInputElement>('input')!.focus(); setTotal(99); setShown(3); setPending(false); await flush();
   expect(document.activeElement?.id).toBe('replacement-outside');
 });

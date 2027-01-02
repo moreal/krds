@@ -6,11 +6,11 @@ const p = defineProps<AccordionContract>();
 const emit = defineEmits<{
     openChange: [
         detail: {
-            ids: readonly string[];
+            ids: readonly [] | readonly [string];
         }
     ];
 }>();
-const state = useOwned(() => p.openIds, () => p.defaultOpenIds, [] as readonly string[], ids => emit('openChange', { ids }));
+const state = useOwned(() => p.openIds, () => p.defaultOpenIds, [] as readonly string[], ids => emit('openChange', { ids: ids as readonly [string] }));
 const id = useId();
 const root = ref<HTMLElement>();
 uniqueIds(p.items);

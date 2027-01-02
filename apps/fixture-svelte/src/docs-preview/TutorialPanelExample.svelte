@@ -5,6 +5,7 @@
     one: { id: 'applicant-name', label: '신청인 이름' },
     two: { id: 'save-application', label: '신청 저장' },
   };
+  let task = $state<string | null>('apply');
   let step = $state<string | null>(null);
   function move(id: string | null) {
     step = id;
@@ -51,14 +52,21 @@
       ],
     },
   ]}
-  activeTaskId="apply"
+  activeTaskId={task}
   activeStepId={step}
   running={step !== null}
   defaultOpen
   defaultActivePanel="tutorial"
   startActionId="tutorial-start"
   fallbackFocusId="tutorial-fallback"
-  onStart={({ stepId }) => move(stepId)}
+  onStart={({ taskId, stepId }) => {
+    task = taskId;
+    move(stepId);
+  }}
+  onTaskChange={({ id }) => {
+    task = id;
+    step = null;
+  }}
   onStepChange={({ id }) => move(id)}
   onStop={() => (step = null)}
 />

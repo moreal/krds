@@ -10,6 +10,7 @@ export class TextInput extends CatalogControl<string> {
  @Input({transform:booleanAttribute}) readOnly=false; @Input() maxLength:number|undefined; @Input() minLength:number|undefined; @Input() pattern:string|undefined; @Input() type:C.TextInputContract['type']='text'; @Input() autocomplete=''; @Input() inputMode=''; @Input() status:C.TextInputContract['status']='default'; @Input() size:C.Size='medium'; @Input() iconAction:C.TextInputContract['iconAction'];
  @ViewChild('control') control?:ElementRef<HTMLInputElement|HTMLTextAreaElement>;
  readonly draft=signal<string|null>(null);private compositionPair:string|null=null;
+ override showsError():boolean{return this.invalid||this.status==='error';}
  override state():string{return [super.state(),this.status==='success'?'success':this.status==='error'?'invalid error':''].filter(Boolean).join(' ');}
  display():string{return this.draft()??this.current();}
  begin():void{this.compositionPair=null;this.composing=true;this.draft.set(this.control?.nativeElement.value??this.current());}

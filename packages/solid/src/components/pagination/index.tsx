@@ -26,21 +26,23 @@ export function Pagination(props: PaginationProps) {
       queueMicrotask(()=>{if(disposed||appendRequest()!==ticket)return;focusAppend();if(appendRequest()===ticket&&props.loadMore?.firstNewItemId&&!appendObserver){appendObserver=new MutationObserver(focusAppend);appendObserver.observe(root.ownerDocument.body,{childList:true,subtree:true});}});
     }else if(ticket.sawPending)cancelAppend();
   });
-  const invalid = () => !/^\d+$/.test(draft()) || !Number.isSafeInteger(Number(draft())) || Number(draft()) < 1 || Number(draft()) > props.pageCount;
+  const pageCount = () => props.pageCount ?? 1;
+  const href = (number: number) => props.hrefForPage?.(number);
+  const invalid = () => !/^\d+$/.test(draft()) || !Number.isSafeInteger(Number(draft())) || Number(draft()) < 1 || Number(draft()) > pageCount();
   createEffect(page.read, value => { setDraft(String(value)); setSubmitted(false); });
   resetField(() => root, () => { setDraft(String(page.read())); setSubmitted(false); });
   const go = () => settleThenNotify(() => setSubmitted(true), () => { if (!invalid()) page.request(Number(draft())); });
   const request = (number: number, event: MouseEvent) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-    if (number < 1 || number > props.pageCount || number === page.read()) { event.preventDefault(); return; }
+    if (number < 1 || number > pageCount() || number === page.read()) { event.preventDefault(); return; }
     if (props.onPageChange) { event.preventDefault(); page.request(number); }
   };
-  const numbers = createMemo(() => pageWindow(props.pageCount, page.read(), narrow()));
+  const numbers = createMemo(() => pageWindow(pageCount(), page.read(), narrow()));
   return <nav ref={root} {...owned('pagination')} data-krds-variant={props.variant ?? 'number-links'} aria-label={props.variant==='load-more'?'결과 더 보기':'페이지 이동'}>
     <Show when={props.variant === 'load-more'} fallback={<>
-      <Show when={page.read() > 1} fallback={<a {...owned('pagination', 'previous', 'disabled')} role="link" aria-disabled="true">이전</a>}><a {...owned('pagination', 'previous')} href={props.hrefForPage(page.read() - 1)} rel="prev" onClick={event => request(page.read() - 1, event)}>이전</a></Show>
-      <ol {...owned('pagination', 'list')}><For each={numbers()}>{number => <li {...owned('pagination','item')}><Show when={typeof number === 'number'} fallback={<span {...owned('pagination','ellipsis')}>…</span>}><a {...owned('pagination', 'link', number === page.read() ? 'current' : '')} href={number === page.read() ? undefined : props.hrefForPage(number as number)} aria-current={number === page.read() ? 'page' : undefined} aria-label={number === page.read() ? undefined : number === props.pageCount ? `마지막 페이지, ${number}` : `페이지 ${number}`} tabindex={number === page.read() ? -1 : undefined} onClick={event => request(number as number, event)}>{number}</a></Show></li>}</For></ol>
-      <Show when={page.read() < props.pageCount} fallback={<a {...owned('pagination', 'next', 'disabled')} role="link" aria-disabled="true">다음</a>}><a {...owned('pagination', 'next')} href={props.hrefForPage(page.read() + 1)} rel="next" onClick={event => request(page.read() + 1, event)}>다음</a></Show>
+      <Show when={page.read() > 1} fallback={<a {...owned('pagination', 'previous', 'disabled')} role="link" aria-disabled="true">이전</a>}><a {...owned('pagination', 'previous')} href={href(page.read() - 1)} rel="prev" onClick={event => request(page.read() - 1, event)}>이전</a></Show>
+      <ol {...owned('pagination', 'list')}><For each={numbers()}>{number => <li {...owned('pagination','item')}><Show when={typeof number === 'number'} fallback={<span {...owned('pagination','ellipsis')}>…</span>}><a {...owned('pagination', 'link', number === page.read() ? 'current' : '')} href={number === page.read() ? undefined : href(number as number)} aria-current={number === page.read() ? 'page' : undefined} aria-label={number === page.read() ? undefined : number === props.pageCount ? `마지막 페이지, ${number}` : `페이지 ${number}`} tabindex={number === page.read() ? -1 : undefined} onClick={event => request(number as number, event)}>{number}</a></Show></li>}</For></ol>
+      <Show when={page.read() < pageCount()} fallback={<a {...owned('pagination', 'next', 'disabled')} role="link" aria-disabled="true">다음</a>}><a {...owned('pagination', 'next')} href={href(page.read() + 1)} rel="next" onClick={event => request(page.read() + 1, event)}>다음</a></Show>
       <Show when={props.variant === 'direct-page'}>
         <label for={`${uid}-input`}>페이지</label><input id={`${uid}-input`} {...owned('pagination', 'input', submitted() && invalid() ? 'invalid' : '')} inputmode="numeric" type="text" value={draft()} aria-invalid={submitted() && invalid() ? 'true' : undefined} aria-describedby={submitted() && invalid() ? `${uid}-error` : undefined} onInput={event => setDraft(event.currentTarget.value)} onKeyDown={event => { if (event.key !== 'Enter') return; const ignored = ignoredKey(event); event.preventDefault(); if (!ignored) go(); }}/>
         <span {...owned('pagination','total')}>/ {props.pageCount}</span><button type="button" {...owned('pagination', 'go')} onClick={go}>이동</button>

@@ -445,7 +445,6 @@ const InPageNavigationExampleProps = {
     { id: 'requirements', label: '신청 조건' },
   ],
   title: '이 페이지의 구성',
-  activeId: 'overview',
   narrowMode: 'inline',
 } satisfies InPageNavigationProps;
 
@@ -670,7 +669,7 @@ export function LinkExample() {
   return <Link {...LinkExampleProps} />;
 }
 
-const FABExampleProps = { label: '새 신청', icon: 'plus' } satisfies FABProps;
+const FABExampleProps = { label: '새 신청', icon: 'plus' } satisfies Partial<FABProps>;
 
 export function FABExample() {
   const [count, setCount] = useState(0);
@@ -859,7 +858,7 @@ const TutorialPanelExampleProps = {
   defaultActivePanel: 'tutorial',
   startActionId: 'tutorial-start',
   fallbackFocusId: 'tutorial-fallback',
-} satisfies TutorialPanelProps;
+} satisfies Partial<TutorialPanelProps>;
 
 const tutorialTargets: Record<string, { id: string; label: string }> = {
   one: { id: 'applicant-name', label: '신청인 이름' },
@@ -867,6 +866,7 @@ const tutorialTargets: Record<string, { id: string; label: string }> = {
 };
 
 export function TutorialPanelExample() {
+  const [task, setTask] = useState<string | null>('apply');
   const [step, setStep] = useState<string | null>(null);
   const move = (id: string | null) => {
     setStep(id);
@@ -897,8 +897,16 @@ export function TutorialPanelExample() {
       <TutorialPanel
         {...TutorialPanelExampleProps}
         running={step !== null}
+        activeTaskId={task}
         activeStepId={step}
-        onStart={({ stepId }) => move(stepId)}
+        onStart={({ taskId, stepId }) => {
+          setTask(taskId);
+          move(stepId);
+        }}
+        onTaskChange={({ id }) => {
+          setTask(id);
+          setStep(null);
+        }}
         onStepChange={({ id }) => move(id)}
         onStop={() => setStep(null)}
       />

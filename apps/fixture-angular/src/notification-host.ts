@@ -3,7 +3,7 @@ import {TabBar} from '@unofficial-krds/angular';
 
 @Component({selector:'krds-notification-host',standalone:true,imports:[TabBar],changeDetection:ChangeDetectionStrategy.OnPush,styles:':host{display:block;min-inline-size:0}',template:`<div data-krds-host="notification-frame"><ng-content/><krds-tab-bar currentId="home" [items]="items"/></div>`})
 export class NotificationHost implements OnDestroy{
- readonly items=[{id:'home',label:'홈',href:'/local/home',icon:'⌂'},{id:'apply',label:'신청',href:'/local/apply',icon:'▣'},{id:'support',label:'지원',href:'/local/support',icon:'?'}];
+ readonly items=[{id:'home',label:'홈',href:'/local/home',icon:'⌂'},{id:'apply',label:'신청',href:'/local/apply',icon:'▣'},{id:'support',label:'지원',href:'/local/support',icon:'?'}] as const;
  private readonly element=inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
  private readonly view=this.element.ownerDocument.defaultView;
  private bar:HTMLElement|null=null;private observer:ResizeObserver|undefined;private destroyed=false;

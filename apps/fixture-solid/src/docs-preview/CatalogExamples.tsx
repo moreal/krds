@@ -114,7 +114,7 @@ const DisclosureProps = {
   contentId: 'application-help',
   defaultOpen: false,
 } satisfies K.DisclosureProps;
-const FABProps = { label: '새 신청', icon: 'plus' } satisfies K.FABProps;
+const FABProps = { label: '새 신청', icon: 'plus' } satisfies Partial<K.FABProps>;
 const FaviconProps = {
   light: {
     href: '/krds/previews/solid/local-assets/specimen-icon-light.svg',
@@ -803,6 +803,7 @@ const tutorialTargets: Record<string, { id: string; label: string }> = {
   two: { id: 'save-application', label: '신청 저장' },
 };
 export function TutorialPanelExample() {
+  const [task, setTask] = createSignal<string | null>('apply');
   const [step, setStep] = createSignal<string | null>(null);
   const move = (id: string | null) => {
     setStep(id);
@@ -836,8 +837,16 @@ export function TutorialPanelExample() {
       <K.TutorialPanel
         {...TutorialPanelProps}
         running={step() !== null}
+        activeTaskId={task()}
         activeStepId={step()}
-        onStart={({ stepId }) => move(stepId)}
+        onStart={({ taskId, stepId }) => {
+          setTask(taskId);
+          move(stepId);
+        }}
+        onTaskChange={({ id }) => {
+          setTask(id);
+          setStep(null);
+        }}
         onStepChange={({ id }) => move(id)}
         onStop={() => setStep(null)}
       />

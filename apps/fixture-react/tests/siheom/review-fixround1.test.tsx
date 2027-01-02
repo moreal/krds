@@ -22,8 +22,8 @@ test('F1 a public Modal inside a native sheet owns the one topmost isolation sta
 });
 
 test('F1 removing an older layer retains isolation and scroll lock for the newer sheet',async()=>{
- const view=render(<><K.BottomSheet key="a" open title="첫 시트"/><K.BottomSheet key="b" open title="둘째 시트"/></>);
- view.rerender(<K.BottomSheet key="b" open title="둘째 시트"/>);
+ const view=render(<><K.BottomSheet key="a" open onOpenChange={()=>{}} title="첫 시트"/><K.BottomSheet key="b" open onOpenChange={()=>{}} title="둘째 시트"/></>);
+ view.rerender(<K.BottomSheet key="b" open onOpenChange={()=>{}} title="둘째 시트"/>);
  const top=screen.getByRole('dialog',{name:'둘째 시트'});expect(top.closest('[inert]')).toBeNull();expect(document.body.style.overflow).toBe('hidden');expect(view.container.inert).toBe(true);
 });
 
@@ -53,9 +53,9 @@ test('F5 inconsistent final step is rejected before QuantityToggle or RangeSlide
 });
 
 test('F11 replacing or disabling the roving item retains a visible enabled sequential tag stop',()=>{
- const view=render(<K.Tag mode="toggle" items={[{id:'a',label:'가'},{id:'b',label:'나'}]}/>);
- view.rerender(<K.Tag mode="toggle" items={[{id:'b',label:'나'},{id:'c',label:'다'}]}/>);expect(screen.getByRole('button',{name:'나'})).toHaveAttribute('tabindex','0');
- view.rerender(<K.Tag mode="toggle" items={[{id:'b',label:'나',disabled:true},{id:'c',label:'다'}]}/>);expect(screen.getByRole('button',{name:'다'})).toHaveAttribute('tabindex','0');
+ const view=render(<K.Tag mode="toggle" onSelectionChange={()=>{}} items={[{id:'a',label:'가'},{id:'b',label:'나'}]}/>);
+ view.rerender(<K.Tag mode="toggle" onSelectionChange={()=>{}} items={[{id:'b',label:'나'},{id:'c',label:'다'}]}/>);expect(screen.getByRole('button',{name:'나'})).toHaveAttribute('tabindex','0');
+ view.rerender(<K.Tag mode="toggle" onSelectionChange={()=>{}} items={[{id:'b',label:'나',disabled:true},{id:'c',label:'다'}]}/>);expect(screen.getByRole('button',{name:'다'})).toHaveAttribute('tabindex','0');
 });
 
 const nestedMenu=[{id:'a',label:'상위 분류',children:[{id:'b',label:'하위 분류',children:[{id:'leaf',label:'세 번째 수준 목적지',href:'/local/deep'}]}]}];
@@ -66,7 +66,7 @@ test('F2 nested menu branches expand and collapse their own level while retainin
  await userEvent.click(child);expect(parent).toHaveAttribute('aria-expanded','true');expect(child).toHaveAttribute('aria-expanded','false');expect(request.mock.calls.map(call=>call[0].id)).toEqual(['b','a']);
 });
 test('F2 controlled deep expansion and recursive search retain the full ancestor path',()=>{
- render(<K.MainMenu items={nestedMenu} expandedId="b" query="세 번째 수준"/>);expect(screen.getByRole('button',{name:'상위 분류'})).toHaveAttribute('aria-expanded','true');expect(screen.getByRole('button',{name:'하위 분류'})).toHaveAttribute('aria-expanded','true');expect(screen.getByRole('link',{name:'세 번째 수준 목적지'})).toBeVisible();
+ render(<K.MainMenu items={nestedMenu} expandedId="b" onExpandedChange={()=>{}} query="세 번째 수준" onQueryChange={()=>{}}/>);expect(screen.getByRole('button',{name:'상위 분류'})).toHaveAttribute('aria-expanded','true');expect(screen.getByRole('button',{name:'하위 분류'})).toHaveAttribute('aria-expanded','true');expect(screen.getByRole('link',{name:'세 번째 수준 목적지'})).toBeVisible();
 });
 
 test('F3 native child trigger retains independent descriptions and executes touch primary action once',async()=>{
@@ -89,7 +89,7 @@ test('F6 direct page draft follows committed page and accepted reset without nav
  await userEvent.clear(screen.getByRole('textbox',{name:'페이지'}));await userEvent.type(screen.getByRole('textbox',{name:'페이지'}),'99');await userEvent.click(screen.getByRole('button',{name:'이동'}));expect(screen.getByRole('textbox',{name:'페이지'})).toHaveAttribute('aria-invalid','true');await userEvent.click(screen.getByRole('button',{name:'페이지 초기화'}));await waitFor(()=>expect(screen.getByRole('textbox',{name:'페이지'})).toHaveValue('2'));expect(screen.getByRole('textbox',{name:'페이지'})).not.toHaveAttribute('aria-invalid');expect(request).not.toHaveBeenCalled();
 });
 test('F7 failed load-more never focuses the previous insertion target',()=>{
- const props={pageCount:1,variant:'load-more' as const,hrefForPage:()=>'/local/results'};const make=(pending:boolean)=><><button>다른 작업</button><div id="previous-result">이전 추가 결과</div><K.Pagination {...props} loadMore={{shown:10,total:30,pending,firstNewItemId:'previous-result',onLoadMore:()=>{}}}/></>;
+ const props={variant:'load-more' as const};const make=(pending:boolean)=><><button>다른 작업</button><div id="previous-result">이전 추가 결과</div><K.Pagination {...props} loadMore={{shown:10,total:30,pending,firstNewItemId:'previous-result',onLoadMore:()=>{}}}/></>;
  const view=render(make(false));view.rerender(make(true));screen.getByRole('button',{name:'다른 작업'}).focus();view.rerender(make(false));expect(screen.getByRole('button',{name:'다른 작업'})).toHaveFocus();expect(document.getElementById('previous-result')).not.toHaveAttribute('tabindex');
 });
 
@@ -115,10 +115,10 @@ test('F12 passive section tracking binds a late mounted target and its same-ID r
 
 const tutorialTasks=[{id:'valid',title:'실제 작업',steps:[{id:'step',title:'실제 단계',instruction:'실제 안내',targetId:'real-target'}]}];
 test('F13 ordinary desktop Tutorial open enters the panel and accepted Close returns to its opener',async()=>{
- render(<K.TutorialPanel tasks={tutorialTasks} activeTaskId={null} activeStepId={null} defaultOpen={false} startActionId="tutorial-start"/>);const opener=screen.getByRole('button',{name:'도움말'});await userEvent.click(opener);const panel=screen.getByRole('complementary',{name:'따라하기'});await waitFor(()=>expect(panel).toHaveFocus());await userEvent.click(within(panel).getByRole('button',{name:'도움말 접어두기'}));await waitFor(()=>expect(opener).toHaveFocus());
+ render(<K.TutorialPanel tasks={tutorialTasks} activeTaskId={null} activeStepId={null} defaultOpen={false} startActionId="tutorial-start" onTaskChange={()=>{}} onStepChange={()=>{}}/>);const opener=screen.getByRole('button',{name:'도움말'});await userEvent.click(opener);const panel=screen.getByRole('complementary',{name:'따라하기'});await waitFor(()=>expect(panel).toHaveFocus());await userEvent.click(within(panel).getByRole('button',{name:'도움말 접어두기'}));await waitFor(()=>expect(opener).toHaveFocus());
 });
 for(const selected of [null,'empty'])test(`F14 Tutorial Start finds a real task after empty selection ${selected}`,async()=>{
- const start=vi.fn();render(<K.TutorialPanel tasks={[{id:'empty',title:'빈 작업',steps:[]},...tutorialTasks]} activeTaskId={selected} activeStepId={null} startActionId={`available-start-${selected}`} onStart={start}/>);await userEvent.click(screen.getByRole('button',{name:'따라하기 시작'}));expect(start).toHaveBeenCalledExactlyOnceWith({taskId:'valid',stepId:'step'});
+ const start=vi.fn();render(<K.TutorialPanel tasks={[{id:'empty',title:'빈 작업',steps:[]},...tutorialTasks]} activeTaskId={selected} activeStepId={null} startActionId={`available-start-${selected}`} onTaskChange={()=>{}} onStepChange={()=>{}} onStart={start}/>);await userEvent.click(screen.getByRole('button',{name:'따라하기 시작'}));expect(start).toHaveBeenCalledExactlyOnceWith({taskId:'valid',stepId:'step'});
 });
 
 test('F1 DateInput calendar composes inside a native sheet without inherited inertness',async()=>{
@@ -133,17 +133,17 @@ test('F5 consistent fractional endpoints remain usable at the final interval',as
  const request=vi.fn();render(<><K.QuantityToggle label="분수 수량" min={0} max={0.3} step={0.1} defaultValue={0.2} onValueChange={request}/><K.RangeSlider label="분수 범위" min={0} max={0.3} step={0.1} defaultValue={0.2}/></>);await userEvent.click(screen.getByRole('button',{name:'분수 수량 늘리기'}));expect(request).toHaveBeenCalledExactlyOnceWith({value:0.3});const slider=screen.getByRole('slider',{name:'분수 범위'});fireEvent.input(slider,{target:{value:'0.3'}});expect(slider).toHaveValue('0.3');
 });
 test('F7 a genuinely new successful result receives focus and restores its temporary tabindex after blur',()=>{
- const make=(pending:boolean,shown:number)=><><button>결과 다음 작업</button>{shown>10&&<li id="newly-added-result">새 결과</li>}<K.Pagination pageCount={1} variant="load-more" hrefForPage={()=>'/local/results'} loadMore={{shown,total:20,pending,firstNewItemId:'newly-added-result',onLoadMore:()=>{}}}/></>;
+ const make=(pending:boolean,shown:number)=><><button>결과 다음 작업</button>{shown>10&&<li id="newly-added-result">새 결과</li>}<K.Pagination variant="load-more" loadMore={{shown,total:20,pending,firstNewItemId:'newly-added-result',onLoadMore:()=>{}}}/></>;
  const view=render(make(false,10));view.rerender(make(true,10));view.rerender(make(false,11));expect(document.getElementById('newly-added-result')).toHaveFocus();screen.getByRole('button',{name:'결과 다음 작업'}).focus();expect(document.getElementById('newly-added-result')).not.toHaveAttribute('tabindex');
 });
 test('F9 invalid sheet entry target is rejected and releases isolation',()=>{
  expect(()=>render(<K.BottomSheet defaultOpen title="잘못된 진입" initialFocusId="later-sheet-action"><button id="later-sheet-action">뒤의 작업</button></K.BottomSheet>)).toThrow(RangeError);expect(document.body.style.overflow).not.toBe('hidden');
 });
 test('F11 hiding the active tag through visibleCount repairs keyboard entry and accepted focus',async()=>{
- const items=[{id:'a',label:'가'},{id:'b',label:'나'},{id:'c',label:'다'}];const view=render(<K.Tag mode="toggle" items={items} visibleCount={3}/>);act(()=>screen.getByRole('button',{name:'다'}).focus());view.rerender(<K.Tag mode="toggle" items={items} visibleCount={1}/>);await waitFor(()=>expect(screen.getByRole('button',{name:'가'})).toHaveFocus());expect(screen.getByRole('button',{name:'가'})).toHaveAttribute('tabindex','0');
+ const items=[{id:'a',label:'가'},{id:'b',label:'나'},{id:'c',label:'다'}];const view=render(<K.Tag mode="toggle" onSelectionChange={()=>{}} items={items} visibleCount={3}/>);act(()=>screen.getByRole('button',{name:'다'}).focus());view.rerender(<K.Tag mode="toggle" onSelectionChange={()=>{}} items={items} visibleCount={1}/>);await waitFor(()=>expect(screen.getByRole('button',{name:'가'})).toHaveFocus());expect(screen.getByRole('button',{name:'가'})).toHaveAttribute('tabindex','0');
 });
 test('F13 a rejected controlled Tutorial close retains focused Close without restoration',async()=>{
- render(<K.TutorialPanel tasks={tutorialTasks} activeTaskId={null} activeStepId={null} open startActionId="rejected-tutorial-start" onOpenChange={()=>{}}/>);const close=screen.getByRole('button',{name:'도움말 접어두기'});await userEvent.click(close);expect(close).toHaveFocus();expect(screen.getByRole('complementary',{name:'따라하기'})).toBeVisible();
+ render(<K.TutorialPanel tasks={tutorialTasks} activeTaskId={null} activeStepId={null} open startActionId="rejected-tutorial-start" onTaskChange={()=>{}} onStepChange={()=>{}} onOpenChange={()=>{}}/>);const close=screen.getByRole('button',{name:'도움말 접어두기'});await userEvent.click(close);expect(close).toHaveFocus();expect(screen.getByRole('complementary',{name:'따라하기'})).toBeVisible();
 });
 for(const placement of ['top-start','top','top-end','bottom-start','bottom','bottom-end'] as const)test(`F16 ${placement} uses one actual collision-aware alignment`,async()=>{
  render(<div style={{marginLeft:400,marginTop:350}}><K.ContextualHelp title="정렬" content="안내 내용" triggerLabel="위치 안내" placement={placement} defaultOpen/></div>);
@@ -215,7 +215,7 @@ test('R2-03 uncontrolled Pagination reset restores draft to the actual committed
  const request=vi.fn();render(<form><K.Pagination defaultPage={1} pageCount={5} variant="direct-page" hrefForPage={page=>`/local/results?page=${page}`} onPageChange={request}/><button type="reset">현재 페이지 초안 복원</button></form>);const input=screen.getByRole('textbox',{name:'페이지'});await userEvent.clear(input);await userEvent.type(input,'2');await userEvent.click(screen.getByRole('button',{name:'이동'}));expect(request).toHaveBeenCalledExactlyOnceWith({page:2});expect(input).toHaveValue('2');await userEvent.clear(input);await userEvent.type(input,'99');await userEvent.click(screen.getByRole('button',{name:'이동'}));expect(input).toHaveAttribute('aria-invalid','true');await userEvent.click(screen.getByRole('button',{name:'현재 페이지 초안 복원'}));await waitFor(()=>expect(input).toHaveValue('2'));expect(input).not.toHaveAttribute('aria-invalid');expect(request).toHaveBeenCalledExactlyOnceWith({page:2});
 });
 test('R2-04 split insertion and completion retain the load-more transaction start baseline',async()=>{
- const props={pageCount:1,variant:'load-more' as const,hrefForPage:()=>'/local/results'};const make=(pending:boolean,shown:number,inserted:boolean)=><><button>다른 결과 작업</button>{inserted&&<article id="split-result">새로 도착한 실제 결과</article>}<K.Pagination {...props} loadMore={{shown,total:30,pending,firstNewItemId:'split-result',onLoadMore:()=>{}}}/></>;const view=render(make(false,10,false));const outside=screen.getByRole('button',{name:'다른 결과 작업'});outside.focus();view.rerender(make(true,10,false));await act(async()=>{await Promise.resolve();});view.rerender(make(true,11,true));expect(outside).toHaveFocus();await act(async()=>{await new Promise(resolve=>setTimeout(resolve,20));});view.rerender(make(false,11,true));expect(document.getElementById('split-result')).toHaveFocus();outside.focus();expect(document.getElementById('split-result')).not.toHaveAttribute('tabindex');
+ const props={variant:'load-more' as const};const make=(pending:boolean,shown:number,inserted:boolean)=><><button>다른 결과 작업</button>{inserted&&<article id="split-result">새로 도착한 실제 결과</article>}<K.Pagination {...props} loadMore={{shown,total:30,pending,firstNewItemId:'split-result',onLoadMore:()=>{}}}/></>;const view=render(make(false,10,false));const outside=screen.getByRole('button',{name:'다른 결과 작업'});outside.focus();view.rerender(make(true,10,false));await act(async()=>{await Promise.resolve();});view.rerender(make(true,11,true));expect(outside).toHaveFocus();await act(async()=>{await new Promise(resolve=>setTimeout(resolve,20));});view.rerender(make(false,11,true));expect(document.getElementById('split-result')).toHaveFocus();outside.focus();expect(document.getElementById('split-result')).not.toHaveAttribute('tabindex');
 });
 
 test('Spinner live status keeps the supplied start label while actual percentage changes separately',async()=>{
@@ -226,7 +226,7 @@ test('Masthead simulation host preserves the exact adjacent visible paragraph no
 });
 
 test('Pagination pending and failed load preserve the actual initiating button focus and block repeat requests',async()=>{
- const request=vi.fn();let complete=()=>{};function Example(){const[pending,setPending]=useState(false);complete=()=>setPending(false);return <K.Pagination pageCount={1} variant="load-more" hrefForPage={()=>'/local/results'} loadMore={{shown:10,total:20,pending,onLoadMore:()=>{request();setPending(true);}}}/>;}
+ const request=vi.fn();let complete=()=>{};function Example(){const[pending,setPending]=useState(false);complete=()=>setPending(false);return <K.Pagination variant="load-more" loadMore={{shown:10,total:20,pending,onLoadMore:()=>{request();setPending(true);}}}/>;}
  render(<Example/>);await userEvent.click(screen.getByRole('button',{name:'더 보기'}));const pending=screen.getByRole('button',{name:'더 보기'});expect(pending).toBeDisabled();expect(pending).toHaveAttribute('data-krds-state','pending');await userEvent.click(pending);expect(request).toHaveBeenCalledTimes(1);await act(async()=>{await new Promise(resolve=>setTimeout(resolve,20));complete();});expect(screen.getByRole('button',{name:'더 보기'})).toHaveFocus();expect(request).toHaveBeenCalledTimes(1);
 });
 test('Standalone Coach host rejects Stop through its actual controlled open request',async()=>{
@@ -234,7 +234,7 @@ test('Standalone Coach host rejects Stop through its actual controlled open requ
 });
 
 test('Pagination failed completion respects a real outside focus handoff during pending',async()=>{
- let complete=()=>{};function Example(){const[pending,setPending]=useState(false);complete=()=>setPending(false);return <><button>독립 작업으로 이동</button><K.Pagination pageCount={1} variant="load-more" hrefForPage={()=>'/local/results'} loadMore={{shown:10,total:20,pending,onLoadMore:()=>setPending(true)}}/></>;}
+ let complete=()=>{};function Example(){const[pending,setPending]=useState(false);complete=()=>setPending(false);return <><button>독립 작업으로 이동</button><K.Pagination variant="load-more" loadMore={{shown:10,total:20,pending,onLoadMore:()=>setPending(true)}}/></>;}
  render(<Example/>);await userEvent.click(screen.getByRole('button',{name:'더 보기'}));await userEvent.click(screen.getByRole('button',{name:'독립 작업으로 이동'}));await act(async()=>{complete();});expect(screen.getByRole('button',{name:'독립 작업으로 이동'})).toHaveFocus();
 });
 

@@ -819,6 +819,7 @@ export const HelpPanelExample = component$(() => (
 ));
 
 export const TutorialPanelExample = component$(() => {
+  const task = useSignal<string | null>('apply');
   const step = useSignal<string | null>(null);
   const label =
     step.value === 'one'
@@ -861,7 +862,7 @@ export const TutorialPanelExample = component$(() => {
         defaultActivePanel="tutorial"
         startActionId="tutorial-start"
         fallbackFocusId="tutorial-fallback"
-        activeTaskId="apply"
+        activeTaskId={task.value}
         activeStepId={step.value}
         running={step.value !== null}
         tasks={[
@@ -884,7 +885,14 @@ export const TutorialPanelExample = component$(() => {
             ],
           },
         ]}
-        onStart$={({ stepId }) => move(stepId)}
+        onStart$={({ taskId, stepId }) => {
+          task.value = taskId;
+          return move(stepId);
+        }}
+        onTaskChange$={({ id }) => {
+          task.value = id;
+          step.value = null;
+        }}
         onStepChange$={({ id }) => move(id)}
         onStop$={() => {
           step.value = null;

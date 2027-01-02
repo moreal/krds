@@ -43,7 +43,7 @@ onUpdated(sync);
 useNativeReset(resetAnchor, state.reset, sync);
 </script>
 <template>
-<div ref="root" role="group" :aria-labelledby="`${id}-label`" data-krds-component="quantity-toggle" data-krds-part="root" :data-krds-state="disabled?'disabled':state.value.value===min?'at-minimum':state.value.value===max?'at-maximum':''">
+<div ref="root" role="group" :aria-labelledby="`${id}-label`" :aria-describedby="[helpId,invalid?errorId:undefined].filter(Boolean).join(' ')||undefined" data-krds-component="quantity-toggle" data-krds-part="root" :data-krds-state="disabled?'disabled':state.value.value===min?'at-minimum':state.value.value===max?'at-maximum':''">
 <span :id="`${id}-label`" data-krds-component="quantity-toggle" data-krds-part="label" data-krds-state="">{{label}}</span>
 <button type="button" data-krds-component="quantity-toggle" data-krds-part="decrement" data-krds-state="" :aria-label="`${label} 줄이기`" :disabled="disabled" :aria-disabled="disabled||state.value.value<=min" @click="adjust(-1)">−</button>
 <output data-krds-component="quantity-toggle" data-krds-part="output" data-krds-state="" aria-live="polite">{{state.value.value}}{{unit}}</output>

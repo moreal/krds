@@ -1,4 +1,4 @@
-import { addDays, addMonths, parseIsoDate, weekday, type CalendarSwitch, type DateDraft } from '@unofficial-krds/contracts';
+import { addDays, addMonths, parseIsoDate, weekday, type CalendarSwitch, type DateDraft, type MonthNames, type WeekdayNames } from '@unofficial-krds/contracts';
 import { dictionary, endpoints, interpolate, states, type DateValue, type Locale } from '../../internal/behavior';
 export interface CalendarTranslations {
     previousMonth: string;
@@ -19,11 +19,11 @@ export interface CalendarTranslations {
     visibleDayLabel: string;
     startLabel: string;
     endLabel: string;
-    weekdays: readonly string[];
-    weekdayShort: readonly string[];
-    months: readonly string[];
+    weekdays: WeekdayNames;
+    weekdayShort: WeekdayNames;
+    months: MonthNames;
 }
-const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const months: MonthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const translations: Record<Locale, CalendarTranslations> = {
     'ko-KR': { previousMonth: '이전 달', nextMonth: '다음 달', yearSelect: '연도 선택', monthSelect: '월 선택', yearLabel: '{year}년', monthOptionLabel: '{monthNumber}월', today: '오늘', clear: '지우기', cancel: '취소', confirm: '확인', selected: '선택됨', unavailable: '선택할 수 없음', adjacentMonth: '다른 달', dateLabel: '{year}년 {month}월 {day}일 {weekday}', monthLabel: '{year}년 {month}월', visibleDayLabel: '{day}일', startLabel: '시작일', endLabel: '종료일', weekdays: ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'], weekdayShort: ['일', '월', '화', '수', '목', '금', '토'], months },
     'en-US': { previousMonth: 'Previous month', nextMonth: 'Next month', yearSelect: 'Select year', monthSelect: 'Select month', yearLabel: '{year}', monthOptionLabel: '{monthName}', today: 'Today', clear: 'Clear', cancel: 'Cancel', confirm: 'Confirm', selected: 'Selected', unavailable: 'Unavailable', adjacentMonth: 'Outside displayed month', dateLabel: '{weekday}, {monthName} {day}, {year}', monthLabel: '{monthName} {year}', visibleDayLabel: '{day}', startLabel: 'Start date', endLabel: 'End date', weekdays: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], weekdayShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], months }
