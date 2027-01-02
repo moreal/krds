@@ -1217,17 +1217,17 @@
    "acceptanceId": "modal-default",
    "classification": "interactive",
    "initialState": {
-    "value": null
+    "open": true
    },
    "host": {
     "localOnly": true
    },
    "actions": [
-    "Open, close and reopen dialog"
+    "Close, open and close dialog"
    ],
    "observableOutcome": "Dialog is labeled; close restores trigger focus",
    "resetBaseline": {
-    "value": null
+    "open": true
    }
   },
   {
@@ -2039,16 +2039,15 @@
     "defaultValue": "",
     "type": "text",
     "size": "medium",
-    "status": "error",
     "autocomplete": "name",
-    "errorId": "name-error"
+    "helpId": "name-help"
    },
    "host": {
     "localOnly": true,
     "acceptChanges": true,
     "form": true,
-    "errorText": "신청인 이름을 입력하세요",
-    "samples": []
+    "samples": [],
+    "helpText": "주민등록증에 적힌 이름을 입력하세요"
    },
    "actions": [
     "Compose 신청인 with IME",
@@ -2056,16 +2055,15 @@
     "Activate optional icon button",
     "Reset form"
    ],
-   "observableOutcome": "Visible label and description/error associations survive input",
+   "observableOutcome": "Visible label and description associations survive input",
    "resetBaseline": {
     "label": "신청인 이름",
     "name": "applicant",
     "defaultValue": "",
     "type": "text",
     "size": "medium",
-    "status": "error",
     "autocomplete": "name",
-    "errorId": "name-error"
+    "helpId": "name-help"
    }
   },
   {

@@ -63,6 +63,7 @@
     {
       "name": "label",
       "type": "JSX.Element",
+      "required": true,
       "default": null,
       "description": "필수입니다. 입력란의 레이블이며, `range`에서는 두 입력란을 묶는 `legend`가 됩니다."
     },

@@ -27,5 +27,5 @@ import { Modal } from '@unofficial-krds/angular/modal';
     >`,
 })
 export class ModalExample {
-  readonly open = signal(false);
+  readonly open = signal(true);
 }

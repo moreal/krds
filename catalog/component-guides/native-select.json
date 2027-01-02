@@ -12,6 +12,7 @@
     {
       "name": "options",
       "type": "SelectOption[]",
+      "required": true,
       "default": null,
       "description": "선택지 목록입니다. 각 항목은 `value`, `label`, 선택적인 `disabled`를 가지며 `value`는 서로 달라야 합니다. 적은 순서대로 표시합니다."
     },

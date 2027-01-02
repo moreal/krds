@@ -1,7 +1,7 @@
 import { createSignal } from 'solid-js';
 import { Button, Modal } from '@unofficial-krds/solid';
 export function ModalExample() {
-  const [open, setOpen] = createSignal(false);
+  const [open, setOpen] = createSignal(true);
   return (
     <>
       <Button

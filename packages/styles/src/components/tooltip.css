@@ -1,6 +1,10 @@
 /* KRDS-derived: frozen component.css lines 2753–2865. */
 [data-krds-component="tooltip"][data-krds-part="root"] { display: inline; }
 [data-krds-component="tooltip"][data-krds-part="trigger"] { border-radius: var(--krds-radius-small2); }
+/* Frozen 2600-2617 (.krds-contextual-help .tooltip-btn). Zero specificity keeps the look of a trigger the consumer supplies. */
+:where(button[data-krds-component="tooltip"][data-krds-part="trigger"]) { display: inline-flex; align-items: center; justify-content: center; min-inline-size: var(--krds-size-height-5); min-block-size: var(--krds-size-height-5); padding: 0 var(--krds-padding-2); border: 0; background: var(--krds-light-color-action-secondary); color: var(--krds-light-color-text-information); font: inherit; cursor: pointer; }
+:where(button[data-krds-component="tooltip"][data-krds-part="trigger"]:hover) { background: var(--krds-light-color-action-secondary-hover); }
+:where(button[data-krds-component="tooltip"][data-krds-part="trigger"]:active) { background: var(--krds-light-color-action-secondary-pressed); }
 [data-krds-component="tooltip"][data-krds-part="icon"] { inline-size: 1em; block-size: 1em; }
 [data-krds-component="tooltip"][data-krds-part="popup"] { position: fixed; z-index: 100; max-inline-size: min(36rem, calc(100vw - 3.2rem)); max-block-size: calc(100dvh - 1.6rem); overflow: auto; padding: var(--krds-padding-2) var(--krds-padding-5); border: 0; border-radius: var(--krds-radius-small3); color: var(--krds-light-color-text-basic-inverse); background: var(--krds-light-color-surface-inverse); font-size: var(--krds-pc-font-size-body-small); white-space: normal; pointer-events: auto; }
 [data-krds-component="tooltip"][data-krds-part="text"] { margin: 0; }

@@ -189,6 +189,24 @@ test('native host reserves the height of a fixed KRDS tab bar below the example,
  assert.equal(root.style.paddingBlockEnd,'0px','nothing is reserved without a tab bar');
  delete globalThis.getComputedStyle;host.dispose();
 });
+test('native host leaves room for a floating notice below the example, inside shadow roots too, and settles',()=>{
+ for(const component of ['snackbar','toast']){
+  const sent=[];let frame;
+  globalThis.window={scrollY:0,innerHeight:80,parent:{postMessage:data=>sent.push(data)},location:{search:`?component=${component}&example=default&token=0123456789abcdef`,origin:'https://local'},addEventListener(){},removeEventListener(){},requestAnimationFrame:fn=>{frame=fn;return 1},cancelAnimationFrame(){}};
+  const notice={dataset:{krdsComponent:component,krdsPart:'root'},style:{position:'fixed',display:'block',visibility:'visible'},getBoundingClientRect:()=>({width:200,height:90,top:window.innerHeight-190,bottom:window.innerHeight-100})};
+  const host={dataset:{},style:{},getBoundingClientRect:()=>({width:0,height:0}),shadowRoot:{querySelectorAll:()=>[notice]}};
+  const body={dataset:{},append(){},querySelectorAll:()=>[host]};
+  globalThis.document={body,documentElement:{dataset:{}}};
+  globalThis.getComputedStyle=element=>element.style??{};
+  globalThis.ResizeObserver=class{observe(){}disconnect(){}};
+  const root={dataset:{},style:{},scrollHeight:60,getBoundingClientRect:()=>({height:60,top:24}),addEventListener(){},removeEventListener(){}};
+  const preview=createPreviewHost({framework:'lit',root});preview.ready();frame();
+  const first=sent.at(-1).height;assert.equal(first,290,component);
+  window.innerHeight=first;preview.ready();frame();assert.equal(sent.at(-1).height,first,`${component} keeps its height once the frame has grown`);
+  preview.dispose();
+ }
+ delete globalThis.getComputedStyle;
+});
 test('a followed local link shows its destination below the example',()=>{
  const listeners=new Map(),row=[];
  const element=()=>{const node={dataset:{},style:{},setAttribute(name,value){this[name]=value},remove(){const at=row.indexOf(node);if(at>=0)row.splice(at,1)}};return node};

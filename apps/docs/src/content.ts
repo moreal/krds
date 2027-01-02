@@ -9,6 +9,8 @@ export type CodeToken = { t: TokenText; c?: CssColorVariable };
 export type DocBlock =
  | { type: 'demo'; componentId: string }
  | PropExamplesBlock
+ | { type: 'framework-select'; frameworks: FrameworkName[] }
+ | { type: 'frameworks'; blocks: Record<string, DocBlock[]> }
  | { type: 'heading'; level: number; id: string; children: DocInline[] }
  | { type: 'paragraph'; children: DocInline[] }
  | { type: 'code'; value: string; language: string; lines?: CodeToken[][] }
@@ -17,6 +19,7 @@ export type DocBlock =
  | { type: 'quote'; blocks: DocBlock[] }
  | { type: 'cards'; label: string; filterLabel: string; items: DocCard[] }
  | { type: 'rule' | 'home' };
+export type FrameworkName = { id: string; label: string };
 export type PropCode = { copied: string; language: string; lines: CodeToken[][]; explained: number[] };
 export interface PropExample {
  id: string; title: string; description: DocInline[];
@@ -26,7 +29,7 @@ export interface PropExample {
 }
 export interface PropExamplesBlock {
  type: 'prop-examples'; id: string; title: string;
- frameworks: { id: string; label: string }[];
+ frameworks: FrameworkName[];
  imports: Record<string, PropCode>;
  examples: PropExample[];
 }

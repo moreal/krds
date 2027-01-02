@@ -79,6 +79,11 @@ export class Modal extends KrdsElement {
         for (let ancestor: Element | null = node; ancestor; ancestor = composedParent(ancestor)) if (ancestor === modal) return true;
         return false;
     }
+    private returnTarget(): Element | null {
+        if (!this.returnFocusId) return null;
+        const named = (this.getRootNode() as Document | ShadowRoot).querySelector(`#${CSS.escape(this.returnFocusId)}`) ?? this.ownerDocument.getElementById(this.returnFocusId);
+        return named?.shadowRoot && !named.matches(focusable) ? shadowFocusables(named.shadowRoot)[0] ?? null : named;
+    }
     private cleanup() {
         const dialog = this.activeDialog;
         this.activeDialog = null;
@@ -86,7 +91,7 @@ export class Modal extends KrdsElement {
         this.active = false;
         let target: Element | null = this.opener;
         if (!this.usable(target))
-            target = this.returnFocusId ? (this.getRootNode() as Document | ShadowRoot).querySelector(`#${CSS.escape(this.returnFocusId)}`) ?? this.ownerDocument.getElementById(this.returnFocusId) : null;
+            target = this.returnTarget();
         if (!this.usable(target)) {
             target = this.opener ? composedParent(this.opener) : null;
             while (target && !this.usable(target))

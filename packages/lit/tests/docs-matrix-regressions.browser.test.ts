@@ -81,6 +81,17 @@ test('Carousel autoplay advances after connect under real timers without any int
   expect(document.body.innerText).not.toMatch(/\d \/ 3/);
 });
 
+test('Modal that starts open returns focus to the control inside the KRDS button named by returnFocusId', async () => {
+  const opener = document.createElement('krds-button') as Host; opener.id = 'modal-return'; opener.textContent = '열기';
+  const modal = document.createElement('krds-modal') as Host;
+  Object.assign(modal, { open: true, title: '확인', returnFocusId: opener.id });
+  document.body.append(opener, modal);
+  cleanup.push(() => { opener.remove(); modal.remove(); });
+  await modal.updateComplete; await frame();
+  modal.open = false; await modal.updateComplete; await frame();
+  expect(deepActive()).toBe(opener.shadowRoot!.querySelector('button'));
+});
+
 test('BottomSheet returns focus to the control that opened it and uses returnFocusId only when that control is gone', async () => {
   const opener = document.createElement('button'); opener.type = 'button'; opener.textContent = '열기';
   const fallback = document.createElement('button'); fallback.type = 'button'; fallback.id = 'sheet-return-fallback'; fallback.textContent = '대체';
