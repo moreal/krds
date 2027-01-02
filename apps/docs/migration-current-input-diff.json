@@ -26,15 +26,21 @@
       "reason": "Single SolidJS adapter (2026-12-06): the story recipe no longer carries the removed previewFrameworks field; mounting and catalog cases are unchanged."
     },
     {
+      "sourcePath": "apps/fixture-qwik/src/catalog-examples.tsx",
+      "before": "bbc15bd26bd38eb323fb666532031ca204c7930b8ca8ef0b2e843e61b37c4a30",
+      "after": "3d4e22e6e23ee307f8034dc210593ad21de42aadafc1e87f8306efa81d4b56a6",
+      "reason": "Controlled props and actions need handlers (2027-01-01): the load-more pagination passes only loadMore, and the tutorial panel handles task and step changes."
+    },
+    {
       "sourcePath": "apps/fixture-react/src/CatalogExample.tsx",
       "before": "03fcb9c87e04cb962f9792f65e3455e0240c6cada98567d3452081e536fa5ac7",
-      "after": "78be90ee085444c56741e3b35045980899c186377be05b48634e440498cacfcf",
+      "after": "d8cf54e5a80ba57fae10e7506bb7ce4f8188ed44f50c6762e03b8818e53471e9",
       "reason": "Comment cleanup (2026-12-13): the comment above CatalogExample that described the fixture and its stories is removed; the React example code is unchanged. Checkbox reset (2026-12-30): a controlled Checkbox with children recomputes its checked value from their defaults on reset."
     },
     {
       "sourcePath": "apps/fixture-solid/src/catalog-examples.tsx",
       "before": "92672a7d08d81ba64f999450da0ec3355091fabfdf211bfc44175157632b739f",
-      "after": "23a2160a4cdaa4c057a71d71ff88f49a19c5903f392671d53ba223f58c24afc9",
+      "after": "fa7b8969b9ca8e5a2eb4952b76291f88ea92db5307dd765b63346e492ed7b00f",
       "reason": "SolidJS 2 port (2026-12-06): the 48 catalog examples moved to solid-js 2.0.4 and @solidjs/web APIs; the SolidJS compiler checkpoint in apps/docs/compiler-checkpoints/solidjs/solid binds these new bytes."
     },
     {
@@ -56,10 +62,16 @@
       "reason": "Prop combinations rejected by type (2026-12-28): the example holds the single-date state as string | null instead of the DateValue union, because a range value no longer fits a single-date input."
     },
     {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/ButtonExample.svelte",
+      "before": "cf9645fe83ea54f609df91cf30e94da177f472dc15d3a78227ecbd593954376a",
+      "after": "93f5d13f271203f9def7a85fd036b005ef2b961999714565f46017820b6a5487",
+      "reason": "Controlled props and actions need handlers (2027-01-01): the button props are written in the markup, because a button type now needs its content or a name."
+    },
+    {
       "sourcePath": "apps/fixture-svelte/src/public-examples/FABExample.svelte",
       "before": "e314203f36096c3967d2042ebbe6058fd851c19f254335f4cbfaba484fb85b63",
-      "after": "a46694a42be9bed6116457dcf3a24b521b49fcf44f9d82bd126ec49f9e91456a",
-      "reason": "Prop combinations rejected by type (2026-12-28): the example drops defaultExpanded from a FAB without actions."
+      "after": "ac301b1e8306995b68b67e8f89306f6bbd194d5adfa5dd0c40656efd3302d77e",
+      "reason": "Prop combinations rejected by type (2026-12-28): the example drops defaultExpanded from a FAB without actions. Controlled props and actions need handlers (2027-01-01): the button now has an action."
     },
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/FileUploadExample.svelte",
@@ -68,15 +80,33 @@
       "reason": "Prop combinations rejected by type (2026-12-28): the example drops maxFiles from a single-file upload."
     },
     {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/InPageNavigationExample.svelte",
+      "before": "a4da0b7107c3170dc080dd6f8b08704a8bd808988500e5811aa2d8fe9644f39a",
+      "after": "5975e9b2bc7e4b299e716327dce003272e13fd3281473adb53fc0fcea0c7be3b",
+      "reason": "Controlled props and actions need handlers (2027-01-01): the example drops activeId, because a controlled section needs onActiveChange."
+    },
+    {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/ResizeExample.svelte",
+      "before": "51fafda76351bf338e5c3dff1426cb51516bc1fb162270227d095d4705e566b4",
+      "after": "f796d83a4f88a98bb3d5c642b863ee61abfe09390308a7cabaaa29e0bab7341a",
+      "reason": "Controlled props and actions need handlers (2027-01-01): the custom levels name the one to start from."
+    },
+    {
       "sourcePath": "apps/fixture-svelte/src/public-examples/TagExample.svelte",
       "before": "cb5cec51e7a40e3cdbae894e39328a017ee61d18c2ba38b3b2e1af4108844f03",
       "after": "a52b75a63d8e7a5078ee1cf2b476941506ab1e15459e5f4e02f5759b2cc195f2",
       "reason": "Prop combinations rejected by type (2026-12-28): the example drops selectedIds from static tags."
     },
     {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/TutorialPanelExample.svelte",
+      "before": "b5267b8375a597d171bfdc9e4fb3d0a37394c8f88a705754de228b2bdb079735",
+      "after": "61587aa400ebc42f429e9a506223c239c00fe706c3cc066da23e2d449442416a",
+      "reason": "Controlled props and actions need handlers (2027-01-01): the example keeps the task and the step in state and handles their changes."
+    },
+    {
       "sourcePath": "apps/fixture-vue/src/CatalogExamples.vue",
       "before": "49c6e734da07ed5d5465812da47bb6db95f7bc53471ec681a77b76d28cf22f9b",
-      "after": "eeee54319fa64a52702bbe1c0f35e1dc5165f4ef8e06f7e8a82e6687d2ccf6f0",
+      "after": "ddf6da1be8428a3130d72a83b4b7ebd5365d8c2f55501af984cf72180ab75b14",
       "reason": "KRDS definition first (2026-12-28): the menu dialog title is 전체메뉴 and an empty table cell shows -, as KRDS writes them."
     },
     {
@@ -84,6 +114,12 @@
       "before": "c7c607e17cf50712e67b7d213ae574127363098d5d41e27b5f1a9ba23af01d36",
       "after": "86736253c67b30228f79ed24c6903349ef726e78855e78d9b56c4c726462af45",
       "reason": "Prop combinations rejected by type (2026-12-28): the example holds the single-date state as string | null instead of the DateValue union, because a range value no longer fits a single-date input."
+    },
+    {
+      "sourcePath": "apps/fixture-vue/src/PublicCatalogExamples.vue",
+      "before": "4ccde4d891310f5367d4b333be2faacb057a1e8e228bff50d82f08ee316d44f7",
+      "after": "328e9a7afb92faf43b93bb2333cc02e96251fe433babc5cd90b9f069c767a904",
+      "reason": "Controlled props and actions need handlers (2027-01-01): the toggle tags and the tutorial panel handle the changes they ask for."
     },
     {
       "sourcePath": "catalog/components.json",
@@ -124,7 +160,7 @@
     {
       "sourcePath": "docs/compatibility/react.md",
       "before": "6ffe0492427a577949d94b0eae9fc753b0f3c37d228caa99efca95e63cdda891",
-      "after": "7d5128873df6c9ba435675adbd052b55b7a703b6ed7f3974f6682038c79300a4",
+      "after": "7437b5ee84a8e4423f428edf1e1e53848805f860f01859e34d379d6002c5e8d2",
       "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8; no other statement changed."
     },
     {
@@ -190,19 +226,19 @@
     {
       "sourcePath": "packages/qwik/package.json",
       "before": "a683c9ec4841bb3dd40b578c15c9a9ab11e1806f9c9bf87265a2bee1d9736da0",
-      "after": "e7ca776d30bf7d613b8085f0ec3b16aeec9f5e6aa43135932da5ec01fc9b4e64",
+      "after": "0d8ace8b2b7fafa8d6466568b6287acc0bb8681631e10e9da126c8d004b7552c",
       "reason": "Native fix-wave test script: the package \"test\" script now also runs the existing resume, anatomy and accessible-media node tests; no dependency, peer, version, export or lockfile change."
     },
     {
       "sourcePath": "packages/react/examples/catalog.tsx",
       "before": "c632e819c3668069d082757708e3a0e371dbe894be820c3e68cda26346d10536",
-      "after": "563614bc5217cb06aa4a69adf5d61f8dd57d0ff6f6ad77bb788d3a3896905fb5",
+      "after": "5ea072e22db807227bd4b1de7776ce47246f7d54cbe477c6c38b24757d8df8db",
       "reason": "Prop combinations rejected by type (2026-12-28): the example drops defaultExpanded from a FAB without actions and selectedIds from static tags, and gives the calendar the name it needs."
     },
     {
       "sourcePath": "packages/react/package.json",
       "before": "5ec4cfb8ed7e5780cf7fabf5e3712f173085c68a7df38054103c6b5a6777f385",
-      "after": "dbb6533ebb787b6cfa8dfb6c322bc89ec20d871d1ec70ccc22f4e5cc3ce7207e",
+      "after": "e01c6d6787619e35bab652ef2cbb120a8bac83592f61517e29675d52c194a0d9",
       "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change."
     },
     {
@@ -214,7 +250,7 @@
     {
       "sourcePath": "packages/svelte/package.json",
       "before": "64e452160f5e1e0e7baee74b1daf5746e1d6cf352378476e4e9ec3f932f03f89",
-      "after": "ed6c518f81d68cc1ab172d9184954fb6c3336a412a5d77b232bec4cbc8ef23e2",
+      "after": "e4cb527f56feabbc32c8cd515134d226e822420f1d5ef4c211d900d35f5e6175",
       "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change. The test script no longer repeats the fixture-svelte siheom suite, which fixture-svelte:test already runs (2027-01-01)."
     },
     {
@@ -226,7 +262,7 @@
     {
       "sourcePath": "packages/vue/package.json",
       "before": "d810f02c481036a0fd9d9013df5985281c8f8bc3551fdda5a65956c027b60df2",
-      "after": "6f9ac73b2431892812c0a6bf36f44c1cbf0c8334e0ae2b3c8a31dd2fecebbbbb",
+      "after": "f838b76226f8afa2f56785cd76089d6c119c40a74b9ebe898242bc34dab25fad",
       "reason": "Native fix-wave test script: the package \"test\" script now also runs its existing direct vitest behavioral suite (vitest.config.ts); no dependency, peer, version, export or lockfile change."
     },
     {

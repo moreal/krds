@@ -212,7 +212,7 @@ onUnmounted(() => { unsubscribeSpeech(); speechDriver?.dispose(); confirmResolve
 <button type="button">{{section.label}} 작업</button>
 </section>
 </template>
-<Pagination v-else-if="componentId==='pagination'" v-bind="s as Contracts.PaginationContract" :href-for-page="hrefForPage" :load-more="s.loadMore?{...s.loadMore,onLoadMore:loadMore}:undefined" @page-change="emit('pageChange',$event,{page:$event.page})"/>
+<Pagination v-else-if="componentId==='pagination'" v-bind="s as any" :href-for-page="hrefForPage" :load-more="s.loadMore?{...s.loadMore,onLoadMore:loadMore}:undefined" @page-change="emit('pageChange',$event,{page:$event.page})"/>
 <template v-else-if="componentId==='structured-list'">
 <StructuredList v-bind="s as Contracts.StructuredListContract" :items="shownItems" :sort="s.sort?{...s.sort,onChange:(detail:any)=>emit('sortChange',detail,{sort:{...s.sort,...detail},items:[...s.items].reverse()})}:undefined" :selection="s.selection?{...s.selection,onChange:(e:any)=>emit('selectionChange',e,{selection:{ids:e.ids}})}:undefined">
 <template #toolbar>

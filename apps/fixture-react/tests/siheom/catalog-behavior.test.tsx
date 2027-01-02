@@ -42,8 +42,8 @@ test('Native table retains caption and column/row header relationships',()=>{
 
 test('Controlled radio clearing and accepted reset never reinstate prior checked bits',async()=>{
  const props={label:'선택',name:'choice',options:[{value:'a',label:'가'},{value:'b',label:'나'}],required:true};
- const view=render(<form aria-label="제어 양식"><K.RadioGroup {...props} value="a"/><button type="reset">리셋</button></form>);
- view.rerender(<form aria-label="제어 양식"><K.RadioGroup {...props} value={null}/><button type="reset">리셋</button></form>);
+ const view=render(<form aria-label="제어 양식"><K.RadioGroup {...props} onValueChange={()=>{}} value="a"/><button type="reset">리셋</button></form>);
+ view.rerender(<form aria-label="제어 양식"><K.RadioGroup {...props} onValueChange={()=>{}} value={null}/><button type="reset">리셋</button></form>);
  const form=screen.getByRole('form',{name:'제어 양식'}) as HTMLFormElement;
  expect(new FormData(form).getAll('choice')).toEqual([]);
  await userEvent.click(screen.getByText('리셋'));
@@ -62,8 +62,8 @@ test('BackButton ignores an asynchronous confirmation after native unmount',asyn
  await userEvent.click(screen.getByRole('button',{name:'뒤로가기'}));view.unmount();finish(true);await Promise.resolve();expect(request).not.toHaveBeenCalled();
 });
 test('TextInput and Textarea keep active composition buffers through parent prop updates',()=>{
- const inputView=render(<K.TextInput label="조합 입력" value="기존"/>);const input=screen.getByRole('textbox',{name:'조합 입력'});fireEvent.compositionStart(input);inputView.rerender(<K.TextInput label="조합 입력" value="외부 변경"/>);expect(input).toHaveValue('기존');fireEvent.compositionEnd(input);expect(input).toHaveValue('외부 변경');
- const areaView=render(<K.Textarea label="조합 설명" value="기존"/>);const area=screen.getByRole('textbox',{name:'조합 설명'});fireEvent.compositionStart(area);areaView.rerender(<K.Textarea label="조합 설명" value="외부 변경"/>);expect(area).toHaveValue('기존');fireEvent.compositionEnd(area);expect(area).toHaveValue('외부 변경');
+ const inputView=render(<K.TextInput label="조합 입력" value="기존" onValueChange={()=>{}}/>);const input=screen.getByRole('textbox',{name:'조합 입력'});fireEvent.compositionStart(input);inputView.rerender(<K.TextInput label="조합 입력" value="외부 변경" onValueChange={()=>{}}/>);expect(input).toHaveValue('기존');fireEvent.compositionEnd(input);expect(input).toHaveValue('외부 변경');
+ const areaView=render(<K.Textarea label="조합 설명" value="기존" onValueChange={()=>{}}/>);const area=screen.getByRole('textbox',{name:'조합 설명'});fireEvent.compositionStart(area);areaView.rerender(<K.Textarea label="조합 설명" value="외부 변경" onValueChange={()=>{}}/>);expect(area).toHaveValue('기존');fireEvent.compositionEnd(area);expect(area).toHaveValue('외부 변경');
 });
 test('Link underline false changes actual decoration for a navigation context',()=>{
  render(<K.Link href="/local/parent" label="상위 페이지" underline={false}/>);expect(getComputedStyle(screen.getByRole('link',{name:'상위 페이지'})).textDecorationLine).not.toContain('underline');
@@ -75,7 +75,7 @@ test('SideNavigation expansion control includes its visible action in the access
 });
 
 test('Table only exposes a named tabbable scroll region when content actually overflows',async()=>{
- render(<K.Table layout="narrow-scroll" caption="짧은 내역" columns={[{id:'name',label:'이름',kind:'text'}]} rows={[{id:'a',cells:{name:'가'}}]}/>);
+ render(<K.Table caption="짧은 내역" columns={[{id:'name',label:'이름',kind:'text'}]} rows={[{id:'a',cells:{name:'가'}}]}/>);
  await waitFor(()=>expect(document.querySelector('[data-krds-component="table"][data-krds-part="scroll-region"]')).not.toHaveAttribute('tabindex'));expect(screen.queryByRole('button',{name:'표 오른쪽으로 이동'})).toBeNull();
 });
 
@@ -87,7 +87,7 @@ test('RadioGroup forwards explicit public option control IDs to native labels',(
  render(<K.RadioGroup label="필수 동의" options={[{id:'required-agree-control',value:'yes',label:'동의'}]}/>);expect(screen.getByRole('radio',{name:'동의'})).toHaveAttribute('id','required-agree-control');
 });
 test('Header default navigation forwards public current identity and navigation label',()=>{
- render(<K.Header home={{href:'/local/home',label:'홈',logo:{src:'/local-assets/service-logo.svg',alt:'예제'}}} utilityItems={[]} mainNavigation={[{id:'here',label:'현재 화면',href:'/local/current'}]} currentId="here" navigationLabel="주요 메뉴"/>);expect(screen.getByRole('navigation',{name:'주요 메뉴'}).querySelector('[aria-current="page"]')).toHaveTextContent('현재 화면');
+ render(<K.PageFrame governmentService={false} header={{home:{href:'/local/home',label:'홈',logo:{src:'/local-assets/service-logo.svg',alt:'예제'}},utilityItems:[],mainNavigation:[{id:'here',label:'현재 화면',href:'/local/current'}],currentId:'here',navigationLabel:'주요 메뉴'}}>본문</K.PageFrame>);expect(screen.getByRole('navigation',{name:'주요 메뉴'}).querySelector('[aria-current="page"]')).toHaveTextContent('현재 화면');
 });
 
 test('Snackbar renders its configured information icon as a decorative native graphic',()=>{

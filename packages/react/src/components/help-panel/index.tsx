@@ -1,13 +1,13 @@
-import { useId, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
-import type { HelpPanelContract } from '@unofficial-krds/contracts';
+import { useId, useEffect, useLayoutEffect, useRef, type ReactNode, type ReactElement } from 'react';
+import type { HelpPanelContract, HelpPanelIds } from '@unofficial-krds/contracts';
 import { part, useValue, focusSafe } from '../../catalog-utils.js';
 import { NativeLayer, useNarrow } from '../../native-layer.js';
-export type HelpPanelProps = HelpPanelContract & {
-    tutorialContent?: ReactNode;
+export type HelpPanelProps = HelpPanelContract & ({ mode?: 'help'; tutorialContent?: ReactNode } | { mode: 'help' | 'tutorial'; tutorialContent: NonNullable<ReactNode> }) & {
     onModeRequest?: (mode: 'help' | 'tutorial') => void;
     delegateRestoration?: boolean;
     showOpener?:boolean; showTopicTriggers?:boolean;
 };
+export function HelpPanel<const Id extends string, const Used extends string>(props: HelpPanelProps & HelpPanelIds<Id, Used>): ReactElement;
 export function HelpPanel({ topics, open, defaultOpen, onOpenChange, selectedTopicId, defaultSelectedTopicId, onTopicChange, mode = 'help', fallbackFocusId, tutorialContent, onModeRequest, delegateRestoration = false, showOpener=true, showTopicTriggers=true }: HelpPanelProps) {
     const id = useId();
     const narrow = useNarrow();

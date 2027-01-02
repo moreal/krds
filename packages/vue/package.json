@@ -7,7 +7,7 @@
     "lint": "node ../../tools/check-workspace.mjs",
     "prepublishOnly": "node ../../tools/block-publish.mjs",
     "build:local": "vite build && vue-tsc -p tsconfig.json --emitDeclarationOnly",
-    "typecheck": "vue-tsc -p tsconfig.json --noEmit"
+    "typecheck": "vue-tsc -p tsconfig.json --noEmit && vue-tsc -p tsconfig.test.json"
   },
   "devDependencies": {
     "@types/node": "24.13.3",

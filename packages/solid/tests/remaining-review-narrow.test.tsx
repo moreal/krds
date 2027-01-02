@@ -5,7 +5,7 @@ const cleanups: (() => void)[] = [];
 afterEach(() => cleanups.splice(0).forEach(dispose => dispose()));
 test.skipIf(innerWidth > 767)('G3 omitted narrow Help and Tutorial open state starts with only openers', () => {
   const host = document.createElement('div'); document.body.append(host);
-  const dispose = render(() => <><K.HelpPanel topics={[]}/><K.TutorialPanel tasks={[]} activeTaskId={null} activeStepId={null} startActionId="narrow-start"/></>, host);
+  const dispose = render(() => <><K.HelpPanel topics={[]}/><K.TutorialPanel tasks={[]} activeTaskId={null} activeStepId={null} startActionId="narrow-start" onTaskChange={() => {}} onStepChange={() => {}}/></>, host);
   cleanups.push(() => { dispose(); host.remove(); });
   expect(document.querySelector('[role="dialog"]')).toBeNull();
   expect(host.querySelectorAll('button[aria-expanded="false"]').length).toBe(2);

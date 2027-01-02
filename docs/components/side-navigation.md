@@ -43,13 +43,17 @@ title: 'Side navigation'
 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 
 ```ts
-export interface NavigationItem {
+export type NavigationItem = {
     id: string;
     label: string;
-    href?: string;
     description?: string;
+} & ({
+    href: string;
     children?: readonly NavigationItem[];
-}
+} | {
+    href?: never;
+    children: readonly NavigationItem[];
+});
 
 export interface LinkData {
     id?: string;

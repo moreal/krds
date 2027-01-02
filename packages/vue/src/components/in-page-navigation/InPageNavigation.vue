@@ -1,8 +1,8 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="const Id extends string, const Active extends string">
 import { ref, useId, onMounted, onUnmounted, watch, nextTick } from 'vue';
-import type { InPageNavigationContract } from '@unofficial-krds/contracts';
+import type { InPageNavigationContract, InPageNavigationIds } from '@unofficial-krds/contracts';
 import { focusDestination } from '../catalog-state';
-const p = defineProps<InPageNavigationContract>();
+const p = defineProps<InPageNavigationContract & /* @vue-ignore */ InPageNavigationIds<Id, Active>>();
 const emit = defineEmits<{
     activeChange: [
         detail: {

@@ -1,7 +1,7 @@
-import { component$, Slot, type QwikIntrinsicElements } from '@builder.io/qwik';
+import { component$, Slot, type JSXChildren, type QwikIntrinsicElements } from '@builder.io/qwik';
+import type { ActionName } from '@unofficial-krds/contracts';
 import { attrs } from '../../internal/behavior';
-export type ButtonProps = QwikIntrinsicElements['button'] & {
-    variant?: 'primary' | 'secondary' | 'tertiary' | 'text' | 'icon';
+export type ButtonProps = QwikIntrinsicElements['button'] & ActionName<JSXChildren> & {
     size?: 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge';
 };
 export const Button = component$<ButtonProps>((props) => {

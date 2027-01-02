@@ -9,15 +9,12 @@ const contracts = resolve(root, 'packages/contracts');
 const guides = 'catalog/component-guides';
 const announcesRejection = /오류가 (?:납니다|발생합니다)|(?:Type|Range)?Error`|함께 (?:쓸|줄|넘길|지정할) 수 없|함께 (?:쓰지|주지|넘기지) 않|함께 넘겨야|둘 중 하나만|빠뜨리면/;
 const decidedAtRunTime = new Map([
-  ['accordion', ['펼쳐 둘 `id`를 둘 이상 넘기면']],
   ['button', ['이름이 없으면 오류가 납니다']],
   ['calendar', ['형식이 틀리거나 `min`·`max`를 벗어난 값']],
   ['contextual-help', ['한 과업 흐름에서 도움 패널과 함께 쓰지도']],
-  ['fab', ['4개 이상 넘기면']],
   ['pagination', ['무한 스크롤과 함께 쓰지']],
   ['spinner', ['범위를 벗어나면']],
   ['step-indicator', ['3개에서 7개까지']],
-  ['tab-bar', ['5개를 넘으면']],
   ['table', ['`columns`에 없는 `id`이면']],
   ['tooltip', ['HTML `title` 속성 대신']],
 ]);

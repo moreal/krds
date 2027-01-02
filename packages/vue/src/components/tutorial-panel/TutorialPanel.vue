@@ -1,13 +1,13 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="const Task extends string, const Step extends string, const ActiveTask extends string, const ActiveStep extends string">
 import { ref, computed, watch, nextTick, useId, onMounted } from 'vue';
-import type { TutorialPanelContract, TutorialStopDetails } from '@unofficial-krds/contracts';
+import type { TutorialPanelContract, TutorialStopDetails, TutorialPanelIds } from '@unofficial-krds/contracts';
 import { useOwned, restoreStop } from '../catalog-state';
 import { useLayer } from '../catalog-layer';
 import { restore } from '../modal/stack';
 const p = withDefaults(defineProps<TutorialPanelContract & {
     startActionPresent?: boolean;
     openerId?: string;
-}>(), { open: undefined, running: undefined, defaultOpen: undefined, defaultRunning: undefined, startActionPresent: true });
+} & /* @vue-ignore */ TutorialPanelIds<Task, Step, ActiveTask, ActiveStep>>(), { open: undefined, running: undefined, defaultOpen: undefined, defaultRunning: undefined, startActionPresent: true });
 const emit = defineEmits<{
     start: [
         detail: {

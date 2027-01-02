@@ -363,7 +363,7 @@
     },
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/FABExample.svelte",
-      "reason": "Prop combinations rejected by type (2026-12-28): the example drops defaultExpanded from a FAB without actions."
+      "reason": "Prop combinations rejected by type (2026-12-28): the example drops defaultExpanded from a FAB without actions. Controlled props and actions need handlers (2027-01-01): the button now has an action."
     },
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/FileUploadExample.svelte",
@@ -400,6 +400,30 @@
     {
       "sourcePath": "docs/compatibility/vue.md",
       "reason": "Security dependency update (2026-12-28): the recorded Vite version moves from 8.3.5 to 8.3.8; no other statement changed."
+    },
+    {
+      "sourcePath": "apps/fixture-qwik/src/catalog-examples.tsx",
+      "reason": "Controlled props and actions need handlers (2027-01-01): the load-more pagination passes only loadMore, and the tutorial panel handles task and step changes."
+    },
+    {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/ButtonExample.svelte",
+      "reason": "Controlled props and actions need handlers (2027-01-01): the button props are written in the markup, because a button type now needs its content or a name."
+    },
+    {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/InPageNavigationExample.svelte",
+      "reason": "Controlled props and actions need handlers (2027-01-01): the example drops activeId, because a controlled section needs onActiveChange."
+    },
+    {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/ResizeExample.svelte",
+      "reason": "Controlled props and actions need handlers (2027-01-01): the custom levels name the one to start from."
+    },
+    {
+      "sourcePath": "apps/fixture-svelte/src/public-examples/TutorialPanelExample.svelte",
+      "reason": "Controlled props and actions need handlers (2027-01-01): the example keeps the task and the step in state and handles their changes."
+    },
+    {
+      "sourcePath": "apps/fixture-vue/src/PublicCatalogExamples.vue",
+      "reason": "Controlled props and actions need handlers (2027-01-01): the toggle tags and the tutorial panel handle the changes they ask for."
     }
   ]
 }

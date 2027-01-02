@@ -1,7 +1,7 @@
 import { For, Show, createEffect, createMemo, createSignal, createUniqueId, flush, omit, onSettled, untrack } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import { addDays, addMonths, assertDateModeUnchanged, calendarMonthGrid, calendarSwitchOptions, isCommittableDate, listboxTarget, parseIsoDate, weekday } from '@unofficial-krds/contracts';
-import type { AccessibleName, CalendarSwitch, DateDraft, DateRangeValue, DateSelection, ValueChangeDetails } from '@unofficial-krds/contracts';
+import type { AccessibleName, CalendarSwitch, DateDraft, DateRangeValue, CalendarSelection, MonthNames, ValueChangeDetails, WeekdayNames } from '@unofficial-krds/contracts';
 import { useKrdsEnvironment } from '../../providers';
 import { settleThenNotify, validateConfiguration } from '../../internal/catalog';
 import { copyValue, dateConfig, emptyValue, endpoints, interpolate, nonemptyDictionary, notifyValue, sameValue, validateValue } from './model';
@@ -11,9 +11,9 @@ export type { DateRangeValue } from '@unofficial-krds/contracts';
 export interface CalendarTranslations {
   previousMonth: string; nextMonth: string; yearSelect: string; monthSelect: string; yearLabel: string; monthOptionLabel: string; today: string; clear: string; cancel: string; confirm: string;
   selected: string; unavailable: string; adjacentMonth: string; dateLabel: string; monthLabel: string; visibleDayLabel: string;
-  startLabel: string; endLabel: string; weekdays: readonly string[]; weekdayShort: readonly string[]; months: readonly string[];
+  startLabel: string; endLabel: string; weekdays: WeekdayNames; weekdayShort: WeekdayNames; months: MonthNames;
 }
-const englishMonths = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const englishMonths: MonthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const dictionaries: Record<'ko-KR'|'en-US', CalendarTranslations> = {
   'ko-KR': { previousMonth:'이전 달', nextMonth:'다음 달', yearSelect:'연도 선택', monthSelect:'월 선택', yearLabel:'{year}년', monthOptionLabel:'{monthNumber}월', today:'오늘', clear:'지우기', cancel:'취소', confirm:'확인', selected:'선택됨', unavailable:'선택할 수 없음', adjacentMonth:'다른 달', dateLabel:'{year}년 {month}월 {day}일 {weekday}', monthLabel:'{year}년 {month}월', visibleDayLabel:'{day}일', startLabel:'시작일', endLabel:'종료일', weekdays:['일요일','월요일','화요일','수요일','목요일','금요일','토요일'], weekdayShort:['일','월','화','수','목','금','토'], months:englishMonths },
   'en-US': { previousMonth:'Previous month', nextMonth:'Next month', yearSelect:'Select year', monthSelect:'Select month', yearLabel:'{year}', monthOptionLabel:'{monthName}', today:'Today', clear:'Clear', cancel:'Cancel', confirm:'Confirm', selected:'Selected', unavailable:'Unavailable', adjacentMonth:'Outside displayed month', dateLabel:'{weekday}, {monthName} {day}, {year}', monthLabel:'{monthName} {year}', visibleDayLabel:'{day}', startLabel:'Start date', endLabel:'End date', weekdays:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], weekdayShort:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], months:englishMonths },
@@ -23,7 +23,7 @@ type CalendarBaseProps = AccessibleName<JSX.Element> & Omit<JSX.HTMLAttributes<H
   locale?: 'ko-KR'|'en-US'; translations?: Partial<CalendarTranslations>; referenceDate?: string; today?: string;
   onCancel?: () => void;
 };
-export type CalendarProps = CalendarBaseProps & (DateSelection extends infer P ? P extends { mode?: 'single' } ? P & { onConfirm?: (details:ValueChangeDetails<string|null>) => void } : P & { onConfirm?: (details:ValueChangeDetails<DateRangeValue>) => void } : never);
+export type CalendarProps = CalendarBaseProps & (CalendarSelection extends infer P ? P extends { mode?: 'single' } ? P & { onConfirm?: (details:ValueChangeDetails<string|null>) => void } : P & { onConfirm?: (details:ValueChangeDetails<DateRangeValue>) => void } : never);
 
 /** A native Solid date selector. Selection remains tentative until Confirm. */
 export function Calendar(props: CalendarProps): JSX.Element {

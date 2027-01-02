@@ -57,6 +57,8 @@ const pascal = id => id.split('-').map(w => w[0].toUpperCase() + w.slice(1)).joi
 const bounded = (name, flags = '') => new RegExp(`(^|[/#_-])${name}([./_-]|$)`, flags);
 const namesFamily = (id, family) => bounded(family).test(id) || bounded(pascal(family), 'i').test(id);
 const longestFamilyNamedIn = (id, families) => families.filter(family => namesFamily(id, family)).sort((a, b) => b.length - a.length)[0];
+const pageFrameParts = ['skip-link', 'masthead', 'header', 'footer', 'identifier'];
+const publicModuleOf = ({ framework, componentId }) => framework === 'react' && pageFrameParts.includes(componentId) ? 'page-frame' : componentId;
 export function moduleIdentity(entry, manifest, families) {
   assert.equal(manifest.framework, entry.framework, 'manifest framework');
   assert.equal(manifest.identity.package, entry.package, 'native package');
@@ -68,8 +70,9 @@ export function moduleIdentity(entry, manifest, families) {
   const inPackage = id => new RegExp(`(^|[#/])(\\.\\./)*packages/${dir}/`).test(id);
   const own = ids.filter(inPackage);
   assert.ok(own.length, `no ${entry.package} module compiled into ${entry.framework} artifact`);
-  const familyOf = id => longestFamilyNamedIn(id, families ?? [entry.componentId]);
-  const perComponent = own.filter(id => familyOf(id) === entry.componentId);
+  const publicModule = publicModuleOf(entry);
+  const familyOf = id => longestFamilyNamedIn(id, [...families ?? [entry.componentId], publicModule]);
+  const perComponent = own.filter(id => familyOf(id) === publicModule);
   const bundle = own.filter(id => /(^|\/)(index(\.qwik)?\.m?js|fesm2022\/unofficial-krds-[a-z-]+\.mjs)$/.test(id) && !familyOf(id));
   assert.ok(perComponent.length || bundle.length, `no ${entry.package} module for ${entry.componentId}`);
   for (const other of packageDirs.filter(d => d !== dir)) assert.ok(!ids.some(id => new RegExp(`(^|[#/])(\\.\\./)*packages/${other}/`).test(id)), `foreign adapter packages/${other} in ${entry.framework}`);

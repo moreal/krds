@@ -12,7 +12,7 @@ const settled = () => new Promise(resolve => setTimeout(resolve, 0));
 
 // KRDS component_08_02 L1084-1085: the opener and the panel come right after the page content.
 test('TutorialPanel places the desktop panel right after its opener in reading and Tab order', async () => {
-  const host = mount(() => <><main><button type="button">본문 작업</button></main><TutorialPanel tasks={tasks} activeTaskId="apply" activeStepId={null} defaultOpen={false} startActionId="tutorial-start"/><footer><button type="button" id="after">다음 영역</button></footer></>);
+  const host = mount(() => <><main><button type="button">본문 작업</button></main><TutorialPanel tasks={tasks} activeTaskId="apply" activeStepId={null} defaultOpen={false} startActionId="tutorial-start" onTaskChange={() => {}} onStepChange={() => {}}/><footer><button type="button" id="after">다음 영역</button></footer></>);
   const opener = host.querySelector<HTMLButtonElement>('[data-krds-part="opener"]')!;
   await userEvent.click(opener); await settled();
   const panel = panelRoot()!;
@@ -26,7 +26,7 @@ test('TutorialPanel places the desktop panel right after its opener in reading a
 // KRDS component_08_02 L965: only the narrow layout presents the panel as a modal.
 test('TutorialPanel narrow modal stays reachable above the inert page', async () => {
   await page.viewport(375, 800); cleanups.push(() => page.viewport(1280, 800));
-  const host = mount(() => <><main><button type="button">본문 작업</button></main><TutorialPanel tasks={tasks} activeTaskId="apply" activeStepId={null} defaultOpen={false} startActionId="tutorial-start"/></>);
+  const host = mount(() => <><main><button type="button">본문 작업</button></main><TutorialPanel tasks={tasks} activeTaskId="apply" activeStepId={null} defaultOpen={false} startActionId="tutorial-start" onTaskChange={() => {}} onStepChange={() => {}}/></>);
   await userEvent.click(host.querySelector<HTMLButtonElement>('[data-krds-part="opener"]')!); await settled();
   const dialog = panelRoot()!;
   expect([dialog.getAttribute('role'), dialog.getAttribute('aria-modal')]).toEqual(['dialog', 'true']);

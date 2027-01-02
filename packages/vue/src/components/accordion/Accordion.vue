@@ -1,16 +1,16 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="const Id extends string, const Used extends string">
 import { nextTick, ref, useId, watch } from 'vue';
-import type { AccordionContract } from '@unofficial-krds/contracts';
+import type { AccordionContract, AccordionIds } from '@unofficial-krds/contracts';
 import { useOwned, uniqueIds } from '../catalog-state';
-const p = defineProps<AccordionContract>();
+const p = defineProps<AccordionContract & /* @vue-ignore */ AccordionIds<Id, Used>>();
 const emit = defineEmits<{
     openChange: [
         detail: {
-            ids: readonly string[];
+            ids: readonly [] | readonly [string];
         }
     ];
 }>();
-const state = useOwned(() => p.openIds, () => p.defaultOpenIds, [] as readonly string[], ids => emit('openChange', { ids }));
+const state = useOwned(() => p.openIds, () => p.defaultOpenIds, [] as readonly string[], ids => emit('openChange', { ids: ids as readonly [string] }));
 const id = useId();
 const root = ref<HTMLElement>();
 uniqueIds(p.items);

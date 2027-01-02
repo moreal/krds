@@ -26,6 +26,37 @@ Vue와 Svelte는 컴포넌트 경로에서 default export로 가져옵니다. �
 
 Angular의 입력 컨트롤 9개(`NativeSelect`, `DateInput`, `TextInput`, `Textarea`, `Checkbox`, `Switch`, `RadioGroup`, `RangeSlider`, `QuantityToggle`)는 `ControlValueAccessor`를 구현합니다. `formControl`이나 `ngModel`로 연결합니다. 9개 모두 `@unofficial-krds/angular/forms`에서 한꺼번에 가져올 수 있습니다.
 
+## React의 페이지 틀 {#react-page-frame}
+
+React에서는 `SkipLink`, `Masthead`, `Header`, `Footer`, `Identifier`를 따로 가져올 수 없습니다. `PageFrame`이 이 컴포넌트를 공식 순서로 렌더링하므로 순서가 틀리지 않습니다.
+
+```tsx
+import { PageFrame } from '@unofficial-krds/react/page-frame';
+
+<PageFrame
+  governmentService={false}
+  header={{ home, utilityItems: [], mainNavigation }}
+  footer={footer}
+>
+  <h1>신청 안내</h1>
+</PageFrame>;
+```
+
+| 이름 | 설명 |
+| --- | --- |
+| `governmentService` **필수** | 공식 정부 서비스인지 여부입니다. `true`이면 공식 배너를 표시합니다. |
+| `institution` | 푸터 마지막에 표시할 [운영기관](../components/identifier) 정보입니다. `governmentService`가 `true`이고 `footer`를 넘길 때만 넘길 수 있습니다. |
+| `header` **필수** | [헤더](../components/header)에 넘길 값입니다. |
+| `footer` | [푸터](../components/footer)에 넘길 값입니다. |
+| `children` **필수** | 본문입니다. `PageFrame`이 `<main>`으로 감쌉니다. |
+| `beforeMain` | 헤더와 본문 사이에 둘 내용입니다. 사이드 메뉴나 브레드크럼처럼 건너뛰기 링크가 건너뛰어야 하는 것을 넣습니다. |
+| `mainId` | `<main>`의 `id`입니다. 기본값은 `main-content`입니다. |
+| `skipTargetId` | 건너뛰기 링크가 `<main>` 대신 본문 안의 제목으로 가게 할 때 그 제목의 `id`를 넘깁니다. |
+| `skipLinkLabel`, `skipLinkVisibility` | [건너뛰기 링크](../components/skip-link)의 문구와 표시 방법입니다. |
+| `extraSkipLinks` | 본문 링크 뒤에 더할 건너뛰기 링크입니다. 두 개까지 넘길 수 있습니다. |
+
+`PageFrame` 앞에 다른 요소를 두거나 `PageFrame`을 겹쳐 쓰는 것은 타입으로 막지 못합니다.
+
 ## 버전을 고를 때 {#package-and-browser-boundaries}
 
 - Svelte는 5 버전만 지원합니다.

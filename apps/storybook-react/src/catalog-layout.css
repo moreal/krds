@@ -7,3 +7,5 @@
 @media(max-width:767px){[data-krds-host="tutorial-layout"]{display:block;}}
 
 [data-krds-host="tour-targets"] input, input[data-krds-host="dirty-input"] {box-sizing:border-box;max-inline-size:100%;min-inline-size:0;}
+
+[data-krds-host="short-page"] > footer {margin-block-start:auto;}

@@ -34,11 +34,48 @@ title: 'Tab bars'
 
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `items` **필수** | `readonly {id: string; label: string; href: string; icon: string; currentIcon?: string; badge?: string \| number}[]` | — | 탭바에 표시할 페이지 링크 목록입니다. 항목마다 `label`, `href`, `icon`이 필요합니다. `icon`이 `home`, `document`, `person`, `help`, `search` 가운데 하나이면 그림 아이콘으로, 그 밖의 값이면 글자 그대로 표시합니다. `currentIcon`은 현재 페이지일 때 대신 쓸 아이콘이고, `badge`는 새 소식이나 읽지 않은 개수를 표시합니다. `menuAction`까지 합쳐 5개를 넘으면 오류가 납니다. |
 | `currentId` **필수** | `string` | — | 현재 페이지에 해당하는 항목의 `id`입니다. 그 항목을 선택된 상태로 표시합니다. 경로가 바뀌면 직접 갱신합니다. |
+| `items` **필수** | `OneToFive<TabBarItem> \| OneToFour<TabBarItem>` | — | 탭바에 표시할 페이지 링크 목록입니다. 항목마다 `label`, `href`, `icon`이 필요합니다. `icon`이 `home`, `document`, `person`, `help`, `search` 가운데 하나이면 그림 아이콘으로, 그 밖의 값이면 글자 그대로 표시합니다. `currentIcon`은 현재 페이지일 때 대신 쓸 아이콘이고, `badge`는 새 소식이나 읽지 않은 개수를 표시합니다. `menuAction`까지 합쳐 1개에서 5개까지 넣습니다. |
 | `menuAction` | `{label: string; onRequest: () => void}` | — | 넘기면 마지막 자리에 전체메뉴 버튼을 둡니다. `label`은 버튼 이름이고, 버튼을 누르면 `onRequest`가 불립니다. 전체메뉴 화면은 직접 만들어 여기서 엽니다. |
 
 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
+
+```ts
+export type OneToFive<T> = OneToFour<T> | readonly [
+    T,
+    T,
+    T,
+    T,
+    T
+];
+
+export type OneToFour<T> = OneToThree<T> | readonly [
+    T,
+    T,
+    T,
+    T
+];
+
+export type OneToThree<T> = readonly [
+    T
+] | readonly [
+    T,
+    T
+] | readonly [
+    T,
+    T,
+    T
+];
+
+export interface TabBarItem {
+    id: string;
+    label: string;
+    href: string;
+    icon: string;
+    currentIcon?: string;
+    badge?: string | number;
+}
+```
 
 ## 스타일링 {#styling}
 

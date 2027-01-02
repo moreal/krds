@@ -31,8 +31,8 @@ import { Header, SkipLink } from '@unofficial-krds/vue';
       { id: 'support', label: '지원', href: '#local-support' },
     ]"
   />
-  <section id="main-content" tabindex="-1" style="min-height: 400px">
+  <main id="main-content" tabindex="-1">
     <h1>예제 신청 서비스</h1>
     <p>지역별 신청 정보를 확인하세요.</p>
-  </section>
+  </main>
 </template>

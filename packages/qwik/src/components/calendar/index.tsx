@@ -1,14 +1,14 @@
 import { useKrdsEnvironment } from '../../providers';
 import { $, component$, useConstant, useComputed$, useId, useOnDocument, useSignal, useTask$, useVisibleTask$, type JSXChildren, type QRL } from '@builder.io/qwik';
 import { assertDateModeUnchanged, calendarMonthGrid, calendarSwitchOptions, isCommittableDate, listboxTarget, parseIsoDate } from '@unofficial-krds/contracts';
-import type { AccessibleName, CalendarSwitch, DateDraft, DateSelection, ValueChangeDetails } from '@unofficial-krds/contracts';
+import type { AccessibleName, CalendarSelection, CalendarSwitch, DateDraft, ValueChangeDetails } from '@unofficial-krds/contracts';
 import type { NativeContract } from '../../internal/catalog';
 import { attrs, controlMode, copyValue, dateConfig, emptyValue, endpoints, interpolate, notifyDate, sameValue, validateValue, type DateValue, type Locale } from '../../internal/behavior';
 import { initializeKeyboardBoundary, preventCalendarNavigation, preventCalendarSwitchKeys } from '../../internal/event-props';
 import { afterRender } from '../../internal/catalog';
 import { calendarTranslations, dayName, dayState, initialMonth, monthTarget, navigationTarget, selectedDate, switchLabel, type CalendarTranslations } from './model';
 export type { CalendarTranslations } from './model';
-export type CalendarProps = NativeContract<DateSelection> & AccessibleName<JSXChildren> & {
+export type CalendarProps = NativeContract<CalendarSelection> & AccessibleName<JSXChildren> & {
     label?: JSXChildren;
     'aria-label'?: string;
     'aria-labelledby'?: string;

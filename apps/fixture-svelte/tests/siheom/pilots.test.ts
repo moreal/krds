@@ -231,7 +231,7 @@ test('removed modal opener falls back to its nearest remaining focusable ancesto
     ancestor.append(opener);
     document.body.append(ancestor);
     opener.focus();
-    const view = render(Modal, { props: { title: 'Ancestor return', open: false } });
+    const view = render(Modal, { props: { title: 'Ancestor return', open: false, onOpenChange: () => {} } });
     await view.rerender({ open: true });
     await tick();
     opener.remove();
@@ -252,7 +252,7 @@ test('controlled Calendar rejection restores the committed selection after Confi
 test('repeated native modal and calendar-popup mount/unmount removes dialogs and restores scroll', async () => {
     const before = document.body.style.overflow;
     for (let i = 0; i < 3; i++) {
-        const modal = render(Modal, { props: { title: 'Repeated modal', open: true } });
+        const modal = render(Modal, { props: { title: 'Repeated modal', open: true, onOpenChange: () => {} } });
         await tick();
         expect(document.querySelectorAll('dialog[open]')).toHaveLength(1);
         modal.unmount();
@@ -338,7 +338,7 @@ test('an initially open Modal has no synthetic opener and uses its explicit fall
     fallback.textContent = 'Initial fallback';
     document.body.append(unrelated, fallback);
     unrelated.focus();
-    const view = render(Modal, { props: { title: 'Initially open', open: true, returnFocusId: fallback.id } });
+    const view = render(Modal, { props: { title: 'Initially open', open: true, onOpenChange: () => {}, returnFocusId: fallback.id } });
     await tick();
     view.unmount();
     await tick();

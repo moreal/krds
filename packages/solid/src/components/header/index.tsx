@@ -1,11 +1,11 @@
 import { For, Show, createSignal, createUniqueId, onSettled } from 'solid-js';
-import type { HeaderContract } from '@unofficial-krds/contracts';
+import type { HeaderContract, HeaderIds, NavigationItem } from '@unofficial-krds/contracts';
 import { owned, safeRel, ignoredKey, stateValue } from '../../internal/catalog';
 import { MainMenu } from '../main-menu';
 
 /** Optional host ID belongs to the actual Header search control. */
 export type HeaderProps = HeaderContract & { searchTriggerId?: string };
-export function Header(props: HeaderProps) {
+export function Header<const Id extends string, const Current extends string>(props: HeaderProps & HeaderIds<Id, Current>) {
   const uid = createUniqueId();
   const mobile = stateValue(() => props.mobileOpen, () => props.defaultMobileOpen, () => false, open => props.onMobileOpenChange?.({ open }));
   const [utilitiesOpen, setUtilitiesOpen] = createSignal(false);
@@ -27,6 +27,6 @@ export function Header(props: HeaderProps) {
       <Show when={props.search}>{search => <button id={props.searchTriggerId} type="button" {...owned('header', 'search')} onClick={() => search().onRequest()}>{search().label}</button>}</Show>
       <Show when={props.mainNavigation.length}><button id={props.mobileTriggerId} ref={mobileTrigger} type="button" {...owned('header', 'mobile-trigger', mobile.read() ? 'expanded' : 'collapsed')} aria-expanded={mobile.read() ? 'true' : 'false'} aria-controls={`${uid}-navigation`} onClick={() => mobile.request(!mobile.read())}>{props.mobileTriggerLabel ?? '전체메뉴'}</button></Show>
     </div>
-    <Show when={props.mainNavigation.length}><div id={`${uid}-navigation`} {...owned('header', 'navigation')}><MainMenu label={props.navigationLabel} mobileTriggerRef={() => mobileTrigger} items={props.mainNavigation} currentId={props.currentId} mobileOpen={mobile.read()} onMobileOpenChange={({ open }) => mobile.request(open)}/></div></Show>
+    <Show when={props.mainNavigation.length}><div id={`${uid}-navigation`} {...owned('header', 'navigation')}><MainMenu label={props.navigationLabel} mobileTriggerRef={() => mobileTrigger} items={props.mainNavigation as readonly NavigationItem[]} currentId={props.currentId} mobileOpen={mobile.read()} onMobileOpenChange={({ open }) => mobile.request(open)}/></div></Show>
   </header>;
 }

@@ -34,19 +34,16 @@ title: 'Table'
 | --- | --- | --- | --- |
 | `rowHeaderColumnId` | `string` | — | 행 제목으로 쓸 열의 `id`입니다. 지정하면 그 열의 셀을 행 헤더로 표시해, 화면 낭독기가 각 데이터 셀을 행 제목과 함께 읽습니다. `columns`에 없는 `id`이면 오류가 납니다. |
 | `caption` **필수** | `string` | — | 표의 제목이자 설명입니다. 표의 목적과 어떤 헤더로 구성되는지를 문장으로 적습니다. |
-| `columns` **필수** | `readonly TableColumn[]` | — | 열 정의 목록입니다. `label`은 열 헤더 문구이고, `kind`가 `number`인 열은 끝쪽(오른쪽)으로, `text`와 `date`인 열은 시작쪽(왼쪽)으로 정렬합니다. `sortable`이 `true`인 열은 `onSortChange`를 함께 넘겼을 때 헤더에 정렬 버튼이 생깁니다. 우편번호처럼 양을 나타내지 않는 숫자는 `text`로 지정합니다. |
+| `columns` **필수** | `readonly PlainTableColumn[] \| readonly TableColumn[]` | — | 열 정의 목록입니다. `label`은 열 헤더 문구이고, `kind`가 `number`인 열은 끝쪽(오른쪽)으로, `text`와 `date`인 열은 시작쪽(왼쪽)으로 정렬합니다. `sortable`이 `true`인 열은 헤더에 정렬 버튼이 생기며, 이때 `onSortChange`가 필수입니다. 우편번호처럼 양을 나타내지 않는 숫자는 `text`로 지정합니다. |
+| `onSortChange` | `(detail: {columnId: string; direction: 'ascending' \| 'descending'}) => void` | — | 사용자가 열 헤더의 정렬 버튼을 누르면 불리고, 요청한 `columnId`와 `direction`을 받습니다. 지금 오름차순으로 정렬된 열을 누르면 `descending`을, 그 밖에는 `ascending`을 요청합니다. 여기서 `rows`를 다시 정렬하고 `sort`를 갱신합니다. |
 | `rows` **필수** | `readonly {id: string; cells: Readonly<Record<string, string \| number \| null>>}[]` | — | 행 데이터 목록입니다. `cells`는 열 `id`를 키로 하는 값의 묶음이며, 값이 `null`인 셀에는 대시를 표시합니다. |
 | `sort` | `{columnId: string; direction: 'ascending' \| 'descending'}` | — | 현재 정렬 기준 열과 방향입니다. 해당 열 헤더에 정렬 방향을 표시합니다. 생략하면 어느 열도 정렬된 상태로 표시하지 않습니다. 정렬을 제공한다면 처음에는 첫 번째 열을 기준으로 정렬해 둡니다. |
-| `onSortChange` | `(detail: {columnId: string; direction: 'ascending' \| 'descending'}) => void` | — | 사용자가 열 헤더의 정렬 버튼을 누르면 불리고, 요청한 `columnId`와 `direction`을 받습니다. 지금 오름차순으로 정렬된 열을 누르면 `descending`을, 그 밖에는 `ascending`을 요청합니다. 넘기지 않으면 정렬 버튼이 생기지 않습니다. 여기서 `rows`를 다시 정렬하고 `sort`를 갱신합니다. |
 
 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/README.md#native-content-and-event-transport).
 
 ```ts
-export interface TableColumn {
-    id: string;
-    label: string;
-    kind: 'text' | 'number' | 'date';
-    sortable?: boolean;
+export interface PlainTableColumn extends TableColumn {
+    sortable?: false;
 }
 ```
 

@@ -29,6 +29,7 @@ const props: ResizeProps = {
       "percent": 130
     }
   ],
+  "defaultValue": "100",
   "defaultOpen": false
 };
 </script>

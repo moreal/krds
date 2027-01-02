@@ -1,8 +1,9 @@
 import { useControlledMode } from '../../use-controlled-mode.js';
-import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import type { AccessibleName, ControlledValue } from '@unofficial-krds/contracts';
+import { useId, useLayoutEffect, useRef, useState, type ReactNode, type ReactElement } from 'react';
+import type { AccessibleName, ControlledValue, TabsIds } from '@unofficial-krds/contracts';
 export interface TabItem { value: string; label: ReactNode; panel: ReactNode; disabled?: boolean; id?: string; }
-export type TabsProps = ControlledValue<string> & AccessibleName<ReactNode> & { label?: ReactNode; 'aria-label'?: string; 'aria-labelledby'?: string; items: TabItem[]; activationMode?: 'manual' | 'automatic'; orientation?: 'horizontal' | 'vertical'; id?: string; };
+export type TabsProps = ControlledValue<string> & AccessibleName<NonNullable<ReactNode>> & { label?: ReactNode; 'aria-label'?: string; 'aria-labelledby'?: string; items: readonly TabItem[]; activationMode?: 'manual' | 'automatic'; orientation?: 'horizontal' | 'vertical'; id?: string; };
+export function Tabs<const Id extends string, const Used extends string>(props: TabsProps & TabsIds<TabItem, Id, Used>): ReactElement;
 export function Tabs(props: TabsProps) {
   const controlled = useControlledMode(props.value, props.defaultValue, 'Tabs');
   const generatedId = useId(); const id = props.id ?? generatedId;

@@ -1,4 +1,4 @@
-import { isCommittableDate, parseIsoDate, type DateDraft } from '@unofficial-krds/contracts';
+import { isCommittableDate, parseIsoDate, type DateDraft, type MonthNames, type WeekdayNames } from '@unofficial-krds/contracts';
 import type { DateValue, Locale, CalendarTranslations, DateInputTranslations } from './types.js';
 export const empty = (mode: string): DateValue => mode === 'range' ? { start: null, end: null } : null;
 export const texts = (value: DateDraft): [
@@ -38,9 +38,9 @@ export function dictionary<T extends object>(base: T, overrides?: Partial<T>): T
             throw new RangeError('Empty translation');
     return out;
 }
-export const weekdaysKo = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
-export const weekdaysEn = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-export const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export const weekdaysKo: WeekdayNames = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+export const weekdaysEn: WeekdayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+export const monthsEn: MonthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export function calendarDictionary(locale: Locale, override?: Partial<CalendarTranslations>): CalendarTranslations {
     const en = locale === 'en-US';
     const out = dictionary({ yearSelect: en ? 'Select year' : '연도 선택', monthSelect: en ? 'Select month' : '월 선택', yearLabel: en ? '{year}' : '{year}년', monthOptionLabel: en ? '{monthName}' : '{monthNumber}월', previousMonth: en ? 'Previous month' : '이전 달', nextMonth: en ? 'Next month' : '다음 달', today: en ? 'Today' : '오늘', clear: en ? 'Clear' : '지우기', cancel: en ? 'Cancel' : '취소', confirm: en ? 'Confirm' : '확인', selected: en ? 'Selected' : '선택됨', unavailable: en ? 'Unavailable' : '선택할 수 없음', adjacentMonth: en ? 'Outside displayed month' : '다른 달', dateLabel: en ? '{weekday}, {monthName} {day}, {year}' : '{year}년 {month}월 {day}일 {weekday}', visibleDayLabel: en ? '{day}' : '{day}일', monthLabel: en ? '{monthName} {year}' : '{year}년 {month}월', startLabel: en ? 'Start date' : '시작일', endLabel: en ? 'End date' : '종료일', weekdays: en ? weekdaysEn : weekdaysKo, months: monthsEn }, override);

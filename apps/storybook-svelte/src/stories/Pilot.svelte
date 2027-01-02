@@ -18,6 +18,7 @@ let selected = $state('seoul');
 let modalOpen = $state(untrack(() => open));
 let date = $state<string | null>(null);
 let tab = $state('first');
+let range = $state(untrack(() => value as DateRangeValue));
 </script>
 <main style="max-width:48rem;padding:1rem">
 <h1>KRDS Svelte</h1>
@@ -40,5 +41,5 @@ let tab = $state('first');
  {:else if kind==='date-input'}
 <DateInput label="날짜" value={date} {invalid} error={errorMessage} onValueChange={({value})=>{date=value as string|null;}} {referenceDate}/>
  {:else if kind==='calendar'}
-<Calendar mode="range" value={value as DateRangeValue} {referenceDate} {today} label="기간 선택"/>{/if}
+<Calendar mode="range" value={range} onValueChange={({value})=>{range=value;}} {referenceDate} {today} label="기간 선택"/>{/if}
 </main>

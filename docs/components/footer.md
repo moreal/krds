@@ -13,6 +13,7 @@ title: 'Footer'
 
 ## 알아 둘 점 {#notes}
 
+- React에서는 따로 내보내지 않습니다. 같은 값을 [`PageFrame`](../compatibility/README.md#react-page-frame)의 `footer`로 넘기고, 운영기관 정보는 `institution`으로 넘깁니다.
 - 본문이 짧을 때 푸터를 화면 맨 아래에 붙이는 일은 페이지 레이아웃에서 처리합니다.
 
 ## 접근성 {#accessibility}

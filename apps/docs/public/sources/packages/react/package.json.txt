@@ -7,7 +7,7 @@
     "lint": "node ../../tools/check-workspace.mjs",
     "prepublishOnly": "node ../../tools/block-publish.mjs",
     "build:local": "vite build && tsc -p tsconfig.json --emitDeclarationOnly",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json"
   },
   "devDependencies": {
     "@types/node": "24.13.3",
@@ -98,18 +98,6 @@
       "types": "./dist/components/fab/index.d.ts",
       "import": "./dist/fab.js"
     },
-    "./footer": {
-      "types": "./dist/components/footer/index.d.ts",
-      "import": "./dist/footer.js"
-    },
-    "./header": {
-      "types": "./dist/components/header/index.d.ts",
-      "import": "./dist/header.js"
-    },
-    "./identifier": {
-      "types": "./dist/components/identifier/index.d.ts",
-      "import": "./dist/identifier.js"
-    },
     "./image": {
       "types": "./dist/components/image/index.d.ts",
       "import": "./dist/image.js"
@@ -126,9 +114,9 @@
       "types": "./dist/components/main-menu/index.d.ts",
       "import": "./dist/main-menu.js"
     },
-    "./masthead": {
-      "types": "./dist/components/masthead/index.d.ts",
-      "import": "./dist/masthead.js"
+    "./page-frame": {
+      "types": "./dist/components/page-frame/index.d.ts",
+      "import": "./dist/page-frame.js"
     },
     "./pagination": {
       "types": "./dist/components/pagination/index.d.ts",
@@ -149,10 +137,6 @@
     "./side-navigation": {
       "types": "./dist/components/side-navigation/index.d.ts",
       "import": "./dist/side-navigation.js"
-    },
-    "./skip-link": {
-      "types": "./dist/components/skip-link/index.d.ts",
-      "import": "./dist/skip-link.js"
     },
     "./spinner": {
       "types": "./dist/components/spinner/index.d.ts",

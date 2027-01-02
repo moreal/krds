@@ -62,14 +62,14 @@ test('G5 deep current SideNavigation exposes its branch with two-level progressi
 });
 test('G5 externally accepted branch collapse returns a focused descendant to its own trigger', () => {
   const [ids, setIds] = createSignal<readonly string[]>(['a', 'b']);
-  const host = mount(() => <K.SideNavigation items={tree} expandedIds={ids()}/>);
+  const host = mount(() => <K.SideNavigation items={tree} expandedIds={ids()} onExpandedChange={() => {}}/>);
   host.querySelector<HTMLElement>('a')!.focus(); setIds(['a']); flushSync();
   expect(document.activeElement?.textContent).toContain('B');
 });
 
 test('G6 asynchronous load-more waits for actual append then scrolls and focuses exactly once', async () => {
   const [shown, setShown] = createSignal(1), [pending, setPending] = createSignal(false);
-  const host = mount(() => <><K.Pagination variant="load-more" pageCount={3} hrefForPage={n => `#${n}`} loadMore={{ shown: shown(), total: 3, pending: pending(), firstNewItemId: 'async-added', onLoadMore: () => setPending(true) }}/><div style={{ height: '2500px' }}/><Show when={shown() > 1}><article id="async-added">Appended result</article></Show></>);
+  const host = mount(() => <><K.Pagination variant="load-more" loadMore={{ shown: shown(), total: 3, pending: pending(), firstNewItemId: 'async-added', onLoadMore: () => setPending(true) }}/><div style={{ height: '2500px' }}/><Show when={shown() > 1}><article id="async-added">Appended result</article></Show></>);
   host.querySelector<HTMLButtonElement>('button')!.click();
   await new Promise(resolve => setTimeout(resolve, 0)); setShown(2); setPending(false); await flush();
   expect(document.activeElement?.id).toBe('async-added'); expect(window.scrollY).toBeGreaterThan(0);
@@ -99,7 +99,7 @@ test('G9 Header defaults horizontal and MainMenu renders supplied submenu headin
 
 test('G10 an actual committed Carousel slide change safely focuses play-pause before hiding its focused slide', () => {
   const [index, setIndex] = createSignal(0);
-  const host = mount(() => <K.Carousel index={index()} items={[{ id: 'one', label: 'One', content: 'One' }, { id: 'two', label: 'Two', content: 'Two' }]}/>);
+  const host = mount(() => <K.Carousel index={index()} onIndexChange={() => {}} items={[{ id: 'one', label: 'One', content: 'One' }, { id: 'two', label: 'Two', content: 'Two' }]}/>);
   const content = host.querySelector<HTMLElement>('[data-krds-part="slide"] p')!; content.tabIndex = 0; content.focus();
   setIndex(1); flushSync(); expect(document.activeElement).toBe(host.querySelector('[data-krds-part="play-pause"]'));
 });
@@ -115,7 +115,7 @@ test('G12 same-ID Snackbar action removal restores initiator and resets lost hov
   const [message, setMessage] = createSignal<K.SnackbarProps['message']>(null);
   const [action, setAction] = createSignal<K.SnackbarProps['action']>({ id: 'save', kind: 'button', label: 'Save' });
   const dismissed: unknown[] = [];
-  const host = mount(() => <><button id="snack-initiator">Initiate</button><K.Snackbar message={message()} action={action()} durationMs={1000} onDismiss={d => dismissed.push(d)}/></>);
+  const host = mount(() => <><button id="snack-initiator">Initiate</button><K.Snackbar message={message()} action={action()} onAction={() => {}} durationMs={1000} onDismiss={d => dismissed.push(d)}/></>);
   host.querySelector<HTMLButtonElement>('#snack-initiator')!.focus(); setMessage({ id: 'same', title: 'Saved', text: 'Result' }); flushSync();
   host.querySelector<HTMLButtonElement>('[data-krds-part="action"]')!.focus(); setAction(undefined); await flush();
   expect(document.activeElement?.id).toBe('snack-initiator');
@@ -149,7 +149,7 @@ test('G13 a rejected native handle drag emits one drag request and suppresses it
 
 test('G6 accepted append work cannot focus after Pagination has been disposed', async () => {
   const [shown, setShown] = createSignal(1), [pending, setPending] = createSignal(false), [visible, setVisible] = createSignal(true);
-  const host = mount(() => <><button id="append-outside">Outside</button><Show when={visible()}><K.Pagination variant="load-more" pageCount={2} hrefForPage={n => `#${n}`} loadMore={{ shown: shown(), total: 2, pending: pending(), firstNewItemId: 'disposed-append', onLoadMore: () => setPending(true) }}/></Show><article id="disposed-append">Later result</article></>);
+  const host = mount(() => <><button id="append-outside">Outside</button><Show when={visible()}><K.Pagination variant="load-more" loadMore={{ shown: shown(), total: 2, pending: pending(), firstNewItemId: 'disposed-append', onLoadMore: () => setPending(true) }}/></Show><article id="disposed-append">Later result</article></>);
   host.querySelector<HTMLButtonElement>('[data-krds-part="load-more"]')!.click(); setShown(2); setPending(false); setVisible(false);
   host.querySelector<HTMLButtonElement>('#append-outside')!.focus(); await flush();
   expect(document.activeElement?.id).toBe('append-outside');
@@ -159,24 +159,24 @@ test('G12 same-ID button-to-link replacement restores its removed initiator thro
   const [message, setMessage] = createSignal<K.SnackbarProps['message']>(null);
   const [action, setAction] = createSignal<K.SnackbarProps['action']>({ id: 'a', kind: 'button', label: 'Act' });
   const [initiator, setInitiator] = createSignal(true);
-  const host = mount(() => <div id="snackbar-ancestor" tabindex={-1}><Show when={initiator()}><button id="replacement-initiator">Show</button></Show><K.Snackbar message={message()} action={action()} onDismiss={() => {}}/></div>);
+  const host = mount(() => <div id="snackbar-ancestor" tabindex={-1}><Show when={initiator()}><button id="replacement-initiator">Show</button></Show><K.Snackbar message={message()} action={action()} onAction={() => {}} onDismiss={() => {}}/></div>);
   host.querySelector<HTMLButtonElement>('button')!.focus(); setMessage({ id: 'same', title: 'Title', text: 'Message' }); flushSync();
   host.querySelector<HTMLButtonElement>('[data-krds-part="action"]')!.focus(); setInitiator(false); setAction({ id: 'a', kind: 'link', label: 'Route', href: '#route' }); await flush();
   expect(document.activeElement?.id).toBe('snackbar-ancestor');
 });
 
-const deep = [{ id: '1', label: 'One', children: [{ id: '2', label: 'Two', children: [{ id: '3', label: 'Three', children: [{ id: '4', label: 'Four' }] }] }] }];
-test('G14 FAB rejects four actions', () => { expect(() => mount(() => <K.FAB label="Actions" icon="plus" actions={Array.from({ length: 4 }, (_, i) => ({ id: String(i), label: String(i), onAction() {} }))}/>)).toThrow(TypeError); });
-test('G14 TabBar rejects a sixth total terminal action', () => { expect(() => mount(() => <K.TabBar currentId="0" items={Array.from({ length: 5 }, (_, i) => ({ id: String(i), label: String(i), href: `#${i}`, icon: '+' }))} menuAction={{ label: 'Menu', onRequest() {} }}/>)).toThrow(TypeError); });
+const deep = [{ id: '1', label: 'One', children: [{ id: '2', label: 'Two', children: [{ id: '3', label: 'Three', children: [{ id: '4', label: 'Four', href: '#four' }] }] }] }];
+test('G14 FAB rejects four actions', () => { expect(() => mount(() => <K.FAB label="Actions" icon="plus" actions={Array.from({ length: 4 }, (_, i) => ({ id: String(i), label: String(i), onAction() {} })) as unknown as readonly [NonNullable<K.FABProps['actions']>[0]]}/>)).toThrow(TypeError); });
+test('G14 TabBar rejects a sixth total terminal action', () => { expect(() => mount(() => <K.TabBar currentId="0" items={Array.from({ length: 5 }, (_, i) => ({ id: String(i), label: String(i), href: `#${i}`, icon: '+' })) as unknown as [K.TabBarProps['items'][0]]} menuAction={{ label: 'Menu', onRequest() {} }}/>)).toThrow(TypeError); });
 test('G14 MainMenu accepts deeper drilldown data without exposing a fourth level', () => { const host=mount(() => <K.MainMenu items={deep}/>); expect(host.querySelector('[data-krds-part="root"]')).not.toBeNull(); expect([...host.querySelectorAll('a,button')].filter(node=>node.getClientRects().length&&node.textContent==='Four')).toHaveLength(0); });
 test('G14 InPageNavigation rejects a fourth level', () => { expect(() => mount(() => <K.InPageNavigation sections={deep}/>)).toThrow(TypeError); });
 test('G14 Accordion rejects duplicate item IDs and unknown committed open IDs', () => {
   expect(() => mount(() => <K.Accordion items={[{ id: 'same', title: 'One', content: 'One' }, { id: 'same', title: 'Two', content: 'Two' }]}/>)).toThrow(TypeError);
-  expect(() => mount(() => <K.Accordion items={[{ id: 'one', title: 'One', content: 'One' }]} openIds={['unknown']}/>)).toThrow(TypeError);
+  expect(() => mount(() => <K.Accordion items={[{ id: 'one', title: 'One', content: 'One' }]} defaultOpenIds={['unknown' as string]}/>)).toThrow(TypeError);
 });
 
 test('G15 Tag keyboard reentry starts at the first enabled item after roving away', async () => {
-  const host = mount(() => <><button tabindex={0}>Before tags</button><K.Tag mode="toggle" items={[{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }]}/><button tabindex={0}>After tags</button></>);
+  const host = mount(() => <><button tabindex={0}>Before tags</button><K.Tag mode="toggle" onSelectionChange={() => {}} items={[{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }]}/><button tabindex={0}>After tags</button></>);
   host.querySelector<HTMLButtonElement>('button')!.focus(); await userEvent.keyboard('{Tab}{ArrowRight}{Tab}{Shift>}{Tab}{/Shift}');
   expect(document.activeElement?.textContent).toBe('A');
 });

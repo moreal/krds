@@ -17,7 +17,7 @@
     {
       "framework": "react",
       "sourcePath": "packages/react/examples/catalog.tsx",
-      "sourceSha256": "563614bc5217cb06aa4a69adf5d61f8dd57d0ff6f6ad77bb788d3a3896905fb5",
+      "sourceSha256": "5ea072e22db807227bd4b1de7776ce47246f7d54cbe477c6c38b24757d8df8db",
       "componentIds": [
         "button",
         "native-select",
@@ -199,7 +199,7 @@
     {
       "framework": "solid",
       "sourcePath": "apps/fixture-solid/src/catalog-examples.tsx",
-      "sourceSha256": "23a2160a4cdaa4c057a71d71ff88f49a19c5903f392671d53ba223f58c24afc9",
+      "sourceSha256": "fa7b8969b9ca8e5a2eb4952b76291f88ea92db5307dd765b63346e492ed7b00f",
       "componentIds": [
         "masthead",
         "identifier",
@@ -804,7 +804,7 @@
     {
       "framework": "svelte",
       "sourcePath": "apps/fixture-svelte/src/public-examples/InPageNavigationExample.svelte",
-      "sourceSha256": "a4da0b7107c3170dc080dd6f8b08704a8bd808988500e5811aa2d8fe9644f39a",
+      "sourceSha256": "5975e9b2bc7e4b299e716327dce003272e13fd3281473adb53fc0fcea0c7be3b",
       "componentIds": [
         "in-page-navigation"
       ],
@@ -1796,7 +1796,7 @@
     {
       "framework": "svelte",
       "sourcePath": "apps/fixture-svelte/src/public-examples/ButtonExample.svelte",
-      "sourceSha256": "cf9645fe83ea54f609df91cf30e94da177f472dc15d3a78227ecbd593954376a",
+      "sourceSha256": "93f5d13f271203f9def7a85fd036b005ef2b961999714565f46017820b6a5487",
       "componentIds": [
         "button"
       ],
@@ -1858,7 +1858,7 @@
     {
       "framework": "svelte",
       "sourcePath": "apps/fixture-svelte/src/public-examples/FABExample.svelte",
-      "sourceSha256": "a46694a42be9bed6116457dcf3a24b521b49fcf44f9d82bd126ec49f9e91456a",
+      "sourceSha256": "ac301b1e8306995b68b67e8f89306f6bbd194d5adfa5dd0c40656efd3302d77e",
       "componentIds": [
         "fab"
       ],
@@ -2416,7 +2416,7 @@
     {
       "framework": "svelte",
       "sourcePath": "apps/fixture-svelte/src/public-examples/TutorialPanelExample.svelte",
-      "sourceSha256": "b5267b8375a597d171bfdc9e4fb3d0a37394c8f88a705754de228b2bdb079735",
+      "sourceSha256": "61587aa400ebc42f429e9a506223c239c00fe706c3cc066da23e2d449442416a",
       "componentIds": [
         "tutorial-panel"
       ],
@@ -3036,7 +3036,7 @@
     {
       "framework": "svelte",
       "sourcePath": "apps/fixture-svelte/src/public-examples/ResizeExample.svelte",
-      "sourceSha256": "51fafda76351bf338e5c3dff1426cb51516bc1fb162270227d095d4705e566b4",
+      "sourceSha256": "f796d83a4f88a98bb3d5c642b863ee61abfe09390308a7cabaaa29e0bab7341a",
       "componentIds": [
         "resize"
       ],
@@ -3656,7 +3656,7 @@
     {
       "framework": "vue",
       "sourcePath": "apps/fixture-vue/src/PublicCatalogExamples.vue",
-      "sourceSha256": "4ccde4d891310f5367d4b333be2faacb057a1e8e228bff50d82f08ee316d44f7",
+      "sourceSha256": "328e9a7afb92faf43b93bb2333cc02e96251fe433babc5cd90b9f069c767a904",
       "componentIds": [
         "accessible-media",
         "accordion",
@@ -3947,7 +3947,7 @@
     {
       "framework": "qwik",
       "sourcePath": "apps/fixture-qwik/src/catalog-examples.tsx",
-      "sourceSha256": "bbc15bd26bd38eb323fb666532031ca204c7930b8ca8ef0b2e843e61b37c4a30",
+      "sourceSha256": "3d4e22e6e23ee307f8034dc210593ad21de42aadafc1e87f8306efa81d4b56a6",
       "componentIds": [
         "masthead",
         "identifier",
@@ -4859,26 +4859,26 @@
     {
       "sourcePath": "packages/react/package.json",
       "outputPath": "sources/packages/react/package.json.txt",
-      "bytes": 8446,
-      "sha256": "dbb6533ebb787b6cfa8dfb6c322bc89ec20d871d1ec70ccc22f4e5cc3ce7207e"
+      "bytes": 8004,
+      "sha256": "e01c6d6787619e35bab652ef2cbb120a8bac83592f61517e29675d52c194a0d9"
     },
     {
       "sourcePath": "docs/compatibility/react.md",
       "outputPath": "sources/docs/compatibility/react.md.txt",
-      "bytes": 3482,
-      "sha256": "7d5128873df6c9ba435675adbd052b55b7a703b6ed7f3974f6682038c79300a4"
+      "bytes": 3620,
+      "sha256": "7437b5ee84a8e4423f428edf1e1e53848805f860f01859e34d379d6002c5e8d2"
     },
     {
       "sourcePath": "packages/react/examples/catalog.tsx",
       "outputPath": "sources/packages/react/examples/catalog.tsx.txt",
-      "bytes": 22503,
-      "sha256": "563614bc5217cb06aa4a69adf5d61f8dd57d0ff6f6ad77bb788d3a3896905fb5"
+      "bytes": 22413,
+      "sha256": "5ea072e22db807227bd4b1de7776ce47246f7d54cbe477c6c38b24757d8df8db"
     },
     {
       "sourcePath": "apps/fixture-react/src/CatalogExample.tsx",
       "outputPath": "sources/apps/fixture-react/src/CatalogExample.tsx.txt",
-      "bytes": 37806,
-      "sha256": "78be90ee085444c56741e3b35045980899c186377be05b48634e440498cacfcf"
+      "bytes": 38901,
+      "sha256": "d8cf54e5a80ba57fae10e7506bb7ce4f8188ed44f50c6762e03b8818e53471e9"
     },
     {
       "sourcePath": "apps/fixture-react/src/main.tsx",
@@ -4907,8 +4907,8 @@
     {
       "sourcePath": "apps/fixture-solid/src/catalog-examples.tsx",
       "outputPath": "sources/apps/fixture-solid/src/catalog-examples.tsx.txt",
-      "bytes": 11771,
-      "sha256": "23a2160a4cdaa4c057a71d71ff88f49a19c5903f392671d53ba223f58c24afc9"
+      "bytes": 11815,
+      "sha256": "fa7b8969b9ca8e5a2eb4952b76291f88ea92db5307dd765b63346e492ed7b00f"
     },
     {
       "sourcePath": "apps/fixture-solid/src/main.tsx",
@@ -4919,8 +4919,8 @@
     {
       "sourcePath": "packages/svelte/package.json",
       "outputPath": "sources/packages/svelte/package.json.txt",
-      "bytes": 12092,
-      "sha256": "ed6c518f81d68cc1ab172d9184954fb6c3336a412a5d77b232bec4cbc8ef23e2"
+      "bytes": 12140,
+      "sha256": "e4cb527f56feabbc32c8cd515134d226e822420f1d5ef4c211d900d35f5e6175"
     },
     {
       "sourcePath": "docs/compatibility/svelte.md",
@@ -4979,8 +4979,8 @@
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/InPageNavigationExample.svelte",
       "outputPath": "sources/apps/fixture-svelte/src/public-examples/InPageNavigationExample.svelte.txt",
-      "bytes": 549,
-      "sha256": "a4da0b7107c3170dc080dd6f8b08704a8bd808988500e5811aa2d8fe9644f39a"
+      "bytes": 523,
+      "sha256": "5975e9b2bc7e4b299e716327dce003272e13fd3281473adb53fc0fcea0c7be3b"
     },
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/PaginationExample.svelte",
@@ -5075,14 +5075,14 @@
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/ButtonExample.svelte",
       "outputPath": "sources/apps/fixture-svelte/src/public-examples/ButtonExample.svelte.txt",
-      "bytes": 266,
-      "sha256": "cf9645fe83ea54f609df91cf30e94da177f472dc15d3a78227ecbd593954376a"
+      "bytes": 164,
+      "sha256": "93f5d13f271203f9def7a85fd036b005ef2b961999714565f46017820b6a5487"
     },
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/FABExample.svelte",
       "outputPath": "sources/apps/fixture-svelte/src/public-examples/FABExample.svelte.txt",
-      "bytes": 260,
-      "sha256": "a46694a42be9bed6116457dcf3a24b521b49fcf44f9d82bd126ec49f9e91456a"
+      "bytes": 357,
+      "sha256": "ac301b1e8306995b68b67e8f89306f6bbd194d5adfa5dd0c40656efd3302d77e"
     },
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/RadioGroupExample.svelte",
@@ -5135,8 +5135,8 @@
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/TutorialPanelExample.svelte",
       "outputPath": "sources/apps/fixture-svelte/src/public-examples/TutorialPanelExample.svelte.txt",
-      "bytes": 973,
-      "sha256": "b5267b8375a597d171bfdc9e4fb3d0a37394c8f88a705754de228b2bdb079735"
+      "bytes": 1141,
+      "sha256": "61587aa400ebc42f429e9a506223c239c00fe706c3cc066da23e2d449442416a"
     },
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/ContextualHelpExample.svelte",
@@ -5195,8 +5195,8 @@
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/ResizeExample.svelte",
       "outputPath": "sources/apps/fixture-svelte/src/public-examples/ResizeExample.svelte.txt",
-      "bytes": 679,
-      "sha256": "51fafda76351bf338e5c3dff1426cb51516bc1fb162270227d095d4705e566b4"
+      "bytes": 704,
+      "sha256": "f796d83a4f88a98bb3d5c642b863ee61abfe09390308a7cabaaa29e0bab7341a"
     },
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/AccessibleMediaExample.svelte",
@@ -5261,8 +5261,8 @@
     {
       "sourcePath": "packages/vue/package.json",
       "outputPath": "sources/packages/vue/package.json.txt",
-      "bytes": 8742,
-      "sha256": "6f9ac73b2431892812c0a6bf36f44c1cbf0c8334e0ae2b3c8a31dd2fecebbbbb"
+      "bytes": 8775,
+      "sha256": "f838b76226f8afa2f56785cd76089d6c119c40a74b9ebe898242bc34dab25fad"
     },
     {
       "sourcePath": "docs/compatibility/vue.md",
@@ -5273,8 +5273,8 @@
     {
       "sourcePath": "apps/fixture-vue/src/PublicCatalogExamples.vue",
       "outputPath": "sources/apps/fixture-vue/src/PublicCatalogExamples.vue.txt",
-      "bytes": 10178,
-      "sha256": "4ccde4d891310f5367d4b333be2faacb057a1e8e228bff50d82f08ee316d44f7"
+      "bytes": 10322,
+      "sha256": "328e9a7afb92faf43b93bb2333cc02e96251fe433babc5cd90b9f069c767a904"
     },
     {
       "sourcePath": "apps/fixture-vue/src/ConsumerExample.vue",
@@ -5285,8 +5285,8 @@
     {
       "sourcePath": "apps/fixture-vue/src/CatalogExamples.vue",
       "outputPath": "sources/apps/fixture-vue/src/CatalogExamples.vue.txt",
-      "bytes": 28369,
-      "sha256": "eeee54319fa64a52702bbe1c0f35e1dc5165f4ef8e06f7e8a82e6687d2ccf6f0"
+      "bytes": 28344,
+      "sha256": "ddf6da1be8428a3130d72a83b4b7ebd5365d8c2f55501af984cf72180ab75b14"
     },
     {
       "sourcePath": "packages/lit/package.json",
@@ -5315,8 +5315,8 @@
     {
       "sourcePath": "packages/qwik/package.json",
       "outputPath": "sources/packages/qwik/package.json.txt",
-      "bytes": 13284,
-      "sha256": "e7ca776d30bf7d613b8085f0ec3b16aeec9f5e6aa43135932da5ec01fc9b4e64"
+      "bytes": 13313,
+      "sha256": "0d8ace8b2b7fafa8d6466568b6287acc0bb8681631e10e9da126c8d004b7552c"
     },
     {
       "sourcePath": "docs/compatibility/qwik.md",
@@ -5327,8 +5327,8 @@
     {
       "sourcePath": "apps/fixture-qwik/src/catalog-examples.tsx",
       "outputPath": "sources/apps/fixture-qwik/src/catalog-examples.tsx.txt",
-      "bytes": 15684,
-      "sha256": "bbc15bd26bd38eb323fb666532031ca204c7930b8ca8ef0b2e843e61b37c4a30"
+      "bytes": 15669,
+      "sha256": "3d4e22e6e23ee307f8034dc210593ad21de42aadafc1e87f8306efa81d4b56a6"
     },
     {
       "sourcePath": "apps/fixture-qwik/src/examples.tsx",
@@ -9811,8 +9811,8 @@
     },
     {
       "path": "packages/contracts/src/full-catalog.ts",
-      "bytes": 60552,
-      "sha256": "ae3e91cecf63208a4e67147bb418dcccabf2357979180238c0ec0cb8e5a32768"
+      "bytes": 66010,
+      "sha256": "86a82c74a9d3dc8e9a1e031a04551b4df6344fff4cab8762a9d32e5603f0ca6d"
     },
     {
       "path": "packages/contracts/src/types.ts",
@@ -9826,8 +9826,8 @@
     },
     {
       "path": "packages/react/package.json",
-      "bytes": 8446,
-      "sha256": "dbb6533ebb787b6cfa8dfb6c322bc89ec20d871d1ec70ccc22f4e5cc3ce7207e"
+      "bytes": 8004,
+      "sha256": "e01c6d6787619e35bab652ef2cbb120a8bac83592f61517e29675d52c194a0d9"
     },
     {
       "path": "packages/solid/package.json",
@@ -9836,13 +9836,13 @@
     },
     {
       "path": "packages/svelte/package.json",
-      "bytes": 12092,
-      "sha256": "ed6c518f81d68cc1ab172d9184954fb6c3336a412a5d77b232bec4cbc8ef23e2"
+      "bytes": 12140,
+      "sha256": "e4cb527f56feabbc32c8cd515134d226e822420f1d5ef4c211d900d35f5e6175"
     },
     {
       "path": "packages/vue/package.json",
-      "bytes": 8742,
-      "sha256": "6f9ac73b2431892812c0a6bf36f44c1cbf0c8334e0ae2b3c8a31dd2fecebbbbb"
+      "bytes": 8775,
+      "sha256": "f838b76226f8afa2f56785cd76089d6c119c40a74b9ebe898242bc34dab25fad"
     },
     {
       "path": "packages/lit/package.json",
@@ -9851,8 +9851,8 @@
     },
     {
       "path": "packages/qwik/package.json",
-      "bytes": 13284,
-      "sha256": "e7ca776d30bf7d613b8085f0ec3b16aeec9f5e6aa43135932da5ec01fc9b4e64"
+      "bytes": 13313,
+      "sha256": "0d8ace8b2b7fafa8d6466568b6287acc0bb8681631e10e9da126c8d004b7552c"
     },
     {
       "path": "packages/angular/package.json",
@@ -9907,12 +9907,12 @@
     {
       "path": "apps/docs/example-evidence.json",
       "bytes": 198708,
-      "sha256": "9a5b5d78550cd38d1e23da70a23084802fd90ab67441ef86a231653f8526a64e"
+      "sha256": "3f6471edf256f6f6fa827d106fb8b8d3c0cea3d7aae5c7a0f476cc548d231a3f"
     },
     {
       "path": "packages/react/examples/catalog.tsx",
-      "bytes": 22503,
-      "sha256": "563614bc5217cb06aa4a69adf5d61f8dd57d0ff6f6ad77bb788d3a3896905fb5"
+      "bytes": 22413,
+      "sha256": "5ea072e22db807227bd4b1de7776ce47246f7d54cbe477c6c38b24757d8df8db"
     },
     {
       "path": "apps/docs/compiler-checkpoints/final-versions/react/proof.json",
@@ -9991,8 +9991,8 @@
     },
     {
       "path": "apps/fixture-solid/src/catalog-examples.tsx",
-      "bytes": 11771,
-      "sha256": "23a2160a4cdaa4c057a71d71ff88f49a19c5903f392671d53ba223f58c24afc9"
+      "bytes": 11815,
+      "sha256": "fa7b8969b9ca8e5a2eb4952b76291f88ea92db5307dd765b63346e492ed7b00f"
     },
     {
       "path": "apps/fixture-svelte/src/public-examples/MastheadExample.svelte",
@@ -10071,8 +10071,8 @@
     },
     {
       "path": "apps/fixture-svelte/src/public-examples/InPageNavigationExample.svelte",
-      "bytes": 549,
-      "sha256": "a4da0b7107c3170dc080dd6f8b08704a8bd808988500e5811aa2d8fe9644f39a"
+      "bytes": 523,
+      "sha256": "5975e9b2bc7e4b299e716327dce003272e13fd3281473adb53fc0fcea0c7be3b"
     },
     {
       "path": "apps/fixture-svelte/src/public-examples/PaginationExample.svelte",
@@ -10151,13 +10151,13 @@
     },
     {
       "path": "apps/fixture-svelte/src/public-examples/ButtonExample.svelte",
-      "bytes": 266,
-      "sha256": "cf9645fe83ea54f609df91cf30e94da177f472dc15d3a78227ecbd593954376a"
+      "bytes": 164,
+      "sha256": "93f5d13f271203f9def7a85fd036b005ef2b961999714565f46017820b6a5487"
     },
     {
       "path": "apps/fixture-svelte/src/public-examples/FABExample.svelte",
-      "bytes": 260,
-      "sha256": "a46694a42be9bed6116457dcf3a24b521b49fcf44f9d82bd126ec49f9e91456a"
+      "bytes": 357,
+      "sha256": "ac301b1e8306995b68b67e8f89306f6bbd194d5adfa5dd0c40656efd3302d77e"
     },
     {
       "path": "apps/fixture-svelte/src/public-examples/RadioGroupExample.svelte",
@@ -10201,8 +10201,8 @@
     },
     {
       "path": "apps/fixture-svelte/src/public-examples/TutorialPanelExample.svelte",
-      "bytes": 973,
-      "sha256": "b5267b8375a597d171bfdc9e4fb3d0a37394c8f88a705754de228b2bdb079735"
+      "bytes": 1141,
+      "sha256": "61587aa400ebc42f429e9a506223c239c00fe706c3cc066da23e2d449442416a"
     },
     {
       "path": "apps/fixture-svelte/src/public-examples/ContextualHelpExample.svelte",
@@ -10251,8 +10251,8 @@
     },
     {
       "path": "apps/fixture-svelte/src/public-examples/ResizeExample.svelte",
-      "bytes": 679,
-      "sha256": "51fafda76351bf338e5c3dff1426cb51516bc1fb162270227d095d4705e566b4"
+      "bytes": 704,
+      "sha256": "f796d83a4f88a98bb3d5c642b863ee61abfe09390308a7cabaaa29e0bab7341a"
     },
     {
       "path": "apps/fixture-svelte/src/public-examples/AccessibleMediaExample.svelte",
@@ -10301,8 +10301,8 @@
     },
     {
       "path": "apps/fixture-vue/src/PublicCatalogExamples.vue",
-      "bytes": 10178,
-      "sha256": "4ccde4d891310f5367d4b333be2faacb057a1e8e228bff50d82f08ee316d44f7"
+      "bytes": 10322,
+      "sha256": "328e9a7afb92faf43b93bb2333cc02e96251fe433babc5cd90b9f069c767a904"
     },
     {
       "path": "apps/docs/compiler-checkpoints/final-versions/vue/proof.json",
@@ -10386,8 +10386,8 @@
     },
     {
       "path": "apps/fixture-qwik/src/catalog-examples.tsx",
-      "bytes": 15684,
-      "sha256": "bbc15bd26bd38eb323fb666532031ca204c7930b8ca8ef0b2e843e61b37c4a30"
+      "bytes": 15669,
+      "sha256": "3d4e22e6e23ee307f8034dc210593ad21de42aadafc1e87f8306efa81d4b56a6"
     },
     {
       "path": "apps/docs/compiler-checkpoints/final-versions/qwik/proof.json",
@@ -10476,8 +10476,8 @@
     },
     {
       "path": "catalog/component-guides/masthead.json",
-      "bytes": 692,
-      "sha256": "5bd6eec2b2e4494c68b596716bfe79d96db602ab388784e5e6119c954def808b"
+      "bytes": 853,
+      "sha256": "d1ce802cdbc5097eded26833b661aff6a6631748e399335b4f1bfd382bc02c0f"
     },
     {
       "path": "upstream/krds/raw/components/component_02_02.html",
@@ -10491,8 +10491,8 @@
     },
     {
       "path": "catalog/component-guides/identifier.json",
-      "bytes": 1235,
-      "sha256": "9bd8344c070c7bcd78e02eaa20ebb797f3360882a668c22174e915a2bdfbb616"
+      "bytes": 1451,
+      "sha256": "2b2f3bfe21b5027ee171324a9a52699ac9f6cc2cf84a6eaabea1a6fd812ec4c3"
     },
     {
       "path": "upstream/krds/raw/components/component_02_03.html",
@@ -10506,8 +10506,8 @@
     },
     {
       "path": "catalog/component-guides/header.json",
-      "bytes": 3643,
-      "sha256": "dd8831d447f8ff84182444fc99ed8ef78cf698ef0ebdb2f276f0c402974145ec"
+      "bytes": 3792,
+      "sha256": "08f058cce36db06b62bfb38670c53e4523d05b22a902c26bd3eb798b49b545d4"
     },
     {
       "path": "upstream/krds/raw/components/component_02_04.html",
@@ -10521,8 +10521,8 @@
     },
     {
       "path": "catalog/component-guides/footer.json",
-      "bytes": 2154,
-      "sha256": "a38efd79058d7fe7fcaf537217b80efe0c14bae5b16ec1bc447af6f6218a8644"
+      "bytes": 2357,
+      "sha256": "ed87990a8cd1775b7dd1246b24d52c948abec805980894fd46a2518f3e70efa8"
     },
     {
       "path": "upstream/krds/raw/components/component_03_01.html",
@@ -10536,8 +10536,8 @@
     },
     {
       "path": "catalog/component-guides/skip-link.json",
-      "bytes": 1857,
-      "sha256": "d8240b23452431511e1f2ceb3889d4ddd9d74664386ac7fb66b33fe6dd4503ea"
+      "bytes": 2062,
+      "sha256": "775602671335a358ad0bf38228e5020e5360397585560cd8eaef4357479029f1"
     },
     {
       "path": "upstream/krds/raw/components/component_03_02.html",
@@ -10551,8 +10551,8 @@
     },
     {
       "path": "catalog/component-guides/main-menu.json",
-      "bytes": 3577,
-      "sha256": "0ff7c3b3bc8e21b3250e8ac39385b03162f4d29d1f9535e96dae36e6eb2f0547"
+      "bytes": 3591,
+      "sha256": "1ca8b66d493181744cb3971b6a18779097ac852647fa9387a933c7b4fcc81b68"
     },
     {
       "path": "upstream/krds/raw/components/component_03_03.html",
@@ -10597,7 +10597,7 @@
     {
       "path": "catalog/component-guides/in-page-navigation.json",
       "bytes": 2418,
-      "sha256": "4d7186bbcff52a23946815ff6382fffc96a558d32631004c15a7bd2e91cf48f8"
+      "sha256": "dc8b72ed10657adc265b1bbf432b89b33520ca3655e50b866923250791e29e3f"
     },
     {
       "path": "upstream/krds/raw/components/component_03_06.html",
@@ -10611,8 +10611,8 @@
     },
     {
       "path": "catalog/component-guides/pagination.json",
-      "bytes": 3033,
-      "sha256": "e49f264da7cd74cfabfb272fcc2bbb992da49f37efa86f1e9a772dadae43f6ff"
+      "bytes": 3124,
+      "sha256": "7227107ca88a2bf34cb959969701e6b2b71532206495623e9882f6b0356aedab"
     },
     {
       "path": "upstream/krds/raw/components/component_04_01.html",
@@ -10626,8 +10626,8 @@
     },
     {
       "path": "catalog/component-guides/structured-list.json",
-      "bytes": 3188,
-      "sha256": "d2250ad61b8af065cb94a4669b0357f151c3cff5925b6e5241d24bda313e93dd"
+      "bytes": 3388,
+      "sha256": "746f664a51c9984b75e50c8b4d3ecd544c0ed3c39d496c1fb3710e8cdd4cea87"
     },
     {
       "path": "upstream/krds/raw/components/component_04_02.html",
@@ -10701,8 +10701,8 @@
     },
     {
       "path": "catalog/component-guides/badge.json",
-      "bytes": 1414,
-      "sha256": "68f49874160cca48210f0d1e69737c7394c105381c7cf2ae2dabbdc806460b5d"
+      "bytes": 1436,
+      "sha256": "3d3c8ee0ee366e0e812c52bde4a4c43a100c91a1088af08458d6b9e6a9a9ef85"
     },
     {
       "path": "upstream/krds/raw/components/component_04_07.html",
@@ -10716,8 +10716,8 @@
     },
     {
       "path": "catalog/component-guides/accordion.json",
-      "bytes": 2189,
-      "sha256": "b1b33cfd76f146396ab6ef6003b756653b7ac612c7d9fa29965b08ae3ff77d14"
+      "bytes": 2121,
+      "sha256": "c32014124ae7d773b2c356edc498cba4d43489f18e8aaf79b6305499d20c24ce"
     },
     {
       "path": "upstream/krds/raw/components/component_04_08.html",
@@ -10732,7 +10732,7 @@
     {
       "path": "catalog/component-guides/image.json",
       "bytes": 2875,
-      "sha256": "a93716559c0226d0cca43f9263261f80ccded26309df47f56ce28b59c01f1ac5"
+      "sha256": "a167d7db02d9c82824d529e5f20337ebab60e0badd6dfb74d96eff2f5352b007"
     },
     {
       "path": "upstream/krds/raw/components/component_04_09.html",
@@ -10776,8 +10776,8 @@
     },
     {
       "path": "catalog/component-guides/table.json",
-      "bytes": 3281,
-      "sha256": "0c3cc45f0be20c6b0453eaf1d1f47ca38d99f3607fc74628b11b763239ca4aa3"
+      "bytes": 3220,
+      "sha256": "a8483e00f62af02b5a26f1e9b25a67360b33ac1f9e7cc55206a9e750bff5e85a"
     },
     {
       "path": "upstream/krds/raw/components/component_04_13.html",
@@ -10851,8 +10851,8 @@
     },
     {
       "path": "catalog/component-guides/fab.json",
-      "bytes": 2807,
-      "sha256": "22be56440993b9237eaaac0d7c7668ea0a3cf9fa44fc0c909023e67987f1dad2"
+      "bytes": 2850,
+      "sha256": "f8b95cae554cc9d8c7568b9463f1f70b592dcd5bb2288bba3280ff261f54e1a6"
     },
     {
       "path": "upstream/krds/raw/components/component_06_01.html",
@@ -10867,7 +10867,7 @@
     {
       "path": "catalog/component-guides/radio-group.json",
       "bytes": 4233,
-      "sha256": "c609e31d41fa129bd13227fa68c77e6b092937ddf4c5b971ed2a193e77341d9b"
+      "sha256": "13613e4c447df7d48a7ceae709d0aa96dde2f9901d7154bed74da42e95d61508"
     },
     {
       "path": "upstream/krds/raw/components/component_06_02.html",
@@ -10882,7 +10882,7 @@
     {
       "path": "catalog/component-guides/checkbox.json",
       "bytes": 3493,
-      "sha256": "260917dff0c09f358bdb72ab5fb637e252ae5c4f88a4e6121aae3f38cc0865f1"
+      "sha256": "b019cd5d0218fa2ca639d9ce9c5a53635f350d2fab3ce46121959daf26db59bb"
     },
     {
       "path": "upstream/krds/raw/components/component_06_03.html",
@@ -10927,7 +10927,7 @@
     {
       "path": "catalog/component-guides/switch.json",
       "bytes": 3089,
-      "sha256": "aa95054aa4617f346dbf6a6c95216294f1ce6ae79980a906bfedb9bc5d44e4d4"
+      "sha256": "4d8f97e1b8c0fe38a32a8837413ee9ff1a63989d992b2979d44436a502016b15"
     },
     {
       "path": "upstream/krds/raw/components/component_07_01.html",
@@ -10987,7 +10987,7 @@
     {
       "path": "catalog/component-guides/tutorial-panel.json",
       "bytes": 4825,
-      "sha256": "c2999a10c4a6f5f9412fd5a2bfb91b6a4e62a8306b638b0642031ccec3837199"
+      "sha256": "f69a1a603789842fbe2c6c86c651c04839220f75c9cd38461ecdff9e71100aa5"
     },
     {
       "path": "upstream/krds/raw/components/component_08_03.html",
@@ -11077,7 +11077,7 @@
     {
       "path": "catalog/component-guides/textarea.json",
       "bytes": 3474,
-      "sha256": "63971d2557dda32740e37751c2dfb18fa6a396e3dca69152c4e136fe8b3d2e5f"
+      "sha256": "5f7ce33cdf37668942471dd48e5b2ff731a8fdd1e64511c22f74c9be1f9960e3"
     },
     {
       "path": "upstream/krds/raw/components/component_09_03.html",
@@ -11092,7 +11092,7 @@
     {
       "path": "catalog/component-guides/text-input.json",
       "bytes": 4605,
-      "sha256": "bafae789b2d3c43bca6943547ec00b7c99a28fcda6b86392aed8077ceefac89a"
+      "sha256": "c19e3e23e0d20b6af03c33665381bf136c2860a5fde2f69d70e3949c843971c8"
     },
     {
       "path": "upstream/krds/raw/components/component_09_04.html",
@@ -11106,8 +11106,8 @@
     },
     {
       "path": "catalog/component-guides/file-upload.json",
-      "bytes": 4310,
-      "sha256": "f07ba7ad832fdc0f485039e7ca425814f825ca012dda598691d3f025eb2060fc"
+      "bytes": 4408,
+      "sha256": "ce079787af3c4255f4d060a1150d5b7f1b19014bcc88dfe86d42f4c68547d61e"
     },
     {
       "path": "upstream/krds/raw/components/component_10_01.html",
@@ -11136,8 +11136,8 @@
     },
     {
       "path": "catalog/component-guides/resize.json",
-      "bytes": 2970,
-      "sha256": "3d20084c43d87686002bc64ebcd06ae5757b8fc7dd9e3bde010405e522c4c183"
+      "bytes": 3100,
+      "sha256": "d60e55d48724698cfd2f4e49590df63b0354da1bc7ca30d54c2e48101a29755d"
     },
     {
       "path": "upstream/krds/raw/components/component_11_01.html",
@@ -11152,7 +11152,7 @@
     {
       "path": "catalog/component-guides/accessible-media.json",
       "bytes": 2723,
-      "sha256": "da6c145fa9fb4136a0823fd629fc81f8ea7c344b8aca3a6ab9c5e12dc51b14bc"
+      "sha256": "bdfc20f9ffc7c5a4fcc6bff3ad621223777adb74f0e847e8a19538ebb79e77fe"
     },
     {
       "path": "upstream/krds/raw/components/component_11_02.html",
@@ -11181,8 +11181,8 @@
     },
     {
       "path": "catalog/component-guides/range-slider.json",
-      "bytes": 3725,
-      "sha256": "4035fa6a7e1137124f2cf7b8af459ba176471da74ae2a8609f6cb82568d10cc7"
+      "bytes": 3571,
+      "sha256": "beb6d54d13d68bd461877ca26cbc4b2983d372aa81ad44a7571785b8d64826e0"
     },
     {
       "path": "upstream/krds/raw/components/component_12_02.html",
@@ -11226,8 +11226,8 @@
     },
     {
       "path": "catalog/component-guides/quantity-toggle.json",
-      "bytes": 3467,
-      "sha256": "852be175333002cf7634bb3cb5622a9da40791083f9f60bc6e58331dc6612949"
+      "bytes": 3313,
+      "sha256": "c22f56d511b8efc2cfae8206c8c3360931bc02bed84cfcf503e95673a6a48789"
     },
     {
       "path": "upstream/krds/raw/components/component_12_05.html",
@@ -11256,8 +11256,8 @@
     },
     {
       "path": "catalog/component-guides/snackbar.json",
-      "bytes": 3070,
-      "sha256": "62a3d9b9cb8a89b6f34828d9640a9ac4c41f8f4ea5c9258f58d1f5de6fc01467"
+      "bytes": 3124,
+      "sha256": "d2a1ea034a5b0d85871b73af3c9cfb6c6dea9236bf9f8c5953897c43f7c62ed3"
     },
     {
       "path": "upstream/krds/raw/components/component_12_07.html",
@@ -11271,13 +11271,13 @@
     },
     {
       "path": "catalog/component-guides/tab-bar.json",
-      "bytes": 2000,
-      "sha256": "07dd5140464b87f0b00e90ff9117f7ec858aa42c0084f585b0bf6c80c1aded1f"
+      "bytes": 1997,
+      "sha256": "5f794a389785270e2605d79d4cebfc32b7d4d5a69a8100642ec82cba287e67c9"
     },
     {
       "path": "docs/compatibility/framework-usage.md",
-      "bytes": 3642,
-      "sha256": "1f3e1fc1e577368b1c060333d70641a200af5594d3b9bb48dfb264b256bc9bd0"
+      "bytes": 5493,
+      "sha256": "b2042d2943871d639cf57551a36a22d2fb15dd5f3ec2253fac03286f4bbe5cca"
     },
     {
       "path": "apps/docs/artifact-checkpoint.json",
@@ -11376,13 +11376,13 @@
     },
     {
       "path": "docs/compatibility/react.md",
-      "bytes": 3482,
-      "sha256": "7d5128873df6c9ba435675adbd052b55b7a703b6ed7f3974f6682038c79300a4"
+      "bytes": 3620,
+      "sha256": "7437b5ee84a8e4423f428edf1e1e53848805f860f01859e34d379d6002c5e8d2"
     },
     {
       "path": "apps/fixture-react/src/CatalogExample.tsx",
-      "bytes": 37806,
-      "sha256": "78be90ee085444c56741e3b35045980899c186377be05b48634e440498cacfcf"
+      "bytes": 38901,
+      "sha256": "d8cf54e5a80ba57fae10e7506bb7ce4f8188ed44f50c6762e03b8818e53471e9"
     },
     {
       "path": "apps/fixture-react/src/main.tsx",
@@ -11416,8 +11416,8 @@
     },
     {
       "path": "apps/fixture-vue/src/CatalogExamples.vue",
-      "bytes": 28369,
-      "sha256": "eeee54319fa64a52702bbe1c0f35e1dc5165f4ef8e06f7e8a82e6687d2ccf6f0"
+      "bytes": 28344,
+      "sha256": "ddf6da1be8428a3130d72a83b4b7ebd5365d8c2f55501af984cf72180ab75b14"
     },
     {
       "path": "docs/compatibility/lit.md",

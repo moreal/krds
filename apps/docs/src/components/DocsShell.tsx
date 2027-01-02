@@ -21,8 +21,8 @@ export default function DocsShell(props:{page:DocPage;navigation:NavigationItem[
  const landing=()=>props.page.sourcePath==='index.md';
  const section=()=>props.navigation.find(item=>item.id===props.page.currentId||item.children?.some(child=>child.id===props.page.currentId));
  const sectionNav=()=>{if(landing())return undefined;const current=section();if(current&&!current.children?.length)return undefined;return {title:current?.label??'문서 안내',items:current?.children??props.navigation.map(({children,...item})=>item)};};
- const withoutLandingLink=({href,...group}:NavigationItem)=>group;
- const mainNavigation=()=>props.navigation.map(item=>item.children?.length?withoutLandingLink(item):item);
+ 
+ const mainNavigation=()=>props.navigation.map(item=>item.children?.length?{id:item.id,label:item.label,children:item.children}:item);
  function request(panel:Panel){if(panel===active())return;setActive(null);if(panel)queueMicrotask(()=>{if(panel==='search')document.getElementById('docs-search-trigger')?.focus({preventScroll:true});setActive(panel);});}
  function centerCurrentInSidebar(){const current=sidebar?.querySelector<HTMLElement>('a[aria-current="page"]');if(sidebar&&current)sidebar.scrollTop+=current.getBoundingClientRect().top-sidebar.getBoundingClientRect().top-(sidebar.clientHeight-current.offsetHeight)/2;}
  createEffect(active,panel=>{if(panel==='menu')requestAnimationFrame(()=>document.querySelector('#docs-menu-dialog a[aria-current="page"]')?.scrollIntoView({block:'center'}));});

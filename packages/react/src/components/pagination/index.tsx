@@ -3,7 +3,8 @@ import { pageWindow, type PaginationContract } from '@unofficial-krds/contracts'
 import { part, useValue, useFormReset, usable } from '../../catalog-utils.js';
 import { useNarrow } from '../../native-layer.js';
 export type PaginationProps = PaginationContract;
-export function Pagination({ page, defaultPage, pageCount, hrefForPage, onPageChange, variant = 'number-links', loadMore }: PaginationProps) {
+const noHref = () => '';
+export function Pagination({ page, defaultPage, pageCount = 1, hrefForPage = noHref, onPageChange, variant = 'number-links', loadMore }: PaginationProps) {
     const id = useId();
     const state = useValue(page, defaultPage, 1, 'Pagination');
     if (!Number.isInteger(pageCount) || pageCount < 1 || !Number.isInteger(state.current) || state.current < 1 || state.current > pageCount)

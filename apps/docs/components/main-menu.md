@@ -36,19 +36,23 @@ title: 'Main menu'
 | `mobileOpen` | `boolean` | — | 좁은 화면의 메뉴 레이어가 열려 있는지를 직접 제어합니다. `onMobileOpenChange`와 함께 씁니다. |
 | `defaultMobileOpen` | `boolean` | `false` | 직접 제어하지 않을 때 메뉴 레이어의 처음 열림 상태입니다. |
 | `onMobileOpenChange` | `(detail: OpenChangeDetails) => void` | — | 사용자가 메뉴 레이어를 열거나 닫으려 할 때 불립니다. 바뀔 상태를 `{open}`으로 받습니다. |
-| `query` | `string` | `""` | 메뉴 검색창에 채울 검색어입니다. 메뉴가 복잡해 메뉴 검색을 제공할 때 `onQueryChange`와 함께 씁니다. |
-| `onQueryChange` | `(detail: ValueChangeDetails<string>) => void` | — | 넘기면 메뉴 검색창을 표시하고, 사용자가 검색어를 바꿀 때 불립니다. 새 검색어를 `{value}`로 받습니다. |
+| `query` | `string` | — | 메뉴 검색창에 채울 검색어입니다. 메뉴가 복잡해 메뉴 검색을 제공할 때 `onQueryChange`와 함께 씁니다. |
+| `onQueryChange` | `(detail: ValueChangeDetails<string>) => void` | — | `query`와 함께 넘기면 메뉴 검색창을 표시하고, 사용자가 검색어를 바꿀 때 불립니다. 새 검색어를 `{value}`로 받습니다. |
 
 콘텐츠와 이벤트를 넘기는 문법은 [프레임워크마다 다릅니다](../compatibility/#native-content-and-event-transport).
 
 ```ts
-export interface NavigationItem {
+export type NavigationItem = {
     id: string;
     label: string;
-    href?: string;
     description?: string;
+} & ({
+    href: string;
     children?: readonly NavigationItem[];
-}
+} | {
+    href?: never;
+    children: readonly NavigationItem[];
+});
 
 export interface OpenChangeDetails {
     open: boolean;

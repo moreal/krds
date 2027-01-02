@@ -1,9 +1,9 @@
 import { For, Show, createSignal, createEffect, createUniqueId, onSettled, untrack } from 'solid-js';
-import type { TagContract } from '@unofficial-krds/contracts';
+import type { TagContract, TagIds } from '@unofficial-krds/contracts';
 import { owned, keyedItems, focusTarget, ignoredKey } from '../../internal/catalog';
 
 export type TagProps = TagContract;
-export function Tag(props: TagProps) {
+export function Tag<const Id extends string, const Used extends string>(props: TagProps & TagIds<Id, Used>) {
   const [more, setMore] = createSignal(false);
   const visible = () => more() ? props.items : props.items.slice(0, props.visibleCount);
   const items = keyedItems(visible);
@@ -14,7 +14,7 @@ export function Tag(props: TagProps) {
   let clearing = false;
   let armed: HTMLButtonElement | undefined;
   const control = (id: string) => document.getElementById(`${uid}-${id}`);
-  createEffect(() => ({ eligible: visible().filter(item => !item.disabled).map(item => item.id), ids: props.items.map(item => item.id), active: active() }), ({ eligible, ids, active }) => {
+  createEffect(() => ({ eligible: visible().filter(item => !item.disabled).map(item => item.id), ids: props.items.map((item): string => item.id), active: active() }), ({ eligible, ids, active }) => {
     if (!eligible.includes(active ?? '')) setActive(eligible[0]);
     if (clearing && !ids.length) {
       clearing = false;

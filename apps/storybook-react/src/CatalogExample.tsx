@@ -4,6 +4,9 @@ import {NativeConfigurationBoundary} from './NativeConfigurationBoundary';
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import * as K from '@unofficial-krds/react';
 type Data = Record<string, any>;
+const pageFrameParts = ['masthead', 'identifier', 'header', 'footer', 'skip-link'];
+const governmentSpecimen = '공식 정부서비스를 가정한 배너 UI 예시입니다. 실제 공식 정부서비스가 아닙니다.';
+const serviceHeader = { home: { href: '/local/home', label: '예제 서비스 홈', logo: { src: '/local-assets/service-logo.svg', alt: '예제 서비스 홈' } }, utilityItems: [], mainNavigation: [] };
 export interface CatalogExampleProps {
     componentId: string;
     initialState: Data;
@@ -101,7 +104,8 @@ export function CatalogExample({ componentId, initialState, host: initialHost = 
         commit({ running: false, open: host.acceptPanelExposure === false ? data.open : true, activePanel: host.acceptPanelExposure === false||host.acceptTutorialTab===false ? data.activePanel : 'tutorial' });
     };
     let content: ReactNode;
-    const mainContent = !host.removeTarget ? <main id="main-content" tabIndex={-1}><h2>본문</h2><button type="button">본문 작업</button></main> : null;
+    const mainBody = <><h2>본문</h2><button type="button">본문 작업</button></>;
+    const mainContent = !host.removeTarget ? <main id="main-content" tabIndex={-1}>{mainBody}</main> : null;
     if (host.mounted === false || host.routeChange)
         return <>{componentId==='favicon'&&<K.Favicon {...data as K.FaviconProps}/ >}{outside}{fallback}<p data-krds-host="result">{result}</p>{componentId==='tts'&&speechReceipts}{componentId==='resize'&&<section data-krds-host="resize-content" style={{fontSize:'100%'}}><h2>신청 안내</h2><p>화면 설정에 따라 이 내용과 버튼이 함께 커집니다.</p><button type="button">예제 작업</button></section>}</>;
     if (host.testConfiguration) {
@@ -111,20 +115,24 @@ export function CatalogExample({ componentId, initialState, host: initialHost = 
     }
     switch (componentId) {
         case 'masthead':
-            content = <>{host.specimenLabel&&<p>{host.specimenLabel}</p>}<K.SkipLink links={[{ id: 'main', label: '본문 바로가기', targetId: 'main-content' }]}/><K.Masthead {...data as K.MastheadProps}/><header>예제 서비스</header></>;
+            content = <>{host.specimenLabel&&<p>{host.specimenLabel}</p>}<K.PageFrame governmentService={data.governmentService} header={serviceHeader}>{mainBody}</K.PageFrame></>;
             break;
         case 'identifier':
-            content = <K.Footer serviceLogo={{ src: '/local-assets/service-logo.svg', alt: '예제 서비스' }} contacts={[]} utilityLinks={[]} privacyPolicy={{ href: '/local/privacy', label: '개인정보처리방침' }} policyLinks={[]} copyrightText="Independent local specimen" institution={data as K.IdentifierProps} specimen/>;
+            content = <><p>{governmentSpecimen}</p><K.PageFrame governmentService institution={data as K.PageFrameProps['institution']} header={serviceHeader} footer={{ serviceLogo: { src: '/local-assets/service-logo.svg', alt: '예제 서비스' }, contacts: [], utilityLinks: [], privacyPolicy: { href: '/local/privacy', label: '개인정보처리방침' }, policyLinks: [], copyrightText: 'Independent local specimen' }}>{mainBody}</K.PageFrame></>;
             break;
         case 'header':
-            content = <K.Header {...data as K.HeaderProps} specimen search={{ label: data.search?.label ?? '검색', onRequest: () => record('searchRequest', {}) }}/>;
+            content = <K.PageFrame governmentService={false} header={{ ...data as K.PageFrameProps['header'], search: { label: data.search?.label ?? '검색', onRequest: () => record('searchRequest', {}) } }}>{mainBody}</K.PageFrame>;
             break;
-        case 'footer':
-            content = <div style={{marginTop:host.shortPage?'auto':undefined}}><K.Footer {...data as K.FooterProps} specimen/></div>;
+        case 'footer': {
+            const { institution, ...footer } = data;
+            content = <>{institution && <p>{governmentSpecimen}</p>}<K.PageFrame {...(institution ? { governmentService: true, institution } : { governmentService: false })} header={serviceHeader} footer={footer as K.PageFrameProps['footer']}>{mainBody}</K.PageFrame></>;
             break;
-        case 'skip-link':
-            content = <><K.SkipLink {...data as K.SkipLinkProps}/>{host.removeTarget ? <p data-krds-host="configuration-error">{data.links[0].targetId}</p> : null}</>;
+        }
+        case 'skip-link': {
+            const [main, ...extra] = data.links;
+            content = <><K.PageFrame governmentService={false} header={serviceHeader} mainId={host.removeTarget ? 'page-main' : main.targetId} skipTargetId={main.targetId} skipLinkLabel={main.label} skipLinkVisibility={data.visibility} extraSkipLinks={extra as unknown as K.PageFrameProps['extraSkipLinks']}>{mainBody}</K.PageFrame>{host.removeTarget ? <p data-krds-host="configuration-error">{main.targetId}</p> : null}</>;
             break;
+        }
         case 'main-menu':
             content = <K.MainMenu {...data as any} expandedId={data.expandedId ?? data.defaultExpandedId ?? null} defaultExpandedId={undefined} mobileOpen={data.mobileOpen ?? data.defaultMobileOpen ?? false} defaultMobileOpen={undefined} onExpandedChange={(d: { id: string | null }) => change('expandedChange', 'expandedId', d)} onMobileOpenChange={(d: { open: boolean }) => change('mobileOpenChange', 'mobileOpen', d)} onQueryChange={(d: { value: string }) => change('queryChange', 'query', d)}/>;
             break;
@@ -142,7 +150,7 @@ export function CatalogExample({ componentId, initialState, host: initialHost = 
         case 'pagination': {
             const shown=data.loadMore?.shown??0;const initialShown=initialState.loadMore?.shown??0;
             content=<>{data.loadMore&&<ul aria-label="검색 결과">{Array.from({length:shown},(_,index)=><li key={index} id={appended&&index===initialShown?'first-added-result':undefined} data-krds-host={appended&&index===initialShown?'first-added-result':undefined} tabIndex={appended&&index===initialShown?-1:undefined}><a href={`/local/result/${index+1}`}>결과 {index+1}</a></li>)}</ul>}
-            <K.Pagination {...data as K.PaginationProps} hrefForPage={page=>(data.hrefTemplate??'/local/results?page={page}').replace('{page}',String(page))} onPageChange={d=>change('pageChange','page',d)} loadMore={data.loadMore?{...data.loadMore,firstNewItemId:appended?'first-added-result':undefined,onLoadMore:()=>{
+            <K.Pagination {...data as any} hrefForPage={page=>(data.hrefTemplate??'/local/results?page={page}').replace('{page}',String(page))} onPageChange={d=>change('pageChange','page',d)} loadMore={data.loadMore?{...data.loadMore,firstNewItemId:appended?'first-added-result':undefined,onLoadMore:()=>{
                 record('loadMore',{});commit({loadMore:{...data.loadMore,pending:true}});
                 loadTimer.current=setTimeout(()=>{loadTimer.current=undefined;if(liveHost.current.mounted===false||liveHost.current.routeChange)return;
                     if(liveHost.current.loadMoreSucceeds===false){commit({loadMore:{...data.loadMore,pending:false}});return;}
@@ -175,8 +183,8 @@ export function CatalogExample({ componentId, initialState, host: initialHost = 
             content = <K.Carousel {...data as K.CarouselProps} index={data.index ?? data.defaultIndex ?? 0} defaultIndex={undefined} playing={data.playing ?? data.defaultPlaying ?? data.autoplay ?? false} defaultPlaying={undefined} onIndexChange={d => change('indexChange', 'index', d)} onPlayingChange={d => change('playingChange', 'playing', d)}/>;
             break;
         case 'table':
-            content = <K.Table {...data as K.TableProps} layout={host.layout} onSortChange={data.columns.some((c: Data) => c.sortable) ? d => { record('sortChange', d); if (host.acceptChanges !== false)
-                commit({ sort: d, rows: [...data.rows].reverse() }); } : undefined}/>;
+            content = <K.Table {...data as K.TableProps} onSortChange={d => { record('sortChange', d); if (host.acceptChanges !== false)
+                commit({ sort: d, rows: [...data.rows].reverse() }); }}/>;
             break;
         case 'text-list':
             content = <K.TextList {...data as K.TextListProps}/>;
@@ -236,7 +244,7 @@ export function CatalogExample({ componentId, initialState, host: initialHost = 
                 pendingStop.current=true;commit({running:false,open:false,panelOpen:host.acceptPanelExposure===false?panelOpen:host.acceptOpenTrue!==false,activePanel:host.acceptTutorialTab===false?active:'tutorial'});
             };
             content=<>{!targetInPanel&&targetFields}{fallback}{!host.linkedTutorial&&!running&&!panelOpen&&<button id={data.startActionId} type="button" onClick={()=>{record('openChange',{open:true});commit({open:true,running:true});}}>따라하기 시작</button>}
-              {host.linkedTutorial&&<K.TutorialPanel helpContent={targetInPanel?targetFields:undefined} tasks={[{id:'coach-task',title:'예제 신청',steps:data.steps}]} activeTaskId="coach-task" activeStepId={data.stepId??data.defaultStepId??data.steps[0].id} running={running} open={panelOpen} activePanel={active} delegateRestoration startActionVisible={host.startActionPresent!==false} startActionId={data.startActionId} fallbackFocusId={data.fallbackFocusId} onOpenChange={d=>{record('panelOpenChange',d);commit({panelOpen:d.open});}} onActivePanelChange={d=>change('activePanelChange','activePanel',d)} onStop={stopCoach} onStart={d=>{record('start',d);commit({running:true,open:true,stepId:d.stepId});}}/>}
+              {host.linkedTutorial&&<K.TutorialPanel helpContent={targetInPanel?targetFields:undefined} tasks={[{id:'coach-task',title:'예제 신청',steps:data.steps}]} activeTaskId="coach-task" activeStepId={data.stepId??data.defaultStepId??data.steps[0].id} running={running} open={panelOpen} activePanel={active} delegateRestoration startActionVisible={host.startActionPresent!==false} startActionId={data.startActionId} fallbackFocusId={data.fallbackFocusId} onOpenChange={d=>{record('panelOpenChange',d);commit({panelOpen:d.open});}} onActivePanelChange={d=>change('activePanelChange','activePanel',d)} onTaskChange={d=>record('taskChange',d)} onStepChange={d=>change('stepChange','stepId',d)} onStop={stopCoach} onStart={d=>{record('start',d);commit({running:true,open:true,stepId:d.stepId});}}/>}
               <K.CoachMark {...data as any} open={running} defaultOpen={undefined} stepId={data.stepId??data.defaultStepId??data.steps[0].id} defaultStepId={undefined} onStepChange={d=>change('stepChange','stepId',d)} onOpenChange={d=>{record('openChange',d);if(host.acceptChanges!==false&&(d.open||host.acceptStop!==false))commit({open:d.open,...(!host.linkedTutorial?{running:d.open}:{})});}} onStop={host.linkedTutorial?stopCoach:undefined} onTargetAction={detail=>host.targetActionVerified===true&&(detail.targetId==='save-application'?result==='신청 저장 완료':result.trim().length>0)}/></>;
             break;
         }
@@ -254,7 +262,7 @@ export function CatalogExample({ componentId, initialState, host: initialHost = 
             content = !onEvent && host.samples?.length ? body(<><K.TextInput {...data as K.TextInputProps}/>{host.samples.map((sample:Data,index:number)=><K.TextInput key={index} {...data as K.TextInputProps} {...sample} label={`${data.label} ${sample.disabled?'사용 불가':'읽기 전용'}`}/>)}</>) : body(<K.TextInput {...data as K.TextInputProps} error={data.invalid || data.status === 'error' ? host.errorText : undefined} onValueChange={d => change('valueChange', 'value', d)} iconAction={data.iconAction ? { ...data.iconAction, onAction: () => record('iconAction', {}) } : undefined}/>);
             break;
         case 'file-upload':
-            content = <form onSubmit={e => { e.preventDefault(); const formData = new FormData(e.currentTarget); setResult([...formData.getAll(data.name)].map(file => typeof file === 'string' ? file : `${file.name} (${file.size} bytes)`).join(', ')); setFiles(files.map(record => ({ ...record, status: 'success', progress: 100 }))); }} onReset={e => { if(e.defaultPrevented)return;if (host.cancelReset)
+            content = <form onSubmit={e => { e.preventDefault(); const formData = new FormData(e.currentTarget); setResult([...formData.getAll(data.name)].map(file => typeof file === 'string' ? file : `${file.name} (${file.size} bytes)`).join(', ')); setFiles(files.map(({ progress: _, error: __, ...record }) => ({ ...record, status: 'success' as const }))); }} onReset={e => { if(e.defaultPrevented)return;if (host.cancelReset)
                 e.preventDefault();
             else if (host.hostResetClears)
                 setFiles([]); }} ref={node => { if (!node)
@@ -298,12 +306,12 @@ export function CatalogExample({ componentId, initialState, host: initialHost = 
                 commit({ message: null }); }}/></>;
             break;
         case 'tab-bar':
-            content = <><K.TabBar {...data as K.TabBarProps} menuAction={host.menuAction || data.menuAction ? { label: '전체메뉴', onRequest: () => commit({ menuOpen: true }) } : undefined}/><K.Modal open={!!data.menuOpen} title="전체메뉴" onOpenChange={d => commit({ menuOpen: d.open })}>로컬 전체메뉴</K.Modal><div style={{ height: host.pageHeight ?? 1000 }}/><button type="button" data-krds-host="last-content-action">마지막 작업</button></>;
+            content = <><K.TabBar {...data as any} menuAction={host.menuAction || data.menuAction ? { label: '전체메뉴', onRequest: () => commit({ menuOpen: true }) } : undefined}/><K.Modal open={!!data.menuOpen} title="전체메뉴" onOpenChange={d => commit({ menuOpen: d.open })}>로컬 전체메뉴</K.Modal><div style={{ height: host.pageHeight ?? 1000 }}/><button type="button" data-krds-host="last-content-action">마지막 작업</button></>;
             break;
         default: content = <p role="note">Component not implemented: {componentId}</p>;
     }
-    return <div style={{ minHeight: host.shortPage ? '100vh' : undefined, display:host.shortPage?'flex':undefined,flexDirection:'column', paddingBottom: host.tabBarHeight ? `${host.tabBarHeight + 24}px` : undefined }}>
-    {['contextual-help','language-switcher'].includes(componentId)&&outside}{componentId==='footer' ? <>{mainContent}{content}</> : componentId==='critical-alert' ? <>{content}{mainContent}</> : <>{content}{mainContent}</>}
+    return <div data-krds-host={host.shortPage ? 'short-page' : undefined} style={{ minHeight: host.shortPage ? '100vh' : undefined, display:host.shortPage?'flex':undefined,flexDirection:'column', paddingBottom: host.tabBarHeight ? `${host.tabBarHeight + 24}px` : undefined }}>
+    {['contextual-help','language-switcher'].includes(componentId)&&outside}{content}{!pageFrameParts.includes(componentId)&&mainContent}
     {!['contextual-help','language-switcher'].includes(componentId)&&outside}<p data-krds-host="result">{result}</p>{['fab','toast','snackbar'].includes(componentId)&&<K.TabBar items={[{id:'home',label:'홈',href:'/local/home',icon:'⌂'},{id:'apply',label:'신청',href:'/local/apply',icon:'▤'},{id:'profile',label:'내 정보',href:'/local/profile',icon:'○'}]} currentId="home"/>}
   </div>;
 }

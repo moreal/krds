@@ -12,6 +12,10 @@ title: 'Identifier'
 - 공식 디지털 정부 서비스가 아닌 사이트에서는 쓰지 않습니다.
 - `relationshipText`는 '이 누리집은 [운영기관명]에서 운영하는 누리집입니다.' 형식으로 씁니다.
 
+## 알아 둘 점 {#notes}
+
+- React에서는 따로 내보내지 않습니다. 같은 값을 [`PageFrame`](../compatibility/#react-page-frame)의 `institution`으로 넘기며, 정부 서비스가 아니면 컴파일되지 않습니다.
+
 ## 접근성 {#accessibility}
 
 - `logo.alt`에는 실제 운영기관의 이름을 넣습니다.

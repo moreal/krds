@@ -23,6 +23,11 @@
       "description": "드래그, 트랙 클릭, 키보드로 값이 바뀔 때마다 `{value}`를 받아 불립니다. 드래그하는 동안에는 값이 바뀔 때마다 여러 번 불리고, 손을 뗄 때 따로 불리지는 않습니다."
     },
     {
+      "name": "disabled",
+      "default": "`false`",
+      "description": "`true`이면 조작할 수 없고 폼 제출 값에서도 빠집니다."
+    },
+    {
       "name": "id",
       "default": "자동 생성",
       "description": "슬라이더 입력의 `id`입니다. 주지 않으면 자동으로 만들어 레이블과 연결합니다."
@@ -36,16 +41,6 @@
       "name": "label",
       "default": null,
       "description": "어떤 값을 고르는지 알려 주는 레이블입니다. 항상 화면에 보입니다."
-    },
-    {
-      "name": "disabled",
-      "default": "`false`",
-      "description": "`true`이면 조작할 수 없고 폼 제출 값에서도 빠집니다."
-    },
-    {
-      "name": "required",
-      "default": "`false`",
-      "description": "반드시 값을 골라야 하는 항목임을 나타냅니다."
     },
     {
       "name": "invalid",

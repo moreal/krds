@@ -1,14 +1,15 @@
 import { useControlledMode } from '../../use-controlled-mode.js';
-import { useId, useLayoutEffect, useRef, useState, type ReactNode, type SelectHTMLAttributes } from 'react';
-import type { AccessibleName, ControlledValue, SelectOption } from '@unofficial-krds/contracts';
-export type NativeSelectProps = ControlledValue<string> & AccessibleName<ReactNode> & Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size' | 'multiple' | 'value' | 'defaultValue' | 'onChange' | 'children'> & {
-  options: SelectOption[];
+import { useId, useLayoutEffect, useRef, useState, type ReactNode, type SelectHTMLAttributes, type ReactElement } from 'react';
+import type { AccessibleName, ControlledValue, NativeSelectIds, SelectOption } from '@unofficial-krds/contracts';
+export type NativeSelectProps = ControlledValue<string> & AccessibleName<NonNullable<ReactNode>> & Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size' | 'multiple' | 'value' | 'defaultValue' | 'onChange' | 'children'> & {
+  options: readonly SelectOption[];
   label?: ReactNode;
   hint?: ReactNode;
   error?: ReactNode;
   invalid?: boolean;
   size?: 'small' | 'medium' | 'large';
 };
+export function NativeSelect<const Id extends string, const Used extends string>(props: NativeSelectProps & NativeSelectIds<Id, Used>): ReactElement;
 export function NativeSelect({ options, value, defaultValue, label, hint, error, invalid = false, size = 'medium', onValueChange, id: suppliedId, ...native }: NativeSelectProps) {
   const controlled = useControlledMode(value, defaultValue, 'NativeSelect');
   const generatedId = useId(); const id = suppliedId ?? generatedId;

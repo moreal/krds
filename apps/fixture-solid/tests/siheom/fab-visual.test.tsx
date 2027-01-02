@@ -8,7 +8,7 @@ afterEach(() => cleanups.splice(0).forEach(dispose => dispose()));
 test('FAB plus token renders an actual pictogram without wrapped token text', () => {
   const host = document.createElement('div');
   document.body.append(host);
-  const dispose = render(() => <FAB label="새 신청" icon="plus"/>, host);
+  const dispose = render(() => <FAB label="새 신청" icon="plus" onAction={() => {}}/>, host);
   cleanups.push(() => { dispose(); host.remove(); });
   const icon = host.querySelector('[data-krds-part="icon"]')!;
   expect(icon.querySelector('svg path')).not.toBeNull();
@@ -36,7 +36,7 @@ test('Expanded FAB owns a real backdrop that closes and restores its trigger', a
 test('Icon-only FAB keeps its required accessible name while hiding only the visual label', () => {
   const host = document.createElement('div');
   document.body.append(host);
-  const dispose = render(() => <FAB label="새 신청" icon="plus" showLabel={false}/>, host);
+  const dispose = render(() => <FAB label="새 신청" icon="plus" onAction={() => {}} showLabel={false}/>, host);
   cleanups.push(() => { dispose(); host.remove(); });
   expect(host.querySelector('button')?.getAttribute('aria-label')).toBe('새 신청');
   expect(host.querySelector('[data-krds-part="root"]')?.getAttribute('data-krds-variant')).toBe('single-icon');

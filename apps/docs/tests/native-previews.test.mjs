@@ -248,6 +248,12 @@ test('a compiled module belongs to the longest component family its path names, 
  assert.deepEqual(moduleIdentity(entry('back-button'),manifest(modules),families).componentModules,['packages/react/dist/components/back-button/index.js']);
  assert.deepEqual(moduleIdentity(entry('button'),manifest(['packages/react/dist/components/back-button/index.js','packages/react/dist/index.js']),families).componentModules,['packages/react/dist/index.js (bundle)']);
 });
+test('React ships the page parts only inside PageFrame, so their previews name that module',()=>{
+ const manifest=framework=>({framework,identity:{package:`@unofficial-krds/${framework}`,version:'1.0.0',renderer:framework,compiler:'vite'},modules:[{id:`packages/${framework}/dist/page-frame.js`}]});
+ const entry=framework=>({framework,package:`@unofficial-krds/${framework}`,packageVersion:'1.0.0',componentId:'header'});
+ assert.deepEqual(moduleIdentity(entry('react'),manifest('react'),['header','button']).componentModules,['packages/react/dist/page-frame.js']);
+ assert.throws(()=>moduleIdentity(entry('solid'),manifest('solid'),['header','button']),/no @unofficial-krds\/solid module for header/);
+});
 
 import {execFileSync} from 'node:child_process';
 import {loadPropExamples,propExampleId,propSnippet} from '../../../tools/docs-previews/prop-examples.mjs';

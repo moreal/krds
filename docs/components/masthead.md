@@ -11,6 +11,10 @@ title: 'Masthead'
 - 대한민국 정부의 공식 누리집임을 알리는 배너입니다. 실제 공식 정부 서비스에서만 씁니다.
 - 모든 화면의 최상단, 건너뛰기 링크(`SkipLink`) 뒤와 헤더(`Header`) 앞에 둡니다.
 
+## 알아 둘 점 {#notes}
+
+- React에서는 따로 내보내지 않습니다. [`PageFrame`](../compatibility/README.md#react-page-frame)에 `governmentService`를 넘기면 표시합니다.
+
 ## 속성 {#props}
 
 | 이름 | 타입 | 기본값 | 설명 |

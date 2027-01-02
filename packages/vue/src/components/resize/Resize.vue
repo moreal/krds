@@ -1,9 +1,11 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="const Id extends string, const Used extends string">
 import { computed, ref, onMounted, onUnmounted, nextTick, useId } from 'vue';
-import type { ResizeContract } from '@unofficial-krds/contracts';
+import type { ResizeContract, ResizeIds } from '@unofficial-krds/contracts';
 import { useOwned } from '../catalog-state';
 import { usePopupPosition } from '../popup-position';
-const p = withDefaults(defineProps<ResizeContract>(), { open: undefined, defaultOpen: undefined });
+// Vue's withDefaults treats a generic prop as a possible boolean and rejects it unless the type also holds something that is not one.
+type NotBoolean<Props> = { [Key in keyof Props]: Props[Key] | (Key extends 'value' | 'defaultValue' ? number : never); };
+const p = withDefaults(defineProps<ResizeContract & /* @vue-ignore */ NotBoolean<ResizeIds<Id, Used>>>(), { open: undefined, defaultOpen: undefined });
 const emit = defineEmits<{
     valueChange: [
         detail: {
@@ -20,7 +22,7 @@ const emit = defineEmits<{
 const defaults = [{ id: '90', label: '작게 90%', percent: 90 }, { id: '100', label: '보통 100%', percent: 100 }, { id: '110', label: '조금 크게 110%', percent: 110 }, { id: '130', label: '크게 130%', percent: 130 }, { id: '150', label: '가장 크게 150%', percent: 150 }];
 const levels = computed(() => p.levels ?? defaults);
 const base = computed(() => levels.value.find(level => level.percent === 100));
-const state = useOwned(() => p.value, () => p.defaultValue, '100', value => emit('valueChange', { value }));
+const state = useOwned<string>(() => p.value, () => p.defaultValue, '100', value => emit('valueChange', { value }));
 const open = useOwned(() => p.open, () => p.defaultOpen, false, value => emit('openChange', { open: value }));
 const root = ref<HTMLElement>(), trigger = ref<HTMLButtonElement>(), list = ref<HTMLElement>(), id = useId();
 const { style: listStyle } = usePopupPosition(computed(() => open.value.value), trigger, list, () => 'bottom-end');

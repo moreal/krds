@@ -13,7 +13,7 @@ export type PatternViewState =
  | (ViewBase & {patternId:'search-results';query:string;appliedQuery:string;category:string;sort:string;page:number;pageCount:number;total:number;items:ResourceView[]})
  | (ViewBase & {patternId:'consent-confirmation';requiredChoice:boolean|null;optionalChoice:boolean;modalOpen:boolean;receipt:{id:string;optionalChoice:boolean}|null})
  | (ViewBase & {patternId:'service-layout';currentId:string;expandedIds:string[];mobileOpen:boolean});
-interface NavigationView {id:string;label:string;href?:string;children?:readonly NavigationView[]}
+interface NavigationView {id:string;label:string;children:readonly {id:string;label:string;href:string}[]}
 
 export interface PatternViewProps {
  state: PatternViewState;
@@ -77,7 +77,7 @@ export const PatternView = component$<PatternViewProps>(p => {
   </Modal>{s.receipt&&<p role="status">로컬 예제 완료: {s.receipt.id} · 선택 안내: {s.receipt.optionalChoice?'동의함':'동의하지 않음'}</p>}
  </main>;
  const href=(id:string)=>'/examples/service-layout?'+new URLSearchParams({case:p.caseId,section:id}).toString();
- const navigation=c.navigation.map(item=>({...item,children:item.children?.map((child)=>({...child,href:href(child.id)}))}));
+ const navigation=c.navigation.map(item=>({...item,children:item.children.map((child)=>({...child,href:href(child.id)}))}));
  // Independent inline text mark; no copied official assets or external resource.
  const logo={src:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="250" height="48"><rect width="250" height="48" fill="white"/><text x="8" y="31" font-size="19" fill="black">독립 KRDS 조합 예제</text></svg>'),alt:c.identity.name};
  return <div data-pattern={s.patternId}><SkipLink links={[{id:"main",label:"본문 바로가기",targetId:"example-main-heading"}]}/><Header home={{href:href('overview'),label:c.identity.name,logo}} utilityItems={[{id:'help',label:'키보드 이용 안내',href:href('accessibility')}]} navigationLabel="주요 메뉴" search={{label:c.layoutSearch.label,onRequest:p.onLayoutSearch$}} mainNavigation={navigation} currentId={s.currentId} mobileOpen={s.mobileOpen} mobileTriggerId="example-layout-mobile-open" mobileTriggerLabel="전체메뉴" onMobileOpenChange$={({open})=>action({type:'mobile',open})}/>{notice}<div class="pattern-layout"><SideNavigation title="예제 메뉴" items={navigation} currentId={s.currentId} expandedIds={s.expandedIds} onExpandedChange$={async({ids})=>{for(const id of ['examples','help'])if(ids.includes(id)!==s.expandedIds.includes(id))await action({type:'expand',id,expanded:ids.includes(id)});}}/><main><h1 id="example-main-heading" tabIndex={-1}>{c.sections[s.currentId].title}</h1><p>{c.sections[s.currentId].body}</p><Link href={href('overview')} label="예제 소개로 이동"/></main></div><Footer serviceLogo={logo} contacts={[]} utilityLinks={[{label:'키보드 이용 안내',href:href('accessibility')}]} privacyPolicy={{label:'개인정보 처리방침',href:href('privacy')}} policyLinks={[]} copyrightText={c.identity.copyrightText}/></div>;

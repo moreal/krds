@@ -1,5 +1,5 @@
 import { isCommittableDate, parseIsoDate } from '@unofficial-krds/contracts';
-import type { DateDraft, DateRangeValue, DateSelection, ValueChangeDetails } from '@unofficial-krds/contracts';
+import type { DateDraft, DateRangeValue, CalendarSelection, ValueChangeDetails } from '@unofficial-krds/contracts';
 
 export type DateValue = string | null | DateRangeValue;
 export const emptyValue = (range: boolean): DateValue => range ? { start: null, end: null } : null;
@@ -31,7 +31,7 @@ export function validateValue(value: DateValue, range: boolean, min: string, max
   }
   return value;
 }
-export function notifyValue(props: DateSelection, value: DateValue) {
+export function notifyValue(props: CalendarSelection, value: DateValue) {
   (props.onValueChange as ((details: ValueChangeDetails<DateValue>) => void) | undefined)?.({ value: copyValue(value) });
 }
 export function interpolate(text: string, values: Record<string, string | number>): string {

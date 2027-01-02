@@ -1,5 +1,5 @@
-import { useId, useRef, useState, useLayoutEffect, type ReactNode } from 'react';
-import type { SideNavigationContract, NavigationItem } from '@unofficial-krds/contracts';
+import { useId, useRef, useState, useLayoutEffect, type ReactNode, type ReactElement } from 'react';
+import type { NavigationItem, SideNavigationContract, SideNavigationIds } from '@unofficial-krds/contracts';
 import { part, useValue, unique } from '../../catalog-utils.js';
 export type SideNavigationProps = SideNavigationContract;
 
@@ -16,6 +16,7 @@ function pathTo(id: string | undefined, nodes: readonly NavigationItem[], ancest
  * KRDS shows at most two levels at once. A deeper level is disclosed progressively: the list is replaced by that
  * branch under a header naming it, with a "상위 메뉴" button that steps back to the level above.
  */
+export function SideNavigation<const Id extends string, const Current extends string, const Expanded extends string>(props: SideNavigationProps & SideNavigationIds<Id, Current, Expanded>): ReactElement;
 export function SideNavigation({ items, currentId, expandedIds, defaultExpandedIds, onExpandedChange, title, parentLink }: SideNavigationProps) {
   const id = useId();
   const [currentPath] = useState(() => pathTo(currentId, items));

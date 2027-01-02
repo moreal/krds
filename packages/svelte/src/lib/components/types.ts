@@ -1,20 +1,18 @@
 import type { Snippet } from 'svelte';
 import type { HTMLButtonAttributes, HTMLInputAttributes } from 'svelte/elements';
 export type { DateRangeValue, SelectOption, ValueChangeDetails, OpenChangeDetails } from '@unofficial-krds/contracts';
-import type { AccessibleName, ControlledOpen, ControlledValue, DateRangeValue, DateSelection, SelectOption, ValueChangeDetails } from '@unofficial-krds/contracts';
+import type { AccessibleName, ActionName, CalendarSelection, ControlledOpen, ControlledValue, DateRangeValue, DateSelection, ModalExit, MonthNames, SelectOption, ValueChangeDetails, WeekdayNames } from '@unofficial-krds/contracts';
 export type Locale = 'ko-KR' | 'en-US';
 export type DateValue = string | null | DateRangeValue;
-export interface ButtonProps extends HTMLButtonAttributes {
+export type ButtonProps = HTMLButtonAttributes & ActionName<Snippet> & {
     element?: HTMLButtonElement | null;
-    variant?: 'primary' | 'secondary' | 'tertiary' | 'text' | 'icon';
     size?: 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge';
-    children?: Snippet;
-}
+};
 export type NativeSelectProps = ControlledValue<string> & AccessibleName<string> & {
     label?: string;
     'aria-label'?: string;
     'aria-labelledby'?: string;
-    options: SelectOption[];
+    options: readonly SelectOption[];
     id?: string;
     hint?: string;
     error?: string;
@@ -33,7 +31,7 @@ export interface ModalTriggerContext {
 export interface ModalContentContext {
     close: () => void;
 }
-export type ModalProps = ControlledOpen & {
+export type ModalProps = ControlledOpen & ModalExit<Snippet<[ModalContentContext]>, Snippet<[ModalContentContext]>> & {
     trigger?: Snippet<[
         ModalTriggerContext
     ]>;
@@ -44,14 +42,7 @@ export type ModalProps = ControlledOpen & {
     description?: string;
     /** Id of the element describing the dialog; defaults to the Modal's own description. */
     descriptionId?: string;
-    children?: Snippet<[
-        ModalContentContext
-    ]>;
-    actions?: Snippet<[
-        ModalContentContext
-    ]>;
     closeOnOutsideClick?: boolean;
-    showCloseButton?: boolean;
     closeLabel?: string;
     initialFocusId?: string;
     returnFocusId?: string;
@@ -68,7 +59,7 @@ export type TabsProps = ControlledValue<string> & AccessibleName<string> & {
     label?: string;
     'aria-label'?: string;
     'aria-labelledby'?: string;
-    items: TabItem[];
+    items: readonly TabItem[];
     activationMode?: 'manual' | 'automatic';
     orientation?: 'horizontal' | 'vertical';
     id?: string;
@@ -92,8 +83,8 @@ export interface CalendarTranslations {
     monthLabel: string;
     startLabel: string;
     endLabel: string;
-    weekdays: string[];
-    months: string[];
+    weekdays: WeekdayNames;
+    months: MonthNames;
 }
 export interface DateInputTranslations {
     startLabel: string;
@@ -108,13 +99,13 @@ export interface DateInputTranslations {
     minError: string;
     maxError: string;
 }
-export type DateBaseProps = DateSelection & {
+export interface DateBaseProps {
     min?: string;
     max?: string;
     disabled?: boolean;
     locale?: Locale;
-};
-export type CalendarProps = DateBaseProps & AccessibleName<string> & {
+}
+export type CalendarProps = CalendarSelection & DateBaseProps & AccessibleName<string> & {
     label?: string;
     'aria-label'?: string;
     'aria-labelledby'?: string;
@@ -126,7 +117,7 @@ export type CalendarProps = DateBaseProps & AccessibleName<string> & {
     onCancel?: () => void;
     id?: string;
 };
-export type DateInputProps = DateBaseProps & (
+export type DateInputProps = DateSelection & DateBaseProps & (
     | { withCalendar?: true; referenceDate?: string; today?: string; }
     | { withCalendar: false; referenceDate?: never; today?: never; }
 ) & {

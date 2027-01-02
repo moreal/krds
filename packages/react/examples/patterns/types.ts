@@ -26,6 +26,6 @@ export interface PatternContent {
  consentStopNotice:string;
  layoutSearch:{label:string};
  consentContent:readonly {id:'requiredChoice'|'optionalChoice';title:string;paragraphs:readonly string[]}[];
- layoutNavigation:readonly {id:string;label:string;children?:readonly {id:string;label:string}[]}[];
+ layoutNavigation:readonly {id:string;label:string;children:readonly {id:string;label:string}[]}[];
  layoutSections:Readonly<Record<LayoutId,{title:string;body:string}>>;
 }

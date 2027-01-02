@@ -1,7 +1,7 @@
 import { useKrdsEnvironment } from '../../providers';
-import { $, component$, useComputed$, useId, useOnDocument, useSignal, useTask$, useVisibleTask$, type JSXChildren, type QRL } from '@builder.io/qwik';
-import type { AccessibleName, ControlledValue } from '@unofficial-krds/contracts';
-import type { NativeContract } from '../../internal/catalog';
+import { $, component$, useComputed$, useId, useOnDocument, useSignal, useTask$, useVisibleTask$, type JSXChildren, type QRL, type JSXOutput, type PublicProps } from '@builder.io/qwik';
+import type { AccessibleName, ControlledValue, TabsIds } from '@unofficial-krds/contracts';
+import type { NativeContract, ComponentRest } from '../../internal/catalog';
 import { attrs, controlMode, states } from '../../internal/behavior';
 import { initializeKeyboardBoundary, markTabFocus, markTabPointer, preventTabNavigation } from '../../internal/event-props';
 export interface TabItem {
@@ -23,7 +23,7 @@ export type TabsProps = NativeContract<ControlledValue<string>> & AccessibleName
 function itemId(rootId: string, item: TabItem): string {
     return item.id ?? `${rootId}-tab-${Array.from(item.value).map(character => character.codePointAt(0)!.toString(16)).join('-')}`;
 }
-export const Tabs = component$<TabsProps>((props) => {
+export const Tabs: <const Id extends string, const Used extends string>(props: PublicProps<TabsProps> & TabsIds<TabItem, Id, Used>, ...rest: ComponentRest) => JSXOutput = component$<TabsProps>((props) => {
     const environment = useKrdsEnvironment();
     useOnDocument('qinit', initializeKeyboardBoundary);
     const generated = useId(), id = props.id ?? `krds-tabs-${generated}`, controlled = props.value !== undefined;

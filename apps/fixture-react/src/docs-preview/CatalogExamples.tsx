@@ -18,19 +18,6 @@ import {
   type DateInputProps,
 } from '@unofficial-krds/react/date-input';
 
-import { Masthead, type MastheadProps } from '@unofficial-krds/react/masthead';
-
-import {
-  Identifier,
-  type IdentifierProps,
-} from '@unofficial-krds/react/identifier';
-
-import { Header, type HeaderProps } from '@unofficial-krds/react/header';
-
-import { Footer, type FooterProps } from '@unofficial-krds/react/footer';
-
-import { SkipLink, type SkipLinkProps } from '@unofficial-krds/react/skip-link';
-
 import { MainMenu, type MainMenuProps } from '@unofficial-krds/react/main-menu';
 
 import {
@@ -47,6 +34,11 @@ import {
   InPageNavigation,
   type InPageNavigationProps,
 } from '@unofficial-krds/react/in-page-navigation';
+
+import {
+  PageFrame,
+  type PageFrameProps,
+} from '@unofficial-krds/react/page-frame';
 
 import {
   Pagination,
@@ -266,31 +258,46 @@ export function DateInputExample() {
   );
 }
 
-const MastheadExampleProps = {
-  governmentService: true,
-} satisfies MastheadProps;
+const serviceHeader = {
+  home: {
+    href: '#local-home',
+    label: '예제 서비스 홈',
+    logo: {
+      src: '/krds/previews/react/local-assets/specimen-logo.svg',
+      alt: '예제 서비스 홈',
+    },
+  },
+  utilityItems: [],
+  mainNavigation: [],
+} satisfies PageFrameProps['header'];
 
 export function MastheadExample() {
   return (
     <>
-      <SkipLink
-        links={[
-          { id: 'main', label: '본문 바로가기', targetId: 'main-content' },
-        ]}
-      />
       <p role="note">
         공식 정부서비스를 가정한 배너 UI 예시입니다. 실제 공식 정부서비스가
         아닙니다.
       </p>
-      <Masthead {...MastheadExampleProps} />
-      <section id="main-content" tabIndex={-1}>
+      <PageFrame governmentService header={serviceHeader}>
         <h2>독립 로컬 예제</h2>
-      </section>
+      </PageFrame>
     </>
   );
 }
 
-const IdentifierExampleProps = {
+const serviceFooter = {
+  serviceLogo: {
+    src: '/krds/previews/react/local-assets/specimen-logo.svg',
+    alt: '예제 서비스',
+  },
+  contacts: [{ label: '예제 문의', text: '로컬 예제 연락처' }],
+  utilityLinks: [{ id: 'policy', label: '이용약관', href: '#local-policy' }],
+  privacyPolicy: { href: '#local-privacy', label: '개인정보처리방침' },
+  policyLinks: [{ id: 'policy', label: '이용약관', href: '#local-policy' }],
+  copyrightText: 'Independent local specimen',
+} satisfies PageFrameProps['footer'];
+
+const operatingInstitution = {
   institutionName: '독립 예제 운영기관',
   logo: {
     src: '/krds/previews/react/local-assets/specimen-logo.svg',
@@ -298,14 +305,24 @@ const IdentifierExampleProps = {
   },
   relationshipText: '독립 예제 운영기관이 운영하는 예제 서비스입니다.',
   theme: 'light',
-} satisfies IdentifierProps;
+} satisfies PageFrameProps['institution'];
 
 export function IdentifierExample() {
   return (
-    <footer aria-label="예제 기관 정보">
-      <p>로컬 예제 서비스 문의 안내</p>
-      <Identifier {...IdentifierExampleProps} />
-    </footer>
+    <>
+      <p role="note">
+        공식 정부서비스를 가정한 배너 UI 예시입니다. 실제 공식 정부서비스가
+        아닙니다.
+      </p>
+      <PageFrame
+        governmentService
+        institution={operatingInstitution}
+        header={serviceHeader}
+        footer={serviceFooter}
+      >
+        <h2>독립 로컬 예제</h2>
+      </PageFrame>
+    </>
   );
 }
 
@@ -333,62 +350,37 @@ const HeaderExampleProps = {
   ],
   actionLayout: 'horizontal',
   sticky: false,
-} satisfies HeaderProps;
+} satisfies PageFrameProps['header'];
 
 export function HeaderExample() {
   return (
-    <>
-      <Header {...HeaderExampleProps} />
-      <section id="main-content" tabIndex={-1} style={{ minHeight: 400 }}>
-        <h1>예제 신청 서비스</h1>
-        <p>지역별 신청 정보를 확인하세요.</p>
-      </section>
-    </>
+    <PageFrame governmentService={false} header={HeaderExampleProps}>
+      <h1>예제 신청 서비스</h1>
+      <p>지역별 신청 정보를 확인하세요.</p>
+    </PageFrame>
   );
 }
 
-const FooterExampleProps = {
-  serviceLogo: {
-    src: '/krds/previews/react/local-assets/specimen-logo.svg',
-    alt: '예제 서비스',
-  },
-  contacts: [{ label: '예제 문의', text: '로컬 예제 연락처' }],
-  utilityLinks: [{ id: 'policy', label: '이용약관', href: '#local-policy' }],
-  privacyPolicy: { href: '#local-privacy', label: '개인정보처리방침' },
-  policyLinks: [{ id: 'policy', label: '이용약관', href: '#local-policy' }],
-  copyrightText: 'Independent local specimen',
-  institution: {
-    institutionName: '독립 예제 운영기관',
-    logo: {
-      src: '/krds/previews/react/local-assets/specimen-logo.svg',
-      alt: '독립 예제 운영기관',
-    },
-    theme: 'light',
-    relationshipText: '독립 운영기관이 운영하는 예제 서비스입니다.',
-  },
-} satisfies FooterProps;
-
 export function FooterExample() {
-  return <Footer {...FooterExampleProps} />;
+  return (
+    <PageFrame
+      governmentService={false}
+      header={serviceHeader}
+      footer={serviceFooter}
+    >
+      <h2>독립 로컬 예제</h2>
+    </PageFrame>
+  );
 }
-
-const SkipLinkExampleProps = {
-  links: [{ id: 'main', label: '본문 바로가기', targetId: 'main-content' }],
-  visibility: 'focus-revealed',
-} satisfies SkipLinkProps;
 
 export function SkipLinkExample() {
   return (
-    <>
-      <SkipLink {...SkipLinkExampleProps} />
-      <p>본문 앞의 예제 안내</p>
-      <section id="main-content" tabIndex={-1}>
-        <h2>신청 본문</h2>
-        <Button variant="secondary" size="small">
-          신청서 작성
-        </Button>
-      </section>
-    </>
+    <PageFrame governmentService={false} header={serviceHeader}>
+      <h2>신청 본문</h2>
+      <Button variant="secondary" size="small">
+        신청서 작성
+      </Button>
+    </PageFrame>
   );
 }
 
@@ -445,7 +437,6 @@ const InPageNavigationExampleProps = {
     { id: 'requirements', label: '신청 조건' },
   ],
   title: '이 페이지의 구성',
-  activeId: 'overview',
   narrowMode: 'inline',
 } satisfies InPageNavigationProps;
 
@@ -670,7 +661,7 @@ export function LinkExample() {
   return <Link {...LinkExampleProps} />;
 }
 
-const FABExampleProps = { label: '새 신청', icon: 'plus' } satisfies FABProps;
+const FABExampleProps = { label: '새 신청', icon: 'plus' } satisfies Partial<FABProps>;
 
 export function FABExample() {
   const [count, setCount] = useState(0);
@@ -859,7 +850,7 @@ const TutorialPanelExampleProps = {
   defaultActivePanel: 'tutorial',
   startActionId: 'tutorial-start',
   fallbackFocusId: 'tutorial-fallback',
-} satisfies TutorialPanelProps;
+} satisfies Partial<TutorialPanelProps>;
 
 const tutorialTargets: Record<string, { id: string; label: string }> = {
   one: { id: 'applicant-name', label: '신청인 이름' },
@@ -867,6 +858,7 @@ const tutorialTargets: Record<string, { id: string; label: string }> = {
 };
 
 export function TutorialPanelExample() {
+  const [task, setTask] = useState<string | null>('apply');
   const [step, setStep] = useState<string | null>(null);
   const move = (id: string | null) => {
     setStep(id);
@@ -897,8 +889,16 @@ export function TutorialPanelExample() {
       <TutorialPanel
         {...TutorialPanelExampleProps}
         running={step !== null}
+        activeTaskId={task}
         activeStepId={step}
-        onStart={({ stepId }) => move(stepId)}
+        onStart={({ taskId, stepId }) => {
+          setTask(taskId);
+          move(stepId);
+        }}
+        onTaskChange={({ id }) => {
+          setTask(id);
+          setStep(null);
+        }}
         onStepChange={({ id }) => move(id)}
         onStop={() => setStep(null)}
       />

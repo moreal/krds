@@ -17,6 +17,7 @@
       "headingIds": [
         "framework-compatibility",
         "native-content-and-event-transport",
+        "react-page-frame",
         "package-and-browser-boundaries"
       ]
     },
@@ -297,6 +298,7 @@
       "headingIds": [
         "identifier",
         "usage",
+        "notes",
         "accessibility",
         "props",
         "styling",
@@ -377,6 +379,7 @@
       "headingIds": [
         "masthead",
         "usage",
+        "notes",
         "props",
         "styling",
         "references"
@@ -1841,7 +1844,7 @@
       "outputPath": "sources/apps/fixture-qwik/src/catalog-examples.tsx.txt",
       "bytes": 15684,
       "sha256": "bbc15bd26bd38eb323fb666532031ca204c7930b8ca8ef0b2e843e61b37c4a30",
-      "kind": "historical"
+      "kind": "current-input"
     },
     {
       "sourcePath": "apps/fixture-qwik/src/examples.tsx",
@@ -1939,7 +1942,7 @@
       "outputPath": "sources/apps/fixture-svelte/src/public-examples/ButtonExample.svelte.txt",
       "bytes": 266,
       "sha256": "cf9645fe83ea54f609df91cf30e94da177f472dc15d3a78227ecbd593954376a",
-      "kind": "historical"
+      "kind": "current-input"
     },
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/CalendarExample.svelte",
@@ -2058,7 +2061,7 @@
       "outputPath": "sources/apps/fixture-svelte/src/public-examples/InPageNavigationExample.svelte.txt",
       "bytes": 549,
       "sha256": "a4da0b7107c3170dc080dd6f8b08704a8bd808988500e5811aa2d8fe9644f39a",
-      "kind": "historical"
+      "kind": "current-input"
     },
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/LanguageSwitcherExample.svelte",
@@ -2135,7 +2138,7 @@
       "outputPath": "sources/apps/fixture-svelte/src/public-examples/ResizeExample.svelte.txt",
       "bytes": 679,
       "sha256": "51fafda76351bf338e5c3dff1426cb51516bc1fb162270227d095d4705e566b4",
-      "kind": "historical"
+      "kind": "current-input"
     },
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/SideNavigationExample.svelte",
@@ -2261,7 +2264,7 @@
       "outputPath": "sources/apps/fixture-svelte/src/public-examples/TutorialPanelExample.svelte.txt",
       "bytes": 973,
       "sha256": "b5267b8375a597d171bfdc9e4fb3d0a37394c8f88a705754de228b2bdb079735",
-      "kind": "historical"
+      "kind": "current-input"
     },
     {
       "sourcePath": "apps/fixture-svelte/src/public-examples/VisuallyHiddenExample.svelte",
@@ -2289,7 +2292,7 @@
       "outputPath": "sources/apps/fixture-vue/src/PublicCatalogExamples.vue.txt",
       "bytes": 10178,
       "sha256": "4ccde4d891310f5367d4b333be2faacb057a1e8e228bff50d82f08ee316d44f7",
-      "kind": "historical"
+      "kind": "current-input"
     },
     {
       "sourcePath": "catalog/components.json",
