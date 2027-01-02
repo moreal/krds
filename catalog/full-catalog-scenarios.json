@@ -178,10 +178,8 @@
       "initialState": {
         "institutionName": "독립 예제 운영기관",
         "logo": {
-          "src": "/local-assets/specimen-logo.svg",
-          "alt": "독립 예제 운영기관"
+          "src": "/local-assets/specimen-logo.svg"
         },
-        "relationshipText": "독립 예제 운영기관이 운영하는 예제 서비스입니다.",
         "theme": "light"
       },
       "host": {
@@ -231,10 +229,8 @@
       "initialState": {
         "institutionName": "독립 예제 운영기관",
         "logo": {
-          "src": "/local-assets/specimen-logo.svg",
-          "alt": "독립 예제 운영기관"
+          "src": "/local-assets/specimen-logo.svg"
         },
-        "relationshipText": "독립 예제 운영기관이 운영하는 예제 서비스입니다.",
         "theme": "light"
       },
       "host": {
@@ -282,10 +278,8 @@
       "initialState": {
         "institutionName": "독립 예제 운영기관",
         "logo": {
-          "src": "/local-assets/specimen-logo.svg",
-          "alt": "독립 예제 운영기관"
+          "src": "/local-assets/specimen-logo.svg"
         },
-        "relationshipText": "독립 예제 운영기관이 운영하는 예제 서비스입니다.",
         "theme": "light"
       },
       "host": {
@@ -333,10 +327,8 @@
       "initialState": {
         "institutionName": "독립 예제 운영기관",
         "logo": {
-          "src": "/local-assets/specimen-logo.svg",
-          "alt": "독립 예제 운영기관"
+          "src": "/local-assets/specimen-logo.svg"
         },
-        "relationshipText": "독립 예제 운영기관이 운영하는 예제 서비스입니다.",
         "theme": "dark"
       },
       "host": {
@@ -899,8 +891,7 @@
           }
         ],
         "privacyPolicy": {
-          "href": "/local/privacy",
-          "label": "개인정보처리방침"
+          "href": "/local/privacy"
         },
         "policyLinks": [
           {
@@ -913,11 +904,9 @@
         "institution": {
           "institutionName": "독립 예제 운영기관",
           "logo": {
-            "src": "/local-assets/specimen-logo.svg",
-            "alt": "독립 예제 운영기관"
+            "src": "/local-assets/specimen-logo.svg"
           },
-          "theme": "light",
-          "relationshipText": "독립 운영기관이 운영하는 예제 서비스입니다."
+          "theme": "light"
         }
       },
       "host": {
@@ -988,8 +977,7 @@
           }
         ],
         "privacyPolicy": {
-          "href": "/local/privacy",
-          "label": "개인정보처리방침"
+          "href": "/local/privacy"
         },
         "policyLinks": [
           {
@@ -1068,8 +1056,7 @@
           }
         ],
         "privacyPolicy": {
-          "href": "/local/privacy",
-          "label": "개인정보처리방침"
+          "href": "/local/privacy"
         },
         "policyLinks": [
           {
@@ -1151,8 +1138,7 @@
           }
         ],
         "privacyPolicy": {
-          "href": "/local/privacy",
-          "label": "개인정보처리방침"
+          "href": "/local/privacy"
         },
         "policyLinks": [
           {
@@ -1237,8 +1223,7 @@
           }
         ],
         "privacyPolicy": {
-          "href": "/local/privacy",
-          "label": "개인정보처리방침"
+          "href": "/local/privacy"
         },
         "policyLinks": [
           {
@@ -4017,32 +4002,34 @@
       "status": "staged",
       "storyId": "krds-structured-list--list",
       "initialState": {
+        "columns": [
+          {
+            "id": "deadline",
+            "label": "마감일"
+          },
+          {
+            "id": "department",
+            "label": "담당 부서"
+          }
+        ],
         "items": [
           {
             "id": "a",
             "title": "예제 신청 공고",
             "href": "/local/notice/a",
-            "metadata": [
-              {
-                "label": "마감일",
-                "value": "2026-11-30"
-              },
-              {
-                "label": "담당 부서",
-                "value": "예제 부서"
-              }
-            ]
+            "metadata": {
+              "deadline": "2026-11-30",
+              "department": "예제 부서"
+            }
           },
           {
             "id": "b",
             "title": "다음 신청 공고",
             "href": "/local/notice/b",
-            "metadata": [
-              {
-                "label": "마감일",
-                "value": "2026-12-31"
-              }
-            ]
+            "metadata": {
+              "deadline": "2026-12-31",
+              "department": null
+            }
           }
         ],
         "variant": "list"
@@ -4094,32 +4081,34 @@
       "status": "staged",
       "storyId": "krds-structured-list--local-filter-sort",
       "initialState": {
+        "columns": [
+          {
+            "id": "deadline",
+            "label": "마감일"
+          },
+          {
+            "id": "department",
+            "label": "담당 부서"
+          }
+        ],
         "items": [
           {
             "id": "a",
             "title": "예제 신청 공고",
             "href": "/local/notice/a",
-            "metadata": [
-              {
-                "label": "마감일",
-                "value": "2026-11-30"
-              },
-              {
-                "label": "담당 부서",
-                "value": "예제 부서"
-              }
-            ]
+            "metadata": {
+              "deadline": "2026-11-30",
+              "department": "예제 부서"
+            }
           },
           {
             "id": "b",
             "title": "다음 신청 공고",
             "href": "/local/notice/b",
-            "metadata": [
-              {
-                "label": "마감일",
-                "value": "2026-12-31"
-              }
-            ]
+            "metadata": {
+              "deadline": "2026-12-31",
+              "department": null
+            }
           }
         ],
         "variant": "list",
@@ -4181,16 +4170,19 @@
       "status": "staged",
       "storyId": "krds-structured-list--missing-metadata",
       "initialState": {
+        "columns": [
+          {
+            "id": "deadline",
+            "label": "마감일"
+          }
+        ],
         "items": [
           {
             "id": "a",
             "title": "예제 신청 공고",
-            "metadata": [
-              {
-                "label": "마감일",
-                "value": null
-              }
-            ],
+            "metadata": {
+              "deadline": null
+            },
             "href": "/local/notice/a"
           }
         ],
@@ -4243,32 +4235,34 @@
       "status": "staged",
       "storyId": "krds-structured-list--selection-actions",
       "initialState": {
+        "columns": [
+          {
+            "id": "deadline",
+            "label": "마감일"
+          },
+          {
+            "id": "department",
+            "label": "담당 부서"
+          }
+        ],
         "items": [
           {
             "id": "a",
             "title": "예제 신청 공고",
             "href": "/local/notice/a",
-            "metadata": [
-              {
-                "label": "마감일",
-                "value": "2026-11-30"
-              },
-              {
-                "label": "담당 부서",
-                "value": "예제 부서"
-              }
-            ]
+            "metadata": {
+              "deadline": "2026-11-30",
+              "department": "예제 부서"
+            }
           },
           {
             "id": "b",
             "title": "다음 신청 공고",
             "href": "/local/notice/b",
-            "metadata": [
-              {
-                "label": "마감일",
-                "value": "2026-12-31"
-              }
-            ]
+            "metadata": {
+              "deadline": "2026-12-31",
+              "department": null
+            }
           }
         ],
         "variant": "list",
@@ -4325,32 +4319,34 @@
       "status": "staged",
       "storyId": "krds-structured-list--table",
       "initialState": {
+        "columns": [
+          {
+            "id": "deadline",
+            "label": "마감일"
+          },
+          {
+            "id": "department",
+            "label": "담당 부서"
+          }
+        ],
         "items": [
           {
             "id": "a",
             "title": "예제 신청 공고",
             "href": "/local/notice/a",
-            "metadata": [
-              {
-                "label": "마감일",
-                "value": "2026-11-30"
-              },
-              {
-                "label": "담당 부서",
-                "value": "예제 부서"
-              }
-            ]
+            "metadata": {
+              "deadline": "2026-11-30",
+              "department": "예제 부서"
+            }
           },
           {
             "id": "b",
             "title": "다음 신청 공고",
             "href": "/local/notice/b",
-            "metadata": [
-              {
-                "label": "마감일",
-                "value": "2026-12-31"
-              }
-            ]
+            "metadata": {
+              "deadline": "2026-12-31",
+              "department": null
+            }
           }
         ],
         "variant": "table"
@@ -10247,20 +10243,18 @@
         "steps": [
           {
             "id": "a",
-            "label": "약관 확인",
-            "status": "complete"
+            "label": "약관 확인"
           },
           {
             "id": "b",
-            "label": "정보 입력",
-            "status": "current"
+            "label": "정보 입력"
           },
           {
             "id": "c",
-            "label": "신청 완료",
-            "status": "pending"
+            "label": "신청 완료"
           }
         ],
+        "currentId": "b",
         "mode": "sequential"
       },
       "host": {
@@ -10313,20 +10307,18 @@
         "steps": [
           {
             "id": "a",
-            "label": "약관 확인",
-            "status": "complete"
+            "label": "약관 확인"
           },
           {
             "id": "b",
-            "label": "정보 입력",
-            "status": "current"
+            "label": "정보 입력"
           },
           {
             "id": "c",
-            "label": "신청 완료",
-            "status": "pending"
+            "label": "신청 완료"
           }
         ],
+        "currentId": "b",
         "mode": "sequential"
       },
       "host": {
@@ -10380,19 +10372,20 @@
           {
             "id": "a",
             "label": "약관 확인",
-            "status": "complete",
             "href": "/local/process/a"
           },
           {
             "id": "b",
-            "label": "정보 입력",
-            "status": "current"
+            "label": "정보 입력"
           },
           {
             "id": "c",
-            "label": "신청 완료",
-            "status": "pending"
+            "label": "신청 완료"
           }
+        ],
+        "currentId": "b",
+        "completedIds": [
+          "a"
         ],
         "mode": "adaptive"
       },
@@ -10446,20 +10439,18 @@
         "steps": [
           {
             "id": "a",
-            "label": "약관 확인",
-            "status": "complete"
+            "label": "약관 확인"
           },
           {
             "id": "b",
-            "label": "정보 입력",
-            "status": "current"
+            "label": "정보 입력"
           },
           {
             "id": "c",
-            "label": "신청 완료",
-            "status": "pending"
+            "label": "신청 완료"
           }
         ],
+        "currentId": "b",
         "mode": "sequential"
       },
       "host": {
@@ -10512,21 +10503,19 @@
         "steps": [
           {
             "id": "prerequisite",
-            "label": "기본 정보 확인",
-            "status": "complete"
+            "label": "기본 정보 확인"
           },
           {
             "id": "a",
             "label": "선택 단계",
-            "status": "current",
             "optional": true
           },
           {
             "id": "b",
-            "label": "최종 검토",
-            "status": "pending"
+            "label": "최종 검토"
           }
         ],
+        "currentId": "a",
         "mode": "sequential"
       },
       "host": {
@@ -13031,17 +13020,8 @@
             "id": "one",
             "title": "이름 입력",
             "targetId": "applicant-name",
+            "insertionBoundaryId": "applicant-name-after",
             "instruction": "신청인 이름을 입력하세요"
-          }
-        ],
-        "boundaries": [
-          {
-            "targetId": "applicant-name",
-            "insertionBoundaryId": "applicant-name-after"
-          },
-          {
-            "targetId": "save-application",
-            "insertionBoundaryId": "save-application-after"
           }
         ],
         "open": false,
@@ -13114,24 +13094,16 @@
             "id": "one",
             "title": "이름 입력",
             "targetId": "applicant-name",
+            "insertionBoundaryId": "applicant-name-after",
             "instruction": "신청인 이름을 입력하세요"
           },
           {
             "id": "two",
             "title": "신청 저장",
             "targetId": "save-application",
+            "insertionBoundaryId": "save-application-after",
             "instruction": "저장을 눌러 완료하세요",
             "requiresAction": true
-          }
-        ],
-        "boundaries": [
-          {
-            "targetId": "applicant-name",
-            "insertionBoundaryId": "applicant-name-after"
-          },
-          {
-            "targetId": "save-application",
-            "insertionBoundaryId": "save-application-after"
           }
         ],
         "defaultOpen": true,
@@ -13211,24 +13183,16 @@
             "id": "one",
             "title": "이름 입력",
             "targetId": "applicant-name",
+            "insertionBoundaryId": "applicant-name-after",
             "instruction": "신청인 이름을 입력하세요"
           },
           {
             "id": "two",
             "title": "신청 저장",
             "targetId": "save-application",
+            "insertionBoundaryId": "save-application-after",
             "instruction": "저장을 눌러 완료하세요",
             "requiresAction": true
-          }
-        ],
-        "boundaries": [
-          {
-            "targetId": "applicant-name",
-            "insertionBoundaryId": "applicant-name-after"
-          },
-          {
-            "targetId": "save-application",
-            "insertionBoundaryId": "save-application-after"
           }
         ],
         "defaultOpen": true,
@@ -13303,24 +13267,16 @@
             "id": "one",
             "title": "이름 입력",
             "targetId": "applicant-name",
+            "insertionBoundaryId": "applicant-name-after",
             "instruction": "신청인 이름을 입력하세요"
           },
           {
             "id": "two",
             "title": "신청 저장",
             "targetId": "save-application",
+            "insertionBoundaryId": "save-application-after",
             "instruction": "저장을 눌러 완료하세요",
             "requiresAction": true
-          }
-        ],
-        "boundaries": [
-          {
-            "targetId": "applicant-name",
-            "insertionBoundaryId": "applicant-name-after"
-          },
-          {
-            "targetId": "save-application",
-            "insertionBoundaryId": "save-application-after"
           }
         ],
         "defaultOpen": true,
@@ -13426,24 +13382,16 @@
             "id": "one",
             "title": "이름 입력",
             "targetId": "applicant-name",
+            "insertionBoundaryId": "applicant-name-after",
             "instruction": "신청인 이름을 입력하세요"
           },
           {
             "id": "two",
             "title": "신청 저장",
             "targetId": "save-application",
+            "insertionBoundaryId": "save-application-after",
             "instruction": "저장을 눌러 완료하세요",
             "requiresAction": true
-          }
-        ],
-        "boundaries": [
-          {
-            "targetId": "applicant-name",
-            "insertionBoundaryId": "applicant-name-after"
-          },
-          {
-            "targetId": "save-application",
-            "insertionBoundaryId": "save-application-after"
           }
         ],
         "defaultOpen": true,
@@ -13518,24 +13466,16 @@
             "id": "one",
             "title": "이름 입력",
             "targetId": "applicant-name",
+            "insertionBoundaryId": "applicant-name-after",
             "instruction": "신청인 이름을 입력하세요"
           },
           {
             "id": "two",
             "title": "신청 저장",
             "targetId": "save-application",
+            "insertionBoundaryId": "save-application-after",
             "instruction": "저장을 눌러 완료하세요",
             "requiresAction": true
-          }
-        ],
-        "boundaries": [
-          {
-            "targetId": "applicant-name",
-            "insertionBoundaryId": "applicant-name-after"
-          },
-          {
-            "targetId": "save-application",
-            "insertionBoundaryId": "save-application-after"
           }
         ],
         "defaultOpen": true,
@@ -13610,17 +13550,8 @@
             "id": "one",
             "title": "이름 입력",
             "targetId": "applicant-name",
+            "insertionBoundaryId": "applicant-name-after",
             "instruction": "신청인 이름을 입력하세요"
-          }
-        ],
-        "boundaries": [
-          {
-            "targetId": "applicant-name",
-            "insertionBoundaryId": "applicant-name-after"
-          },
-          {
-            "targetId": "save-application",
-            "insertionBoundaryId": "save-application-after"
           }
         ],
         "defaultOpen": true,
@@ -13695,24 +13626,16 @@
             "id": "one",
             "title": "이름 입력",
             "targetId": "applicant-name",
+            "insertionBoundaryId": "applicant-name-after",
             "instruction": "신청인 이름을 입력하세요"
           },
           {
             "id": "two",
             "title": "신청 저장",
             "targetId": "save-application",
+            "insertionBoundaryId": "save-application-after",
             "instruction": "저장을 눌러 완료하세요",
             "requiresAction": true
-          }
-        ],
-        "boundaries": [
-          {
-            "targetId": "applicant-name",
-            "insertionBoundaryId": "applicant-name-after"
-          },
-          {
-            "targetId": "save-application",
-            "insertionBoundaryId": "save-application-after"
           }
         ],
         "defaultOpen": true,
@@ -13787,24 +13710,16 @@
             "id": "one",
             "title": "이름 입력",
             "targetId": "applicant-name",
+            "insertionBoundaryId": "applicant-name-after",
             "instruction": "신청인 이름을 입력하세요"
           },
           {
             "id": "two",
             "title": "신청 저장",
             "targetId": "save-application",
+            "insertionBoundaryId": "save-application-after",
             "instruction": "저장을 눌러 완료하세요",
             "requiresAction": true
-          }
-        ],
-        "boundaries": [
-          {
-            "targetId": "applicant-name",
-            "insertionBoundaryId": "applicant-name-after"
-          },
-          {
-            "targetId": "save-application",
-            "insertionBoundaryId": "save-application-after"
           }
         ],
         "defaultOpen": true,
@@ -13879,24 +13794,16 @@
             "id": "one",
             "title": "이름 입력",
             "targetId": "applicant-name",
+            "insertionBoundaryId": "applicant-name-after",
             "instruction": "신청인 이름을 입력하세요"
           },
           {
             "id": "two",
             "title": "신청 저장",
             "targetId": "save-application",
+            "insertionBoundaryId": "save-application-after",
             "instruction": "저장을 눌러 완료하세요",
             "requiresAction": true
-          }
-        ],
-        "boundaries": [
-          {
-            "targetId": "applicant-name",
-            "insertionBoundaryId": "applicant-name-after"
-          },
-          {
-            "targetId": "save-application",
-            "insertionBoundaryId": "save-application-after"
           }
         ],
         "defaultOpen": true,
@@ -14002,24 +13909,16 @@
             "id": "one",
             "title": "이름 입력",
             "targetId": "applicant-name",
+            "insertionBoundaryId": "applicant-name-after",
             "instruction": "신청인 이름을 입력하세요"
           },
           {
             "id": "two",
             "title": "신청 저장",
             "targetId": "save-application",
+            "insertionBoundaryId": "save-application-after",
             "instruction": "저장을 눌러 완료하세요",
             "requiresAction": true
-          }
-        ],
-        "boundaries": [
-          {
-            "targetId": "applicant-name",
-            "insertionBoundaryId": "applicant-name-after"
-          },
-          {
-            "targetId": "save-application",
-            "insertionBoundaryId": "save-application-after"
           }
         ],
         "open": true,
@@ -14094,24 +13993,16 @@
             "id": "one",
             "title": "이름 입력",
             "targetId": "applicant-name",
+            "insertionBoundaryId": "applicant-name-after",
             "instruction": "신청인 이름을 입력하세요"
           },
           {
             "id": "two",
             "title": "신청 저장",
             "targetId": "save-application",
+            "insertionBoundaryId": "save-application-after",
             "instruction": "저장을 눌러 완료하세요",
             "requiresAction": true
-          }
-        ],
-        "boundaries": [
-          {
-            "targetId": "applicant-name",
-            "insertionBoundaryId": "applicant-name-after"
-          },
-          {
-            "targetId": "save-application",
-            "insertionBoundaryId": "save-application-after"
           }
         ],
         "defaultOpen": true,

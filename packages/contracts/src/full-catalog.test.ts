@@ -72,7 +72,7 @@ describe('native review handoff refinements',()=>{
  it('keeps visible story expectations and explicit native semantic configuration coherent',()=>{
   const story=(id:string)=>stories.find((entry:{id:string})=>entry.id===id);
   expect(story('krds-header--horizontal-actions').state.home.logo.alt).toBe(story('krds-header--horizontal-actions').state.home.label);
-  expect(story('krds-identifier--light').state.logo.alt).toBe('독립 예제 운영기관');
+  expect(story('krds-identifier--light').state.institutionName).toBe('독립 예제 운영기관');
   expect(story('krds-main-menu--desktop-links').expected.map((entry:{role:string})=>entry.role)).not.toContain('button');
   expect(story('krds-carousel--single-item').expected.map((entry:{role:string})=>entry.role)).not.toContain('button');
   expect(story('krds-carousel--reduced-motion').expected[0].name).toBe('슬라이드 재생');

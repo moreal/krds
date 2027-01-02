@@ -22,7 +22,7 @@
     },
     contacts: [{ label: '예제 문의', text: '로컬 예제 연락처' }],
     utilityLinks: [{ id: 'policy', label: '이용약관', href: '#local-policy' }],
-    privacyPolicy: { href: '#local-privacy', label: '개인정보처리방침' },
+    privacyPolicy: { href: '#local-privacy' },
     policyLinks: [{ id: 'policy', label: '이용약관', href: '#local-policy' }],
     copyrightText: 'Independent local specimen',
   };

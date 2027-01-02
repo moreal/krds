@@ -118,9 +118,9 @@ const GovernmentSpecimen = '공식 정부서비스를 가정한 배너 UI 예시
 
 const HeaderExampleProps = {"home": {"href": "/local/home", "label": "예제 서비스 홈", "logo": {"src": "/local-assets/specimen-logo.svg", "alt": "예제 서비스 홈"}}, "utilityItems": [{"id": "policy", "label": "이용약관", "href": "/local/policy"}], "mainNavigation": [{"id": "home", "label": "홈", "href": "/local/home"}, {"id": "apply", "label": "신청", "children": [{"id": "apply-new", "label": "신규 신청", "href": "/local/apply"}, {"id": "history", "label": "신청 내역", "href": "/local/history"}]}, {"id": "support", "label": "지원", "href": "/local/support"}], "actionLayout": "horizontal", "sticky": false} satisfies PageFrameProps['header'];
 
-const FooterExampleProps = {"serviceLogo": {"src": "/local-assets/specimen-logo.svg", "alt": "예제 서비스"}, "contacts": [{"label": "예제 문의", "text": "로컬 예제 연락처"}], "utilityLinks": [{"id": "policy", "label": "이용약관", "href": "/local/policy"}], "privacyPolicy": {"href": "/local/privacy", "label": "개인정보처리방침"}, "policyLinks": [{"id": "policy", "label": "이용약관", "href": "/local/policy"}], "copyrightText": "Independent local specimen"} satisfies PageFrameProps['footer'];
+const FooterExampleProps = {"serviceLogo": {"src": "/local-assets/specimen-logo.svg", "alt": "예제 서비스"}, "contacts": [{"label": "예제 문의", "text": "로컬 예제 연락처"}], "utilityLinks": [{"id": "policy", "label": "이용약관", "href": "/local/policy"}], "privacyPolicy": {"href": "/local/privacy"}, "policyLinks": [{"id": "policy", "label": "이용약관", "href": "/local/policy"}], "copyrightText": "Independent local specimen"} satisfies PageFrameProps['footer'];
 
-const IdentifierExampleProps = {"institutionName": "독립 예제 운영기관", "logo": {"src": "/local-assets/specimen-logo.svg", "alt": "독립 예제 운영기관"}, "relationshipText": "독립 예제 운영기관이 운영하는 예제 서비스입니다.", "theme": "light"} satisfies PageFrameProps['institution'];
+const IdentifierExampleProps = {"institutionName": "독립 예제 운영기관", "logo": {"src": "/local-assets/specimen-logo.svg"}, "theme": "light"} satisfies PageFrameProps['institution'];
 
 export function MastheadExample(){return <><p role="note">{GovernmentSpecimen}</p><PageFrame governmentService header={HeaderExampleProps}>본문</PageFrame></>;}
 
@@ -150,7 +150,7 @@ export function InPageNavigationExample(){return <InPageNavigation {...InPageNav
 
 export function PaginationExample(){const [page,setPage]=useState(1);return <Pagination page={page} pageCount={12} hrefForPage={next=>`/local/results?page=${next}`} onPageChange={({page})=>setPage(page)}/>;}
 
-const StructuredListExampleProps = {"items": [{"id": "a", "title": "예제 신청 공고", "href": "/local/notice/a", "metadata": [{"label": "마감일", "value": "2026-11-30"}, {"label": "담당 부서", "value": "예제 부서"}]}, {"id": "b", "title": "다음 신청 공고", "href": "/local/notice/b", "metadata": [{"label": "마감일", "value": "2026-12-31"}]}], "variant": "list"} satisfies StructuredListProps;
+const StructuredListExampleProps = {"columns": [{ "id": "deadline", "label": "마감일" }, { "id": "department", "label": "담당 부서" }], "items": [{"id": "a", "title": "예제 신청 공고", "href": "/local/notice/a", "metadata": { "deadline": "2026-11-30", "department": "예제 부서" }}, {"id": "b", "title": "다음 신청 공고", "href": "/local/notice/b", "metadata": { "deadline": "2026-12-31", "department": null }}], "variant": "list"} satisfies StructuredListProps;
 
 export function StructuredListExample(){return <StructuredList {...StructuredListExampleProps}/>;}
 
@@ -214,7 +214,7 @@ const SwitchExampleProps = {"label": "예제 알림 받기", "name": "notificati
 
 export function SwitchExample(){return <Switch {...SwitchExampleProps}/>;}
 
-const StepIndicatorExampleProps = {"steps": [{"id": "a", "label": "약관 확인", "status": "complete"}, {"id": "b", "label": "정보 입력", "status": "current"}, {"id": "c", "label": "신청 완료", "status": "pending"}], "mode": "sequential"} satisfies StepIndicatorProps;
+const StepIndicatorExampleProps = {"currentId": "b", "steps": [{"id": "a", "label": "약관 확인"}, {"id": "b", "label": "정보 입력"}, {"id": "c", "label": "신청 완료"}], "mode": "sequential"} satisfies StepIndicatorProps;
 
 export function StepIndicatorExample(){return <StepIndicator {...StepIndicatorExampleProps}/>;}
 
@@ -232,7 +232,7 @@ const ContextualHelpExampleProps = {"title": "신청 자격 도움말", "content
 
 export function ContextualHelpExample(){return <ContextualHelp {...ContextualHelpExampleProps}/>;}
 
-export function CoachMarkExample(){const [open,setOpen]=useState(false);return <><button id="example-tour-start" type="button" onClick={()=>setOpen(true)}>따라하기 시작</button><label htmlFor="example-target">신청인 이름</label><input id="example-target"/><div id="example-target-after"/><CoachMark steps={[{id:'name',targetId:'example-target',title:'이름 입력',instruction:'신청인 이름을 입력하세요.'}]} boundaries={[{targetId:'example-target',insertionBoundaryId:'example-target-after'}]} open={open} onOpenChange={({open})=>setOpen(open)} startActionId="example-tour-start"/></>;}
+export function CoachMarkExample(){const [open,setOpen]=useState(false);return <><button id="example-tour-start" type="button" onClick={()=>setOpen(true)}>따라하기 시작</button><label htmlFor="example-target">신청인 이름</label><input id="example-target"/><div id="example-target-after"/><CoachMark steps={[{id:'name',targetId:'example-target', insertionBoundaryId: 'example-target-after',title:'이름 입력',instruction:'신청인 이름을 입력하세요.'}]} open={open} onOpenChange={({open})=>setOpen(open)} startActionId="example-tour-start"/></>;}
 
 const TooltipExampleProps = {"text": "신청 도움말을 엽니다", "relationship": "description", "triggerLabel": "신청 도움말", "triggerId": "help-trigger", "textId": "help-tooltip", "defaultOpen": false, "placement": "bottom-start"} satisfies TooltipProps;
 

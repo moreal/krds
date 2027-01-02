@@ -23,7 +23,7 @@
     },
     contacts: [{ label: '예제 문의', text: '로컬 예제 연락처' }],
     utilityLinks: [{ id: 'policy', label: '이용약관', href: '#local-policy' }],
-    privacyPolicy: { href: '#local-privacy', label: '개인정보처리방침' },
+    privacyPolicy: { href: '#local-privacy' },
     policyLinks: [{ id: 'policy', label: '이용약관', href: '#local-policy' }],
     copyrightText: 'Independent local specimen',
   };
@@ -31,9 +31,7 @@
     institutionName: '독립 예제 운영기관',
     logo: {
       src: '/krds/previews/svelte/local-assets/specimen-logo.svg',
-      alt: '독립 예제 운영기관',
     },
-    relationshipText: '독립 예제 운영기관이 운영하는 예제 서비스입니다.',
     theme: 'light',
   };
 </script>

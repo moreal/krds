@@ -179,6 +179,21 @@
         "연도 선택",
         "월 선택"
       ]
+    },
+    {
+      "component": "footer",
+      "source": "upstream/krds/raw/components/component_02_04.html",
+      "texts": [
+        "개인정보 처리방침"
+      ]
+    },
+    {
+      "component": "identifier",
+      "source": "upstream/krds/raw/components/component_02_02.html",
+      "texts": [
+        "이 누리집은 ",
+        "에서 운영하는 누리집입니다."
+      ]
     }
   ],
   "ours": [

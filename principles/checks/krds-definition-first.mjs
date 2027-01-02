@@ -10,6 +10,7 @@ const listed = (...patterns) => execFileSync('git', ['ls-files', '-z', '--cached
 const krdsProperty = /(?<![\w-])--krds-[A-Za-z0-9_-]+/g;
 const adapters = { angular: 'src/lib', lit: 'src', qwik: 'src', react: 'src', solid: 'src', svelte: 'src/lib', vue: 'src' };
 const sharedFiles = { calendar: ['datemodel', 'dateutils', 'translations'], 'coach-mark': ['coachpopover'], 'date-input': ['datemodel', 'dateutils', 'translations'] };
+const sharedTexts = { footer: 'packages/contracts/src/operator-text.ts', identifier: 'packages/contracts/src/operator-text.ts' };
 const plain = name => name.replaceAll('-', '').toLowerCase();
 
 function tokenViolations() {
@@ -20,10 +21,11 @@ function tokenViolations() {
 
 function componentSource(adapter, component) {
   const names = [plain(component), ...sharedFiles[component] ?? []];
-  return listed(`packages/${adapter}/${adapters[adapter]}/*`).filter(file => {
+  const shared = sharedTexts[component] ? [sharedTexts[component]] : [];
+  return [...shared, ...listed(`packages/${adapter}/${adapters[adapter]}/*`).filter(file => {
     const parts = file.split(/\/(?:components|internal)\//)[1]?.split('/');
     return parts && (names.includes(plain(parts[0])) || names.includes(plain(basename(file).split('.')[0])));
-  }).map(read).join('\n');
+  })].map(read).join('\n');
 }
 
 function textViolations() {

@@ -41,7 +41,7 @@ export const BackButtonHostAnswersAnatomy = component$(() => {
 export const CoachMarkHostAnswersAnatomy = component$(() => {
   const log = useSignal<string[]>([]), calls = useSignal(0);
   return <><output id="coach-log">{log.value.join(',')}</output>
-    <CoachMark defaultOpen={true} defaultStepId="one" startActionId="coach-start" steps={[{ id: 'one', title: '첫 단계', targetId: 'coach-target', instruction: '저장하세요', requiresAction: true }, { id: 'two', title: '둘째 단계', targetId: 'coach-target', instruction: '끝' }]} boundaries={[{ targetId: 'coach-target', insertionBoundaryId: 'coach-target-after' }]}
+    <CoachMark defaultOpen={true} defaultStepId="one" startActionId="coach-start" steps={[{ id: 'one', title: '첫 단계', targetId: 'coach-target', insertionBoundaryId: 'coach-target-after', instruction: '저장하세요', requiresAction: true }, { id: 'two', title: '둘째 단계', targetId: 'coach-target', insertionBoundaryId: 'coach-target-after', instruction: '끝' }]} 
       onTargetAction$={() => { const call = calls.value++; log.value = [...log.value, 'asked']; if (call === 0) return Promise.reject(new Error('host failed')); if (call === 1) throw new Error('host failed'); return [false, 'yes' as unknown as boolean, true][call - 2]; }} onStepChange$={detail => { log.value = [...log.value, `${detail.id}:${detail.reason}`]; }}>
       <button id="coach-target" type="button">저장</button><div id="coach-target-after"><CoachMarkOutlet targetId="coach-target"/></div>
     </CoachMark><button id="coach-start" type="button">시작</button></>;

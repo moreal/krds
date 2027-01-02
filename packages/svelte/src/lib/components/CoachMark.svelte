@@ -7,7 +7,7 @@ import {currentModal,restoreInContext} from './modal-state.js';
 import CoachPopover from './CoachPopover.svelte';
 let p:CoachMarkContract&{panelId?:string}=$props();
 const owner=Symbol('coach');let composing=$state(false);
-const signature=$derived(JSON.stringify([p.steps.map(step=>[step.id,step.targetId,Boolean(step.requiresAction)]),p.boundaries]));
+const signature=$derived(JSON.stringify(p.steps.map(step=>[step.id,step.targetId,step.insertionBoundaryId,Boolean(step.requiresAction)])));
 const open=control(()=>p.open,untrack(()=>p.defaultOpen),false,open=>p.onOpenChange?.({open}));
 let reason:'previous'|'next'|'target-action'='next';
 const step=control(()=>p.stepId,untrack(()=>p.defaultStepId),untrack(()=>p.steps[0]?.id??''),id=>p.onStepChange?.({id,reason}));
@@ -51,9 +51,7 @@ $effect(()=>{
   if(failures.length)throw new AggregateError(failures,'CoachMark cleanup failed');
  }
  try{
-  const targetId=selected.targetId;
-  const boundaryId=untrack(()=>p.boundaries.find(item=>item.targetId===targetId)?.insertionBoundaryId);
-  const target=document.getElementById(targetId),boundary=boundaryId?document.getElementById(boundaryId):null;
+  const target=document.getElementById(selected.targetId),boundary=document.getElementById(selected.insertionBoundaryId);
   missing=!target||!boundary;positioned=Boolean(boundary);
   if(!boundary)return cleanup;
   resources.push(()=>{if(timer!==undefined)clearTimeout(timer);});
@@ -74,7 +72,7 @@ $effect(()=>{
     timer=undefined;await tick();
     const stepStillShown=()=>active&&open.value&&step.value===stepId&&!missing;
     try{
-     if(stepStillShown()&&await hostAccepted(()=>p.onTargetAction?.({stepId,targetId}))&&stepStillShown()&&target?.isConnected&&document.getElementById(targetId)===target)advance(1,'target-action');
+     if(stepStillShown()&&await hostAccepted(()=>p.onTargetAction?.({stepId,targetId:selected.targetId}))&&stepStillShown()&&target?.isConnected&&document.getElementById(selected.targetId)===target)advance(1,'target-action');
     }finally{pending=false;if(active)pendingAction=false;}
    },0);
   };

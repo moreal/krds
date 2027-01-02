@@ -20,8 +20,7 @@ const props: FooterProps = {
     }
   ],
   "privacyPolicy": {
-    "href": "/local/privacy",
-    "label": "개인정보처리방침"
+    "href": "/local/privacy"
   },
   "policyLinks": [
     {

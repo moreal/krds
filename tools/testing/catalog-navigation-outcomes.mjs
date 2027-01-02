@@ -31,7 +31,7 @@ export const navigationOutcomes={
   },
   'structured-list':{
     2:async(p,d)=>{const r=root(p,'structured-list'),sort=r.getByRole('button',{name:/^정렬(?:\s|$)/});const before=await r.locator('[data-krds-part="item"]').allTextContents();await sort.focus();await p.keyboard.press('Enter');await expect(sort).toBeFocused();await expect.poll(()=>r.locator('[data-krds-part="item"]').allTextContents()).toEqual([...before].reverse());await events(d,'sortChange',[{name:'sortChange',detail:{key:'title',direction:'descending'}}]);},
-    3:async(p,d,{initialState:s})=>{for(const item of s.items)for(const data of item.metadata){await expect(root(p,'structured-list')).toContainText(data.label);if(data.value==null)await expect(root(p,'structured-list')).toContainText(/—|-/);}await quiet(d);},
+    3:async(p,d,{initialState:s})=>{for(const item of s.items)for(const {id,label} of s.columns){await expect(root(p,'structured-list')).toContainText(label);if(item.metadata[id]==null)await expect(root(p,'structured-list')).toContainText(/—|-/);}await quiet(d);},
     4:async(p,d,{initialState:s})=>{
       for(const item of s.items){const control=role(p,'checkbox',`${item.title} 선택`);await tag(control,'input');await expect(control).toHaveAttribute('type','checkbox');}
       const controls=root(p,'structured-list').getByRole('checkbox');let chosen=controls.first();

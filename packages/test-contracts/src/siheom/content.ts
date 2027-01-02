@@ -19,7 +19,7 @@ export function contentScenarios({ actions, assertions, query }: SiheomKit): Sih
       steps: [
         assertions.href(query.link('예제 전화'), 'tel:+82000000000'),
         assertions.href(query.link('예제 이메일'), 'mailto:local-example@example.invalid'),
-        assertions.visible(query.within(query.navigation('정책'), query.link('개인정보처리방침'))),
+        assertions.visible(query.within(query.navigation('정책'), query.link('개인정보 처리방침'))),
       ],
     },
     {

@@ -4,8 +4,8 @@ declare const isGovernment: boolean;
 declare const listen: () => void;
 const logo = { src: '', alt: '' };
 const header = { home: { label: '', href: '/', logo }, utilityItems: [], mainNavigation: [] };
-const footer = { serviceLogo: logo, contacts: [], utilityLinks: [], privacyPolicy: { label: '', href: '/' }, policyLinks: [], copyrightText: '' };
-const institution = { institutionName: '', logo, relationshipText: '' };
+const footer = { serviceLogo: logo, contacts: [], utilityLinks: [], privacyPolicy: { href: '/' }, policyLinks: [], copyrightText: '' };
+const institution = { institutionName: '', logo: { src: '' } };
 const footerWithInstitution = { ...footer, institution };
 const link = { id: 'nav', label: '', targetId: 'nav' };
 

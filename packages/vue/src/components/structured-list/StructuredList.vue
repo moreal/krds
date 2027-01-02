@@ -1,7 +1,7 @@
-<script setup lang="ts" generic="const Id extends string, const Selected extends string">
+<script setup lang="ts" generic="const Id extends string, const Selected extends string, const Column extends string, const Key extends string">
 import { computed, nextTick } from 'vue';
-import { highlightSegments, metadataLabels, type StructuredListContract, type StructuredListItem, type StructuredListIds } from '@unofficial-krds/contracts';
-const p = defineProps<StructuredListContract & /* @vue-ignore */ StructuredListIds<Id, Selected>>();
+import { highlightSegments, columnValues, type StructuredListContract, type StructuredListIds } from '@unofficial-krds/contracts';
+const p = defineProps<StructuredListContract & /* @vue-ignore */ StructuredListIds<Id, Selected, Column, Key>>();
 const emit = defineEmits<{
     toolbarAction: [
         detail: {
@@ -10,9 +10,7 @@ const emit = defineEmits<{
     ];
 }>();
 const marked = (text: string) => highlightSegments(text, p.highlightTerms);
-const labels = computed(() => metadataLabels(p.items));
 const hasTags = computed(() => p.items.some(item => item.tags?.length));
-const valueOf = (item: StructuredListItem, label: string) => item.metadata.find(entry => entry.label === label)?.value ?? '-';
 function select(id: string, event: Event) {
     const control = event.target as HTMLInputElement;
     const checked = control.checked;
@@ -38,7 +36,7 @@ function select(id: string, event: Event) {
 <tr>
 <th v-if="selection" scope="col">선택</th>
 <th scope="col">제목</th>
-<th v-for="label in labels" :key="label" scope="col">{{label}}</th>
+<th v-for="column in columns" :key="column.id" scope="col">{{column.label}}</th>
 <th v-if="hasTags" scope="col">태그</th>
 <th v-if="$slots.actions" scope="col">작업</th>
 </tr>
@@ -52,7 +50,7 @@ function select(id: string, event: Event) {
 <template v-else><template v-for="(segment,index) in marked(item.title)" :key="index"><mark v-if="segment.match" data-krds-component="structured-list" data-krds-part="mark" data-krds-state="">{{segment.text}}</mark><template v-else>{{segment.text}}</template></template></template>
 <slot :name="item.id" :item="item"/>
 </th>
-<td v-for="label in labels" :key="label" data-krds-component="structured-list" data-krds-part="metadata" data-krds-state=""><template v-for="(segment,index) in marked(valueOf(item,label))" :key="index"><mark v-if="segment.match" data-krds-component="structured-list" data-krds-part="mark" data-krds-state="">{{segment.text}}</mark><template v-else>{{segment.text}}</template></template></td>
+<td v-for="entry in columnValues(columns,item)" :key="entry.id" data-krds-component="structured-list" data-krds-part="metadata" data-krds-state=""><template v-for="(segment,index) in marked(entry.value??'-')" :key="index"><mark v-if="segment.match" data-krds-component="structured-list" data-krds-part="mark" data-krds-state="">{{segment.text}}</mark><template v-else>{{segment.text}}</template></template></td>
 <td v-if="hasTags" data-krds-component="structured-list" data-krds-part="tags" data-krds-state=""><span v-for="tag in item.tags" :key="tag">{{tag}}</span></td>
 <td v-if="$slots.actions" data-krds-component="structured-list" data-krds-part="actions" data-krds-state=""><slot name="actions" :item="item"/></td>
 </tr>
@@ -68,9 +66,9 @@ function select(id: string, event: Event) {
 <template v-else><template v-for="(segment,index) in marked(item.title)" :key="index"><mark v-if="segment.match" data-krds-component="structured-list" data-krds-part="mark" data-krds-state="">{{segment.text}}</mark><template v-else>{{segment.text}}</template></template></template>
 </h3>
 <dl data-krds-part="metadata" data-krds-component="structured-list" data-krds-state="">
-<div v-for="entry in item.metadata" :key="entry.label">
+<div v-for="entry in columnValues(columns,item)" :key="entry.id">
 <dt>{{entry.label}}</dt>
-<dd><template v-if="entry.value==null">-</template><template v-else><template v-for="(segment,index) in marked(entry.value)" :key="index"><mark v-if="segment.match" data-krds-component="structured-list" data-krds-part="mark" data-krds-state="">{{segment.text}}</mark><template v-else>{{segment.text}}</template></template></template></dd>
+<dd><template v-if="entry.value===null">-</template><template v-else><template v-for="(segment,index) in marked(entry.value)" :key="index"><mark v-if="segment.match" data-krds-component="structured-list" data-krds-part="mark" data-krds-state="">{{segment.text}}</mark><template v-else>{{segment.text}}</template></template></template></dd>
 </div>
 </dl>
 <div data-krds-part="tags" data-krds-component="structured-list" data-krds-state="">

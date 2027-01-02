@@ -5,7 +5,7 @@
     {
       "framework": "react",
       "sourcePath": "packages/react/examples/catalog.tsx",
-      "sourceSha256": "5ea072e22db807227bd4b1de7776ce47246f7d54cbe477c6c38b24757d8df8db",
+      "sourceSha256": "aa01462f203827348ae83cb4cbca254227dffdcc048d6689502ded3800ed4dca",
       "componentIds": [
         "button",
         "native-select",
@@ -187,7 +187,7 @@
     {
       "framework": "solid",
       "sourcePath": "apps/fixture-solid/src/catalog-examples.tsx",
-      "sourceSha256": "fa7b8969b9ca8e5a2eb4952b76291f88ea92db5307dd765b63346e492ed7b00f",
+      "sourceSha256": "543612139ee02b686a78c00323b6bf189410dc5bffcb4d88c3a35f70c7895557",
       "componentIds": [
         "masthead",
         "identifier",
@@ -358,7 +358,7 @@
     {
       "framework": "svelte",
       "sourcePath": "apps/fixture-svelte/src/public-examples/IdentifierExample.svelte",
-      "sourceSha256": "e77921b67cb2e4410197bfcb6d975adb4060f9801bf58c12cb2be194d2ee3316",
+      "sourceSha256": "cdbf507825b8e27c8435a1e9cfded13842ac87395ee89c54d8a2f4b9c8a344fa",
       "componentIds": [
         "identifier"
       ],
@@ -482,7 +482,7 @@
     {
       "framework": "svelte",
       "sourcePath": "apps/fixture-svelte/src/public-examples/FooterExample.svelte",
-      "sourceSha256": "684b7233cead62f93943b35607411e389cb874dfe9ec0b3da3b4c65219330d23",
+      "sourceSha256": "cf4597a4f1db77bed85f4acafc84cb5224ef2d3cd4502c6cb46f203f1891f88a",
       "componentIds": [
         "footer"
       ],
@@ -916,7 +916,7 @@
     {
       "framework": "svelte",
       "sourcePath": "apps/fixture-svelte/src/public-examples/StructuredListExample.svelte",
-      "sourceSha256": "d56874681350ff75d421c3c036293f7be23eccb916760210fd9f379def01c1fc",
+      "sourceSha256": "b7194d19139205eefa77279488112580884012c007e9057822776b7c083ae703",
       "componentIds": [
         "structured-list"
       ],
@@ -2218,7 +2218,7 @@
     {
       "framework": "svelte",
       "sourcePath": "apps/fixture-svelte/src/public-examples/StepIndicatorExample.svelte",
-      "sourceSha256": "0ca32726208376a9cdb10662755a1ef06728a287a114d57ba28fa252a7169778",
+      "sourceSha256": "328e5895e3932707fbe73d339b8a7e8235d3a391417ed6848cad20d5a35288a5",
       "componentIds": [
         "step-indicator"
       ],
@@ -2528,7 +2528,7 @@
     {
       "framework": "svelte",
       "sourcePath": "apps/fixture-svelte/src/public-examples/CoachMarkExample.svelte",
-      "sourceSha256": "fbc8a42dc6532a0ef2993e57ba6dbad52b5e66c515f7729ba5a4f1f2c995e823",
+      "sourceSha256": "d0e69092dff356770a1d43f1e0e79f25b7b4f791a0e16846b99ab636c966dfb9",
       "componentIds": [
         "coach-mark"
       ],
@@ -3644,7 +3644,7 @@
     {
       "framework": "vue",
       "sourcePath": "apps/fixture-vue/src/PublicCatalogExamples.vue",
-      "sourceSha256": "328e9a7afb92faf43b93bb2333cc02e96251fe433babc5cd90b9f069c767a904",
+      "sourceSha256": "fca6544c7f95a532e8401fd39e11eaf85377fd3249eccbdd5d37c58f1734aa9e",
       "componentIds": [
         "accessible-media",
         "accordion",
@@ -3820,7 +3820,7 @@
     {
       "framework": "lit",
       "sourcePath": "apps/fixture-lit/src/examples/catalog.ts",
-      "sourceSha256": "24a6daedb679b3301b6ea83bda6c7c7d545452e9ca0f1466f403574ec88201be",
+      "sourceSha256": "e407a1887924f1f63d29ed039e5bd16638f097d24f34f1747b1362e6e359d91f",
       "componentIds": [
         "masthead",
         "identifier",
@@ -3935,7 +3935,7 @@
     {
       "framework": "qwik",
       "sourcePath": "apps/fixture-qwik/src/catalog-examples.tsx",
-      "sourceSha256": "3d4e22e6e23ee307f8034dc210593ad21de42aadafc1e87f8306efa81d4b56a6",
+      "sourceSha256": "842a04ef585467d26eb486e3094f1b6a7f65e3dace88100e870d210cc7723849",
       "componentIds": [
         "masthead",
         "identifier",
@@ -4050,7 +4050,7 @@
     {
       "framework": "angular",
       "sourcePath": "apps/fixture-angular/src/public-catalog-examples.ts",
-      "sourceSha256": "51eebc8c2b2915541d82852a085381ef0ce2f942b72ba701491823ed53376a0d",
+      "sourceSha256": "d9b3adff886cd60c9d6cf809aea93acb16e8d9924835d5e90bbf689b8a2da8b7",
       "componentIds": [
         "accessible-media",
         "accordion",

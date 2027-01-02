@@ -105,7 +105,7 @@ test('G10 an actual committed Carousel slide change safely focuses play-pause be
 });
 
 test('G11 a remote/nonadjacent Coach boundary suspends ordinary instructions and Next', () => {
-  const host = mount(() => <><button id="coach-target">Target</button><button>Unrelated intervening control</button><span id="remote-boundary"/><K.CoachMark defaultOpen startActionId="start" steps={[{ id: 'one', targetId: 'coach-target', title: 'Step', instruction: 'Ordinary actionable step' }, { id: 'two', targetId: 'coach-target', title: 'Next', instruction: 'Next' }]} boundaries={[{ targetId: 'coach-target', insertionBoundaryId: 'remote-boundary' }]}/></>);
+  const host = mount(() => <><button id="coach-target">Target</button><button>Unrelated intervening control</button><span id="remote-boundary"/><K.CoachMark defaultOpen startActionId="start" steps={[{ id: 'one', targetId: 'coach-target', insertionBoundaryId: 'remote-boundary', title: 'Step', instruction: 'Ordinary actionable step' }, { id: 'two', targetId: 'coach-target', insertionBoundaryId: 'remote-boundary', title: 'Next', instruction: 'Next' }]} /></>);
   expect(document.querySelector<HTMLButtonElement>('[data-krds-component="coach-mark"][data-krds-part="next"]')?.disabled).toBe(true);
   expect(document.querySelector('[data-krds-part="instruction"]')?.textContent).not.toBe('Ordinary actionable step');
 });

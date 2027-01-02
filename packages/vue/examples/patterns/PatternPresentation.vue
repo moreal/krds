@@ -35,7 +35,7 @@ const radioOptions=(required:boolean)=>[{id:`example-consent-${required?'require
       <SideNavigation class="pattern-sidebar" title="예제 메뉴" aria-label="예제 메뉴" :items="presentation.navigation" :current-id="presentation.currentId" :expanded-ids="presentation.expandedIds" @expanded-change="emit('expanded',$event.ids)"/>
       <main id="main-content"><h1 id="example-main-heading" tabindex="-1">{{presentation.title}}</h1><p>{{identity.name}} — {{identity.notice}}</p><p>{{presentation.body}}</p><Link :href="presentation.helpHref" label="키보드 이용 안내"/></main>
     </div>
-    <Footer :service-logo="presentation.logo" :contacts="[]" :utility-links="[{label:'키보드 이용 안내',href:presentation.helpHref}]" :privacy-policy="{label:'개인정보 처리방침',href:presentation.privacyHref}" :policy-links="[]" :copyright-text="identity.copyrightText"/>
+    <Footer :service-logo="presentation.logo" :contacts="[]" :utility-links="[{label:'키보드 이용 안내',href:presentation.helpHref}]" :privacy-policy="{href:presentation.privacyHref}" :policy-links="[]" :copyright-text="identity.copyrightText"/>
   </template>
   <main v-else>
     <h1>{{presentation.kind==='form'?'예제 입력폼':presentation.kind==='search'?'로컬 자료 검색':'예제 이용 안내 확인'}}</h1>
@@ -66,7 +66,7 @@ const radioOptions=(required:boolean)=>[{id:`example-consent-${required?'require
         <h2>검색 결과</h2>
         <p id="example-search-count" aria-live="polite">검색어: {{presentation.appliedQuery||'전체'}} · 자료 유형: {{categoryLabel}}<template v-if="sortLabel"> · 정렬: {{sortLabel}}</template> · {{presentation.total}}건</p>
         <p v-if="!presentation.total" role="status">검색 결과가 없습니다. 검색어나 자료 유형을 바꿔 보세요.</p>
-        <StructuredList v-else :highlight-terms="presentation.highlightTerms" :items="presentation.items.map(item=>({id:item.id,title:item.title,metadata:[{label:'유형',value:presentation.kind==='search'?presentation.categories.find(x=>x.value===item.category)?.label??item.category:item.category},{label:'날짜',value:item.date}]}))">
+        <StructuredList v-else :highlight-terms="presentation.highlightTerms" :columns="[{ id: 'type', label: '유형' }, { id: 'date', label: '날짜' }]" :items="presentation.items.map(item=>({id:item.id,title:item.title,metadata: { type: presentation.kind==='search'?presentation.categories.find(x=>x.value===item.category)?.label??item.category:item.category, date: item.date }}))">
           <template v-for="item in presentation.items" :key="item.id" #[item.id]><p :id="item.id">{{item.summary}}</p></template>
           <template #pagination><Pagination :page="presentation.page" :page-count="presentation.pageCount" :href-for-page="hrefForPage"/></template>
         </StructuredList>

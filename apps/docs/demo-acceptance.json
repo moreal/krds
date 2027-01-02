@@ -391,17 +391,8 @@
       "id": "one",
       "title": "이름 입력",
       "targetId": "applicant-name",
-      "instruction": "신청인 이름을 입력하세요"
-     }
-    ],
-    "boundaries": [
-     {
-      "targetId": "applicant-name",
+      "instruction": "신청인 이름을 입력하세요",
       "insertionBoundaryId": "applicant-name-after"
-     },
-     {
-      "targetId": "save-application",
-      "insertionBoundaryId": "save-application-after"
      }
     ],
     "open": false,
@@ -433,17 +424,8 @@
       "id": "one",
       "title": "이름 입력",
       "targetId": "applicant-name",
-      "instruction": "신청인 이름을 입력하세요"
-     }
-    ],
-    "boundaries": [
-     {
-      "targetId": "applicant-name",
+      "instruction": "신청인 이름을 입력하세요",
       "insertionBoundaryId": "applicant-name-after"
-     },
-     {
-      "targetId": "save-application",
-      "insertionBoundaryId": "save-application-after"
      }
     ],
     "open": false,
@@ -708,8 +690,7 @@
      }
     ],
     "privacyPolicy": {
-     "href": "/local/privacy",
-     "label": "개인정보처리방침"
+     "href": "/local/privacy"
     },
     "policyLinks": [
      {
@@ -722,11 +703,9 @@
     "institution": {
      "institutionName": "독립 예제 운영기관",
      "logo": {
-      "src": "/local-assets/specimen-logo.svg",
-      "alt": "독립 예제 운영기관"
+      "src": "/local-assets/specimen-logo.svg"
      },
-     "theme": "light",
-     "relationshipText": "독립 운영기관이 운영하는 예제 서비스입니다."
+     "theme": "light"
     }
    },
    "host": {
@@ -760,8 +739,7 @@
      }
     ],
     "privacyPolicy": {
-     "href": "/local/privacy",
-     "label": "개인정보처리방침"
+     "href": "/local/privacy"
     },
     "policyLinks": [
      {
@@ -774,11 +752,9 @@
     "institution": {
      "institutionName": "독립 예제 운영기관",
      "logo": {
-      "src": "/local-assets/specimen-logo.svg",
-      "alt": "독립 예제 운영기관"
+      "src": "/local-assets/specimen-logo.svg"
      },
-     "theme": "light",
-     "relationshipText": "독립 운영기관이 운영하는 예제 서비스입니다."
+     "theme": "light"
     }
    }
   },
@@ -970,10 +946,8 @@
    "initialState": {
     "institutionName": "독립 예제 운영기관",
     "logo": {
-     "src": "/local-assets/specimen-logo.svg",
-     "alt": "독립 예제 운영기관"
+     "src": "/local-assets/specimen-logo.svg"
     },
-    "relationshipText": "독립 예제 운영기관이 운영하는 예제 서비스입니다.",
     "theme": "light"
    },
    "host": {
@@ -990,10 +964,8 @@
    "resetBaseline": {
     "institutionName": "독립 예제 운영기관",
     "logo": {
-     "src": "/local-assets/specimen-logo.svg",
-     "alt": "독립 예제 운영기관"
+     "src": "/local-assets/specimen-logo.svg"
     },
-    "relationshipText": "독립 예제 운영기관이 운영하는 예제 서비스입니다.",
     "theme": "light"
    }
   },
@@ -1703,21 +1675,19 @@
     "steps": [
      {
       "id": "a",
-      "label": "약관 확인",
-      "status": "complete"
+      "label": "약관 확인"
      },
      {
       "id": "b",
-      "label": "정보 입력",
-      "status": "current"
+      "label": "정보 입력"
      },
      {
       "id": "c",
-      "label": "신청 완료",
-      "status": "pending"
+      "label": "신청 완료"
      }
     ],
-    "mode": "sequential"
+    "mode": "sequential",
+    "currentId": "b"
    },
    "host": {
     "localOnly": true,
@@ -1732,21 +1702,19 @@
     "steps": [
      {
       "id": "a",
-      "label": "약관 확인",
-      "status": "complete"
+      "label": "약관 확인"
      },
      {
       "id": "b",
-      "label": "정보 입력",
-      "status": "current"
+      "label": "정보 입력"
      },
      {
       "id": "c",
-      "label": "신청 완료",
-      "status": "pending"
+      "label": "신청 완료"
      }
     ],
-    "mode": "sequential"
+    "mode": "sequential",
+    "currentId": "b"
    }
   },
   {
@@ -1754,32 +1722,34 @@
    "acceptanceId": "structured-list-default",
    "classification": "static",
    "initialState": {
+    "columns": [
+     {
+      "id": "deadline",
+      "label": "마감일"
+     },
+     {
+      "id": "department",
+      "label": "담당 부서"
+     }
+    ],
     "items": [
      {
       "id": "a",
       "title": "예제 신청 공고",
       "href": "/local/notice/a",
-      "metadata": [
-       {
-        "label": "마감일",
-        "value": "2026-11-30"
-       },
-       {
-        "label": "담당 부서",
-        "value": "예제 부서"
-       }
-      ]
+      "metadata": {
+       "deadline": "2026-11-30",
+       "department": "예제 부서"
+      }
      },
      {
       "id": "b",
       "title": "다음 신청 공고",
       "href": "/local/notice/b",
-      "metadata": [
-       {
-        "label": "마감일",
-        "value": "2026-12-31"
-       }
-      ]
+      "metadata": {
+       "deadline": "2026-12-31",
+       "department": null
+      }
      }
     ],
     "variant": "list"
@@ -1794,32 +1764,34 @@
    ],
    "observableOutcome": "Share/save occurs after readable item content in DOM",
    "resetBaseline": {
+    "columns": [
+     {
+      "id": "deadline",
+      "label": "마감일"
+     },
+     {
+      "id": "department",
+      "label": "담당 부서"
+     }
+    ],
     "items": [
      {
       "id": "a",
       "title": "예제 신청 공고",
       "href": "/local/notice/a",
-      "metadata": [
-       {
-        "label": "마감일",
-        "value": "2026-11-30"
-       },
-       {
-        "label": "담당 부서",
-        "value": "예제 부서"
-       }
-      ]
+      "metadata": {
+       "deadline": "2026-11-30",
+       "department": "예제 부서"
+      }
      },
      {
       "id": "b",
       "title": "다음 신청 공고",
       "href": "/local/notice/b",
-      "metadata": [
-       {
-        "label": "마감일",
-        "value": "2026-12-31"
-       }
-      ]
+      "metadata": {
+       "deadline": "2026-12-31",
+       "department": null
+      }
      }
     ],
     "variant": "list"

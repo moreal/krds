@@ -80,7 +80,7 @@ test('Table only exposes a named tabbable scroll region when content actually ov
 });
 
 test('StepIndicator renders a fully completed process without inventing a current step',()=>{
- render(<K.StepIndicator steps={[{id:'done',label:'신청 완료',status:'complete'}]}/>);expect(screen.getByRole('list')).toHaveTextContent('신청 완료');expect(document.querySelector('[aria-current="step"]')).toBeNull();
+ render(<K.StepIndicator currentId={null} steps={[{id:'terms',label:'약관 확인'},{id:'form',label:'정보 입력'},{id:'done',label:'신청 완료'}]}/>);expect(screen.getByRole('list')).toHaveTextContent('신청 완료');expect(document.querySelector('[aria-current="step"]')).toBeNull();
 });
 
 test('RadioGroup forwards explicit public option control IDs to native labels',()=>{

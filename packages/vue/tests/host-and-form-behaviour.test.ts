@@ -10,13 +10,13 @@ function mount(render: () => ReturnType<typeof h>) {
 }
 const settle = () => new Promise(resolve => setTimeout(resolve, 25));
 
-const coachSteps = [{ id: 'one', targetId: 'verify-target', title: '이름 입력', instruction: '이름을 입력하세요', requiresAction: true }, { id: 'two', targetId: 'verify-target', title: '저장', instruction: '저장하세요' }];
+const coachSteps = [{ id: 'one', targetId: 'verify-target', insertionBoundaryId: 'verify-after', title: '이름 입력', instruction: '이름을 입력하세요', requiresAction: true }, { id: 'two', targetId: 'verify-target', insertionBoundaryId: 'verify-after', title: '저장', instruction: '저장하세요' }];
 async function tour(onTargetAction: () => boolean | Promise<boolean>) {
   const target = document.createElement('button'), boundary = document.createElement('span');
   target.id = 'verify-target'; target.textContent = '대상'; boundary.id = 'verify-after'; document.body.append(target, boundary);
   cleanup.push(() => { target.remove(); boundary.remove(); });
   const onStepChange = vi.fn();
-  mount(() => h(CoachMark as Component, { steps: coachSteps, boundaries: [{ targetId: target.id, insertionBoundaryId: boundary.id }], open: true, startActionId: 'verify-start', onTargetAction, onStepChange }));
+  mount(() => h(CoachMark as Component, { steps: coachSteps, open: true, startActionId: 'verify-start', onTargetAction, onStepChange }));
   await settle();
   return { target, onStepChange };
 }

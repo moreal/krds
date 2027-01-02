@@ -22,12 +22,10 @@
     {
       id: 'name',
       targetId: 'example-target',
+      insertionBoundaryId: 'example-target-after',
       title: '이름 입력',
       instruction: '신청인 이름을 입력하세요.',
     },
-  ]}
-  boundaries={[
-    { targetId: 'example-target', insertionBoundaryId: 'example-target-after' },
   ]}
   {open}
   onOpenChange={d => (open = d.open)}

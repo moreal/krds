@@ -82,7 +82,7 @@ test('Footer renders link ids as data only: a link repeated in the utility and p
   const { page, close } = await open('footer', 1280);
   try {
     const links = await page.evaluate(() => [...document.querySelectorAll('[data-krds-component="footer"] a')].map(link => [link.textContent, link.id]));
-    assert.deepEqual(links, [['이용약관', ''], ['개인정보처리방침', ''], ['이용약관', '']]);
+    assert.deepEqual(links, [['이용약관', ''], ['개인정보 처리방침', ''], ['이용약관', '']]);
   } finally { await close(); }
 });
 
@@ -119,6 +119,16 @@ test('StepIndicator shows the step count and no hidden focusable step on a narro
       assert.deepEqual(facts, { summary, controls }, `${width}px`);
     } finally { await close(); }
   }
+});
+
+test('StepIndicator hands a pressed link to onStepRequest$ instead of navigating', async () => {
+  const { page, close } = await open('step-indicator-request', 1280);
+  try {
+    const before = page.url();
+    await page.getByRole('link', { name: '신청 완료' }).click();
+    await page.locator('output', { hasText: /^c$/ }).waitFor();
+    assert.equal(page.url(), before);
+  } finally { await close(); }
 });
 
 test('StructuredList marks search terms in titles and metadata while names stay plain (KRDS service_02_01 검색어 강조)', async () => {

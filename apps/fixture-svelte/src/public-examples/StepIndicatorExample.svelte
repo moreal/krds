@@ -2,21 +2,18 @@
 import StepIndicator from '@unofficial-krds/svelte/step-indicator';
 import type { StepIndicatorProps } from '@unofficial-krds/svelte';
 const props: StepIndicatorProps = {
-  "steps": [
+  "currentId": "b", "steps": [
     {
       "id": "a",
-      "label": "약관 확인",
-      "status": "complete"
+      "label": "약관 확인"
     },
     {
       "id": "b",
-      "label": "정보 입력",
-      "status": "current"
+      "label": "정보 입력"
     },
     {
       "id": "c",
-      "label": "신청 완료",
-      "status": "pending"
+      "label": "신청 완료"
     }
   ],
   "mode": "sequential"

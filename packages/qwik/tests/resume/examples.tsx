@@ -73,8 +73,8 @@ export const LatentTextResume = component$(() => {
     <Toast message={toast.value} durationMs={600000} onDismiss$={() => {}}/>
     <p id="toast-result">결과</p>
     <CoachMark defaultOpen={true} defaultStepId="one" startActionId="coach-start" fallbackFocusId="coach-fallback"
-      steps={[{ id: 'one', title: '첫 단계', targetId: 'coach-target', instruction: '첫 안내' }, { id: 'two', title: '둘째 단계', targetId: 'coach-target', instruction: '둘째 안내' }, { id: 'three', title: '셋째 단계', targetId: 'coach-target', instruction: '셋째 안내' }]}
-      boundaries={[{ targetId: 'coach-target', insertionBoundaryId: 'coach-target-after' }]}>
+      steps={[{ id: 'one', title: '첫 단계', targetId: 'coach-target', insertionBoundaryId: 'coach-target-after', instruction: '첫 안내' }, { id: 'two', title: '둘째 단계', targetId: 'coach-target', insertionBoundaryId: 'coach-target-after', instruction: '둘째 안내' }, { id: 'three', title: '셋째 단계', targetId: 'coach-target', insertionBoundaryId: 'coach-target-after', instruction: '셋째 안내' }]}
+      >
       <label for="coach-target">대상</label><input id="coach-target"/><div id="coach-target-after"><CoachMarkOutlet targetId="coach-target"/></div>
     </CoachMark>
     <button id="coach-start" type="button">시작</button><button id="coach-fallback" type="button">대체</button>

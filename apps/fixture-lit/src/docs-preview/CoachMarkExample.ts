@@ -27,8 +27,7 @@ export class CoachMarkExample extends Example {
         <div id="example-target-after"></div>
       </div>
       <krds-coach-mark
-        .steps=${[{ id: 'name', targetId: 'example-target', title: '이름 입력', instruction: '신청인 이름을 입력하세요.' }]}
-        .boundaries=${[{ targetId: 'example-target', insertionBoundaryId: 'example-target-after' }]}
+        .steps=${[{ id: 'name', targetId: 'example-target', insertionBoundaryId: 'example-target-after', title: '이름 입력', instruction: '신청인 이름을 입력하세요.' }]}
         .open=${this.open}
         start-action-id="example-tour-start"
         @open-change=${(event: CustomEvent<{ open: boolean }>) => {

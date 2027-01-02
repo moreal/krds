@@ -5,8 +5,8 @@ import '@unofficial-krds/styles/all.css';
 import { StepIndicator } from '../src/components/step-indicator';
 const cleanups: (() => void)[] = [];
 afterEach(async () => { cleanups.splice(0).forEach(cleanup => cleanup()); await page.viewport(1280, 800); });
-const steps = [{ id: 'a', label: '약관 확인', status: 'complete', href: '#a' }, { id: 'b', label: '정보 입력', status: 'current' }, { id: 'c', label: '신청 완료', status: 'pending', href: '#c' }] as const;
-function mount() { const host = document.createElement('div'); document.body.append(host); const dispose = render(() => <StepIndicator steps={steps} mode="adaptive"/>, host); cleanups.push(() => { dispose(); host.remove(); }); return host; }
+const steps = [{ id: 'a', label: '약관 확인', href: '#a' }, { id: 'b', label: '정보 입력' }, { id: 'c', label: '신청 완료', href: '#c' }] as const;
+function mount(onStepRequest?: (detail: { id: string }) => void) { const host = document.createElement('div'); document.body.append(host); const dispose = render(() => <StepIndicator steps={steps} mode="adaptive" currentId="b" completedIds={['a']} onStepRequest={onStepRequest}/>, host); cleanups.push(() => { dispose(); host.remove(); }); return host; }
 // KRDS component_07_01 L889: a small display keeps the current step and the step count ("4단계 중 1단계");
 // specs/components/step-indicator.md: the compact view leaves no hidden focusable step.
 const facts = (root: ParentNode) => {
@@ -20,4 +20,13 @@ test('StepIndicator shows the step count and no hidden focusable step on a narro
   expect(facts(mount())).toEqual({ summary: true, controls });
   await page.viewport(1280, 800);
   expect(facts(mount())).toEqual({ summary: false, controls });
+});
+test('StepIndicator hands a pressed link to onStepRequest and navigates only without it', async () => {
+  const prevented: boolean[] = [], requests: string[] = [];
+  const record = (event: Event) => { prevented.push(event.defaultPrevented); event.preventDefault(); };
+  addEventListener('click', record);
+  cleanups.push(() => removeEventListener('click', record));
+  mount().querySelectorAll('a')[1]!.click();
+  mount(({ id }: { id: string }) => { requests.push(id); }).querySelectorAll('a')[1]!.click();
+  expect({ prevented, requests }).toEqual({ prevented: [false, true], requests: ['c'] });
 });

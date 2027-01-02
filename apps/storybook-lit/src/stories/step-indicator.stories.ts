@@ -18,6 +18,8 @@ class StepIndicatorStory extends LitElement {
       <krds-step-indicator
         .mode=${s.mode}
         .steps=${s.steps}
+        .currentId=${s.currentId}
+        .completedIds=${s.completedIds}
         @value-change=${(event: CustomEvent) => this.local.accept('value-change', event.detail)}
         @checked-change=${(event: CustomEvent) => this.local.accept('checked-change', event.detail)}
         @open-change=${(event: CustomEvent) => this.local.accept('open-change', event.detail)}
@@ -43,7 +45,7 @@ class StepIndicatorStory extends LitElement {
         @locale-request=${(event: CustomEvent) => this.local.accept('locale-request', event.detail)}
         @stop=${(event: CustomEvent) => this.local.accept('stop', event.detail)}
         @return-request=${(event: CustomEvent) => this.local.accept('return-request', event.detail)}
-      ></krds-step-indicator>${this.local.host.skipDestination ? html`<button data-krds-host="skip-action" type="button" @click=${() => { this.local.route = this.local.host.skipDestination; this.local.accept('step-request', { id: this.local.host.skipToId ?? s.steps.find((step: any) => step.status === 'pending')?.id }); }}>선택 단계 건너뛰기</button><output data-krds-host="route">${this.local.route}</output>` : ''}
+      ></krds-step-indicator>${this.local.host.skipDestination ? html`<button data-krds-host="skip-action" type="button" @click=${() => { this.local.route = this.local.host.skipDestination; this.local.accept('step-request', { id: this.local.host.skipToId ?? s.steps[s.steps.findIndex((step: any) => step.id === s.currentId) + 1]?.id }); }}>선택 단계 건너뛰기</button><output data-krds-host="route">${this.local.route}</output>` : ''}
       <p role="status" aria-label="로컬 작업 결과">${this.local.result}</p>
     </main>`;
     }

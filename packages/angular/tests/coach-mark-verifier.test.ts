@@ -7,10 +7,10 @@ const settle = () => new Promise(resolve => setTimeout(resolve, 50));
 type Verdict = () => unknown;
 
 @Component({ selector: 'host-coach', standalone: true, imports: [CoachMark], template: `<button id="verify-target">대상 작업</button><div id="verify-boundary"></div>
-  <krds-coach-mark [open]="true" stepId="first" [steps]="steps" [boundaries]="boundaries" [onTargetAction]="verify" (stepChange)="advanced.push($event)"/>` })
+  <krds-coach-mark [open]="true" stepId="first" [steps]="steps" [onTargetAction]="verify" (stepChange)="advanced.push($event)"/>` })
 class CoachHost {
-  readonly steps = [{ id: 'first', targetId: 'verify-target', title: '첫 단계', instruction: '대상 작업을 하세요.', requiresAction: true }, { id: 'second', targetId: 'verify-target', title: '둘째 단계', instruction: '끝' }];
-  readonly boundaries = [{ targetId: 'verify-target', insertionBoundaryId: 'verify-boundary' }];
+  readonly steps = [{ id: 'first', targetId: 'verify-target', insertionBoundaryId: 'verify-boundary', title: '첫 단계', instruction: '대상 작업을 하세요.', requiresAction: true }, { id: 'second', targetId: 'verify-target', insertionBoundaryId: 'verify-boundary', title: '둘째 단계', instruction: '끝' }];
+  
   readonly advanced: { id: string; reason: string }[] = [];
   verdicts: Verdict[] = [];
   calls = 0;

@@ -18,7 +18,7 @@
 
 ## API와 기본값 {#plain-semantic-api}
 
-독립 API입니다. Footer는 serviceLogo {src,alt}, contacts {label,href,text}[], utilityLinks[], privacyPolicy {href,label}, policyLinks[], 명시적으로 전달되는 copyrightText, 선택 기관 식별 정보를 받습니다. 지어낸 원시 주소 대신 의미 Link 데이터를 보존합니다.
+독립 API입니다. Footer는 serviceLogo {src,alt}, contacts {label,href,text}[], utilityLinks[], privacyPolicy {href,label?}(label 기본값은 ‘개인정보 처리방침’이며 외국어 화면에서만 바꿈), policyLinks[], 명시적으로 전달되는 copyrightText, 선택 기관 식별 정보를 받습니다. 지어낸 원시 주소 대신 의미 Link 데이터를 보존합니다.
 
 공통 상태 정책은 [현재 파일럿 규약](./README.md)을 따릅니다. 값/open이 정의되면 제어, 없으면 비제어입니다. 제어와 기본값을 함께 주거나 모드를 바꾸면 잘못된 사용입니다. 기본값은 한 번만 읽습니다. 사용자 동작은 일반 의미 변경 요청 하나를 냅니다. 비활성, 무동작, 마운트, 하이드레이션, prop 갱신, 폼 리셋은 사용자 변경 콜백을 내지 않습니다. 제어 거부는 확정된 UI·초점 상태를 유지합니다. 취소된 리셋은 아무것도 하지 않습니다. 취소되지 않은 리셋은 비제어 기준선을 복원하고 제어 prop을 우선합니다. 추가 필드는 렌더러/머신 객체를 노출하지 않습니다.
 

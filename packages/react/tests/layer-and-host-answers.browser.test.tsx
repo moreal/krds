@@ -28,8 +28,8 @@ test('BackButton navigates only when the host confirmation answers true', async 
 
 test('CoachMark advances an action step only when the host verification answers true', async () => {
   const changes = vi.fn();
-  const steps = [{ id: 'save', targetId: 'save-target', title: '저장', instruction: '저장을 누르세요', requiresAction: true }, { id: 'done', targetId: 'save-target', title: '완료', instruction: '끝' }];
-  const host = await mount(<><button id="save-target" type="button">저장하기</button><div id="save-boundary" /><CoachMark steps={steps} boundaries={[{ targetId: 'save-target', insertionBoundaryId: 'save-boundary' }]} defaultOpen onStepChange={changes} onTargetAction={nextAnswer()} /></>);
+  const steps = [{ id: 'save', targetId: 'save-target', insertionBoundaryId: 'save-boundary', title: '저장', instruction: '저장을 누르세요', requiresAction: true }, { id: 'done', targetId: 'save-target', insertionBoundaryId: 'save-boundary', title: '완료', instruction: '끝' }];
+  const host = await mount(<><button id="save-target" type="button">저장하기</button><div id="save-boundary" /><CoachMark steps={steps} defaultOpen onStepChange={changes} onTargetAction={nextAnswer()} /></>);
   const target = host.querySelector<HTMLButtonElement>('#save-target')!;
   for (let attempt = 1; attempt < answers.length; attempt++) {
     await userEvent.click(target); await settle();

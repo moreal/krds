@@ -3,7 +3,7 @@ import {FormControl,FormGroup,ReactiveFormsModule} from '@angular/forms';
 import {Masthead,Identifier,Header,Footer,SkipLink,MainMenu,Breadcrumb,SideNavigation,InPageNavigation,Pagination,StructuredList,CriticalAlert,Disclosure,Badge,Accordion,Image,Carousel,Table,TextList,Favicon,Link,FAB,RadioGroup,Checkbox,Tag,Switch,StepIndicator,Spinner,HelpPanel,TutorialPanel,ContextualHelp,CoachMark,Tooltip,TTS,Textarea,TextInput,FileUpload,LanguageSwitcher,Resize,AccessibleMedia,VisuallyHidden,RangeSlider,BackButton,BottomSheet,QuantityToggle,Toast,Snackbar,TabBar,Button,NativeSelect,Modal,Tabs,Calendar,DateInput,type FileRecord,type ToastMessage,type SnackbarMessage} from '@unofficial-krds/angular';
 @Component({selector:'krds-public-catalog-examples',standalone:true,changeDetection:ChangeDetectionStrategy.OnPush,imports:[ReactiveFormsModule,Masthead,Identifier,Header,Footer,SkipLink,MainMenu,Breadcrumb,SideNavigation,InPageNavigation,Pagination,StructuredList,CriticalAlert,Disclosure,Badge,Accordion,Image,Carousel,Table,TextList,Favicon,Link,FAB,RadioGroup,Checkbox,Tag,Switch,StepIndicator,Spinner,HelpPanel,TutorialPanel,ContextualHelp,CoachMark,Tooltip,TTS,Textarea,TextInput,FileUpload,LanguageSwitcher,Resize,AccessibleMedia,VisuallyHidden,RangeSlider,BackButton,BottomSheet,QuantityToggle,Toast,Snackbar,TabBar,Button,NativeSelect,Modal,Tabs,Calendar,DateInput],template:`
 <krds-masthead [governmentService]="false"/>
-<krds-identifier institutionName="독립 예제 기관" [logo]="logo" relationshipText="독립 예제 기관이 운영하는 예시입니다."/>
+<krds-identifier institutionName="독립 예제 기관" [logo]="{src:logo.src}"/>
 <krds-header [home]="home" [utilityItems]="[]" [mainNavigation]="navigation" currentId="home" mobileTriggerId="public-header-menu"/>
 <krds-footer [serviceLogo]="logo" [contacts]="[]" [utilityLinks]="[]" [privacyPolicy]="privacy" [policyLinks]="[]" copyrightText="독립 예제"/>
 <krds-skip-link [links]="[{id:'main',label:'본문 바로가기',targetId:'public-main'}]"/>
@@ -12,7 +12,7 @@ import {Masthead,Identifier,Header,Footer,SkipLink,MainMenu,Breadcrumb,SideNavig
 <krds-side-navigation [items]="navigation" title="예제 메뉴" currentId="home"/>
 <krds-in-page-navigation title="목차" [sections]="[{id:'public-main',label:'본문'}]"/>
 <krds-pagination [pageCount]="3" [defaultPage]="1" [hrefForPage]="pageHref"/>
-<krds-structured-list [items]="[{id:'one',title:'신청 안내',href:'/local/application',metadata:[{label:'상태',value:'접수 중'}]}]"/>
+<krds-structured-list [columns]="[{ id: 'status', label: '상태' }]" [items]="[{id:'one',title:'신청 안내',href:'/local/application',metadata: { status: '접수 중' }}]"/>
 <krds-critical-alert urgency="low" label="안내" message="예제 서비스입니다."/>
 <krds-disclosure label="상세 안내" contentId="public-details"><p>추가 정보입니다.</p></krds-disclosure>
 <krds-badge label="진행 중" appearance="outline" tone="information"/>
@@ -37,12 +37,12 @@ import {Masthead,Identifier,Header,Footer,SkipLink,MainMenu,Breadcrumb,SideNavig
  <button krdsButton type="submit">제출</button><button krdsButton type="reset">초기화</button>
 </form>
 <krds-tag mode="static" [items]="[{id:'one',label:'예제'}]"/>
-<krds-step-indicator [steps]="[{id:'one',label:'안내',status:'complete'},{id:'two',label:'신청',status:'current'},{id:'three',label:'완료',status:'pending'}]"/>
+<krds-step-indicator currentId="two" [steps]="[{id:'one',label:'안내'},{id:'two',label:'신청'},{id:'three',label:'완료'}]"/>
 <krds-spinner [pending]="false" label="불러오는 중" completionMessage="완료"/>
 <krds-help-panel id="public-help" [defaultOpen]="false" [topics]="[{id:'eligibility',title:'신청 자격',content:'예제 도움말',relatedLinks:[]}]"/>
 <krds-tutorial-panel id="public-tutorial" [defaultOpen]="false" [tasks]="[{id:'task',title:'신청하기',steps:[{id:'step',title:'이름 입력',targetId:'public-person',instruction:'이름을 입력하세요.'}]}]" [activeTaskId]="null" [activeStepId]="null" startActionId="public-start"/>
 <krds-contextual-help id="public-context" title="신청 도움말" content="예제 안내입니다." triggerLabel="신청 도움말"/>
-<krds-coach-mark [open]="false" [steps]="[{id:'name',title:'이름 입력',targetId:'public-person',instruction:'이름을 입력하세요.'}]" [boundaries]="[{targetId:'public-person',insertionBoundaryId:'public-person-after'}]" startActionId="public-start"/>
+<krds-coach-mark [open]="false" [steps]="[{id:'name',title:'이름 입력',targetId:'public-person', insertionBoundaryId: 'public-person-after',instruction:'이름을 입력하세요.'}]" startActionId="public-start"/>
 <krds-tooltip triggerId="public-tooltip-trigger" textId="public-tooltip-text" triggerLabel="저장 도움말" text="작성한 내용을 저장합니다."/>
 <krds-tts label="요약 듣기" summary="예제 서비스 신청 절차 안내입니다." locale="ko-KR" state="idle" (request)="actions=actions+1"/>
 <krds-file-upload id="public-upload" name="attachments" label="첨부 파일" [files]="files" (filesChange)="files=$event.value"/>
@@ -61,7 +61,7 @@ import {Masthead,Identifier,Header,Footer,SkipLink,MainMenu,Breadcrumb,SideNavig
 <output aria-label="Public form value">{{person.value}}</output><main id="public-main" tabindex="-1"><h1>예제 서비스</h1></main>
 `})
 export class PublicCatalogExamples {
- readonly logo={src:'/local-assets/specimen-logo.svg',alt:'독립 예제 서비스'};readonly home={id:'home',href:'/local/home',label:'홈',logo:this.logo};readonly privacy={href:'/local/policy',label:'개인정보처리방침'};readonly navigation=[{id:'home',label:'홈',href:'/local/home'}];readonly options=[{value:'one',label:'첫 번째'},{value:'two',label:'두 번째'}];readonly pageHref=(page:number)=>'/local/results?page='+page;
+ readonly logo={src:'/local-assets/specimen-logo.svg',alt:'독립 예제 서비스'};readonly home={id:'home',href:'/local/home',label:'홈',logo:this.logo};readonly privacy={href:'/local/policy'};readonly navigation=[{id:'home',label:'홈',href:'/local/home'}];readonly options=[{value:'one',label:'첫 번째'},{value:'two',label:'두 번째'}];readonly pageHref=(page:number)=>'/local/results?page='+page;
  readonly person=new FormControl('',{nonNullable:true});readonly reason=new FormControl('',{nonNullable:true});readonly consent=new FormControl(false,{nonNullable:true});readonly notice=new FormControl(false,{nonNullable:true});readonly route=new FormControl<string|null>(null);readonly range=new FormControl(0,{nonNullable:true});readonly quantity=new FormControl(1,{nonNullable:true});readonly region=new FormControl('one',{nonNullable:true});readonly date=new FormControl<string|null>(null);
  readonly form=new FormGroup({person:this.person,reason:this.reason,consent:this.consent,notice:this.notice,route:this.route,range:this.range,quantity:this.quantity,region:this.region,date:this.date});
  files:readonly FileRecord[]=[];toast:ToastMessage|null=null;snackbar:SnackbarMessage|null=null;actions=0;

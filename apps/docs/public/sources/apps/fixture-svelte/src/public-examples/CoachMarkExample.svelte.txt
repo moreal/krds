@@ -6,20 +6,11 @@ const props: CoachMarkProps = {
     {
       "id": "one",
       "title": "이름 입력",
-      "targetId": "applicant-name",
+      "targetId": "applicant-name", "insertionBoundaryId": "applicant-name-after",
       "instruction": "신청인 이름을 입력하세요"
     }
   ],
-  "boundaries": [
-    {
-      "targetId": "applicant-name",
-      "insertionBoundaryId": "applicant-name-after"
-    },
-    {
-      "targetId": "save-application",
-      "insertionBoundaryId": "save-application-after"
-    }
-  ],
+  
   "defaultOpen": true,
   "defaultStepId": "one",
   "startActionId": "tutorial-start",

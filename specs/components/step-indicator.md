@@ -18,7 +18,7 @@
 
 ## API와 기본값 {#plain-semantic-api}
 
-독립 API: steps {id,label,status:pending|current|complete,href?,optional?}[], mode=sequential|adaptive. 선택적 onStepRequest({id})는 내비게이션이 구성된 경우에만 둡니다. 막힌 이후 단계와 선택 단계의 건너뛰기 컨트롤은 프로세스 소유자가 결정합니다.
+독립 API: steps {id,label,href?,optional?}[](3~7개), currentId: string|null, mode=sequential|adaptive, adaptive로 진행 중일 때의 completedIds. 단계 상태는 따로 받지 않고 현재 단계에서 정합니다. sequential은 현재 단계의 앞을 complete, 뒤를 pending으로 두고, adaptive는 completedIds에 있는 단계를 complete로 둡니다. currentId가 null이면 모든 단계가 complete입니다. 선택적 onStepRequest({id})를 주면 링크로 표시된 단계를 누를 때 기본 이동 대신 불립니다. Lit의 `step-request`는 취소할 수 있는 이벤트이며, 취소하면 기본 이동을 막습니다. 막힌 이후 단계와 선택 단계의 건너뛰기 컨트롤은 프로세스 소유자가 결정합니다.
 
 공통 상태 정책은 [현재 파일럿 규약](./README.md)을 따릅니다. 값/open이 정의되면 제어, 없으면 비제어입니다. 제어/기본값을 함께 주거나 모드를 바꾸면 잘못된 사용입니다. 기본값은 한 번만 읽습니다. 사용자 동작은 의미 변경 요청 하나를 냅니다. 비활성, no-op, 마운트, 하이드레이션, prop 갱신, 폼 리셋은 사용자 변경 콜백을 0회 냅니다. 제어 거부 시 확정된 UI·초점 상태를 유지합니다. 취소된 리셋은 아무것도 하지 않습니다. 취소되지 않은 리셋은 비제어 기준선을 복원하고, 제어 props가 계속 우선합니다. 추가 필드는 렌더러·머신 객체를 노출하지 않습니다.
 
