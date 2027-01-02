@@ -242,7 +242,7 @@ for (const component of web) {
     for (const [index, example] of (guide.examples ?? []).entries()) {
       const where = `examples[${index}]`;
       if (!/^[a-z][a-z0-9-]*$/.test(example.id)) throw new Error(`${at}: ${where}.id must be lowercase words joined by "-"`);
-      const unknown = [...example.props.map(prop => prop.name), ...Object.keys(example.values), ...(example.comparisons ?? []).flatMap(comparison => [...comparison.without ?? [], ...Object.keys(comparison.with ?? {})])].filter(name => !guide.props.some(prop => prop.name === name));
+      const unknown = [...example.props.map(prop => prop.name), ...Object.keys(example.values).filter(name => name !== 'children'), ...(example.comparisons ?? []).flatMap(comparison => [...comparison.without ?? [], ...Object.keys(comparison.with ?? {})])].filter(name => !guide.props.some(prop => prop.name === name));
       if (unknown.length) throw new Error(`${at}: ${where} uses unknown props ${unknown.join(', ')}`);
       page += `\n### ${prose(example.title, `${where}.title`)} {#props-${example.id}}\n\n${prose(example.description, `${where}.description`)}\n`;
     }

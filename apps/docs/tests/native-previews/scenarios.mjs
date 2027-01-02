@@ -25,7 +25,7 @@ export const deepText = (p, locator) => settledRead(p, () => locator ? locator.e
 const snapshot = p => snapshotOnce(p);
 const isFocused = locator => locator.evaluate(n => { let a = document.activeElement; while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement; return n === a || n.contains(a) || !!n.shadowRoot?.activeElement || (a && n.shadowRoot?.contains(a)); });
 /** The other prop examples have no form or result text, which the default example's scenario needs. */
-const propExampleScenarios = new Set(['breadcrumb', 'tabs', 'table']);
+const propExampleScenarios = new Set(['breadcrumb', 'tabs', 'table', 'modal']);
 export async function exercise(p, scenario, hooks = {}) {
   const [componentId, exampleId = 'default'] = scenario.split('/');
   if (isPropExample(exampleId) && !propExampleScenarios.has(componentId)) return;
@@ -68,6 +68,12 @@ export async function exercise(p, scenario, hooks = {}) {
       assert.ok(next, 'native-select has a second enabled option'); await s.selectOption(next); await expect(s).toHaveValue(next); await changed(); break;
     }
     case 'modal': {
+      if (isPropExample(exampleId)) {
+        const opener = p.getByRole('button').first(), opened = p.getByRole('dialog').first();
+        const close = { 'props-actions': () => button('취소하기', true).click(), 'props-outside': () => page.mouse.click(4, 4) }[exampleId] ?? (() => keyboard.press('Escape'));
+        await opener.click(); await expect(opened).toBeVisible(); await hooks.shot?.('opened'); await close(); await expect(opened).toBeHidden();
+        await expect.poll(() => isFocused(opener), { message: 'focus returns to the modal opener' }).toBe(true); await changed(); break;
+      }
       const open = button(/열기/); const dialog = p.getByRole('dialog').first(); await expect(dialog).toBeVisible(); await dialog.getByRole('button', { name: '닫기' }).first().click(); await expect(dialog).toBeHidden(); await changed(); await open.click(); await expect(dialog).toBeVisible();
       await keyboard.press('Escape'); await expect(dialog).toBeHidden(); await expect.poll(() => isFocused(open), { message: 'focus returns to the modal opener' }).toBe(true); break;
     }

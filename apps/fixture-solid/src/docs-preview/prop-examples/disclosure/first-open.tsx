@@ -1,0 +1,13 @@
+import { Disclosure } from '@unofficial-krds/solid/disclosure';
+
+export function Example() {
+  return (
+    <Disclosure
+      label="신청 자격 보기"
+      contentId="eligibility"
+      defaultOpen
+    >
+      만 19세 이상이면 신청할 수 있습니다.
+    </Disclosure>
+  );
+}

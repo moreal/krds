@@ -7,16 +7,89 @@
     "표의 셀 안에서는 쓰지 않습니다."
   ],
   "props": [
-    { "name": "open", "default": null, "description": "펼침 상태를 직접 제어할 때 넘깁니다. 넘기면 `onOpenChange`에서 받은 값을 반영해야 펼쳐지거나 접힙니다." },
-    { "name": "defaultOpen", "default": "`false`", "description": "직접 제어하지 않을 때의 초기 펼침 상태입니다." },
-    { "name": "onOpenChange", "default": null, "description": "사용자가 버튼을 눌러 펼치거나 접으려 할 때 한 번 불리며 `{open}`을 받습니다." },
-    { "name": "label", "default": null, "description": "버튼에 보이는 텍스트입니다. 펼쳤을 때 나올 내용을 짐작할 수 있게 씁니다." },
-    { "name": "contentId", "default": null, "description": "펼쳐지는 콘텐츠 영역의 `id`입니다. 버튼과 콘텐츠를 연결하는 데 씁니다." }
+    {
+      "name": "open",
+      "default": null,
+      "description": "펼침 상태를 직접 제어할 때 넘깁니다. 넘기면 `onOpenChange`에서 받은 값을 반영해야 펼쳐지거나 접힙니다."
+    },
+    {
+      "name": "defaultOpen",
+      "default": "`false`",
+      "description": "직접 제어하지 않을 때의 초기 펼침 상태입니다."
+    },
+    {
+      "name": "onOpenChange",
+      "default": null,
+      "description": "사용자가 버튼을 눌러 펼치거나 접으려 할 때 한 번 불리며 `{open}`을 받습니다."
+    },
+    {
+      "name": "label",
+      "default": null,
+      "description": "버튼에 보이는 텍스트입니다. 펼쳤을 때 나올 내용을 짐작할 수 있게 씁니다."
+    },
+    {
+      "name": "contentId",
+      "default": null,
+      "description": "펼쳐지는 콘텐츠 영역의 `id`입니다. 버튼과 콘텐츠를 연결하는 데 씁니다."
+    }
   ],
   "keyboard": [
-    { "keys": "`Tab` / `Shift+Tab`", "action": "디스클로저 버튼으로 초점을 옮깁니다." },
-    { "keys": "`Enter` / `Space`", "action": "콘텐츠를 펼치거나 접습니다. 초점은 버튼에 남습니다." }
+    {
+      "keys": "`Tab` / `Shift+Tab`",
+      "action": "디스클로저 버튼으로 초점을 옮깁니다."
+    },
+    {
+      "keys": "`Enter` / `Space`",
+      "action": "콘텐츠를 펼치거나 접습니다. 초점은 버튼에 남습니다."
+    }
   ],
   "accessibility": [],
-  "notes": []
+  "notes": [],
+  "examples": [
+    {
+      "id": "content",
+      "title": "설명 하나를 접어 두기",
+      "description": "본문을 읽는 데 꼭 필요하지 않은 설명을 접어 둡니다.",
+      "props": [
+        {
+          "name": "label",
+          "note": "누르면 무엇이 나오는지 적습니다."
+        },
+        {
+          "name": "contentId",
+          "note": "페이지에서 하나뿐인 `id`를 넣습니다."
+        }
+      ],
+      "values": {
+        "label": "신청 자격 보기",
+        "contentId": "eligibility",
+        "children": "만 19세 이상이면 신청할 수 있습니다."
+      }
+    },
+    {
+      "id": "first-open",
+      "title": "처음부터 펼쳐 두기",
+      "description": "먼저 보여 주고, 다 읽은 사람이 접게 합니다.",
+      "props": [
+        {
+          "name": "defaultOpen",
+          "note": "처음 상태만 정합니다."
+        }
+      ],
+      "values": {
+        "label": "신청 자격 보기",
+        "contentId": "eligibility",
+        "defaultOpen": true,
+        "children": "만 19세 이상이면 신청할 수 있습니다."
+      },
+      "comparisons": [
+        {
+          "label": "`defaultOpen`을 빼면",
+          "without": [
+            "defaultOpen"
+          ]
+        }
+      ]
+    }
+  ]
 }

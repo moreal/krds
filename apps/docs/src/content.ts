@@ -25,6 +25,7 @@ export interface PropExample {
  id: string; title: string; description: DocInline[];
  props: { name: string; type: string; required: boolean; defaultValue: DocInline[]; note: DocInline[] }[];
  results: { label: DocInline[]; html: string; spoken: string }[];
+ modal?: { opener: string; action?: string; values: { title: string; children: string; closeOnOutsideClick?: boolean } };
  code: Record<string, PropCode>;
 }
 export interface PropExamplesBlock {

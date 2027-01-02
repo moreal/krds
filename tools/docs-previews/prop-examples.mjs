@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { modalFiles } from './modal-snippets.mjs';
 
 const PREFIX = 'props-';
 const ONE_LINE_LIMIT = 80;
@@ -112,7 +113,21 @@ const snippetFormats = {
   },
 };
 
+function modalSnippet(framework, example) {
+  const { language, extension, symbol, syntax } = snippetFormats[framework], { before = [], imports, body } = modalFiles[framework];
+  const { children, ...values } = example.values;
+  const attributes = Object.entries(values).flatMap(property => attributeLines(property, syntax).map(text => ({ name: property[0], text })));
+  const lines = [...before, ...imports.map(line => framework === 'svelte' ? `  ${line}` : line), ...body({ ...example, body: children, attributes })].map(line => typeof line === 'string' ? { text: line } : line);
+  const explained = new Set(example.props.map(prop => prop.name)), file = lines.map(line => line.text);
+  const start = before.length ? 0 : imports.length + 1;
+  return {
+    language, extension, symbol, code: `${file.join('\n')}\n`, importCode: imports.join('\n'),
+    usage: { start, indent: 0, lines: file.slice(start), explained: lines.slice(start).flatMap(({ name }, index) => explained.has(name) ? [index] : []) },
+  };
+}
+
 export function propSnippet(framework, example) {
+  if (example.opener) return modalSnippet(framework, example);
   const format = snippetFormats[framework];
   const explained = new Set(example.props.map(prop => prop.name));
   const { children, ...attributes } = itemContents[framework]?.[example.componentId]?.(example.values) ?? example.values;
