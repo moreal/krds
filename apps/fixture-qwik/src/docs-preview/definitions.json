@@ -18,11 +18,11 @@
           "symbolOrBranch": "AccessibleMediaExample",
           "ranges": [
             {
-              "start": 25412,
-              "end": 25841,
+              "start": 25399,
+              "end": 25828,
               "sha256": "5c4dfa04dbd5667369d90d8985c5bdbac533e287f2c05fe4c5499a32931297bb",
-              "startLine": 1047,
-              "endLine": 1062
+              "startLine": 1046,
+              "endLine": 1061
             }
           ]
         },
@@ -63,13 +63,139 @@
           "symbolOrBranch": "AccordionExample",
           "ranges": [
             {
-              "start": 14122,
-              "end": 14464,
+              "start": 14109,
+              "end": 14451,
               "sha256": "eddc2fc08f8f9c710a5aa481191c516988d2e4a04011f77f0e81ec4790e5f714",
-              "startLine": 603,
-              "endLine": 613
+              "startLine": 602,
+              "endLine": 612
             }
           ]
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "accordion",
+      "exampleId": "props-items",
+      "status": "playable",
+      "acceptanceId": "accordion-default",
+      "classification": "interactive",
+      "minHeight": 277,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/accordion/items.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "accordion",
+      "exampleId": "props-first-open",
+      "status": "playable",
+      "acceptanceId": "accordion-default",
+      "classification": "interactive",
+      "minHeight": 277,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/accordion/first-open.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "accordion",
+      "exampleId": "props-line",
+      "status": "playable",
+      "acceptanceId": "accordion-default",
+      "classification": "interactive",
+      "minHeight": 277,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/accordion/line.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
         },
         {
           "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
@@ -108,11 +234,11 @@
           "symbolOrBranch": "BackButtonExample",
           "ranges": [
             {
-              "start": 26141,
-              "end": 26488,
+              "start": 26128,
+              "end": 26475,
               "sha256": "539864aa8bba0e773a6bc3329004d6de74333cc6cc0b5db80149408d74656a43",
-              "startLine": 1077,
-              "endLine": 1091
+              "startLine": 1076,
+              "endLine": 1090
             }
           ]
         },
@@ -153,11 +279,11 @@
           "symbolOrBranch": "BadgeExample",
           "ranges": [
             {
-              "start": 13999,
-              "end": 14120,
+              "start": 13986,
+              "end": 14107,
               "sha256": "fd5a3a281db5fa89d8e0fc399a4f51d2b64ef18ce9dfc05adb2ca8edc93013e6",
-              "startLine": 599,
-              "endLine": 601
+              "startLine": 598,
+              "endLine": 600
             }
           ]
         },
@@ -198,11 +324,11 @@
           "symbolOrBranch": "BottomSheetExample",
           "ranges": [
             {
-              "start": 26490,
-              "end": 27691,
+              "start": 26477,
+              "end": 27678,
               "sha256": "8735cef3741c586ff87a156c33f876aea2c67ef2e542cebce812ee64646f0271",
-              "startLine": 1093,
-              "endLine": 1138
+              "startLine": 1092,
+              "endLine": 1137
             }
           ]
         },
@@ -243,11 +369,11 @@
           "symbolOrBranch": "BreadcrumbExample",
           "ranges": [
             {
-              "start": 10663,
-              "end": 10981,
+              "start": 10650,
+              "end": 10968,
               "sha256": "743f3f53d4e97958f15a3cb9a08537dfe11732a180949b0f46f5c08ad9413580",
-              "startLine": 475,
-              "endLine": 485
+              "startLine": 474,
+              "endLine": 484
             }
           ]
         },
@@ -489,6 +615,174 @@
     },
     {
       "framework": "qwik",
+      "componentId": "button",
+      "exampleId": "props-variant",
+      "status": "playable",
+      "acceptanceId": "button-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/button/variant.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "button",
+      "exampleId": "props-size",
+      "status": "playable",
+      "acceptanceId": "button-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/button/size.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "button",
+      "exampleId": "props-submit",
+      "status": "playable",
+      "acceptanceId": "button-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/button/submit.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "button",
+      "exampleId": "props-disabled",
+      "status": "playable",
+      "acceptanceId": "button-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/button/disabled.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
       "componentId": "calendar",
       "exampleId": "default",
       "status": "playable",
@@ -504,11 +798,11 @@
           "symbolOrBranch": "CalendarExample",
           "ranges": [
             {
-              "start": 5173,
-              "end": 5573,
+              "start": 5161,
+              "end": 5561,
               "sha256": "9da62996683f5b0ff86adb3a54a02c94ea40cbabf5d30962db7c64adc870fc6b",
-              "startLine": 256,
-              "endLine": 271
+              "startLine": 255,
+              "endLine": 270
             }
           ]
         },
@@ -549,11 +843,11 @@
           "symbolOrBranch": "CarouselExample",
           "ranges": [
             {
-              "start": 14954,
-              "end": 15637,
+              "start": 14941,
+              "end": 15624,
               "sha256": "60101530121f0296d3fefd5bdcd56c37965742c39ca2eb135ab02aac47ee6e7e",
-              "startLine": 634,
-              "endLine": 656
+              "startLine": 633,
+              "endLine": 655
             }
           ]
         },
@@ -601,13 +895,181 @@
               "endLine": 98
             },
             {
-              "start": 3542,
-              "end": 3703,
+              "start": 3530,
+              "end": 3691,
               "sha256": "1ecc27fd7e8d32df46c2d48ef3b5e76b76a22e99ea869adbe3c0686f36f108d0",
-              "startLine": 182,
-              "endLine": 186
+              "startLine": 181,
+              "endLine": 185
             }
           ]
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "checkbox",
+      "exampleId": "props-basic",
+      "status": "playable",
+      "acceptanceId": "checkbox-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/checkbox/basic.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "checkbox",
+      "exampleId": "props-error",
+      "status": "playable",
+      "acceptanceId": "checkbox-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/checkbox/error.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "checkbox",
+      "exampleId": "props-indeterminate",
+      "status": "playable",
+      "acceptanceId": "checkbox-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/checkbox/indeterminate.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "checkbox",
+      "exampleId": "props-chip",
+      "status": "playable",
+      "acceptanceId": "checkbox-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/checkbox/chip.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
         },
         {
           "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
@@ -646,11 +1108,11 @@
           "symbolOrBranch": "CoachMarkExample",
           "ranges": [
             {
-              "start": 22186,
-              "end": 23215,
+              "start": 22173,
+              "end": 23202,
               "sha256": "74b34728137bcc3f09565cb62a7be7ae249d76bcf7a911e284c9d23c57024449",
-              "startLine": 918,
-              "endLine": 956
+              "startLine": 917,
+              "endLine": 955
             }
           ]
         },
@@ -691,11 +1153,11 @@
           "symbolOrBranch": "ContextualHelpExample",
           "ranges": [
             {
-              "start": 21906,
-              "end": 22184,
+              "start": 21893,
+              "end": 22171,
               "sha256": "6b4a2e2b5a1eafcad2512c5d9c47ee46a1f2f1c39fbb9129028f58eede651133",
-              "startLine": 908,
-              "endLine": 916
+              "startLine": 907,
+              "endLine": 915
             }
           ]
         },
@@ -736,11 +1198,11 @@
           "symbolOrBranch": "CriticalAlertExample",
           "ranges": [
             {
-              "start": 13443,
-              "end": 13808,
+              "start": 13430,
+              "end": 13795,
               "sha256": "b94089f4a117f131b7b6b6011fa37bbb1849cda4c54a85769068103d5a673b91",
-              "startLine": 578,
-              "endLine": 591
+              "startLine": 577,
+              "endLine": 590
             }
           ]
         },
@@ -781,11 +1243,11 @@
           "symbolOrBranch": "DateInputExample",
           "ranges": [
             {
-              "start": 4752,
-              "end": 5171,
+              "start": 4740,
+              "end": 5159,
               "sha256": "045c3439d26750410694a7d8f15d37f6ca6ee67af9ea45e876d35c9655c944cc",
-              "startLine": 238,
-              "endLine": 254
+              "startLine": 237,
+              "endLine": 253
             }
           ]
         },
@@ -826,13 +1288,97 @@
           "symbolOrBranch": "DisclosureExample",
           "ranges": [
             {
-              "start": 13810,
-              "end": 13997,
+              "start": 13797,
+              "end": 13984,
               "sha256": "f6f6e158f52f2a0dd282bb59d4f8be203111b1cd1c8568abdcc657a5d1b814b3",
-              "startLine": 593,
-              "endLine": 597
+              "startLine": 592,
+              "endLine": 596
             }
           ]
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "disclosure",
+      "exampleId": "props-content",
+      "status": "playable",
+      "acceptanceId": "disclosure-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/disclosure/content.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "disclosure",
+      "exampleId": "props-first-open",
+      "status": "playable",
+      "acceptanceId": "disclosure-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/disclosure/first-open.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
         },
         {
           "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
@@ -871,11 +1417,11 @@
           "symbolOrBranch": "FABExample",
           "ranges": [
             {
-              "start": 17092,
-              "end": 17386,
+              "start": 17079,
+              "end": 17373,
               "sha256": "2ffbda876f6afe7284ee83245193def08a644d9e9376830c030a681e5aa188d6",
-              "startLine": 717,
-              "endLine": 731
+              "startLine": 716,
+              "endLine": 730
             }
           ]
         },
@@ -916,11 +1462,11 @@
           "symbolOrBranch": "FaviconExample",
           "ranges": [
             {
-              "start": 16261,
-              "end": 16906,
+              "start": 16248,
+              "end": 16893,
               "sha256": "6f9a5a4c3ed33f9bc3426ed59c4a21d798d1ff10445e697e5bb370fadcaf9675",
-              "startLine": 683,
-              "endLine": 705
+              "startLine": 682,
+              "endLine": 704
             }
           ]
         },
@@ -961,11 +1507,11 @@
           "symbolOrBranch": "FileUploadExample",
           "ranges": [
             {
-              "start": 6622,
-              "end": 7305,
+              "start": 6609,
+              "end": 7292,
               "sha256": "92d7188d83ae37c34b3291ad84c5a8dbeae51879528df2b31b3f3f83b8da3ab9",
-              "startLine": 323,
-              "endLine": 346
+              "startLine": 322,
+              "endLine": 345
             }
           ]
         },
@@ -1006,25 +1552,25 @@
           "symbolOrBranch": "FooterExample",
           "ranges": [
             {
-              "start": 7307,
-              "end": 7569,
+              "start": 7294,
+              "end": 7556,
               "sha256": "3daf234ef620c4f106b81056db7a3051cda3b9c3a48cfcbc4ee6199e6af42eee",
-              "startLine": 348,
-              "endLine": 359
+              "startLine": 347,
+              "endLine": 358
             },
             {
-              "start": 7571,
-              "end": 8041,
+              "start": 7558,
+              "end": 8028,
               "sha256": "1796bef86f85484db81f36b2b1c0e5d887cf39d770af21d7dd8642634c0fe6ae",
-              "startLine": 361,
-              "endLine": 371
+              "startLine": 360,
+              "endLine": 370
             },
             {
-              "start": 9956,
-              "end": 10157,
+              "start": 9943,
+              "end": 10144,
               "sha256": "0fa3e0be329f245b8579c9c233b562096991c9fcd964d5bf367e59876196749c",
-              "startLine": 444,
-              "endLine": 452
+              "startLine": 443,
+              "endLine": 451
             }
           ]
         },
@@ -1065,11 +1611,11 @@
           "symbolOrBranch": "HeaderExample",
           "ranges": [
             {
-              "start": 8975,
-              "end": 9954,
+              "start": 8962,
+              "end": 9941,
               "sha256": "87ce007169c1474af5d624ba4fe4811f89d063891bb9be62fbcfafe64659e156",
-              "startLine": 410,
-              "endLine": 442
+              "startLine": 409,
+              "endLine": 441
             }
           ]
         },
@@ -1110,11 +1656,11 @@
           "symbolOrBranch": "HelpPanelExample",
           "ranges": [
             {
-              "start": 18961,
-              "end": 19464,
+              "start": 18948,
+              "end": 19451,
               "sha256": "52ce844e9aa48e413eb9677df8b58a4f4492239b6899205693f593750498d386",
-              "startLine": 802,
-              "endLine": 822
+              "startLine": 801,
+              "endLine": 821
             }
           ]
         },
@@ -1155,32 +1701,32 @@
           "symbolOrBranch": "IdentifierExample",
           "ranges": [
             {
-              "start": 7307,
-              "end": 7569,
+              "start": 7294,
+              "end": 7556,
               "sha256": "3daf234ef620c4f106b81056db7a3051cda3b9c3a48cfcbc4ee6199e6af42eee",
-              "startLine": 348,
-              "endLine": 359
+              "startLine": 347,
+              "endLine": 358
             },
             {
-              "start": 7571,
-              "end": 8041,
+              "start": 7558,
+              "end": 8028,
               "sha256": "1796bef86f85484db81f36b2b1c0e5d887cf39d770af21d7dd8642634c0fe6ae",
-              "startLine": 361,
-              "endLine": 371
+              "startLine": 360,
+              "endLine": 370
             },
             {
-              "start": 8043,
-              "end": 8230,
+              "start": 8030,
+              "end": 8217,
               "sha256": "005480e81bf92ba0618193a70d0dd5cd82031535d4c5ca8289738311b94942d4",
-              "startLine": 373,
-              "endLine": 379
+              "startLine": 372,
+              "endLine": 378
             },
             {
-              "start": 8559,
-              "end": 8973,
+              "start": 8546,
+              "end": 8960,
               "sha256": "034e80c12804c3fe0a2a4c4b8b5449243772294311d52c6758432901fc68478f",
-              "startLine": 393,
-              "endLine": 408
+              "startLine": 392,
+              "endLine": 407
             }
           ]
         },
@@ -1221,11 +1767,11 @@
           "symbolOrBranch": "ImageExample",
           "ranges": [
             {
-              "start": 14466,
-              "end": 14952,
+              "start": 14453,
+              "end": 14939,
               "sha256": "f91bb5d9ea9bb8dfd273cc690c407ccd8712ec04017fffb3eed3d74c03b1b452",
-              "startLine": 615,
-              "endLine": 632
+              "startLine": 614,
+              "endLine": 631
             }
           ]
         },
@@ -1266,11 +1812,11 @@
           "symbolOrBranch": "InPageNavigationExample",
           "ranges": [
             {
-              "start": 11519,
-              "end": 12510,
+              "start": 11506,
+              "end": 12497,
               "sha256": "e07f90aa46d10b0b45f122ed2ad45020c0165877bb853a03d64f0b07a4c73ccd",
-              "startLine": 506,
-              "endLine": 538
+              "startLine": 505,
+              "endLine": 537
             }
           ]
         },
@@ -1311,11 +1857,11 @@
           "symbolOrBranch": "LanguageSwitcherExample",
           "ranges": [
             {
-              "start": 24207,
-              "end": 24955,
+              "start": 24194,
+              "end": 24942,
               "sha256": "2871d29b98a4cc354bc0ebdfeb1e307b0b2d9f803ccca3747419a70070841cd3",
-              "startLine": 996,
-              "endLine": 1025
+              "startLine": 995,
+              "endLine": 1024
             }
           ]
         },
@@ -1356,11 +1902,11 @@
           "symbolOrBranch": "LinkExample",
           "ranges": [
             {
-              "start": 16908,
-              "end": 17090,
+              "start": 16895,
+              "end": 17077,
               "sha256": "db6376a13d8d454d73548b7ed9ed36ec3e5efc3736f78f6d614585c06fd47648",
-              "startLine": 707,
-              "endLine": 715
+              "startLine": 706,
+              "endLine": 714
             }
           ]
         },
@@ -1401,11 +1947,11 @@
           "symbolOrBranch": "MainMenuExample",
           "ranges": [
             {
-              "start": 10402,
-              "end": 10661,
+              "start": 10389,
+              "end": 10648,
               "sha256": "1e6d85563f922a0501496ea42b4ba58afa93a984f1946788f990deda312df912",
-              "startLine": 463,
-              "endLine": 473
+              "startLine": 462,
+              "endLine": 472
             }
           ]
         },
@@ -1446,18 +1992,18 @@
           "symbolOrBranch": "MastheadExample",
           "ranges": [
             {
-              "start": 7307,
-              "end": 7569,
+              "start": 7294,
+              "end": 7556,
               "sha256": "3daf234ef620c4f106b81056db7a3051cda3b9c3a48cfcbc4ee6199e6af42eee",
-              "startLine": 348,
-              "endLine": 359
+              "startLine": 347,
+              "endLine": 358
             },
             {
-              "start": 8232,
-              "end": 8557,
+              "start": 8219,
+              "end": 8544,
               "sha256": "ba74b8ac05ab48e3b35d285918c4bea12b83c80468dc8d3894b02aee939b65df",
-              "startLine": 381,
-              "endLine": 391
+              "startLine": 380,
+              "endLine": 390
             }
           ]
         },
@@ -1498,13 +2044,139 @@
           "symbolOrBranch": "ModalExample",
           "ranges": [
             {
-              "start": 5575,
-              "end": 6202,
-              "sha256": "e92b813cbead9e23364a89f29f63c414eef682a341bedd1658dd5586666a0d3c",
-              "startLine": 273,
-              "endLine": 301
+              "start": 5563,
+              "end": 6189,
+              "sha256": "c99b062946481931d5e2d14baadbda5146e2e6f6164bb1e385fd796f3b86a524",
+              "startLine": 272,
+              "endLine": 300
             }
           ]
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "modal",
+      "exampleId": "props-open",
+      "status": "playable",
+      "acceptanceId": "modal-default",
+      "classification": "interactive",
+      "minHeight": 640,
+      "layout": "overlay",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/modal/open.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "modal",
+      "exampleId": "props-actions",
+      "status": "playable",
+      "acceptanceId": "modal-default",
+      "classification": "interactive",
+      "minHeight": 640,
+      "layout": "overlay",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/modal/actions.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "modal",
+      "exampleId": "props-outside",
+      "status": "playable",
+      "acceptanceId": "modal-default",
+      "classification": "interactive",
+      "minHeight": 640,
+      "layout": "overlay",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/modal/outside.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
         },
         {
           "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
@@ -1550,13 +2222,181 @@
               "endLine": 98
             },
             {
-              "start": 3241,
-              "end": 3540,
+              "start": 3229,
+              "end": 3528,
               "sha256": "cb185f8e6fbee06c43a3488eb6268cb25a5f6f2ab7b28ef9b4e5dde2feaec096",
-              "startLine": 168,
-              "endLine": 180
+              "startLine": 167,
+              "endLine": 179
             }
           ]
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "native-select",
+      "exampleId": "props-options",
+      "status": "playable",
+      "acceptanceId": "native-select-default",
+      "classification": "interactive",
+      "minHeight": 242,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/native-select/options.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "native-select",
+      "exampleId": "props-placeholder",
+      "status": "playable",
+      "acceptanceId": "native-select-default",
+      "classification": "interactive",
+      "minHeight": 242,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/native-select/placeholder.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "native-select",
+      "exampleId": "props-default",
+      "status": "playable",
+      "acceptanceId": "native-select-default",
+      "classification": "interactive",
+      "minHeight": 242,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/native-select/default.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "native-select",
+      "exampleId": "props-disabled-option",
+      "status": "playable",
+      "acceptanceId": "native-select-default",
+      "classification": "interactive",
+      "minHeight": 242,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/native-select/disabled-option.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
         },
         {
           "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
@@ -1595,11 +2435,11 @@
           "symbolOrBranch": "PaginationExample",
           "ranges": [
             {
-              "start": 12512,
-              "end": 12866,
+              "start": 12499,
+              "end": 12853,
               "sha256": "c1f1fb35dbf09a585f2574e4776d16629edf02a3a473641483ee4e0b546177ad",
-              "startLine": 540,
-              "endLine": 553
+              "startLine": 539,
+              "endLine": 552
             }
           ]
         },
@@ -1647,11 +2487,11 @@
               "endLine": 98
             },
             {
-              "start": 4497,
-              "end": 4750,
+              "start": 4485,
+              "end": 4738,
               "sha256": "195f5e2329e72ad01cdeb45b0507aa699a772446fe05d88258feefb42546456b",
-              "startLine": 224,
-              "endLine": 236
+              "startLine": 223,
+              "endLine": 235
             }
           ]
         },
@@ -1699,13 +2539,223 @@
               "endLine": 98
             },
             {
-              "start": 3705,
-              "end": 4113,
+              "start": 3693,
+              "end": 4101,
               "sha256": "821ad414e5953a30bb0323611ce8ec67426a5f50391ff076ce78df115b8a950d",
-              "startLine": 188,
-              "endLine": 203
+              "startLine": 187,
+              "endLine": 202
             }
           ]
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "radio-group",
+      "exampleId": "props-options",
+      "status": "playable",
+      "acceptanceId": "radio-group-default",
+      "classification": "interactive",
+      "minHeight": 306,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/radio-group/options.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "radio-group",
+      "exampleId": "props-default",
+      "status": "playable",
+      "acceptanceId": "radio-group-default",
+      "classification": "interactive",
+      "minHeight": 306,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/radio-group/default.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "radio-group",
+      "exampleId": "props-error",
+      "status": "playable",
+      "acceptanceId": "radio-group-default",
+      "classification": "interactive",
+      "minHeight": 306,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/radio-group/error.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "radio-group",
+      "exampleId": "props-disabled-option",
+      "status": "playable",
+      "acceptanceId": "radio-group-default",
+      "classification": "interactive",
+      "minHeight": 306,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/radio-group/disabled-option.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "radio-group",
+      "exampleId": "props-chip",
+      "status": "playable",
+      "acceptanceId": "radio-group-default",
+      "classification": "interactive",
+      "minHeight": 306,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/radio-group/chip.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
         },
         {
           "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
@@ -1751,11 +2801,11 @@
               "endLine": 98
             },
             {
-              "start": 4265,
-              "end": 4495,
+              "start": 4253,
+              "end": 4483,
               "sha256": "ff1456a825ee2334b79c4d57659536b0758bc144c280e7dcb9e2f45aa2eb4a58",
-              "startLine": 211,
-              "endLine": 222
+              "startLine": 210,
+              "endLine": 221
             }
           ]
         },
@@ -1796,11 +2846,11 @@
           "symbolOrBranch": "ResizeExample",
           "ranges": [
             {
-              "start": 24957,
-              "end": 25410,
+              "start": 24944,
+              "end": 25397,
               "sha256": "c05dc4af83177a95f4b96916c88a87294602ea85c472bf9d1617667cf2ae6327",
-              "startLine": 1027,
-              "endLine": 1045
+              "startLine": 1026,
+              "endLine": 1044
             }
           ]
         },
@@ -1841,11 +2891,11 @@
           "symbolOrBranch": "SideNavigationExample",
           "ranges": [
             {
-              "start": 10983,
-              "end": 11517,
+              "start": 10970,
+              "end": 11504,
               "sha256": "684be457c54fda5b4c7b2eb248eef9e7eebdcfe350067f1a87b9c0536cbc1ceb",
-              "startLine": 487,
-              "endLine": 504
+              "startLine": 486,
+              "endLine": 503
             }
           ]
         },
@@ -1886,18 +2936,18 @@
           "symbolOrBranch": "SkipLinkExample",
           "ranges": [
             {
-              "start": 7307,
-              "end": 7569,
+              "start": 7294,
+              "end": 7556,
               "sha256": "3daf234ef620c4f106b81056db7a3051cda3b9c3a48cfcbc4ee6199e6af42eee",
-              "startLine": 348,
-              "endLine": 359
+              "startLine": 347,
+              "endLine": 358
             },
             {
-              "start": 10159,
-              "end": 10400,
+              "start": 10146,
+              "end": 10387,
               "sha256": "0eaf741017495ce5a80505d0c3eb36540d48a04c11273d155c526a9c132468fb",
-              "startLine": 454,
-              "endLine": 461
+              "startLine": 453,
+              "endLine": 460
             }
           ]
         },
@@ -1938,11 +2988,11 @@
           "symbolOrBranch": "SnackbarExample",
           "ranges": [
             {
-              "start": 28509,
-              "end": 29565,
+              "start": 28496,
+              "end": 29552,
               "sha256": "7e9d1dca02c100b21af1006bda485eb3c879534976663c26af2c040c1c99e007",
-              "startLine": 1173,
-              "endLine": 1212
+              "startLine": 1172,
+              "endLine": 1211
             }
           ]
         },
@@ -1983,11 +3033,11 @@
           "symbolOrBranch": "SpinnerExample",
           "ranges": [
             {
-              "start": 18384,
-              "end": 18959,
+              "start": 18371,
+              "end": 18946,
               "sha256": "cd4efc6f25b635ed46b2cba66026007460255112ce6946982c517972bdb13bc3",
-              "startLine": 777,
-              "endLine": 800
+              "startLine": 776,
+              "endLine": 799
             }
           ]
         },
@@ -2028,11 +3078,11 @@
           "symbolOrBranch": "StepIndicatorExample",
           "ranges": [
             {
-              "start": 18113,
-              "end": 18382,
+              "start": 18100,
+              "end": 18369,
               "sha256": "0401e958fe5e1988fb32c91e64aa6a9b233be1e009eaa4a524dbeaac5cc38080",
-              "startLine": 765,
-              "endLine": 775
+              "startLine": 764,
+              "endLine": 774
             }
           ]
         },
@@ -2073,11 +3123,11 @@
           "symbolOrBranch": "StructuredListExample",
           "ranges": [
             {
-              "start": 12868,
-              "end": 13441,
+              "start": 12855,
+              "end": 13428,
               "sha256": "69a5f0ffe584d80d36360287dcb3b95bfafb1cf78cabf2afadf6916c37d99d5b",
-              "startLine": 555,
-              "endLine": 576
+              "startLine": 554,
+              "endLine": 575
             }
           ]
         },
@@ -2125,13 +3175,181 @@
               "endLine": 98
             },
             {
-              "start": 4115,
-              "end": 4263,
+              "start": 4103,
+              "end": 4251,
               "sha256": "87fc5d6fa12f444eb620e55fb8556c588b8ed5fcd5a271b2b81828d63d1a11a1",
-              "startLine": 205,
-              "endLine": 209
+              "startLine": 204,
+              "endLine": 208
             }
           ]
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "switch",
+      "exampleId": "props-default",
+      "status": "playable",
+      "acceptanceId": "switch-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/switch/default.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "switch",
+      "exampleId": "props-help",
+      "status": "playable",
+      "acceptanceId": "switch-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/switch/help.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "switch",
+      "exampleId": "props-disabled",
+      "status": "playable",
+      "acceptanceId": "switch-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/switch/disabled.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "switch",
+      "exampleId": "props-size",
+      "status": "playable",
+      "acceptanceId": "switch-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/switch/size.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
         },
         {
           "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
@@ -2170,11 +3388,11 @@
           "symbolOrBranch": "TabBarExample",
           "ranges": [
             {
-              "start": 29567,
-              "end": 29950,
+              "start": 29554,
+              "end": 29937,
               "sha256": "7684c332e83a5d3e88c7a90ea67e46f3727cbccbe30dbb7ac2cb6b12ed55c257",
-              "startLine": 1214,
-              "endLine": 1228
+              "startLine": 1213,
+              "endLine": 1227
             }
           ]
         },
@@ -2215,13 +3433,139 @@
           "symbolOrBranch": "TableExample",
           "ranges": [
             {
-              "start": 15639,
-              "end": 16040,
+              "start": 15626,
+              "end": 16027,
               "sha256": "eaf189df3988cc497ac00577c5513f97d9e2f3f26e7f7080e5f580599ffe505a",
-              "startLine": 658,
-              "endLine": 671
+              "startLine": 657,
+              "endLine": 670
             }
           ]
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "table",
+      "exampleId": "props-columns",
+      "status": "playable",
+      "acceptanceId": "table-default",
+      "classification": "static",
+      "minHeight": 288,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/table/columns.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "table",
+      "exampleId": "props-row-header",
+      "status": "playable",
+      "acceptanceId": "table-default",
+      "classification": "static",
+      "minHeight": 288,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/table/row-header.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "table",
+      "exampleId": "props-empty-cell",
+      "status": "playable",
+      "acceptanceId": "table-default",
+      "classification": "static",
+      "minHeight": 288,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/table/empty-cell.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
         },
         {
           "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
@@ -2260,13 +3604,139 @@
           "symbolOrBranch": "TabsExample",
           "ranges": [
             {
-              "start": 6204,
-              "end": 6448,
+              "start": 6191,
+              "end": 6435,
               "sha256": "48559af5a4d0c08f8792e0a5245d66ac4e0938d8f1aca77e6f578becf1ae65b4",
-              "startLine": 303,
-              "endLine": 311
+              "startLine": 302,
+              "endLine": 310
             }
           ]
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "tabs",
+      "exampleId": "props-items",
+      "status": "playable",
+      "acceptanceId": "tabs-default",
+      "classification": "interactive",
+      "minHeight": 244,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/tabs/items.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "tabs",
+      "exampleId": "props-first",
+      "status": "playable",
+      "acceptanceId": "tabs-default",
+      "classification": "interactive",
+      "minHeight": 244,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/tabs/first.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "tabs",
+      "exampleId": "props-disabled-tab",
+      "status": "playable",
+      "acceptanceId": "tabs-default",
+      "classification": "interactive",
+      "minHeight": 244,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/tabs/disabled-tab.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
         },
         {
           "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
@@ -2305,11 +3775,11 @@
           "symbolOrBranch": "TagExample",
           "ranges": [
             {
-              "start": 17570,
-              "end": 18111,
+              "start": 17557,
+              "end": 18098,
               "sha256": "dec1a0ee6baffdc654629a4237663585aea6ca1d3801188dd541b219f0247c9b",
-              "startLine": 741,
-              "endLine": 763
+              "startLine": 740,
+              "endLine": 762
             }
           ]
         },
@@ -2358,12 +3828,222 @@
             },
             {
               "start": 2448,
-              "end": 3089,
-              "sha256": "115838efd473005bbaa98ad5335ea49f844b1530645d3965603bf76c5f4e1cd7",
+              "end": 3077,
+              "sha256": "6d0ba27706eac701630fabfc58d70e746bd594a7ddd3f96515975da2ce66f1de",
               "startLine": 137,
-              "endLine": 160
+              "endLine": 159
             }
           ]
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "text-input",
+      "exampleId": "props-help",
+      "status": "playable",
+      "acceptanceId": "text-input-default",
+      "classification": "interactive",
+      "minHeight": 333,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/text-input/help.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "text-input",
+      "exampleId": "props-error",
+      "status": "playable",
+      "acceptanceId": "text-input-default",
+      "classification": "interactive",
+      "minHeight": 333,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/text-input/error.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "text-input",
+      "exampleId": "props-keyboard",
+      "status": "playable",
+      "acceptanceId": "text-input-default",
+      "classification": "interactive",
+      "minHeight": 333,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/text-input/keyboard.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "text-input",
+      "exampleId": "props-locked",
+      "status": "playable",
+      "acceptanceId": "text-input-default",
+      "classification": "interactive",
+      "minHeight": 333,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/text-input/locked.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "text-input",
+      "exampleId": "props-size",
+      "status": "playable",
+      "acceptanceId": "text-input-default",
+      "classification": "interactive",
+      "minHeight": 333,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/text-input/size.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
         },
         {
           "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
@@ -2402,11 +4082,11 @@
           "symbolOrBranch": "TextListExample",
           "ranges": [
             {
-              "start": 16042,
-              "end": 16259,
+              "start": 16029,
+              "end": 16246,
               "sha256": "da8377967736a53db2556026d9cffcbb037513797a0045d8ef60ca223d4b8fb6",
-              "startLine": 673,
-              "endLine": 681
+              "startLine": 672,
+              "endLine": 680
             }
           ]
         },
@@ -2454,13 +4134,139 @@
               "endLine": 98
             },
             {
-              "start": 3091,
-              "end": 3239,
+              "start": 3079,
+              "end": 3227,
               "sha256": "625e19ba26be2e7c906ef16a5151498756980b24def5c04e6c72f368d8633029",
-              "startLine": 162,
-              "endLine": 166
+              "startLine": 161,
+              "endLine": 165
             }
           ]
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "textarea",
+      "exampleId": "props-count",
+      "status": "playable",
+      "acceptanceId": "textarea-default",
+      "classification": "interactive",
+      "minHeight": 385,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/textarea/count.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "textarea",
+      "exampleId": "props-rows",
+      "status": "playable",
+      "acceptanceId": "textarea-default",
+      "classification": "interactive",
+      "minHeight": 385,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/textarea/rows.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "textarea",
+      "exampleId": "props-error",
+      "status": "playable",
+      "acceptanceId": "textarea-default",
+      "classification": "interactive",
+      "minHeight": 385,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/textarea/error.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
         },
         {
           "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
@@ -2499,11 +4305,11 @@
           "symbolOrBranch": "ToastExample",
           "ranges": [
             {
-              "start": 27693,
-              "end": 28507,
+              "start": 27680,
+              "end": 28494,
               "sha256": "bad134f369a49ee72172034b981fe487b5f43162f903a1b1158714f1b495f1cf",
-              "startLine": 1140,
-              "endLine": 1171
+              "startLine": 1139,
+              "endLine": 1170
             }
           ]
         },
@@ -2544,11 +4350,11 @@
           "symbolOrBranch": "TooltipExample",
           "ranges": [
             {
-              "start": 23217,
-              "end": 23477,
+              "start": 23204,
+              "end": 23464,
               "sha256": "a6a1e11f1eef8d6e812d56f36e7198991bf52d7f93bd3bcfb4c00883f033c952",
-              "startLine": 958,
-              "endLine": 967
+              "startLine": 957,
+              "endLine": 966
             }
           ]
         },
@@ -2589,11 +4395,11 @@
           "symbolOrBranch": "TTSExample",
           "ranges": [
             {
-              "start": 23479,
-              "end": 24205,
+              "start": 23466,
+              "end": 24192,
               "sha256": "bd788668312fcddef3cdf87e810e129a34bed09319aefdf18bad47908b2e470b",
-              "startLine": 969,
-              "endLine": 994
+              "startLine": 968,
+              "endLine": 993
             }
           ]
         },
@@ -2634,11 +4440,11 @@
           "symbolOrBranch": "TutorialPanelExample",
           "ranges": [
             {
-              "start": 19466,
-              "end": 21904,
+              "start": 19453,
+              "end": 21891,
               "sha256": "4199bc6eef1c1e1f3758e8a94510a93f7ddbc2f06c2d1f0e9f91f40797af6ca5",
-              "startLine": 824,
-              "endLine": 906
+              "startLine": 823,
+              "endLine": 905
             }
           ]
         },
@@ -2679,11 +4485,11 @@
           "symbolOrBranch": "VisuallyHiddenExample",
           "ranges": [
             {
-              "start": 25843,
-              "end": 26139,
+              "start": 25830,
+              "end": 26126,
               "sha256": "01046baf76a20be2becb271f8f8eba99b7a158f710bde4df377aa1692ac8cdfe",
-              "startLine": 1064,
-              "endLine": 1075
+              "startLine": 1063,
+              "endLine": 1074
             }
           ]
         },

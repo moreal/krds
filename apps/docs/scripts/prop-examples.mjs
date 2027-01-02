@@ -2,7 +2,7 @@ import { renderToString } from '@solidjs/web';
 import { marked } from 'marked';
 import { frameworks } from '../../../tools/docs-previews/contract.mjs';
 import { frameworkLabels } from '../../../tools/docs-previews/assemble.mjs';
-import { comparisonValues, propSnippet } from '../../../tools/docs-previews/prop-examples.mjs';
+import { comparisonValues, namedElements, propSnippet } from '../../../tools/docs-previews/prop-examples.mjs';
 import { decodeEntities } from '../src/urls.ts';
 import { highlight } from './highlight.mjs';
 
@@ -27,9 +27,12 @@ const importCode = ({ importCode: copied }) => ({copied,language:'ts',lines:high
 
 const hydrationMarks = / _hk=[^\s>]+|<!--[^>]*-->/g;
 const exampleAddresses = / href=(?:"[^"]*"|[^\s>]+)/g;
-async function renderResult({ componentId, exportName }, values) {
+const exampleReferences = / (?:id|for|name|aria-labelledby|aria-describedby|aria-controls)=(?:"[^"]*"|[^\s>]+)/g;
+async function renderResult(example, values) {
+ const { componentId, exportName }=example;
  const Component=(await import(`@unofficial-krds/solid/${componentId}`))[exportName];
- const html=renderToString(()=>Component(values)).replace(hydrationMarks,'').replace(exampleAddresses,'');
+ const component=renderToString(()=>Component(values)).replace(hydrationMarks,'').replace(exampleAddresses,'').replace(exampleReferences,'');
+ const html=component+namedElements(example,values).map(({text})=>`<p>${text}</p>`).join('');
  return {html,spoken:decodeEntities(html.replace(/<[^>]*>/g,'')).replace(/\s+/g,' ').trim()};
 }
 
@@ -50,7 +53,8 @@ export async function replacePropsProseWithExamples(blocks, examples) {
   examples:await Promise.all(examples.map(async(example,index)=>({
    id:prose[index*2].id,title:example.title,description:prose[index*2+1].children,
    props:example.props.map(({name,note})=>({name,...declared.get(name),note:inline(note)})),
-   results:await Promise.all([{label:'이 코드의 결과',values:example.values},...(example.comparisons??[]).map(comparison=>({label:comparison.label,values:comparisonValues(example,comparison)}))]
+   ...(example.opener?{modal:{opener:example.opener,action:example.action,values:example.values}}:{}),
+   results:example.opener?[]:await Promise.all([{label:'이 코드의 결과',values:example.values},...(example.comparisons??[]).map(comparison=>({label:comparison.label,values:comparisonValues(example,comparison)}))]
     .map(async({label,values})=>({label:inline(label),...await renderResult(example,values)}))),
    code:perFramework(framework=>usageCode(propSnippet(framework,example))),
   }))),

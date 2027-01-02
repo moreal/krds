@@ -7,7 +7,7 @@ export class ModalExample extends Example {
 
   constructor() {
     super();
-    this.open = false;
+    this.open = true;
   }
 
   override render() {

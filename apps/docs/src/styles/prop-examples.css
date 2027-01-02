@@ -15,7 +15,7 @@
 .prop-example-results { padding: var(--krds-padding-4) var(--krds-padding-6); border: var(--krds-number-1) solid var(--krds-light-color-border-gray); border-radius: var(--krds-radius-medium3); }
 .prop-example-results > figure { margin: 0; padding-block: var(--krds-padding-4); }
 .prop-example-results > figure + figure { border-block-start: var(--krds-number-1) solid var(--krds-light-color-border-gray-light); }
-.prop-example-results > figure > figcaption { font-size: var(--krds-pc-font-size-body-small); color: var(--krds-light-color-text-subtle); }
+.prop-example-results > figure > figcaption { margin-block-end: var(--krds-gap-3); font-size: var(--krds-pc-font-size-body-small); color: var(--krds-light-color-text-subtle); }
 .prop-example-results > figure:first-child > figcaption { font-weight: 700; color: var(--krds-light-color-text-secondary); }
 
 .prop-examples .docs-code { margin-block: 0; }

@@ -12,8 +12,7 @@ const note = ref('');
       label="신청인 이름"
       name="applicant"
       autocomplete="name"
-      status="error"
-      error-id="name-error"
+      help-id="name-help"
       :icon-action="{
         label: '이름 입력 안내',
         onAction: () => {
@@ -21,7 +20,7 @@ const note = ref('');
         },
       }"
     />
-    <p id="name-error">신청인 이름을 입력하세요.</p>
+    <p id="name-help">주민등록증에 적힌 이름을 입력하세요.</p>
   </FormExample>
   <p role="status">{{ note }}</p>
 </template>

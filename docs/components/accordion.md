@@ -28,6 +28,20 @@ title: 'Accordion'
 
 ## 속성 {#props}
 
+### 긴 안내를 접어 두기 {#props-items}
+
+제목만 먼저 보여 주고, 필요한 내용만 펼쳐 읽게 합니다.
+
+### 처음부터 펼쳐 두기 {#props-first-open}
+
+대부분 읽어야 하는 내용은 미리 펼쳐 둡니다.
+
+### 구분선만 남기기 {#props-line}
+
+좌우 여백을 없애 제목을 본문 글줄에 맞춥니다.
+
+### 모든 속성 {#all-props}
+
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
 | `items` **필수** | `readonly {id: string; title: string; content: string}[]` | — | 섹션 목록입니다. 항목마다 고유한 `id`, 헤더에 표시할 `title`, 패널에 표시할 `content`를 넣습니다. |

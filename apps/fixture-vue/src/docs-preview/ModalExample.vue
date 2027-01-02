@@ -2,7 +2,7 @@
 import { ref } from 'vue';
 import { Button, Modal } from '@unofficial-krds/vue';
 
-const open = ref(false);
+const open = ref(true);
 </script>
 
 <template>

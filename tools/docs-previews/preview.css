@@ -2,7 +2,7 @@ html { color-scheme: light; }
 body { margin: 0; padding: 24px; color: #1e2124; background: #fff; font-family: var(--krds-typo-font-type), system-ui, sans-serif; }
 #preview-root, docs-preview { display: flow-root; min-width: 0; }
 output { display: block; }
-[role="status"]:not([data-krds-component], [data-krds-component] *), #name-error { margin-block-start: 16px; }
+[role="status"]:not([data-krds-component], [data-krds-component] *), #name-help { margin-block-start: 16px; }
 
 .preview-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 16px; }
 

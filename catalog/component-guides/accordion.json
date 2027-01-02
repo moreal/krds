@@ -7,20 +7,151 @@
     "아코디언이나 탭 안에, 또는 그 바깥에 다시 아코디언을 겹쳐 쓰지 않습니다."
   ],
   "props": [
-    { "name": "items", "default": null, "description": "섹션 목록입니다. 항목마다 고유한 `id`, 헤더에 표시할 `title`, 패널에 표시할 `content`를 넣습니다." },
-    { "name": "variant", "default": "`\"default\"`", "description": "모양을 고릅니다. `default`는 기본형, `line`은 구분선만 쓰는 라인형입니다." },
-    { "name": "headingLevel", "default": "`3`", "description": "헤더 제목의 수준(`h2`~`h6`)입니다. 페이지의 다른 제목 구조에 맞춰 고릅니다." },
-    { "name": "multiple", "default": "`true`", "description": "여러 섹션을 동시에 펼칠 수 있게 합니다. `false`로 두면 한 번에 하나만 펼쳐집니다." },
-    { "name": "openIds", "default": null, "description": "펼쳐진 섹션의 `id` 목록입니다. 넘기면 펼침 상태를 직접 제어하며, `onOpenChange`에서 받은 값으로 갱신해야 합니다." },
-    { "name": "defaultOpenIds", "default": "`[]`", "description": "처음에 펼쳐 둘 섹션의 `id` 목록입니다. 상태를 직접 제어하지 않을 때 씁니다." },
-    { "name": "onOpenChange", "default": null, "description": "사용자가 헤더를 눌러 섹션을 펼치거나 접을 때 불립니다. 변경 후 펼쳐져 있어야 할 `ids`를 받습니다." }
+    {
+      "name": "items",
+      "default": null,
+      "description": "섹션 목록입니다. 항목마다 고유한 `id`, 헤더에 표시할 `title`, 패널에 표시할 `content`를 넣습니다."
+    },
+    {
+      "name": "variant",
+      "default": "`\"default\"`",
+      "description": "모양을 고릅니다. `default`는 기본형, `line`은 구분선만 쓰는 라인형입니다."
+    },
+    {
+      "name": "headingLevel",
+      "default": "`3`",
+      "description": "헤더 제목의 수준(`h2`~`h6`)입니다. 페이지의 다른 제목 구조에 맞춰 고릅니다."
+    },
+    {
+      "name": "multiple",
+      "default": "`true`",
+      "description": "여러 섹션을 동시에 펼칠 수 있게 합니다. `false`로 두면 한 번에 하나만 펼쳐집니다."
+    },
+    {
+      "name": "openIds",
+      "default": null,
+      "description": "펼쳐진 섹션의 `id` 목록입니다. 넘기면 펼침 상태를 직접 제어하며, `onOpenChange`에서 받은 값으로 갱신해야 합니다."
+    },
+    {
+      "name": "defaultOpenIds",
+      "default": "`[]`",
+      "description": "처음에 펼쳐 둘 섹션의 `id` 목록입니다. 상태를 직접 제어하지 않을 때 씁니다."
+    },
+    {
+      "name": "onOpenChange",
+      "default": null,
+      "description": "사용자가 헤더를 눌러 섹션을 펼치거나 접을 때 불립니다. 변경 후 펼쳐져 있어야 할 `ids`를 받습니다."
+    }
   ],
   "keyboard": [
-    { "keys": "`Tab` / `Shift+Tab`", "action": "헤더와 펼쳐진 패널 안의 요소를 차례로 이동합니다." },
-    { "keys": "`Enter` / `Space`", "action": "초점이 있는 헤더의 패널을 펼치거나 접습니다. 초점은 헤더에 남습니다." }
+    {
+      "keys": "`Tab` / `Shift+Tab`",
+      "action": "헤더와 펼쳐진 패널 안의 요소를 차례로 이동합니다."
+    },
+    {
+      "keys": "`Enter` / `Space`",
+      "action": "초점이 있는 헤더의 패널을 펼치거나 접습니다. 초점은 헤더에 남습니다."
+    }
   ],
   "accessibility": [
     "섹션 제목만 훑어도 내용을 짐작할 수 있게 짓습니다."
   ],
-  "notes": []
+  "notes": [],
+  "examples": [
+    {
+      "id": "items",
+      "title": "긴 안내를 접어 두기",
+      "description": "제목만 먼저 보여 주고, 필요한 내용만 펼쳐 읽게 합니다.",
+      "props": [
+        {
+          "name": "items",
+          "note": "`id`는 서로 달라야 합니다. `title`이 누르는 제목입니다."
+        }
+      ],
+      "values": {
+        "items": [
+          {
+            "id": "eligibility",
+            "title": "신청 자격",
+            "content": "만 19세 이상이면 신청할 수 있습니다."
+          },
+          {
+            "id": "documents",
+            "title": "제출 서류",
+            "content": "신분증 사본이 필요합니다."
+          }
+        ]
+      }
+    },
+    {
+      "id": "first-open",
+      "title": "처음부터 펼쳐 두기",
+      "description": "대부분 읽어야 하는 내용은 미리 펼쳐 둡니다.",
+      "props": [
+        {
+          "name": "defaultOpenIds",
+          "note": "`items`에 있는 `id`를 넣습니다."
+        }
+      ],
+      "values": {
+        "defaultOpenIds": [
+          "eligibility"
+        ],
+        "items": [
+          {
+            "id": "eligibility",
+            "title": "신청 자격",
+            "content": "만 19세 이상이면 신청할 수 있습니다."
+          },
+          {
+            "id": "documents",
+            "title": "제출 서류",
+            "content": "신분증 사본이 필요합니다."
+          }
+        ]
+      },
+      "comparisons": [
+        {
+          "label": "`defaultOpenIds`를 빼면",
+          "without": [
+            "defaultOpenIds"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "line",
+      "title": "구분선만 남기기",
+      "description": "좌우 여백을 없애 제목을 본문 글줄에 맞춥니다.",
+      "props": [
+        {
+          "name": "variant",
+          "note": "모양만 바뀌고 동작은 같습니다."
+        }
+      ],
+      "values": {
+        "variant": "line",
+        "items": [
+          {
+            "id": "eligibility",
+            "title": "신청 자격",
+            "content": "만 19세 이상이면 신청할 수 있습니다."
+          },
+          {
+            "id": "documents",
+            "title": "제출 서류",
+            "content": "신분증 사본이 필요합니다."
+          }
+        ]
+      },
+      "comparisons": [
+        {
+          "label": "`variant`를 빼면",
+          "without": [
+            "variant"
+          ]
+        }
+      ]
+    }
+  ]
 }

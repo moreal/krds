@@ -190,7 +190,7 @@ export function NativeSelectExample() {
 }
 
 export function ModalExample() {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   return (
     <>
       <Button
@@ -1019,9 +1019,8 @@ const TextInputExampleProps = {
   defaultValue: '',
   type: 'text',
   size: 'medium',
-  status: 'error',
   autocomplete: 'name',
-  errorId: 'name-error',
+  helpId: 'name-help',
 } satisfies TextInputProps;
 
 export function TextInputExample() {
@@ -1036,7 +1035,7 @@ export function TextInputExample() {
             onAction: () => setNote('이름 입력 안내를 열었습니다.'),
           }}
         />
-        <p id="name-error">신청인 이름을 입력하세요.</p>
+        <p id="name-help">주민등록증에 적힌 이름을 입력하세요.</p>
       </FormExample>
       <p role="status">{note}</p>
     </>

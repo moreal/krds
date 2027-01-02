@@ -6,11 +6,13 @@ const excluded = new Set(['node_modules', 'dist', 'src', 'public', '.astro', '.v
 import { docUrl, decodeEntities as decode } from '../src/urls.ts';
 import { highlight } from './highlight.mjs';
 import { slugify } from './slugify.mjs';
+import { frameworks } from '../../../tools/docs-previews/contract.mjs';
+import { frameworkLabels } from '../../../tools/docs-previews/assemble.mjs';
 import { unsectioned } from '../src/search.ts';
 export { docUrl } from '../src/urls.ts';
 export { slugify };
 export const inlineText = nodes => nodes.map(node => node.type === 'break' ? '\n' : 'value' in node ? node.value : inlineText(node.children)).join('');
-const blockText = blocks => blocks.map(block => block.type === 'paragraph' || block.type === 'heading' ? inlineText(block.children) : block.type === 'code' ? block.value : block.type === 'list' ? block.items.map(item => blockText(item.blocks)).join('\n') : block.type === 'table' ? [...block.headers, ...block.rows.flat()].map(inlineText).join(' ') : block.type === 'quote' ? blockText(block.blocks) : block.type === 'cards' ? block.items.map(item => `${item.title} ${item.subtitle} ${item.description}`).join('\n') : '').join('\n');
+const blockText = blocks => blocks.map(block => block.type === 'paragraph' || block.type === 'heading' ? inlineText(block.children) : block.type === 'code' ? block.value : block.type === 'list' ? block.items.map(item => blockText(item.blocks)).join('\n') : block.type === 'table' ? [...block.headers, ...block.rows.flat()].map(inlineText).join(' ') : block.type === 'quote' ? blockText(block.blocks) : block.type === 'frameworks' ? [...new Set(Object.values(block.blocks).flatMap(blocks => blockText(blocks).split('\n')))].join('\n') : block.type === 'cards' ? block.items.map(item => `${item.title} ${item.subtitle} ${item.description}`).join('\n') : '').join('\n');
 /** @returns {DocPage} */
 export function parseDocument(markdown, sourcePath) {
  const frontmatter = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
@@ -51,6 +53,34 @@ export function parseDocument(markdown, sourcePath) {
   const normalize = nodes => nodes.map(node => node.type==='code'&&node.children?{type:'code',value:inlineText(normalize(node.children))}:node.children?{...node,children:normalize(node.children)}:node);
   return normalize(roots);
  };
+ const marker = token => token.type==='html'?token.raw.trim().match(/^<!-- (framework-select|\/?frameworks)(?: ([a-z]+))? -->$/):null;
+ const renamed = (markdownPart, from, to) => markdownPart.replaceAll(from,to).replaceAll(frameworkLabels[from],frameworkLabels[to]);
+ const perFramework = (tokens, written) => {
+  const raw=tokens.map(token=>token.raw).join('');
+  if(written)return Object.fromEntries(frameworks.map(id=>[id,blocks(marked.lexer(renamed(raw,written,id),{gfm:true}))]));
+  const found={};let current;
+  for(const token of tokens){
+   const label=token.type==='paragraph'&&token.tokens[0].type==='strong'?token.tokens[0].text:undefined,id=frameworks.find(framework=>frameworkLabels[framework]===label);
+   if(!id){if(token.type==='space')continue;if(!current)fail(token.raw,'content before the first framework name');current.push(...blocks([token]));continue;}
+   if(found[id])fail(token.raw,`second ${label} part`);
+   current=found[id]=[];const rest=token.raw.replace(/^\*\*[^*]+\*\*\.?\s*/,'').trim();
+   if(rest)current.push(...blocks(marked.lexer(rest,{gfm:true})));
+  }
+  const missing=frameworks.filter(id=>!found[id]?.length);if(missing.length)fail(raw,`framework part without ${missing.join(', ')}`);
+  return found;
+ };
+ const withFrameworkParts = tokens => {
+  const result=[];
+  for(let index=0;index<tokens.length;index++){
+   const found=marker(tokens[index]);
+   if(!found){result.push(...blocks([tokens[index]]));continue;}
+   if(found[1]==='framework-select'){result.push({type:'framework-select',frameworks:frameworks.map(id=>({id,label:frameworkLabels[id]})).sort((a,b)=>a.label.localeCompare(b.label,'en'))});continue;}
+   const end=tokens.findIndex((token,at)=>at>index&&marker(token)?.[1]==='/frameworks');
+   if(found[1]!=='frameworks'||end<0||found[2]&&!frameworks.includes(found[2]))fail(tokens[index].raw,'framework marker');
+   result.push({type:'frameworks',blocks:perFramework(tokens.slice(index+1,end),found[2])});index=end;
+  }
+  return result;
+ };
  const blocks = tokens => tokens.flatMap(token => {
   switch(token.type){
    case 'space': case 'def': return [];
@@ -62,7 +92,7 @@ export function parseDocument(markdown, sourcePath) {
     else{const slug=slugify(title);id=slug;let n=1;while(slugs.has(id))id=`${slug}-${n++}`;}
     slugs.add(id);headings.push({id,title,level:token.depth});return [{type:'heading',level:token.depth,id,children}]; }
    case 'paragraph': case 'text': return [{type:'paragraph',children:inline(token.tokens??marked.Lexer.lexInline(token.text))}];
-   case 'code': { const language=token.lang??''; const lines=highlight(token.text,language); return [{type:'code',language,value:token.text,...(lines?{lines}:{})}]; }
+   case 'code': { const language=token.lang??''; const value=token.text.replace(/^\t+/gm,tabs=>'  '.repeat(tabs.length)),lines=highlight(value,language); return [{type:'code',language,value,...(lines?{lines}:{})}]; }
    case 'list': return [{type:'list',ordered:token.ordered,start:typeof token.start==='number'?token.start:1,items:token.items.map(item=>{if(item.task)fail(item.raw,'task list');return {id:`item-${++itemNumber}`,blocks:blocks(item.tokens)};})}];
    case 'table': return [{type:'table',caption:tableCaption(headings.at(-1)?.title??metadata.title??sourcePath),headers:token.header.map(cell=>inline(cell.tokens)),rows:token.rows.map(row=>row.map(cell=>inline(cell.tokens))),align:token.align}];
    case 'blockquote': return [{type:'quote',blocks:blocks(token.tokens)}];
@@ -71,7 +101,7 @@ export function parseDocument(markdown, sourcePath) {
    default: fail(token.raw,`block node ${token.type}`);
   }
  });
- const parsed=blocks(marked.lexer(body,{gfm:true}));
+ const parsed=withFrameworkParts(marked.lexer(body,{gfm:true}));
  const title=headings.find(h=>h.level===1)?.title??metadata.title??'Unofficial KRDS';
  const outputPath=sourcePath.replace(/\.md$/,'.html');const route=docUrl('/'+outputPath,sourcePath);
  return {sourcePath,outputPath,route,title,lang:'ko-KR',blocks:parsed,headings,breadcrumbs:[],currentId:sourcePath};

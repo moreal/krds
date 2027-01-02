@@ -10,8 +10,9 @@ import { resolveDemoSelection } from '../demo-selection';
 import { clampFrameHeight } from '../demo-frame';
 import { NativeDemoSource, type DemoSourceFile } from './NativeDemoSource';
 import { frameworkMark } from '../framework-marks';
-import { chooseFramework, frameworkOfThisPage } from '../framework-choice';
+import { chooseFramework, frameworkOfThisPage, rememberedFramework, rememberFramework } from '../framework-choice';
 export type NativeDemoRecord=Omit<DemoRegistryEntry,'artifactSha256'> & {files:DemoSourceFile[]};
+const exampleLabels:Record<string,string>={default:'기본',secondary:'보조 버튼'};
 export function NativeDemo(props:{componentId:string;demos:NativeDemoRecord[]}) {
  const [selection,setSelection]=createSignal(untrack(()=>resolveDemoSelection({records:props.demos})));
  const [mounted,setMounted]=createSignal(false),[generation,setGeneration]=createSignal(0),[status,setStatus]=createSignal('미리보기를 준비하고 있습니다.'),[failed,setFailed]=createSignal(false);
@@ -23,8 +24,7 @@ export function NativeDemo(props:{componentId:string;demos:NativeDemoRecord[]}) 
  let current:PreviewIdentity|undefined;let timer:ReturnType<typeof setTimeout>|undefined;
  const selected=()=>selection();
  onSettled(()=>{
-  let preference:string|null=null;try{preference=sessionStorage.getItem('krds-demo-framework');}catch{}
-  const initial=resolveDemoSelection({records:props.demos,query:location.search,sessionFramework:preference});setSelection(initial);chooseFramework(initial.framework);setMounted(true);
+  const initial=resolveDemoSelection({records:props.demos,query:location.search,sessionFramework:rememberedFramework()});setSelection(initial);chooseFramework(initial.framework);setMounted(true);
   const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){setNearViewport(true);observer.disconnect();}},{rootMargin:'300px'});
   if(region)observer.observe(region);
   const receive=(event:MessageEvent)=>{
@@ -48,7 +48,7 @@ export function NativeDemo(props:{componentId:string;demos:NativeDemoRecord[]}) 
  createEffect(()=>({framework:frameworkOfThisPage(),ready:mounted()}),({framework,ready})=>{if(ready&&framework!==untrack(selected).framework)change(framework);});
  onCleanup(()=>{clearTimeout(timer);current=undefined;});
  function initialize(){if(!current||!frame?.contentWindow)return;frame.contentWindow.postMessage({...current,type:'init',presentation:{colorMode:matchMedia('(forced-colors: active)').matches?'forced-colors':'light',reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches}},location.origin);}
- function change(framework:string,exampleId=selected().exampleId){const next=resolveDemoSelection({records:props.demos,query:`?framework=${encodeURIComponent(framework)}&example=${encodeURIComponent(exampleId)}`});setSelection(next);chooseFramework(next.framework);try{sessionStorage.setItem('krds-demo-framework',next.framework);}catch{}const target=new URL(location.href);target.searchParams.set('framework',next.framework);target.searchParams.set('example',next.exampleId);history.replaceState(null,'',target);}
+ function change(framework:string,exampleId=selected().exampleId){const next=resolveDemoSelection({records:props.demos,query:`?framework=${encodeURIComponent(framework)}&example=${encodeURIComponent(exampleId)}`});setSelection(next);rememberFramework(next.framework);const target=new URL(location.href);target.searchParams.set('framework',next.framework);target.searchParams.set('example',next.exampleId);history.replaceState(null,'',target);}
  function skipPreview(){const next=region?.nextElementSibling;if(!(next instanceof HTMLElement))return;next.tabIndex=-1;next.focus();}
  const Preview=()=><>
  <span class="native-demo-skip"><Button size="small" variant="text" onClick={skipPreview}>미리보기 건너뛰기</Button></span><p class={['native-demo-status',{'native-demo-status-failed':failed()}]} role="status" aria-live="polite">{status()}</p>
@@ -56,7 +56,7 @@ export function NativeDemo(props:{componentId:string;demos:NativeDemoRecord[]}) 
  <noscript><p>미리보기 실행에는 JavaScript가 필요합니다. 아래 코드를 읽거나 전체 화면 링크를 여세요.</p><style>{'.native-demo-views > [role="tabpanel"] { display: block !important; }'}</style></noscript>
  </>;
  const Body=()=><>
- <Show when={props.demos.filter(record=>record.framework===selected().framework).length>1}><NativeSelect label="예시" size="small" value={selected().exampleId} options={props.demos.filter(record=>record.framework===selected().framework).map(record=>({value:record.exampleId,label:record.exampleId}))} onValueChange={({value})=>change(selected().framework,value)} /></Show>
+ <Show when={props.demos.filter(record=>record.framework===selected().framework).length>1}><NativeSelect label="예시" size="small" value={selected().exampleId} options={props.demos.filter(record=>record.framework===selected().framework).map(record=>({value:record.exampleId,label:exampleLabels[record.exampleId]??record.exampleId}))} onValueChange={({value})=>change(selected().framework,value)} /></Show>
  <div class="native-demo-view"><Tabs class="native-demo-views" aria-label="보기" value={view()} onValueChange={({value})=>setView(value)} items={[{value:'preview',label:'미리보기',content:()=><Preview/>},{value:'code',label:'코드',content:()=><NativeDemoSource files={selected().files}/>}]}/>
  <Show when={view()==='preview'}><div class="native-demo-actions"><Button size="small" variant="tertiary" disabled={!mounted()} onClick={()=>setGeneration(value=>value+1)}>초기화</Button><Link href={selected().entryUrl} label="전체 화면에서 열기"/></div></Show></div>
  </>;

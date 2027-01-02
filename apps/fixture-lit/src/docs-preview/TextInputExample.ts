@@ -19,8 +19,7 @@ export class TextInputExample extends Example {
             label="신청인 이름"
             name="applicant"
             autocomplete="name"
-            status="error"
-            error-id="name-error"
+            help-id="name-help"
             .iconAction=${{
               label: '이름 입력 안내',
               onAction: () => {
@@ -28,7 +27,7 @@ export class TextInputExample extends Example {
               },
             }}
           ></krds-text-input>
-          <p id="name-error">신청인 이름을 입력하세요.</p>
+          <p id="name-help">주민등록증에 적힌 이름을 입력하세요.</p>
         `}
       ></docs-form-example>
       <p role="status">${this.note}</p>

@@ -142,9 +142,8 @@ export const TextInputExample = component$(() => {
         <TextInput
           label="신청인 이름"
           name="applicant"
-          status="error"
           autocomplete="name"
-          errorId="name-error"
+          helpId="name-help"
           iconAction={{
             label: '이름 입력 안내',
             onAction: $(() => {
@@ -152,7 +151,7 @@ export const TextInputExample = component$(() => {
             }),
           }}
         />
-        <p id="name-error">신청인 이름을 입력하세요.</p>
+        <p id="name-help">주민등록증에 적힌 이름을 입력하세요.</p>
       </FormExample>
       <p role="status">{note.value}</p>
     </>
@@ -271,7 +270,7 @@ export const CalendarExample = component$(() => {
 });
 
 export const ModalExample = component$(() => {
-  const open = useSignal(false);
+  const open = useSignal(true);
   return (
     <>
       <Button

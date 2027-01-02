@@ -11,6 +11,7 @@
     {
       "name": "items",
       "type": "readonly TabItem[]",
+      "required": true,
       "default": null,
       "description": "탭 목록입니다. 항목마다 서로 다른 `value`, 탭에 보일 `label`, 패널에 넣을 `content`가 필요합니다. `disabled`인 탭은 선택할 수 없고, `id`를 주면 탭의 `id`로 쓰며 패널은 그 뒤에 `-panel`을 붙인 `id`를 가집니다. 선택하지 않은 패널도 사라지지 않고 상태를 유지합니다."
     },
@@ -76,5 +77,114 @@
   "accessibility": [
     "탭 목록의 이름은 직접 넣습니다. `label`, `aria-label`, `aria-labelledby` 중 하나를 사용합니다."
   ],
-  "notes": []
+  "notes": [],
+  "examples": [
+    {
+      "id": "items",
+      "title": "내용을 탭으로 나누기",
+      "description": "한 번에 하나만 봐도 되는 내용을 나눕니다. 탭 이름과 내용을 `items`에 순서대로 넣습니다.",
+      "props": [
+        {
+          "name": "label",
+          "note": "탭 목록 전체의 이름입니다."
+        },
+        {
+          "name": "items",
+          "note": "탭의 내용은 React와 Angular에서 `panel`에, Vue에서 슬롯에, 그 밖에는 `content`에 넣습니다."
+        }
+      ],
+      "values": {
+        "label": "민원 안내",
+        "items": [
+          {
+            "value": "guide",
+            "label": "신청 안내",
+            "content": "신청 자격과 기간을 확인하세요."
+          },
+          {
+            "value": "documents",
+            "label": "제출 서류",
+            "content": "신분증 사본이 필요합니다."
+          },
+          {
+            "value": "result",
+            "label": "결과 확인",
+            "content": "심사 결과는 문자로 알려 드립니다."
+          }
+        ]
+      }
+    },
+    {
+      "id": "first",
+      "title": "처음 열 탭 정하기",
+      "description": "원래 첫 번째 탭이 열립니다. 다른 탭부터 보여 주려면 그 탭의 `value`를 넣습니다.",
+      "props": [
+        {
+          "name": "defaultValue",
+          "note": "`items`에 있는 `value`만 쓸 수 있습니다."
+        }
+      ],
+      "values": {
+        "label": "민원 안내",
+        "defaultValue": "documents",
+        "items": [
+          {
+            "value": "guide",
+            "label": "신청 안내",
+            "content": "신청 자격과 기간을 확인하세요."
+          },
+          {
+            "value": "documents",
+            "label": "제출 서류",
+            "content": "신분증 사본이 필요합니다."
+          },
+          {
+            "value": "result",
+            "label": "결과 확인",
+            "content": "심사 결과는 문자로 알려 드립니다."
+          }
+        ]
+      },
+      "comparisons": [
+        {
+          "label": "`defaultValue`를 빼면",
+          "without": [
+            "defaultValue"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disabled-tab",
+      "title": "아직 볼 수 없는 탭 막기",
+      "description": "항목에 `disabled`를 켜면 고를 수 없습니다.",
+      "props": [
+        {
+          "name": "items",
+          "note": "막을 항목에만 `disabled`를 켭니다."
+        }
+      ],
+      "values": {
+        "label": "민원 안내",
+        "items": [
+          {
+            "value": "guide",
+            "label": "신청 안내",
+            "content": "신청 자격과 기간을 확인하세요."
+          },
+          {
+            "value": "documents",
+            "label": "제출 서류",
+            "content": "신분증 사본이 필요합니다."
+          },
+          {
+            "value": "result",
+            "label": "결과 확인",
+            "content": "심사 결과는 문자로 알려 드립니다.",
+            "disabled": true
+          }
+        ]
+      }
+    }
+  ]
 }

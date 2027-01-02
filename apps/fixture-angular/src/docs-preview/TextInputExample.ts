@@ -11,11 +11,10 @@ import { FormExample } from './FormExample';
         label="신청인 이름"
         name="applicant"
         autocomplete="name"
-        status="error"
-        errorId="name-error"
+        helpId="name-help"
         [iconAction]="help"
       />
-      <p id="name-error">신청인 이름을 입력하세요.</p>
+      <p id="name-help">주민등록증에 적힌 이름을 입력하세요.</p>
     </docs-form-example>
     <p role="status">{{ note() }}</p>`,
 })

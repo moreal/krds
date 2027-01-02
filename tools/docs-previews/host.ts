@@ -23,11 +23,12 @@ export function createPreviewHost(options: { framework: FrameworkId; root: HTMLE
  const measure = () => {
   scheduled = 0;
   if (disposed) return;
-  options.root.style.paddingBlockEnd = `${tabBarHeight()}px`;
+  const { tabBar, notice } = bottomEdgeSpace();
+  options.root.style.paddingBlockEnd = `${tabBar}px`;
   const rect = options.root.getBoundingClientRect();
   const spacing = pageBottomSpacing();
   const flowBottom = Math.max(rect.height, options.root.scrollHeight) + Math.max(0, rect.top);
-  sessionMaxHeight = Math.max(sessionMaxHeight, Math.ceil(Math.max(flowBottom, overlayBottom()) + spacing));
+  sessionMaxHeight = Math.max(sessionMaxHeight, Math.ceil(Math.max(flowBottom + notice, overlayBottom()) + spacing));
   send({ ...identity, type: 'size', height: sessionMaxHeight });
  };
  const overlayScanScope = (): ParentNode | null => {
@@ -56,17 +57,22 @@ export function createPreviewHost(options: { framework: FrameworkId; root: HTMLE
   return bottom;
  };
  // The host pads its content by the fixed tab bar's height (specs/components/tab-bar.md#responsive-mobile-requirements).
- const tabBarHeight = () => {
-  const scope = overlayScanScope();
-  if (!scope) return 0;
+ const bottomEdgeSpace = () => {
+  const scope = overlayScanScope(), space = { tabBar: 0, notice: 0 };
+  if (!scope) return space;
   const scopes: ParentNode[] = [scope];
-  let height = 0;
   for (let index = 0; index < scopes.length; index++) for (const element of Array.from(scopes[index].querySelectorAll('*')).slice(0, maxScannedElements)) {
    if (element.shadowRoot) scopes.push(element.shadowRoot);
    const data = (element as HTMLElement).dataset;
-   if (data?.krdsComponent === 'tab-bar' && data.krdsPart === 'root') { watchOverlay(element); height = Math.max(height, Math.ceil(element.getBoundingClientRect().height)); }
+   if (data?.krdsPart !== 'root') continue;
+   if (data.krdsComponent === 'tab-bar') { watchOverlay(element); space.tabBar = Math.max(space.tabBar, Math.ceil(element.getBoundingClientRect().height)); }
+   if (data.krdsComponent === 'snackbar' || data.krdsComponent === 'toast') {
+    watchOverlay(element);
+    const box = element.getBoundingClientRect();
+    if (box.height > 0) space.notice = Math.max(space.notice, Math.ceil(window.innerHeight - box.top));
+   }
   }
-  return height;
+  return space;
  };
  const pageBottomSpacing = () => {
   const elements = [document.documentElement, document.body];

@@ -40,7 +40,7 @@ title: 'Date input'
 | `form` | `string` | — | 입력란을 연결할 `form` 요소의 `id`입니다. |
 | `returnFocusId` | `string` | — | 달력을 닫을 때 달력 버튼이 사라지고 없으면 대신 초점을 받을 요소의 `id`입니다. |
 | `autocomplete` | `JSX.InputHTMLAttributes<HTMLInputElement>['autocomplete']` | — | 입력란의 `autocomplete` 속성으로 전달합니다. |
-| `label` | `JSX.Element` | — | 필수입니다. 입력란의 레이블이며, `range`에서는 두 입력란을 묶는 `legend`가 됩니다. |
+| `label` **필수** | `JSX.Element` | — | 필수입니다. 입력란의 레이블이며, `range`에서는 두 입력란을 묶는 `legend`가 됩니다. |
 | `hint` | `JSX.Element` | `"YYYY-MM-DD 형식으로 입력하세요. 예: 2024-02-29"` (`ko-KR` 기준) | 입력란 아래에 항상 보이는 안내입니다. 생략하면 `locale`에 맞는 기본 형식 안내를 표시합니다. |
 | `error` | `JSX.Element` | — | 서버 검사 결과처럼 바깥에서 정한 오류 내용입니다. 넘기면 입력란을 오류 상태로 표시합니다. |
 | `errorMessage` | `JSX.Element` | — | `error`와 같은 역할입니다. `error`가 없을 때 사용합니다. |

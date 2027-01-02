@@ -34,9 +34,27 @@ title: 'Select'
 
 ## 속성 {#props}
 
+### 선택지 넣기 {#props-options}
+
+선택지는 `options`에 적은 순서대로 나옵니다. 따로 정하지 않으면 첫 번째 선택지가 골라져 있습니다.
+
+### 직접 고르게 하기 {#props-placeholder}
+
+미리 고른 값을 그대로 제출하지 않게 하려면 빈 값을 첫 선택지로 두고 `required`를 켭니다.
+
+### 처음 고른 값 정하기 {#props-default}
+
+이미 아는 값이 있으면 미리 골라 둡니다.
+
+### 고를 수 없는 선택지 표시하기 {#props-disabled-option}
+
+지금 고를 수 없는 선택지도 지우지 않고 보여 줄 수 있습니다.
+
+### 모든 속성 {#all-props}
+
 | 이름 | 타입 | 기본값 | 설명 |
 | --- | --- | --- | --- |
-| `options` | `SelectOption[]` | — | 선택지 목록입니다. 각 항목은 `value`, `label`, 선택적인 `disabled`를 가지며 `value`는 서로 달라야 합니다. 적은 순서대로 표시합니다. |
+| `options` **필수** | `SelectOption[]` | — | 선택지 목록입니다. 각 항목은 `value`, `label`, 선택적인 `disabled`를 가지며 `value`는 서로 달라야 합니다. 적은 순서대로 표시합니다. |
 | `value` | `string` | — | 선택된 값을 직접 제어합니다. `options`에 있는 값이어야 합니다. `onValueChange`에서 받은 값으로 갱신해야 선택이 바뀝니다. |
 | `defaultValue` | `string` | 비활성이 아닌 첫 번째 옵션의 값 | 직접 제어하지 않을 때 처음 선택 값입니다. `options`에 있는 값이어야 합니다. |
 | `label` | `JSX.Element` | — | 컨트롤 위에 보이는 레이블입니다. 생략하려면 `aria-label`이나 `aria-labelledby`를 대신 줍니다. |

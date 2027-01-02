@@ -2,6 +2,7 @@
 .docs-article :is(h1,h2,h3,h4,h5,h6) { scroll-margin-block-start: 2rem; }
 .docs-article p { margin-block: 1em; }
 .docs-article code { overflow-wrap: anywhere; }
+.docs-framework-select { max-inline-size: 24rem; margin-block: var(--krds-gap-7) var(--krds-gap-5); }
 .docs-code, .docs-table { max-inline-size: 100%; min-inline-size: 0; margin-block: var(--krds-gap-7); }
 .docs-code { overflow: hidden; border-radius: var(--krds-radius-medium3); background: var(--krds-light-color-surface-gray-subtler); }
 .docs-code-actions { display: flex; align-items: center; justify-content: end; flex-wrap: wrap; gap: var(--krds-gap-3); min-block-size: 5.2rem; padding: var(--krds-padding-3) var(--krds-padding-4) var(--krds-padding-3) var(--krds-padding-6); border-block-end: var(--krds-number-1) solid var(--krds-light-color-border-gray-light); }

@@ -11,6 +11,7 @@
     {
       "name": "title",
       "type": "JSX.Element",
+      "required": true,
       "default": null,
       "description": "모달의 제목입니다. 화면에 보이며 대화상자의 이름으로 쓰입니다. 비워 둘 수 없습니다."
     },
@@ -116,5 +117,61 @@
   "accessibility": [
     "제목은 모달의 목적을 알 수 있게 쓰고, `description`에는 짧은 요약만 넣습니다."
   ],
-  "notes": []
+  "notes": [],
+  "examples": [
+    {
+      "id": "open",
+      "title": "버튼으로 열고 닫기",
+      "description": "열림 상태를 직접 들고 있다가 버튼을 누르면 켭니다.",
+      "props": [
+        {
+          "name": "open",
+          "note": "지금 열려 있는지 넣습니다."
+        },
+        {
+          "name": "onOpenChange",
+          "note": "닫기 버튼이나 `Esc`로 닫을 때 불립니다. 받은 값을 `open`에 반영해야 닫힙니다."
+        }
+      ],
+      "opener": "신청 취소",
+      "values": {
+        "title": "신청을 취소할까요?",
+        "children": "취소하면 작성한 내용이 사라집니다."
+      }
+    },
+    {
+      "id": "actions",
+      "title": "확인 버튼 두기",
+      "description": "사용자가 결정해야 하면 본문 아래에 버튼을 둡니다.",
+      "props": [
+        {
+          "name": "actions",
+          "note": "버튼을 눌러도 저절로 닫히지 않으므로 `open`을 직접 끕니다."
+        }
+      ],
+      "opener": "신청 취소",
+      "action": "취소하기",
+      "values": {
+        "title": "신청을 취소할까요?",
+        "children": "취소하면 작성한 내용이 사라집니다."
+      }
+    },
+    {
+      "id": "outside",
+      "title": "바깥을 눌러 닫기",
+      "description": "읽기만 하는 안내처럼 실수로 닫혀도 괜찮을 때 켭니다.",
+      "props": [
+        {
+          "name": "closeOnOutsideClick",
+          "note": "작성 중인 내용이 있으면 켜지 않습니다."
+        }
+      ],
+      "opener": "처리 기간 보기",
+      "values": {
+        "title": "처리 기간",
+        "closeOnOutsideClick": true,
+        "children": "접수한 날부터 7일 안에 처리합니다."
+      }
+    }
+  ]
 }
