@@ -63,6 +63,114 @@
     },
     {
       "framework": "svelte",
+      "componentId": "accordion",
+      "exampleId": "props-items",
+      "status": "playable",
+      "acceptanceId": "accordion-default",
+      "classification": "interactive",
+      "minHeight": 277,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/prop-examples/accordion/items.svelte",
+          "role": "example",
+          "language": "svelte",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "mount"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "svelte",
+      "componentId": "accordion",
+      "exampleId": "props-first-open",
+      "status": "playable",
+      "acceptanceId": "accordion-default",
+      "classification": "interactive",
+      "minHeight": 277,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/prop-examples/accordion/first-open.svelte",
+          "role": "example",
+          "language": "svelte",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "mount"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "svelte",
+      "componentId": "accordion",
+      "exampleId": "props-line",
+      "status": "playable",
+      "acceptanceId": "accordion-default",
+      "classification": "interactive",
+      "minHeight": 277,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/prop-examples/accordion/line.svelte",
+          "role": "example",
+          "language": "svelte",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "mount"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "svelte",
       "componentId": "back-button",
       "exampleId": "default",
       "status": "playable",
@@ -885,6 +993,78 @@
     },
     {
       "framework": "svelte",
+      "componentId": "disclosure",
+      "exampleId": "props-content",
+      "status": "playable",
+      "acceptanceId": "disclosure-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/prop-examples/disclosure/content.svelte",
+          "role": "example",
+          "language": "svelte",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "mount"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "svelte",
+      "componentId": "disclosure",
+      "exampleId": "props-first-open",
+      "status": "playable",
+      "acceptanceId": "disclosure-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/prop-examples/disclosure/first-open.svelte",
+          "role": "example",
+          "language": "svelte",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "mount"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "svelte",
       "componentId": "fab",
       "exampleId": "default",
       "status": "playable",
@@ -1288,6 +1468,114 @@
           "role": "example",
           "language": "svelte",
           "symbolOrBranch": "ModalExample"
+        },
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "mount"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "svelte",
+      "componentId": "modal",
+      "exampleId": "props-open",
+      "status": "playable",
+      "acceptanceId": "modal-default",
+      "classification": "interactive",
+      "minHeight": 640,
+      "layout": "overlay",
+      "sources": [
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/prop-examples/modal/open.svelte",
+          "role": "example",
+          "language": "svelte",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "mount"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "svelte",
+      "componentId": "modal",
+      "exampleId": "props-actions",
+      "status": "playable",
+      "acceptanceId": "modal-default",
+      "classification": "interactive",
+      "minHeight": 640,
+      "layout": "overlay",
+      "sources": [
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/prop-examples/modal/actions.svelte",
+          "role": "example",
+          "language": "svelte",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/main.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "mount"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "svelte",
+      "componentId": "modal",
+      "exampleId": "props-outside",
+      "status": "playable",
+      "acceptanceId": "modal-default",
+      "classification": "interactive",
+      "minHeight": 640,
+      "layout": "overlay",
+      "sources": [
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/prop-examples/modal/outside.svelte",
+          "role": "example",
+          "language": "svelte",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-svelte/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
         },
         {
           "path": "apps/fixture-svelte/src/docs-preview/main.ts",

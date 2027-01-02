@@ -93,6 +93,132 @@
     },
     {
       "framework": "qwik",
+      "componentId": "accordion",
+      "exampleId": "props-items",
+      "status": "playable",
+      "acceptanceId": "accordion-default",
+      "classification": "interactive",
+      "minHeight": 277,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/accordion/items.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "accordion",
+      "exampleId": "props-first-open",
+      "status": "playable",
+      "acceptanceId": "accordion-default",
+      "classification": "interactive",
+      "minHeight": 277,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/accordion/first-open.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "accordion",
+      "exampleId": "props-line",
+      "status": "playable",
+      "acceptanceId": "accordion-default",
+      "classification": "interactive",
+      "minHeight": 277,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/accordion/line.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
       "componentId": "back-button",
       "exampleId": "default",
       "status": "playable",
@@ -1192,6 +1318,90 @@
     },
     {
       "framework": "qwik",
+      "componentId": "disclosure",
+      "exampleId": "props-content",
+      "status": "playable",
+      "acceptanceId": "disclosure-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/disclosure/content.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "disclosure",
+      "exampleId": "props-first-open",
+      "status": "playable",
+      "acceptanceId": "disclosure-default",
+      "classification": "interactive",
+      "minHeight": 240,
+      "layout": "inline",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/disclosure/first-open.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
       "componentId": "fab",
       "exampleId": "default",
       "status": "playable",
@@ -1841,6 +2051,132 @@
               "endLine": 303
             }
           ]
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "modal",
+      "exampleId": "props-open",
+      "status": "playable",
+      "acceptanceId": "modal-default",
+      "classification": "interactive",
+      "minHeight": 640,
+      "layout": "overlay",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/modal/open.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "modal",
+      "exampleId": "props-actions",
+      "status": "playable",
+      "acceptanceId": "modal-default",
+      "classification": "interactive",
+      "minHeight": 640,
+      "layout": "overlay",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/modal/actions.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/host.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "PreviewHost"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/entry.ssr.tsx",
+          "role": "host",
+          "language": "tsx",
+          "symbolOrBranch": "render"
+        },
+        {
+          "path": "tools/docs-previews/preview.css",
+          "role": "style",
+          "language": "css",
+          "symbolOrBranch": "preview layout"
+        }
+      ]
+    },
+    {
+      "framework": "qwik",
+      "componentId": "modal",
+      "exampleId": "props-outside",
+      "status": "playable",
+      "acceptanceId": "modal-default",
+      "classification": "interactive",
+      "minHeight": 640,
+      "layout": "overlay",
+      "sources": [
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/modal/outside.tsx",
+          "role": "example",
+          "language": "tsx",
+          "symbolOrBranch": "Example"
+        },
+        {
+          "path": "apps/fixture-qwik/src/docs-preview/prop-examples/index.ts",
+          "role": "host",
+          "language": "ts",
+          "symbolOrBranch": "propExamples"
         },
         {
           "path": "apps/fixture-qwik/src/docs-preview/host.tsx",

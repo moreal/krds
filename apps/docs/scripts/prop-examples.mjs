@@ -53,7 +53,8 @@ export async function replacePropsProseWithExamples(blocks, examples) {
   examples:await Promise.all(examples.map(async(example,index)=>({
    id:prose[index*2].id,title:example.title,description:prose[index*2+1].children,
    props:example.props.map(({name,note})=>({name,...declared.get(name),note:inline(note)})),
-   results:await Promise.all([{label:'이 코드의 결과',values:example.values},...(example.comparisons??[]).map(comparison=>({label:comparison.label,values:comparisonValues(example,comparison)}))]
+   ...(example.opener?{modal:{opener:example.opener,action:example.action,values:example.values}}:{}),
+   results:example.opener?[]:await Promise.all([{label:'이 코드의 결과',values:example.values},...(example.comparisons??[]).map(comparison=>({label:comparison.label,values:comparisonValues(example,comparison)}))]
     .map(async({label,values})=>({label:inline(label),...await renderResult(example,values)}))),
    code:perFramework(framework=>usageCode(propSnippet(framework,example))),
   }))),
